@@ -214,7 +214,7 @@ const EIGO = kokoExam(PREF, {
   subject: "英語",
   minutes: 50,
   style: "kijutsu",
-  qPage: PREF.page,
+  qPage: `${UP}493427.pdf`,
   timeNote:
     "大問1は放送による検査です。岐阜県のページに英語の放送原稿が公開されています。原稿を読んで答えてください。",
   checked:
@@ -462,7 +462,7 @@ const RIKA = kokoExam(PREF, {
   subject: "理科",
   minutes: 50,
   style: "kijutsu",
-  qPage: PREF.page,
+  qPage: `${UP}493432.pdf`,
   checked:
     "記号・語・数の正答と配点は、岐阜県教育委員会の解答のとおりです。記述のチェック表と解答例はアオハルが書いたものです。",
   daimon: [
@@ -719,7 +719,7 @@ const SHAKAI = kokoExam(PREF, {
   subject: "社会",
   minutes: 50,
   style: "kijutsu",
-  qPage: PREF.page,
+  qPage: `${UP}493438.pdf`,
   checked:
     "記号・語の正答と配点は、岐阜県教育委員会の解答のとおりです。記述のチェック表と解答例はアオハルが書いたものです。",
   daimon: [
@@ -1055,7 +1055,7 @@ const KOKUGO = kokoExam(PREF, {
   subject: "国語",
   minutes: 25,
   style: "kijutsu",
-  qPage: PREF.page,
+  qPage: `${UP}493420.pdf`,
   timeNote:
     "大問二（小説・25点）と大問三（説明文・25点）は、著作権の都合で文章が公開されていないため入れていません。ここで解けるのは大問一・四・五の50点分で、時間はその分に合わせて25分にしています（本番は50分・100点）。",
   checked:
