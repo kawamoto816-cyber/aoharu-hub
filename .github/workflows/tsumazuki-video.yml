@@ -4,7 +4,8 @@
 #   作った動画は Supabase Storage（shorts）に置き、/internal/shorts/done に source "tsumazuki" で記録する。
 #   管理画面の TikTok 投稿（/admin/social/tiktok）の候補に並び、Instagram リールにも自動で投稿される（YouTube には出さない）。
 #   スケジュール: 16:10 JST（GitHub の定時実行は遅れることがある。作った単元は飛ばすので、手動で走らせても二重には作らない）。
-#   手動実行: unit を入れるとその単元だけ作る（作り直しにも使う）。
+#   手動実行: unit を入れるとその単元だけ作る（作り直しにも使う。空白で区切ると数本。そのときは per_day も本数に合わせる）。
+#     作り直しの連番は、順番の表での位置（no を入れるとその番号）。
 #   必要な Secrets: CRON_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 name: tsumazuki-video
 on:
@@ -20,6 +21,9 @@ on:
         default: "2"
       cast:
         description: "キャストid（空なら自動）"
+        default: ""
+      no:
+        description: "作り直しのときの連番（空なら順番の表での位置）"
         default: ""
 concurrency:
   group: tsumazuki-video
@@ -50,6 +54,7 @@ jobs:
           TSUMAZUKI_UNIT: ${{ github.event.inputs.unit }}
           TSUMAZUKI_PER_DAY: ${{ github.event.inputs.per_day || '2' }}
           TSUMAZUKI_CAST: ${{ github.event.inputs.cast }}
+          TSUMAZUKI_NO: ${{ github.event.inputs.no }}
         run: bash scripts/tsumazuki-video/run.sh
       - name: Alert on failure
         if: failure()
