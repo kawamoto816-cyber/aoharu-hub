@@ -34,8 +34,7 @@ const PREF: KokoPref = {
 const M = "j-math-";
 const E = "j-en-";
 const S = "j-sci-";
-const TIME =
-  "検査時間は公式の資料で確かめられていないため、50分を目安にしています。";
+const TIME = "検査時間は各教科50分です（群馬県の実施要項）。";
 
 const SUGAKU = kokoExam(PREF, {
   key: "sugaku",
