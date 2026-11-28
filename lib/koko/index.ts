@@ -8,6 +8,7 @@ import { MIE_2026 } from "./mie-2026";
 import { SAITAMA_2026 } from "./saitama-2026";
 import { SHIZUOKA_2026 } from "./shizuoka-2026";
 import { TOKYO_2026 } from "./tokyo-2026";
+import { WAKAYAMA_2026 } from "./wakayama-2026";
 
 // 公立高校入試の過去問チャレンジ (/learn/koko-nyushi)。データの形と画面は、2次試験の過去問チャレンジ (lib/niji) と同じものを使う。
 export const KOKO: NijiExam[] = [
@@ -19,6 +20,7 @@ export const KOKO: NijiExam[] = [
   ...SHIZUOKA_2026,
   ...GIFU_2026,
   ...MIE_2026,
+  ...WAKAYAMA_2026,
   ...KANAGAWA_2026,
 ];
 export const getKoko = (id: string) => KOKO.find((e) => e.id === id);
