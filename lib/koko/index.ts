@@ -9,6 +9,7 @@ import { KAGOSHIMA_2026 } from "./kagoshima-2026";
 import { KANAGAWA_2026 } from "./kanagawa-2026";
 import { MIE_2026 } from "./mie-2026";
 import { NARA_2026 } from "./nara-2026";
+import { OKAYAMA_2025 } from "./okayama-2025";
 import { OKAYAMA_2026 } from "./okayama-2026";
 import { OSAKA_2026 } from "./osaka-2026";
 import { SAITAMA_2026 } from "./saitama-2026";
@@ -31,6 +32,7 @@ export const KOKO: NijiExam[] = [
   ...HIROSHIMA_2026,
   ...KAGOSHIMA_2026,
   ...OKAYAMA_2026,
+  ...OKAYAMA_2025,
   ...NARA_2026,
   ...SHIGA_2026,
   ...AICHI_2026,
