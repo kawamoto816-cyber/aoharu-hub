@@ -10,6 +10,7 @@ import { MIE_2026 } from "./mie-2026";
 import { NARA_2026 } from "./nara-2026";
 import { OKAYAMA_2026 } from "./okayama-2026";
 import { SAITAMA_2026 } from "./saitama-2026";
+import { SHIGA_2026 } from "./shiga-2026";
 import { SHIZUOKA_2026 } from "./shizuoka-2026";
 import { TOKYO_2026 } from "./tokyo-2026";
 import { WAKAYAMA_2026 } from "./wakayama-2026";
@@ -29,6 +30,7 @@ export const KOKO: NijiExam[] = [
   ...KAGOSHIMA_2026,
   ...OKAYAMA_2026,
   ...NARA_2026,
+  ...SHIGA_2026,
   ...KANAGAWA_2026,
 ];
 export const getKoko = (id: string) => KOKO.find((e) => e.id === id);
