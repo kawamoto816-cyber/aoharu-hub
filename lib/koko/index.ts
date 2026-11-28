@@ -1,4 +1,5 @@
 import type { NijiExam } from "@/lib/niji/types";
+import { AICHI_2025 } from "./aichi-2025";
 import { AICHI_2026 } from "./aichi-2026";
 import { AKITA_2026 } from "./akita-2026";
 import { AOMORI_2026 } from "./aomori-2026";
@@ -40,6 +41,7 @@ export const KOKO: NijiExam[] = [
   ...SHIGA_2026,
   ...SHIGA_2025,
   ...AICHI_2026,
+  ...AICHI_2025,
   ...OSAKA_2026,
   ...KANAGAWA_2026,
 ];
