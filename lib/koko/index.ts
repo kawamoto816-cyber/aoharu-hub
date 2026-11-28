@@ -1,4 +1,5 @@
 import type { NijiExam } from "@/lib/niji/types";
+import { AICHI_2026 } from "./aichi-2026";
 import { AKITA_2026 } from "./akita-2026";
 import { AOMORI_2026 } from "./aomori-2026";
 import { GIFU_2026 } from "./gifu-2026";
@@ -31,6 +32,7 @@ export const KOKO: NijiExam[] = [
   ...OKAYAMA_2026,
   ...NARA_2026,
   ...SHIGA_2026,
+  ...AICHI_2026,
   ...KANAGAWA_2026,
 ];
 export const getKoko = (id: string) => KOKO.find((e) => e.id === id);
