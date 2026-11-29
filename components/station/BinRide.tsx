@@ -284,6 +284,11 @@ export function BinRide() {
             <Row label="ふり返り">{REFLECT_LABEL[ride.reflect as Reflect] ?? ""}</Row>
           </dl>
           <p className="mt-3 text-xs text-slate-500">この記録は、今日の学習量といっしょに保護者の方へ報告されます。</p>
+          <p className="mt-2 text-sm">
+            <Link href="/station/passport" className="font-bold text-indigo-600 underline underline-offset-2">
+              きょうの記録をアオハルパスポートで見る →
+            </Link>
+          </p>
         </div>
         {nextLine}
       </Frame>

@@ -109,6 +109,14 @@ export function AoharuRoom() {
       <Ranking all={all} grade={s.grade} />
       <Titles all={all} />
       <History s={s} now={now} />
+      {/* 記録の行き先（2026-11-29）。リンクだけ。保護者への報告はここからは送らない */}
+      {live?.signedIn ? (
+        <p className="m-0 mt-3 text-[13.5px] leading-relaxed text-[#3A3D55]">
+          集中した時間と解いた問題の数は、
+          <Link href="/station/passport" className="mx-1 font-black text-[#1533B8]">アオハルパスポート</Link>
+          に日ごとに残ります。
+        </p>
+      ) : null}
       {/* 保護者への週の報告（見本）は外した（2026-11-23 代表）。保護者への報告は「学習便」だけのものにして、無料の部屋との線引きをはっきりさせる */}
       <Rules s={s} seated={seated} saveProfile={saveProfile} />
     </div>
