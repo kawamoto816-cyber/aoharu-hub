@@ -28,7 +28,7 @@ export const revalidate = 3600;
 
 const URL = "https://app.bluespring.co.jp/learn";
 const TITLE = "アオハルラーン｜AI時代の新しい教科書。勉強は、こんなに面白かった。｜アオハルOS";
-const DESC = `図解と物語でわかり、ツッコんで身につき、AIの生徒に教えて自分のものにする。学んだら、教えよう。小学校から高校まで全${LECTURES.length}単元の、スマホで読む教科書。登録なし・無料。`;
+const DESC = `図解と物語でわかり、ツッコんで身につき、AIの生徒に教えて自分のものにする。学んだら、教えよう。小学校から高校まで全${LECTURES.length}単元の、スマホで読む教科書。登録なしで無料で始められます（一部の機能は有料）。`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -147,7 +147,7 @@ export default function LearnHub() {
           <p className="m-0 max-w-[560px] text-[14px] leading-[1.9] text-[#DDE3FA] sm:text-[15px]">
             図解と物語で、わかる。ツッコんで、身につく。そして、だれかに教えたとき、知識はほんとうに自分のものになる。
             <b className="text-white">学んだら、教えよう。</b>
-            小・中・高の{s.units}単元、登録なしで無料。
+            小・中・高の{s.units}単元、登録なしで無料で始められます（一部の機能は有料）。
           </p>
           <UnitPicker entries={pickerData()} grades={GRADES} />
           <p className="m-0 text-[12.5px] leading-relaxed text-[#DDE3FA]">
@@ -332,7 +332,7 @@ export default function LearnHub() {
         <LearnMoreMap />
       </div>
 
-      <p className="mb-0 mt-8 text-center text-[11px] leading-[1.7] text-[#5A5D73]">登録なし・無料　／　音声：VOICEVOX ほか</p>
+      <p className="mb-0 mt-8 text-center text-[11px] leading-[1.7] text-[#5A5D73]">登録なしで無料で始められます（作文のAI添削など一部の機能は有料）　／　音声：VOICEVOX ほか</p>
     </LearnShell>
   );
 }
