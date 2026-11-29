@@ -5,14 +5,14 @@ import { usePathname } from "next/navigation";
 import { balance, useStation } from "@/lib/station/store";
 
 // 駅の中の案内。学習便だけは試作ではなく実際の有料モニターなので、色を変えて目立たせる（案内ページは別の外枠 BinDoc で開く）。
+// 2026-11-29：学習便を「ラーニングトレイン（ラートレ）」に改名。実験室はナビから外し、入口のいちばん下から行く（コインは実験室の中でだけ出す）。
 // 入口（/station）は保護者が読むページなので、案内は少なくする。準備中の試作は「実験室」1つにまとめた（2026-11-23）。
 const LAB = ["/station/lab", "/station/board", "/station/circle", "/station/stage", "/station/ranking", "/station/shelf"];
 const ROOMS: { href: string; label: string; hot?: boolean }[] = [
   { href: "/station", label: "駅の入口" },
-  { href: "/station/gakushubin", label: "学習便（モニター募集中）", hot: true },
+  { href: "/station/gakushubin", label: "ラーニングトレイン（モニター募集中）", hot: true },
   { href: "/station/room", label: "アオハルーム（無料）" },
   { href: "/station/course", label: "直前コース" },
-  { href: "/station/lab", label: "実験室" },
   { href: "/station/guide", label: "使い方" },
 ];
 

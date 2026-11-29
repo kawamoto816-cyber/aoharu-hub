@@ -4,10 +4,13 @@ import { StationShell } from "@/components/station/StationShell";
 import { TrackedLink } from "@/components/TrackedLink";
 import { BIN, BIN_TIMETABLE } from "@/lib/station/gakushubin";
 
-// /station：ラーニングステーションの入口。保護者が読むページにした（2026-11-23 代表の判断）。
-//   ・売るものは「アオハル 学習便」1つ。最初の画面に、保護者のLINEに届く報告の見本を置く
-//   ・無料の自習室「アオハルーム」を、ちがい（時刻の約束・見守り役・保護者への報告）が分かる形で並べる
-//   ・準備中の試作（サークル・教壇・掲示板・格付け・コイン・自分の棚）は /station/lab（実験室）へ移した
+// /station：アオハルステーション（正式名：アオハル ラーニングステーション）の入口。2026-11-29 に組み直した（代表の判断）。
+//   ・まず駅ぜんたいを見せ、のりば案内（ラーニングトレイン・アオハルーム・アオハルパスポート・職員室）から行き先をえらぶ
+//   ・売るものは「アオハル ラーニングトレイン（通称ラートレ。旧称：学習便）」1つ。保護者のLINEに届く報告の見本はのりば1に置く
+//   ・無料の自習室「アオハルーム」は、ちがい（時刻の約束・見守り役・保護者への報告）が分かる表といっしょにのりば2へ
+//   ・アオハルパスポート（記録を1か所にまとめるページ）と「学校に出せる学習の記録」はまだ無いので「準備中」と書く。
+//     「出席認定」「出席になる」とは書かない（出席の扱いは在籍校の校長の判断）
+//   ・準備中の試作（サークル・教壇・掲示板・格付け・コイン・自分の棚）は /station/lab（実験室）。ナビからは外し、いちばん下に置く
 // 文言を直すときは、保護者向けご案内（/station/gakushubin）と食いちがわないようにする。
 
 // 検索に出す（2026-11-23 代表の公開OK）。タイトルと説明文は layout.tsx のものを使う。
@@ -49,6 +52,20 @@ const FAQS: [string, string][] = [
   ["期間が終わったあとはどうなりますか", "自動で継続になったり、課金されたりすることはありません。"],
 ];
 
+const PLATFORMS: { href: string; tag: string; name: string; text: string; hot?: boolean }[] = [
+  { href: "#train", tag: "のりば1", name: "ラーニングトレイン", text: `見守りつきの90分。保護者にLINEで報告。4週間 ${yen(BIN.priceJpy)}`, hot: true },
+  { href: "#room", tag: "のりば2", name: "アオハルーム", text: "無料の自習室。25分の集中をくり返す" },
+  { href: "#passport", tag: "手もと（準備中）", name: "アオハルパスポート", text: "学んだ記録を1か所に。学校に出せる記録も" },
+  { href: "#staff", tag: "窓口", name: "職員室", text: "保護者・先生のかたはこちら" },
+];
+
+const PASSPORT: [string, string, string][] = [
+  ["セルフ学習ログ", "アオハルラーンで学んだ単元と問題数が、日ごとにならびます。", "準備中"],
+  ["乗車の記録", "ラーニングトレインに乗った日・宣言・解いた数。参加している人にだけ出ます。", "準備中"],
+  ["アオハルームの記録", "無料の自習室で集中した時間と学びポイント。", "準備中"],
+  ["学校に出せる学習の記録", "学校に通いづらい時期や、フリースクールで学んでいるときに、家庭やオンラインで学んだ記録を、保護者の方が学校へ提出できる形にまとめます。出席の扱いは、在籍する学校の校長先生が判断します。", "準備中"],
+];
+
 const card = "rounded-[16px] border-[1.5px] border-[#15172B] bg-white p-4 sm:p-5";
 const primary = "inline-flex min-h-[52px] items-center justify-center rounded-[14px] bg-[#1533B8] px-6 text-[16px] font-black text-white no-underline shadow-[0_4px_0_#0B1F7A]";
 const secondary = "inline-flex min-h-[52px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-6 text-[16px] font-black text-[#15172B] no-underline";
@@ -56,21 +73,44 @@ const secondary = "inline-flex min-h-[52px] items-center justify-center rounded-
 export default function Page() {
   return (
     <StationShell notice={<></>}>
-      {/* 最初の画面：約束と、届くものの見本 */}
-      <section className="grid items-center gap-6 lg:grid-cols-2">
+      {/* 駅の入口：一言と、のりば案内 */}
+      <section>
+        <p className="m-0 text-[13px] font-black tracking-wide text-[#1533B8]">アオハルステーション</p>
+        <h1 className="m-0 mt-2 text-[30px] font-black leading-[1.4] sm:text-[40px]">
+          行き先のない勉強は、
+          <br />
+          もうおしまい。
+        </h1>
+        <p className="m-0 mt-3 max-w-[40em] text-[15.5px] leading-relaxed text-[#3A3D55]">
+          目的地まで、迷わず進める学習の駅をつくりました。時刻表のある列車「ラーニングトレイン」、いつでも入れる無料の自習室、学んだ記録が残るパスポート。行き先に合わせて、のりばをえらんでください。
+        </p>
+        <nav aria-label="のりば案内" className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {PLATFORMS.map((p) => (
+            <a key={p.href} href={p.href} className={`block rounded-[16px] border-[1.5px] border-[#15172B] p-4 text-[#15172B] no-underline ${p.hot ? "bg-[#FFE45C] shadow-[4px_4px_0_#15172B]" : "bg-white"}`}>
+              <span className="block text-[12px] font-black text-[#1533B8]">{p.tag}</span>
+              <span className="block text-[18px] font-black">{p.name}</span>
+              <span className="block text-[13px] leading-relaxed text-[#3A3D55]">{p.text}</span>
+            </a>
+          ))}
+        </nav>
+      </section>
+
+      {/* のりば1：ラーニングトレイン。約束と、届くものの見本 */}
+      <section id="train" className="mt-10 grid scroll-mt-20 items-center gap-6 lg:grid-cols-2">
         <div>
-          <p className="m-0 inline-block rounded-full bg-[#15172B] px-3 py-1 text-[12.5px] font-black text-[#FFE45C]">
+          <p className="m-0 text-[13px] font-black text-[#1533B8]">のりば1　{BIN.name}（通称 {BIN.nick}）</p>
+          <p className="m-0 mt-2 inline-block rounded-full bg-[#15172B] px-3 py-1 text-[12.5px] font-black text-[#FFE45C]">
             中学生・モニター募集 {BIN.seats}名 ／ {BIN.period.split("〜")[0]} 発車
           </p>
-          <h1 className="m-0 mt-3 text-[32px] font-black leading-[1.35] sm:text-[40px]">
+          <h2 className="m-0 mt-3 text-[28px] font-black leading-[1.35] sm:text-[34px]">
             「勉強しなさい」を、
             <br />
             わたしたちが
             <br />
             引き受けます。
-          </h1>
+          </h2>
           <p className="m-0 mt-3 text-[15.5px] leading-relaxed text-[#3A3D55]">
-            決まった時刻にオンラインの自習室に集まり、見守り役のもとで90分学ぶ「{BIN.name}」。乗ったかどうか、何問解いたかを、その日のうちに保護者の方へお届けします。
+            決まった時刻にオンラインの自習室に集まり、見守り役のもとで90分学ぶ列車です（「学習便」から名前を変えました。内容は同じです）。乗ったかどうか、何問解いたかを、その日のうちに保護者の方へお届けします。
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_hero" }} className={primary}>
@@ -101,11 +141,46 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 入口は2つ */}
-      <section className="mt-10">
-        <h2 className="m-0 text-[22px] font-black leading-snug">入口は2つ。ちがいは「約束」と「報告」です</h2>
+      {/* 1回の流れ */}
+      <section className="mt-8">
+        <h3 className="m-0 text-[20px] font-black leading-snug">1回は90分。毎回おなじ流れです</h3>
+        <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">夜便の例です。見守り役は進行と声かけだけを行い、教科は教えません。</p>
+        <ol className="m-0 mt-4 grid list-none gap-2.5 p-0 sm:grid-cols-3 lg:grid-cols-6">
+          {STEPS.map(([t, name, text]) => (
+            <li key={t} className="rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3">
+              <span className="block text-[12.5px] font-black text-[#1533B8]">{t}</span>
+              <span className="block text-[15px] font-black">{name}</span>
+              <span className="block text-[12.5px] text-[#4A4D63]">{text}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* 時刻表と参加費 */}
+      <section className="mt-8">
+        <h3 className="m-0 text-[20px] font-black leading-snug">時刻表と参加費</h3>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {BIN_TIMETABLE.map((t) => (
+            <div key={t.name} className={card}>
+              <p className="m-0 text-[12px] font-black text-[#1533B8]">時刻表</p>
+              <p className="m-0 text-[17px] font-black">{t.name}　{t.days}</p>
+              <p className="m-0 text-[14px] text-[#3A3D55]">{t.time}</p>
+            </div>
+          ))}
+          <div className={`${card} !bg-[#FFF6C4]`}>
+            <p className="m-0 text-[12px] font-black text-[#1533B8]">参加費</p>
+            <p className="m-0 text-[17px] font-black">{yen(BIN.priceJpy)}（税込）</p>
+            <p className="m-0 text-[14px] text-[#3A3D55]">{BIN.period}に乗り放題。{BIN.refundBy}までのお申し出で全額返金。期間後の自動更新はありません。</p>
+          </div>
+        </div>
+      </section>
+
+      {/* のりば2：アオハルーム。ラーニングトレインとのちがい */}
+      <section id="room" className="mt-12 scroll-mt-20">
+        <p className="m-0 text-[13px] font-black text-[#1533B8]">のりば2　アオハルーム</p>
+        <h2 className="m-0 mt-1 text-[22px] font-black leading-snug">無料の自習室。ちがいは「約束」と「報告」です</h2>
         <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">
-          ひとりで学ぶのも、みんなで黙って学ぶのも無料です。時刻を決めて見守られ、記録が保護者に届くのが学習便です。
+          ひとりで学ぶのも、みんなで黙って学ぶのも無料です。時刻を決めて見守られ、記録が保護者に届くのがラーニングトレインです。
         </p>
         <div className={`${card} mt-4 overflow-x-auto !p-2`}>
           <table className="w-full min-w-[560px] border-collapse text-left text-[14px]">
@@ -134,41 +209,66 @@ export default function Page() {
           </table>
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
-          <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_compare" }} className={primary}>学習便のご案内（保護者の方）</TrackedLink>
+          <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_compare" }} className={primary}>ラーニングトレインのご案内（保護者の方）</TrackedLink>
           <Link href="/station/room" className={secondary}>無料の自習室に入る（生徒）</Link>
         </div>
       </section>
 
-      {/* 1回の流れ */}
-      <section className="mt-10">
-        <h2 className="m-0 text-[22px] font-black leading-snug">1回は90分。毎回おなじ流れです</h2>
-        <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">夜便の例です。見守り役は進行と声かけだけを行い、教科は教えません。</p>
-        <ol className="m-0 mt-4 grid list-none gap-2.5 p-0 sm:grid-cols-3 lg:grid-cols-6">
-          {STEPS.map(([t, name, text]) => (
-            <li key={t} className="rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3">
-              <span className="block text-[12.5px] font-black text-[#1533B8]">{t}</span>
-              <span className="block text-[15px] font-black">{name}</span>
-              <span className="block text-[12.5px] text-[#4A4D63]">{text}</span>
-            </li>
-          ))}
-        </ol>
+      {/* 無料の自習室 */}
+      <section className="mt-8">
+        <h3 className="m-0 text-[18px] font-black leading-snug">アオハルームの使い方</h3>
+        <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">
+          みんなで黙って学ぶ部屋です。25分集中して、ふり返り、休憩する。いつでも入れます。無料登録してニックネームを決めると、席に座って、ランキングに名前が出ます。
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className={card}>
+            <h4 className="m-0 text-[16px] font-black">ひとりだと続かない日に</h4>
+            <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">やることを決めて集中し、終わったらふり返る。競うのは座っていた時間ではなく、学んだ量（学びポイント）です。</p>
+            <Link href="/station/room" className={`${secondary} mt-3`}>アオハルームに入る</Link>
+          </div>
+          <div className="rounded-[16px] bg-[#15172B] p-4 text-white sm:p-5">
+            <p className="m-0 text-[12.5px] font-black text-[#FFE45C]">それでも続かないときは</p>
+            <p className="m-0 text-[20px] font-black">時刻を決めて、見守られるラーニングトレインへ</p>
+            <p className="m-0 mt-1 text-[14px] leading-relaxed text-white/75">お申し込みは保護者の方からです。おうちの人に、このページを見せてください。</p>
+          </div>
+        </div>
       </section>
 
-      {/* 時刻表と参加費 */}
-      <section className="mt-10">
-        <h2 className="m-0 text-[22px] font-black leading-snug">時刻表と参加費</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          {BIN_TIMETABLE.map((t) => (
-            <div key={t.name} className={card}>
-              <p className="m-0 text-[12px] font-black text-[#1533B8]">時刻表</p>
-              <p className="m-0 text-[17px] font-black">{t.name}　{t.days}</p>
-              <p className="m-0 text-[14px] text-[#3A3D55]">{t.time}</p>
-            </div>
+      {/* アオハルパスポート（準備中） */}
+      <section id="passport" className="mt-12 scroll-mt-20">
+        <p className="m-0 text-[13px] font-black text-[#1533B8]">手もと　アオハルパスポート（アオハル ラーニングパスポート）</p>
+        <h2 className="m-0 mt-1 text-[22px] font-black leading-snug">学んだ記録を、1か所に。いま準備中です</h2>
+        <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">
+          アプリの中の、あなたの記録のページです（機械のタブレットや冊子を配るものではありません）。どの駅で乗って、どこまで進んだか。旅の記録が残るように、学びの記録を残します。
+        </p>
+        <ul className="m-0 mt-4 grid list-none gap-3 p-0 sm:grid-cols-2">
+          {PASSPORT.map(([name, text, state]) => (
+            <li key={name} className={card}>
+              <span className="inline-block rounded-full border border-[#15172B] px-2 py-0.5 text-[11.5px] font-black">{state}</span>
+              <h3 className="m-0 mt-1 text-[16px] font-black">{name}</h3>
+              <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">{text}</p>
+            </li>
           ))}
-          <div className={`${card} !bg-[#FFF6C4]`}>
-            <p className="m-0 text-[12px] font-black text-[#1533B8]">参加費</p>
-            <p className="m-0 text-[17px] font-black">{yen(BIN.priceJpy)}（税込）</p>
-            <p className="m-0 text-[14px] text-[#3A3D55]">{BIN.period}に乗り放題。{BIN.refundBy}までのお申し出で全額返金。期間後の自動更新はありません。</p>
+        </ul>
+      </section>
+
+      {/* 職員室：保護者・先生の窓口 */}
+      <section id="staff" className="mt-12 scroll-mt-20">
+        <p className="m-0 text-[13px] font-black text-[#1533B8]">窓口　職員室</p>
+        <h2 className="m-0 mt-1 text-[22px] font-black leading-snug">見守る大人のかたへ（保護者・先生）</h2>
+        <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">
+          保護者の方も、塾・学校・フリースクールの先生も、窓口はここ1つです。見られるのは、保護者の方はご自分のお子さま、先生は担当の生徒の記録だけです。
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className={card}>
+            <h3 className="m-0 text-[16px] font-black">保護者の方</h3>
+            <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">ラーニングトレインのお申し込みと、LINEに届く報告のご案内です。</p>
+            <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_staff" }} className={`${secondary} mt-3`}>ご案内とお申し込み</TrackedLink>
+          </div>
+          <div className={card}>
+            <h3 className="m-0 text-[16px] font-black">塾・学校・フリースクールの先生</h3>
+            <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">生徒の学習が一覧で見える、先生用ダッシュボードのご案内です。駅の記録とつなぐ部分は準備中です。</p>
+            <Link href="/juku" className={`${secondary} mt-3`}>塾・教室向けのご案内</Link>
           </div>
         </div>
       </section>
@@ -190,26 +290,6 @@ export default function Page() {
             <li>生徒どうしの個別メッセージはできません</li>
             <li>顔出しは任意。便は録画し、30日後に削除します</li>
           </ul>
-        </div>
-      </section>
-
-      {/* 無料の自習室 */}
-      <section className="mt-10">
-        <h2 className="m-0 text-[22px] font-black leading-snug">無料の自習室「アオハルーム」</h2>
-        <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">
-          みんなで黙って学ぶ部屋です。25分集中して、ふり返り、休憩する。いつでも入れます。無料登録してニックネームを決めると、席に座って、ランキングに名前が出ます。
-        </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className={card}>
-            <h3 className="m-0 text-[16px] font-black">ひとりだと続かない日に</h3>
-            <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">やることを決めて集中し、終わったらふり返る。競うのは座っていた時間ではなく、学んだ量（学びポイント）です。</p>
-            <Link href="/station/room" className={`${secondary} mt-3`}>アオハルームに入る</Link>
-          </div>
-          <div className="rounded-[16px] bg-[#15172B] p-4 text-white sm:p-5">
-            <p className="m-0 text-[12.5px] font-black text-[#FFE45C]">それでも続かないときは</p>
-            <p className="m-0 text-[20px] font-black">時刻を決めて、見守られる学習便へ</p>
-            <p className="m-0 mt-1 text-[14px] leading-relaxed text-white/75">お申し込みは保護者の方からです。おうちの人に、このページを見せてください。</p>
-          </div>
         </div>
       </section>
 

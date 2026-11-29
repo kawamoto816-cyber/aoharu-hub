@@ -45,7 +45,7 @@ const field = "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 te
 function Frame({ children }: { children: ReactNode }) {
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 text-slate-800">
-      <p className="text-xs font-bold tracking-wide text-indigo-600">アオハル 学習便（試験運用）</p>
+      <p className="text-xs font-bold tracking-wide text-indigo-600">アオハル ラーニングトレイン（試験運用）</p>
       <h1 className="mt-2 text-2xl font-bold text-slate-900">乗車する</h1>
       <div className="mt-6 space-y-5 text-sm leading-relaxed">{children}</div>
       <p className="mt-10 text-xs text-slate-500">
@@ -135,7 +135,7 @@ export function BinRide() {
       <Frame>
         <div className={card}>
           <p className="font-bold text-slate-900">乗車するには、ログインが必要です。</p>
-          <p className="mt-2 text-slate-600">学習便で使うアカウントでログインしてください。はじめての人は無料で登録できます（登録の画面から、ログインにも切りかえられます）。</p>
+          <p className="mt-2 text-slate-600">ラーニングトレイン（ラートレ）で使うアカウントでログインしてください。はじめての人は無料で登録できます（登録の画面から、ログインにも切りかえられます）。</p>
           <SmartSignUpButton redirectUrl={PATH} className={`mt-4 ${primary}`}>
             ログイン／登録する
           </SmartSignUpButton>

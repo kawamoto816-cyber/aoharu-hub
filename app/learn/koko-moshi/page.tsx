@@ -36,7 +36,7 @@ export default function KokoMoshiPage() {
           </Link>
           <p className="m-0 mt-3 border-t border-[#E4E2D8] pt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
             保護者の方へ：決まった時刻に集まって学ぶ、見守りつきのオンライン自習便があります。
-            <TrackedLink href="/station" event="bin_link_click" params={{ location: "koko_moshi" }} className="ml-1 font-black text-[#1533B8]">アオハル 学習便を見る →</TrackedLink>
+            <TrackedLink href="/station" event="bin_link_click" params={{ location: "koko_moshi" }} className="ml-1 font-black text-[#1533B8]">アオハル ラーニングトレインを見る →</TrackedLink>
           </p>
         </aside>
         </>

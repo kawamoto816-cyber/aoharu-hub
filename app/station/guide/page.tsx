@@ -35,7 +35,7 @@ export default function Page() {
       </p>
 
       <p className="m-0 mt-2 max-w-[760px] rounded-[10px] bg-[#FFE45C] px-3 py-2 text-[13px] font-bold leading-relaxed">
-        学びは無料。学ぶ場と時間に会費がかかる。いま実際に参加できる有料の場は「アオハル 学習便」（試験運用・モニター募集中）です。
+        学びは無料。学ぶ場と時間に会費がかかる。いま実際に参加できる有料の場は「アオハル ラーニングトレイン」（試験運用・モニター募集中）です。
         <Link href="/station/gakushubin" className="ml-1 font-black text-[#1533B8]">保護者の方へのご案内 →</Link>
         <span className="block font-normal">下のツアーのうち、サークルと教壇は準備中で、試作としてためせます（お金はかかりません）。</span>
       </p>
@@ -80,7 +80,7 @@ export default function Page() {
         <ul className="m-0 mt-2 grid gap-1 pl-5 text-[13.5px] leading-relaxed">
           <li>名前はニックネームだけ。個人どうしのメッセージはありません。連絡先やSNSの交換は禁止です。</li>
           <li>シェア会と授業には、運営の見守り役が同席します。問いは「人ではなく中身に」。</li>
-          <li>有料のサービス（いまは「アオハル 学習便」の試験運用だけ）の申し込みと支払いは、保護者が行います。</li>
+          <li>有料のサービス（いまは「アオハル ラーニングトレイン」の試験運用だけ）の申し込みと支払いは、保護者が行います。</li>
           <li>ブルーコインは感謝のしるし。お金で買えず、換金もできません。</li>
         </ul>
       </section>

@@ -198,7 +198,7 @@ export function Landing() {
             <p className="mt-3 text-[14px] leading-[1.8] text-[#3A3D55]">
               中学生の保護者の方へ：決まった時刻に集まって学ぶ、見守りつきのオンライン自習便
               <TrackedLink href="/station" event="bin_link_click" params={{ location: "lp_parents" }} className="ml-1 font-bold text-[#1533B8] hover:text-[#0E2380]">
-                「アオハル 学習便」モニター募集中 →
+                「アオハル ラーニングトレイン」モニター募集中 →
               </TrackedLink>
             </p>
           </div>
@@ -286,7 +286,7 @@ export function Landing() {
       <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 px-4 pb-28 pt-7 text-xs text-[#5A5D73] sm:px-6 sm:pb-10">
         <span>株式会社ブルースプリング</span>
         <span className="flex flex-wrap gap-x-4 gap-y-1">
-          <TrackedLink href="/station" event="bin_link_click" params={{ location: "lp_footer" }} className="text-[#5A5D73] underline underline-offset-2">ラーニングステーション（学習便・無料の自習室）</TrackedLink>
+          <TrackedLink href="/station" event="bin_link_click" params={{ location: "lp_footer" }} className="text-[#5A5D73] underline underline-offset-2">アオハルステーション（ラーニングトレイン・無料の自習室）</TrackedLink>
           <Link href="/legal/tokushoho" className="text-[#5A5D73] underline underline-offset-2">特定商取引法に基づく表記</Link>
         </span>
       </footer>

@@ -4,7 +4,7 @@ import { BIN } from "@/lib/station/gakushubin";
 
 // /station/gakushubin/terms：学習便（試験運用）のモニター参加規約。
 export const metadata: Metadata = {
-  title: "アオハル 学習便 試験運用モニター参加規約",
+  title: "アオハル ラーニングトレイン 試験運用モニター参加規約",
   robots: { index: false, follow: false },
 };
 
@@ -58,7 +58,7 @@ const articles: { title: string; body?: string; items?: string[] }[] = [
 
 export default function Page() {
   return (
-    <BinDoc title="試験運用モニター参加規約" lead={`株式会社ブルースプリング（以下「当社」）が提供する「${BIN.name}」試験運用（以下「本サービス」）への参加条件を定めます。`}>
+    <BinDoc title="試験運用モニター参加規約" lead={`株式会社ブルースプリング（以下「当社」）が提供する「${BIN.name}」（旧称：${BIN.formerName}）試験運用（以下「本サービス」）への参加条件を定めます。`}>
       {articles.map((a) => (
         <BinSection key={a.title} title={a.title}>
           {a.body ? <p>{a.body}</p> : null}

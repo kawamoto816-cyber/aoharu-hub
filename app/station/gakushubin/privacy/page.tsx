@@ -4,7 +4,7 @@ import { BIN } from "@/lib/station/gakushubin";
 
 // /station/gakushubin/privacy：学習便（試験運用）で取得する個人情報の取扱い。
 export const metadata: Metadata = {
-  title: "アオハル 学習便 試験運用 プライバシーポリシー",
+  title: "アオハル ラーニングトレイン 試験運用 プライバシーポリシー",
   robots: { index: false, follow: false },
 };
 
@@ -16,7 +16,7 @@ const collected: { label: string; value: string }[] = [
 
 export default function Page() {
   return (
-    <BinDoc title="試験運用 プライバシーポリシー" lead={`株式会社ブルースプリング（以下「当社」）は、「${BIN.name}」試験運用で取得する個人情報を次のとおり取り扱います。`}>
+    <BinDoc title="試験運用 プライバシーポリシー" lead={`株式会社ブルースプリング（以下「当社」）は、「${BIN.name}」（旧称：${BIN.formerName}）試験運用で取得する個人情報を次のとおり取り扱います。`}>
       <BinSection title="1. 取得する情報">
         <dl className="divide-y divide-slate-200 border-y border-slate-200">
           {collected.map((r) => (

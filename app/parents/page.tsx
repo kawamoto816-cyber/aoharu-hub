@@ -113,7 +113,7 @@ function BinForParents() {
           「{BIN.name}」は、決まった時刻にオンラインの自習室に集まり、見守り役のもとで90分学ぶサービスです。乗ったかどうか、何問解いたかを、その日のうちに保護者の方へお届けします。{BIN.period}の試験運用で、参加費は{BIN.priceJpy.toLocaleString("ja-JP")}円（税込）。{BIN.refundBy}までのお申し出で全額を返金します。
         </p>
         <TrackedLink href="/station" event="bin_link_click" params={{ location: "parents" }} className="mt-4 inline-block text-sm font-bold text-indigo-600 underline underline-offset-2">
-          学習便のくわしい内容を見る →
+          ラーニングトレインのくわしい内容を見る →
         </TrackedLink>
       </div>
     </section>

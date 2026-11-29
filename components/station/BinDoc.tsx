@@ -5,7 +5,7 @@ import Link from "next/link";
 export function BinDoc({ title, lead, children }: { title: string; lead?: ReactNode; children: ReactNode }) {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 text-slate-800">
-      <p className="text-xs font-bold tracking-wide text-indigo-600">アオハル 学習便（試験運用）</p>
+      <p className="text-xs font-bold tracking-wide text-indigo-600">アオハル ラーニングトレイン（試験運用・旧称：学習便）</p>
       <h1 className="mt-2 text-2xl font-bold leading-snug text-slate-900">{title}</h1>
       {lead ? <div className="mt-3 text-sm leading-relaxed text-slate-600">{lead}</div> : null}
       <div className="mt-8 space-y-8 text-sm leading-relaxed">{children}</div>

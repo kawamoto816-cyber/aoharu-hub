@@ -626,15 +626,15 @@ function NextBin({ now }: { now: number }) {
   const bin = current ?? next;
   if (!bin) return null;
   return (
-    <section aria-label="次の学習便" className="mt-4 rounded-[14px] bg-[#15172B] p-4 text-white">
+    <section aria-label="次のラーニングトレイン" className="mt-4 rounded-[14px] bg-[#15172B] p-4 text-white">
       <p className="m-0 text-[12px] font-black text-[#FFE45C]">ひとりだと続かない人へ</p>
       <p className="m-0 text-[17px] font-black">
-        {current ? "いま、学習便が走っています" : `次の学習便：${mdwLabel(bin.date)} ${bin.name} ${jstHm(bin.startMs)}発`}
+        {current ? "いま、ラートレが走っています" : `次のラートレ：${mdwLabel(bin.date)} ${bin.name} ${jstHm(bin.startMs)}発`}
       </p>
       <p className="m-0 mt-1 text-[13px] leading-relaxed text-white/75">
         時刻を決めて集まり、見守り役のもとで90分。出席と学習量は、その日のうちに保護者の方へ届きます。お申し込みは保護者の方からです。
         <TrackedLink href="/station" event="bin_link_click" params={{ location: "room" }} className="ml-1 font-black text-[#FFE45C]">
-          学習便のご案内 →
+          ラーニングトレインのご案内 →
         </TrackedLink>
       </p>
     </section>
