@@ -3,11 +3,16 @@ import Link from "next/link";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import {
   PassportDays,
+  PassportSubjects,
   PassportTotals,
 } from "@/components/station/PassportView";
 import { StationShell } from "@/components/station/StationShell";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
-import { loadPassport, periodOf } from "@/lib/station/passport";
+import {
+  loadPassport,
+  PASSPORT_SPANS,
+  periodOfDays,
+} from "@/lib/station/passport";
 import { getStationShare } from "@/lib/station/share-store";
 import { createStaffLinkAction, regenerateStaffLinkAction } from "./actions";
 
@@ -29,7 +34,12 @@ const secondary =
   "inline-flex min-h-[48px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-5 text-[15px] font-black text-[#15172B] no-underline";
 const BASE = "https://app.bluespring.co.jp";
 
-export default async function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ days?: string }>;
+}) {
+  const sp = await searchParams;
   const userId = await getCurrentUserId();
   if (!userId) {
     return (
@@ -58,7 +68,7 @@ export default async function Page() {
     );
   }
 
-  const { from, to } = periodOf(undefined, undefined);
+  const { days, from, to } = periodOfDays(sp.days);
   const [p, share] = await Promise.all([
     loadPassport(userId, from, to),
     getStationShare(userId),
@@ -72,9 +82,24 @@ export default async function Page() {
         アオハルパスポート
       </h1>
       <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">
-        {name}の、この28日間の記録です
+        {name}の、この{days}日間の記録です
         {p.member?.grade ? `（${p.member.grade}）` : ""}。
       </p>
+
+      <nav aria-label="期間" className="mt-3 flex flex-wrap gap-1.5">
+        {PASSPORT_SPANS.map((n) => (
+          <Link
+            key={n}
+            href={
+              n === 28 ? "/station/passport" : `/station/passport?days=${n}`
+            }
+            aria-current={n === days ? "true" : undefined}
+            className={`rounded-full border-[1.5px] border-[#15172B] px-3 py-1.5 text-[13px] font-black no-underline ${n === days ? "bg-[#15172B] text-white" : "bg-white text-[#15172B]"}`}
+          >
+            {n}日
+          </Link>
+        ))}
+      </nav>
 
       {!p.ready ? (
         <p className={`${card} mt-4 text-[14px] leading-relaxed`}>
@@ -96,6 +121,17 @@ export default async function Page() {
               ラーニングトレインに乗車する
             </Link>
           </div>
+
+          {p.subjects.length ? (
+            <>
+              <h2 className="m-0 mt-8 text-[20px] font-black">
+                教科ごとのまとめ
+              </h2>
+              <div className="mt-3">
+                <PassportSubjects p={p} />
+              </div>
+            </>
+          ) : null}
 
           <h2 className="m-0 mt-8 text-[20px] font-black">日ごとの記録</h2>
           <div className="mt-3">

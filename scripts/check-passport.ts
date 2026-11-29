@@ -7,6 +7,7 @@ import {
   PASSPORT_DEFAULT_DAYS,
   PASSPORT_MAX_DAYS,
   periodOf,
+  periodOfDays,
 } from "../lib/station/passport";
 
 let n = 0;
@@ -62,6 +63,23 @@ check("期間：逆さま・形がおかしい・先の日付は、既定にも�
     to: "2026-11-29",
   });
   assert.equal(periodOf(undefined, "2027-01-01", NOW).to, "2026-11-29");
+});
+
+check("期間：7日・28日・92日をえらべる（両端を含む）", () => {
+  assert.deepEqual(periodOfDays("7", NOW), {
+    days: 7,
+    from: "2026-11-23",
+    to: "2026-11-29",
+  });
+  assert.deepEqual(periodOfDays("92", NOW), {
+    days: 92,
+    from: "2026-08-30",
+    to: "2026-11-29",
+  });
+});
+check("期間：えらべない日数・形のおかしい値は28日", () => {
+  for (const v of [undefined, "", "30", "-7", "abc", "7; drop"])
+    assert.equal(periodOfDays(v, NOW).days, 28);
 });
 
 const input = {

@@ -151,6 +151,22 @@ export function periodOf(
   };
 }
 
+/** 画面でえらべる期間（日） */
+export const PASSPORT_SPANS = [7, 28, PASSPORT_MAX_DAYS] as const;
+
+/** 「きょうまでの何日ぶんか」から期間を決める。えらべる日数でなければ28日 */
+export function periodOfDays(
+  days: string | undefined,
+  nowMs = Date.now(),
+): { days: number; from: string; to: string } {
+  const n = Number(days);
+  const span = (PASSPORT_SPANS as readonly number[]).includes(n)
+    ? n
+    : PASSPORT_DEFAULT_DAYS;
+  const to = jstDate(nowMs);
+  return { days: span, from: addDays(to, -(span - 1)), to };
+}
+
 /** 3種類の記録を、日ごとにまとめる（純粋な関数） */
 export function buildPassport(
   input: { logs: LogIn[]; rides: RideIn[]; cycles: CycleIn[] },

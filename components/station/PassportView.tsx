@@ -117,4 +117,27 @@ export function PassportDays({
   );
 }
 
+/** 教科ごとのまとめ（解いた数の多い順） */
+export function PassportSubjects({ p }: { p: Passport }) {
+  if (!p.subjects.length) return null;
+  return (
+    <ul className="m-0 grid list-none gap-2.5 p-0 sm:grid-cols-2">
+      {p.subjects.map((s) => (
+        <li key={s.subject} className={card}>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <h3 className="m-0 text-[16px] font-black">{s.subject}</h3>
+            <span className="whitespace-nowrap text-[13px] text-[#3A3D55]">
+              {s.days}日・{s.solved}問中 {s.correct}問正解
+              {s.moshi ? `・単元模試${s.moshi}回` : ""}
+            </span>
+          </div>
+          <p className="m-0 mt-1 text-[13.5px] leading-relaxed text-[#3A3D55]">
+            {s.units.join("、")}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export { hm as passportHm };
