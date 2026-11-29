@@ -3,23 +3,23 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import {
-  ensureShareToken,
-  regenerateShareToken,
-} from "@/lib/parent-share/store";
+  ensureStationShare,
+  regenerateStationShare,
+} from "@/lib/station/share-store";
 
 // アオハルパスポートの「見守る大人に見せるリンク」を作る・作り直す。
-// リンクの鍵は、マイページの「保護者と共有」と同じもの（lib/parent-share）。作り直すと、前のリンクはどちらも開けなくなる。
+// 鍵は station_shares（lib/station/share-store）。マイページの「保護者と共有」（受験書類の進み具合）とは別の鍵。
 
 export async function createStaffLinkAction() {
   const userId = await getCurrentUserId();
   if (!userId) return;
-  await ensureShareToken(userId);
+  await ensureStationShare(userId);
   revalidatePath("/station/passport");
 }
 
 export async function regenerateStaffLinkAction() {
   const userId = await getCurrentUserId();
   if (!userId) return;
-  await regenerateShareToken(userId);
+  await regenerateStationShare(userId);
   revalidatePath("/station/passport");
 }

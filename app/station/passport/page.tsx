@@ -7,8 +7,8 @@ import {
 } from "@/components/station/PassportView";
 import { StationShell } from "@/components/station/StationShell";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
-import { getShareToken } from "@/lib/parent-share/store";
 import { loadPassport, periodOf } from "@/lib/station/passport";
+import { getStationShare } from "@/lib/station/share-store";
 import { createStaffLinkAction, regenerateStaffLinkAction } from "./actions";
 
 // /station/passport：アオハルパスポート。本人の学びの記録（学習ログ・ラーニングトレインの乗車・アオハルームの集中）を1ページで見る。
@@ -59,10 +59,11 @@ export default async function Page() {
   }
 
   const { from, to } = periodOf(undefined, undefined);
-  const [p, token] = await Promise.all([
+  const [p, share] = await Promise.all([
     loadPassport(userId, from, to),
-    getShareToken(userId),
+    getStationShare(userId),
   ]);
+  const token = share.token;
   const name = p.member?.nick ? `${p.member.nick} さん` : "あなた";
 
   return (
@@ -120,7 +121,11 @@ export default async function Page() {
           <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
             保護者の方や先生が、ログインなしで数字だけを見られるリンクです。あなたが書いた文（今日やること）は出ません。リンクを知っている人はだれでも開けるので、見せたい人にだけ送ってください。
           </p>
-          {token ? (
+          {!share.ready ? (
+            <p className="m-0 mt-3 rounded-[10px] bg-[#F3F0E6] px-3 py-2 text-[13.5px] font-black">
+              共有リンクは準備中です。もうしばらくお待ちください。
+            </p>
+          ) : token ? (
             <>
               <p className="m-0 mt-3 break-all rounded-[10px] bg-[#F3F0E6] px-3 py-2 font-mono text-[13px]">{`${BASE}/station/staff/view/${token}`}</p>
               <form action={regenerateStaffLinkAction}>
@@ -132,7 +137,7 @@ export default async function Page() {
                 </button>
               </form>
               <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#4A4D63]">
-                マイページの「保護者と共有」と同じ鍵を使っています。作り直すと、そちらのリンクも新しくなります。
+                このリンクで見られるのは、この学習の記録だけです。
               </p>
             </>
           ) : (

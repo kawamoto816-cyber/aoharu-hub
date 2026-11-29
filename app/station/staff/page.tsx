@@ -5,13 +5,14 @@ import { TrackedLink } from "@/components/TrackedLink";
 
 // /station/staff：職員室。見守る大人（保護者・塾や学校やフリースクールの先生）の窓口を1つにまとめたページ（2026-11-29 代表の指示・第3段）。
 // 大人用のアカウントや名簿はまだ作らない。子ども本人がアオハルパスポートで作る共有リンク（数字だけ）と、学校に出す記録（印刷）を使う。
-// 文部科学省の通知は、名前とリンクだけを示す（要件の説明は学校が行うもの。ここでは書かない）。
+// 文部科学省の通知（元文科初第698号・別記2）の要件は、2026-11-29 に本文を読んで短くまとめた。対面指導はこのサービスに無いので、「記録を出せば出席扱いになる」と読める書き方はしない。
 export const metadata: Metadata = {
   title: "職員室（保護者・先生のかたへ）｜アオハルステーション",
   description:
     "お子さま・生徒の学習の記録を、保護者の方や先生が見るための窓口です。数字だけを見られる共有リンクと、学校に提出できる学習の記録の作り方をまとめています。",
-  // 検索にはまだ出さない（代表の公開OKが出たら index にして、サイトマップに足す）
-  robots: { index: false, follow: false },
+  // 検索に出す（2026-11-29 代表の公開OK）
+  alternates: { canonical: "https://app.bluespring.co.jp/station/staff" },
+  robots: { index: true, follow: true },
 };
 
 const card =
@@ -103,17 +104,42 @@ export default function Page() {
             学校に出す記録をつくる（お子さまのアカウントで）
           </Link>
         </div>
-        <p className="m-0 mt-2 text-[13px] leading-relaxed text-[#4A4D63]">
-          参考：文部科学省「不登校児童生徒への支援の在り方について（通知）」（令和元年10月25日）。
-          <a
-            href="https://www.mext.go.jp/a_menu/shotou/seitoshidou/1422155.htm"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-1 font-black text-[#1533B8]"
-          >
-            文部科学省のページ
-          </a>
-        </p>
+        <div className={`${card} mt-4`}>
+          <h3 className="m-0 text-[16px] font-black">出席の扱いについて</h3>
+          <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
+            家庭でオンラインの教材などを使って学んだ場合に、指導要録上「出席扱い」とできるかどうかは、文部科学省の通知にもとづいて、在籍する学校の校長先生が判断します。通知には、次のような要件が挙げられています。
+          </p>
+          <ul className="m-0 mt-2 list-disc pl-5 text-[14px] leading-relaxed text-[#3A3D55]">
+            <li>保護者と学校のあいだに、十分な連携・協力の関係があること</li>
+            <li>訪問などによる対面での指導が、定期的に続けて行われること</li>
+            <li>理解の程度に合わせた、計画的な学習のプログラムであること</li>
+            <li>
+              校長先生が、対面での指導や学習の状況を十分に把握していること
+            </li>
+          </ul>
+          <p className="m-0 mt-2 text-[13.5px] leading-relaxed text-[#3A3D55]">
+            アオハルステーションが用意できるのは、このうち「学習の状況」を伝えるための記録です。対面での指導は行っていません。記録を出せば出席扱いになる、というものではありません。要件の全文は、文部科学省のページでお確かめください。
+          </p>
+          <p className="m-0 mt-2 text-[13px] leading-relaxed text-[#4A4D63]">
+            文部科学省「不登校児童生徒への支援の在り方について（通知）」（令和元年10月25日・元文科初第698号）
+            <a
+              href="https://www.mext.go.jp/a_menu/shotou/seitoshidou/1422155.htm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-1 font-black text-[#1533B8]"
+            >
+              通知の本文
+            </a>
+            <a
+              href="https://www.mext.go.jp/a_menu/shotou/seitoshidou/1422155_00005.htm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 font-black text-[#1533B8]"
+            >
+              別記2（自宅での ICT 等を活用した学習）
+            </a>
+          </p>
+        </div>
       </section>
 
       <section className="mt-10 grid gap-3 sm:grid-cols-2">

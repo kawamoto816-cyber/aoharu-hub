@@ -4,10 +4,10 @@ import {
   PassportDays,
   PassportTotals,
 } from "@/components/station/PassportView";
-import { resolveShareToken } from "@/lib/parent-share/store";
+import { resolveStationShare } from "@/lib/station/share-store";
 import { loadPassport, periodOf } from "@/lib/station/passport";
 
-// /station/staff/view/[token]：見守る大人（保護者・先生）が、ログインなしで見る学習の記録。URL のトークンだけが鍵（lib/parent-share と同じ鍵）。
+// /station/staff/view/[token]：見守る大人（保護者・先生）が、ログインなしで見る学習の記録。URL のトークンだけが鍵（station_shares。受験書類の「保護者と共有」とは別の鍵）。
 // 出すのはニックネーム・学年・数字・単元名だけ。本人が書いた文（今日やること・ふり返り）は出さない。
 export const metadata: Metadata = {
   title: "学習の記録｜アオハルステーション 職員室",
@@ -22,7 +22,7 @@ export default async function Page({
   params: Promise<{ token: string }>;
 }) {
   const { token } = await params;
-  const userId = await resolveShareToken(token);
+  const userId = await resolveStationShare(token);
   if (!userId) {
     return (
       <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-20 text-center text-[#15172B]">

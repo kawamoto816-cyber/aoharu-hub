@@ -70,6 +70,18 @@ export interface PassTotal {
   roomMin: number;
 }
 
+export interface PassSubject {
+  /** 教科（例：中学校 数学）。地図に無い単元は「そのほか」 */
+  subject: string;
+  /** 学んだ単元の名前（解いた数の多い順） */
+  units: string[];
+  solved: number;
+  correct: number;
+  moshi: number;
+  /** 学習した日数 */
+  days: number;
+}
+
 export interface Passport {
   ready: boolean;
   member: { nick: string; grade: string } | null;
@@ -78,6 +90,8 @@ export interface Passport {
   /** 記録のある日だけ。新しい日が先 */
   days: PassDay[];
   total: PassTotal;
+  /** 教科ごとのまとめ（解いた数の多い順） */
+  subjects: PassSubject[];
 }
 
 export interface LogIn {
@@ -142,7 +156,7 @@ export function buildPassport(
   input: { logs: LogIn[]; rides: RideIn[]; cycles: CycleIn[] },
   from: string,
   to: string,
-): { days: PassDay[]; total: PassTotal } {
+): { days: PassDay[]; total: PassTotal; subjects: PassSubject[] } {
   const days = new Map<
     string,
     PassDay & { byUnit: Map<string, PassUnit>; roomSec: number }
@@ -241,7 +255,48 @@ export function buildPassport(
     total.roomMin += d.roomMin;
   }
   total.units = unitIds.size;
-  return { days: out, total };
+
+  const bySubject = new Map<
+    string,
+    {
+      units: Map<string, number>;
+      solved: number;
+      correct: number;
+      moshi: number;
+      days: Set<string>;
+    }
+  >();
+  for (const d of out) {
+    for (const u of d.units) {
+      const key = u.subject || "そのほか";
+      const sub = bySubject.get(key) ?? {
+        units: new Map<string, number>(),
+        solved: 0,
+        correct: 0,
+        moshi: 0,
+        days: new Set<string>(),
+      };
+      sub.units.set(u.name, (sub.units.get(u.name) ?? 0) + u.solved);
+      sub.solved += u.solved;
+      sub.correct += u.correct;
+      sub.moshi += u.moshi;
+      sub.days.add(d.date);
+      bySubject.set(key, sub);
+    }
+  }
+  const subjects: PassSubject[] = [...bySubject.entries()]
+    .map(([subject, v]) => ({
+      subject,
+      units: [...v.units.entries()].sort((a, b) => b[1] - a[1]).map(([n]) => n),
+      solved: v.solved,
+      correct: v.correct,
+      moshi: v.moshi,
+      days: v.days.size,
+    }))
+    .sort(
+      (a, b) => b.solved - a.solved || a.subject.localeCompare(b.subject, "ja"),
+    );
+  return { days: out, total, subjects };
 }
 
 const EMPTY_TOTAL: PassTotal = {
@@ -268,6 +323,7 @@ export async function loadPassport(
     to,
     days: [],
     total: EMPTY_TOTAL,
+    subjects: [],
   };
   try {
     const db = getSupabaseAdmin();
