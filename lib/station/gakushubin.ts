@@ -21,8 +21,8 @@ export const BIN = {
   firstBookBy: "2027年1月10日(日)",
   /** 班をお知らせする日 */
   teamNoticeOn: "2027年1月11日(月)",
-  /** LINE公式アカウントの表示名は LINE 側の設定なので、前の名前のまま */
-  line: "アオハル 学習便（@724myiue）",
+  /** LINE公式アカウントの表示名（2026-11-29 に LINE 側も改名した。次に変えられるのは 12/6 以降） */
+  line: "アオハル ラーニングトレイン（@724myiue）",
   /** 申込フォーム（Googleフォーム。公開すると開ける） */
   applyUrl: "https://docs.google.com/forms/d/1jZYNI17Kb4w1y1Q9EGjEvdG8VhIge2GX5VkzWeebaUY/viewform",
   mail: "pr@bluespring.co.jp",

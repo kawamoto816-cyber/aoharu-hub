@@ -4,12 +4,12 @@ import { StationShell } from "@/components/station/StationShell";
 import { TrackedLink } from "@/components/TrackedLink";
 import { BIN, BIN_TIMETABLE } from "@/lib/station/gakushubin";
 
-// /station：アオハルステーション（正式名：アオハル ラーニングステーション）の入口。2026-11-29 に組み直した（代表の判断）。
+// /station：アオハルステーションの入口。2026-11-29 に組み直した（代表の判断）。
 //   ・まず駅ぜんたいを見せ、のりば案内（ラーニングトレイン・アオハルーム・アオハルパスポート・職員室）から行き先をえらぶ
 //   ・売るものは「アオハル ラーニングトレイン（通称ラートレ。旧称：学習便）」1つ。保護者のLINEに届く報告の見本はのりば1に置く
 //   ・無料の自習室「アオハルーム」は、ちがい（時刻の約束・見守り役・保護者への報告）が分かる表といっしょにのりば2へ
-//   ・アオハルパスポート（記録を1か所にまとめるページ）と「学校に出せる学習の記録」はまだ無いので「準備中」と書く。
-//     「出席認定」「出席になる」とは書かない（出席の扱いは在籍校の校長の判断）
+//   ・アオハルパスポート（/station/passport）と「学校に出せる学習の記録」（/station/passport/record）、職員室（/station/staff）へつなぐ。
+//     「ラーニングパスポート」は他社の登録商標（第6648496号）なので使わない。「出席認定」「出席になる」とは書かない（出席の扱いは在籍校の校長の判断）
 //   ・準備中の試作（サークル・教壇・掲示板・格付け・コイン・自分の棚）は /station/lab（実験室）。ナビからは外し、いちばん下に置く
 // 文言を直すときは、保護者向けご案内（/station/gakushubin）と食いちがわないようにする。
 
@@ -55,15 +55,15 @@ const FAQS: [string, string][] = [
 const PLATFORMS: { href: string; tag: string; name: string; text: string; hot?: boolean }[] = [
   { href: "#train", tag: "のりば1", name: "ラーニングトレイン", text: `見守りつきの90分。保護者にLINEで報告。4週間 ${yen(BIN.priceJpy)}`, hot: true },
   { href: "#room", tag: "のりば2", name: "アオハルーム", text: "無料の自習室。25分の集中をくり返す" },
-  { href: "#passport", tag: "手もと（準備中）", name: "アオハルパスポート", text: "学んだ記録を1か所に。学校に出せる記録も" },
+  { href: "#passport", tag: "手もと（無料）", name: "アオハルパスポート", text: "学んだ記録を1か所に。学校に出せる記録も" },
   { href: "#staff", tag: "窓口", name: "職員室", text: "保護者・先生のかたはこちら" },
 ];
 
 const PASSPORT: [string, string, string][] = [
-  ["セルフ学習ログ", "アオハルラーンで学んだ単元と問題数が、日ごとにならびます。", "準備中"],
-  ["乗車の記録", "ラーニングトレインに乗った日・宣言・解いた数。参加している人にだけ出ます。", "準備中"],
-  ["アオハルームの記録", "無料の自習室で集中した時間と学びポイント。", "準備中"],
-  ["学校に出せる学習の記録", "学校に通いづらい時期や、フリースクールで学んでいるときに、家庭やオンラインで学んだ記録を、保護者の方が学校へ提出できる形にまとめます。出席の扱いは、在籍する学校の校長先生が判断します。", "準備中"],
+  ["セルフ学習ログ", "アオハルラーンで学んだ単元と、解いた数・正解の数が、日ごとにならびます。", "無料"],
+  ["乗車の記録", "ラーニングトレインに乗った日と時刻、宣言したこと。参加している人にだけ出ます。", "参加者"],
+  ["アオハルームの記録", "無料の自習室で集中した時間が、日ごとに残ります。", "無料"],
+  ["学校に出せる学習の記録", "学校に通いづらい時期や、フリースクールで学んでいるときに、家庭やオンラインで学んだ記録を、学校へ提出できる1枚の書類にします。出席の扱いは、在籍する学校の校長先生が判断します。", "無料"],
 ];
 
 const card = "rounded-[16px] border-[1.5px] border-[#15172B] bg-white p-4 sm:p-5";
@@ -234,12 +234,12 @@ export default function Page() {
         </div>
       </section>
 
-      {/* アオハルパスポート（準備中） */}
+      {/* アオハルパスポート */}
       <section id="passport" className="mt-12 scroll-mt-20">
-        <p className="m-0 text-[13px] font-black text-[#1533B8]">手もと　アオハルパスポート（アオハル ラーニングパスポート）</p>
-        <h2 className="m-0 mt-1 text-[22px] font-black leading-snug">学んだ記録を、1か所に。いま準備中です</h2>
+        <p className="m-0 text-[13px] font-black text-[#1533B8]">手もと　アオハルパスポート</p>
+        <h2 className="m-0 mt-1 text-[22px] font-black leading-snug">学んだ記録を、1か所に</h2>
         <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">
-          アプリの中の、あなたの記録のページです（機械のタブレットや冊子を配るものではありません）。どの駅で乗って、どこまで進んだか。旅の記録が残るように、学びの記録を残します。
+          アプリの中の、あなたの記録のページです（機械のタブレットや冊子を配るものではありません）。どの駅で乗って、どこまで進んだか。旅の記録が残るように、学びの記録を残します。無料の登録で使えます。
         </p>
         <ul className="m-0 mt-4 grid list-none gap-3 p-0 sm:grid-cols-2">
           {PASSPORT.map(([name, text, state]) => (
@@ -250,6 +250,10 @@ export default function Page() {
             </li>
           ))}
         </ul>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link href="/station/passport" className={primary}>アオハルパスポートをひらく</Link>
+          <Link href="/station/staff" className={secondary}>学校に出す記録の作り方（保護者の方）</Link>
+        </div>
       </section>
 
       {/* 職員室：保護者・先生の窓口 */}
@@ -257,7 +261,7 @@ export default function Page() {
         <p className="m-0 text-[13px] font-black text-[#1533B8]">窓口　職員室</p>
         <h2 className="m-0 mt-1 text-[22px] font-black leading-snug">見守る大人のかたへ（保護者・先生）</h2>
         <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">
-          保護者の方も、塾・学校・フリースクールの先生も、窓口はここ1つです。見られるのは、保護者の方はご自分のお子さま、先生は担当の生徒の記録だけです。
+          保護者の方も、塾・学校・フリースクールの先生も、窓口はここ1つです。お子さま・生徒の記録は、本人が見せると決めた相手だけが見られます。
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className={card}>
@@ -267,10 +271,11 @@ export default function Page() {
           </div>
           <div className={card}>
             <h3 className="m-0 text-[16px] font-black">塾・学校・フリースクールの先生</h3>
-            <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">生徒の学習が一覧で見える、先生用ダッシュボードのご案内です。駅の記録とつなぐ部分は準備中です。</p>
+            <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">何人もの生徒の学習を一覧で見たいときは、先生用ダッシュボードつきの教室向けプランがあります。</p>
             <Link href="/juku" className={`${secondary} mt-3`}>塾・教室向けのご案内</Link>
           </div>
         </div>
+        <Link href="/station/staff" className={`${primary} mt-4`}>職員室へ：記録の見かたと、学校に出す記録</Link>
       </section>
 
       {/* 約束しないこと・安全 */}

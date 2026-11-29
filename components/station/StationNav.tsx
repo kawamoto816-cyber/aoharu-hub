@@ -12,6 +12,8 @@ const ROOMS: { href: string; label: string; hot?: boolean }[] = [
   { href: "/station", label: "駅の入口" },
   { href: "/station/gakushubin", label: "ラーニングトレイン（モニター募集中）", hot: true },
   { href: "/station/room", label: "アオハルーム（無料）" },
+  { href: "/station/passport", label: "パスポート" },
+  { href: "/station/staff", label: "職員室" },
   { href: "/station/course", label: "直前コース" },
   { href: "/station/guide", label: "使い方" },
 ];

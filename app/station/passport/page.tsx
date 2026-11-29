@@ -1,0 +1,152 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SmartSignUpButton } from "@/components/SmartSignUpButton";
+import {
+  PassportDays,
+  PassportTotals,
+} from "@/components/station/PassportView";
+import { StationShell } from "@/components/station/StationShell";
+import { getCurrentUserId } from "@/lib/aoharu-entitlements";
+import { getShareToken } from "@/lib/parent-share/store";
+import { loadPassport, periodOf } from "@/lib/station/passport";
+import { createStaffLinkAction, regenerateStaffLinkAction } from "./actions";
+
+// /station/passport：アオハルパスポート。本人の学びの記録（学習ログ・ラーニングトレインの乗車・アオハルームの集中）を1ページで見る。
+// いまある記録を読んで並べるだけで、新しい保存はしない（lib/station/passport.ts）。ログインした本人にだけ出る。
+export const metadata: Metadata = {
+  title: "アオハルパスポート｜アオハルステーション",
+  description:
+    "アオハルラーンで学んだ単元、ラーニングトレインの乗車、アオハルームで集中した時間を、1ページで見られる記録のページです。",
+  robots: { index: false, follow: false },
+};
+export const dynamic = "force-dynamic";
+
+const card =
+  "rounded-[16px] border-[1.5px] border-[#15172B] bg-white p-4 sm:p-5";
+const primary =
+  "inline-flex min-h-[48px] items-center justify-center rounded-[14px] bg-[#1533B8] px-5 text-[15px] font-black text-white no-underline shadow-[0_4px_0_#0B1F7A]";
+const secondary =
+  "inline-flex min-h-[48px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-5 text-[15px] font-black text-[#15172B] no-underline";
+const BASE = "https://app.bluespring.co.jp";
+
+export default async function Page() {
+  const userId = await getCurrentUserId();
+  if (!userId) {
+    return (
+      <StationShell here="アオハルパスポート" notice={<></>}>
+        <h1 className="m-0 text-[28px] font-black leading-snug">
+          アオハルパスポート
+        </h1>
+        <p className="m-0 mt-2 max-w-[40em] text-[15px] leading-relaxed text-[#3A3D55]">
+          アプリの中の、あなたの記録のページです。アオハルラーンで学んだ単元、ラーニングトレインに乗った日、アオハルームで集中した時間が、日ごとに残ります。無料で使えます。
+        </p>
+        <div className={`${card} mt-5`}>
+          <p className="m-0 text-[15px] font-black">
+            記録を残すには、無料の登録が必要です。
+          </p>
+          <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
+            登録した日から、解いた問題の数が記録されます。登録より前の分は入りません。
+          </p>
+          <SmartSignUpButton
+            redirectUrl="/station/passport"
+            className={`${primary} mt-3`}
+          >
+            ログイン／無料で登録する
+          </SmartSignUpButton>
+        </div>
+      </StationShell>
+    );
+  }
+
+  const { from, to } = periodOf(undefined, undefined);
+  const [p, token] = await Promise.all([
+    loadPassport(userId, from, to),
+    getShareToken(userId),
+  ]);
+  const name = p.member?.nick ? `${p.member.nick} さん` : "あなた";
+
+  return (
+    <StationShell here="アオハルパスポート" notice={<></>}>
+      <h1 className="m-0 text-[28px] font-black leading-snug">
+        アオハルパスポート
+      </h1>
+      <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#4A4D63]">
+        {name}の、この28日間の記録です
+        {p.member?.grade ? `（${p.member.grade}）` : ""}。
+      </p>
+
+      {!p.ready ? (
+        <p className={`${card} mt-4 text-[14px] leading-relaxed`}>
+          いま、記録を読みこめません。少し時間をおいて、もう一度開いてください。
+        </p>
+      ) : (
+        <>
+          <div className="mt-4">
+            <PassportTotals p={p} />
+          </div>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/learn" className={primary}>
+              アオハルラーンで学ぶ
+            </Link>
+            <Link href="/station/room" className={secondary}>
+              アオハルームに入る
+            </Link>
+            <Link href="/station/gakushubin/ride" className={secondary}>
+              ラーニングトレインに乗車する
+            </Link>
+          </div>
+
+          <h2 className="m-0 mt-8 text-[20px] font-black">日ごとの記録</h2>
+          <div className="mt-3">
+            <PassportDays p={p} showText />
+          </div>
+        </>
+      )}
+
+      <section className="mt-10 grid gap-3 sm:grid-cols-2">
+        <div className={card}>
+          <h2 className="m-0 text-[17px] font-black">学校に出す記録</h2>
+          <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
+            この記録を、学校へ提出できる1枚の書類にします。期間をえらんで、印刷するか
+            PDF
+            で保存してください。出席の扱いは、在籍する学校の校長先生が判断します。
+          </p>
+          <Link href="/station/passport/record" className={`${secondary} mt-3`}>
+            学校に出す記録をつくる
+          </Link>
+        </div>
+        <div className={card}>
+          <h2 className="m-0 text-[17px] font-black">見守る大人に見せる</h2>
+          <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
+            保護者の方や先生が、ログインなしで数字だけを見られるリンクです。あなたが書いた文（今日やること）は出ません。リンクを知っている人はだれでも開けるので、見せたい人にだけ送ってください。
+          </p>
+          {token ? (
+            <>
+              <p className="m-0 mt-3 break-all rounded-[10px] bg-[#F3F0E6] px-3 py-2 font-mono text-[13px]">{`${BASE}/station/staff/view/${token}`}</p>
+              <form action={regenerateStaffLinkAction}>
+                <button
+                  type="submit"
+                  className="mt-2 cursor-pointer border-0 bg-transparent p-0 text-[13px] font-black text-[#1533B8] underline"
+                >
+                  リンクを作り直す（前のリンクは開けなくなります）
+                </button>
+              </form>
+              <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#4A4D63]">
+                マイページの「保護者と共有」と同じ鍵を使っています。作り直すと、そちらのリンクも新しくなります。
+              </p>
+            </>
+          ) : (
+            <form action={createStaffLinkAction}>
+              <button
+                type="submit"
+                className={`${secondary} mt-3 cursor-pointer`}
+              >
+                リンクをつくる
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+    </StationShell>
+  );
+}
