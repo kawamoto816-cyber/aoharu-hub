@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { StationShell } from "@/components/station/StationShell";
 
-// /station/guide：ラーニングステーションの使い方ツアー。駅に入ってから先生になるまでを10のステップで見せ、
+// /station/guide：アオハルステーションの使い方ツアー。駅に入ってから先生になるまでを10のステップで見せ、
 // 各ステップの「やってみる」から、その場所へ直接とぶ。サークルと教壇は準備中（試作）。実際に動かす有料モニターは学習便だけ。
 
 type Room = "free" | "circle" | "stage" | "all";
@@ -25,13 +25,20 @@ const STEPS: { verb: string; title: string; body: string; room: Room; href: stri
   { verb: "ふり返る", title: "自分の棚と、ボーナス期", body: "シェア・授業・コインの記録が積み上がり、保護者への月のレポートと、総合型選抜の活動の記録になります。年2回のボーナス期の報酬・景品は、法律の確認が済んでから始めます。コインはお金で買えず、換金もできません。", room: "all", href: "/station/shelf", cta: "自分の棚へ" },
 ];
 
+const NOW: { href: string; name: string; tag: string; text: string }[] = [
+  { href: "/station/gakushubin", name: "ラーニングトレイン", tag: "有料・モニター募集中", text: "決まった時刻に集まり、見守り役のもとで90分学びます。お申し込みは保護者の方から。" },
+  { href: "/station/room", name: "アオハルーム", tag: "無料", text: "いつでも入れる自習室。25分の集中をくり返します。" },
+  { href: "/station/passport", name: "アオハルパスポート", tag: "無料", text: "学んだ単元・乗車・集中した時間が、日ごとに残る記録のページ。" },
+  { href: "/station/staff", name: "職員室", tag: "保護者・先生", text: "記録の見かたと、学校に出せる学習の記録の作り方。" },
+];
+
 export default function Page() {
   return (
     <StationShell here="使い方">
       <p className="m-0 text-xs font-black tracking-wider text-[#B42318]">使い方ツアー</p>
       <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">わからない人は教えてもらい、覚えた人は教える。</h1>
       <p className="m-0 mt-2 max-w-[760px] text-[14px] leading-relaxed text-[#3A3D55]">
-        ラーニングステーションは、ひとりで学ぶ「自習ホーム」、仲間と学びをシェアする「サークル」、自分が先生になる「教壇」がつながった学びの駅です。10のステップで、駅をひとまわりしてみましょう。
+        アオハルステーションは、ひとりで学ぶ「自習ホーム」、仲間と学びをシェアする「サークル」、自分が先生になる「教壇」がつながった学びの駅です。10のステップで、駅をひとまわりしてみましょう。
       </p>
 
       <p className="m-0 mt-2 max-w-[760px] rounded-[10px] bg-[#FFE45C] px-3 py-2 text-[13px] font-bold leading-relaxed">
@@ -39,6 +46,20 @@ export default function Page() {
         <Link href="/station/gakushubin" className="ml-1 font-black text-[#1533B8]">保護者の方へのご案内 →</Link>
         <span className="block font-normal">下のツアーのうち、サークルと教壇は準備中で、試作としてためせます（お金はかかりません）。</span>
       </p>
+
+      {/* いま使えるもの（2026-11-29 入口の組み直しに合わせた。下の10ステップは、準備中の試作をふくむ構想のツアー） */}
+      <section className="mt-4 rounded-[16px] border-[1.5px] border-[#15172B] bg-white p-4">
+        <h2 className="m-0 text-[16px] font-black">いま使えるもの</h2>
+        <ul className="m-0 mt-2 grid list-none gap-2 p-0 text-[13.5px] leading-relaxed sm:grid-cols-2">
+          {NOW.map((n) => (
+            <li key={n.href} className="rounded-[12px] bg-[#F3F0E6] px-3 py-2">
+              <Link href={n.href} className="font-black text-[#1533B8]">{n.name}</Link>
+              <span className="ml-1.5 rounded-full border border-[#15172B] px-1.5 text-[11px] font-black">{n.tag}</span>
+              <span className="block text-[#3A3D55]">{n.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div className="mt-4 rounded-[18px] bg-[#15172B] p-4 text-white">
         <p className="m-0 text-[12px] font-black tracking-[0.12em] text-[#FFE45C]">駅の中をまわる学び</p>

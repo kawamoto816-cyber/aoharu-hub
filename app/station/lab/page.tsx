@@ -25,7 +25,7 @@ export default function Page() {
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">準備中の試作をまとめた部屋</p>
       <h1 className="m-0 mt-1 text-[26px] font-black">実験室</h1>
       <p className="m-0 mt-1 max-w-[760px] text-[14px] leading-relaxed text-[#3A3D55]">
-        学ぶ → 集まる → シェアする → 教える。ラーニングステーションのもとの構想を、ためしに動かせる形で置いています。お金はかかりません。値段や始める時期は決まっていません。
+        学ぶ → 集まる → シェアする → 教える。アオハルステーションのもとの構想を、ためしに動かせる形で置いています。お金はかかりません。値段や始める時期は決まっていません。
       </p>
       <h2 className="m-0 mt-5 text-[17px] font-black">駅の地図（もとの構想）</h2>
       <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
