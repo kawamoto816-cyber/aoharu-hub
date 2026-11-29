@@ -115,6 +115,27 @@ function BinForParents() {
         <TrackedLink href="/station" event="bin_link_click" params={{ location: "parents" }} className="mt-4 inline-block text-sm font-bold text-indigo-600 underline underline-offset-2">
           ラーニングトレインのくわしい内容を見る →
         </TrackedLink>
+        {/* アオハルステーションの無料の部分（2026-11-29）。記録のページと、保護者・先生の窓口 */}
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h3 className="text-sm font-bold text-slate-900">学んだ記録が残る「アオハルパスポート」（無料）</h3>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600">
+              学んだ単元、解いた問題の数、自習室で集中した時間が、日ごとに残ります。お子さまが共有リンクを作ると、保護者の方はログインなしで数字だけを見られます。
+            </p>
+            <Link href="/station/passport" className="mt-2 inline-block text-sm font-bold text-indigo-600 underline underline-offset-2">
+              アオハルパスポートを見る →
+            </Link>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h3 className="text-sm font-bold text-slate-900">学校に出せる学習の記録</h3>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600">
+              学校に通いづらい時期などに、家庭で学んだ事実を1枚の書類にできます。出席の扱いを決めるものではありません。出席の扱いは、在籍する学校の校長先生が判断します。
+            </p>
+            <Link href="/station/staff" className="mt-2 inline-block text-sm font-bold text-indigo-600 underline underline-offset-2">
+              職員室（保護者・先生の窓口）へ →
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
