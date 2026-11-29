@@ -50,6 +50,33 @@ const SCHOOL: [string, string][] = [
   ],
 ];
 
+const FAQS: [string, string][] = [
+  [
+    "費用はかかりますか",
+    "かかりません。アオハルパスポート、共有リンク、学校に出す記録は、無料の登録で使えます。",
+  ],
+  [
+    "保護者や先生の登録は必要ですか",
+    "要りません。お子さま・生徒が作った共有リンクを開くだけで、ログインなしで見られます。",
+  ],
+  [
+    "共有リンクを止めたいときは",
+    "お子さま本人が、アオハルパスポートで「リンクを作り直す」を押します。前のリンクは、その場で開けなくなります。",
+  ],
+  [
+    "記録が出ていない日があります",
+    "記録が残るのは、登録したアカウントでログインして学んだ分です。登録より前の分や、ログインしないで学んだ分は入りません。",
+  ],
+  [
+    "どんな情報が保存されますか",
+    "ニックネーム、学年、学んだ単元、解いた数と正解の数、学習の時刻と時間です。本名と学校名は保存しません。学校に出す記録の氏名の欄は、印刷したあとに手で書きます。",
+  ],
+  [
+    "記録を出せば、出席扱いになりますか",
+    "なりません。出席の扱いは、在籍する学校の校長先生が、対面での指導の状況などもふまえて判断します。この記録は、そのときに学習の状況を伝える資料の1つです。",
+  ],
+];
+
 function Steps({ items }: { items: [string, string][] }) {
   return (
     <ol className="m-0 mt-3 grid list-none gap-2.5 p-0 sm:grid-cols-3">
@@ -169,6 +196,20 @@ export default function Page() {
             塾・教室向けのご案内
           </Link>
         </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="m-0 text-[20px] font-black">よくあるご質問</h2>
+        <dl className="m-0 mt-2">
+          {FAQS.map(([q, ans]) => (
+            <div key={q} className="border-b border-[#C9C6B8] py-3">
+              <dt className="text-[15px] font-black">Q. {q}</dt>
+              <dd className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
+                {ans}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className={`${card} mt-10`}>
