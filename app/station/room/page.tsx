@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   description: "登録するだけで使える、無料のオンライン自習室。25分の集中とふり返りをくり返し、ニックネームで並んで学びます。",
   alternates: { canonical: "https://app.bluespring.co.jp/station/room" },
   robots: { index: true, follow: true },
+  openGraph: {
+    title: "アオハルーム｜無料のオンライン自習室｜アオハルステーション",
+    description: "登録するだけで使える、無料のオンライン自習室。25分の集中とふり返りをくり返し、ニックネームで並んで学びます。",
+    url: "https://app.bluespring.co.jp/station/room",
+    images: [{ url: "/og-station.png", width: 1200, height: 630, alt: "アオハルステーション：行き先のない勉強は、もうおしまい。" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og-station.png"] },
 };
 
 export default function Page() {

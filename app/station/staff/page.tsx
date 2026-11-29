@@ -13,6 +13,21 @@ export const metadata: Metadata = {
   // 検索に出す（2026-11-29 代表の公開OK）
   alternates: { canonical: "https://app.bluespring.co.jp/station/staff" },
   robots: { index: true, follow: true },
+  openGraph: {
+    title: "職員室（保護者・先生のかたへ）｜アオハルステーション",
+    description:
+      "お子さま・生徒の学習の記録を、保護者の方や先生が見るための窓口です。数字だけを見られる共有リンクと、学校に提出できる学習の記録の作り方をまとめています。",
+    url: "https://app.bluespring.co.jp/station/staff",
+    images: [
+      {
+        url: "/og-station.png",
+        width: 1200,
+        height: 630,
+        alt: "アオハルステーション：行き先のない勉強は、もうおしまい。",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image", images: ["/og-station.png"] },
 };
 
 const card =

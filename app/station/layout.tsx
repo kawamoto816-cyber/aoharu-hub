@@ -11,11 +11,11 @@ export const metadata: Metadata = {
     "行き先のない勉強は、もうおしまい。学びは無料、学ぶ場と時間に会費がかかる学習の駅「アオハルステーション」。決まった時刻にオンライン自習室に集まる「アオハル ラーニングトレイン」（通称ラートレ・旧称 学習便。試験運用・モニター募集中）と、無料の自習室「アオハルーム」があります。",
   openGraph: {
     title: "アオハルステーション｜行き先のない勉強は、もうおしまい。",
-    description: "決まった時刻にオンラインの自習室に集まり、見守り役のもとで90分学ぶ「ラーニングトレイン」。出席と学習量を、その日のうちに保護者の方へお届けします。中学生・モニター募集中。",
+    description: "時刻表のある列車「ラーニングトレイン」、無料の自習室「アオハルーム」、学んだ記録が残る「アオハルパスポート」。行き先に合わせて、のりばをえらべる学習の駅です。",
     url: "https://app.bluespring.co.jp/station",
-    images: [{ url: "/og-learning-train.png", width: 1200, height: 630, alt: "アオハル ラーニングトレイン：「勉強しなさい」を、わたしたちが引き受けます。" }],
+    images: [{ url: "/og-station.png", width: 1200, height: 630, alt: "アオハルステーション：行き先のない勉強は、もうおしまい。" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og-learning-train.png"] },
+  twitter: { card: "summary_large_image", images: ["/og-station.png"] },
   robots: { index: false, follow: false },
 };
 
