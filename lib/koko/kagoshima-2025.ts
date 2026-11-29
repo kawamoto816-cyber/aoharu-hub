@@ -1,5 +1,15 @@
 import type { NijiExam } from "@/lib/niji/types";
-import { KANA4, ch, dai, kokoExam, paper, tx, wr, type KokoPref } from "./make";
+import {
+  KANA4,
+  ch,
+  chs,
+  dai,
+  kokoExam,
+  paper,
+  tx,
+  wr,
+  type KokoPref,
+} from "./make";
 
 // 鹿児島県公立高校 令和7年度 入学者選抜 学力検査（各教科90点）。
 // 問題文・図・資料は載せていない（鹿児島県ホームページの PDF「学力検査結果の概要」で開く）。設問の名前は内容の短い言いかえ。
@@ -22,6 +32,7 @@ const PREF: KokoPref = {
 };
 
 const M = "j-math-";
+const E = "j-en-";
 
 const SUGAKU = kokoExam(PREF, {
   key: "sugaku",
@@ -315,4 +326,197 @@ const SUGAKU = kokoExam(PREF, {
   ],
 });
 
-export const KAGOSHIMA_2025: NijiExam[] = [SUGAKU];
+const EIGO = kokoExam(PREF, {
+  key: "eigo",
+  subject: "英語",
+  minutes: 40,
+  style: "kijutsu",
+  qPage: `${PDF}#page=22`,
+  timeNote:
+    "大問1（聞き取り・24点）は、音声も台本も公開されていないため入れていません。ここで解けるのは大問2〜4の66点分で、時間はその分に合わせて40分を目安にしています（本番は聞き取りをふくめて50分）。問題は PDF の22〜23ページに、横向きで載っています。",
+  checked:
+    "記号・語の正答と配点は、鹿児島県教育委員会の解答例のとおりです。英作文と日本語の記述のチェック表と解答例はアオハルが書いたもので、県の解答例とはちがいます。",
+  daimon: [
+    dai("2", "対話文・語い・語形・英作文", 18, [
+      chs(
+        "1",
+        "表現が入る場所（①買います ②サイズをたずねる）",
+        4,
+        `${E}3-chobun`,
+        [
+          ["①", "エ"],
+          ["②", "イ"],
+        ],
+        {
+          opts: KANA4,
+          why: "① I'll take it.（これを買います）は、値段を聞いて「そんなに高くない」と言ったあとのエ。店員が「お買い上げありがとう」と続ける。② What size would you like? は、Ryota が「小さいのを」と答える直前のイ。",
+        },
+      ),
+      tx(
+        "2①",
+        "説明が示す語（10月のあと、12月の前の月）",
+        2,
+        `${E}1-tango`,
+        "November",
+        {
+          why: "1年の11番目の月。文化の日は11月3日。",
+        },
+      ),
+      tx(
+        "2②",
+        "説明が示す語（うまくなるためにくり返し行う）",
+        2,
+        `${E}2-tango`,
+        "practice",
+        {
+          why: "「練習する」。Let's practice together で「いっしょに練習しましょう」。",
+        },
+      ),
+      tx("2③", "説明が示す語（1日の24分の1、60分）", 2, `${E}1-tango`, "hour", {
+        why: "2時から3時までなので、for about an hour（約1時間）。母音の音で始まるので an がつく。",
+      }),
+      tx(
+        "3(1)",
+        "find を使って3語以上で（どこで見つけた？）",
+        2,
+        `${E}1-kakokei`,
+        "did you find",
+        {
+          why: "相手が I found it …（過去形）と答えているので、過去の疑問文。Where did you find it?",
+        },
+      ),
+      tx(
+        "3(2)",
+        "know を使って3語以上で（10年来の知り合い）",
+        2,
+        `${E}3-kanryo`,
+        "have known him",
+        {
+          why: "for 10 years（10年間）があるので、ずっと続いていることを表す現在完了。I have known him for 10 years.",
+        },
+      ),
+      tx(
+        "3(3)",
+        "big を使って3語以上で（もう一方より大きい）",
+        2,
+        `${E}2-hikaku`,
+        "is bigger than",
+        {
+          why: "2つをくらべるので比較級＋than。big は g を重ねて bigger。",
+        },
+      ),
+      wr(
+        "4",
+        "英作文：4枚のイラストに合う昨日の出来事（書き出しに続けて30〜40語）",
+        `${E}3-eisakubun`,
+        [
+          ["朝は晴れていて、かさを持たずに登校したことを書いた", 2],
+          ["帰るときに雨が降っていたことを書いた", 2],
+          ["鈴木先生がかさを貸してくれたことを書いた", 2],
+          ["かさをさして帰れたことを書き、30〜40語で過去形を正しく使った", 2],
+        ],
+        [
+          "Yesterday, I walked to school with my friends on a sunny morning, so I left my umbrella at home. After school it started to rain. Ms. Suzuki lent me an umbrella, and I walked home in the rain.",
+        ],
+      ),
+      wr(
+        "5",
+        "英作文：制服と私服のどちらがよいか（理由をふくめて20語程度）",
+        `${E}3-eisakubun`,
+        [
+          ["どちらがよいかをはっきり書いた", 1],
+          ["理由を書いた", 2],
+          ["20語程度で、意味の通る英文になっている", 1],
+        ],
+        [
+          "I think casual clothes are better. We can choose clothes we like and relax at school in them.",
+        ],
+      ),
+    ]),
+    dai("3", "スピーチ・表を使った対話", 10, [
+      ch("Ⅰ1", "空欄①（試合の前にとても〜になる）", 2, `${E}3-chobun`, "イ", {
+        opts: KANA4,
+        why: "イ＝worried（不安な）。「試合の前に〜になって、うまくプレーできない」という悩み。あとで選手も「大きな試合の前に緊張した」と言っている。",
+      }),
+      ch("Ⅰ2", "空欄②（選手がよく思っていたこと）", 3, `${E}3-chobun`, "イ", {
+        opts: ["ア", "イ", "ウ"],
+        why: "イ＝I cannot do it well. 直後に「前向きに考えていなかった」とあるので、後ろ向きな言葉が入る。",
+      }),
+      tx("Ⅰ3", "空欄③（3語で）", 3, `${E}3-chobun`, "use positive words", {
+        why: "スピーチ全体が「前向きな言葉を使うとうまくいく」という話。「何かをうまくやりたいなら、前向きな言葉を使ってみては？」。直後の They は positive words を指す。",
+      }),
+      ch(
+        "Ⅱ1",
+        "空欄①（色をえらべて、落とすとこわれる物）",
+        3,
+        `${E}3-chobun`,
+        "エ",
+        {
+          opts: KANA4,
+          why: "エ＝cup。「色をえらべる」「落とすとこわれる」に合うのは、ガラスでできたカップ。",
+        },
+      ),
+      tx("Ⅱ2", "空欄②（合計の金額・算用数字）", 3, `${E}3-chobun`, "2000", {
+        why: "買うのは「使うと鹿児島を思い出せる」桜島の絵のタオルで1500円。ウェブサイトから買うので配送料500円を足して2000円。",
+      }),
+      ch("Ⅲ", "Minami がいちばん伝えたいこと", 3, `${E}3-chobun`, "ウ", {
+        opts: KANA4,
+        why: "ウ：同じものを英語でもちがう言葉で言うことがあるのはおもしろい。elevator と lift などの例を挙げ、「それを学ぶのはわくわくした」とまとめている。",
+      }),
+    ]),
+    dai("4", "長文（Keita：台湾での国際交流）", 12, [
+      chs(
+        "1",
+        "スライドの A・B・C（話した順）",
+        3,
+        `${E}3-chobun`,
+        [
+          ["A", "ウ"],
+          ["B", "イ"],
+          ["C", "ア"],
+        ],
+        {
+          opts: ["ア", "イ", "ウ"],
+          why: "First＝調査の結果、Second＝台湾での体験、Finally＝国際交流についての自分の考え、の順に話すと言っている。",
+        },
+      ),
+      ch("2", "下線部②で見せたスライド", 3, `${E}3-chobun`, "エ", {
+        opts: KANA4,
+        why: "(A)は「半分より多くが海外に行きたくない」ので No が半分をこえる円グラフ。(B)は 外国語を学ぶ→友達をつくる→現地の食べ物 の順に多い帯グラフ。両方に合うものをえらぶ。",
+      }),
+      tx(
+        "3",
+        "メモの A・B（それぞれ1語）",
+        6,
+        `${E}3-chobun`,
+        "A kind　B interested",
+        {
+          why: "A：本文に「いつも親切にしてくれた（They were always kind to us）」。B：鹿児島を紹介すると「もっと話してほしがり、たくさん質問した」ので、鹿児島に興味をもった（interested in）。",
+        },
+      ),
+      wr(
+        "4",
+        "活動を通して Keita が気づいたこと（30字程度の日本語）",
+        `${E}3-chobun`,
+        [
+          ["台湾と日本の文化について書いた", 2],
+          ["似ているところがあることを書いた", 2],
+          ["それぞれにしかないところがあることを書いた", 2],
+        ],
+        ["台湾の文化と日本の文化には、似た点もそれぞれだけの点もあること。"],
+      ),
+      tx(
+        "5",
+        "下線部⑤ the same language が表す1語",
+        3,
+        `${E}3-chobun`,
+        "English",
+        {
+          why: "活動では、歌を英語で歌うなど、みんなが英語を使った。台湾の生徒にも日本の生徒にも英語は外国語、と前の段落にある。",
+        },
+      ),
+    ]),
+  ],
+});
+
+export const KAGOSHIMA_2025: NijiExam[] = [SUGAKU, EIGO];
