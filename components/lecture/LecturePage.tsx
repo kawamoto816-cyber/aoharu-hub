@@ -208,6 +208,13 @@ export function LecturePage({ lec }: { lec: Lecture }) {
           </li>
         </ul>
       </section>
+
+      <p className="m-0 mt-6 text-center text-[12.5px] leading-[1.8] text-[#3A3D55]">
+        学校・塾・教室で使いたい方へ：
+        <Link href={`/learn/contact?from=/learn/lecture/${lec.unit}`} className="font-bold text-[#1533B8] underline underline-offset-2">
+          お問い合わせ
+        </Link>
+      </p>
     </LearnShell>
   );
 }

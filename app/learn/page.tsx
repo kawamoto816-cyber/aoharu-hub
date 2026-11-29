@@ -333,6 +333,13 @@ export default function LearnHub() {
       </div>
 
       <p className="mb-0 mt-8 text-center text-[11px] leading-[1.7] text-[#5A5D73]">登録なしで無料で始められます（作文のAI添削など一部の機能は有料）　／　音声：VOICEVOX ほか</p>
+      <p className="mb-0 mt-2 text-center text-[12px] leading-[1.7] text-[#3A3D55]">
+        保護者の方・学校や塾の先生・取材のご相談は
+        <Link href="/learn/contact?from=/learn" className="font-bold text-[#1533B8] underline underline-offset-2">
+          お問い合わせ
+        </Link>
+        へ
+      </p>
     </LearnShell>
   );
 }

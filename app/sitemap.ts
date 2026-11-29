@@ -297,6 +297,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.7,
     },
+    {
+      url: `${base}/learn/contact`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
     ...LECTURES.map((l) => ({
       url: `${base}/learn/lecture/${l.unit}`,
       lastModified: now,
