@@ -31,7 +31,7 @@ export function StationNav() {
             key={r.href}
             href={r.href}
             aria-current={on ? "page" : undefined}
-            className={`rounded-full border-[1.5px] border-[#15172B] px-3 py-1.5 text-[13px] font-black no-underline ${on ? "bg-[#1533B8] text-white" : r.hot ? "bg-[#FFE45C] text-[#15172B] hover:bg-[#FFD400]" : "bg-white text-[#15172B] hover:bg-[#E6EAFB]"}`}
+            className={`inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-[#15172B] px-3 py-1.5 text-[13px] font-black no-underline ${on ? "bg-[#1533B8] text-white" : r.hot ? "bg-[#FFE45C] text-[#15172B] hover:bg-[#FFD400]" : "bg-white text-[#15172B] hover:bg-[#E6EAFB]"}`}
           >
             {r.label}
           </Link>

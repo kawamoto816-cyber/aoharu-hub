@@ -87,7 +87,7 @@ export default function Page() {
             <h2 className="m-0 mt-2 text-[17px] font-black leading-snug">{s.title}</h2>
             <p className="m-0 mt-1 flex-1 text-[13.5px] leading-[1.75] text-[#3A3D55]">{s.body}</p>
             <div className="mt-3 flex items-center gap-2">
-              <Link href={s.href} className="rounded-[10px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 py-1.5 text-[13px] font-black text-[#15172B] no-underline">
+              <Link href={s.href} className="inline-flex min-h-[44px] items-center rounded-[10px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 py-1.5 text-[13px] font-black text-[#15172B] no-underline">
                 {s.cta} →
               </Link>
               {s.coin && <span className="text-[12px] font-bold text-[#5A5D73]">コイン {s.coin}</span>}
