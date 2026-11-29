@@ -17,6 +17,14 @@ import { BIN, BIN_TIMETABLE } from "@/lib/station/gakushubin";
 export const metadata: Metadata = {
   alternates: { canonical: "https://app.bluespring.co.jp/station" },
   robots: { index: true, follow: true },
+  // 共有用の画像は、駅の入口の一言のもの（ラーニングトレインのご案内 /station/gakushubin は og-learning-train.png のまま）
+  openGraph: {
+    title: "アオハルステーション｜行き先のない勉強は、もうおしまい。",
+    description: "時刻表のある列車「ラーニングトレイン」、無料の自習室「アオハルーム」、学んだ記録が残る「アオハルパスポート」。行き先に合わせて、のりばをえらべる学習の駅です。",
+    url: "https://app.bluespring.co.jp/station",
+    images: [{ url: "/og-station.png", width: 1200, height: 630, alt: "アオハルステーション：行き先のない勉強は、もうおしまい。" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og-station.png"] },
 };
 
 const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
