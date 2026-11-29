@@ -1,4 +1,4 @@
-import { jstHm, mdwLabel } from "@/lib/station/bin";
+import { dowOf, jstHm, mdwLabel } from "@/lib/station/bin";
 import type { Passport } from "@/lib/station/passport";
 import { passportHm } from "@/components/station/PassportView";
 
@@ -10,11 +10,14 @@ import { passportHm } from "@/components/station/PassportView";
 // 「出席認定」「出席になる」とは書かない（出席の扱いは在籍校の校長の判断）。
 
 const th =
-  "border border-[#15172B] bg-[#F3F0E6] px-2 py-1.5 text-left text-[12px] font-black";
+  "border border-[#15172B] bg-[#F3F0E6] px-2 py-1.5 text-left text-[12px] font-black print:py-1 print:text-[10.5px]";
 const td =
-  "border border-[#15172B] px-2 py-1.5 align-top text-[12.5px] leading-relaxed";
+  "border border-[#15172B] px-2 py-1.5 align-top text-[12.5px] leading-relaxed print:py-1 print:text-[11px]";
 const line = "inline-block min-w-[11em] border-b border-[#15172B]";
 const h2 = "m-0 mt-6 text-[15px] font-black";
+/** 表の日付は1行に収める（例：1/9(土)） */
+const shortDate = (date: string) =>
+  `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}(${"日月火水木金土"[dowOf(date)]})`;
 const rate = (ok: number, n: number) =>
   n ? `${Math.round((ok / n) * 100)}%` : "—";
 
@@ -124,7 +127,7 @@ export function RecordSheet({ p, issued }: { p: Passport; issued: string }) {
         <table className="mt-2 w-full border-collapse">
           <thead>
             <tr>
-              <th className={`${th} w-[5.5em]`}>日付</th>
+              <th className={`${th} w-[4.8em]`}>日付</th>
               <th className={th}>学習した単元（解いた数／正解の数）</th>
               <th className={`${th} w-[9.5em]`}>見守りつきの学習</th>
               <th className={`${th} w-[5.5em]`}>自習室</th>
@@ -133,7 +136,9 @@ export function RecordSheet({ p, issued }: { p: Passport; issued: string }) {
           <tbody>
             {days.map((d) => (
               <tr key={d.date} className="break-inside-avoid">
-                <td className={td}>{mdwLabel(d.date)}</td>
+                <td className={`${td} whitespace-nowrap`}>
+                  {shortDate(d.date)}
+                </td>
                 <td className={td}>
                   {d.units.length
                     ? d.units.map((u) => (
