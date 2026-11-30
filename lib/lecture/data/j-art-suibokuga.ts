@@ -122,6 +122,7 @@ export const J_ART_SUIBOKUGA: Lecture = {
   ],
   next: [
     { label: "前の単元：絵巻と大和絵", href: "/learn/lecture/j-art-emaki" },
+    { label: "次の単元：浮世絵", href: "/learn/lecture/j-art-ukiyoe" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-suibokuga" },
   ],
 };
