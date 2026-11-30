@@ -185,5 +185,8 @@ export const J_ART_IRO: Lecture = {
       why: "光で色をつくるか、光を吸収する色料で色をつくるかのちがい。",
     },
   ],
-  next: [{ label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-iro" }],
+  next: [
+    { label: "次の単元：配色と色の感じ方", href: "/learn/lecture/j-art-haishoku" },
+    { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-iro" },
+  ],
 };

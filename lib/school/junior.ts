@@ -1669,6 +1669,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-haishoku",
+            "href": "/learn/lecture/j-art-haishoku",
             "name": "配色と色の感じ方",
             "engines": [
               "覚える"
