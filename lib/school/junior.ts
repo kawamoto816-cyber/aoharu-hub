@@ -1730,6 +1730,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-hanga",
+            "href": "/learn/lecture/j-art-hanga",
             "name": "版画の種類としくみ",
             "engines": [
               "覚える"

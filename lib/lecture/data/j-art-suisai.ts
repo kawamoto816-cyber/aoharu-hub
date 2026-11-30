@@ -115,6 +115,7 @@ export const J_ART_SUISAI: Lecture = {
   ],
   next: [
     { label: "前の単元：デッサンの基礎", href: "/learn/lecture/j-art-dessin" },
+    { label: "次の単元：版画の種類としくみ", href: "/learn/lecture/j-art-hanga" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-suisai" },
   ],
 };
