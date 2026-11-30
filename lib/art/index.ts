@@ -2,6 +2,7 @@ import { estimatePrice } from "./price";
 import type { ArtGroup, ArtWork } from "./types";
 import { CHOJUGIGA } from "./works/chojugiga";
 import { FUJIN } from "./works/fujin";
+import { GENJI } from "./works/genji";
 import { KAKITSUBATA } from "./works/kakitsubata";
 import { MONALISA } from "./works/monalisa";
 import { PEARL } from "./works/pearl";
@@ -22,6 +23,7 @@ export const ART_WORKS: ArtWork[] = [
   KAKITSUBATA,
   SHORIN,
   CHOJUGIGA,
+  GENJI,
   MONALISA,
   VENUS,
   PEARL,
