@@ -1806,6 +1806,7 @@ export const SUBJECTS: SchoolSubject[] = [
         "units": [
           {
             "id": "j-art-jomon-butsuzo",
+            "href": "/learn/lecture/j-art-jomon-butsuzo",
             "name": "縄文・古墳の造形と仏像",
             "engines": [
               "覚える"
