@@ -1843,6 +1843,7 @@ export const SUBJECTS: SchoolSubject[] = [
         "units": [
           {
             "id": "j-art-renaissance",
+            "href": "/learn/lecture/j-art-renaissance",
             "name": "ルネサンス",
             "engines": [
               "覚える"
