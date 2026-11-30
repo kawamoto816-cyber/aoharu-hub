@@ -214,6 +214,10 @@ export function LecturePage({ lec }: { lec: Lecture }) {
         <Link href={`/learn/contact?from=/learn/lecture/${lec.unit}`} className="font-bold text-[#1533B8] underline underline-offset-2">
           お問い合わせ
         </Link>
+        ／
+        <Link href="/learn/sensei" className="font-bold text-[#1533B8] underline underline-offset-2">
+          先生向けの無料のひな形
+        </Link>
       </p>
     </LearnShell>
   );

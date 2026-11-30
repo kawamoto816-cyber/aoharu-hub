@@ -59,7 +59,7 @@ export function autoReply(purpose: PurposeKey): {
   const foot = `\n\n■ アオハルラーン\n${BASE}/learn\n小・中・高の単元を、登録なしで無料で始められます（作文のAI添削など一部の機能は有料）。\n\nこのメールは送信専用です。ご返信の際は pr@bluespring.co.jp へお送りください。\n株式会社ブルースプリング`;
   const body: Record<PurposeKey, string> = {
     parent: `■ 保護者の方へ\nおうちでの使い方：${BASE}/parents\n学校の教科の地図（全単元）：${BASE}/learn/school\nお子さまが使うときは、登録なしでそのまま始められます。`,
-    school: `■ 学校の先生へ\n学校の教科の地図（全単元）：${BASE}/learn/school\n先生向けの入口：${BASE}/learn/gakko\nアオハルラーンは自宅などで使う学習の場で、対面での指導は行っていません。学校での出席の扱いは、校長先生のご判断になります。`,
+    school: `■ 学校の先生へ\n学校の教科の地図（全単元）：${BASE}/learn/school\n先生向けの無料のひな形（授業ガイド・保護者へのお知らせ・学校に出す記録）：${BASE}/learn/sensei\nアオハルラーンは自宅などで使う学習の場で、対面での指導は行っていません。学校での出席の扱いは、校長先生のご判断になります。`,
     juku: `■ 塾・教室・フリースクールの方へ\n教室向けの入口：${BASE}/juku\n学校の教科の地図（全単元）：${BASE}/learn/school`,
     media: `■ 取材・掲載について\n窓口：pr@bluespring.co.jp\nアオハルラーンは「学んだら、教えよう。」を軸に、図解・授業・ツッコミ学習法・AIの生徒に教えるオシエルで学ぶ教科書です（ツッコミ学習法は一部の単元）。`,
     other: `学校の教科の地図（全単元）：${BASE}/learn/school`,
