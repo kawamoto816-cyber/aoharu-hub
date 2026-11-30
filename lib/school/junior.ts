@@ -1,5 +1,6 @@
 // 学校の教科の地図：中学校の単元データ。
 // 現行の中学校学習指導要領 (2021年度実施) と一般的な教科書の章立てに沿う。href は公開中の単元のみ。
+// 美術 (bijutsu) は 2026-11-29 じゅんさんの決定で24単元を準備中として置く (/mnt/attach/outputs/_jugyo-tools/art-plan.md)。
 import type { SchoolSubject } from "./types";
 
 export const SUBJECTS: SchoolSubject[] = [
@@ -1643,6 +1644,210 @@ export const SUBJECTS: SchoolSubject[] = [
             "id": "j-soc-civ-chikyu",
             "href": "/learn/chu-shakai#j-soc-civ-chikyu",
             "name": "地球規模の課題",
+            "engines": [
+              "覚える"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bijutsu",
+    "name": "美術",
+    "groups": [
+      {
+        "title": "共通事項",
+        "units": [
+          {
+            "id": "j-art-iro",
+            "name": "色の三要素と色相環",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-haishoku",
+            "name": "配色と色の感じ方",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-kozu",
+            "name": "形と構図",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-meian",
+            "name": "明暗と立体感",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-enkinho",
+            "name": "遠近法（線遠近法・空気遠近法）",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-shitsukan",
+            "name": "質感と材料",
+            "engines": [
+              "覚える"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "絵画・版画",
+        "units": [
+          {
+            "id": "j-art-dessin",
+            "name": "デッサンの基礎",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-suisai",
+            "name": "水彩の技法",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-hanga",
+            "name": "版画の種類としくみ",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-moyo",
+            "name": "模様と文様",
+            "engines": [
+              "覚える"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "彫刻・工芸",
+        "units": [
+          {
+            "id": "j-art-chokoku",
+            "name": "塑造と彫造",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-mokko-togei",
+            "name": "木工・陶芸の基礎",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-kogei",
+            "name": "工芸と生活",
+            "engines": [
+              "覚える"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "デザイン・映像",
+        "units": [
+          {
+            "id": "j-art-poster",
+            "name": "ポスターとレタリング",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-pictogram",
+            "name": "ピクトグラムとユニバーサルデザイン",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-eizo",
+            "name": "写真・映像の構図",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-package",
+            "name": "パッケージと伝えるデザイン",
+            "engines": [
+              "覚える"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "鑑賞・日本",
+        "units": [
+          {
+            "id": "j-art-jomon-butsuzo",
+            "name": "縄文・古墳の造形と仏像",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-emaki",
+            "name": "絵巻と大和絵",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-suibokuga",
+            "name": "水墨画",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-ukiyoe",
+            "name": "浮世絵",
+            "engines": [
+              "覚える"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "鑑賞・西洋",
+        "units": [
+          {
+            "id": "j-art-renaissance",
+            "name": "ルネサンス",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-baroque-insho",
+            "name": "バロックから印象派へ",
+            "engines": [
+              "覚える"
+            ]
+          },
+          {
+            "id": "j-art-kindai",
+            "name": "近代から現代へ",
             "engines": [
               "覚える"
             ]
