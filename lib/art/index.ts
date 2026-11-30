@@ -1,5 +1,6 @@
 import { estimatePrice } from "./price";
 import type { ArtGroup, ArtWork } from "./types";
+import { BANDAINAGON } from "./works/bandainagon";
 import { CHOJUGIGA } from "./works/chojugiga";
 import { FUJIN } from "./works/fujin";
 import { GENJI } from "./works/genji";
@@ -28,6 +29,7 @@ export const ART_WORKS: ArtWork[] = [
   GENJI,
   SHUTO,
   SHIGISAN,
+  BANDAINAGON,
   MONALISA,
   VENUS,
   PEARL,
