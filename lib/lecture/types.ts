@@ -160,7 +160,7 @@ export interface SwatchesFigure extends FigureBase {
   }[];
 }
 /** 構図の型：枠の中に、構図の補助線と主役の形を描いた小さな見本を並べる（美術・写真）。 */
-export type CompositionKind = "thirds" | "symmetry" | "triangle" | "diagonal" | "scurve" | "center" | "horizon" | "radial" | "sphere" | "cube" | "onepoint" | "twopoint" | "aerial" | "overlap";
+export type CompositionKind = "thirds" | "symmetry" | "triangle" | "diagonal" | "scurve" | "center" | "horizon" | "radial" | "sphere" | "cube" | "onepoint" | "twopoint" | "aerial" | "overlap" | "band" | "grid4" | "ichimatsu" | "uroko" | "seigaiha" | "shippo" | "kikko";
 export interface CompositionFigure extends FigureBase {
   type: "composition";
   items: { kind: CompositionKind; label: string; sub?: string }[];

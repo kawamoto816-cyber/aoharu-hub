@@ -163,6 +163,116 @@ function Shape({ kind }: { kind: CompositionKind }) {
           <circle cx="32" cy={H * 0.45 + 22} r="14" fill={main} stroke={sub} strokeWidth="0.8" />
         </>
       );
+    case "band": {
+      // 二方連続：単位形（黄の三角）を左右にくり返して帯にする
+      const xs = [4, 22, 40, 58, 76];
+      return (
+        <>
+          <path d={`M 0 18 H ${W} M 0 42 H ${W}`} {...guide} />
+          {xs.map((x) => (
+            <path key={x} d={`M ${x} 38 L ${x + 7} 22 L ${x + 14} 38 Z`} fill={main} stroke={sub} strokeWidth="0.7" />
+          ))}
+        </>
+      );
+    }
+    case "grid4": {
+      // 四方連続：単位形を上下左右にくり返して面に広げる
+      const cells: [number, number][] = [];
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) cells.push([x * 15, y * 15]);
+      return (
+        <>
+          {cells.map(([x, y]) => (
+            <path key={`${x}-${y}`} d={`M ${x + 7.5} ${y + 2} L ${x + 13} ${y + 7.5} L ${x + 7.5} ${y + 13} L ${x + 2} ${y + 7.5} Z`} fill={main} stroke={sub} strokeWidth="0.6" />
+          ))}
+        </>
+      );
+    }
+    case "ichimatsu": {
+      // 市松：2色の正方形を交互に並べる
+      const cells: [number, number][] = [];
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) if ((x + y) % 2 === 0) cells.push([x * 15, y * 15]);
+      return (
+        <>
+          <rect x="0" y="0" width={W} height={H} fill="#FFFFFF" />
+          {cells.map(([x, y]) => (
+            <rect key={`${x}-${y}`} x={x} y={y} width="15" height="15" fill={sub} />
+          ))}
+        </>
+      );
+    }
+    case "uroko": {
+      // 鱗：三角形を、向きと色を交互にして並べる
+      const tris: string[] = [];
+      for (let r = 0; r < 4; r++)
+        for (let c = 0; c < 7; c++) {
+          const x = c * 15 - (r % 2) * 7.5;
+          const y = r * 15;
+          tris.push(`M ${x} ${y + 15} L ${x + 7.5} ${y} L ${x + 15} ${y + 15} Z`);
+        }
+      return (
+        <>
+          <rect x="0" y="0" width={W} height={H} fill="#FFFFFF" />
+          {tris.map((d, i) => (
+            <path key={i} d={d} fill={main} stroke={sub} strokeWidth="0.5" />
+          ))}
+        </>
+      );
+    }
+    case "seigaiha": {
+      // 青海波：同心の半円を、うろこのようにずらして重ねる
+      const arcs: { x: number; y: number }[] = [];
+      for (let r = 0; r < 6; r++) for (let c = -1; c < 6; c++) arcs.push({ x: c * 18 + (r % 2) * 9 + 9, y: r * 9 + 9 });
+      return (
+        <>
+          <rect x="0" y="0" width={W} height={H} fill="#DDE3F5" />
+          {arcs.map((a, i) => (
+            <g key={i}>
+              {[9, 6.5, 4, 1.6].map((rad, k) => (
+                <path key={k} d={`M ${a.x - rad} ${a.y} A ${rad} ${rad} 0 0 1 ${a.x + rad} ${a.y} Z`} fill={k % 2 === 0 ? "#1533B8" : "#FFFFFF"} />
+              ))}
+            </g>
+          ))}
+        </>
+      );
+    }
+    case "shippo": {
+      // 七宝：同じ大きさの円を、4分の1ずつ重ねて並べる
+      const cs: [number, number][] = [];
+      for (let y = 0; y <= 4; y++) for (let x = 0; x <= 6; x++) cs.push([x * 15, y * 15]);
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) cs.push([x * 15 + 7.5, y * 15 + 7.5]);
+      return (
+        <>
+          <rect x="0" y="0" width={W} height={H} fill="#FFFFFF" />
+          {cs.map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="7.5" fill="none" stroke={sub} strokeWidth="0.8" />
+          ))}
+        </>
+      );
+    }
+    case "kikko": {
+      // 亀甲：正六角形をすき間なく並べる
+      const r = 8;
+      const hw = r * Math.sqrt(3);
+      const hexes: string[] = [];
+      for (let row = 0; row < 6; row++)
+        for (let col = 0; col < 7; col++) {
+          const cx = col * hw + (row % 2) * (hw / 2);
+          const cy = row * r * 1.5;
+          const pts = [0, 1, 2, 3, 4, 5].map((k) => {
+            const a = ((60 * k - 30) * Math.PI) / 180;
+            return `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
+          });
+          hexes.push(pts.join(" "));
+        }
+      return (
+        <>
+          <rect x="0" y="0" width={W} height={H} fill="#FFFFFF" />
+          {hexes.map((p, i) => (
+            <polygon key={i} points={p} fill={i % 3 === 0 ? main : "none"} stroke={sub} strokeWidth="0.8" />
+          ))}
+        </>
+      );
+    }
     case "radial":
       return (
         <>
