@@ -1759,6 +1759,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-mokko-togei",
+            "href": "/learn/lecture/j-art-mokko-togei",
             "name": "木工・陶芸の基礎",
             "engines": [
               "覚える"
