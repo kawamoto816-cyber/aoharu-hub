@@ -1722,6 +1722,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-suisai",
+            "href": "/learn/lecture/j-art-suisai",
             "name": "水彩の技法",
             "engines": [
               "覚える"
