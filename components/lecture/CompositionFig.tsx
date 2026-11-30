@@ -68,6 +68,39 @@ function Shape({ kind }: { kind: CompositionKind }) {
           <circle cx={W - 24} cy="16" r="6" fill={main} stroke={sub} strokeWidth="0.8" />
         </>
       );
+    case "sphere":
+      // 左上からの光。球の明るさの変化 (ハイライト→明部→暗部→反射光) と、床に落ちる影
+      return (
+        <>
+          <defs>
+            <radialGradient id="lec-comp-sphere" cx="38%" cy="34%" r="70%">
+              <stop offset="0" stopColor="#FFFFFF" />
+              <stop offset="0.18" stopColor="#E6E6E6" />
+              <stop offset="0.62" stopColor="#7A7A7A" />
+              <stop offset="0.86" stopColor="#3C3C3C" />
+              <stop offset="1" stopColor="#5E5E5E" />
+            </radialGradient>
+          </defs>
+          <ellipse cx={W / 2 + 12} cy={H - 9} rx="22" ry="4.5" fill="#2A2A2A" opacity="0.55" />
+          <circle cx={W / 2} cy={H / 2 - 2} r="20" fill="url(#lec-comp-sphere)" />
+          <path d="M 6 6 L 22 14" stroke="#1533B8" strokeWidth="1" markerEnd="url(#lec-comp-arrow)" />
+          <defs>
+            <marker id="lec-comp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+              <path d="M0 0L10 5L0 10z" fill="#1533B8" />
+            </marker>
+          </defs>
+        </>
+      );
+    case "cube":
+      // 左上からの光。上の面がいちばん明るく、光の当たらない右の面がいちばん暗い
+      return (
+        <>
+          <path d={`M 30 22 L 50 14 L 70 22 L 50 30 Z`} fill="#F2F2F2" stroke={sub} strokeWidth="0.6" />
+          <path d={`M 30 22 L 50 30 L 50 52 L 30 44 Z`} fill="#A6A6A6" stroke={sub} strokeWidth="0.6" />
+          <path d={`M 50 30 L 70 22 L 70 44 L 50 52 Z`} fill="#4D4D4D" stroke={sub} strokeWidth="0.6" />
+          <path d={`M 70 44 L 86 50 L 66 58 L 50 52 Z`} fill="#2A2A2A" opacity="0.45" />
+        </>
+      );
     case "radial":
       return (
         <>

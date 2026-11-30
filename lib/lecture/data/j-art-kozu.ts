@@ -117,6 +117,7 @@ export const J_ART_KOZU: Lecture = {
   ],
   next: [
     { label: "前の単元：配色と色の感じ方", href: "/learn/lecture/j-art-haishoku" },
+    { label: "次の単元：明暗と立体感", href: "/learn/lecture/j-art-meian" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-kozu" },
   ],
 };
