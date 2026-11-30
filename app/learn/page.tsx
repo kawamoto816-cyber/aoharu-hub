@@ -338,7 +338,11 @@ export default function LearnHub() {
         <Link href="/learn/contact?from=/learn" className="font-bold text-[#1533B8] underline underline-offset-2">
           お問い合わせ
         </Link>
-        へ
+        へ。授業で使う先生は
+        <Link href="/learn/sensei" className="font-bold text-[#1533B8] underline underline-offset-2">
+          先生向けの無料のひな形
+        </Link>
+        もどうぞ
       </p>
     </LearnShell>
   );

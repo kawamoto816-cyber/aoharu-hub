@@ -166,6 +166,12 @@ export default function SchoolMap() {
           </>
         }
       />
+      <p className="m-0 mt-8 text-center text-[12.5px] leading-[1.8] text-[#3A3D55]">
+        授業や家庭学習で使う先生へ：
+        <Link href="/learn/sensei" className="font-bold text-[#1533B8] underline underline-offset-2">
+          先生向けの無料のひな形（授業ガイド・保護者へのお知らせ・学校に出す記録）
+        </Link>
+      </p>
     </LearnShell>
   );
 }
