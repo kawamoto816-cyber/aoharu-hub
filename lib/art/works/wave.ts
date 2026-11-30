@@ -103,6 +103,7 @@ export const WAVE: ArtWork = {
           "artnet「A Rare Version of Hokusai's 'Great Wave' Sells for a Record $2.8 Million」",
         url: "https://news.artnet.com/market/great-wave-hokusai-asia-week-new-york-2023-2278321",
       },
+      rule: "① 同じ作者・同じ作品の別の刷り（版画なので、同じ作品が何枚もある）",
       scoreTotal: 20,
       scoreWhy: "同じ作品の別の刷りなので、この作品と同じ点数",
     },

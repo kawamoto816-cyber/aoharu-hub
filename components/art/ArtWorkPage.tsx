@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { artWorkHref, getArtWork, priceRank, valueTotal } from "@/lib/art";
 import {
+  ANCHOR_RULES,
   CPI_NOW,
   CPI_YEAR,
   CPI_YEAR_SOURCE,
@@ -353,6 +354,11 @@ function PriceBlock({ w, total }: { w: ArtWork; total: number }) {
         <span className="text-[12px] text-[#5A5D73]">{FX.label}</span>
       </div>
       <div className="mt-3 rounded-[10px] border border-[#B8892E] bg-[#FFF7E0] px-4 py-3">
+        {p.anchor.rule ? (
+          <p className="m-0 mb-2 text-[13px]">
+            <b>基準にした作品</b>：{p.anchor.rule}
+          </p>
+        ) : null}
         <table className="w-full border-collapse text-[13px]">
           <tbody>
             {rows.map(([a, b, c]) => (
@@ -376,10 +382,24 @@ function PriceBlock({ w, total }: { w: ArtWork; total: number }) {
           0.5〜1.5倍）
         </p>
         <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#5A5D73]">
-          この価格は、公開した計算式による「遊びの推定」です。実際に売買されるものではなく、美術館の所蔵品の多くは売られることがありません。知名度は
-          {VIEWS.period}の比で、上限は{VIEWS.cap}
-          倍。美術史の重みの点数はアオハルラーンの目安です。
+          この価格は、公開した計算式による「遊びの推定」です。実際に売買されるものではなく、美術館の所蔵品の多くは売られることがありません。
+          {w.kokuho
+            ? "国宝・重要文化財は、法律で海外への持ち出しが原則として禁じられ、売るときは先に国へ申し出る決まりがあります。"
+            : ""}
+          知名度は{VIEWS.period}
+          の比で、上限3倍・下限1/3倍。美術史の重みの点数はアオハルラーンの目安です。
         </p>
+        <details className="mt-2 text-[12px] text-[#5A5D73]">
+          <summary className="cursor-pointer font-bold text-[#15172B]">
+            基準の作品の選び方
+          </summary>
+          <ol className="m-0 mt-1 pl-5">
+            {ANCHOR_RULES.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ol>
+          <p className="m-0 mt-1">上から順に探して、見つかった段を使います。</p>
+        </details>
         <p className="m-0 mt-1 text-[11.5px] leading-relaxed text-[#5A5D73]">
           数字の出典：
           <a

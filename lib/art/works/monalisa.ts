@@ -104,6 +104,7 @@ export const MONALISA: ArtWork = {
           "NPR「Da Vinci Portrait Of Christ Sells For Record-Shattering $450 Million」",
         url: "https://www.npr.org/sections/thetwo-way/2017/11/16/564527819/da-vinci-portrait-of-christ-sells-for-record-shattering-450-million",
       },
+      rule: "① 同じ作者の作品。レオナルドの絵画で、いちばん新しい落札記録",
       scoreTotal: 19,
       scoreWhy: "革新性4・技術3（傷みと修復が多い）・希少性5・物語5・影響2",
       views: 320_976,

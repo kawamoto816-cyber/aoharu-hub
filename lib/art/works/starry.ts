@@ -92,6 +92,7 @@ export const STARRY: ArtWork = {
           "The Art Newspaper「A Van Gogh record: landscape of orchard with cypresses soars to $117m at Paul Allen auction」",
         url: "https://www.theartnewspaper.com/2022/11/11/a-van-gogh-record-landscape-of-orchard-with-cypresses-soars-to-117m-at-paul-allen-auction",
       },
+      rule: "① 同じ作者の作品。ファン・ゴッホの絵画の落札最高額（2022年時点）",
       scoreTotal: 15,
       scoreWhy: "革新性3・技術4・希少性3・物語3・影響2",
       views: 6_300,

@@ -81,8 +81,32 @@ export const SOSHUN: ArtWork = {
     { key: "物語", score: 3, why: "乾隆帝の詩など、持ち主の歴史が画面に残る" },
     { key: "影響", score: 5, why: "東アジアの山水画の手本として受けつがれた" },
   ],
-  priceNote:
-    "基準にする北宋の絵画の落札記録（蘇軾「木石図」、2018年、クリスティーズ香港で約5,920万ドル）はありますが、その作品の閲覧数がまだ取れていないため、計算を待っています。",
+  price: {
+    anchor: {
+      title: "木石図",
+      artist: "蘇軾（北宋）",
+      sale: "2018年11月、クリスティーズ（香港）。4億6,360万香港ドル",
+      year: 2018,
+      usd: 59_200_000,
+      usdLabel: "約5,920万ドル（報道のドル換算）",
+      source: {
+        label:
+          "PR Newswire「Rare piece of artwork by Su Shi auctioned for US$59.2M」",
+        url: "https://prnewswire.com/news-releases/rare-piece-of-artwork-by-su-shi-auctioned-for-us59-2m-300770903.html",
+      },
+      rule: "② 同じ時代（北宋）・同じ分野（中国の絵画）の落札記録。郭熙の作品の落札記録は見つからなかった",
+      scoreTotal: 20,
+      scoreWhy: "革新性4・技術3・希少性5・物語4・影響4",
+      views: 70_629,
+      viewsNote:
+        "「木石図」の記事がないため、作者どうし（この作品は郭熙 6,393、基準は蘇軾）の記事でくらべた",
+    },
+    views: 6_393,
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "shorin",

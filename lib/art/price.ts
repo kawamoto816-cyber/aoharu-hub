@@ -1,7 +1,18 @@
-// アオハル推定価格（遊びの推定。11/29 じゅんさんが OK した式）。
-// 推定 = 基準価格（同じ作者、なければ同じ時代・分野の落札額）× 物価の補正（米国の消費者物価指数）
-//        × 知名度（英語版 Wikipedia の12か月の閲覧数の比。上限3倍）× 美術史の重み（5つの物差しの合計の比）× 状態・来歴
+// アオハル推定価格（遊びの推定。11/29 じゅんさんが OK した式。入門のフック）。
+// 推定 = 基準価格（下の「基準の選び方」）× 物価の補正（米国の消費者物価指数）
+//        × 知名度（Wikipedia の12か月の閲覧数の比。上限3倍・下限1/3倍）× 美術史の重み（5つの物差しの合計の比）× 状態・来歴
 // 幅は推定の 0.5〜1.5 倍。円は日本銀行の17時のレート。数字はすべて出典つき。
+// 基準の選び方の考え方は docs/art-price.md。
+
+/**
+ * 基準の選び方（2026-12-01 じゅんさんの指示「同じ作者で国宝ではない作品の落札額などを駆使して策定。国宝でも。論拠があればよい」）。
+ * 上から順に探し、見つかった段を使う。どの段を使ったかを作品ページに書く。
+ */
+export const ANCHOR_RULES = [
+  "① 同じ作者の作品の落札額（国宝でない作品。形や格が近い代表作級のもの）",
+  "② ①がないとき：同じ時代・同じ分野の、その国・地域の絵画の落札記録",
+  "③ ②もないとき：同じ時代の、その国・地域の美術全体の落札記録",
+] as const;
 
 export const CPI_NOW = {
   value: 337.511,
@@ -15,15 +26,17 @@ export const CPI_NOW = {
 /** 落札年の年平均（米国 CPI-U、1982-84=100） */
 export const CPI_YEAR: Record<number, number> = {
   2004: 188.9,
+  2008: 215.303,
   2017: 245.12,
   2018: 251.107,
   2021: 270.97,
   2022: 292.655,
   2023: 304.702,
+  2025: 321.943,
 };
 export const CPI_YEAR_SOURCE = {
   label:
-    "米国労働統計局「Consumer Price Index, annual and semi-annual」（2004年は US Inflation Calculator の表）",
+    "米国労働統計局「Consumer Price Index, annual and semi-annual」（2004・2008年は US Inflation Calculator の表）",
   url: "https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexannualandsemiannual_table.htm",
 };
 
@@ -38,12 +51,13 @@ export const FX = {
 };
 
 export const VIEWS = {
-  period: "2025年11月〜2026年10月の12か月（英語版 Wikipedia・人による閲覧）",
+  period: "2025年11月〜2026年10月の12か月（Wikipedia・人による閲覧）",
   source: {
     label: "Wikimedia Pageviews API",
     url: "https://wikimedia.org/api/rest_v1/",
   },
   cap: 3,
+  floor: 1 / 3,
 };
 
 export interface PriceInput {
@@ -58,14 +72,20 @@ export interface PriceInput {
     /** 金額の書き方（例「約4億5,030万ドル」） */
     usdLabel: string;
     source: { label: string; url: string };
+    /** この基準を選んだ理由（基準の選び方のどの段か、なぜこの作品か） */
+    rule?: string;
     /** 基準の作品の5つの物差しの合計と、その理由 */
     scoreTotal: number;
     scoreWhy: string;
-    /** 基準の作品の12か月の閲覧数（取れたとき） */
+    /** 基準の12か月の閲覧数（取れたとき） */
     views?: number;
+    /** 基準の作品の記事がなく、作者の記事などでくらべたときの説明 */
+    viewsNote?: string;
   };
   /** この作品の12か月の閲覧数 */
   views?: number;
+  /** 閲覧数をくらべた Wikipedia の言語（日本の作品は日本語版。省くと英語版） */
+  lang?: "ja" | "en";
   /** 知名度の倍率を決め打ちにするとき（例：同じ版画の別の刷りが基準なので 1） */
   popularityFixed?: { value: number; why: string };
   condition: { value: number; why: string };
@@ -94,8 +114,16 @@ export function estimatePrice(p: PriceInput, scoreTotal: number): PriceResult {
     popularityWhy = p.popularityFixed.why;
   } else if (p.views && p.anchor.views) {
     const r = p.views / p.anchor.views;
-    popularity = Math.min(VIEWS.cap, r);
-    popularityWhy = `閲覧数 ${p.views.toLocaleString("ja-JP")} ÷ 基準の作品 ${p.anchor.views.toLocaleString("ja-JP")} ＝ ${r.toFixed(1)}倍${r > VIEWS.cap ? `（上限の${VIEWS.cap}倍）` : ""}`;
+    popularity = Math.max(VIEWS.floor, Math.min(VIEWS.cap, r));
+    const lang = p.lang === "ja" ? "日本語版" : "英語版";
+    const limit =
+      r > VIEWS.cap
+        ? `（上限の${VIEWS.cap}倍）`
+        : r < VIEWS.floor
+          ? "（下限の1/3倍）"
+          : "";
+    const note = p.anchor.viewsNote ? `（${p.anchor.viewsNote}）` : "";
+    popularityWhy = `${lang}の閲覧数 ${p.views.toLocaleString("ja-JP")} ÷ 基準 ${p.anchor.views.toLocaleString("ja-JP")}${note} ＝ ${r.toFixed(2)}倍${limit}`;
   } else {
     popularity = 1;
     popularityWhy = "閲覧数が取れなかったため1倍";

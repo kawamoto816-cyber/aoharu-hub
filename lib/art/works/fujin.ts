@@ -92,8 +92,31 @@ export const FUJIN: ArtWork = {
       why: "琳派の主題として受けつがれ、今もデザインに引用される",
     },
   ],
-  priceNote:
-    "国宝は売買や海外への持ち出しが法律で制限されています。基準にできる日本の屏風の落札記録を、出典つきで確かめているところです。",
+  price: {
+    anchor: {
+      title: "深川の雪",
+      artist: "喜多川歌麿",
+      sale: "2025年11月、サザビーズ（香港）。5,527.5万香港ドル",
+      year: 2025,
+      usd: 7_100_000,
+      usdLabel: "約710万ドル（記事のドル換算）",
+      source: {
+        label:
+          'The Value「Utamaro\'s monumental "Snow" sets US$7.1m record in US$88m Okada Museum auction」',
+        url: "https://en.thevalue.com/articles/sothebys-hong-kong-masterpieces-of-asian-art-from-okada-museum-2025-japanese-art",
+      },
+      rule: "② 同じ時代（江戸時代）・同じ分野（日本の絵画）の落札記録。宗達の作品の落札は、工房作の小さな屏風（2016年、約9万ドル）などで、国宝と同じ格の代表作の記録がないため",
+      scoreTotal: 17,
+      scoreWhy: "革新性3・技術5・希少性4・物語3・影響2",
+      views: 8_465,
+    },
+    views: 31_671,
+    lang: "ja",
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "kakitsubata",
@@ -123,6 +146,11 @@ export const FUJIN: ArtWork = {
     { label: "中学美術：工芸と生活", href: "/learn/lecture/j-art-kogei" },
   ],
   sources: [
+    {
+      label:
+        "Apollo「The sophisticated Japanese paintings that have never gone out of style」（琳派の落札例・推定価格の基準選び）",
+      url: "https://apollo-magazine.com/collectors-focus-japanese-rinpa-painting/",
+    },
     {
       label: "キヤノン 綴プロジェクト「風神雷神図屏風」（原本の情報）",
       url: "https://global.canon/ja/tsuzuri/works/18.html",

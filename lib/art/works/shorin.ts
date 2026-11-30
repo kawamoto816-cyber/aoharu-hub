@@ -81,8 +81,32 @@ export const SHORIN: ArtWork = {
       why: "日本の水墨画の代表として、くり返し紹介されてきた",
     },
   ],
-  priceNote:
-    "国宝は売買や海外への持ち出しが法律で制限されています。基準にできる日本の水墨画の落札記録を、出典つきで確かめているところです。",
+  price: {
+    anchor: {
+      title: "大日如来坐像",
+      artist: "運慶（とされる）",
+      sale: "2008年3月、クリスティーズ（ニューヨーク）",
+      year: 2008,
+      usd: 14_377_000,
+      usdLabel: "約1,438万ドル（手数料こみ）",
+      source: {
+        label:
+          "The Art Wolf「Dainichi Nyorai sold」（2008年3月20日。日本美術の落札記録と報じた）",
+        url: "https://theartwolf.com/news/dainichi-nyorai-sold/",
+      },
+      rule: "③ 日本の前近代（近代より前）の美術の落札記録。等伯や桃山時代の屏風で、出典のある大きな落札記録が見つからなかったため",
+      scoreTotal: 21,
+      scoreWhy: "革新性4・技術5・希少性5・物語4・影響3",
+      views: 49_516,
+      viewsNote: "基準の作品の記事がないため、作者「運慶」の記事でくらべた",
+    },
+    views: 14_533,
+    lang: "ja",
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "soshun",

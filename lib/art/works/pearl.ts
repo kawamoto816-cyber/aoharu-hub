@@ -91,6 +91,7 @@ export const PEARL: ArtWork = {
         label: "Fox News「Vermeer Painting Sells for $30M at Auction」",
         url: "https://www.foxnews.com/story/vermeer-painting-sells-for-30m-at-auction",
       },
+      rule: "① 同じ作者の作品。フェルメールの絵画の、近年の落札記録",
       scoreTotal: 15,
       scoreWhy:
         "革新性3・技術3・希少性4・物語3・影響2（フェルメール作かどうか議論があった）",
