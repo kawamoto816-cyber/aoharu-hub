@@ -1804,6 +1804,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-package",
+            "href": "/learn/lecture/j-art-package",
             "name": "パッケージと伝えるデザイン",
             "engines": [
               "覚える"
