@@ -159,7 +159,14 @@ export interface SwatchesFigure extends FigureBase {
     ends?: [string, string];
   }[];
 }
+/** 構図の型：枠の中に、構図の補助線と主役の形を描いた小さな見本を並べる（美術・写真）。 */
+export type CompositionKind = "thirds" | "symmetry" | "triangle" | "diagonal" | "scurve" | "center" | "horizon" | "radial";
+export interface CompositionFigure extends FigureBase {
+  type: "composition";
+  items: { kind: CompositionKind; label: string; sub?: string }[];
+}
 export type Figure =
+  | CompositionFigure
   | ColorWheelFigure
   | SwatchesFigure
   | FlowFigure

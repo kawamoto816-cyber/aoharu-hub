@@ -157,6 +157,7 @@ export const J_ART_HAISHOKU: Lecture = {
   ],
   next: [
     { label: "前の単元：色の三要素と色相環", href: "/learn/lecture/j-art-iro" },
+    { label: "次の単元：形と構図", href: "/learn/lecture/j-art-kozu" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-haishoku" },
   ],
 };

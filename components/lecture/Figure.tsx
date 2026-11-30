@@ -8,6 +8,7 @@ import { NumberLineFig } from "./NumberLineFig";
 import { AreaFig } from "./AreaFig";
 import { FormulaFig } from "./FormulaFig";
 import { ColorWheelFig, SwatchesFig } from "./ColorFigs";
+import { CompositionFig } from "./CompositionFig";
 
 // 図解レクチャーの図の外枠。型 (fig.type) ごとに部品をえらび、見出し・注・読み上げ用の説明をつける。
 
@@ -18,6 +19,8 @@ const num = (v: number) => (v < 0 ? `マイナス${-v}` : v > 0 ? `プラス${v}
 export function describe(fig: Figure): string {
   if (fig.desc) return fig.desc;
   switch (fig.type) {
+    case "composition":
+      return `構図の型の見本。${fig.items.map((it) => plain(it.sub ? `${it.label}（${it.sub}）` : it.label)).join("、")}。`;
     case "colorwheel":
       return `色相環。${fig.hues.map((h) => h.label).join("、")}が時計回りに並ぶ。${fig.pairs?.length ? `向かい合う組：${fig.pairs.map(([a, b]) => `${fig.hues[a]?.label}と${fig.hues[b]?.label}`).join("、")}。` : ""}`;
     case "swatches":
@@ -53,6 +56,8 @@ export function describe(fig: Figure): string {
 
 function Body({ fig }: { fig: Figure }) {
   switch (fig.type) {
+    case "composition":
+      return <CompositionFig fig={fig} />;
     case "colorwheel":
       return <ColorWheelFig fig={fig} />;
     case "swatches":
