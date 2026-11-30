@@ -120,6 +120,7 @@ export const J_ART_MEIAN: Lecture = {
   ],
   next: [
     { label: "前の単元：形と構図", href: "/learn/lecture/j-art-kozu" },
+    { label: "次の単元：遠近法（線遠近法・空気遠近法）", href: "/learn/lecture/j-art-enkinho" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-meian" },
   ],
 };

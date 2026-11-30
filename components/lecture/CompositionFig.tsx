@@ -101,6 +101,68 @@ function Shape({ kind }: { kind: CompositionKind }) {
           <path d={`M 70 44 L 86 50 L 66 58 L 50 52 Z`} fill="#2A2A2A" opacity="0.45" />
         </>
       );
+    case "onepoint": {
+      // 一点透視：目の高さ (水平線) の上の消失点に、奥へ向かう線が集まる
+      const vx = W / 2;
+      const vy = H * 0.42;
+      return (
+        <>
+          <path d={`M 0 ${vy} H ${W}`} stroke="#1533B8" strokeWidth="0.6" />
+          <path d={`M 0 ${H} L ${vx} ${vy} L ${W} ${H} M 22 ${H} L ${vx} ${vy} L ${W - 22} ${H}`} {...guide} />
+          <path d={`M 22 ${H} L ${vx - 2.2} ${vy + 1} M ${W - 22} ${H} L ${vx + 2.2} ${vy + 1}`} stroke={sub} strokeWidth="1.4" />
+          {[0, 1, 2, 3].map((i) => {
+            const t = [0.08, 0.3, 0.5, 0.66][i];
+            const y = H - (H - vy) * t;
+            const half = (W / 2 - 22) * (1 - t);
+            return <path key={i} d={`M ${vx - half} ${y} H ${vx + half}`} stroke={sub} strokeWidth="0.8" />;
+          })}
+          <circle cx={vx} cy={vy} r="2" fill={main} stroke={sub} strokeWidth="0.6" />
+        </>
+      );
+    }
+    case "twopoint": {
+      // 二点透視：水平線の左右2つの消失点に向かって、箱の辺が集まる
+      const vy = H * 0.45;
+      const l = { x: 2, y: vy };
+      const r = { x: W - 2, y: vy };
+      const top = { x: 46, y: 12 };
+      const bot = { x: 46, y: 50 };
+      const lerp = (a: { x: number; y: number }, b: { x: number; y: number }, t: number) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      const tl = lerp(top, l, 0.4);
+      const bl = lerp(bot, l, 0.4);
+      const tr = lerp(top, r, 0.35);
+      const br = lerp(bot, r, 0.35);
+      return (
+        <>
+          <path d={`M 0 ${vy} H ${W}`} stroke="#1533B8" strokeWidth="0.6" />
+          <path d={`M ${top.x} ${top.y} L ${l.x} ${l.y} M ${bot.x} ${bot.y} L ${l.x} ${l.y} M ${top.x} ${top.y} L ${r.x} ${r.y} M ${bot.x} ${bot.y} L ${r.x} ${r.y}`} {...guide} />
+          <path d={`M ${top.x} ${top.y} L ${tl.x} ${tl.y} L ${bl.x} ${bl.y} L ${bot.x} ${bot.y} Z`} fill="#A6A6A6" stroke={sub} strokeWidth="0.8" />
+          <path d={`M ${top.x} ${top.y} L ${tr.x} ${tr.y} L ${br.x} ${br.y} L ${bot.x} ${bot.y} Z`} fill="#E6E6E6" stroke={sub} strokeWidth="0.8" />
+          <circle cx={l.x} cy={l.y} r="2" fill={main} stroke={sub} strokeWidth="0.6" />
+          <circle cx={r.x} cy={r.y} r="2" fill={main} stroke={sub} strokeWidth="0.6" />
+        </>
+      );
+    }
+    case "aerial":
+      // 空気遠近法：遠い山ほど、うすく青みがかって、明暗の差が小さい
+      return (
+        <>
+          <rect x="0" y="0" width={W} height={H} fill="#EEF3FA" />
+          <path d={`M 0 34 L 18 20 L 34 30 L 52 16 L 72 28 L ${W} 18 L ${W} ${H} L 0 ${H} Z`} fill="#C9D6EA" />
+          <path d={`M 0 44 L 22 30 L 44 40 L 64 28 L ${W} 40 L ${W} ${H} L 0 ${H} Z`} fill="#8AA3C8" />
+          <path d={`M 0 54 L 26 40 L 50 50 L 74 38 L ${W} 50 L ${W} ${H} L 0 ${H} Z`} fill="#2F4A3A" />
+        </>
+      );
+    case "overlap":
+      // 重なりと大きさ：手前の物が奥の物を隠し、遠くの物ほど小さく、画面の上のほうに置かれる
+      return (
+        <>
+          <path d={`M 0 ${H * 0.45} H ${W}`} stroke="#1533B8" strokeWidth="0.6" />
+          <circle cx="66" cy={H * 0.45 + 4} r="5" fill="#C9C9C9" stroke={sub} strokeWidth="0.6" />
+          <circle cx="50" cy={H * 0.45 + 12} r="9" fill="#9A9A9A" stroke={sub} strokeWidth="0.6" />
+          <circle cx="32" cy={H * 0.45 + 22} r="14" fill={main} stroke={sub} strokeWidth="0.8" />
+        </>
+      );
     case "radial":
       return (
         <>

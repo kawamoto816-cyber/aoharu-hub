@@ -1693,6 +1693,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-enkinho",
+            "href": "/learn/lecture/j-art-enkinho",
             "name": "遠近法（線遠近法・空気遠近法）",
             "engines": [
               "覚える"
