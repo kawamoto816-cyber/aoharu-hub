@@ -1780,6 +1780,7 @@ export const SUBJECTS: SchoolSubject[] = [
         "units": [
           {
             "id": "j-art-poster",
+            "href": "/learn/lecture/j-art-poster",
             "name": "ポスターとレタリング",
             "engines": [
               "覚える"

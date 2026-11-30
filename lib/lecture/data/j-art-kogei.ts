@@ -113,6 +113,7 @@ export const J_ART_KOGEI: Lecture = {
   ],
   next: [
     { label: "前の単元：木工・陶芸の基礎", href: "/learn/lecture/j-art-mokko-togei" },
+    { label: "次の単元：ポスターとレタリング", href: "/learn/lecture/j-art-poster" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-kogei" },
   ],
 };
