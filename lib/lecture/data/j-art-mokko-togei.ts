@@ -119,6 +119,7 @@ export const J_ART_MOKKO_TOGEI: Lecture = {
   ],
   next: [
     { label: "前の単元：塑造と彫造", href: "/learn/lecture/j-art-chokoku" },
+    { label: "次の単元：工芸と生活", href: "/learn/lecture/j-art-kogei" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-mokko-togei" },
   ],
 };
