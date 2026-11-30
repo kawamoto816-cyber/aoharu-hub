@@ -109,6 +109,7 @@ export const J_ART_ENKINHO: Lecture = {
   ],
   next: [
     { label: "前の単元：明暗と立体感", href: "/learn/lecture/j-art-meian" },
+    { label: "次の単元：質感と材料", href: "/learn/lecture/j-art-shitsukan" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-enkinho" },
   ],
 };
