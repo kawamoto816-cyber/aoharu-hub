@@ -121,6 +121,7 @@ export const J_ART_BAROQUE_INSHO: Lecture = {
   ],
   next: [
     { label: "前の単元：ルネサンス", href: "/learn/lecture/j-art-renaissance" },
+    { label: "次の単元：近代から現代へ", href: "/learn/lecture/j-art-kindai" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-baroque-insho" },
   ],
 };

@@ -1859,6 +1859,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-kindai",
+            "href": "/learn/lecture/j-art-kindai",
             "name": "近代から現代へ",
             "engines": [
               "覚える"
