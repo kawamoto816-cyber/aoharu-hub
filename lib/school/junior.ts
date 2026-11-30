@@ -1822,6 +1822,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-suibokuga",
+            "href": "/learn/lecture/j-art-suibokuga",
             "name": "水墨画",
             "engines": [
               "覚える"

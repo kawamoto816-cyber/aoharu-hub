@@ -138,6 +138,7 @@ export const J_ART_EMAKI: Lecture = {
   ],
   next: [
     { label: "前の単元：縄文・古墳の造形と仏像", href: "/learn/lecture/j-art-jomon-butsuzo" },
+    { label: "次の単元：水墨画", href: "/learn/lecture/j-art-suibokuga" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-emaki" },
   ],
 };
