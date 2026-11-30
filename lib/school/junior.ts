@@ -1814,6 +1814,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-emaki",
+            "href": "/learn/lecture/j-art-emaki",
             "name": "絵巻と大和絵",
             "engines": [
               "覚える"
