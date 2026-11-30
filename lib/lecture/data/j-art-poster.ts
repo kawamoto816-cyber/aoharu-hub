@@ -114,6 +114,7 @@ export const J_ART_POSTER: Lecture = {
   ],
   next: [
     { label: "前の単元：工芸と生活", href: "/learn/lecture/j-art-kogei" },
+    { label: "次の単元：ピクトグラムとユニバーサルデザイン", href: "/learn/lecture/j-art-pictogram" },
     { label: "学校の教科の地図で、美術のほかの単元を見る", href: "/learn/school#j-art-poster" },
   ],
 };

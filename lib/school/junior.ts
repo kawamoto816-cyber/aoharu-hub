@@ -1788,6 +1788,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-pictogram",
+            "href": "/learn/lecture/j-art-pictogram",
             "name": "ピクトグラムとユニバーサルデザイン",
             "engines": [
               "覚える"
