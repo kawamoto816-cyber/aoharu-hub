@@ -1851,6 +1851,7 @@ export const SUBJECTS: SchoolSubject[] = [
           },
           {
             "id": "j-art-baroque-insho",
+            "href": "/learn/lecture/j-art-baroque-insho",
             "name": "バロックから印象派へ",
             "engines": [
               "覚える"
