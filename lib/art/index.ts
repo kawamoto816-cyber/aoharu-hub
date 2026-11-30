@@ -1,0 +1,40 @@
+import type { ArtGroup, ArtWork } from "./types";
+import { CHOJUGIGA } from "./works/chojugiga";
+import { FUJIN } from "./works/fujin";
+import { KAKITSUBATA } from "./works/kakitsubata";
+import { MONALISA } from "./works/monalisa";
+import { PEARL } from "./works/pearl";
+import { SHORIN } from "./works/shorin";
+import { SOSHUN } from "./works/soshun";
+import { STARRY } from "./works/starry";
+import { VENUS } from "./works/venus";
+import { WAVE } from "./works/wave";
+
+// アート鑑賞の技法：作品ページの一覧（T1。まず試作10点を本番の型で。2026-12-01）。
+// 計画：/mnt/attach/outputs/_jugyo-tools/art-plan.md（国宝100・西洋100・世界50＝250点）。
+
+export const ART_HOME = "/learn/art";
+export const artWorkHref = (id: string) => `/learn/art/works/${id}`;
+
+export const ART_WORKS: ArtWork[] = [
+  FUJIN,
+  KAKITSUBATA,
+  SHORIN,
+  CHOJUGIGA,
+  MONALISA,
+  VENUS,
+  PEARL,
+  STARRY,
+  WAVE,
+  SOSHUN,
+];
+
+export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
+
+export function getArtWork(id: string): ArtWork | undefined {
+  return ART_WORKS.find((w) => w.id === id);
+}
+
+export function valueTotal(w: ArtWork): number {
+  return w.values.reduce((s, v) => s + v.score, 0);
+}

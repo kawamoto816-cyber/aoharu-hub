@@ -1,0 +1,298 @@
+import Image from "next/image";
+import Link from "next/link";
+import { artWorkHref, getArtWork, valueTotal } from "@/lib/art";
+import {
+  GROUP_LABEL,
+  KATA_LABEL,
+  type ArtWork,
+  type ViewKata,
+} from "@/lib/art/types";
+
+// アート鑑賞の技法：作品ページ（1点）。型は 11/29 にじゅんさんが OK した試作と同じ項目。
+// 推定価格（アオハル推定価格）は、知名度の数字（閲覧数）を出典つきで取れるようになってから足す。
+
+const INK = "#15172B";
+const AI = "#1533B8";
+
+function Kata({ k }: { k: ViewKata }) {
+  return (
+    <span className="mr-1.5 mt-1 inline-block rounded bg-[#E6EBFA] px-2 py-0.5 text-[11.5px] font-bold text-[#1533B8]">
+      {KATA_LABEL[k]}
+    </span>
+  );
+}
+
+function H2({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
+      {children}
+    </h2>
+  );
+}
+
+function Points({
+  items,
+}: {
+  items: { title: string; body: string; kata?: ViewKata[] }[];
+}) {
+  return (
+    <ol className="m-0 grid list-none gap-4 p-0">
+      {items.map((p, i) => (
+        <li
+          key={p.title}
+          className="grid grid-cols-[2em_minmax(0,1fr)] gap-x-2.5"
+        >
+          <span
+            className="text-[22px] font-black leading-tight"
+            style={{ color: AI }}
+          >
+            {i + 1}
+          </span>
+          <div>
+            <b className="block text-[15.5px]">{p.title}</b>
+            {p.kata?.map((k) => (
+              <Kata key={k} k={k} />
+            ))}
+            <p className="m-0 mt-1 leading-[1.85]">{p.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function ArtWorkPage({ w }: { w: ArtWork }) {
+  const total = valueTotal(w);
+  return (
+    <article className="text-[15px] leading-[1.85]" style={{ color: INK }}>
+      <p className="m-0 text-xs font-black tracking-wider text-[#5A5D73]">
+        アート鑑賞の技法 ／ {GROUP_LABEL[w.group]}
+      </p>
+      <h1 className="m-0 mt-1 text-[26px] font-black leading-snug sm:text-[30px]">
+        {w.title}
+        {w.kokuho ? (
+          <span className="ml-2 inline-block rounded bg-[#B8892E] px-2 align-middle text-[12px] font-black text-white">
+            国宝
+          </span>
+        ) : null}
+      </h1>
+      {w.reading ? (
+        <p className="m-0 text-[13px] text-[#5A5D73]">{w.reading}</p>
+      ) : null}
+      <p className="m-0 mt-0.5 text-[15px] font-bold text-[#5A5D73]">
+        {w.artist}
+      </p>
+      <p className="m-0 mt-4 max-w-[36em] border-l-4 border-[#B8892E] py-0.5 pl-3.5 text-[18px] font-bold leading-relaxed">
+        {w.hitokoto}
+      </p>
+
+      <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          {w.image ? (
+            <figure className="m-0 overflow-hidden rounded-[14px] border-[1.5px] border-[#15172B] bg-white">
+              <Image
+                src={w.image.src}
+                alt={w.image.alt}
+                width={w.image.width}
+                height={w.image.height}
+                sizes="(max-width: 768px) 100vw, 560px"
+                className="block h-auto w-full bg-[#F7F6F1]"
+              />
+              <figcaption className="px-3 pb-2.5 pt-2 text-[11px] leading-snug text-[#5A5D73]">
+                {w.image.note ? (
+                  <span className="mr-1 font-bold text-[#15172B]">
+                    {w.image.note}
+                  </span>
+                ) : null}
+                出典：
+                <a
+                  href={w.image.credit.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#5A5D73] underline"
+                >
+                  {w.image.credit.via}
+                </a>
+                ／{w.image.credit.author}／{w.image.credit.license}
+              </figcaption>
+            </figure>
+          ) : (
+            <div className="flex min-h-[180px] items-center justify-center rounded-[14px] border border-dashed border-[#C9C6B8] bg-[#F7F6F1] p-4 text-center text-[12.5px] leading-relaxed text-[#5A5D73]">
+              <span>
+                <b className="block text-[13px] text-[#15172B]">
+                  画像は準備中です
+                </b>
+                {w.noImage}
+                {w.official ? (
+                  <>
+                    <br />
+                    <a
+                      href={w.official.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-[#1533B8] underline"
+                    >
+                      公式のページで見る
+                    </a>
+                  </>
+                ) : null}
+              </span>
+            </div>
+          )}
+        </div>
+        <div className="min-w-0">
+          <table className="w-full border-collapse text-[13.5px]">
+            <tbody>
+              {w.data.map(([k, v]) => (
+                <tr key={k}>
+                  <th
+                    scope="row"
+                    className="w-[6.5em] whitespace-nowrap border-b border-[#E4E2D8] py-1.5 pr-2 text-left align-top font-bold text-[#5A5D73]"
+                  >
+                    {k}
+                  </th>
+                  <td className="border-b border-[#E4E2D8] py-1.5">{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {w.official ? (
+            <p className="m-0 mt-2 text-[12.5px]">
+              <a
+                href={w.official.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-[#1533B8] underline"
+              >
+                {w.official.label}
+              </a>
+            </p>
+          ) : null}
+          <p className="m-0 mt-5 text-[13px] font-black">使う見方の型</p>
+          <div>
+            {w.kata.map((k) => (
+              <Kata key={k} k={k} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <H2>見どころ</H2>
+      <Points items={w.points} />
+
+      <H2>語りたくなる話</H2>
+      <Points items={w.stories} />
+
+      <H2>なぜ価値が高いのか（5つの物差し）</H2>
+      <div className="grid gap-2">
+        {w.values.map((v) => (
+          <div
+            key={v.key}
+            className="grid grid-cols-[4.5em_minmax(0,1fr)_1.4em] items-center gap-x-2.5 gap-y-0.5 text-[13.5px] sm:grid-cols-[4.5em_90px_1.4em_minmax(0,1fr)]"
+          >
+            <span className="font-bold">{v.key}</span>
+            <span
+              className="block h-2 border border-[#E4E2D8] bg-[#F7F6F1]"
+              aria-label={`${v.score}点（5点満点）`}
+            >
+              <i
+                className="block h-full"
+                style={{ width: `${v.score * 20}%`, background: AI }}
+              />
+            </span>
+            <span className="font-black tabular-nums" style={{ color: AI }}>
+              {v.score}
+            </span>
+            <span className="col-span-3 text-[#5A5D73] sm:col-span-1">
+              {v.why}
+            </span>
+          </div>
+        ))}
+        <p className="m-0 mt-1 font-black">合計 {total} / 25</p>
+        <p className="m-0 text-[12px] text-[#5A5D73]">
+          点数は、美術史での評価をもとにアオハルラーンがつけた目安です。
+        </p>
+      </div>
+      <div className="mt-4 rounded-[10px] border border-[#B8892E] bg-[#FFF7E0] px-4 py-3 text-[13px]">
+        <b>もし売られたら？　アオハル推定価格</b>
+        ：準備中です。実際の落札記録・物価・知名度の数字を、すべて出典つきで集めてから計算します。
+      </div>
+
+      <H2>比べて見る</H2>
+      <div className="grid gap-2">
+        {w.compare.map((c) => {
+          const o = getArtWork(c.id);
+          if (!o) return null;
+          return (
+            <div
+              key={c.id}
+              className="rounded-[10px] border border-[#E4E2D8] bg-[#F7F6F1] px-3.5 py-2.5"
+            >
+              <Link
+                href={artWorkHref(o.id)}
+                className="font-black text-[#1533B8]"
+              >
+                {o.title} →
+              </Link>
+              <p className="m-0 mt-0.5 text-[14px]">{c.text}</p>
+            </div>
+          );
+        })}
+      </div>
+
+      <H2>この作品で練習する3問</H2>
+      <ol className="m-0 grid gap-3 pl-5">
+        {w.quiz.map((q) => (
+          <li key={q.q}>
+            <p className="m-0">{q.q}</p>
+            <details className="mt-1 rounded-[8px] border border-[#E4E2D8] bg-white px-3 py-1.5 text-[14px]">
+              <summary className="cursor-pointer font-bold text-[#1533B8]">
+                答えを見る
+              </summary>
+              <p className="m-0 mt-1 font-black">{q.a}</p>
+              <p className="m-0 text-[#5A5D73]">{q.why}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+
+      {w.related?.length ? (
+        <>
+          <H2>学校の美術で学ぶ</H2>
+          <ul className="m-0 grid gap-1 pl-5">
+            {w.related.map((r) => (
+              <li key={r.href}>
+                <Link
+                  href={r.href}
+                  className="font-bold text-[#1533B8] underline"
+                >
+                  {r.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+
+      <H2>出典</H2>
+      <ul className="m-0 grid gap-1 pl-5 text-[12.5px] text-[#5A5D73]">
+        {w.sources.map((s) => (
+          <li key={s.url}>
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#5A5D73] underline"
+            >
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">
+        事実を確かめた日：{w.checkedAt}
+        。見どころの読み方や点数は、アオハルラーンの解説です。
+      </p>
+    </article>
+  );
+}
