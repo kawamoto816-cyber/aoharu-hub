@@ -1,3 +1,4 @@
+import { estimatePrice } from "./price";
 import type { ArtGroup, ArtWork } from "./types";
 import { CHOJUGIGA } from "./works/chojugiga";
 import { FUJIN } from "./works/fujin";
@@ -37,4 +38,13 @@ export function getArtWork(id: string): ArtWork | undefined {
 
 export function valueTotal(w: ArtWork): number {
   return w.values.reduce((s, v) => s + v.score, 0);
+}
+
+/** アオハル推定価格ランキング（推定価格を計算できた作品の中での順位） */
+export function priceRank(id: string): { rank: number; of: number } | null {
+  const list = ART_WORKS.filter((w) => w.price)
+    .map((w) => ({ id: w.id, yen: estimatePrice(w.price!, valueTotal(w)).yen }))
+    .sort((a, b) => b.yen - a.yen);
+  const i = list.findIndex((x) => x.id === id);
+  return i < 0 ? null : { rank: i + 1, of: list.length };
 }

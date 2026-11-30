@@ -79,6 +79,29 @@ export const PEARL: ArtWork = {
       why: "フェルメールを代表する1枚として、広く親しまれている",
     },
   ],
+  price: {
+    anchor: {
+      title: "ヴァージナルの前に座る若い女",
+      artist: "ヨハネス・フェルメール",
+      sale: "2004年7月、サザビーズ（ロンドン）。1,620万ポンド",
+      year: 2004,
+      usd: 30_000_000,
+      usdLabel: "約3,000万ドル（報道のドル換算）",
+      source: {
+        label: "Fox News「Vermeer Painting Sells for $30M at Auction」",
+        url: "https://www.foxnews.com/story/vermeer-painting-sells-for-30m-at-auction",
+      },
+      scoreTotal: 15,
+      scoreWhy:
+        "革新性3・技術3・希少性4・物語3・影響2（フェルメール作かどうか議論があった）",
+      views: 7_506,
+    },
+    views: 535_507,
+    condition: {
+      value: 1,
+      why: "来歴がはっきりしていて、美術館で保存されている",
+    },
+  },
   compare: [
     {
       id: "monalisa",

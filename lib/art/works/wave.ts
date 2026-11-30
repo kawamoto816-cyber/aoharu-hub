@@ -2,7 +2,7 @@ import type { ArtWork } from "../types";
 
 // 神奈川沖浪裏。基本データはメトロポリタン美術館の所蔵品（JP1847）の作品ページで確認（2026-12-01）。
 // 版画なので、同じ版から刷られたものが世界の美術館にある。データはメトロポリタン美術館の1枚のもの。
-// 画像：メトロポリタン美術館が CC0 で公開した画像（Commons）。取得が混み合って保存できなかったので次の回で入れる。
+// 画像：メトロポリタン美術館が CC0 で公開した別の刷り（JP2569）の画像（Commons）。
 
 export const WAVE: ArtWork = {
   id: "wave",
@@ -15,11 +15,23 @@ export const WAVE: ArtWork = {
   data: [
     ["制作", "1830〜32年ごろ"],
     ["形", "木版画（錦絵）。同じ版から刷られたものが、国内外の美術館に残る"],
-    ["大きさ", "縦25.7×横37.9cm（メトロポリタン美術館の1枚）"],
+    ["大きさ", "縦25.7×横37.9cm（メトロポリタン美術館所蔵の1枚・JP1847）"],
     ["所蔵の例", "メトロポリタン美術館（ニューヨーク）ほか"],
   ],
-  noImage:
-    "メトロポリタン美術館が自由に使える形（CC0）で公開している画像を入れる準備をしています。",
+  image: {
+    src: "/media/art/wave.jpg",
+    width: 1200,
+    height: 820,
+    alt: "大きな波が舟におおいかぶさり、波の向こうに小さな富士山が見える木版画",
+    note: "メトロポリタン美術館所蔵の1枚（JP2569）。同館が CC0 で公開",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "葛飾北斎",
+      license: "CC0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:%E3%80%8C%E5%AF%8C%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F%E3%80%8D-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura),_or_The_Great_Wave,_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141042.jpg",
+    },
+  },
   official: {
     label: "メトロポリタン美術館「Under the Wave off Kanagawa」（JP1847）",
     url: "https://www.metmuseum.org/art/collection/search/45434",
@@ -78,6 +90,31 @@ export const WAVE: ArtWork = {
       why: "ヨーロッパの画家や作曲家に影響を与え、今も世界中で引用される",
     },
   ],
+  price: {
+    anchor: {
+      title: "神奈川沖浪裏（別の刷りの1枚）",
+      artist: "葛飾北斎",
+      sale: "2023年3月、クリスティーズ（ニューヨーク）",
+      year: 2023,
+      usd: 2_800_000,
+      usdLabel: "約280万ドル",
+      source: {
+        label:
+          "artnet「A Rare Version of Hokusai's 'Great Wave' Sells for a Record $2.8 Million」",
+        url: "https://news.artnet.com/market/great-wave-hokusai-asia-week-new-york-2023-2278321",
+      },
+      scoreTotal: 20,
+      scoreWhy: "同じ作品の別の刷りなので、この作品と同じ点数",
+    },
+    popularityFixed: {
+      value: 1,
+      why: "基準が同じ作品の別の刷りなので、知名度は同じとして1倍",
+    },
+    condition: {
+      value: 1,
+      why: "刷りの状態は1枚ずつちがう。ここでは基準と同じとした",
+    },
+  },
   compare: [
     {
       id: "starry",

@@ -17,8 +17,20 @@ export const CHOJUGIGA: ArtWork = {
     ["材料", "紙本墨画"],
     ["所蔵", "高山寺（京都）"],
   ],
-  noImage:
-    "パブリックドメインの画像を、利用条件を確かめたうえで入れる準備をしています。",
+  image: {
+    src: "/media/art/chojugiga.jpg",
+    width: 1200,
+    height: 170,
+    alt: "横長の絵巻の一場面。墨の線で、兎や蛙が人間のように遊ぶようすが描かれている",
+    note: "甲巻の一部（写真版をスキャンしたもの）",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "作者不詳",
+      license: "Public domain",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Chouju_1st_scroll-02.jpg",
+    },
+  },
   official: {
     label: "国土交通省 観光庁の多言語解説「鳥獣人物戯画」",
     url: "https://www.mlit.go.jp/tagengo-db/R1-00419.html",
@@ -77,6 +89,8 @@ export const CHOJUGIGA: ArtWork = {
       why: "「日本最古の漫画」として紹介されることが多く、今もキャラクターとして親しまれる",
     },
   ],
+  priceNote:
+    "国宝は売買や海外への持ち出しが法律で制限されています。基準にできる絵巻の落札記録を、出典つきで確かめているところです。",
   compare: [
     {
       id: "wave",

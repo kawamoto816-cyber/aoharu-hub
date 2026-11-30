@@ -1,7 +1,7 @@
 import type { ArtWork } from "../types";
 
 // 風神雷神図屏風（俵屋宗達）。基本データはキヤノン「綴プロジェクト」の原本情報と文化遺産オンラインで確認（2026-12-01）。
-// 画像：Commons にパブリックドメインのファイルがあるが、取得が混み合っていて保存できなかった。次の回で入れる。
+// 画像：Commons のパブリックドメインのファイル（左右の隻を並べたもの）。
 
 export const FUJIN: ArtWork = {
   id: "fujin",
@@ -19,8 +19,20 @@ export const FUJIN: ArtWork = {
     ["大きさ", "各隻 縦154.5×横169.8cm"],
     ["所蔵", "建仁寺（京都）。京都国立博物館に寄託"],
   ],
-  noImage:
-    "パブリックドメインの画像を、利用条件を確かめたうえで入れる準備をしています。",
+  image: {
+    src: "/media/art/fujin.jpg",
+    width: 1200,
+    height: 547,
+    alt: "金地の二曲一双の屏風。右に太鼓の輪を背負った雷神、左に風袋をかついだ風神が、雲に乗って向かいあう",
+    note: "左隻と右隻を並べた画像",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "俵屋宗達",
+      license: "Public domain",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Wind_God_and_Thunder_God_Screens_by_Tawaraya_Sotatsu_low-res.png",
+    },
+  },
   official: {
     label:
       "文化遺産オンライン（光琳の模写のページ。宗達の原本との関係が書かれています）",
@@ -80,6 +92,8 @@ export const FUJIN: ArtWork = {
       why: "琳派の主題として受けつがれ、今もデザインに引用される",
     },
   ],
+  priceNote:
+    "国宝は売買や海外への持ち出しが法律で制限されています。基準にできる日本の屏風の落札記録を、出典つきで確かめているところです。",
   compare: [
     {
       id: "kakitsubata",

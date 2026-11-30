@@ -79,6 +79,29 @@ export const STARRY: ArtWork = {
       why: "20世紀の表現主義などにつながる、心を描く絵の象徴",
     },
   ],
+  price: {
+    anchor: {
+      title: "糸杉のある果樹園",
+      artist: "フィンセント・ファン・ゴッホ",
+      sale: "2022年11月、クリスティーズ（ニューヨーク）",
+      year: 2022,
+      usd: 117_200_000,
+      usdLabel: "約1億1,720万ドル",
+      source: {
+        label:
+          "The Art Newspaper「A Van Gogh record: landscape of orchard with cypresses soars to $117m at Paul Allen auction」",
+        url: "https://www.theartnewspaper.com/2022/11/11/a-van-gogh-record-landscape-of-orchard-with-cypresses-soars-to-117m-at-paul-allen-auction",
+      },
+      scoreTotal: 15,
+      scoreWhy: "革新性3・技術4・希少性3・物語3・影響2",
+      views: 6_300,
+    },
+    views: 1_073_684,
+    condition: {
+      value: 1,
+      why: "来歴がはっきりしていて、美術館で保存されている",
+    },
+  },
   compare: [
     {
       id: "wave",

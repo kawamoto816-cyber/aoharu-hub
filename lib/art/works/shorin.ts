@@ -17,8 +17,20 @@ export const SHORIN: ArtWork = {
     ["大きさ", "各隻 縦156.8×横356.0cm"],
     ["所蔵", "東京国立博物館"],
   ],
-  noImage:
-    "パブリックドメインの画像を、利用条件を確かめたうえで入れる準備をしています。",
+  image: {
+    src: "/media/art/shorin.jpg",
+    width: 1200,
+    height: 562,
+    alt: "白い紙の上に、墨の濃淡で描かれた松の木立が、霧の中にかすんで並ぶ",
+    note: "右隻",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "長谷川等伯",
+      license: "Public domain",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Hasegawa_Tohaku_-_Pine_Trees_(Sh%C5%8Drin-zu_by%C5%8Dbu)_-_right_hand_screen.jpg",
+    },
+  },
   official: {
     label: "文化遺産オンライン「松林図屏風」",
     url: "https://online.bunka.go.jp/heritages/detail/456847",
@@ -69,6 +81,8 @@ export const SHORIN: ArtWork = {
       why: "日本の水墨画の代表として、くり返し紹介されてきた",
     },
   ],
+  priceNote:
+    "国宝は売買や海外への持ち出しが法律で制限されています。基準にできる日本の水墨画の落札記録を、出典つきで確かめているところです。",
   compare: [
     {
       id: "soshun",

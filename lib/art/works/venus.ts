@@ -79,6 +79,29 @@ export const VENUS: ArtWork = {
       why: "ルネサンスを代表する図像として、広く引用されてきた",
     },
   ],
+  price: {
+    anchor: {
+      title: "メダルを持つ若い男の肖像",
+      artist: "サンドロ・ボッティチェリ",
+      sale: "2021年1月、サザビーズ（ニューヨーク）",
+      year: 2021,
+      usd: 92_200_000,
+      usdLabel: "約9,220万ドル",
+      source: {
+        label:
+          "Euronews「Botticelli masterpiece sells for record-breaking $92.2 million at auction」",
+        url: "https://www.euronews.com/2021/01/28/botticelli-masterpiece-sells-for-record-breaking-92-2-million-at-auction",
+      },
+      scoreTotal: 16,
+      scoreWhy: "革新性3・技術4・希少性4・物語3・影響2",
+      views: 919,
+    },
+    views: 470_730,
+    condition: {
+      value: 1,
+      why: "来歴がはっきりしていて、美術館で保存されている",
+    },
+  },
   compare: [
     {
       id: "monalisa",

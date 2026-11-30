@@ -1,6 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { artWorkHref, getArtWork, valueTotal } from "@/lib/art";
+import { artWorkHref, getArtWork, priceRank, valueTotal } from "@/lib/art";
+import {
+  CPI_NOW,
+  CPI_YEAR,
+  CPI_YEAR_SOURCE,
+  FX,
+  VIEWS,
+  estimatePrice,
+  usdLabel,
+  yenLabel,
+} from "@/lib/art/price";
 import {
   GROUP_LABEL,
   KATA_LABEL,
@@ -9,7 +19,7 @@ import {
 } from "@/lib/art/types";
 
 // アート鑑賞の技法：作品ページ（1点）。型は 11/29 にじゅんさんが OK した試作と同じ項目。
-// 推定価格（アオハル推定価格）は、知名度の数字（閲覧数）を出典つきで取れるようになってから足す。
+// アオハル推定価格は lib/art/price.ts の式で、出典つきの数字から毎回計算する。
 
 const INK = "#15172B";
 const AI = "#1533B8";
@@ -213,10 +223,7 @@ export function ArtWorkPage({ w }: { w: ArtWork }) {
           点数は、美術史での評価をもとにアオハルラーンがつけた目安です。
         </p>
       </div>
-      <div className="mt-4 rounded-[10px] border border-[#B8892E] bg-[#FFF7E0] px-4 py-3 text-[13px]">
-        <b>もし売られたら？　アオハル推定価格</b>
-        ：準備中です。実際の落札記録・物価・知名度の数字を、すべて出典つきで集めてから計算します。
-      </div>
+      <PriceBlock w={w} total={total} />
 
       <H2>比べて見る</H2>
       <div className="grid gap-2">
@@ -294,5 +301,133 @@ export function ArtWorkPage({ w }: { w: ArtWork }) {
         。見どころの読み方や点数は、アオハルラーンの解説です。
       </p>
     </article>
+  );
+}
+
+function PriceBlock({ w, total }: { w: ArtWork; total: number }) {
+  if (!w.price) {
+    return (
+      <div className="mt-4 rounded-[10px] border border-[#B8892E] bg-[#FFF7E0] px-4 py-3 text-[13px]">
+        <b>もし売られたら？　アオハル推定価格</b>：準備中です。{w.priceNote}
+      </div>
+    );
+  }
+  const p = w.price;
+  const r = estimatePrice(p, total);
+  const rank = priceRank(w.id);
+  const rows: [string, string, string][] = [
+    [
+      "基準価格",
+      `${p.anchor.artist}「${p.anchor.title}」${p.anchor.sale}の落札額 ${p.anchor.usdLabel}`,
+      usdLabel(p.anchor.usd),
+    ],
+    [
+      "× 物価の補正",
+      `米国の消費者物価指数 ${CPI_YEAR[p.anchor.year]}（${p.anchor.year}年平均）→ ${CPI_NOW.value}（${CPI_NOW.label}）`,
+      `×${r.cpiFactor.toFixed(2)}`,
+    ],
+    ["× 知名度", r.popularityWhy, `×${r.popularity.toFixed(2)}`],
+    [
+      "× 美術史の重み",
+      `5つの物差しの合計 ${total} ÷ 基準の作品 ${p.anchor.scoreTotal}（${p.anchor.scoreWhy}）`,
+      `×${r.weight.toFixed(2)}`,
+    ],
+    ["× 状態・来歴", p.condition.why, `×${p.condition.value.toFixed(1)}`],
+  ];
+  return (
+    <>
+      <H2>もし売られたら？　アオハル推定価格</H2>
+      <div className="grid gap-0.5 rounded-[12px] border-2 border-[#B8892E] bg-white px-4 py-3.5">
+        <span className="text-[12px] font-black tracking-wider text-[#B8892E]">
+          推定価格
+        </span>
+        <span className="text-[40px] font-black leading-tight tabular-nums sm:text-[52px]">
+          {yenLabel(r.yen)}
+        </span>
+        <span className="text-[14px] font-bold">
+          幅：{yenLabel(r.low)}〜{yenLabel(r.high)}
+          {rank
+            ? `　／　アオハル推定価格ランキング ${rank.rank}位（計算ずみ ${rank.of}点中）`
+            : ""}
+        </span>
+        <span className="text-[12px] text-[#5A5D73]">{FX.label}</span>
+      </div>
+      <div className="mt-3 rounded-[10px] border border-[#B8892E] bg-[#FFF7E0] px-4 py-3">
+        <table className="w-full border-collapse text-[13px]">
+          <tbody>
+            {rows.map(([a, b, c]) => (
+              <tr key={a}>
+                <th
+                  scope="row"
+                  className="w-[7.5em] whitespace-nowrap border-b border-[#E9DDB8] py-1.5 pr-2 text-left align-top font-bold"
+                >
+                  {a}
+                </th>
+                <td className="border-b border-[#E9DDB8] py-1.5">{b}</td>
+                <td className="whitespace-nowrap border-b border-[#E9DDB8] py-1.5 pl-2 text-right align-top font-black tabular-nums">
+                  {c}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="m-0 mt-2 font-black">
+          推定：{usdLabel(r.usd)} × {FX.yenPerUsd}円 ＝ {yenLabel(r.yen)}（幅は
+          0.5〜1.5倍）
+        </p>
+        <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#5A5D73]">
+          この価格は、公開した計算式による「遊びの推定」です。実際に売買されるものではなく、美術館の所蔵品の多くは売られることがありません。知名度は
+          {VIEWS.period}の比で、上限は{VIEWS.cap}
+          倍。美術史の重みの点数はアオハルラーンの目安です。
+        </p>
+        <p className="m-0 mt-1 text-[11.5px] leading-relaxed text-[#5A5D73]">
+          数字の出典：
+          <a
+            href={p.anchor.source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#5A5D73] underline"
+          >
+            {p.anchor.source.label}
+          </a>
+          ／
+          <a
+            href={CPI_YEAR_SOURCE.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#5A5D73] underline"
+          >
+            {CPI_YEAR_SOURCE.label}
+          </a>
+          ／
+          <a
+            href={CPI_NOW.source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#5A5D73] underline"
+          >
+            {CPI_NOW.source.label}
+          </a>
+          ／
+          <a
+            href={VIEWS.source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#5A5D73] underline"
+          >
+            {VIEWS.source.label}
+          </a>
+          ／
+          <a
+            href={FX.source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#5A5D73] underline"
+          >
+            {FX.source.label}
+          </a>
+        </p>
+      </div>
+    </>
   );
 }

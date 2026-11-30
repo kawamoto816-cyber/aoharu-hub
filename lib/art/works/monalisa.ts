@@ -91,6 +91,29 @@ export const MONALISA: ArtWork = {
       why: "後の肖像画の型になり、現代美術でもくり返し引用される",
     },
   ],
+  price: {
+    anchor: {
+      title: "サルバトール・ムンディ",
+      artist: "レオナルド・ダ・ヴィンチ（とされる）",
+      sale: "2017年11月、クリスティーズ（ニューヨーク）",
+      year: 2017,
+      usd: 450_300_000,
+      usdLabel: "約4億5,030万ドル",
+      source: {
+        label:
+          "NPR「Da Vinci Portrait Of Christ Sells For Record-Shattering $450 Million」",
+        url: "https://www.npr.org/sections/thetwo-way/2017/11/16/564527819/da-vinci-portrait-of-christ-sells-for-record-shattering-450-million",
+      },
+      scoreTotal: 19,
+      scoreWhy: "革新性4・技術3（傷みと修復が多い）・希少性5・物語5・影響2",
+      views: 320_976,
+    },
+    views: 1_830_380,
+    condition: {
+      value: 1,
+      why: "来歴がはっきりしていて、美術館で保存されている",
+    },
+  },
   compare: [
     {
       id: "pearl",

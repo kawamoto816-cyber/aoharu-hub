@@ -1,5 +1,7 @@
 // アート鑑賞の技法（大人向け・2026-11-29 じゅんさんの決定）の作品ページの型。
 // 型は 11/29 にじゅんさんが OK した試作（https://claude.ai/artifact/B8BrnnRNdUVchXKCBHApvA）と同じ項目。
+import type { PriceInput } from "./price";
+
 // 守ること：事実は所蔵先・公的なデータベースで確かめ、出典を sources に残す。確かめられないことは書かない。
 // 画像はパブリックドメインか利用条件が公開されているものだけ。出典・作者・ライセンスを必ず表示する。
 
@@ -94,6 +96,9 @@ export interface ArtWork {
   stories: { title: string; body: string }[];
   /** なぜ価値が高いのか（5つの物差し） */
   values: { key: ValueKey; score: 1 | 2 | 3 | 4 | 5; why: string }[];
+  /** アオハル推定価格の材料（出典つき）。ないときは priceNote に理由 */
+  price?: PriceInput;
+  priceNote?: string;
   /** 比べて見る */
   compare: { id: string; text: string }[];
   /** 使う見方の型 */
