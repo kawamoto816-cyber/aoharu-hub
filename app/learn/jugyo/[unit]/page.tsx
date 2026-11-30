@@ -75,8 +75,40 @@ export default async function Page({ params }: { params: Promise<{ unit: string 
     scenes: toScenes(l),
   }));
   const reveal = lec.sections.find((s) => s.reveal)?.reveal;
+  // 検索エンジン向けの構造化データ (学習教材・パンくず)。2026-11-30 打ち手1。ページに出ている事実だけ。
+  const ldName = plain(info?.name ?? unit);
+  const ldSpan = jugyoSpan(unit);
+  const ldUrl = `${SITE}${jugyoHref(unit)}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      name: `${ldName}（ちょっと待った授業）`,
+      description: `${info ? `${info.level}${info.subject}「${ldName}」` : ldName}を、2人のキャラが図を見ながら話す授業。とちゅうで止まって問題に答えてから続きへ進む。`,
+      url: ldUrl,
+      inLanguage: "ja",
+      learningResourceType: "音声つきの授業（とちゅうで問題）",
+      interactivityType: "mixed",
+      isAccessibleForFree: true,
+      ...(ldSpan ? { timeRequired: `PT${ldSpan.minutes}M` } : {}),
+      ...(info ? { educationalLevel: info.level, about: { "@type": "Thing", name: `${info.subject}・${info.group}` } } : {}),
+      audience: { "@type": "EducationalAudience", educationalRole: "student" },
+      publisher: { "@type": "Organization", name: "株式会社ブルースプリング", url: SITE },
+      isPartOf: { "@type": "WebSite", name: "アオハルラーン", url: `${SITE}/learn` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "まなぶ", item: `${SITE}/learn` },
+        { "@type": "ListItem", position: 2, name: "ちょっと待った授業", item: `${SITE}${JUGYO_HOME}` },
+        { "@type": "ListItem", position: 3, name: ldName, item: ldUrl },
+      ],
+    },
+  ];
   return (
     <LearnShell crumbs={[{ href: "/learn", label: "まなぶ" }, { href: JUGYO_HOME, label: "ちょっと待った授業" }, { label: info?.name ?? unit }]}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
         ちょっと待った授業{info && `　${info.level}・${info.subject}・${info.group}`}
       </p>
