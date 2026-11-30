@@ -140,7 +140,28 @@ export interface FormulaFigure extends FigureBase {
   prose?: boolean;
 }
 
+/** 色相環：色相を時計回りに輪に並べる（美術）。hex は画面に出す色の目安。pairs は補色などを結ぶ線（hues の番号）。 */
+export interface ColorWheelFigure extends FigureBase {
+  type: "colorwheel";
+  hues: { label: string; hex: string }[];
+  pairs?: [number, number][];
+  /** 輪の真ん中の言葉 */
+  center?: string;
+}
+/** 色見本の帯：明度・彩度の段階や配色の例を、色の四角で横に並べる（美術）。 */
+export interface SwatchesFigure extends FigureBase {
+  type: "swatches";
+  rows: {
+    /** 帯の左の名前（例「明度」） */
+    label: string;
+    items: { hex: string; label?: string }[];
+    /** 帯の両はしの言葉（例 ["低い（暗い）", "高い（明るい）"]） */
+    ends?: [string, string];
+  }[];
+}
 export type Figure =
+  | ColorWheelFigure
+  | SwatchesFigure
   | FlowFigure
   | CycleFigure
   | CompareFigure

@@ -1661,6 +1661,7 @@ export const SUBJECTS: SchoolSubject[] = [
         "units": [
           {
             "id": "j-art-iro",
+            "href": "/learn/lecture/j-art-iro",
             "name": "色の三要素と色相環",
             "engines": [
               "覚える"

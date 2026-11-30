@@ -7,6 +7,7 @@ import { CompareFig, TimelineFig, TreeFig } from "./TableFigs";
 import { NumberLineFig } from "./NumberLineFig";
 import { AreaFig } from "./AreaFig";
 import { FormulaFig } from "./FormulaFig";
+import { ColorWheelFig, SwatchesFig } from "./ColorFigs";
 
 // 図解レクチャーの図の外枠。型 (fig.type) ごとに部品をえらび、見出し・注・読み上げ用の説明をつける。
 
@@ -17,6 +18,10 @@ const num = (v: number) => (v < 0 ? `マイナス${-v}` : v > 0 ? `プラス${v}
 export function describe(fig: Figure): string {
   if (fig.desc) return fig.desc;
   switch (fig.type) {
+    case "colorwheel":
+      return `色相環。${fig.hues.map((h) => h.label).join("、")}が時計回りに並ぶ。${fig.pairs?.length ? `向かい合う組：${fig.pairs.map(([a, b]) => `${fig.hues[a]?.label}と${fig.hues[b]?.label}`).join("、")}。` : ""}`;
+    case "swatches":
+      return `色見本。${fig.rows.map((r) => `${plain(r.label)}：${r.items.map((it) => it.label ?? "").filter(Boolean).join("、")}${r.ends ? `（${r.ends[0]}から${r.ends[1]}へ）` : ""}`).join("。")}。`;
     case "flow":
       return `流れの図。${fig.steps.map((s, i) => (i > 0 && fig.arrows?.[i - 1] ? `（${fig.arrows[i - 1]}）→ ` : i > 0 ? "→ " : "") + n(s)).join(" ")}。`;
     case "cycle":
@@ -48,6 +53,10 @@ export function describe(fig: Figure): string {
 
 function Body({ fig }: { fig: Figure }) {
   switch (fig.type) {
+    case "colorwheel":
+      return <ColorWheelFig fig={fig} />;
+    case "swatches":
+      return <SwatchesFig fig={fig} />;
     case "flow":
       return <FlowFig fig={fig} />;
     case "cycle":
