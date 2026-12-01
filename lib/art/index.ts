@@ -33,6 +33,7 @@ import { KUJAKU } from "./works/kujaku";
 import { MONALISA } from "./works/monalisa";
 import { NIOU } from "./works/niou";
 import { NACHI } from "./works/nachi";
+import { NORYO } from "./works/noryo";
 import { PEARL } from "./works/pearl";
 import { RAKUCHU } from "./works/rakuchu";
 import { SAKURA } from "./works/sakura";
@@ -108,6 +109,7 @@ export const ART_WORKS: ArtWork[] = [
   HAYARAIGO,
   KEGON,
   HYONEN,
+  NORYO,
   MONALISA,
   VENUS,
   PEARL,
