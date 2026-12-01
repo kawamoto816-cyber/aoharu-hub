@@ -3,6 +3,7 @@ import type { ArtGroup, ArtWork } from "./types";
 import { BANDAINAGON } from "./works/bandainagon";
 import { CHOJUGIGA } from "./works/chojugiga";
 import { DOSHOKU } from "./works/doshoku";
+import { FUGEN } from "./works/fugen";
 import { FUJIN } from "./works/fujin";
 import { GENJI } from "./works/genji";
 import { KAKITSUBATA } from "./works/kakitsubata";
@@ -40,6 +41,7 @@ export const ART_WORKS: ArtWork[] = [
   DOSHOKU,
   KARAJISHI,
   MOKO,
+  FUGEN,
   MONALISA,
   VENUS,
   PEARL,
