@@ -11,6 +11,7 @@ import { FUGEN } from "./works/fugen";
 import { FUJIN } from "./works/fujin";
 import { GENJI } from "./works/genji";
 import { HIKONE } from "./works/hikone";
+import { HINOKI } from "./works/hinoki";
 import { KAEDE } from "./works/kaede";
 import { KAEN } from "./works/kaen";
 import { KAKITSUBATA } from "./works/kakitsubata";
@@ -66,6 +67,7 @@ export const ART_WORKS: ArtWork[] = [
   BYODOIN,
   TAKAMATSU,
   DAIBUTSU,
+  HINOKI,
   MONALISA,
   VENUS,
   PEARL,
