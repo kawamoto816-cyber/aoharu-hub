@@ -15,6 +15,7 @@ import { GANJIN } from "./works/ganjin";
 import { GENJI } from "./works/genji";
 import { HIKONE } from "./works/hikone";
 import { HINOKI } from "./works/hinoki";
+import { JUBEN } from "./works/juben";
 import { KAEDE } from "./works/kaede";
 import { KAEN } from "./works/kaen";
 import { KAKITSUBATA } from "./works/kakitsubata";
@@ -86,6 +87,7 @@ export const ART_WORKS: ArtWork[] = [
   SENSEKI,
   FUSHIN,
   FUNABASHI,
+  JUBEN,
   MONALISA,
   VENUS,
   PEARL,
