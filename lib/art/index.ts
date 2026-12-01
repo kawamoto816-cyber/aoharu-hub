@@ -23,6 +23,7 @@ import { JUBEN } from "./works/juben";
 import { KAEDE } from "./works/kaede";
 import { KAEN } from "./works/kaen";
 import { KAKITSUBATA } from "./works/kakitsubata";
+import { KEGON } from "./works/kegon";
 import { KININ } from "./works/kinin";
 import { KARAJISHI } from "./works/karajishi";
 import { KOHAKUBAI } from "./works/kohakubai";
@@ -104,6 +105,7 @@ export const ART_WORKS: ArtWork[] = [
   SAKURA,
   YORITOMO,
   HAYARAIGO,
+  KEGON,
   MONALISA,
   VENUS,
   PEARL,
