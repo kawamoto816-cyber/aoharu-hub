@@ -44,6 +44,7 @@ import { KASUGA } from "./works/kasuga";
 import { TENTO } from "./works/tento";
 import { SHORINJI } from "./works/shorinji";
 import { FUKUKEN } from "./works/fukuken";
+import { SHUKONGO } from "./works/shukongo";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -174,6 +175,7 @@ export const ART_WORKS: ArtWork[] = [
   TENTO,
   SHORINJI,
   FUKUKEN,
+  SHUKONGO,
   MONALISA,
   VENUS,
   PEARL,
