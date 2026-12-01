@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 阿弥陀如来坐像（平等院鳳凰堂・定朝）。作者・年・像高・寄木造・定朝様・雲中供養菩薩・天蓋は平等院の公式サイト（彫刻・歴史のページ）、
 // ヒノキと漆箔の仕上げは観光庁の多言語解説文で確認（2026-12-01）。
 // 内部拝観のしかたは今回の資料で確かめられなかったので書かない。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（1910年刊『Japanese Temples and Their Treasures』の写真、PD-old-100）。12/2 に追加。
 
 export const BYODOIN: ArtWork = {
   id: "byodoin",
@@ -21,8 +21,21 @@ export const BYODOIN: ArtWork = {
     ["大きさ", "像高277.2cm（丈六）"],
     ["所蔵", "平等院（京都府宇治市。鳳凰堂に安置）"],
   ],
-  noImage:
-    "画像は、利用条件を確かめられる写真が見つかりしだい載せます。平等院の公式サイトで写真を見られます。",
+  image: {
+    src: "/media/art/byodoin.jpg",
+    width: 984,
+    height: 1200,
+    alt: "雲のような模様の大きな光背を背に、手を組んで座る阿弥陀如来の白黒写真",
+    note: "1910年の本に載った写真",
+    credit: {
+      via: "Wikimedia Commons",
+      author:
+        "作者不明（『Japanese Temples and Their Treasures』審美書院、1910年）",
+      license: "Public domain",
+      source:
+        "https://commons.wikimedia.org/wiki/File:%E3%80%8EJapanese_Temples_and_Their_Treasures%E3%80%8F%E5%AE%9A%E6%9C%9D%E3%80%8A%E9%98%BF%E5%BC%A5%E9%99%80%E5%A6%82%E6%9D%A5%E5%9D%90%E5%83%8F%E3%80%8B1053%E5%B9%B4%E3%80%81%E5%B9%B3%E5%AE%89%E6%99%82%E4%BB%A3%E3%80%81%E5%B9%B3%E7%AD%89%E9%99%A2%EF%BC%88%E9%B3%B3%E5%87%B0%E5%A0%82%E6%89%80%E5%9C%A8%EF%BC%89%E3%80%81%E4%BA%AC%E9%83%BD.jpg",
+    },
+  },
   official: {
     label: "平等院「彫刻（阿弥陀如来坐像）」",
     url: "https://www.byodoin.or.jp/learn/sculpture/",
