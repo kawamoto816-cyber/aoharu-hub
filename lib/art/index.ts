@@ -80,6 +80,7 @@ import { ADRESSE } from "./works/adresse";
 import { TRONIE } from "./works/tronie";
 import { MADAMEX } from "./works/madamex";
 import { MOULINROUGE } from "./works/moulinrouge";
+import { FAITH } from "./works/faith";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -250,6 +251,7 @@ export const ART_WORKS: ArtWork[] = [
   TRONIE,
   MADAMEX,
   MOULINROUGE,
+  FAITH,
   WAVE,
   SOSHUN,
 ];
