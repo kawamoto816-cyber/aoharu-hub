@@ -7,6 +7,7 @@ import { CHOJUGIGA } from "./works/chojugiga";
 import { DAIBUTSU } from "./works/daibutsu";
 import { DOSHOKU } from "./works/doshoku";
 import { EKA } from "./works/eka";
+import { FUNABASHI } from "./works/funabashi";
 import { FUSHIN } from "./works/fushin";
 import { FUGEN } from "./works/fugen";
 import { FUJIN } from "./works/fujin";
@@ -84,6 +85,7 @@ export const ART_WORKS: ArtWork[] = [
   SANJUSAN,
   SENSEKI,
   FUSHIN,
+  FUNABASHI,
   MONALISA,
   VENUS,
   PEARL,
