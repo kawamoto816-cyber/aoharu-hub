@@ -25,6 +25,7 @@ import { KININ } from "./works/kinin";
 import { KARAJISHI } from "./works/karajishi";
 import { KOHAKUBAI } from "./works/kohakubai";
 import { MOKO } from "./works/moko";
+import { KUJAKU } from "./works/kujaku";
 import { MONALISA } from "./works/monalisa";
 import { NIOU } from "./works/niou";
 import { NACHI } from "./works/nachi";
@@ -94,6 +95,7 @@ export const ART_WORKS: ArtWork[] = [
   YASHOKU,
   HEIJI,
   IPPEN,
+  KUJAKU,
   MONALISA,
   VENUS,
   PEARL,
