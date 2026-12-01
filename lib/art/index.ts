@@ -15,6 +15,7 @@ import { HINOKI } from "./works/hinoki";
 import { KAEDE } from "./works/kaede";
 import { KAEN } from "./works/kaen";
 import { KAKITSUBATA } from "./works/kakitsubata";
+import { KININ } from "./works/kinin";
 import { KARAJISHI } from "./works/karajishi";
 import { KOHAKUBAI } from "./works/kohakubai";
 import { MOKO } from "./works/moko";
@@ -70,6 +71,7 @@ export const ART_WORKS: ArtWork[] = [
   DAIBUTSU,
   HINOKI,
   NACHI,
+  KININ,
   MONALISA,
   VENUS,
   PEARL,
