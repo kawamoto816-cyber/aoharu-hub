@@ -70,6 +70,7 @@ import { ARISTOTLE } from "./works/aristotle";
 import { RAINYDAY } from "./works/rainyday";
 import { SISTERS } from "./works/sisters";
 import { CYPRESSES } from "./works/cypresses";
+import { BEDROOM } from "./works/bedroom";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -230,6 +231,7 @@ export const ART_WORKS: ArtWork[] = [
   RAINYDAY,
   SISTERS,
   CYPRESSES,
+  BEDROOM,
   WAVE,
   SOSHUN,
 ];
