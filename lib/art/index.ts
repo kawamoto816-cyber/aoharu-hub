@@ -20,6 +20,7 @@ import { KOHAKUBAI } from "./works/kohakubai";
 import { MOKO } from "./works/moko";
 import { MONALISA } from "./works/monalisa";
 import { NIOU } from "./works/niou";
+import { NACHI } from "./works/nachi";
 import { PEARL } from "./works/pearl";
 import { RAKUCHU } from "./works/rakuchu";
 import { SHIGISAN } from "./works/shigisan";
@@ -68,6 +69,7 @@ export const ART_WORKS: ArtWork[] = [
   TAKAMATSU,
   DAIBUTSU,
   HINOKI,
+  NACHI,
   MONALISA,
   VENUS,
   PEARL,
