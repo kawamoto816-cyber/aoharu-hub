@@ -26,6 +26,7 @@ import { SOSHUN } from "./works/soshun";
 import { STARRY } from "./works/starry";
 import { VENUS } from "./works/venus";
 import { WAVE } from "./works/wave";
+import { YATSUHASHI } from "./works/yatsuhashi";
 import { YUKIMATSU } from "./works/yukimatsu";
 
 // アート鑑賞の技法：作品ページの一覧（T1。まず試作10点を本番の型で。2026-12-01）。
@@ -56,6 +57,7 @@ export const ART_WORKS: ArtWork[] = [
   KAEDE,
   NIOU,
   KAEN,
+  YATSUHASHI,
   MONALISA,
   VENUS,
   PEARL,
