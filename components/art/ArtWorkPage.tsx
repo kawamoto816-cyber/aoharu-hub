@@ -335,6 +335,7 @@ function PriceBlock({ w, total }: { w: ArtWork; total: number }) {
     ],
     ["× 状態・来歴", p.condition.why, `×${p.condition.value.toFixed(1)}`],
   ];
+  if (p.quantity) rows.push(["× 数", p.quantity.why, `×${p.quantity.value}`]);
   return (
     <>
       <H2>もし売られたら？　アオハル推定価格</H2>

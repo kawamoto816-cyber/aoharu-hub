@@ -90,6 +90,8 @@ export interface PriceInput {
   /** 知名度の倍率を決め打ちにするとき（例：同じ版画の別の刷りが基準なので 1） */
   popularityFixed?: { value: number; why: string };
   condition: { value: number; why: string };
+  /** 数の補正（基準が1点で、この作品が何点かの組のとき。例：30幅の連作なら30） */
+  quantity?: { value: number; why: string };
 }
 
 export interface PriceResult {
@@ -130,7 +132,8 @@ export function estimatePrice(p: PriceInput, scoreTotal: number): PriceResult {
     popularityWhy = "閲覧数が取れなかったため1倍";
   }
   const weight = scoreTotal / p.anchor.scoreTotal;
-  const usd = base * popularity * weight * p.condition.value;
+  const usd =
+    base * popularity * weight * p.condition.value * (p.quantity?.value ?? 1);
   const yen = usd * FX.yenPerUsd;
   return {
     base,
