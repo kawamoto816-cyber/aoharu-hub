@@ -25,6 +25,7 @@ export const CPI_NOW = {
 
 /** 落札年の年平均（米国 CPI-U、1982-84=100） */
 export const CPI_YEAR: Record<number, number> = {
+  1990: 130.7,
   2004: 188.9,
   2008: 215.303,
   2017: 245.12,
@@ -36,7 +37,7 @@ export const CPI_YEAR: Record<number, number> = {
 };
 export const CPI_YEAR_SOURCE = {
   label:
-    "米国労働統計局「Consumer Price Index, annual and semi-annual」（2004・2008年は US Inflation Calculator の表）",
+    "米国労働統計局「Consumer Price Index, annual and semi-annual」（1990・2004・2008年は US Inflation Calculator の表）",
   url: "https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexannualandsemiannual_table.htm",
 };
 
