@@ -25,6 +25,7 @@ import { SHORIN } from "./works/shorin";
 import { SHUTO } from "./works/shuto";
 import { SOSHUN } from "./works/soshun";
 import { STARRY } from "./works/starry";
+import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
 import { WAVE } from "./works/wave";
 import { YATSUHASHI } from "./works/yatsuhashi";
@@ -62,6 +63,7 @@ export const ART_WORKS: ArtWork[] = [
   YATSUHASHI,
   YOHEN,
   BYODOIN,
+  TAKAMATSU,
   MONALISA,
   VENUS,
   PEARL,
