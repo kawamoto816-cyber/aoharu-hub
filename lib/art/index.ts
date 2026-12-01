@@ -15,6 +15,7 @@ import { GANJIN } from "./works/ganjin";
 import { GENJI } from "./works/genji";
 import { HABOKU } from "./works/haboku";
 import { FUSENRYO } from "./works/fusenryo";
+import { UNOHANA } from "./works/unohana";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -116,6 +117,7 @@ export const ART_WORKS: ArtWork[] = [
   KATAWA,
   HABOKU,
   FUSENRYO,
+  UNOHANA,
   MONALISA,
   VENUS,
   PEARL,
