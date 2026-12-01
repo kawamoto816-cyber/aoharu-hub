@@ -10,6 +10,7 @@ import { FUJIN } from "./works/fujin";
 import { GENJI } from "./works/genji";
 import { HIKONE } from "./works/hikone";
 import { KAEDE } from "./works/kaede";
+import { KAEN } from "./works/kaen";
 import { KAKITSUBATA } from "./works/kakitsubata";
 import { KARAJISHI } from "./works/karajishi";
 import { KOHAKUBAI } from "./works/kohakubai";
@@ -54,6 +55,7 @@ export const ART_WORKS: ArtWork[] = [
   EKA,
   KAEDE,
   NIOU,
+  KAEN,
   MONALISA,
   VENUS,
   PEARL,
