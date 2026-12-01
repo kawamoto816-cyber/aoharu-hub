@@ -18,6 +18,7 @@ import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
 import { HIKONE } from "./works/hikone";
 import { HINOKI } from "./works/hinoki";
+import { HYONEN } from "./works/hyonen";
 import { IPPEN } from "./works/ippen";
 import { JUBEN } from "./works/juben";
 import { KAEDE } from "./works/kaede";
@@ -106,6 +107,7 @@ export const ART_WORKS: ArtWork[] = [
   YORITOMO,
   HAYARAIGO,
   KEGON,
+  HYONEN,
   MONALISA,
   VENUS,
   PEARL,
