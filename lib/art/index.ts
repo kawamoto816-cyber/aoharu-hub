@@ -38,6 +38,7 @@ import { ROUKAKU } from "./works/roukaku";
 import { JUICHIMEN } from "./works/juichimen";
 import { YAMAI } from "./works/yamai";
 import { SHUMOSHUKU } from "./works/shumoshuku";
+import { FUJIHANA } from "./works/fujihana";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -162,6 +163,7 @@ export const ART_WORKS: ArtWork[] = [
   JUICHIMEN,
   YAMAI,
   SHUMOSHUKU,
+  FUJIHANA,
   MONALISA,
   VENUS,
   PEARL,
