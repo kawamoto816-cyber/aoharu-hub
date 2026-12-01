@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 金印「漢委奴国王」（福岡市博物館）。大きさ・重さ・金の純度・蛇のつまみ・読み方・後漢書は福岡市博物館の Google Arts & Culture の解説、
 // 発見・黒田家・亀井南冥・1954年の国宝指定・1978年に福岡市へは福岡市の「博多文化」（2010年）、純度と蛇の鱗の数はサライ.jp（2017年）でも確認（2026-12-01）。
 // 見つけた人の名前は、資料に「だれが・どこで見つけたかは議論が残る」とあるので書かない。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
 
 export const KININ: ArtWork = {
   id: "kinin",
@@ -22,7 +22,19 @@ export const KININ: ArtWork = {
     ["所蔵", "福岡市博物館"],
     ["国宝の指定", "1954年"],
   ],
-  noImage: "画像は、利用条件を確かめられるものが見つかりしだい載せます。",
+  image: {
+    src: "/media/art/kinin.jpg",
+    width: 640,
+    height: 350,
+    alt: "蛇のつまみのついた小さな金の印と、その印面",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "不明（中国語版ウィキペディアの投稿者による画像）",
+      license: "Public domain",
+      source:
+        "https://commons.wikimedia.org/wiki/File:King_of_Na_gold_seal.jpg",
+    },
+  },
   official: {
     label: "福岡市博物館「国宝 金印『漢委奴国王』」（Google Arts & Culture）",
     url: "https://artsandculture.google.com/asset/-gG-6FNFVDNmvQ",

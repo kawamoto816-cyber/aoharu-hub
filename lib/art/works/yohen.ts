@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 曜変天目（稲葉天目・静嘉堂文庫美術館）。伝来と岩﨑小彌太の言葉は静嘉堂の報道資料（2024年）、
 // 大きさ・福建省建窯・世界に3碗・見た目はインターネットミュージアム（2013年）、年代は Precious.jp（2018年）でも確認（2026-12-01）。
 // 国宝に指定された年、ほかの2碗の所蔵先は今回の資料にないので書かない。いまの展示予定も書かない。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
 
 export const YOHEN: ArtWork = {
   id: "yohen",
@@ -21,7 +21,19 @@ export const YOHEN: ArtWork = {
     ["大きさ", "高さ7.2cm、口径12.2cm"],
     ["所蔵", "静嘉堂文庫美術館（東京）"],
   ],
-  noImage: "画像は、利用条件を確かめられるものが見つかりしだい載せます。",
+  image: {
+    src: "/media/art/yohen.jpg",
+    width: 1165,
+    height: 1200,
+    alt: "黒い茶碗の内側に、青く光る斑点が星のように散らばる",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "座右宝刊行会（写真）",
+      license: "Public domain",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Yōhen_Tenmoku_(Seikadō_Bunko_Art_Museum).jpg",
+    },
+  },
   official: {
     label: "静嘉堂文庫美術館「眼福」展 報道資料（2024年）",
     url: "https://seikado.or.jp/pdf/20240621_release03.pdf",

@@ -20,7 +20,21 @@ export const NIOU: ArtWork = {
     ["大きさ", "像高 約8.4m（2体とも）"],
     ["所蔵", "東大寺（奈良市。南大門に安置）"],
   ],
-  noImage: "画像は、利用条件を確かめられる写真が見つかりしだい載せます。",
+  image: {
+    src: "/media/art/niou.jpg",
+    width: 798,
+    height: 1200,
+    alt: "口を閉じた吽形の金剛力士像。筋肉の張った体で立つ",
+    note: "吽形",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Bamse（写真）",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Nio_Ungyo_at_Todaiji_Nandaimon.jpg",
+    },
+  },
   official: {
     label: "東大寺「Nandai-mon（南大門）」",
     url: "https://www.todaiji.or.jp/en/information/nandaimon/",

@@ -21,8 +21,19 @@ export const ASHURA: ArtWork = {
     ["所蔵", "興福寺（奈良市。国宝館で常時公開）"],
     ["国宝の指定名称", "乾漆八部衆立像"],
   ],
-  noImage:
-    "画像は、利用条件を確かめられる写真が見つかりしだい載せます。興福寺の公式サイトで写真を見られます。",
+  image: {
+    src: "/media/art/ashura.jpg",
+    width: 1117,
+    height: 1200,
+    alt: "三つの顔をもつ阿修羅像の正面の顔のアップ（白黒写真）",
+    note: "正面の顔",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "今泉篤男ほか（写真）",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Kofukuji_Ashura_1.jpg",
+    },
+  },
   official: {
     label: "興福寺「阿修羅像【八部衆】」",
     url: "https://www.kohfukuji.com/property/b-0009/",

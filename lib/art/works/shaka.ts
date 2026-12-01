@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 釈迦三尊像（法隆寺金堂・止利）。年・作者・銘文の内容・材料は観光庁の多言語解説文（2019年）、
 // 像高・様式・670年の火災の謎は和樂web（2018年）で確認（2026-12-01）。
 // 1949年の金堂の火災は今回の資料にないので書かない。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
 
 export const SHAKA: ArtWork = {
   id: "shaka",
@@ -21,7 +21,18 @@ export const SHAKA: ArtWork = {
     ["大きさ", "像高 中尊86.4cm、左脇侍90.7cm、右脇侍92.4cm"],
     ["所蔵", "法隆寺（奈良県斑鳩町。金堂の中の間に安置）"],
   ],
-  noImage: "画像は、利用条件を確かめられる写真が見つかりしだい載せます。",
+  image: {
+    src: "/media/art/shaka.jpg",
+    width: 1187,
+    height: 922,
+    alt: "中央に座る釈迦如来と、左右に立つ2体の菩薩。うしろに大きな光背（白黒写真）",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "小川一真（写真）",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Horyuji_Shaka_Triad.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文データベース「釈迦三尊像」",
     url: "https://www.mlit.go.jp/tagengo-db/R1-00172.html",

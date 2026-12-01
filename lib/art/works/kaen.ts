@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 火焔型土器（新潟県笹山遺跡出土深鉢形土器・十日町市）。指定名称・点数・指定の年・展示は新潟県観光協会と十日町市の計画書（令和7年・案）、
 // 年代と使い道の考え方・模様は観光庁の多言語解説文で確認（2026-12-01）。
 // No.1 の高さは資料で確かめられなかったので書かない。「火焔」の名の由来の遺跡も、今回の資料にないので書かない。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
 
 export const KAEN: ArtWork = {
   id: "kaen",
@@ -22,7 +22,20 @@ export const KAEN: ArtWork = {
     ["所蔵", "十日町市（十日町市博物館で常設展示）"],
     ["国宝の指定", "1999年（指定名称「新潟県笹山遺跡出土深鉢形土器」）"],
   ],
-  noImage: "画像は、利用条件を確かめられる写真が見つかりしだい載せます。",
+  image: {
+    src: "/media/art/kaen.jpg",
+    width: 1200,
+    height: 1191,
+    alt: "口のまわりに炎のような大きな突起が4つ立ち上がる縄文土器",
+    note: "国宝指定番号1（No.1）",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Saigen Jiro（写真）",
+      license: "Public domain",
+      source:
+        "https://commons.wikimedia.org/wiki/File:笹山遺跡出土_火焔型土器_(深鉢形)_(国宝指定番号1).JPG",
+    },
+  },
   official: {
     label: "新潟県観光協会「十日町市博物館（国宝 火焔型土器）」",
     url: "https://niigata-kankou.or.jp/spot/detail_43096.html",

@@ -124,7 +124,19 @@ export function ArtWorkPage({ w }: { w: ArtWork }) {
                 >
                   {w.image.credit.via}
                 </a>
-                ／{w.image.credit.author}／{w.image.credit.license}
+                ／{w.image.credit.author}／
+                {w.image.credit.licenseUrl ? (
+                  <a
+                    href={w.image.credit.licenseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#5A5D73] underline"
+                  >
+                    {w.image.credit.license}
+                  </a>
+                ) : (
+                  w.image.credit.license
+                )}
               </figcaption>
             </figure>
           ) : (

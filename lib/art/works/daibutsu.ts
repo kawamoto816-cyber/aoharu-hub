@@ -2,7 +2,7 @@ import type { ArtWork } from "../types";
 
 // 盧舎那仏坐像（東大寺・奈良の大仏）。詔・鋳造・火災・重源と公慶の修理・大仏殿は東大寺の公式サイト（英語版の歴史と大仏殿のページ）、
 // 開眼供養の日・像高・材料の量・当初の部分・蓮弁の線刻は nippon.com（2025年）で確認（2026-12-01）。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
 
 export const DAIBUTSU: ArtWork = {
   id: "daibutsu",
@@ -20,7 +20,20 @@ export const DAIBUTSU: ArtWork = {
     ["大きさ", "像高14.98m（推定の重さ約250トン）"],
     ["所蔵", "東大寺（奈良市。大仏殿に安置）"],
   ],
-  noImage: "画像は、利用条件を確かめられる写真が見つかりしだい載せます。",
+  image: {
+    src: "/media/art/daibutsu.jpg",
+    width: 1200,
+    height: 800,
+    alt: "大仏殿の中に座る、巨大な銅の盧舎那仏",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Gilles Desjardins（写真）",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Daibutsu_Grand_bouddha_-_Tōdai-ji_-_Nara.jpg",
+    },
+  },
   official: {
     label: "東大寺「Daibutsu-den（大仏殿）」",
     url: "https://www.todaiji.or.jp/en/information/daibutsuden/",

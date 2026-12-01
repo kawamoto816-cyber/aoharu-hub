@@ -2,7 +2,7 @@ import type { ArtWork } from "../types";
 
 // 八橋蒔絵螺鈿硯箱（尾形光琳・東京国立博物館）。指定名称・構造・材料・指定の年は文化遺産オンライン、
 // 大きさ・18世紀・伊勢物語との関係・留守文様は和樂web（2017年）で確認（2026-12-01）。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
 
 export const YATSUHASHI: ArtWork = {
   id: "yatsuhashi",
@@ -21,8 +21,20 @@ export const YATSUHASHI: ArtWork = {
     ["所蔵", "東京国立博物館"],
     ["国宝の指定", "1967年"],
   ],
-  noImage:
-    "画像は、利用条件を確かめられるものが見つかりしだい載せます。東京国立博物館の「e国宝」で写真を見られます。",
+  image: {
+    src: "/media/art/yatsuhashi.jpg",
+    width: 1200,
+    height: 1013,
+    alt: "黒漆の箱に、金の燕子花と、鉛の黒い橋が斜めにかかる硯箱",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "東京国立博物館",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Writing_Box_Yatsuhashi_bridge_design.jpg",
+    },
+  },
   official: {
     label: "文化遺産オンライン「八橋蒔絵螺鈿硯箱」",
     url: "https://online.bunka.go.jp/heritages/detail/189086",
