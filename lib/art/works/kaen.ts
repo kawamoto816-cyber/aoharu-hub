@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 火焔型土器（新潟県笹山遺跡出土深鉢形土器・十日町市）。指定名称・点数・指定の年・展示は新潟県観光協会と十日町市の計画書（令和7年・案）、
 // 年代と使い道の考え方・模様は観光庁の多言語解説文で確認（2026-12-01）。
 // No.1 の高さは資料で確かめられなかったので書かない。「火焔」の名の由来の遺跡も、今回の資料にないので書かない。
-// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は docs/art-price.md の規則で計算（閲覧数は2026-12-01にPC側で取得）。
 
 export const KAEN: ArtWork = {
   id: "kaen",
@@ -94,7 +94,33 @@ export const KAEN: ArtWork = {
       why: "縄文の造形の代表として紹介されつづけている",
     },
   ],
-  priceNote: "推定価格は、Wikipedia の閲覧数を確かめてから計算します。",
+  price: {
+    anchor: {
+      title: "大日如来坐像",
+      artist: "運慶（とされる）",
+      sale: "2008年3月、クリスティーズ（ニューヨーク）",
+      year: 2008,
+      usd: 14_377_000,
+      usdLabel: "約1,438万ドル（手数料こみ）",
+      source: {
+        label:
+          "The Art Wolf「Dainichi Nyorai sold」（2008年3月20日。日本美術の落札記録と報じた）",
+        url: "https://theartwolf.com/news/dainichi-nyorai-sold/",
+      },
+      rule: "③ 日本の前近代の美術の落札記録。国宝の縄文土器と同じ格の落札記録は見つからなかったため、日本の古い美術の落札記録として運慶とされる大日如来坐像を使う",
+      scoreTotal: 21,
+      scoreWhy: "革新性4・技術5・希少性5・物語4・影響3",
+      views: 49_516,
+      viewsNote:
+        "基準の作品の記事がないため、作者「運慶」の記事でくらべた（この作品は「火焔型土器」の記事）",
+    },
+    views: 18_705,
+    lang: "ja",
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "ashura",

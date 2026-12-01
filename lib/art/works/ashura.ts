@@ -100,8 +100,34 @@ export const ASHURA: ArtWork = {
       why: "日本の仏像の代表として、教科書や展覧会でくり返し紹介される",
     },
   ],
-  priceNote:
-    "推定価格は、Wikipedia の閲覧数を確かめてから計算します（基準は運慶とされる「大日如来坐像」の落札額を使う予定）。",
+  price: {
+    anchor: {
+      title: "大日如来坐像",
+      artist: "運慶（とされる）",
+      sale: "2008年3月、クリスティーズ（ニューヨーク）",
+      year: 2008,
+      usd: 14_377_000,
+      usdLabel: "約1,438万ドル（手数料こみ）",
+      source: {
+        label:
+          "The Art Wolf「Dainichi Nyorai sold」（2008年3月20日。日本美術の落札記録と報じた）",
+        url: "https://theartwolf.com/news/dainichi-nyorai-sold/",
+      },
+      rule: "③ 同じ時代（奈良〜鎌倉）の日本の美術の落札記録。奈良時代の乾漆像の落札記録は見つからなかったため、仏像の落札記録として運慶とされる大日如来坐像を使う",
+      scoreTotal: 21,
+      scoreWhy: "革新性4・技術5・希少性5・物語4・影響3",
+      views: 49_516,
+      viewsNote: "基準の作品の記事がないため、作者「運慶」の記事でくらべた",
+    },
+    popularityFixed: {
+      value: 1 / 3,
+      why: "この像だけの Wikipedia の記事がない（「阿修羅」は神の記事）ため、知名度は下限の1/3倍",
+    },
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "fugen",

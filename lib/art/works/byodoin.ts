@@ -81,7 +81,34 @@ export const BYODOIN: ArtWork = {
       why: "「仏の本様」として、その後の仏像の基準になった",
     },
   ],
-  priceNote: "推定価格は、Wikipedia の閲覧数を確かめてから計算します。",
+  price: {
+    anchor: {
+      title: "大日如来坐像",
+      artist: "運慶（とされる）",
+      sale: "2008年3月、クリスティーズ（ニューヨーク）",
+      year: 2008,
+      usd: 14_377_000,
+      usdLabel: "約1,438万ドル（手数料こみ）",
+      source: {
+        label:
+          "The Art Wolf「Dainichi Nyorai sold」（2008年3月20日。日本美術の落札記録と報じた）",
+        url: "https://theartwolf.com/news/dainichi-nyorai-sold/",
+      },
+      rule: "③ 同じ時代（平安〜鎌倉）の日本の美術の落札記録。定朝の作品の落札記録はなく（確かな作はこの像だけ）、仏像の落札記録として運慶とされる大日如来坐像を使う",
+      scoreTotal: 21,
+      scoreWhy: "革新性4・技術5・希少性5・物語4・影響3",
+      views: 49_516,
+      viewsNote: "基準の作品の記事がないため、作者「運慶」の記事でくらべた",
+    },
+    popularityFixed: {
+      value: 1 / 3,
+      why: "この像だけの Wikipedia の記事がないため、知名度は下限の1/3倍",
+    },
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "niou",

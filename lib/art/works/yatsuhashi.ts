@@ -2,7 +2,7 @@ import type { ArtWork } from "../types";
 
 // 八橋蒔絵螺鈿硯箱（尾形光琳・東京国立博物館）。指定名称・構造・材料・指定の年は文化遺産オンライン、
 // 大きさ・18世紀・伊勢物語との関係・留守文様は和樂web（2017年）で確認（2026-12-01）。
-// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は docs/art-price.md の規則で計算（閲覧数は2026-12-01にPC側で取得）。
 
 export const YATSUHASHI: ArtWork = {
   id: "yatsuhashi",
@@ -93,7 +93,33 @@ export const YATSUHASHI: ArtWork = {
       why: "琳派の工芸の代表として紹介されつづけている",
     },
   ],
-  priceNote: "推定価格は、Wikipedia の閲覧数を確かめてから計算します。",
+  price: {
+    anchor: {
+      title: "深川の雪",
+      artist: "喜多川歌麿",
+      sale: "2025年11月、サザビーズ（香港）。5,527.5万香港ドル",
+      year: 2025,
+      usd: 7_100_000,
+      usdLabel: "約710万ドル（記事のドル換算）",
+      source: {
+        label:
+          'The Value「Utamaro\'s monumental "Snow" sets US$7.1m record in US$88m Okada Museum auction」',
+        url: "https://en.thevalue.com/articles/sothebys-hong-kong-masterpieces-of-asian-art-from-okada-museum-2025-japanese-art",
+      },
+      rule: "③ 同じ時代（江戸）の日本の美術の落札記録。光琳の蒔絵で、国宝と格が近い落札記録は見つからなかったため、江戸の美術の大きな落札記録として歌麿の深川の雪を使う",
+      scoreTotal: 17,
+      scoreWhy: "革新性3・技術5・希少性4・物語3・影響2",
+      views: 8_465,
+    },
+    popularityFixed: {
+      value: 1 / 3,
+      why: "この作品だけの Wikipedia の記事がないため、知名度は下限の1/3倍",
+    },
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "kakitsubata",

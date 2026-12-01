@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 曜変天目（稲葉天目・静嘉堂文庫美術館）。伝来と岩﨑小彌太の言葉は静嘉堂の報道資料（2024年）、
 // 大きさ・福建省建窯・世界に3碗・見た目はインターネットミュージアム（2013年）、年代は Precious.jp（2018年）でも確認（2026-12-01）。
 // 国宝に指定された年、ほかの2碗の所蔵先は今回の資料にないので書かない。いまの展示予定も書かない。
-// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は docs/art-price.md の規則で計算（閲覧数は2026-12-01にPC側で取得）。
 
 export const YOHEN: ArtWork = {
   id: "yohen",
@@ -84,7 +84,33 @@ export const YOHEN: ArtWork = {
       why: "茶道具の名品として、日本で長く大切にされてきた",
     },
   ],
-  priceNote: "推定価格は、Wikipedia の閲覧数を確かめてから計算します。",
+  price: {
+    anchor: {
+      title: "大日如来坐像",
+      artist: "運慶（とされる）",
+      sale: "2008年3月、クリスティーズ（ニューヨーク）",
+      year: 2008,
+      usd: 14_377_000,
+      usdLabel: "約1,438万ドル（手数料こみ）",
+      source: {
+        label:
+          "The Art Wolf「Dainichi Nyorai sold」（2008年3月20日。日本美術の落札記録と報じた）",
+        url: "https://theartwolf.com/news/dainichi-nyorai-sold/",
+      },
+      rule: "③ 日本の前近代の美術の落札記録。中国（南宋）でつくられたが、日本で茶道具として伝わった国宝。曜変天目が売り買いされた記録はないため、日本の美術の落札記録を使う",
+      scoreTotal: 21,
+      scoreWhy: "革新性4・技術5・希少性5・物語4・影響3",
+      views: 49_516,
+      viewsNote:
+        "基準の作品の記事がないため、作者「運慶」の記事でくらべた。この作品は「曜変天目茶碗」の記事（3碗まとめての記事）でくらべた",
+    },
+    views: 125_358,
+    lang: "ja",
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "yatsuhashi",

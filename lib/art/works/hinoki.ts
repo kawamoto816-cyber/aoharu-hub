@@ -2,7 +2,7 @@ import type { ArtWork } from "../types";
 
 // 檜図屏風（狩野永徳・東京国立博物館）。原本の情報・もとの襖・2013年の修理・構図はキヤノン綴プロジェクト（ColBase の解説を引用）、
 // 永徳の生没年と48歳での急逝は和樂web（2023年）で確認（2026-12-01）。国宝に指定された年は今回の資料にないので書かない。
-// 画像は Wikimedia Commons（パブリックドメイン、2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
+// 画像は Wikimedia Commons（パブリックドメイン、2026-12-01 に確認）。推定価格は docs/art-price.md の規則で計算（閲覧数は2026-12-01にPC側で取得）。
 
 export const HINOKI: ArtWork = {
   id: "hinoki",
@@ -91,7 +91,34 @@ export const HINOKI: ArtWork = {
       why: "桃山時代の障壁画の代表として紹介されつづけている",
     },
   ],
-  priceNote: "推定価格は、Wikipedia の閲覧数を確かめてから計算します。",
+  price: {
+    anchor: {
+      title: "大日如来坐像",
+      artist: "運慶（とされる）",
+      sale: "2008年3月、クリスティーズ（ニューヨーク）",
+      year: 2008,
+      usd: 14_377_000,
+      usdLabel: "約1,438万ドル（手数料こみ）",
+      source: {
+        label:
+          "The Art Wolf「Dainichi Nyorai sold」（2008年3月20日。日本美術の落札記録と報じた）",
+        url: "https://theartwolf.com/news/dainichi-nyorai-sold/",
+      },
+      rule: "③ 日本の前近代の美術の落札記録。永徳・桃山時代の屏風で、出典のある大きな落札記録が見つからなかったため（唐獅子図屏風と同じ扱い）",
+      scoreTotal: 21,
+      scoreWhy: "革新性4・技術5・希少性5・物語4・影響3",
+      views: 49_516,
+      viewsNote: "基準の作品の記事がないため、作者「運慶」の記事でくらべた",
+    },
+    popularityFixed: {
+      value: 1 / 3,
+      why: "この作品だけの Wikipedia の記事がない（「檜図屏風」は転送ページ）ため、知名度は下限の1/3倍",
+    },
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "karajishi",

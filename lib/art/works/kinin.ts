@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 金印「漢委奴国王」（福岡市博物館）。大きさ・重さ・金の純度・蛇のつまみ・読み方・後漢書は福岡市博物館の Google Arts & Culture の解説、
 // 発見・黒田家・亀井南冥・1954年の国宝指定・1978年に福岡市へは福岡市の「博多文化」（2010年）、純度と蛇の鱗の数はサライ.jp（2017年）でも確認（2026-12-01）。
 // 見つけた人の名前は、資料に「だれが・どこで見つけたかは議論が残る」とあるので書かない。
-// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は docs/art-price.md の規則で計算（閲覧数は2026-12-01にPC側で取得）。
 
 export const KININ: ArtWork = {
   id: "kinin",
@@ -97,7 +97,33 @@ export const KININ: ArtWork = {
       why: "古代の日本と中国の関係を示す資料として紹介されつづけている",
     },
   ],
-  priceNote: "推定価格は、Wikipedia の閲覧数を確かめてから計算します。",
+  price: {
+    anchor: {
+      title: "大日如来坐像",
+      artist: "運慶（とされる）",
+      sale: "2008年3月、クリスティーズ（ニューヨーク）",
+      year: 2008,
+      usd: 14_377_000,
+      usdLabel: "約1,438万ドル（手数料こみ）",
+      source: {
+        label:
+          "The Art Wolf「Dainichi Nyorai sold」（2008年3月20日。日本美術の落札記録と報じた）",
+        url: "https://theartwolf.com/news/dainichi-nyorai-sold/",
+      },
+      rule: "③ 日本の前近代の美術の落札記録。中国（後漢）でつくられたが、日本の国宝として伝わった。同じ格の中国の印の落札記録は見つからなかったため、日本の美術の落札記録を使う",
+      scoreTotal: 21,
+      scoreWhy: "革新性4・技術5・希少性5・物語4・影響3",
+      views: 49_516,
+      viewsNote:
+        "基準の作品の記事がないため、作者「運慶」の記事でくらべた（この作品は「漢委奴国王印」の記事）",
+    },
+    views: 100_525,
+    lang: "ja",
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "kaen",

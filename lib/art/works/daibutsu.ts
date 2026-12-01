@@ -2,7 +2,7 @@ import type { ArtWork } from "../types";
 
 // 盧舎那仏坐像（東大寺・奈良の大仏）。詔・鋳造・火災・重源と公慶の修理・大仏殿は東大寺の公式サイト（英語版の歴史と大仏殿のページ）、
 // 開眼供養の日・像高・材料の量・当初の部分・蓮弁の線刻は nippon.com（2025年）で確認（2026-12-01）。
-// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
+// 画像は Wikimedia Commons（ライセンスは credit に記載。2026-12-01 に確認）。推定価格は docs/art-price.md の規則で計算（閲覧数は2026-12-01にPC側で取得）。
 
 export const DAIBUTSU: ArtWork = {
   id: "daibutsu",
@@ -88,7 +88,33 @@ export const DAIBUTSU: ArtWork = {
       why: "「奈良の大仏」として親しまれ、何度も再建されてきた",
     },
   ],
-  priceNote: "推定価格は、Wikipedia の閲覧数を確かめてから計算します。",
+  price: {
+    anchor: {
+      title: "大日如来坐像",
+      artist: "運慶（とされる）",
+      sale: "2008年3月、クリスティーズ（ニューヨーク）",
+      year: 2008,
+      usd: 14_377_000,
+      usdLabel: "約1,438万ドル（手数料こみ）",
+      source: {
+        label:
+          "The Art Wolf「Dainichi Nyorai sold」（2008年3月20日。日本美術の落札記録と報じた）",
+        url: "https://theartwolf.com/news/dainichi-nyorai-sold/",
+      },
+      rule: "③ 日本の前近代の美術の落札記録。巨大な銅像の落札記録はないため、仏像の落札記録として運慶とされる大日如来坐像を使う",
+      scoreTotal: 21,
+      scoreWhy: "革新性4・技術5・希少性5・物語4・影響3",
+      views: 49_516,
+      viewsNote:
+        "基準の作品の記事がないため、作者「運慶」の記事でくらべた（この作品は「東大寺盧舎那仏像」の記事）",
+    },
+    views: 79_010,
+    lang: "ja",
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "niou",

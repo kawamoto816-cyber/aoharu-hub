@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 慧可断臂図（雪舟・斉年寺）。指定名称・款記・印・岩の描き方は文化遺産データベース、
 // 大きさ・2004年の国宝指定・断臂の話はサライ.jp（2024年）、雪舟の経歴は和樂web（2017年）で確認（2026-12-01）。
 // 大きさは資料で少しちがう（和樂web 183.0×113.5cm）。新しいサライの値を使う。いまどこで見られるかは確かめられなかったので書かない。
-// 画像は Wikimedia Commons（パブリックドメイン、2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
+// 画像は Wikimedia Commons（パブリックドメイン、2026-12-01 に確認）。推定価格は docs/art-price.md の規則で計算（閲覧数は2026-12-01にPC側で取得）。
 
 export const EKA: ArtWork = {
   id: "eka",
@@ -89,7 +89,33 @@ export const EKA: ArtWork = {
       why: "雪舟晩年の代表作として紹介されつづけている",
     },
   ],
-  priceNote: "推定価格は、Wikipedia の閲覧数を確かめてから計算します。",
+  price: {
+    anchor: {
+      title: "大日如来坐像",
+      artist: "運慶（とされる）",
+      sale: "2008年3月、クリスティーズ（ニューヨーク）",
+      year: 2008,
+      usd: 14_377_000,
+      usdLabel: "約1,438万ドル（手数料こみ）",
+      source: {
+        label:
+          "The Art Wolf「Dainichi Nyorai sold」（2008年3月20日。日本美術の落札記録と報じた）",
+        url: "https://theartwolf.com/news/dainichi-nyorai-sold/",
+      },
+      rule: "③ 同じ時代（室町）の日本の美術の落札記録。雪舟の作品で国宝の代表作と格が近い落札記録は見つからなかったため（秋冬山水図と同じ扱い）",
+      scoreTotal: 21,
+      scoreWhy: "革新性4・技術5・希少性5・物語4・影響3",
+      views: 49_516,
+      viewsNote:
+        "基準の作品の記事がないため、作者「運慶」の記事でくらべた（この作品は「慧可断臂図」の記事）",
+    },
+    views: 6_042,
+    lang: "ja",
+    condition: {
+      value: 1,
+      why: "国宝・所蔵品として、状態と来歴がはっきりしている",
+    },
+  },
   compare: [
     {
       id: "shuto",
