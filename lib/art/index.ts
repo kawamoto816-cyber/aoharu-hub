@@ -73,6 +73,7 @@ import { CYPRESSES } from "./works/cypresses";
 import { BEDROOM } from "./works/bedroom";
 import { STACKS } from "./works/stacks";
 import { CARDS } from "./works/cards";
+import { PITCHER } from "./works/pitcher";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -236,6 +237,7 @@ export const ART_WORKS: ArtWork[] = [
   BEDROOM,
   STACKS,
   CARDS,
+  PITCHER,
   WAVE,
   SOSHUN,
 ];
