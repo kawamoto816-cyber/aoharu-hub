@@ -1,5 +1,6 @@
 import { estimatePrice } from "./price";
 import type { ArtGroup, ArtWork } from "./types";
+import { ASHURA } from "./works/ashura";
 import { BANDAINAGON } from "./works/bandainagon";
 import { CHOJUGIGA } from "./works/chojugiga";
 import { DOSHOKU } from "./works/doshoku";
@@ -46,6 +47,7 @@ export const ART_WORKS: ArtWork[] = [
   FUGEN,
   HIKONE,
   YUKIMATSU,
+  ASHURA,
   MONALISA,
   VENUS,
   PEARL,
