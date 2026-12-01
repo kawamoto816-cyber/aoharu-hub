@@ -47,31 +47,45 @@ function H2({ children }: { children: React.ReactNode }) {
   );
 }
 
+// 見どころ・語りたくなる話は、1つずつカードにする（12/2 じゅんさん「文字だけが並んで読み物感が強い。同じ内容のままカードで見やすく」）。
 function Points({
   items,
+  tone = "point",
 }: {
   items: { title: string; body: string; kata?: ViewKata[] }[];
+  tone?: "point" | "story";
 }) {
+  const story = tone === "story";
+  const accent = story ? "#B8892E" : AI;
   return (
-    <ol className="m-0 grid list-none gap-4 p-0">
+    <ol className="m-0 grid list-none grid-cols-1 gap-3.5 p-0">
       {items.map((p, i) => (
         <li
           key={p.title}
-          className="grid grid-cols-[2em_minmax(0,1fr)] gap-x-2.5"
+          className={`flex min-w-0 flex-col rounded-[14px] border-[1.5px] border-[#15172B] px-4 pb-4 pt-3.5 shadow-[3px_3px_0_#15172B] ${story ? "bg-[#FFF7E0]" : "bg-white"}`}
         >
-          <span
-            className="text-[22px] font-black leading-tight"
-            style={{ color: AI }}
-          >
-            {i + 1}
-          </span>
-          <div>
-            <b className="block text-[15.5px]">{p.title}</b>
-            {p.kata?.map((k) => (
-              <Kata key={k} k={k} />
-            ))}
-            <p className="m-0 mt-1 leading-[1.85]">{p.body}</p>
+          <div className="flex items-start gap-2.5">
+            <span
+              className="flex h-8 w-8 flex-none items-center justify-center rounded-full text-[15px] font-black text-white"
+              style={{ background: accent }}
+              aria-hidden="true"
+            >
+              {story ? "話" : i + 1}
+            </span>
+            <b className="block min-w-0 pt-1 text-[16px] leading-snug">
+              {p.title}
+            </b>
           </div>
+          {p.kata?.length ? (
+            <div className="mt-1.5">
+              {p.kata.map((k) => (
+                <Kata key={k} k={k} />
+              ))}
+            </div>
+          ) : null}
+          <p className="m-0 mt-2.5 border-t border-dashed border-[#D9D6C8] pt-2.5 text-[14.5px] leading-[1.8]">
+            {p.body}
+          </p>
         </li>
       ))}
     </ol>
@@ -210,7 +224,7 @@ export function ArtWorkPage({ w }: { w: ArtWork }) {
       <Points items={w.points} />
 
       <H2>語りたくなる話</H2>
-      <Points items={w.stories} />
+      <Points items={w.stories} tone="story" />
 
       <H2>なぜ価値が高いのか（5つの物差し）</H2>
       <div className="grid gap-2">
