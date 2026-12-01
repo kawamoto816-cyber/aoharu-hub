@@ -82,6 +82,7 @@ import { MADAMEX } from "./works/madamex";
 import { MOULINROUGE } from "./works/moulinrouge";
 import { FAITH } from "./works/faith";
 import { MAID } from "./works/maid";
+import { FLORA } from "./works/flora";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -254,6 +255,7 @@ export const ART_WORKS: ArtWork[] = [
   MOULINROUGE,
   FAITH,
   MAID,
+  FLORA,
   WAVE,
   SOSHUN,
 ];
