@@ -54,6 +54,7 @@ import { UNCHU } from "./works/unchu";
 import { CHUGUJI } from "./works/chuguji";
 import { MUCHAKU } from "./works/muchaku";
 import { ENJOJI } from "./works/enjoji";
+import { KANSHINJI } from "./works/kanshinji";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -194,6 +195,7 @@ export const ART_WORKS: ArtWork[] = [
   CHUGUJI,
   MUCHAKU,
   ENJOJI,
+  KANSHINJI,
   MONALISA,
   VENUS,
   PEARL,
