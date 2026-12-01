@@ -13,6 +13,7 @@ import { FUGEN } from "./works/fugen";
 import { FUJIN } from "./works/fujin";
 import { GANJIN } from "./works/ganjin";
 import { GENJI } from "./works/genji";
+import { HASHIDATE } from "./works/hashidate";
 import { HEIJI } from "./works/heiji";
 import { HIKONE } from "./works/hikone";
 import { HINOKI } from "./works/hinoki";
@@ -96,6 +97,7 @@ export const ART_WORKS: ArtWork[] = [
   HEIJI,
   IPPEN,
   KUJAKU,
+  HASHIDATE,
   MONALISA,
   VENUS,
   PEARL,
