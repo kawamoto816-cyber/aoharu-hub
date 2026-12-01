@@ -5,6 +5,7 @@ import { CHOJUGIGA } from "./works/chojugiga";
 import { FUJIN } from "./works/fujin";
 import { GENJI } from "./works/genji";
 import { KAKITSUBATA } from "./works/kakitsubata";
+import { KOHAKUBAI } from "./works/kohakubai";
 import { MONALISA } from "./works/monalisa";
 import { PEARL } from "./works/pearl";
 import { SHIGISAN } from "./works/shigisan";
@@ -30,6 +31,7 @@ export const ART_WORKS: ArtWork[] = [
   SHUTO,
   SHIGISAN,
   BANDAINAGON,
+  KOHAKUBAI,
   MONALISA,
   VENUS,
   PEARL,
