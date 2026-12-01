@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 慧可断臂図（雪舟・斉年寺）。指定名称・款記・印・岩の描き方は文化遺産データベース、
 // 大きさ・2004年の国宝指定・断臂の話はサライ.jp（2024年）、雪舟の経歴は和樂web（2017年）で確認（2026-12-01）。
 // 大きさは資料で少しちがう（和樂web 183.0×113.5cm）。新しいサライの値を使う。いまどこで見られるかは確かめられなかったので書かない。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（パブリックドメイン、2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
 
 export const EKA: ArtWork = {
   id: "eka",
@@ -22,7 +22,19 @@ export const EKA: ArtWork = {
     ["所蔵", "斉年寺（愛知県常滑市）"],
     ["国宝の指定", "2004年"],
   ],
-  noImage: "画像は、利用条件を確かめられるものが見つかりしだい載せます。",
+  image: {
+    src: "/media/art/eka.jpg",
+    width: 742,
+    height: 1200,
+    alt: "岩窟の中で壁に向かって座る達磨と、そのうしろで切った左腕を差し出す若い僧",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "雪舟等楊",
+      license: "Public domain",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Bodhidharma.and.Huike-Sesshu.Toyo.jpg",
+    },
+  },
   official: {
     label: "文化遺産オンライン「紙本墨画淡彩慧可断臂図」",
     url: "https://online.bunka.go.jp/db/heritages/detail/207600",

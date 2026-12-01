@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 楓図（長谷川等伯・智積院）。原本の情報と祥雲禅寺の由来はキヤノン綴プロジェクト、年代・宝物館・久蔵の桜図はサライ.jp（2024年）、
 // 等伯55歳・久蔵の死は観光庁の多言語解説文で確認（2026-12-01）。
 // 大きさは資料で合わない（キヤノン 全体173.5×551cm、サライ 各172.5×139.5cm）。原本の情報としてキヤノンの値を使う。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（パブリックドメイン、2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
 
 export const KAEDE: ArtWork = {
   id: "kaede",
@@ -21,7 +21,18 @@ export const KAEDE: ArtWork = {
     ["大きさ", "縦173.5×横551cm（4面あわせて）"],
     ["所蔵", "智積院（京都市。宝物館で公開）"],
   ],
-  noImage: "画像は、利用条件を確かめられるものが見つかりしだい載せます。",
+  image: {
+    src: "/media/art/kaede.jpg",
+    width: 1200,
+    height: 383,
+    alt: "金地に、赤と緑の葉をつけた楓の巨木と、根もとの秋草",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "長谷川等伯",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:TOHAKU-Maple-plants.jpg",
+    },
+  },
   official: {
     label: "キヤノン 綴プロジェクト「楓図」（原本の情報）",
     url: "https://global.canon/ja/tsuzuri/works/kaedezu",

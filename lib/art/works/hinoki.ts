@@ -2,7 +2,7 @@ import type { ArtWork } from "../types";
 
 // 檜図屏風（狩野永徳・東京国立博物館）。原本の情報・もとの襖・2013年の修理・構図はキヤノン綴プロジェクト（ColBase の解説を引用）、
 // 永徳の生没年と48歳での急逝は和樂web（2023年）で確認（2026-12-01）。国宝に指定された年は今回の資料にないので書かない。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（パブリックドメイン、2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
 
 export const HINOKI: ArtWork = {
   id: "hinoki",
@@ -20,7 +20,19 @@ export const HINOKI: ArtWork = {
     ["大きさ", "各 縦170.0×横230.4cm"],
     ["所蔵", "東京国立博物館"],
   ],
-  noImage: "画像は、利用条件を確かめられるものが見つかりしだい載せます。",
+  image: {
+    src: "/media/art/hinoki.jpg",
+    width: 1200,
+    height: 450,
+    alt: "金の雲と大地のあいだに、ねじれた幹の檜の巨木と岩、青い水面",
+    credit: {
+      via: "Wikimedia Commons（東京国立博物館の画像による）",
+      author: "狩野永徳",
+      license: "Public domain",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Kano_Eitoku_-_Cypress_Trees.jpg",
+    },
+  },
   official: {
     label: "キヤノン 綴プロジェクト「檜図屏風」（原本の情報）",
     url: "https://global.canon/ja/tsuzuri/works/hinokizu/",

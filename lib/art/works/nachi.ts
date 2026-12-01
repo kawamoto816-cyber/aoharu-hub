@@ -4,7 +4,7 @@ import type { ArtWork } from "../types";
 // 御神体・落差・卒塔婆と1281年の手がかり・礼拝のための本尊画像は インターネットミュージアム（2013年）、
 // 「垂迹画の筆頭」は国立新美術館アートコモンズ（2001年の展覧会記録）で確認（2026-12-01）。
 // 根津美術館が手に入れた年、国宝に指定された年は今回の資料にないので書かない。
-// 画像と推定価格は、パソコン側から Commons と閲覧数を取れるようになってから足す。
+// 画像は Wikimedia Commons（パブリックドメイン、2026-12-01 に確認）。推定価格は閲覧数を確かめてから足す。
 
 export const NACHI: ArtWork = {
   id: "nachi",
@@ -21,7 +21,18 @@ export const NACHI: ArtWork = {
     ["大きさ", "160.3×58.5cm"],
     ["所蔵", "根津美術館（東京・南青山）"],
   ],
-  noImage: "画像は、利用条件を確かめられるものが見つかりしだい載せます。",
+  image: {
+    src: "/media/art/nachi.jpg",
+    width: 431,
+    height: 1200,
+    alt: "暗い山のあいだを、白い滝がまっすぐ流れ落ちる。下に社殿の屋根",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "作者不詳",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Nachi_Falls.jpg",
+    },
+  },
   official: {
     label: "国立新美術館 アートコモンズ「国宝 那智瀧図 ―宗教美術の名品―」",
     url: "https://www.nact.jp/artcommons/user/detail/3426",

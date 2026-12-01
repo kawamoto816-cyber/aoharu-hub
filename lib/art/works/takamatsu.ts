@@ -3,7 +3,7 @@ import type { ArtWork } from "../types";
 // 高松塚古墳壁画（奈良県明日香村）。発見・年代・描かれたもの・国宝指定・解体と修理・作業室公開・現地にもどす方針は、
 // 文化庁の作業室公開のページと「保存管理の経緯」（2014年の検討会）、奈良文化財研究所の公開パンフレット（2022年）で確認（2026-12-01）。
 // 四神のうち朱雀は今回の資料に名前がないので書かない。修理後の保管場所の詳しい説明もないので書かない。
-// 画像は、国（文化庁）の写真の利用条件を確かめてから。推定価格も閲覧数を確かめてから。
+// 画像は Wikimedia Commons（文化庁の写真、パブリックドメインとして公開。2026-12-01 に確認）。推定価格は閲覧数を確かめてから。
 
 export const TAKAMATSU: ArtWork = {
   id: "takamatsu",
@@ -21,7 +21,19 @@ export const TAKAMATSU: ArtWork = {
     ["場所", "高松塚古墳（奈良県明日香村）。二段に築いた円墳"],
     ["国宝の指定", "1974年（古墳は1973年に特別史跡）"],
   ],
-  noImage: "画像は、利用条件を確かめられるものが見つかりしだい載せます。",
+  image: {
+    src: "/media/art/takamatsu.jpg",
+    width: 1140,
+    height: 1200,
+    alt: "色とりどりの衣を着た女性たちが並ぶ壁画（西壁女子群像）",
+    note: "西壁の女子群像",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "作者不明（写真：文化庁）",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Takamat1.jpg",
+    },
+  },
   official: {
     label: "文化庁「国宝高松塚古墳壁画 作業室公開」",
     url: "https://www.bunka.go.jp/seisaku/bunkazai/takamatsu_kitora/sagyoshitsu_kokai/oubo/about.html",
