@@ -67,6 +67,7 @@ import { FUJINZO } from "./works/fujinzo";
 import { JATTE } from "./works/jatte";
 import { IMPRESSION } from "./works/impression";
 import { ARISTOTLE } from "./works/aristotle";
+import { RAINYDAY } from "./works/rainyday";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -224,6 +225,7 @@ export const ART_WORKS: ArtWork[] = [
   JATTE,
   IMPRESSION,
   ARISTOTLE,
+  RAINYDAY,
   WAVE,
   SOSHUN,
 ];
