@@ -75,6 +75,7 @@ import { STACKS } from "./works/stacks";
 import { CARDS } from "./works/cards";
 import { PITCHER } from "./works/pitcher";
 import { REMBRANDTSELF } from "./works/rembrandtself";
+import { PARADE } from "./works/parade";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -240,6 +241,7 @@ export const ART_WORKS: ArtWork[] = [
   CARDS,
   PITCHER,
   REMBRANDTSELF,
+  PARADE,
   WAVE,
   SOSHUN,
 ];
