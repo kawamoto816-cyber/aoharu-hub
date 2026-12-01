@@ -41,6 +41,7 @@ import { SHUMOSHUKU } from "./works/shumoshuku";
 import { FUJIHANA } from "./works/fujihana";
 import { KITANO } from "./works/kitano";
 import { KASUGA } from "./works/kasuga";
+import { TENTO } from "./works/tento";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -168,6 +169,7 @@ export const ART_WORKS: ArtWork[] = [
   FUJIHANA,
   KITANO,
   KASUGA,
+  TENTO,
   MONALISA,
   VENUS,
   PEARL,
