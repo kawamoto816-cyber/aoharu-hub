@@ -6,6 +6,7 @@ import { DOSHOKU } from "./works/doshoku";
 import { FUGEN } from "./works/fugen";
 import { FUJIN } from "./works/fujin";
 import { GENJI } from "./works/genji";
+import { HIKONE } from "./works/hikone";
 import { KAKITSUBATA } from "./works/kakitsubata";
 import { KARAJISHI } from "./works/karajishi";
 import { KOHAKUBAI } from "./works/kohakubai";
@@ -42,6 +43,7 @@ export const ART_WORKS: ArtWork[] = [
   KARAJISHI,
   MOKO,
   FUGEN,
+  HIKONE,
   MONALISA,
   VENUS,
   PEARL,
