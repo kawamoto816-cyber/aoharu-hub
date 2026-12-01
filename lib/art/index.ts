@@ -32,6 +32,7 @@ import { NIOU } from "./works/niou";
 import { NACHI } from "./works/nachi";
 import { PEARL } from "./works/pearl";
 import { RAKUCHU } from "./works/rakuchu";
+import { SAKURA } from "./works/sakura";
 import { SANJUSAN } from "./works/sanjusan";
 import { SENSEKI } from "./works/senseki";
 import { SHAKA } from "./works/shaka";
@@ -98,6 +99,7 @@ export const ART_WORKS: ArtWork[] = [
   IPPEN,
   KUJAKU,
   HASHIDATE,
+  SAKURA,
   MONALISA,
   VENUS,
   PEARL,
