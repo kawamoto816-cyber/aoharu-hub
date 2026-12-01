@@ -24,6 +24,7 @@ import { NIOU } from "./works/niou";
 import { NACHI } from "./works/nachi";
 import { PEARL } from "./works/pearl";
 import { RAKUCHU } from "./works/rakuchu";
+import { SHAKA } from "./works/shaka";
 import { SHIGISAN } from "./works/shigisan";
 import { SHORIN } from "./works/shorin";
 import { SHUTO } from "./works/shuto";
@@ -72,6 +73,7 @@ export const ART_WORKS: ArtWork[] = [
   HINOKI,
   NACHI,
   KININ,
+  SHAKA,
   MONALISA,
   VENUS,
   PEARL,
