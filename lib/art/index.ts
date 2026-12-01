@@ -64,6 +64,7 @@ import { HACHIMAN } from "./works/hachiman";
 import { SESHIN } from "./works/seshin";
 import { DODAI } from "./works/dodai";
 import { FUJINZO } from "./works/fujinzo";
+import { JATTE } from "./works/jatte";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -218,6 +219,7 @@ export const ART_WORKS: ArtWork[] = [
   VENUS,
   PEARL,
   STARRY,
+  JATTE,
   WAVE,
   SOSHUN,
 ];
