@@ -40,6 +40,7 @@ import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
 import { WAVE } from "./works/wave";
 import { YAKUSHI } from "./works/yakushi";
+import { YASHOKU } from "./works/yashoku";
 import { YATSUHASHI } from "./works/yatsuhashi";
 import { YOHEN } from "./works/yohen";
 import { YUKIMATSU } from "./works/yukimatsu";
@@ -88,6 +89,7 @@ export const ART_WORKS: ArtWork[] = [
   FUSHIN,
   FUNABASHI,
   JUBEN,
+  YASHOKU,
   MONALISA,
   VENUS,
   PEARL,
