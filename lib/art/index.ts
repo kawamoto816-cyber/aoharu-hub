@@ -33,6 +33,7 @@ import { USUKI } from "./works/usuki";
 import { HANIWA } from "./works/haniwa";
 import { KANPU } from "./works/kanpu";
 import { KAKA } from "./works/kaka";
+import { KOKUZO } from "./works/kokuzo";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -152,6 +153,7 @@ export const ART_WORKS: ArtWork[] = [
   HANIWA,
   KANPU,
   KAKA,
+  KOKUZO,
   MONALISA,
   VENUS,
   PEARL,
