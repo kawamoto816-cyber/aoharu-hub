@@ -48,6 +48,7 @@ import { YAKUSHI } from "./works/yakushi";
 import { YASHOKU } from "./works/yashoku";
 import { YATSUHASHI } from "./works/yatsuhashi";
 import { YOHEN } from "./works/yohen";
+import { YORITOMO } from "./works/yoritomo";
 import { YUKIMATSU } from "./works/yukimatsu";
 
 // アート鑑賞の技法：作品ページの一覧（T1。まず試作10点を本番の型で。2026-12-01）。
@@ -100,6 +101,7 @@ export const ART_WORKS: ArtWork[] = [
   KUJAKU,
   HASHIDATE,
   SAKURA,
+  YORITOMO,
   MONALISA,
   VENUS,
   PEARL,
