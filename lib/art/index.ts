@@ -26,6 +26,7 @@ import { NACHI } from "./works/nachi";
 import { PEARL } from "./works/pearl";
 import { RAKUCHU } from "./works/rakuchu";
 import { SANJUSAN } from "./works/sanjusan";
+import { SENSEKI } from "./works/senseki";
 import { SHAKA } from "./works/shaka";
 import { SHIGISAN } from "./works/shigisan";
 import { SHORIN } from "./works/shorin";
@@ -80,6 +81,7 @@ export const ART_WORKS: ArtWork[] = [
   GANJIN,
   YAKUSHI,
   SANJUSAN,
+  SENSEKI,
   MONALISA,
   VENUS,
   PEARL,
