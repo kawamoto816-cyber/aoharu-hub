@@ -2,6 +2,7 @@ import { estimatePrice } from "./price";
 import type { ArtGroup, ArtWork } from "./types";
 import { ASHURA } from "./works/ashura";
 import { BANDAINAGON } from "./works/bandainagon";
+import { BYODOIN } from "./works/byodoin";
 import { CHOJUGIGA } from "./works/chojugiga";
 import { DOSHOKU } from "./works/doshoku";
 import { EKA } from "./works/eka";
@@ -60,6 +61,7 @@ export const ART_WORKS: ArtWork[] = [
   KAEN,
   YATSUHASHI,
   YOHEN,
+  BYODOIN,
   MONALISA,
   VENUS,
   PEARL,
