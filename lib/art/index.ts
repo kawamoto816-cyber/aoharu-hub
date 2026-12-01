@@ -9,6 +9,7 @@ import { DOSHOKU } from "./works/doshoku";
 import { EKA } from "./works/eka";
 import { FUGEN } from "./works/fugen";
 import { FUJIN } from "./works/fujin";
+import { GANJIN } from "./works/ganjin";
 import { GENJI } from "./works/genji";
 import { HIKONE } from "./works/hikone";
 import { HINOKI } from "./works/hinoki";
@@ -74,6 +75,7 @@ export const ART_WORKS: ArtWork[] = [
   NACHI,
   KININ,
   SHAKA,
+  GANJIN,
   MONALISA,
   VENUS,
   PEARL,
