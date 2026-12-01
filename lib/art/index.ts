@@ -4,6 +4,7 @@ import { ASHURA } from "./works/ashura";
 import { BANDAINAGON } from "./works/bandainagon";
 import { BYODOIN } from "./works/byodoin";
 import { CHOJUGIGA } from "./works/chojugiga";
+import { DAIBUTSU } from "./works/daibutsu";
 import { DOSHOKU } from "./works/doshoku";
 import { EKA } from "./works/eka";
 import { FUGEN } from "./works/fugen";
@@ -64,6 +65,7 @@ export const ART_WORKS: ArtWork[] = [
   YOHEN,
   BYODOIN,
   TAKAMATSU,
+  DAIBUTSU,
   MONALISA,
   VENUS,
   PEARL,
