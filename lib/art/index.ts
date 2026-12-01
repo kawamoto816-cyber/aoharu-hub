@@ -78,6 +78,7 @@ import { REMBRANDTSELF } from "./works/rembrandtself";
 import { PARADE } from "./works/parade";
 import { ADRESSE } from "./works/adresse";
 import { TRONIE } from "./works/tronie";
+import { MADAMEX } from "./works/madamex";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -246,6 +247,7 @@ export const ART_WORKS: ArtWork[] = [
   PARADE,
   ADRESSE,
   TRONIE,
+  MADAMEX,
   WAVE,
   SOSHUN,
 ];
