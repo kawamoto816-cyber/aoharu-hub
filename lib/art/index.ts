@@ -9,6 +9,7 @@ import { FUGEN } from "./works/fugen";
 import { FUJIN } from "./works/fujin";
 import { GENJI } from "./works/genji";
 import { HIKONE } from "./works/hikone";
+import { KAEDE } from "./works/kaede";
 import { KAKITSUBATA } from "./works/kakitsubata";
 import { KARAJISHI } from "./works/karajishi";
 import { KOHAKUBAI } from "./works/kohakubai";
@@ -50,6 +51,7 @@ export const ART_WORKS: ArtWork[] = [
   YUKIMATSU,
   ASHURA,
   EKA,
+  KAEDE,
   MONALISA,
   VENUS,
   PEARL,
