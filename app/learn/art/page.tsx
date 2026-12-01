@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
-import { ART_GROUP_ORDER, ART_HOME, ART_WORKS, artWorkHref } from "@/lib/art";
+import {
+  ART_GROUP_ORDER,
+  ART_HOME,
+  ART_RANKING,
+  ART_WORKS,
+  artWorkHref,
+} from "@/lib/art";
 import { GROUP_LABEL } from "@/lib/art/types";
 
 // /learn/art: アート鑑賞の技法（大人向け・まず無料。2026-11-29 じゅんさんの決定）。
@@ -41,6 +47,23 @@ export default function ArtHome() {
         いまは {ART_WORKS.length}{" "}
         点。国宝・西洋・アジアと世界の名作を、順に増やしていきます。
       </p>
+      <Link
+        href={ART_RANKING}
+        className="mt-4 flex items-center justify-between gap-3 rounded-[14px] border-2 border-[#B8892E] bg-[#FFF7E0] px-4 py-3 text-[#15172B] no-underline"
+      >
+        <span className="min-w-0">
+          <b className="block text-[16px] font-black">
+            アオハル推定価格ランキング
+          </b>
+          <span className="block text-[12.5px] text-[#5A5D73]">
+            もし名作が売られたら、いくら？
+            公開した計算式で出した推定価格を高い順に
+          </span>
+        </span>
+        <span className="flex-none text-[20px] font-black text-[#B8892E]">
+          →
+        </span>
+      </Link>
 
       {ART_GROUP_ORDER.map((g) => {
         const works = ART_WORKS.filter((w) => w.group === g);

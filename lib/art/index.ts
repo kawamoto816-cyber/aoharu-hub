@@ -146,11 +146,26 @@ export function valueTotal(w: ArtWork): number {
   return w.values.reduce((s, v) => s + v.score, 0);
 }
 
+export const ART_RANKING = `${ART_HOME}/ranking`;
+
+/** アオハル推定価格ランキングの一覧（推定価格を計算できた作品を高い順に） */
+export function priceRanking(): {
+  work: ArtWork;
+  yen: number;
+  low: number;
+  high: number;
+}[] {
+  return ART_WORKS.filter((w) => w.price)
+    .map((w) => {
+      const r = estimatePrice(w.price!, valueTotal(w));
+      return { work: w, yen: r.yen, low: r.low, high: r.high };
+    })
+    .sort((a, b) => b.yen - a.yen);
+}
+
 /** アオハル推定価格ランキング（推定価格を計算できた作品の中での順位） */
 export function priceRank(id: string): { rank: number; of: number } | null {
-  const list = ART_WORKS.filter((w) => w.price)
-    .map((w) => ({ id: w.id, yen: estimatePrice(w.price!, valueTotal(w)).yen }))
-    .sort((a, b) => b.yen - a.yen);
+  const list = priceRanking().map((x) => ({ id: x.work.id }));
   const i = list.findIndex((x) => x.id === id);
   return i < 0 ? null : { rank: i + 1, of: list.length };
 }

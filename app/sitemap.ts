@@ -21,7 +21,7 @@ import { TERM_SET_KEYS } from "@/lib/terms";
 import { DRILL_SETS } from "@/lib/drill";
 import { KYOKA } from "@/lib/learn/kyoka";
 import { LECTURES } from "@/lib/lecture";
-import { ART_HOME, ART_WORKS, artWorkHref } from "@/lib/art";
+import { ART_HOME, ART_RANKING, ART_WORKS, artWorkHref } from "@/lib/art";
 import { UNIT_MOSHI_IDS } from "@/lib/moshi/unit";
 import { UZ_CASES, UZ_DEN, UZ_ENSHU, UZ_EP, UZ_LECTURES } from "@/lib/unizeb";
 import { APL_LECTURES } from "@/lib/apply-lec";
@@ -318,6 +318,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}${ART_HOME}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    },
+    {
+      url: `${base}${ART_RANKING}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.6,

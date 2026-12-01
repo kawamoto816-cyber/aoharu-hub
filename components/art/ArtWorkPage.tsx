@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { artWorkHref, getArtWork, priceRank, valueTotal } from "@/lib/art";
+import {
+  ART_RANKING,
+  artWorkHref,
+  getArtWork,
+  priceRank,
+  valueTotal,
+} from "@/lib/art";
 import {
   ANCHOR_RULES,
   CPI_NOW,
@@ -360,9 +366,15 @@ function PriceBlock({ w, total }: { w: ArtWork; total: number }) {
         </span>
         <span className="text-[14px] font-bold">
           幅：{yenLabel(r.low)}〜{yenLabel(r.high)}
-          {rank
-            ? `　／　アオハル推定価格ランキング ${rank.rank}位（計算ずみ ${rank.of}点中）`
-            : ""}
+          {rank ? (
+            <>
+              　／　
+              <Link href={ART_RANKING} className="text-[#1533B8] underline">
+                アオハル推定価格ランキング
+              </Link>{" "}
+              {rank.rank}位（計算ずみ {rank.of}点中）
+            </>
+          ) : null}
         </span>
         <span className="text-[12px] text-[#5A5D73]">{FX.label}</span>
       </div>
