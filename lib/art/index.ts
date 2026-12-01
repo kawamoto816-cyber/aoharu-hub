@@ -66,6 +66,7 @@ import { DODAI } from "./works/dodai";
 import { FUJINZO } from "./works/fujinzo";
 import { JATTE } from "./works/jatte";
 import { IMPRESSION } from "./works/impression";
+import { ARISTOTLE } from "./works/aristotle";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -222,6 +223,7 @@ export const ART_WORKS: ArtWork[] = [
   STARRY,
   JATTE,
   IMPRESSION,
+  ARISTOTLE,
   WAVE,
   SOSHUN,
 ];

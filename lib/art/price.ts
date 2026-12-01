@@ -28,6 +28,7 @@ export const CPI_YEAR: Record<number, number> = {
   1990: 130.7,
   2004: 188.9,
   2008: 215.303,
+  2009: 214.537,
   2017: 245.12,
   2018: 251.107,
   2019: 255.657,
@@ -38,7 +39,7 @@ export const CPI_YEAR: Record<number, number> = {
 };
 export const CPI_YEAR_SOURCE = {
   label:
-    "米国労働統計局「Consumer Price Index, annual and semi-annual」（1990・2004・2008年は US Inflation Calculator の表）",
+    "米国労働統計局「Consumer Price Index, annual and semi-annual」（1990・2004・2008・2009年は US Inflation Calculator の表）",
   url: "https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexannualandsemiannual_table.htm",
 };
 
