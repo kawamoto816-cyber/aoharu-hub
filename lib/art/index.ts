@@ -50,6 +50,7 @@ import { TANJO } from "./works/tanjo";
 import { NIKKO } from "./works/nikko";
 import { MUROJI } from "./works/muroji";
 import { KANIMANJI } from "./works/kanimanji";
+import { UNCHU } from "./works/unchu";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -186,6 +187,7 @@ export const ART_WORKS: ArtWork[] = [
   NIKKO,
   MUROJI,
   KANIMANJI,
+  UNCHU,
   MONALISA,
   VENUS,
   PEARL,
