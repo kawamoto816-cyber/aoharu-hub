@@ -13,6 +13,7 @@ import { FUGEN } from "./works/fugen";
 import { FUJIN } from "./works/fujin";
 import { GANJIN } from "./works/ganjin";
 import { GENJI } from "./works/genji";
+import { HEIJI } from "./works/heiji";
 import { HIKONE } from "./works/hikone";
 import { HINOKI } from "./works/hinoki";
 import { JUBEN } from "./works/juben";
@@ -90,6 +91,7 @@ export const ART_WORKS: ArtWork[] = [
   FUNABASHI,
   JUBEN,
   YASHOKU,
+  HEIJI,
   MONALISA,
   VENUS,
   PEARL,
