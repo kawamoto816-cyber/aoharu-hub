@@ -16,6 +16,7 @@ import { GENJI } from "./works/genji";
 import { HEIJI } from "./works/heiji";
 import { HIKONE } from "./works/hikone";
 import { HINOKI } from "./works/hinoki";
+import { IPPEN } from "./works/ippen";
 import { JUBEN } from "./works/juben";
 import { KAEDE } from "./works/kaede";
 import { KAEN } from "./works/kaen";
@@ -92,6 +93,7 @@ export const ART_WORKS: ArtWork[] = [
   JUBEN,
   YASHOKU,
   HEIJI,
+  IPPEN,
   MONALISA,
   VENUS,
   PEARL,
