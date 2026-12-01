@@ -60,6 +60,7 @@ import { JUNI } from "./works/juni";
 import { SENJU } from "./works/senju";
 import { SHOKANNON } from "./works/shokannon";
 import { KOGENJI } from "./works/kogenji";
+import { HACHIMAN } from "./works/hachiman";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -206,6 +207,7 @@ export const ART_WORKS: ArtWork[] = [
   SENJU,
   SHOKANNON,
   KOGENJI,
+  HACHIMAN,
   MONALISA,
   VENUS,
   PEARL,
