@@ -20,6 +20,7 @@ import { HEKIJA } from "./works/hekija";
 import { JIGOKU } from "./works/jigoku";
 import { KIJI } from "./works/kiji";
 import { SEKIYA } from "./works/sekiya";
+import { FUNAKI } from "./works/funaki";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -126,6 +127,7 @@ export const ART_WORKS: ArtWork[] = [
   JIGOKU,
   KIJI,
   SEKIYA,
+  FUNAKI,
   MONALISA,
   VENUS,
   PEARL,
