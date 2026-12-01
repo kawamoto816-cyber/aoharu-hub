@@ -34,6 +34,7 @@ import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
 import { WAVE } from "./works/wave";
+import { YAKUSHI } from "./works/yakushi";
 import { YATSUHASHI } from "./works/yatsuhashi";
 import { YOHEN } from "./works/yohen";
 import { YUKIMATSU } from "./works/yukimatsu";
@@ -76,6 +77,7 @@ export const ART_WORKS: ArtWork[] = [
   KININ,
   SHAKA,
   GANJIN,
+  YAKUSHI,
   MONALISA,
   VENUS,
   PEARL,
