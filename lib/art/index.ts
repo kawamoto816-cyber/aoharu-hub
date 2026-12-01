@@ -63,6 +63,7 @@ import { KOGENJI } from "./works/kogenji";
 import { HACHIMAN } from "./works/hachiman";
 import { SESHIN } from "./works/seshin";
 import { DODAI } from "./works/dodai";
+import { FUJINZO } from "./works/fujinzo";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -212,6 +213,7 @@ export const ART_WORKS: ArtWork[] = [
   HACHIMAN,
   SESHIN,
   DODAI,
+  FUJINZO,
   MONALISA,
   VENUS,
   PEARL,
