@@ -46,6 +46,7 @@ import { SHORINJI } from "./works/shorinji";
 import { FUKUKEN } from "./works/fukuken";
 import { SHUKONGO } from "./works/shukongo";
 import { SHINYAKUSHI } from "./works/shinyakushi";
+import { TANJO } from "./works/tanjo";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -178,6 +179,7 @@ export const ART_WORKS: ArtWork[] = [
   FUKUKEN,
   SHUKONGO,
   SHINYAKUSHI,
+  TANJO,
   MONALISA,
   VENUS,
   PEARL,
