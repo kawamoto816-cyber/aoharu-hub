@@ -8,6 +8,7 @@ import { GENJI } from "./works/genji";
 import { KAKITSUBATA } from "./works/kakitsubata";
 import { KARAJISHI } from "./works/karajishi";
 import { KOHAKUBAI } from "./works/kohakubai";
+import { MOKO } from "./works/moko";
 import { MONALISA } from "./works/monalisa";
 import { PEARL } from "./works/pearl";
 import { RAKUCHU } from "./works/rakuchu";
@@ -38,6 +39,7 @@ export const ART_WORKS: ArtWork[] = [
   RAKUCHU,
   DOSHOKU,
   KARAJISHI,
+  MOKO,
   MONALISA,
   VENUS,
   PEARL,
