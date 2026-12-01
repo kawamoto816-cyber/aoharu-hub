@@ -25,6 +25,7 @@ import { KAEDE } from "./works/kaede";
 import { KAEN } from "./works/kaen";
 import { KAKITSUBATA } from "./works/kakitsubata";
 import { KEGON } from "./works/kegon";
+import { KATAWA } from "./works/katawa";
 import { KININ } from "./works/kinin";
 import { KARAJISHI } from "./works/karajishi";
 import { KOHAKUBAI } from "./works/kohakubai";
@@ -110,6 +111,7 @@ export const ART_WORKS: ArtWork[] = [
   KEGON,
   HYONEN,
   NORYO,
+  KATAWA,
   MONALISA,
   VENUS,
   PEARL,
