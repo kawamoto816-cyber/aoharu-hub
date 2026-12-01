@@ -13,6 +13,7 @@ import { LEVELS } from "@/lib/school";
 import { NoteLink } from "@/components/drill/NoteLink";
 import { ZukanLink } from "@/components/zukan/Zukan";
 import { ZUKAN_HREF } from "@/lib/zukan/words";
+import { ART_HOME, ART_WORKS } from "@/lib/art";
 import { LECTURES, getLecture, lectureHref, lectureUnitInfo } from "@/lib/lecture";
 import type { Lecture, Recitation } from "@/lib/lecture/types";
 
@@ -301,6 +302,18 @@ export default function LearnHub() {
               <Arrow className="shrink-0" />
             </span>
             <span className="text-[13px] leading-[1.75] text-[#3A3D55]">『士規七則』『留魂録』を原文で読み、新しい塾生として6講を受ける。志の立て方から、光と影まで。</span>
+          </Link>
+        </section>
+
+        {/* 6.5 アート鑑賞の技法 */}
+        <section aria-labelledby="art-heading" className="mt-6">
+          <Link href={ART_HOME} className="flex flex-col gap-2 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-[18px] text-[#15172B] no-underline shadow-[4px_4px_0_#B42318]">
+            <span className="text-[12px] font-black tracking-[0.1em] text-[#B42318]">美術・大人の教養にも</span>
+            <span id="art-heading" className="flex items-center justify-between gap-2 text-[19px] font-black leading-[1.4]">
+              アート鑑賞の技法
+              <Arrow className="shrink-0" />
+            </span>
+            <span className="text-[13px] leading-[1.75] text-[#3A3D55]">国宝や世界の名作{ART_WORKS.length}点を、構図・光・素材などの「見方の型」で読む。見どころと語りたくなる話を、出典つきで。</span>
           </Link>
         </section>
 

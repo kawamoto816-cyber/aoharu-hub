@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ART_HOME, ART_WORKS } from "@/lib/art";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { TrackedLink } from "@/components/TrackedLink";
 import { PricingTable } from "@/components/PricingTable";
@@ -89,6 +90,23 @@ export function Landing() {
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="text-[15px] font-black">覚えて、鍛えて、教えろ。合格に必要な力を学ぶ</span>
                 <span className="text-[12.5px] text-[#3A3D55]">入試のカード6分野 各20枚・中学数学 計算50段、登録なし・無料</span>
+              </span>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="ml-auto flex-none">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </TrackedLink>
+            <TrackedLink
+              href={ART_HOME}
+              event="learn_entry_click"
+              params={{ location: "hero_art" }}
+              className="mt-3 flex max-w-[30rem] items-center gap-3 rounded-[16px] border-[1.5px] border-[#15172B] bg-white px-4 py-3 text-[#15172B] no-underline shadow-[4px_4px_0_#B42318] hover:bg-[#FFFBE6]"
+            >
+              <span aria-hidden="true" className="flex h-12 w-10 flex-none items-center justify-center rounded-lg border-[1.5px] border-[#15172B] bg-[#B42318] text-xs font-black text-white">
+                美術
+              </span>
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="text-[15px] font-black">アート鑑賞の技法　名作を、見方の型で読む</span>
+                <span className="text-[12.5px] text-[#3A3D55]">国宝や世界の名作 {ART_WORKS.length}点・見どころと語りたくなる話つき、登録なし・無料</span>
               </span>
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="ml-auto flex-none">
                 <path d="M9 6l6 6-6 6" />
