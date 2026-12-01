@@ -4,7 +4,7 @@ import type { ArtWork } from "../types";
 // 無著は5世紀の北インド・ガンダーラの人、弟の世親と唯識思想を体系化、興福寺の法相宗の教学の基礎・北円堂の本尊は弥勒菩薩で無著・世親が脇に・
 // 北円堂は8世紀前半に藤原不比等（659〜720）の追善のため建立、1181年の源平の戦いで焼失、1208年から復興、文献では運慶が筆頭で慶派を統括したと考えられる・
 // 左脇の袈裟を吊る鐶は北宋の絵画に見られるモチーフで、慶派が日本の彫刻で初めて採用したとされる・宝篋を左手で支え右手を添える、
-// は nippon.com「仏像にまみえる」（六田知弘）で確認（2026-12-02）。
+// は nippon.com「仏像にまみえる」（六田知弘）で確認（2026-12-02）。無著像の担当が運助なのは同シリーズ「世親菩薩立像」（articles/-/1387）による。
 // 画像は Wikimedia Commons（1933年 奈良帝室博物館の刊行物の写真、PD-Japan-oldphoto）。推定価格は docs/art-price.md の規則。
 
 export const MUCHAKU: ArtWork = {
@@ -12,7 +12,7 @@ export const MUCHAKU: ArtWork = {
   group: "kokuho",
   title: "興福寺 無著菩薩立像",
   reading: "こうふくじ むじゃくぼさつりゅうぞう",
-  artist: "運慶が率いた慶派の仏師",
+  artist: "運助（運慶の指導のもと）",
   kokuho: true,
   hitokoto:
     "宝の箱をそっと支え、遠くを見つめる老僧。運慶が率いた仏師たちが、1500年以上前のインドの学僧を等身大以上に彫った。",
@@ -147,6 +147,11 @@ export const MUCHAKU: ArtWork = {
     {
       label: "nippon.com「仏像にまみえる 興福寺 無著菩薩立像」（六田知弘）",
       url: "https://www.nippon.com/ja/japan-topics/b10907/",
+    },
+    {
+      label:
+        "nippon.com「仏像にまみえる 興福寺 世親菩薩立像」（六田知弘。無著像の担当仏師）",
+      url: "https://www.nippon.com/ja/articles/-/1387",
     },
   ],
   checkedAt: "2026-12-02",
