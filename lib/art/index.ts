@@ -158,6 +158,7 @@ import { MAGI } from "./works/magi";
 import { SERAPHIM } from "./works/seraphim";
 import { PALMS } from "./works/palms";
 import { VAPRIO } from "./works/vaprio";
+import { ANTHONY } from "./works/anthony";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -406,6 +407,7 @@ export const ART_WORKS: ArtWork[] = [
   SERAPHIM,
   PALMS,
   VAPRIO,
+  ANTHONY,
   WAVE,
   SOSHUN,
 ];
