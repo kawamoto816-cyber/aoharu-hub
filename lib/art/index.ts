@@ -160,6 +160,7 @@ import { PALMS } from "./works/palms";
 import { VAPRIO } from "./works/vaprio";
 import { ANTHONY } from "./works/anthony";
 import { TURKISHDRESS } from "./works/turkishdress";
+import { HOOCHPITCHER } from "./works/hoochpitcher";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -410,6 +411,7 @@ export const ART_WORKS: ArtWork[] = [
   VAPRIO,
   ANTHONY,
   TURKISHDRESS,
+  HOOCHPITCHER,
   WAVE,
   SOSHUN,
 ];
