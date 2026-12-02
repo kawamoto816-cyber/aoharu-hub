@@ -176,7 +176,7 @@ export default function ArtHome() {
       <section className="mt-10">
         <h2 className="m-0 mb-1 text-[19px] font-black">第1部 見方の型</h2>
         <p className="m-0 mb-3 text-[13.5px] text-[#5A5D73]">
-          作品の前で使える「見方の型」を、このサイトの作品を例に1つずつ解説します（全14の型を順に公開中）。
+          作品の前で使える「見方の型」を、このサイトの作品を例に1つずつ解説します（全14の型）。
         </p>
         <ol className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
           {ART_KATA_LESSONS.map((l) => (
@@ -197,7 +197,7 @@ export default function ArtHome() {
 
       <section className="mt-8 rounded-[14px] border border-[#E4E2D8] bg-[#F7F6F1] px-4 py-3 text-[13.5px] leading-relaxed">
         <b>これから足すもの</b>
-        ：見方の型の残り、時代の流れで見る通史、美術館の歩き方。中学生向けには
+        ：時代の流れで見る通史、美術館の歩き方。中学生向けには
         <Link
           href="/learn/school"
           className="font-bold text-[#1533B8] underline"
