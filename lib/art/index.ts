@@ -87,6 +87,7 @@ import { LILIES } from "./works/lilies";
 import { STRAWHAT } from "./works/strawhat";
 import { CHARPENTIER } from "./works/charpentier";
 import { VIADUCT } from "./works/viaduct";
+import { JEROME } from "./works/jerome";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -264,6 +265,7 @@ export const ART_WORKS: ArtWork[] = [
   STRAWHAT,
   CHARPENTIER,
   VIADUCT,
+  JEROME,
   WAVE,
   SOSHUN,
 ];
