@@ -92,6 +92,7 @@ import { TOLEDO } from "./works/toledo";
 import { PAREJA } from "./works/pareja";
 import { RUBENSFAMILY } from "./works/rubensfamily";
 import { ADONIS } from "./works/adonis";
+import { REDBOY } from "./works/redboy";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -274,6 +275,7 @@ export const ART_WORKS: ArtWork[] = [
   PAREJA,
   RUBENSFAMILY,
   ADONIS,
+  REDBOY,
   WAVE,
   SOSHUN,
 ];
