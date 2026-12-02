@@ -58,7 +58,7 @@ export default async function Page({
         </p>
         <ol className="m-0 mt-6 grid list-none gap-4 p-0">
           {lesson.questions.map((x) => {
-            const s = getKyotoSpot(x.spot);
+            const s = x.spot ? getKyotoSpot(x.spot) : undefined;
             return (
               <li
                 key={x.q}
@@ -66,20 +66,22 @@ export default async function Page({
               >
                 <b className="block text-[16.5px]">{x.q}</b>
                 <p className="m-0 mt-1.5">{x.how}</p>
-                <div className="mt-2.5 rounded-[10px] bg-[#FFF7E0] px-3.5 py-2.5 text-[14px]">
-                  <span className="text-[11.5px] font-black text-[#B8892E]">
-                    たとえば
-                  </span>
-                  <p className="m-0">{x.example}</p>
-                  {s ? (
-                    <Link
-                      href={kyotoSpotHref(s.id)}
-                      className="font-bold text-[#1533B8] underline"
-                    >
-                      {s.name}のページで確かめる →
-                    </Link>
-                  ) : null}
-                </div>
+                {x.example ? (
+                  <div className="mt-2.5 rounded-[10px] bg-[#FFF7E0] px-3.5 py-2.5 text-[14px]">
+                    <span className="text-[11.5px] font-black text-[#B8892E]">
+                      たとえば
+                    </span>
+                    <p className="m-0">{x.example}</p>
+                    {s ? (
+                      <Link
+                        href={kyotoSpotHref(s.id)}
+                        className="font-bold text-[#1533B8] underline"
+                      >
+                        {s.name}のページで確かめる →
+                      </Link>
+                    ) : null}
+                  </div>
+                ) : null}
               </li>
             );
           })}
