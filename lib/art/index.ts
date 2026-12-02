@@ -142,6 +142,7 @@ import { ARCHINTO } from "./works/archinto";
 import { TWOSISTERS } from "./works/twosisters";
 import { COMEDIANS } from "./works/comedians";
 import { CALVES } from "./works/calves";
+import { WARWICK } from "./works/warwick";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -374,6 +375,7 @@ export const ART_WORKS: ArtWork[] = [
   TWOSISTERS,
   COMEDIANS,
   CALVES,
+  WARWICK,
   WAVE,
   SOSHUN,
 ];
