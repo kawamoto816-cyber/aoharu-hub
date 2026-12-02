@@ -214,6 +214,10 @@ import { SHAHJAHAN } from "./works/shahjahan";
 import { QUEENFACE } from "./works/queenface";
 import { DJENNE } from "./works/djenne";
 import { MIROKU } from "./works/miroku";
+import { BULL } from "./works/bull";
+import { MELON } from "./works/melon";
+import { KRISHNA } from "./works/krishna";
+import { TANGHORSE } from "./works/tanghorse";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -456,6 +460,10 @@ export const ART_WORKS: ArtWork[] = [
   QUEENFACE,
   DJENNE,
   MIROKU,
+  BULL,
+  MELON,
+  KRISHNA,
+  TANGHORSE,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
