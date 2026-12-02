@@ -218,6 +218,9 @@ import { BULL } from "./works/bull";
 import { MELON } from "./works/melon";
 import { KRISHNA } from "./works/krishna";
 import { TANGHORSE } from "./works/tanghorse";
+import { DRAGONJAR } from "./works/dragonjar";
+import { HANUMAN } from "./works/hanuman";
+import { OLMEC } from "./works/olmec";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -464,6 +467,9 @@ export const ART_WORKS: ArtWork[] = [
   MELON,
   KRISHNA,
   TANGHORSE,
+  DRAGONJAR,
+  HANUMAN,
+  OLMEC,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
