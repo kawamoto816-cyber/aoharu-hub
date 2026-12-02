@@ -137,6 +137,7 @@ import { CARDINAL } from "./works/cardinal";
 import { TUREEN } from "./works/tureen";
 import { DEERHUNT } from "./works/deerhunt";
 import { CHATRE } from "./works/chatre";
+import { VANUFFEL } from "./works/vanuffel";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -364,6 +365,7 @@ export const ART_WORKS: ArtWork[] = [
   TUREEN,
   DEERHUNT,
   CHATRE,
+  VANUFFEL,
   WAVE,
   SOSHUN,
 ];
