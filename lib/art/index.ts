@@ -107,6 +107,7 @@ import { JAMESSTUART } from "./works/jamesstuart";
 import { MEZZETIN } from "./works/mezzetin";
 import { SOAPBUBBLES } from "./works/soapbubbles";
 import { MADAMEGRAND } from "./works/madamegrand";
+import { SANMARCOGUARDI } from "./works/sanmarcoguardi";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -304,6 +305,7 @@ export const ART_WORKS: ArtWork[] = [
   MEZZETIN,
   SOAPBUBBLES,
   MADAMEGRAND,
+  SANMARCOGUARDI,
   WAVE,
   SOSHUN,
 ];
