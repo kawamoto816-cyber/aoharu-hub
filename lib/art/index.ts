@@ -197,6 +197,7 @@ import { SOSHUN } from "./works/soshun";
 import { SHOYAHAKU } from "./works/shoyahaku";
 import { IDIA } from "./works/idia";
 import { WILLIAM } from "./works/william";
+import { DENDUR } from "./works/dendur";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -422,6 +423,7 @@ export const ART_WORKS: ArtWork[] = [
   SHOYAHAKU,
   IDIA,
   WILLIAM,
+  DENDUR,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
