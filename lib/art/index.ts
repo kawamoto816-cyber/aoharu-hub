@@ -116,6 +116,7 @@ import { WOODGATHERERS } from "./works/woodgatherers";
 import { MARIUS } from "./works/marius";
 import { GRANDTOUR } from "./works/grandtour";
 import { OLDMAN } from "./works/oldman";
+import { PIRNA } from "./works/pirna";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -322,6 +323,7 @@ export const ART_WORKS: ArtWork[] = [
   MARIUS,
   GRANDTOUR,
   OLDMAN,
+  PIRNA,
   WAVE,
   SOSHUN,
 ];
