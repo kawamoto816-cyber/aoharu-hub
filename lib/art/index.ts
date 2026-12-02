@@ -119,6 +119,7 @@ import { OLDMAN } from "./works/oldman";
 import { PIRNA } from "./works/pirna";
 import { LUTHER } from "./works/luther";
 import { MAGDALEN } from "./works/magdalen";
+import { VILLENEUVE } from "./works/villeneuve";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -328,6 +329,7 @@ export const ART_WORKS: ArtWork[] = [
   PIRNA,
   LUTHER,
   MAGDALEN,
+  VILLENEUVE,
   WAVE,
   SOSHUN,
 ];
