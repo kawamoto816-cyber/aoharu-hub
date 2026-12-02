@@ -122,6 +122,7 @@ import { MAGDALEN } from "./works/magdalen";
 import { VILLENEUVE } from "./works/villeneuve";
 import { KNITTING } from "./works/knitting";
 import { HAYSTACKS } from "./works/haystacks";
+import { BRONZINOYOUTH } from "./works/bronzinoyouth";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -334,6 +335,7 @@ export const ART_WORKS: ArtWork[] = [
   VILLENEUVE,
   KNITTING,
   HAYSTACKS,
+  BRONZINOYOUTH,
   WAVE,
   SOSHUN,
 ];
