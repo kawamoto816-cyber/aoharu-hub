@@ -200,6 +200,10 @@ import { WILLIAM } from "./works/william";
 import { DENDUR } from "./works/dendur";
 import { SPHINX } from "./works/sphinx";
 import { JUSHOKU } from "./works/jushoku";
+import { MATHURABUDDHA } from "./works/mathurabuddha";
+import { NATARAJA } from "./works/nataraja";
+import { BLUEQURAN } from "./works/bluequran";
+import { MOONJAR } from "./works/moonjar";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -428,6 +432,10 @@ export const ART_WORKS: ArtWork[] = [
   DENDUR,
   SPHINX,
   JUSHOKU,
+  MATHURABUDDHA,
+  NATARAJA,
+  BLUEQURAN,
+  MOONJAR,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
