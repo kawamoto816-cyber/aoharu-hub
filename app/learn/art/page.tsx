@@ -26,6 +26,11 @@ import {
   genreOf,
   regionOf,
 } from "@/lib/art/facets";
+import {
+  ART_HISTORY,
+  ART_HISTORY_HOME,
+  artHistoryHref,
+} from "@/lib/art/history";
 import { ART_KATA_LESSONS, artKataHref } from "@/lib/art/kata-lessons";
 import { yenLabel } from "@/lib/art/price";
 import { GROUP_LABEL, KATA_LABEL, type ViewKata } from "@/lib/art/types";
@@ -195,9 +200,34 @@ export default function ArtHome() {
         </ol>
       </section>
 
+      <section className="mt-10">
+        <h2 className="m-0 mb-1 text-[19px] font-black">第3部 流れで見る</h2>
+        <p className="m-0 mb-3 text-[13.5px] text-[#5A5D73]">
+          作品を時代の流れの中に置き直します（全20の時代を順に公開中）。
+          <Link
+            href={ART_HISTORY_HOME}
+            className="font-bold text-[#1533B8] underline"
+          >
+            一覧へ
+          </Link>
+        </p>
+        <ol className="m-0 flex list-none flex-wrap gap-2 p-0 text-[13.5px]">
+          {ART_HISTORY.map((e) => (
+            <li key={e.id}>
+              <Link
+                href={artHistoryHref(e.id)}
+                className="inline-block rounded-full border border-[#E2CC97] bg-[#FFF7E0] px-3 py-1 font-bold text-[#8A6A1E]"
+              >
+                {e.title}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="mt-8 rounded-[14px] border border-[#E4E2D8] bg-[#F7F6F1] px-4 py-3 text-[13.5px] leading-relaxed">
         <b>これから足すもの</b>
-        ：時代の流れで見る通史、美術館の歩き方。中学生向けには
+        ：通史の残りの時代、美術館の歩き方。中学生向けには
         <Link
           href="/learn/school"
           className="font-bold text-[#1533B8] underline"
