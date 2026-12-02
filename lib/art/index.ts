@@ -156,6 +156,7 @@ import { DIANACUPID } from "./works/dianacupid";
 import { LOUVECIENNES } from "./works/louveciennes";
 import { MAGI } from "./works/magi";
 import { SERAPHIM } from "./works/seraphim";
+import { PALMS } from "./works/palms";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -402,6 +403,7 @@ export const ART_WORKS: ArtWork[] = [
   LOUVECIENNES,
   MAGI,
   SERAPHIM,
+  PALMS,
   WAVE,
   SOSHUN,
 ];
