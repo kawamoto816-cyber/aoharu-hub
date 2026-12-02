@@ -135,6 +135,7 @@ import { TAHITIANLANDSCAPE } from "./works/tahitianlandscape";
 import { EMMAUS } from "./works/emmaus";
 import { CARDINAL } from "./works/cardinal";
 import { TUREEN } from "./works/tureen";
+import { DEERHUNT } from "./works/deerhunt";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -360,6 +361,7 @@ export const ART_WORKS: ArtWork[] = [
   EMMAUS,
   CARDINAL,
   TUREEN,
+  DEERHUNT,
   WAVE,
   SOSHUN,
 ];
