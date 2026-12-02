@@ -18,6 +18,7 @@ import {
   usdLabel,
   yenLabel,
 } from "@/lib/art/price";
+import { artKataHref, kataLessonFor } from "@/lib/art/kata-lessons";
 import {
   GROUP_LABEL,
   KATA_LABEL,
@@ -31,12 +32,18 @@ import {
 const INK = "#15172B";
 const AI = "#1533B8";
 
+// 型の解説ページがある型は、タグをリンクにする（第1部 見方の型）。
 function Kata({ k }: { k: ViewKata }) {
-  return (
-    <span className="mr-1.5 mt-1 inline-block rounded bg-[#E6EBFA] px-2 py-0.5 text-[11.5px] font-bold text-[#1533B8]">
-      {KATA_LABEL[k]}
-    </span>
-  );
+  const cls =
+    "mr-1.5 mt-1 inline-block rounded bg-[#E6EBFA] px-2 py-0.5 text-[11.5px] font-bold text-[#1533B8]";
+  const lesson = kataLessonFor(k);
+  if (lesson)
+    return (
+      <Link href={artKataHref(lesson.id)} className={`${cls} underline`}>
+        {KATA_LABEL[k]}
+      </Link>
+    );
+  return <span className={cls}>{KATA_LABEL[k]}</span>;
 }
 
 function H2({ children }: { children: React.ReactNode }) {

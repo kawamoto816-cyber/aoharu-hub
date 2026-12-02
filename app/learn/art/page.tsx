@@ -26,6 +26,7 @@ import {
   genreOf,
   regionOf,
 } from "@/lib/art/facets";
+import { ART_KATA_LESSONS, artKataHref } from "@/lib/art/kata-lessons";
 import { yenLabel } from "@/lib/art/price";
 import { GROUP_LABEL, KATA_LABEL, type ViewKata } from "@/lib/art/types";
 
@@ -172,9 +173,31 @@ export default function ArtHome() {
 
       <ArtExplorer items={items} facets={facets} rankingHref={ART_RANKING} />
 
-      <section className="mt-10 rounded-[14px] border border-[#E4E2D8] bg-[#F7F6F1] px-4 py-3 text-[13.5px] leading-relaxed">
+      <section className="mt-10">
+        <h2 className="m-0 mb-1 text-[19px] font-black">第1部 見方の型</h2>
+        <p className="m-0 mb-3 text-[13.5px] text-[#5A5D73]">
+          作品の前で使える「見方の型」を、このサイトの作品を例に1つずつ解説します（全14の型を順に公開中）。
+        </p>
+        <ol className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
+          {ART_KATA_LESSONS.map((l) => (
+            <li key={l.id}>
+              <Link
+                href={artKataHref(l.id)}
+                className="block rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2.5 shadow-[2px_2px_0_#15172B]"
+              >
+                <span className="text-[11.5px] font-black text-[#1533B8]">
+                  型 {l.no}
+                </span>
+                <b className="block text-[15.5px]">{l.title}</b>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mt-8 rounded-[14px] border border-[#E4E2D8] bg-[#F7F6F1] px-4 py-3 text-[13.5px] leading-relaxed">
         <b>これから足すもの</b>
-        ：見方の型（見る順番・構図・図像学・屏風や絵巻の見方など）の解説、時代の流れで見る通史、美術館の歩き方。中学生向けには
+        ：見方の型の残り、時代の流れで見る通史、美術館の歩き方。中学生向けには
         <Link
           href="/learn/school"
           className="font-bold text-[#1533B8] underline"
