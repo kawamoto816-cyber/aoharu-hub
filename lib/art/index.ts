@@ -105,6 +105,7 @@ import { COLONNA } from "./works/colonna";
 import { CHILDSBATH } from "./works/childsbath";
 import { JAMESSTUART } from "./works/jamesstuart";
 import { MEZZETIN } from "./works/mezzetin";
+import { SOAPBUBBLES } from "./works/soapbubbles";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -300,6 +301,7 @@ export const ART_WORKS: ArtWork[] = [
   CHILDSBATH,
   JAMESSTUART,
   MEZZETIN,
+  SOAPBUBBLES,
   WAVE,
   SOSHUN,
 ];
