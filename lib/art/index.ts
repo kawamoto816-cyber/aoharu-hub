@@ -152,6 +152,7 @@ import { COWS } from "./works/cows";
 import { STOKE } from "./works/stoke";
 import { BURNEY } from "./works/burney";
 import { SCRIVERIUS } from "./works/scriverius";
+import { DIANACUPID } from "./works/dianacupid";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -394,6 +395,7 @@ export const ART_WORKS: ArtWork[] = [
   STOKE,
   BURNEY,
   SCRIVERIUS,
+  DIANACUPID,
   WAVE,
   SOSHUN,
 ];
