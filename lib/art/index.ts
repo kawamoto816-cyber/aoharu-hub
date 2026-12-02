@@ -232,6 +232,10 @@ import { AMO } from "./works/amo";
 import { ANGLER } from "./works/angler";
 import { ELEPHANTDISH } from "./works/elephantdish";
 import { JIA } from "./works/jia";
+import { MOSQUELAMP } from "./works/mosquelamp";
+import { RHYTON } from "./works/rhyton";
+import { JAVATRIAD } from "./works/javatriad";
+import { MIFU } from "./works/mifu";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -492,6 +496,10 @@ export const ART_WORKS: ArtWork[] = [
   ANGLER,
   ELEPHANTDISH,
   JIA,
+  MOSQUELAMP,
+  RHYTON,
+  JAVATRIAD,
+  MIFU,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
