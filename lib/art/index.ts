@@ -221,6 +221,9 @@ import { TANGHORSE } from "./works/tanghorse";
 import { DRAGONJAR } from "./works/dragonjar";
 import { HANUMAN } from "./works/hanuman";
 import { OLMEC } from "./works/olmec";
+import { GANESHA } from "./works/ganesha";
+import { BENINPLAQUE } from "./works/beninplaque";
+import { SADA } from "./works/sada";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -470,6 +473,9 @@ export const ART_WORKS: ArtWork[] = [
   DRAGONJAR,
   HANUMAN,
   OLMEC,
+  GANESHA,
+  BENINPLAQUE,
+  SADA,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
