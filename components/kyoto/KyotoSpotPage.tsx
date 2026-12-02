@@ -8,7 +8,11 @@ import {
   kyotoValueTotal,
 } from "@/lib/kyoto";
 import { kataLabel, type KyotoKata, type KyotoSpot } from "@/lib/kyoto/types";
-import { WEIGHT_MAX, weightIndex } from "@/lib/kyoto/weight";
+import {
+  POPULARITY_PERIOD,
+  POPULARITY_SOURCE,
+  popularityRank,
+} from "@/lib/kyoto/popularity";
 
 // 京都観光の技法：寺社のページ（1か所）。型は提案書（12/2 じゅんさん OK）の「1ページの型」。
 // 拝観料・時間は載せない（公式へリンク）。寺社に金額はつけず、「歴史の重み指数」を式つきで見せる。
@@ -78,26 +82,7 @@ function Cards({
 
 export function KyotoSpotPage({ s }: { s: KyotoSpot }) {
   const total = kyotoValueTotal(s);
-  const w = weightIndex(s.weight);
-  const rows: [string, string, string][] = [
-    [
-      "古さ",
-      `${s.weight.oldestNote}。${w.ageYears}年前 ÷ 100（上限 ${WEIGHT_MAX.age}）`,
-      w.age.toFixed(1),
-    ],
-    [
-      "文化財",
-      `国宝の建物 ${s.weight.kokuho}×3 ＋ 重要文化財の建物 ${s.weight.jubun}×0.5 ＝ ${w.bunkazaiRaw}（上限 ${WEIGHT_MAX.bunkazai}）。${s.weight.bunkazaiNote}`,
-      w.bunkazai.toFixed(1),
-    ],
-    [
-      "世界遺産",
-      s.weight.worldHeritage
-        ? "「古都京都の文化財」の構成資産"
-        : "構成資産ではない",
-      w.heritage.toFixed(1),
-    ],
-  ];
+  const pop = popularityRank(s.id);
   return (
     <article className="text-[15px] leading-[1.85] text-[#15172B]">
       <p className="m-0 text-xs font-black tracking-wider text-[#5A5D73]">
@@ -219,41 +204,38 @@ export function KyotoSpotPage({ s }: { s: KyotoSpot }) {
         </p>
       </div>
 
-      <H2>歴史の重み指数</H2>
-      <div className="grid gap-0.5 rounded-[12px] border-2 border-[#B8892E] bg-white px-4 py-3.5">
-        <span className="text-[12px] font-black tracking-wider text-[#B8892E]">
-          歴史の重み指数（遊びの指標）
-        </span>
-        <span className="text-[40px] font-black leading-tight tabular-nums sm:text-[52px]">
-          {w.total.toFixed(1)}
-          <span className="ml-1 text-[16px] font-bold text-[#5A5D73]">
-            / {w.max}
-          </span>
-        </span>
-      </div>
-      <div className="mt-3 overflow-x-auto rounded-[10px] border border-[#B8892E] bg-[#FFF7E0] px-4 py-3">
-        <table className="w-full border-collapse text-[13px]">
-          <tbody>
-            {rows.map(([k, why, v]) => (
-              <tr key={k}>
-                <th
-                  scope="row"
-                  className="w-[5.5em] whitespace-nowrap py-1 pr-2 text-left align-top font-bold"
-                >
-                  {k}
-                </th>
-                <td className="py-1 pr-2">{why}</td>
-                <td className="whitespace-nowrap py-1 text-right font-black tabular-nums">
-                  {v}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">
-          3つの数を足した、アオハルラーン独自の遊びの指標です。公式の資料で確かめられる数だけで計算しています。寺社の値打ちや信仰の優劣を決めるものではありません。
-        </p>
-      </div>
+      {pop ? (
+        <>
+          <H2>人気ランキング</H2>
+          <div className="grid gap-0.5 rounded-[12px] border-2 border-[#B8892E] bg-white px-4 py-3.5">
+            <span className="text-[12px] font-black tracking-wider text-[#B8892E]">
+              世界遺産17か所の人気ランキング
+            </span>
+            <span className="text-[40px] font-black leading-tight tabular-nums sm:text-[52px]">
+              {pop.rank}
+              <span className="ml-1 text-[16px] font-bold text-[#5A5D73]">
+                位 / {pop.of}か所
+              </span>
+            </span>
+            <span className="text-[14px] font-bold">
+              閲覧数 {pop.row.views.toLocaleString("ja-JP")}回（
+              {POPULARITY_PERIOD}）
+            </span>
+          </div>
+          <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">
+            日本語版 Wikipedia の記事「{pop.row.article}
+            」が読まれた回数でくらべた、人気の目安です。来場者数ではありません。寺社の値打ちや信仰の優劣を表すものでもありません。出典：
+            <a
+              href={POPULARITY_SOURCE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#5A5D73] underline"
+            >
+              {POPULARITY_SOURCE.label}
+            </a>
+          </p>
+        </>
+      ) : null}
 
       <H2>くらべてみよう</H2>
       <div className="grid gap-2">

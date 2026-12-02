@@ -2,6 +2,7 @@
 // 提案書：https://claude.ai/artifact/6euzcMLQiwySYrGviUZHUU
 // 守ること：事実は寺社の公式サイト・文化庁・京都市・京都府の資料で確かめ、出典を sources に残す。
 // 拝観料・拝観時間・営業時間・価格は載せず、公式へリンクする。寺社に金額はつけない。
+// 指標は「人気ランキング」「穴場ランキング」（12/2 じゅんさん）。lib/kyoto/popularity.ts。
 
 /** 6つの見方の型（⑤の名前は仮。12/2 時点で「作品の型」） */
 export type KyotoKata =
@@ -80,20 +81,6 @@ export interface KyotoImage {
 /** 5つの物差し（各5点） */
 export type KyotoValueKey = "古さ" | "文化財" | "歴史の舞台" | "技" | "影響";
 
-/** 歴史の重み指数の材料。どれも出典つきの数だけ */
-export interface WeightInput {
-  /** 公式資料にある、もっとも古い年（西暦。紀元前は負の数）。伝承の年もふくむ */
-  oldestYear: number;
-  oldestNote: string;
-  /** 国宝の建物の数 */
-  kokuho: number;
-  /** 重要文化財の建物の数 */
-  jubun: number;
-  bunkazaiNote: string;
-  /** 世界遺産「古都京都の文化財」の構成資産か */
-  worldHeritage: boolean;
-}
-
 export interface KyotoSpot {
   id: string;
   kind: "tera" | "jinja";
@@ -108,7 +95,6 @@ export interface KyotoSpot {
   points: { title: string; body: string; kata: KyotoKata[] }[];
   stories: { title: string; body: string }[];
   values: { key: KyotoValueKey; score: 1 | 2 | 3 | 4 | 5; why: string }[];
-  weight: WeightInput;
   compare: { id: string; text: string }[];
   /** その場クイズ：現地で答えを探す3問 */
   quiz: { q: string; a: string; why: string }[];

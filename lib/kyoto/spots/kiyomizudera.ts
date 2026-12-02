@@ -81,15 +81,6 @@ export const KIYOMIZUDERA: KyotoSpot = {
     { key: "技", score: 5, why: "釘を使わない懸造りの舞台" },
     { key: "影響", score: 4, why: "「清水型」とよばれる千手観音の形" },
   ],
-  weight: {
-    oldestYear: 778,
-    oldestNote: "開創778年（清水寺 公式サイト「歴史」）",
-    kokuho: 1,
-    jubun: 8,
-    bunkazaiNote:
-      "国宝は本堂。重要文化財は、公式の境内案内に書かれた8棟で数えた（試作の値）",
-    worldHeritage: true,
-  },
   compare: [
     {
       id: "shimogamo",

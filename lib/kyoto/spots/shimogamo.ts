@@ -76,15 +76,6 @@ export const SHIMOGAMO: KyotoSpot = {
     { key: "技", score: 4, why: "修理をくり返して社殿を伝える式年遷宮" },
     { key: "影響", score: 4, why: "葵祭は京都三大祭の一つ" },
   ],
-  weight: {
-    oldestYear: -90,
-    oldestNote:
-      "崇神天皇7年（BC90）に瑞垣を造替した記録（下鴨神社 公式サイト。神社の伝える年）",
-    kokuho: 2,
-    jubun: 53,
-    bunkazaiNote: "国宝の本殿2棟、重要文化財の社殿53棟（下鴨神社 公式サイト）",
-    worldHeritage: true,
-  },
   compare: [
     {
       id: "kiyomizudera",

@@ -6,10 +6,10 @@ import {
   KYOTO_HOME,
   KYOTO_SPOTS,
   kyotoKataHref,
-  kyotoRanking,
   kyotoSpotHref,
 } from "@/lib/kyoto";
 import { KATA_LESSONS } from "@/lib/kyoto/kata";
+import { POPULARITY, POPULARITY_PERIOD } from "@/lib/kyoto/popularity";
 import { KYOTO_KATA } from "@/lib/kyoto/types";
 
 // /learn/kyoto: 京都観光の技法（キーコンセプト「教養としての京都」。2026-12-02 じゅんさんの決定）。
@@ -23,7 +23,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const ranking = kyotoRanking();
   return (
     <LearnShell
       crumbs={[
@@ -116,23 +115,38 @@ export default function Page() {
         </ul>
 
         <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
-          ランキングから入る（歴史の重み指数）
+          ランキングから入る（人気ランキング・世界遺産17か所）
         </h2>
-        <ol className="m-0 grid gap-1.5 pl-5">
-          {ranking.map((r) => (
-            <li key={r.spot.id}>
-              <Link
-                href={kyotoSpotHref(r.spot.id)}
-                className="font-bold text-[#1533B8] underline"
-              >
-                {r.spot.name}
-              </Link>
-              　{r.w.total.toFixed(1)} / {r.w.max}
+        <ol className="m-0 grid list-none gap-1.5 p-0">
+          {POPULARITY.map((r, i) => (
+            <li
+              key={r.article}
+              className="grid grid-cols-[2.2em_minmax(0,1fr)_auto] items-center gap-x-2 rounded-[10px] border border-[#E4E2D8] bg-white px-3 py-1.5 text-[14px]"
+            >
+              <span className="font-black tabular-nums text-[#B8892E]">
+                {i + 1}
+              </span>
+              <span className="min-w-0 font-bold">
+                {r.spotId ? (
+                  <Link
+                    href={kyotoSpotHref(r.spotId)}
+                    className="text-[#1533B8] underline"
+                  >
+                    {r.name}
+                  </Link>
+                ) : (
+                  r.name
+                )}
+              </span>
+              <span className="tabular-nums text-[#5A5D73]">
+                {r.views.toLocaleString("ja-JP")}回
+              </span>
             </li>
           ))}
         </ol>
         <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">
-          歴史の重み指数は、古さ・文化財・世界遺産の3つの数を足した、アオハルラーン独自の遊びの指標です。寺社の値打ちや信仰の優劣を決めるものではありません。式は各ページにあります。
+          日本語版 Wikipedia の記事が読まれた回数（{POPULARITY_PERIOD}
+          ）でくらべた、人気の目安です。来場者数ではありません。寺社の値打ちや信仰の優劣を表すものでもありません。「穴場ランキング」（文化財の数のわりに、あまり調べられていない寺社）は準備中です。
         </p>
         <p className="m-0 mt-6 text-[12.5px] text-[#5A5D73]">
           「時代から入る」「地図から入る」と、老舗・名物のページは準備中です。

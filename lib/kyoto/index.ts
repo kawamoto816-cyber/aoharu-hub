@@ -1,7 +1,6 @@
 import { KIYOMIZUDERA } from "./spots/kiyomizudera";
 import { SHIMOGAMO } from "./spots/shimogamo";
 import type { KyotoSpot } from "./types";
-import { weightIndex } from "./weight";
 
 // 京都観光の技法：寺社のページの一覧。試作（2026-12-02）は清水寺と下鴨神社。
 
@@ -19,10 +18,4 @@ export function getKyotoSpot(id: string): KyotoSpot | undefined {
 }
 export function kyotoValueTotal(s: KyotoSpot): number {
   return s.values.reduce((a, v) => a + v.score, 0);
-}
-/** 歴史の重み指数の高い順 */
-export function kyotoRanking() {
-  return KYOTO_SPOTS.map((s) => ({ spot: s, w: weightIndex(s.weight) })).sort(
-    (a, b) => b.w.total - a.w.total,
-  );
 }
