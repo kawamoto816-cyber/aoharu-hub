@@ -104,6 +104,7 @@ import { FERNANDO } from "./works/fernando";
 import { COLONNA } from "./works/colonna";
 import { CHILDSBATH } from "./works/childsbath";
 import { JAMESSTUART } from "./works/jamesstuart";
+import { MEZZETIN } from "./works/mezzetin";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -298,6 +299,7 @@ export const ART_WORKS: ArtWork[] = [
   COLONNA,
   CHILDSBATH,
   JAMESSTUART,
+  MEZZETIN,
   WAVE,
   SOSHUN,
 ];
