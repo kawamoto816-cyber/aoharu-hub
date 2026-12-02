@@ -1,0 +1,146 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { LearnShell } from "@/components/learn/LearnShell";
+import {
+  KYOTO_HOME,
+  KYOTO_SPOTS,
+  kyotoKataHref,
+  kyotoRanking,
+  kyotoSpotHref,
+} from "@/lib/kyoto";
+import { KATA_LESSONS } from "@/lib/kyoto/kata";
+import { KYOTO_KATA } from "@/lib/kyoto/types";
+
+// /learn/kyoto: 京都観光の技法（キーコンセプト「教養としての京都」。2026-12-02 じゅんさんの決定）。
+// いまは試作（トップ・建物の型・清水寺・下鴨神社）。じゅんさんの OK まで検索にのせない（noindex）、ほかのページからもリンクしない。
+
+export const metadata: Metadata = {
+  title: "京都観光の技法｜教養としての京都｜アオハルラーン",
+  description:
+    "どこへ行くかではなく、どう見るか。6つの見方の型で、京都の寺社を自分で読みとく。事実は寺社の公式資料で確かめ、出典をつけています。",
+  robots: { index: false, follow: false },
+};
+
+export default function Page() {
+  const ranking = kyotoRanking();
+  return (
+    <LearnShell
+      crumbs={[
+        { href: "/learn", label: "まなぶ" },
+        { label: "京都観光の技法" },
+      ]}
+    >
+      <div className="text-[15px] leading-[1.85] text-[#15172B]">
+        <p className="m-0 inline-block rounded bg-[#B8892E] px-2 py-0.5 text-[11.5px] font-black text-white">
+          試作（公開前）
+        </p>
+        <h1 className="m-0 mt-2 text-[28px] font-black leading-snug sm:text-[34px]">
+          京都観光の技法
+        </h1>
+        <p className="m-0 text-[15px] font-bold text-[#5A5D73]">
+          教養としての京都
+        </p>
+        <p className="m-0 mt-4 max-w-[38em] border-l-4 border-[#B8892E] py-0.5 pl-3.5 text-[18px] font-bold leading-relaxed">
+          どこへ行くかではなく、どう見るか。6つの見方の型をおぼえると、はじめての寺や神社でも、自分で読みとけるようになります。
+        </p>
+
+        <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
+          型から入る（6つの見方の型）
+        </h2>
+        <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+          {KYOTO_KATA.map((k) => {
+            const ready = KATA_LESSONS.some((l) => l.key === k.key);
+            const body = (
+              <>
+                <b className="block text-[16px]">
+                  {k.no} {k.label}
+                </b>
+                <span className="block text-[13px] text-[#5A5D73]">
+                  見るもの：{k.see}
+                </span>
+                <span className="block text-[13.5px]">{k.get}</span>
+                {ready ? null : (
+                  <span className="mt-1 inline-block text-[11.5px] font-bold text-[#5A5D73]">
+                    準備中
+                  </span>
+                )}
+              </>
+            );
+            return (
+              <li key={k.key}>
+                {ready ? (
+                  <Link
+                    href={kyotoKataHref(k.key)}
+                    className="block h-full rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-3 text-[#15172B] shadow-[3px_3px_0_#15172B]"
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  <div className="h-full rounded-[14px] border border-dashed border-[#C9C6B8] bg-[#F7F6F1] px-4 py-3">
+                    {body}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
+          寺社から入る
+        </h2>
+        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
+          {KYOTO_SPOTS.map((s) => (
+            <li key={s.id}>
+              <Link
+                href={kyotoSpotHref(s.id)}
+                className="block h-full overflow-hidden rounded-[14px] border-[1.5px] border-[#15172B] bg-white text-[#15172B] shadow-[3px_3px_0_#15172B]"
+              >
+                {s.image ? (
+                  <Image
+                    src={s.image.src}
+                    alt={s.image.alt}
+                    width={s.image.width}
+                    height={s.image.height}
+                    sizes="(max-width: 640px) 100vw, 420px"
+                    className="block aspect-[16/9] h-auto w-full object-cover"
+                  />
+                ) : null}
+                <span className="block px-4 py-3">
+                  <b className="block text-[17px]">{s.name}</b>
+                  <span className="block text-[13.5px]">{s.hitokoto}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
+          ランキングから入る（歴史の重み指数）
+        </h2>
+        <ol className="m-0 grid gap-1.5 pl-5">
+          {ranking.map((r) => (
+            <li key={r.spot.id}>
+              <Link
+                href={kyotoSpotHref(r.spot.id)}
+                className="font-bold text-[#1533B8] underline"
+              >
+                {r.spot.name}
+              </Link>
+              　{r.w.total.toFixed(1)} / {r.w.max}
+            </li>
+          ))}
+        </ol>
+        <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">
+          歴史の重み指数は、古さ・文化財・世界遺産の3つの数を足した、アオハルラーン独自の遊びの指標です。寺社の値打ちや信仰の優劣を決めるものではありません。式は各ページにあります。
+        </p>
+        <p className="m-0 mt-6 text-[12.5px] text-[#5A5D73]">
+          「時代から入る」「地図から入る」と、老舗・名物のページは準備中です。
+          <Link href={KYOTO_HOME} className="sr-only">
+            京都観光の技法
+          </Link>
+        </p>
+      </div>
+    </LearnShell>
+  );
+}
