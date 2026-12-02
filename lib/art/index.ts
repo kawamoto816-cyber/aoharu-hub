@@ -102,6 +102,7 @@ import { MONTMARTRE } from "./works/montmartre";
 import { LOVELETTER } from "./works/loveletter";
 import { FERNANDO } from "./works/fernando";
 import { COLONNA } from "./works/colonna";
+import { CHILDSBATH } from "./works/childsbath";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -294,6 +295,7 @@ export const ART_WORKS: ArtWork[] = [
   LOVELETTER,
   FERNANDO,
   COLONNA,
+  CHILDSBATH,
   WAVE,
   SOSHUN,
 ];
