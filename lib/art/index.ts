@@ -143,6 +143,7 @@ import { TWOSISTERS } from "./works/twosisters";
 import { COMEDIANS } from "./works/comedians";
 import { CALVES } from "./works/calves";
 import { WARWICK } from "./works/warwick";
+import { CAPRICCIO } from "./works/capriccio";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -376,6 +377,7 @@ export const ART_WORKS: ArtWork[] = [
   COMEDIANS,
   CALVES,
   WARWICK,
+  CAPRICCIO,
   WAVE,
   SOSHUN,
 ];
