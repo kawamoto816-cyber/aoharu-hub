@@ -111,6 +111,7 @@ import { SANMARCOGUARDI } from "./works/sanmarcoguardi";
 import { MERRYCOMPANY } from "./works/merrycompany";
 import { HORSEFAIR } from "./works/horsefair";
 import { BASHIBAZOUK } from "./works/bashibazouk";
+import { SALISBURY } from "./works/salisbury";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -312,6 +313,7 @@ export const ART_WORKS: ArtWork[] = [
   MERRYCOMPANY,
   HORSEFAIR,
   BASHIBAZOUK,
+  SALISBURY,
   WAVE,
   SOSHUN,
 ];
