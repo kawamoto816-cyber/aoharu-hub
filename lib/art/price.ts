@@ -39,6 +39,7 @@ export const CPI_YEAR: Record<number, number> = {
   2021: 270.97,
   2022: 292.655,
   2023: 304.702,
+  2024: 313.689,
   2025: 321.943,
 };
 export const CPI_YEAR_SOURCE = {
