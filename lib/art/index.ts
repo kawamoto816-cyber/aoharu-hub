@@ -128,6 +128,7 @@ import { CONCH } from "./works/conch";
 import { BERNARDINO } from "./works/bernardino";
 import { LIOTARD } from "./works/liotard";
 import { VASEOFFLOWERS } from "./works/vaseofflowers";
+import { SPANISHSINGER } from "./works/spanishsinger";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -346,6 +347,7 @@ export const ART_WORKS: ArtWork[] = [
   BERNARDINO,
   LIOTARD,
   VASEOFFLOWERS,
+  SPANISHSINGER,
   WAVE,
   SOSHUN,
 ];
