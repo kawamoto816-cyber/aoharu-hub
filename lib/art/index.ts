@@ -227,6 +227,8 @@ import { SADA } from "./works/sada";
 import { IZNIK } from "./works/iznik";
 import { MAYARELIEF } from "./works/mayarelief";
 import { MANDALA } from "./works/mandala";
+import { BRAHMA } from "./works/brahma";
+import { AMO } from "./works/amo";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -482,6 +484,8 @@ export const ART_WORKS: ArtWork[] = [
   IZNIK,
   MAYARELIEF,
   MANDALA,
+  BRAHMA,
+  AMO,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
