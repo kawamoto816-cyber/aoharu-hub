@@ -140,6 +140,7 @@ import { CHATRE } from "./works/chatre";
 import { VANUFFEL } from "./works/vanuffel";
 import { ARCHINTO } from "./works/archinto";
 import { TWOSISTERS } from "./works/twosisters";
+import { COMEDIANS } from "./works/comedians";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -370,6 +371,7 @@ export const ART_WORKS: ArtWork[] = [
   VANUFFEL,
   ARCHINTO,
   TWOSISTERS,
+  COMEDIANS,
   WAVE,
   SOSHUN,
 ];
