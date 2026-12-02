@@ -148,6 +148,7 @@ import { PORTINARI } from "./works/portinari";
 import { DUYST } from "./works/duyst";
 import { HOOCHCOUPLE } from "./works/hoochcouple";
 import { AGONY } from "./works/agony";
+import { COWS } from "./works/cows";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -386,6 +387,7 @@ export const ART_WORKS: ArtWork[] = [
   DUYST,
   HOOCHCOUPLE,
   AGONY,
+  COWS,
   WAVE,
   SOSHUN,
 ];
