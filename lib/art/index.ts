@@ -109,6 +109,7 @@ import { SOAPBUBBLES } from "./works/soapbubbles";
 import { MADAMEGRAND } from "./works/madamegrand";
 import { SANMARCOGUARDI } from "./works/sanmarcoguardi";
 import { MERRYCOMPANY } from "./works/merrycompany";
+import { HORSEFAIR } from "./works/horsefair";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -308,6 +309,7 @@ export const ART_WORKS: ArtWork[] = [
   MADAMEGRAND,
   SANMARCOGUARDI,
   MERRYCOMPANY,
+  HORSEFAIR,
   WAVE,
   SOSHUN,
 ];
