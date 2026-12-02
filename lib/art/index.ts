@@ -199,6 +199,7 @@ import { IDIA } from "./works/idia";
 import { WILLIAM } from "./works/william";
 import { DENDUR } from "./works/dendur";
 import { SPHINX } from "./works/sphinx";
+import { JUSHOKU } from "./works/jushoku";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -426,6 +427,7 @@ export const ART_WORKS: ArtWork[] = [
   WILLIAM,
   DENDUR,
   SPHINX,
+  JUSHOKU,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
