@@ -90,6 +90,7 @@ import { VIADUCT } from "./works/viaduct";
 import { JEROME } from "./works/jerome";
 import { TOLEDO } from "./works/toledo";
 import { PAREJA } from "./works/pareja";
+import { RUBENSFAMILY } from "./works/rubensfamily";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -270,6 +271,7 @@ export const ART_WORKS: ArtWork[] = [
   JEROME,
   TOLEDO,
   PAREJA,
+  RUBENSFAMILY,
   WAVE,
   SOSHUN,
 ];
