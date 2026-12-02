@@ -131,6 +131,7 @@ import { VASEOFFLOWERS } from "./works/vaseofflowers";
 import { SPANISHSINGER } from "./works/spanishsinger";
 import { TIBURCIO } from "./works/tiburcio";
 import { JALAIS } from "./works/jalais";
+import { TAHITIANLANDSCAPE } from "./works/tahitianlandscape";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -352,6 +353,7 @@ export const ART_WORKS: ArtWork[] = [
   SPANISHSINGER,
   TIBURCIO,
   JALAIS,
+  TAHITIANLANDSCAPE,
   WAVE,
   SOSHUN,
 ];
