@@ -203,7 +203,7 @@ export default function ArtHome() {
       <section className="mt-10">
         <h2 className="m-0 mb-1 text-[19px] font-black">第3部 流れで見る</h2>
         <p className="m-0 mb-3 text-[13.5px] text-[#5A5D73]">
-          作品を時代の流れの中に置き直します（全20の時代を順に公開中）。
+          作品を時代の流れの中に置き直します（全20の時代）。
           <Link
             href={ART_HISTORY_HOME}
             className="font-bold text-[#1533B8] underline"
@@ -227,7 +227,7 @@ export default function ArtHome() {
 
       <section className="mt-8 rounded-[14px] border border-[#E4E2D8] bg-[#F7F6F1] px-4 py-3 text-[13.5px] leading-relaxed">
         <b>これから足すもの</b>
-        ：通史の残りの時代、美術館の歩き方。中学生向けには
+        ：美術館の歩き方などの実践編。中学生向けには
         <Link
           href="/learn/school"
           className="font-bold text-[#1533B8] underline"

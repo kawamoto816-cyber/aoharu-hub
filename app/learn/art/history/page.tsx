@@ -42,7 +42,7 @@ export default function Page() {
         流れで見る
       </h1>
       <p className="m-0 mt-2 max-w-[40em] text-[15px] leading-[1.85]">
-        1点ずつ見てきた作品を、時代の流れの中に置き直します。各時代の見どころは、このサイトの作品ページを例にしています（全20の時代を順に公開中）。
+        1点ずつ見てきた作品を、時代の流れの中に置き直します。各時代の見どころは、このサイトの作品ページを例にしています（全20の時代）。
       </p>
       {AREAS.map((a) => {
         const eras = ART_HISTORY.filter((e) => e.area === a);
