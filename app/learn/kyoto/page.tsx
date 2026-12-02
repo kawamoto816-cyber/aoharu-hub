@@ -9,7 +9,14 @@ import {
   kyotoSpotHref,
 } from "@/lib/kyoto";
 import { KATA_LESSONS } from "@/lib/kyoto/kata";
-import { POPULARITY, POPULARITY_PERIOD } from "@/lib/kyoto/popularity";
+import {
+  ANABA,
+  ASSETS_SOURCE,
+  POPULARITY,
+  POPULARITY_PERIOD,
+  anabaScore,
+  assetPoints,
+} from "@/lib/kyoto/popularity";
 import { KYOTO_SHINISE, kyotoShiniseHref } from "@/lib/kyoto/shinise";
 import { KYOTO_KATA } from "@/lib/kyoto/types";
 
@@ -167,7 +174,56 @@ export default function Page() {
         </ol>
         <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">
           日本語版 Wikipedia の記事が読まれた回数（{POPULARITY_PERIOD}
-          ）でくらべた、人気の目安です。「金閣寺」「銀閣寺」のような別名で開かれた分も足しています。来場者数ではありません。寺社の値打ちや信仰の優劣を表すものでもありません。「穴場ランキング」（文化財の数のわりに、あまり調べられていない寺社）は準備中です。
+          ）でくらべた、人気の目安です。「金閣寺」「銀閣寺」のような別名で開かれた分も足しています。来場者数ではありません。寺社の値打ちや信仰の優劣を表すものでもありません。
+        </p>
+        <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
+          穴場ランキング（文化財のわりに、あまり調べられていない順）
+        </h2>
+        <ol className="m-0 grid list-none gap-1.5 p-0">
+          {ANABA.map((r, i) => (
+            <li
+              key={r.article}
+              className="grid grid-cols-[2.2em_minmax(0,1fr)_auto] items-center gap-x-2 rounded-[10px] border border-[#E4E2D8] bg-white px-3 py-1.5 text-[14px]"
+            >
+              <span className="font-black tabular-nums text-[#2E7D5B]">
+                {i + 1}
+              </span>
+              <span className="min-w-0">
+                <b>
+                  {r.spotId ? (
+                    <Link
+                      href={kyotoSpotHref(r.spotId)}
+                      className="text-[#1533B8] underline"
+                    >
+                      {r.name}
+                    </Link>
+                  ) : (
+                    r.name
+                  )}
+                </b>
+                <span className="block text-[11.5px] text-[#5A5D73]">
+                  国宝{r.assets.kokuho}・重文{r.assets.jubun}
+                  {r.assets.tokumei ? `・特別名勝${r.assets.tokumei}` : ""}
+                  {r.assets.meisho ? `・名勝${r.assets.meisho}` : ""}
+                  （文化財の点 {assetPoints(r)}）
+                </span>
+              </span>
+              <span className="tabular-nums text-[#5A5D73]">
+                {anabaScore(r).toFixed(1)}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">
+          右の数字は「閲覧1万回あたりの文化財の点」です。文化財の点＝国宝の建物×3＋重要文化財の建物×0.5＋特別名勝の庭×3＋名勝の庭×0.5（アオハルラーンが決めた目安の式）。数は、世界遺産に登録されたときに資産にふくまれていた建物（棟）と庭の数で、仏像や絵などはふくみません。寺社の値打ちや信仰の優劣を表すものではありません。出典：
+          <a
+            href={ASSETS_SOURCE.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+          >
+            {ASSETS_SOURCE.label}
+          </a>
         </p>
         <p className="m-0 mt-6 text-[12.5px] text-[#5A5D73]">
           「時代から入る」「地図から入る」は準備中です。

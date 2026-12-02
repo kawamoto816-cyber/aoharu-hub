@@ -11,6 +11,7 @@ import { kataLabel, type KyotoKata, type KyotoSpot } from "@/lib/kyoto/types";
 import {
   POPULARITY_PERIOD,
   POPULARITY_SOURCE,
+  anabaRank,
   popularityRank,
 } from "@/lib/kyoto/popularity";
 
@@ -83,6 +84,7 @@ function Cards({
 export function KyotoSpotPage({ s }: { s: KyotoSpot }) {
   const total = kyotoValueTotal(s);
   const pop = popularityRank(s.id);
+  const anaba = anabaRank(s.id);
   return (
     <article className="text-[15px] leading-[1.85] text-[#15172B]">
       <p className="m-0 text-xs font-black tracking-wider text-[#5A5D73]">
@@ -238,6 +240,16 @@ export function KyotoSpotPage({ s }: { s: KyotoSpot }) {
               {POPULARITY_SOURCE.label}
             </a>
           </p>
+          {anaba ? (
+            <p className="m-0 mt-2 rounded-[10px] bg-[#EAF5EE] px-3 py-2 text-[13.5px]">
+              <b>
+                穴場ランキング {anaba.rank}位 / {anaba.of}か所
+              </b>
+              　国宝の建物{anaba.row.assets.kokuho}・重要文化財の建物
+              {anaba.row.assets.jubun}
+              （世界遺産に登録されたときの数）。文化財の数のわりに、どれだけ調べられていないかの目安です。
+            </p>
+          ) : null}
         </>
       ) : null}
 
