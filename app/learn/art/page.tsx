@@ -32,6 +32,7 @@ import {
   artHistoryHref,
 } from "@/lib/art/history";
 import { ART_KATA_LESSONS, artKataHref } from "@/lib/art/kata-lessons";
+import { ART_PRACTICE, artPracticeHref } from "@/lib/art/practice";
 import { yenLabel } from "@/lib/art/price";
 import { GROUP_LABEL, KATA_LABEL, type ViewKata } from "@/lib/art/types";
 
@@ -225,9 +226,31 @@ export default function ArtHome() {
         </ol>
       </section>
 
+      <section className="mt-10">
+        <h2 className="m-0 mb-1 text-[19px] font-black">第4部 実践</h2>
+        <p className="m-0 mb-3 text-[13.5px] text-[#5A5D73]">
+          見方の型と通史を、美術館や旅で使うための4つの手引きです。
+        </p>
+        <ol className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
+          {ART_PRACTICE.map((p) => (
+            <li key={p.id}>
+              <Link
+                href={artPracticeHref(p.id)}
+                className="block rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2.5 shadow-[2px_2px_0_#15172B]"
+              >
+                <span className="text-[11.5px] font-black text-[#2E7D5B]">
+                  実践 {p.no}
+                </span>
+                <b className="block text-[15.5px]">{p.title}</b>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="mt-8 rounded-[14px] border border-[#E4E2D8] bg-[#F7F6F1] px-4 py-3 text-[13.5px] leading-relaxed">
         <b>これから足すもの</b>
-        ：美術館の歩き方などの実践編。中学生向けには
+        ：国宝の全件一覧。中学生向けには
         <Link
           href="/learn/school"
           className="font-bold text-[#1533B8] underline"
