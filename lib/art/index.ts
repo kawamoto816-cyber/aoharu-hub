@@ -125,6 +125,7 @@ import { HAYSTACKS } from "./works/haystacks";
 import { BRONZINOYOUTH } from "./works/bronzinoyouth";
 import { SHEPHERDS } from "./works/shepherds";
 import { CONCH } from "./works/conch";
+import { BERNARDINO } from "./works/bernardino";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -340,6 +341,7 @@ export const ART_WORKS: ArtWork[] = [
   BRONZINOYOUTH,
   SHEPHERDS,
   CONCH,
+  BERNARDINO,
   WAVE,
   SOSHUN,
 ];
