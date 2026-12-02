@@ -146,6 +146,7 @@ import { WARWICK } from "./works/warwick";
 import { CAPRICCIO } from "./works/capriccio";
 import { PORTINARI } from "./works/portinari";
 import { DUYST } from "./works/duyst";
+import { HOOCHCOUPLE } from "./works/hoochcouple";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -382,6 +383,7 @@ export const ART_WORKS: ArtWork[] = [
   CAPRICCIO,
   PORTINARI,
   DUYST,
+  HOOCHCOUPLE,
   WAVE,
   SOSHUN,
 ];
