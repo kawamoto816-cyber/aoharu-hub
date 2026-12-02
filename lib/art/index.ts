@@ -99,6 +99,7 @@ import { IAORANA } from "./works/iaorana";
 import { WHALERS } from "./works/whalers";
 import { SANMARCO } from "./works/sanmarco";
 import { MONTMARTRE } from "./works/montmartre";
+import { LOVELETTER } from "./works/loveletter";
 import { HASHIDATE } from "./works/hashidate";
 import { HAYARAIGO } from "./works/hayaraigo";
 import { HEIJI } from "./works/heiji";
@@ -288,6 +289,7 @@ export const ART_WORKS: ArtWork[] = [
   WHALERS,
   SANMARCO,
   MONTMARTRE,
+  LOVELETTER,
   WAVE,
   SOSHUN,
 ];
