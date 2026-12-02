@@ -211,6 +211,9 @@ import { GACHOU } from "./works/gachou";
 import { LAMASSU } from "./works/lamassu";
 import { ISHTARLION } from "./works/ishtarlion";
 import { SHAHJAHAN } from "./works/shahjahan";
+import { QUEENFACE } from "./works/queenface";
+import { DJENNE } from "./works/djenne";
+import { MIROKU } from "./works/miroku";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -450,6 +453,9 @@ export const ART_WORKS: ArtWork[] = [
   LAMASSU,
   ISHTARLION,
   SHAHJAHAN,
+  QUEENFACE,
+  DJENNE,
+  MIROKU,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
