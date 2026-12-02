@@ -10,6 +10,7 @@ import {
 } from "@/lib/kyoto";
 import { KATA_LESSONS } from "@/lib/kyoto/kata";
 import { POPULARITY, POPULARITY_PERIOD } from "@/lib/kyoto/popularity";
+import { KYOTO_SHINISE, kyotoShiniseHref } from "@/lib/kyoto/shinise";
 import { KYOTO_KATA } from "@/lib/kyoto/types";
 
 // /learn/kyoto: 京都観光の技法（キーコンセプト「教養としての京都」。2026-12-02 じゅんさんの決定）。
@@ -115,6 +116,26 @@ export default function Page() {
         </ul>
 
         <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
+          老舗から入る
+        </h2>
+        <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+          {KYOTO_SHINISE.map((s) => (
+            <li key={s.id}>
+              <Link
+                href={kyotoShiniseHref(s.id)}
+                className="block h-full rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-3 text-[#15172B] shadow-[3px_3px_0_#15172B]"
+              >
+                <span className="text-[11.5px] font-black text-[#B8892E]">
+                  {s.trade}
+                </span>
+                <b className="block text-[17px]">{s.name}</b>
+                <span className="block text-[13.5px]">{s.hitokoto}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
           ランキングから入る（人気ランキング・世界遺産17か所）
         </h2>
         <ol className="m-0 grid list-none gap-1.5 p-0">
@@ -149,7 +170,7 @@ export default function Page() {
           ）でくらべた、人気の目安です。「金閣寺」「銀閣寺」のような別名で開かれた分も足しています。来場者数ではありません。寺社の値打ちや信仰の優劣を表すものでもありません。「穴場ランキング」（文化財の数のわりに、あまり調べられていない寺社）は準備中です。
         </p>
         <p className="m-0 mt-6 text-[12.5px] text-[#5A5D73]">
-          「時代から入る」「地図から入る」と、老舗・名物のページは準備中です。
+          「時代から入る」「地図から入る」は準備中です。
           <Link href={KYOTO_HOME} className="sr-only">
             京都観光の技法
           </Link>
