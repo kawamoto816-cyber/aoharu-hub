@@ -224,7 +224,11 @@ export function KyotoSpotPage({ s }: { s: KyotoSpot }) {
           </div>
           <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">
             日本語版 Wikipedia の記事「{pop.row.article}
-            」が読まれた回数でくらべた、人気の目安です。来場者数ではありません。寺社の値打ちや信仰の優劣を表すものでもありません。出典：
+            」が読まれた回数
+            {pop.row.alias
+              ? `（別名「${pop.row.alias.title}」で開かれた分をふくむ）`
+              : ""}
+            でくらべた、人気の目安です。来場者数ではありません。寺社の値打ちや信仰の優劣を表すものでもありません。出典：
             <a
               href={POPULARITY_SOURCE.url}
               target="_blank"

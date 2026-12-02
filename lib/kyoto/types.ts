@@ -4,7 +4,7 @@
 // 拝観料・拝観時間・営業時間・価格は載せず、公式へリンクする。寺社に金額はつけない。
 // 指標は「人気ランキング」「穴場ランキング」（12/2 じゅんさん）。lib/kyoto/popularity.ts。
 
-/** 6つの見方の型（⑤の名前は仮。12/2 時点で「作品の型」） */
+/** 6つの見方の型（⑤は「アートの型」。12/3 じゅんさんの決定） */
 export type KyotoKata =
   "ricchi" | "tatemono" | "butsuzo" | "niwa" | "sakuhin" | "kurashi";
 
@@ -46,7 +46,7 @@ export const KYOTO_KATA: {
   {
     key: "sakuhin",
     no: "⑤",
-    label: "作品の型",
+    label: "アートの型",
     see: "寺社に飾られ、所蔵されている文化財",
     get: "作品の種類と見どころ、なぜそこにあるのか",
   },
