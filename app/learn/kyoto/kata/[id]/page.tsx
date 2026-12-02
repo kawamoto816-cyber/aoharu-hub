@@ -6,7 +6,7 @@ import { KYOTO_HOME, getKyotoSpot, kyotoSpotHref } from "@/lib/kyoto";
 import { KATA_LESSONS, getKataLesson } from "@/lib/kyoto/kata";
 import { KYOTO_KATA } from "@/lib/kyoto/types";
 
-// /learn/kyoto/kata/<型>: 京都観光の技法の「見方の型」のページ。試作は「建物の型」だけ。試作のあいだは noindex。
+// /learn/kyoto/kata/<型>: 京都観光の技法の「見方の型」のページ。試作は「立地の型」と「建物の型」。試作のあいだは noindex。
 
 export function generateStaticParams() {
   return KATA_LESSONS.map((k) => ({ id: k.key }));
@@ -100,8 +100,29 @@ export default async function Page({
             </li>
           ))}
         </ol>
+        {lesson.sources ? (
+          <>
+            <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
+              出典
+            </h2>
+            <ul className="m-0 grid gap-1 pl-5 text-[13px]">
+              {lesson.sources.map((x) => (
+                <li key={x.url}>
+                  <a
+                    href={x.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1533B8] underline"
+                  >
+                    {x.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         <p className="m-0 mt-6 text-[12px] text-[#5A5D73]">
-          例にあげた事実は、清水寺・下鴨神社の公式サイトで確かめています（出典は各ページ）。
+          寺社の例にあげた事実は、清水寺・下鴨神社の公式サイトで確かめています（出典は各ページ）。
         </p>
       </article>
     </LearnShell>
