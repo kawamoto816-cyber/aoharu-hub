@@ -236,6 +236,12 @@ import { MOSQUELAMP } from "./works/mosquelamp";
 import { RHYTON } from "./works/rhyton";
 import { JAVATRIAD } from "./works/javatriad";
 import { MIFU } from "./works/mifu";
+import { HUANG } from "./works/huang";
+import { SANKOFA } from "./works/sankofa";
+import { AMOGHA } from "./works/amogha";
+import { CLOISONNE } from "./works/cloisonne";
+import { LLAMA } from "./works/llama";
+import { LACQUERBOX } from "./works/lacquerbox";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -500,6 +506,12 @@ export const ART_WORKS: ArtWork[] = [
   RHYTON,
   JAVATRIAD,
   MIFU,
+  HUANG,
+  SANKOFA,
+  AMOGHA,
+  CLOISONNE,
+  LLAMA,
+  LACQUERBOX,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
