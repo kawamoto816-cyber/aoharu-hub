@@ -204,6 +204,10 @@ import { MATHURABUDDHA } from "./works/mathurabuddha";
 import { NATARAJA } from "./works/nataraja";
 import { BLUEQURAN } from "./works/bluequran";
 import { MOONJAR } from "./works/moonjar";
+import { MIHRAB } from "./works/mihrab";
+import { SUIGETSU } from "./works/suigetsu";
+import { TUGHRA } from "./works/tughra";
+import { GACHOU } from "./works/gachou";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -436,6 +440,10 @@ export const ART_WORKS: ArtWork[] = [
   NATARAJA,
   BLUEQURAN,
   MOONJAR,
+  MIHRAB,
+  SUIGETSU,
+  TUGHRA,
+  GACHOU,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
