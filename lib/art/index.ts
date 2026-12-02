@@ -194,6 +194,7 @@ import { SHIGISAN } from "./works/shigisan";
 import { SHORIN } from "./works/shorin";
 import { SHUTO } from "./works/shuto";
 import { SOSHUN } from "./works/soshun";
+import { SHOYAHAKU } from "./works/shoyahaku";
 import { STARRY } from "./works/starry";
 import { TAKAMATSU } from "./works/takamatsu";
 import { VENUS } from "./works/venus";
@@ -416,6 +417,7 @@ export const ART_WORKS: ArtWork[] = [
   ROSARY,
   WAVE,
   SOSHUN,
+  SHOYAHAKU,
 ];
 
 export const ART_GROUP_ORDER: ArtGroup[] = ["kokuho", "seiyo", "sekai"];
