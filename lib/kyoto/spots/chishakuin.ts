@@ -19,6 +19,20 @@ export const CHISHAKUIN: KyotoSpot = {
     ["庭", "名勝。中国の廬山をかたどった池の庭"],
     ["場所", "京都市東山区"],
   ],
+  image: {
+    src: "/media/kyoto/chishakuin.jpg",
+    width: 1280,
+    height: 853,
+    alt: "高い所から見た智積院のあたり。木々の中にお堂の屋根が見える",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Marek Ślusarczyk (Tupungato)",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:018_Chishakuin_Temple_智積院,_Kyoto,_Japan.JPG",
+    },
+  },
   official: {
     label: "智積院 公式サイト（拝観の案内はこちら）",
     url: "https://chisan.or.jp/",

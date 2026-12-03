@@ -19,6 +19,19 @@ export const IMAMIYA: KyotoSpot = {
     ["今宮祭", "5月。約800人の行列と3基の神輿"],
     ["場所", "京都市北区紫野（船岡山の北）"],
   ],
+  image: {
+    src: "/media/kyoto/imamiya.jpg",
+    width: 1280,
+    height: 960,
+    alt: "今宮神社の朱塗りの門",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Torsodog",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Imamiya_Shrine_gate.JPG",
+    },
+  },
   official: {
     label: "今宮神社 公式サイト（参拝の案内はこちら）",
     url: "http://www.imamiyajinja.org/",

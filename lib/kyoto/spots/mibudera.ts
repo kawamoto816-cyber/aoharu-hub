@@ -19,6 +19,20 @@ export const MIBUDERA: KyotoSpot = {
     ["新選組", "境内が兵法の訓練場に。壬生塚に隊士をまつる"],
     ["場所", "京都市中京区"],
   ],
+  image: {
+    src: "/media/kyoto/mibudera.jpg",
+    width: 1280,
+    height: 961,
+    alt: "壬生寺の本堂と境内",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Mibu-dera_(Nakagyo-ku_Kyoto)_Main_hall_hdsr_S5_03.jpg",
+    },
+  },
   official: {
     label: "壬生寺 公式サイト（拝観・公開の案内はこちら）",
     url: "https://www.mibudera.com/",
