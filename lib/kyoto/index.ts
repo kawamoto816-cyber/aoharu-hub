@@ -1,4 +1,5 @@
 import { ADASHINO } from "./spots/adashino";
+import { BISHAMONDO } from "./spots/bishamondo";
 import { BYODOIN } from "./spots/byodoin";
 import { CHIONIN } from "./spots/chionin";
 import { CHISHAKUIN } from "./spots/chishakuin";
@@ -105,6 +106,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   ADASHINO,
   NONOMIYA,
   GIOJI,
+  BISHAMONDO,
 ];
 
 export function kyotoSpotHref(id: string): string {
