@@ -81,6 +81,12 @@ export default async function Page({
           {l.hitokoto}
         </p>
 
+        {l.living ? (
+          <p className="m-0 mt-3 text-[13px] text-[#5A5D73]">
+            存命の方です。このページには、公表された業績と、所属先が公表している仕事のことだけを書いています。
+          </p>
+        ) : null}
+
         <h2 className={H2}>発見を3段で</h2>
         <ol className="m-0 grid list-none gap-3 p-0">
           {l.steps.map((s, i) => (
