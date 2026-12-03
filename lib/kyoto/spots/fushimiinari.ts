@@ -19,6 +19,20 @@ export const FUSHIMIINARI: KyotoSpot = {
     ["稲荷山", "標高233メートル。東山三十六峰の最も南の峰の1つ"],
     ["場所", "京都市伏見区"],
   ],
+  image: {
+    src: "/media/kyoto/fushimiinari.jpg",
+    width: 1280,
+    height: 1234,
+    alt: "伏見稲荷大社の朱塗りの楼門。左右に回廊がのびる",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Jakub Hałun",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Romon,_Fushimi_Inari-taisha,_Kyoto,_20240818_1455_4572.jpg",
+    },
+  },
   official: {
     label: "伏見稲荷大社 公式サイト（参拝の案内はこちら）",
     url: "https://inari.jp/",

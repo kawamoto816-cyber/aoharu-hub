@@ -21,6 +21,20 @@ export const SANJUSANGENDO: KyotoSpot = {
     ["仏像", "千手観音の坐像（中尊）と、1000体の千手観音の立像"],
     ["場所", "京都市東山区"],
   ],
+  image: {
+    src: "/media/kyoto/sanjusangendo.jpg",
+    width: 1280,
+    height: 853,
+    alt: "三十三間堂の本堂。横に長くのびる瓦屋根の建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Sanjusangendo_temple01s1408.jpg",
+    },
+  },
   official: {
     label: "三十三間堂 公式サイト（拝観の案内はこちら）",
     url: "https://www.sanjusangendo.jp/",
