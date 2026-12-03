@@ -21,6 +21,20 @@ export const SHORENIN: KyotoSpot = {
     ["国宝", "青不動（不動明王二童子像）。日本三不動のひとつ"],
     ["場所", "京都市東山区粟田口"],
   ],
+  image: {
+    src: "/media/kyoto/shorenin.jpg",
+    width: 1280,
+    height: 853,
+    alt: "青蓮院の庭と、木々に囲まれた建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "KimonBerlin",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Shoren-in_(2640541531).jpg",
+    },
+  },
   official: {
     label: "青蓮院門跡 公式サイト（拝観の案内はこちら）",
     url: "https://www.shorenin.com/",

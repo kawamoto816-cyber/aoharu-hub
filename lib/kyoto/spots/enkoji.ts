@@ -23,6 +23,20 @@ export const ENKOJI: KyotoSpot = {
     ["庭", "十牛之庭（池泉回遊式）と奔龍庭（枯山水）"],
     ["場所", "京都市左京区一乗寺"],
   ],
+  image: {
+    src: "/media/kyoto/enkoji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "圓光寺の門へ続く石だたみの参道と苔の庭",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Naokijp",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Enkō-ji,_Main_Gate_01.jpg",
+    },
+  },
   official: {
     label: "圓光寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.enkouji.jp/",

@@ -22,6 +22,20 @@ export const MYOHOIN: KyotoSpot = {
     ["本尊", "普賢菩薩"],
     ["場所", "京都市東山区（東山七条）"],
   ],
+  image: {
+    src: "/media/kyoto/myohoin.jpg",
+    width: 1280,
+    height: 853,
+    alt: "妙法院の境内に立つ、大きな屋根の建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:150124_Myohoin_Kyoto_Japan02n.jpg",
+    },
+  },
   official: {
     label: "妙法院 庫裏の解説（観光庁 多言語解説文）",
     url: "https://www.mlit.go.jp/tagengo-db/R1-01704.html",
