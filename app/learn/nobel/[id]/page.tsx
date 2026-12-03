@@ -46,7 +46,9 @@ export default async function Page({
   if (!l) notFound();
   const w = prizeWeight(l.year, l.share);
   const shareLabel =
-    l.share === 1 ? "単独受賞" : `受賞の割合 ${Math.round(l.share * 100)}%`;
+    l.share === 1
+      ? "単独受賞"
+      : `受賞者の取り分は${Math.round(1 / l.share)}分の1`;
   return (
     <LearnShell
       narrow
@@ -122,7 +124,8 @@ export default async function Page({
             </p>
             <p className="m-0 mt-1 text-[13.5px]">
               {l.year}年の賞金は {SEK(Math.round(w.nominal / l.share))}（
-              {shareLabel}）。ノーベル財団の表で2021年12月の価値に直すと{" "}
+              {shareLabel}）。ノーベル財団の表で2021年12月の価値に直すと、
+              {l.share === 1 ? "" : "取り分は"}
               {SEK(w.real2021)}。これを円にしました。
             </p>
             <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]">
