@@ -40,7 +40,10 @@ export type NobelFigKey =
   | "tonegawa-compare"
   | "tanaka-problem"
   | "tanaka-matrix"
-  | "tanaka-timeline";
+  | "tanaka-timeline"
+  | "shirakawa-common"
+  | "shirakawa-chain"
+  | "shirakawa-move";
 
 export interface NobelLaureate {
   id: string;

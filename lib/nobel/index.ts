@@ -1,4 +1,5 @@
 import { FUKUI } from "./laureates/fukui";
+import { SHIRAKAWA } from "./laureates/shirakawa";
 import { TANAKA } from "./laureates/tanaka";
 import { TOMONAGA } from "./laureates/tomonaga";
 import { TONEGAWA } from "./laureates/tonegawa";
@@ -12,6 +13,7 @@ export const NOBEL: NobelLaureate[] = [
   TOMONAGA,
   FUKUI,
   TONEGAWA,
+  SHIRAKAWA,
   TANAKA,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);

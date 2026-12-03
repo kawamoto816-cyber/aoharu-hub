@@ -1021,6 +1021,163 @@ function TanakaTimeline() {
   );
 }
 
+function Chain({ y, hole }: { y: number; hole?: number }) {
+  const xs = [30, 80, 130, 180, 230, 280, 330];
+  return (
+    <g>
+      {xs.slice(0, -1).map((x, i) => (
+        <g key={x} stroke={INK} strokeWidth="2">
+          <line x1={x + 9} y1={y} x2={x + 41} y2={y} />
+          {i % 2 === 0 ? (
+            <line x1={x + 9} y1={y - 6} x2={x + 41} y2={y - 6} />
+          ) : null}
+        </g>
+      ))}
+      {xs.map((x, i) => (
+        <circle
+          key={x}
+          cx={x}
+          cy={y}
+          r="9"
+          fill={hole === i ? "#fff" : GRAY}
+          stroke={hole === i ? RED : INK}
+          strokeWidth={hole === i ? 2.5 : 1.5}
+          strokeDasharray={hole === i ? "3 3" : undefined}
+        />
+      ))}
+    </g>
+  );
+}
+
+function ShirakawaCommon() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        電線は、電気を通す銅線のまわりを、電気を通さないプラスチックでおおっている。プラスチックは電気を通さないと教えられてきた、という図
+      </title>
+      <rect
+        x="40"
+        y="40"
+        width="230"
+        height="44"
+        rx="22"
+        fill="#E6EBFA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="20"
+        y="54"
+        width="290"
+        height="16"
+        rx="4"
+        fill="#C98A3B"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="320" y="66" fontSize="11.5" {...T}>
+        銅線
+      </text>
+      <text x="155" y="30" textAnchor="middle" fontSize="12" {...T}>
+        まわりはプラスチック（電気を通さない）
+      </text>
+      <text x="165" y="102" textAnchor="middle" fontSize="11.5" fill="#5A5D73">
+        銅は電気を通す
+      </text>
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        「プラスチックは電気を通さない」
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="11.5" fill="#5A5D73">
+        そう教えられてきた
+      </text>
+    </svg>
+  );
+}
+
+function ShirakawaChain() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        電気を通すポリマーの2つの条件。炭素のあいだの結合が、1本と2本で交互に並んでいること。そしてドーピングで電子を取りのぞくか、加えること、という図
+      </title>
+      <text x="14" y="20" fontSize="12.5" fontWeight="900" {...T}>
+        条件1　結合が、1本・2本・1本・2本…と交互
+      </text>
+      <Chain y={52} />
+      <text x="180" y="80" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        丸は炭素の原子。長い鎖の一部
+      </text>
+      <line x1="14" y1="92" x2="346" y2="92" stroke="#E4E2D8" />
+      <text x="14" y="114" fontSize="12.5" fontWeight="900" {...T}>
+        条件2　ドーピング（電子を取りのぞく、または加える）
+      </text>
+      <Chain y={146} hole={3} />
+      <text
+        x="180"
+        y="178"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        電子がぬけた「穴」ができる
+      </text>
+    </svg>
+  );
+}
+
+function ShirakawaMove() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        ドーピングでできた穴や余分な電子が、分子の鎖にそって動けるので、電気が流れる。帯電防止、電磁波のシールド、スマート窓、発光ダイオード、太陽電池、表示画面などに使われる、という図
+      </title>
+      <Chain y={34} hole={2} />
+      <Arrow x1={140} y1={58} x2={250} y2={58} />
+      <text
+        x="195"
+        y="76"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        穴が鎖にそって動く ＝ 電気が流れる
+      </text>
+      <line x1="14" y1="90" x2="346" y2="90" stroke="#E4E2D8" />
+      <text x="14" y="110" fontSize="12" fontWeight="900" {...T}>
+        使われているところ（ノーベル財団の発表より）
+      </text>
+      {[
+        "フィルムの帯電防止",
+        "画面の電磁波シールド",
+        "スマート窓",
+        "発光ダイオード",
+        "太陽電池",
+        "表示画面",
+      ].map((t, i) => (
+        <Box
+          key={t}
+          x={14 + (i % 3) * 112}
+          y={118 + Math.floor(i / 3) * 26}
+          w={106}
+          h={22}
+          lines={[t]}
+          fs={10.5}
+          fill="#F3F5FD"
+        />
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -1037,6 +1194,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "tanaka-problem": TanakaProblem,
   "tanaka-matrix": TanakaMatrix,
   "tanaka-timeline": TanakaTimeline,
+  "shirakawa-common": ShirakawaCommon,
+  "shirakawa-chain": ShirakawaChain,
+  "shirakawa-move": ShirakawaMove,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {
