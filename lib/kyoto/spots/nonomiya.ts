@@ -25,6 +25,20 @@ export const NONOMIYA: KyotoSpot = {
     ["源氏物語", "「賢木」の巻に、黒木の鳥居と小柴垣の風景が描かれる"],
     ["場所", "京都市右京区嵯峨野"],
   ],
+  image: {
+    src: "/media/kyoto/nonomiya.jpg",
+    width: 1280,
+    height: 961,
+    alt: "野宮神社の境内。木の鳥居の奥に社殿が見える",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Nonomiya-jinja_(Ukyō-ku_Kyoto)_Shrine_hdsr_S5_02.jpg",
+    },
+  },
   official: {
     label: "野宮神社 公式サイト（参拝の案内はこちら）",
     url: "https://www.nonomiya.com/",

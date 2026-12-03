@@ -21,6 +21,20 @@ export const ADASHINO: KyotoSpot = {
     ["千灯供養", "8月下旬、石仏の間にろうそくをともす"],
     ["場所", "京都市右京区嵯峨鳥居本"],
   ],
+  image: {
+    src: "/media/kyoto/adashino.jpg",
+    width: 1280,
+    height: 959,
+    alt: "化野念仏寺の西院の河原。たくさんの石仏・石塔が並ぶ",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Zairon",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Kyoto_Adashino_Nenbutsu-ji_5.jpg",
+    },
+  },
   official: {
     label: "化野念仏寺 公式サイト（参拝の案内はこちら）",
     url: "https://nenbutsuji.jp/",

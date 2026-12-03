@@ -19,6 +19,20 @@ export const JINGOJI: KyotoSpot = {
     ["梵鐘", "国宝。「日本三名鐘」の1つとされる"],
     ["場所", "京都市右京区高雄"],
   ],
+  image: {
+    src: "/media/kyoto/jingoji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "神護寺の紅葉と、木々の向こうに見えるお堂の屋根",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "KimonBerlin",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Jingo-ji_(6920614316).jpg",
+    },
+  },
   official: {
     label: "神護寺 公式サイト（拝観の案内はこちら）",
     url: "http://www.jingoji.or.jp/",
