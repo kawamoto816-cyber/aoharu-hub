@@ -204,7 +204,7 @@ export default function ArtHome() {
       <section className="mt-10">
         <h2 className="m-0 mb-1 text-[19px] font-black">第3部 流れで見る</h2>
         <p className="m-0 mb-3 text-[13.5px] text-[#5A5D73]">
-          作品を時代の流れの中に置き直します（全20の時代）。
+          作品を時代の流れの中に置き直します（全{ART_HISTORY.length}の時代）。
           <Link
             href={ART_HISTORY_HOME}
             className="font-bold text-[#1533B8] underline"

@@ -1,4 +1,4 @@
-// 第3部「流れで見る（通史20）」の中身（/learn/art/history/<id>）。2026-12-03 夜間に作りはじめた。
+// 第3部「流れで見る（通史）」の中身（/learn/art/history/<id>）。2026-12-03 夜間に作りはじめた。
 // 事実は、例にあげる作品ページ（lib/art/works/<id>.ts）の data・points・stories にあることだけを使う。教科書の文章は写さない。
 
 export type HistoryArea = "japan" | "west" | "world";
@@ -628,11 +628,62 @@ export const ART_HISTORY: ArtHistoryEra[] = [
       "childsbath",
       "lilies",
     ],
-    link: "ゴーギャンの「イア・オラナ・マリア」の構図の多くは、ジャワのボロブドゥール寺院の浮き彫りの写真をもとにしています。ヨーロッパの外の美術との出会いから、次は世界の美術の流れを見ていきます。",
+    link: "ゴーギャンの「イア・オラナ・マリア」の構図の多くは、ジャワのボロブドゥール寺院の浮き彫りの写真をもとにしています。ヨーロッパの外の美術との出会いは、20世紀の美術にも引きつがれていきます。",
+  },
+  {
+    id: "c20",
+    no: 18,
+    area: "west",
+    title: "20世紀（〜1970年代）",
+    span: "1900年代〜1970年代",
+    lead: "「見えるとおりに描く」ことから離れ、形を割る、形をなくす、身のまわりの物をそのまま作品にする、といった実験がつぎつぎに出てきた時代。作品の画像は著作権のため載せず、所蔵館のページで見てもらいます。",
+    points: [
+      {
+        title: "顔は仮面、空間はとがった破片",
+        body: "ピカソの「アヴィニョンの娘たち」は、1907年の6〜7月にパリで描かれました（ニューヨーク近代美術館〔MoMA〕所蔵）。MoMA は、それまでの構図や遠近法からの大きな断絶だと説明しています。人物の顔はイベリアの彫刻やアフリカの仮面から着想を得ていて、空間は平らな面が割れたように前へ飛び出して見えます。",
+      },
+      {
+        title: "形も色も、何かを写さない",
+        body: "抽象美術は、目に見える現実を正確に写そうとせず、形・色・筆の動きそのもので効果を生む美術です。テート美術館は、「純粋な」抽象絵画を切り開いた画家として、1910〜20年ごろのマレーヴィチとモンドリアンをあげています。モンドリアンは、水平と垂直の線、原色と白・黒・灰色だけで描く自分の絵を「新造形主義」とよびました。",
+      },
+      {
+        title: "買ってきた便器が作品になる",
+        body: "デュシャンは、工場で作られた既製品をそのまま作品にし、それを「レディメイド」とよびました。1913年の「自転車の車輪」などにつづき、1917年にニューヨークで、男性用の小便器にうその名前をサインして横に倒して置いた「泉」を作りました。",
+      },
+      {
+        title: "スーパーの棚のようにならぶスープ缶",
+        body: "ウォーホルの「キャンベル・スープ缶」（1962年、MoMA 所蔵）は、32枚のカンバスからなります。当時売られていたスープの種類と同じ数で、ラベルの味の名前だけを変えて、手で描きました。同じ年の7月、ロサンゼルスのフェラス・ギャラリーで初めて展示されました。お店にならぶ商品そのものを、絵の主題にしています。",
+      },
+    ],
+    works: [],
+    link: "印象派のあと、ゴーギャンのようにヨーロッパの外の美術に学ぶ画家が出てきました。ピカソがアフリカの仮面に着想を得たのも、その流れの先にあります。西洋の通史はここまでで、次はアジアと世界の美術の流れへ進みます。",
+    sources: [
+      {
+        label:
+          "MoMA「Pablo Picasso. Les Demoiselles d'Avignon. Paris, June-July 1907」",
+        url: "https://www.moma.org/collection/works/79766",
+      },
+      {
+        label: "Tate「Abstract art」（Art term）",
+        url: "https://www.tate.org.uk/art/art-terms/a/abstract-art",
+      },
+      {
+        label: "Tate「Neo-plasticism」（Art term）",
+        url: "https://www.tate.org.uk/art/art-terms/n/neo-plasticism",
+      },
+      {
+        label: "Tate「Readymade」（Art term）",
+        url: "https://www.tate.org.uk/art/art-terms/r/readymade",
+      },
+      {
+        label: "MoMA「Andy Warhol. Campbell's Soup Cans. 1962」",
+        url: "https://www.moma.org/collection/works/79809",
+      },
+    ],
   },
   {
     id: "ancient",
-    no: 18,
+    no: 19,
     area: "world",
     title: "古代オリエントとエジプト",
     span: "紀元前3100年ごろ〜1世紀",
@@ -668,7 +719,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "asia",
-    no: 19,
+    no: 20,
     area: "world",
     title: "アジアの仏教・ヒンドゥー・中国の美術",
     span: "紀元前11世紀〜19世紀",
@@ -719,7 +770,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "islam",
-    no: 20,
+    no: 21,
     area: "world",
     title: "イスラーム世界",
     span: "9世紀〜17世紀",
@@ -755,7 +806,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "africa-americas",
-    no: 21,
+    no: 22,
     area: "world",
     title: "アフリカ・アメリカ・オセアニア",
     span: "紀元前1200年ごろ〜1800年ごろ",

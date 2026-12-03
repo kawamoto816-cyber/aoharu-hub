@@ -10,7 +10,7 @@ import {
   artHistoryHref,
 } from "@/lib/art/history";
 
-// /learn/art/history: 第3部「流れで見る（通史20）」の一覧。
+// /learn/art/history: 第3部「流れで見る（通史）」の一覧。
 
 const SITE = "https://app.bluespring.co.jp";
 const TITLE = "流れで見る美術の歴史｜アート鑑賞の技法｜アオハルラーン";
@@ -42,7 +42,8 @@ export default function Page() {
         流れで見る
       </h1>
       <p className="m-0 mt-2 max-w-[40em] text-[15px] leading-[1.85]">
-        1点ずつ見てきた作品を、時代の流れの中に置き直します。各時代の見どころは、このサイトの作品ページを例にしています（全20の時代）。
+        1点ずつ見てきた作品を、時代の流れの中に置き直します。各時代の見どころは、このサイトの作品ページを例にしています（全
+        {ART_HISTORY.length}の時代）。
       </p>
       {AREAS.map((a) => {
         const eras = ART_HISTORY.filter((e) => e.area === a);
