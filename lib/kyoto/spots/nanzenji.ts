@@ -20,6 +20,20 @@ export const NANZENJI: KyotoSpot = {
     ["水路閣", "1888年完成。琵琶湖疏水の水を通すレンガ造りの水路橋"],
     ["場所", "京都市左京区"],
   ],
+  image: {
+    src: "/media/kyoto/nanzenji.jpg",
+    width: 1280,
+    height: 720,
+    alt: "南禅寺の三門。参道の木立の奥に、2階建ての大きな門が建つ",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Marc Costa Carcereny",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Nanzen-ji_-_Sanmon_gate_(Jan._2018).jpg",
+    },
+  },
   official: {
     label: "南禅寺 公式サイト（拝観の案内はこちら）",
     url: "https://nanzenji.or.jp/",

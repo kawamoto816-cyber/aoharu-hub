@@ -19,6 +19,20 @@ export const TOFUKUJI: KyotoSpot = {
     ["紅葉", "境内に約2000本"],
     ["場所", "京都市東山区"],
   ],
+  image: {
+    src: "/media/kyoto/tofukuji.jpg",
+    width: 1280,
+    height: 850,
+    alt: "東福寺の紅葉と、木々の上に見える建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "lumoplank",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Tofuku-ji,_Kyoto_-_Tofukuji6592.jpg",
+    },
+  },
   official: {
     label: "東福寺 公式サイト（拝観の案内はこちら）",
     url: "https://tofukuji.jp/",

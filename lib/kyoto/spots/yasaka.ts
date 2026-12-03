@@ -19,6 +19,20 @@ export const YASAKA: KyotoSpot = {
     ["祇園祭", "869年、疫病がはやったときの祈りがはじまりとされる"],
     ["場所", "京都市東山区"],
   ],
+  image: {
+    src: "/media/kyoto/yasaka.jpg",
+    width: 1280,
+    height: 820,
+    alt: "四条通の突き当たりに立つ、八坂神社の朱塗りの西楼門",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "DXR",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Nishiromon_Gate,_Yasaka_Shrine,_Kyoto,_West_view_20190416_1.jpg",
+    },
+  },
   official: {
     label: "八坂神社 公式サイト（参拝の案内はこちら）",
     url: "https://www.yasaka-jinja.or.jp/",
