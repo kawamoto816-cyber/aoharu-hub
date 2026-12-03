@@ -40,21 +40,112 @@ export const NINNAJI: KyotoSpot = {
     label: "仁和寺 公式サイト（拝観の案内はこちら）",
     url: "https://ninnaji.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/ninnaji-t1.jpg",
+      width: 1280,
+      height: 854,
+      alt: "2階建ての大きな二王門を正面から見たところ",
+      caption: "二王門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Tmv",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Niou-mon_Gate_of_Ninna-ji_Temple_in_Kyoto.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/ninnaji-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "松と池のある庭の向こうに、五重塔の上の部分が見える",
+      caption: "庭ごしの五重塔",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "てくたく from Kyoto, Japan.",
+        license: "CC BY 2.1 jp",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.1/jp/",
+        source: "https://commons.wikimedia.org/wiki/File:Ninnaji_-garden.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/ninnaji-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "木々の間に立つ金堂をななめから見たところ",
+      caption: "金堂（ななめから）",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY 2.5",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Ninnaji_Kyoto06s3s4410.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "御所から来た金堂",
       body: "金堂（国宝）は、寛永年間（1624〜43年）に、慶長年間の御所の紫宸殿を移したものです。寺は、いま残る紫宸殿でいちばん古いと説明しています。中には阿弥陀三尊がまつられています。",
       kata: ["tatemono", "butsuzo"],
+      image: {
+        src: "/media/kyoto/ninnaji-p0.jpg",
+        width: 1280,
+        height: 720,
+        alt: "石だたみの先に立つ、大きな屋根の金堂を正面から見たところ",
+        caption: "金堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Basile Morin",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Ninna-ji%27s_Golden_Hall,_front_view_of_the_Shingon_Buddhist_temple,_Uky%C5%8D-ku,_Kyoto,_Japan.jpg",
+        },
+      },
     },
     {
       title: "江戸時代の五重塔",
       body: "五重塔（重要文化財）は寛永21年（1644年）の建立で、高さは36.18メートル。応仁の乱で焼けたあと、江戸時代にまとめて建て直された建物の1つです。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/ninnaji-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "お堂の軒先の向こうに見える五重塔",
+        caption: "五重塔",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Ninnaji_Kyoto12s3s4350.jpg",
+        },
+      },
     },
     {
       title: "御室桜",
       body: "境内の桜は「御室桜」とよばれ、名勝に指定されています。寺の地名「御室」は、宇多法皇の住まいから来ています。",
       kata: ["niwa", "ricchi"],
+      image: {
+        src: "/media/kyoto/ninnaji-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "満開の桜の花ごしに見える五重塔の上の部分",
+        caption: "御室桜と五重塔",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Bergmann",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E5%BE%A1%E5%AE%A4%E6%A1%9C%E3%81%AB%E6%B5%AE%E3%81%8B%E3%81%B6%E4%BB%81%E5%92%8C%E5%AF%BA%E4%BA%94%E9%87%8D%E5%A1%94.JPG",
+        },
+      },
     },
   ],
   stories: [

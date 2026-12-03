@@ -35,11 +35,72 @@ export const TENRYUJI: KyotoSpot = {
     label: "天龍寺 公式サイト（参拝の案内はこちら）",
     url: "https://www.tenryuji.com/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/tenryuji-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "白い壁と大きな屋根の法堂",
+      caption: "法堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Tenryuji_hatto.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/tenryuji-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "苔と松のある庭と、反った屋根の建物",
+      caption: "法堂の前の庭",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "lienyuan lee",
+        license: "CC BY 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E9%BE%8D%E5%AF%BA%E6%B3%95%E5%A0%82%E5%89%8D%E5%BA%AD_Front_Garden_of_the_Hodo_of_Tenryu-ji_Temple_-_panoramio.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/tenryuji-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "池にうかぶ、木と石のある小さな島",
+      caption: "曹源池の島",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Maechan0360",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E7%AB%9C%E5%AF%BA_02.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "嵐山を取りこむ庭",
       body: "曹源池庭園は、夢窓国師が約700年前に作った庭です。大堰川の向こうの嵐山や亀山を、庭の背景として取りこんでいます（借景）。わが国で最初に史跡・特別名勝に指定されました。",
       kata: ["niwa", "ricchi"],
+      image: {
+        src: "/media/kyoto/tenryuji-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "建物の縁側から見た池の庭。池の向こうに木々と山が見える",
+        caption: "大方丈から見た曹源池",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Maechan0360",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E7%AB%9C%E5%AF%BA_01.JPG",
+        },
+      },
     },
     {
       title: "天井の龍",
@@ -50,6 +111,21 @@ export const TENRYUJI: KyotoSpot = {
       title: "明治の伽藍",
       body: "いまの法堂・大方丈・庫裏は明治32年（1899年）にできたもので、伽藍は1935年ごろに今の形になりました。何度も焼けたあとに建て直された寺です。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/tenryuji-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "横に長い大きな屋根の大方丈",
+        caption: "大方丈",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Shigeru-a24",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Tenryuji_(Kyoto)_Main_Hall.JPG",
+        },
+      },
     },
   ],
   stories: [

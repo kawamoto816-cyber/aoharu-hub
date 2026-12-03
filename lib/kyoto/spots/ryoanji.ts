@@ -42,11 +42,88 @@ export const RYOANJI: KyotoSpot = {
     label: "京都観光Navi（京都市観光協会）「龍安寺」（拝観の案内は寺の公式で）",
     url: "https://ja.kyoto.travel/tourism/single01.php?tourism_id=482",
   },
+  tour: [
+    {
+      src: "/media/kyoto/ryoanji-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石だたみの参道の先に立つ瓦屋根の門と、寺の名を刻んだ石柱",
+      caption: "参道の山門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Gate_on_Sando_of_Ryoanji_Temple.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/ryoanji-t2.jpg",
+      width: 1280,
+      height: 692,
+      alt: "山を背にした大きな池。岸に桜が咲いている",
+      caption: "鏡容池",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "DXR",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoyochi_Pond,_Ryoan-ji,_Kyoto,_South_view_20190416_1.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/ryoanji-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "縁側のはしから見た石庭。土塀の向こうに木々が見える",
+      caption: "石庭（ななめから）",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:250201_Ryoan-ji_Kyoto_Japan06s3.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/ryoanji-t4.jpg",
+      width: 1280,
+      height: 853,
+      alt: "紅葉の木を背にした石庭",
+      caption: "秋の石庭",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Raita Futo from Tokyo, Japan",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Ry%C5%8Dan-ji_temple_(51472684161).jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "15の石、5つのまとまり",
       body: "方丈の南の庭は、三方を土塀に囲まれた約250平方メートルの平らな庭に、白い砂をしき、15の石を5つのまとまりで置いた枯山水です。「虎の子渡しの庭」ともよばれます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/ryoanji-p0.jpg",
+        width: 1280,
+        height: 854,
+        alt: "土塀に囲まれた白い砂の庭に、苔に囲まれた石がいくつかのまとまりで置かれている",
+        caption: "方丈の南の石庭",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Stephane D'Alu",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:RyoanJi-Dry_garden.jpg",
+        },
+      },
     },
     {
       title: "いつできたのか",
