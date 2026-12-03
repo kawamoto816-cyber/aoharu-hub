@@ -20,6 +20,20 @@ export const MIMUROTOJI: KyotoSpot = {
     ["庭", "5000坪。あじさいは50種・1万株"],
     ["場所", "京都府宇治市"],
   ],
+  image: {
+    src: "/media/kyoto/mimurotoji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "三室戸寺のあじさい園。斜面一面にアジサイが咲く",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Naokijp",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_at_Mimuroto-ji_Garden_001.jpg",
+    },
+  },
   official: {
     label: "三室戸寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.mimurotoji.com/",

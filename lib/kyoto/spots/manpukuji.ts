@@ -20,6 +20,20 @@ export const MANPUKUJI: KyotoSpot = {
     ["料理", "隠元が伝えた精進料理「普茶料理」"],
     ["場所", "京都府宇治市"],
   ],
+  image: {
+    src: "/media/kyoto/manpukuji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "萬福寺の境内。松の木の奥に建つお堂",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:260117_Manpuku-ji_Uji_Kyoto_pref_Japan01s3.jpg",
+    },
+  },
   official: {
     label: "萬福寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.obakusan.or.jp/",

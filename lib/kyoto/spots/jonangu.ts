@@ -22,6 +22,19 @@ export const JONANGU: KyotoSpot = {
     ["曲水の宴", "4月29日、神苑の平安の庭で"],
     ["場所", "京都市伏見区"],
   ],
+  image: {
+    src: "/media/kyoto/jonangu.jpg",
+    width: 1280,
+    height: 960,
+    alt: "城南宮の参道。朱色の鳥居の奥に社殿が見える",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Wikiwikiyarou",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Jonangu_shrine.jpg",
+    },
+  },
   official: {
     label: "城南宮 公式サイト（参拝の案内はこちら）",
     url: "https://www.jonangu.com/",
