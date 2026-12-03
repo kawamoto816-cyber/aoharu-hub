@@ -22,6 +22,19 @@ export const KENNINJI: KyotoSpot = {
     ],
     ["場所", "京都市東山区"],
   ],
+  image: {
+    src: "/media/kyoto/kenninji.jpg",
+    width: 1280,
+    height: 851,
+    alt: "建仁寺の法堂。2重の屋根をもつ禅宗のお堂",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Asturio Cantabrio",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Kennin-ji_hatto_ac.jpg",
+    },
+  },
   official: {
     label: "建仁寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.kenninji.jp/",

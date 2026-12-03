@@ -22,6 +22,20 @@ export const HEIANJINGU: KyotoSpot = {
     ["時代祭", "毎年10月22日"],
     ["場所", "京都市左京区"],
   ],
+  image: {
+    src: "/media/kyoto/heianjingu.jpg",
+    width: 1280,
+    height: 855,
+    alt: "平安神宮の神苑。池の中に、丸い飛び石がならぶ",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Jakub Hałun",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Heian_Shrine_Garden,_Kyoto,_Japan,_20240820_0954_4946.jpg",
+    },
+  },
   official: {
     label: "平安神宮 公式サイト（参拝の案内はこちら）",
     url: "https://www.heianjingu.or.jp/",

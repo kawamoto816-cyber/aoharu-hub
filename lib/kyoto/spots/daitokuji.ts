@@ -19,6 +19,19 @@ export const DAITOKUJI: KyotoSpot = {
     ["塔頭", "2つの別院と22の塔頭"],
     ["場所", "京都市北区紫野"],
   ],
+  image: {
+    src: "/media/kyoto/daitokuji.jpg",
+    width: 1280,
+    height: 1030,
+    alt: "大徳寺の三門。朱塗りの2階建ての門と松",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hiro2006（Wikimedia Commons の投稿者）",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Daitoku-ji_2.JPG",
+    },
+  },
   official: {
     label: "大徳寺の紹介（nippon.com）",
     url: "https://www.nippon.com/ja/guide-to-japan/gu900056/",
