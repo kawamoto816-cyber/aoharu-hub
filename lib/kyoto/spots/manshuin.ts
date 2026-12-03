@@ -22,6 +22,20 @@ export const MANSHUIN: KyotoSpot = {
     ["庭", "枯山水。国の名勝"],
     ["場所", "京都市左京区"],
   ],
+  image: {
+    src: "/media/kyoto/manshuin.jpg",
+    width: 1280,
+    height: 960,
+    alt: "曼殊院の「丸炉の間」。炉のある小さな部屋",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Yanajin33",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Manshu-in_Buddhist_Temple_-_Ganro-no-ma.jpg",
+    },
+  },
   official: {
     label: "曼殊院の紹介（るるぶ&more.）",
     url: "https://rurubu.jp/andmore/article/17966",

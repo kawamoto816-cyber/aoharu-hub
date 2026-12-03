@@ -20,6 +20,20 @@ export const SHISENDO: KyotoSpot = {
     ["庭", "白砂の唐様庭園。サツキが白砂を囲む"],
     ["場所", "京都市左京区一乗寺"],
   ],
+  image: {
+    src: "/media/kyoto/shisendo.jpg",
+    width: 1280,
+    height: 853,
+    alt: "詩仙堂の庭。丸くかりこんだ木と紅葉",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "ttshr1970",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Shisen-do,_Garden_-1_(November_2014)_-_panoramio.jpg",
+    },
+  },
   official: {
     label: "詩仙堂 公式サイト（拝観の案内はこちら）",
     url: "https://kyoto-shisendo.net/",

@@ -19,6 +19,20 @@ export const SEKIZANZENIN: KyotoSpot = {
     ["都七福神", "福禄寿の寺"],
     ["場所", "京都市左京区修学院"],
   ],
+  image: {
+    src: "/media/kyoto/sekizanzenin.jpg",
+    width: 1280,
+    height: 961,
+    alt: "赤山禅院のお堂と、咲きはじめの桜",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Sekizanzenin_(Sakyo-ku_Kyoto)_Tacchu_hdsr_S5_11.jpg",
+    },
+  },
   official: {
     label: "赤山禅院の紹介（京都観光Navi）",
     url: "https://ja.kyoto.travel/flower/momiji/single.php?flower_id=1176",
