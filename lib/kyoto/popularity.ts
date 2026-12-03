@@ -130,12 +130,14 @@ export const POPULARITY: PopularityRow[] = [
     article: "宇治上神社",
     assets: { kokuho: 2, jubun: 1, tokumei: 0, meisho: 0 },
     views: 17_622,
+    spotId: "ujigami",
   },
   {
     name: "高山寺",
     article: "高山寺",
     assets: { kokuho: 1, jubun: 2, tokumei: 0, meisho: 0 },
     views: 15_161,
+    spotId: "kozanji",
   },
   {
     name: "苔寺（西芳寺）",
