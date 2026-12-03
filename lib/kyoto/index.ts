@@ -51,6 +51,7 @@ import { TENRYUJI } from "./spots/tenryuji";
 import { TOFUKUJI } from "./spots/tofukuji";
 import { TOJI } from "./spots/toji";
 import { YASAKA } from "./spots/yasaka";
+import { YASUIKONPIRA } from "./spots/yasuikonpira";
 import { ZUISHININ } from "./spots/zuishinin";
 import type { KyotoSpot } from "./types";
 
@@ -113,6 +114,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   KAJUJI,
   ZUISHININ,
   HONENIN,
+  YASUIKONPIRA,
 ];
 
 export function kyotoSpotHref(id: string): string {
