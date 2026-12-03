@@ -32,6 +32,7 @@ export const POPULARITY: PopularityRow[] = [
     assets: { kokuho: 6, jubun: 22, tokumei: 1, meisho: 0 },
     views: 157_165,
     alias: { title: "元離宮二条城", views: 1_656 },
+    spotId: "nijojo",
   },
   {
     name: "延暦寺",
@@ -93,6 +94,7 @@ export const POPULARITY: PopularityRow[] = [
     article: "醍醐寺",
     assets: { kokuho: 6, jubun: 10, tokumei: 1, meisho: 0 },
     views: 48_331,
+    spotId: "daigoji",
   },
   {
     name: "下鴨神社（賀茂御祖神社）",
