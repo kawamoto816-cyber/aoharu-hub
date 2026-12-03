@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 西本願寺（本願寺）。事実は本願寺の公式サイト（音声ガイド：御影堂・阿弥陀堂・飛雲閣）と、京都市の包括的保存管理計画で確認（2026-12-03）。画像はまだ。
+// 西本願寺（本願寺）。事実は本願寺の公式サイト（音声ガイド：御影堂・阿弥陀堂・飛雲閣）と、京都市の包括的保存管理計画で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const NISHIHONGANJI: KyotoSpot = {
   id: "nishihonganji",
@@ -17,6 +17,20 @@ export const NISHIHONGANJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都市下京区"],
   ],
+  image: {
+    src: "/media/kyoto/nishihonganji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "広い境内に、大きな屋根のお堂が2つならんでいる",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "京都新観光提言懇談会メンバー",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Desolation_of_Nishi-Honganji_temple_by_Covid19_(1).jpg",
+    },
+  },
   official: {
     label: "本願寺 公式サイト（参拝の案内はこちら）",
     url: "https://www.hongwanji.or.jp/",

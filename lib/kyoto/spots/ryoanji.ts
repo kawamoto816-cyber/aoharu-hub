@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 龍安寺。事実は京都市観光協会（京都観光Navi）と奈良文化財研究所の日本庭園辞典で確認（2026-12-03）。画像はまだ。
+// 龍安寺。事実は京都市観光協会（京都観光Navi）と奈良文化財研究所の日本庭園辞典で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 // 石庭の年代は「1499年とされる」説と「江戸時代初めに今の形」とする見方の両方を書く。
 
 export const RYOANJI: KyotoSpot = {
@@ -24,6 +24,20 @@ export const RYOANJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年12月登録）"],
     ["場所", "京都市右京区"],
   ],
+  image: {
+    src: "/media/kyoto/ryoanji.jpg",
+    width: 1280,
+    height: 926,
+    alt: "白い砂の上に、苔にかこまれた石がいくつか置かれた石庭。奥に土塀と紅葉",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "lumoplank",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Ninna-ji_and_Ryoan-ji,_Kyoto_-_Ryoanji7753.jpg",
+    },
+  },
   official: {
     label: "京都観光Navi（京都市観光協会）「龍安寺」（拝観の案内は寺の公式で）",
     url: "https://ja.kyoto.travel/tourism/single01.php?tourism_id=482",
