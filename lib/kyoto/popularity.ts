@@ -75,6 +75,7 @@ export const POPULARITY: PopularityRow[] = [
     article: "西本願寺",
     assets: { kokuho: 6, jubun: 6, tokumei: 1, meisho: 1 },
     views: 76_808,
+    spotId: "nishihonganji",
   },
   {
     name: "銀閣寺（慈照寺）",
@@ -111,6 +112,7 @@ export const POPULARITY: PopularityRow[] = [
     article: "龍安寺",
     assets: { kokuho: 0, jubun: 1, tokumei: 1, meisho: 1 },
     views: 46_286,
+    spotId: "ryoanji",
   },
   {
     name: "上賀茂神社（賀茂別雷神社）",

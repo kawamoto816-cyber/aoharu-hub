@@ -6,6 +6,8 @@ import { KIYOMIZUDERA } from "./spots/kiyomizudera";
 import { KOZANJI } from "./spots/kozanji";
 import { NIJOJO } from "./spots/nijojo";
 import { NINNAJI } from "./spots/ninnaji";
+import { NISHIHONGANJI } from "./spots/nishihonganji";
+import { RYOANJI } from "./spots/ryoanji";
 import { SHIMOGAMO } from "./spots/shimogamo";
 import { UJIGAMI } from "./spots/ujigami";
 import { SAIHOJI } from "./spots/saihoji";
@@ -28,6 +30,8 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   KOZANJI,
   SAIHOJI,
   TENRYUJI,
+  RYOANJI,
+  NISHIHONGANJI,
 ];
 
 export function kyotoSpotHref(id: string): string {
