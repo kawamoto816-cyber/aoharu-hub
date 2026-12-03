@@ -23,6 +23,20 @@ export const KIFUNE: KyotoSpot = {
     ["貴船川", "鴨川の源流。御所の真北にあたる"],
     ["場所", "京都市左京区鞍馬貴船町"],
   ],
+  image: {
+    src: "/media/kyoto/kifune.jpg",
+    width: 1280,
+    height: 961,
+    alt: "貴船神社の奥宮の狛犬と、奥に見える社殿",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Kifune-jinja_(Kyoto_Sakyo-ku)_Okunomiya_hdsr_S5_08.jpg",
+    },
+  },
   official: {
     label: "貴船神社 公式サイト（参拝の案内はこちら）",
     url: "https://kifunejinja.jp/",

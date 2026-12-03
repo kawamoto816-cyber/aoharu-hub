@@ -22,6 +22,19 @@ export const KURAMADERA: KyotoSpot = {
     ["言い伝え", "牛若丸（源義経）が天狗と修行した"],
     ["場所", "京都市左京区鞍馬"],
   ],
+  image: {
+    src: "/media/kyoto/kuramadera.jpg",
+    width: 1280,
+    height: 960,
+    alt: "鞍馬寺の朱塗りの門と石段",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "KENPEI",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Kurama-dera_sanmon.jpg",
+    },
+  },
   official: {
     label: "鞍馬寺 公式サイト（参拝の案内はこちら）",
     url: "https://www.kuramadera.or.jp/",

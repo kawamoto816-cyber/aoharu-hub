@@ -20,6 +20,20 @@ export const SANZENIN: KyotoSpot = {
     ["阿弥陀三尊", "国宝。脇侍の勢至菩薩は1148年（久安4年）の作と銘でわかる"],
     ["場所", "京都市左京区大原"],
   ],
+  image: {
+    src: "/media/kyoto/sanzenin.jpg",
+    width: 1280,
+    height: 853,
+    alt: "三千院の御殿門。高い石垣の上に建つ門",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "t-mizo",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Goten-mon_gate,_Sanzen-in,_Ohara,_Kyoto_-_Jun_7,_2011.jpg",
+    },
+  },
   official: {
     label: "三千院 公式サイト（拝観の案内はこちら）",
     url: "https://www.sanzenin.or.jp/",
