@@ -53,6 +53,7 @@ export const POPULARITY: PopularityRow[] = [
     assets: { kokuho: 0, jubun: 0, tokumei: 1, meisho: 0 },
     views: 137_313,
     alias: { title: "金閣寺", views: 6_380 },
+    spotId: "kinkakuji",
   },
   {
     name: "平等院",
@@ -79,6 +80,7 @@ export const POPULARITY: PopularityRow[] = [
     assets: { kokuho: 2, jubun: 0, tokumei: 1, meisho: 0 },
     views: 63_007,
     alias: { title: "銀閣寺", views: 3_020 },
+    spotId: "ginkakuji",
   },
   {
     name: "仁和寺",

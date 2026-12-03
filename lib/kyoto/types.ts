@@ -6,7 +6,12 @@
 
 /** 6つの見方の型（⑤は「アートの型」。12/3 じゅんさんの決定） */
 export type KyotoKata =
-  "ricchi" | "tatemono" | "butsuzo" | "niwa" | "sakuhin" | "kurashi";
+  | "ricchi"
+  | "tatemono"
+  | "butsuzo"
+  | "niwa"
+  | "sakuhin"
+  | "kurashi";
 
 export const KYOTO_KATA: {
   key: KyotoKata;

@@ -1,3 +1,5 @@
+import { GINKAKUJI } from "./spots/ginkakuji";
+import { KINKAKUJI } from "./spots/kinkakuji";
 import { KIYOMIZUDERA } from "./spots/kiyomizudera";
 import { SHIMOGAMO } from "./spots/shimogamo";
 import type { KyotoSpot } from "./types";
@@ -5,7 +7,12 @@ import type { KyotoSpot } from "./types";
 // 京都観光の技法：寺社のページの一覧。試作（2026-12-02）は清水寺と下鴨神社。
 
 export const KYOTO_HOME = "/learn/kyoto";
-export const KYOTO_SPOTS: KyotoSpot[] = [KIYOMIZUDERA, SHIMOGAMO];
+export const KYOTO_SPOTS: KyotoSpot[] = [
+  KIYOMIZUDERA,
+  SHIMOGAMO,
+  KINKAKUJI,
+  GINKAKUJI,
+];
 
 export function kyotoSpotHref(id: string): string {
   return `${KYOTO_HOME}/spots/${id}`;
