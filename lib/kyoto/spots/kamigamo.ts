@@ -35,11 +35,71 @@ export const KAMIGAMO: KyotoSpot = {
     label: "上賀茂神社 公式サイト（参拝の案内はこちら）",
     url: "https://www.kamigamojinja.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/kamigamo-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "松の木の間に立つ朱色の鳥居と、まっすぐのびる参道",
+      caption: "一の鳥居",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kamigamo-jinja_ichino_torii.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kamigamo-t2.jpg",
+      width: 1280,
+      height: 653,
+      alt: "檜皮ぶきの建物と、その前の2つの砂の山",
+      caption: "細殿と立砂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Fg2",
+        license: "Public domain",
+        source: "https://commons.wikimedia.org/wiki/File:Kamigamo-1576.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kamigamo-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "朱色の2階建ての門と、手前の朱色の橋",
+      caption: "朱色の門と橋",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY 2.5",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kamo-wakeikazuchi-jinja18n4272.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "山の形の砂",
       body: "二ノ鳥居の前の立砂は、神山の形を表しています。上に立てた松の葉は、3本と2本で陰と陽の一対になっています。",
       kata: ["niwa", "butsuzo"],
+      image: {
+        src: "/media/kyoto/kamigamo-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "建物の前に、円すいの形に盛った砂の山が2つ並んでいる",
+        caption: "細殿の前の立砂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "KENPEI",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kamigamo-jinja_hosodono.jpg",
+        },
+      },
     },
     {
       title: "神山を向く本殿",

@@ -37,6 +37,68 @@ export const FUSHIMIINARI: KyotoSpot = {
     label: "伏見稲荷大社 公式サイト（参拝の案内はこちら）",
     url: "https://inari.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/fushimiinari-t1.jpg",
+      width: 1280,
+      height: 1234,
+      alt: "朱色の2階建ての楼門",
+      caption: "楼門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Jakub Hałun",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Romon,_Fushimi_Inari-taisha,_Kyoto,_20240818_1455_4572.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/fushimiinari-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "大きく反った屋根の本殿を横から見たところ",
+      caption: "本殿（横から）",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Honden_of_Fushimi_Inari_Grand_Shrine.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/fushimiinari-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "朱色の鳥居がすき間なく並ぶ、ゆるく曲がった道",
+      caption: "千本鳥居",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "ot0rip 604 from Japan",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Senbon_Torii_at_Fushimi_Inari_Taisha,_Kyoto%3B_September_2014.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/fushimiinari-t4.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石の鳥居や小さなほこらが並ぶ山の道",
+      caption: "稲荷山のほこら",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Shrines_in_Mount_Inariyama_of_Fushimi_Inari_Grand_Shrine_4.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "山全体が境内",
@@ -52,6 +114,21 @@ export const FUSHIMIINARI: KyotoSpot = {
       title: "本殿の5つの座",
       body: "本殿には、中央の宇迦之御魂大神（下社）をはじめ、佐田彦大神（中社）・大宮能売大神（上社）など五柱の神が、横にならんでまつられています。5つの神をまとめて「稲荷大神」とよびます。",
       kata: ["butsuzo"],
+      image: {
+        src: "/media/kyoto/fushimiinari-p2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "朱色の柱と白い壁の本殿を正面から見たところ",
+        caption: "本殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Hyppolyte de Saint-Rambert",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha_le_Honden_du_sanctuaire.jpg",
+        },
+      },
     },
   ],
   stories: [

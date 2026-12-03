@@ -38,6 +38,53 @@ export const SHIMOGAMO: KyotoSpot = {
     label: "下鴨神社 公式サイト（参拝の案内はこちら）",
     url: "https://www.shimogamo-jinja.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/shimogamo-t1.jpg",
+      width: 1280,
+      height: 811,
+      alt: "朱色の2階建ての楼門と、左右にのびる回廊",
+      caption: "楼門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Kakidai",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:R%C5%8Dmon,_Shimogamo-jinja.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/shimogamo-t2.jpg",
+      width: 1280,
+      height: 804,
+      alt: "白い砂の庭に立つ舞殿と、その左の建物",
+      caption: "舞殿（右）と神服殿（左）",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Kakidai",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Shimogamo-jinja_2022.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/shimogamo-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "朱色の柵の向こうに立つ小さな社と、まわりの木々",
+      caption: "御手洗社のあたり",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Tomomarusan",
+        license: "CC BY 2.5",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Shimogamo_Jinja_Mitarasi_sha3.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "2つの川のあいだ",
@@ -53,6 +100,21 @@ export const SHIMOGAMO: KyotoSpot = {
       title: "糺の森",
       body: "参道をつつむ森は「糺の森（ただすのもり）」です。神社は、太古からの植生をのこす森と説明しています。庭ではなく、森そのものが境内です。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/shimogamo-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "高い木々にかこまれた、広い土の参道",
+        caption: "糺の森の参道",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "ja:User:NEON / User:NEON_ja",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Tadasu_no_mori_200906b.jpg",
+        },
+      },
     },
   ],
   stories: [

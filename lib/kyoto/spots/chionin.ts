@@ -29,7 +29,6 @@ export const CHIONIN: KyotoSpot = {
       via: "Wikimedia Commons",
       author: "Daderot",
       license: "Public domain",
-      licenseUrl: "/",
       source:
         "https://commons.wikimedia.org/wiki/File:Sanmon,_Chion-in_-_IMG_5072.JPG",
     },
