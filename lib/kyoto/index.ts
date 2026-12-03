@@ -14,6 +14,7 @@ import { RYOANJI } from "./spots/ryoanji";
 import { SHIMOGAMO } from "./spots/shimogamo";
 import { UJIGAMI } from "./spots/ujigami";
 import { SAIHOJI } from "./spots/saihoji";
+import { SANJUSANGENDO } from "./spots/sanjusangendo";
 import { TENRYUJI } from "./spots/tenryuji";
 import { TOJI } from "./spots/toji";
 import type { KyotoSpot } from "./types";
@@ -41,6 +42,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   ENRYAKUJI,
   // 世界遺産の外（12/3 夜〜）
   FUSHIMIINARI,
+  SANJUSANGENDO,
 ];
 
 export function kyotoSpotHref(id: string): string {
