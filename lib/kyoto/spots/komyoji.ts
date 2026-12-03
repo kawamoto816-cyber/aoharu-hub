@@ -22,6 +22,19 @@ export const KOMYOJI: KyotoSpot = {
     ["境内", "約2万坪"],
     ["場所", "京都府長岡京市"],
   ],
+  image: {
+    src: "/media/kyoto/komyoji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "光明寺の枯山水の庭と、まわりの建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "江戸村のとくぞう",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Komyo-ji-2.jpg",
+    },
+  },
   official: {
     label: "光明寺 公式サイト（拝観の案内はこちら）",
     url: "http://www.komyo-ji.or.jp/",

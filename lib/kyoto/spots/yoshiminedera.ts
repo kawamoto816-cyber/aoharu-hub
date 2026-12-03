@@ -19,6 +19,20 @@ export const YOSHIMINEDERA: KyotoSpot = {
     ["遊龍の松", "樹齢600年以上の五葉松。全長約37m。国の天然記念物"],
     ["場所", "京都市西京区大原野"],
   ],
+  image: {
+    src: "/media/kyoto/yoshiminedera.jpg",
+    width: 1280,
+    height: 853,
+    alt: "善峯寺から見た紅葉の山と、遠くの京都盆地",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "KimonBerlin",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Yoshimine-dera_(8256328292).jpg",
+    },
+  },
   official: {
     label: "善峯寺の紹介（観光庁 多言語解説文）",
     url: "https://www.mlit.go.jp/tagengo-db/R5-00174.html",

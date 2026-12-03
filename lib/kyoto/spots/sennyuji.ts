@@ -20,6 +20,20 @@ export const SENNYUJI: KyotoSpot = {
     ["仏殿", "1668年に徳川家綱が再興。重要文化財"],
     ["場所", "京都市東山区"],
   ],
+  image: {
+    src: "/media/kyoto/sennyuji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "泉涌寺のお堂。2重の屋根をもつ建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "John Gillespie",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:2015-10-15_Sennyū-ji_Temple,_Kyoto.jpg",
+    },
+  },
   official: {
     label: "泉涌寺の紹介（文化庁広報誌「ぶんかる」）",
     url: "https://www.bunka.go.jp/prmagazine/rensai/bunkazai/bunkazai_032.html",
