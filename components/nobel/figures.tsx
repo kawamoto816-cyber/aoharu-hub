@@ -187,10 +187,496 @@ function Cosmic() {
   );
 }
 
+function Box({
+  x,
+  y,
+  w,
+  h,
+  fill = "#fff",
+  lines,
+  bold,
+  color = INK,
+  fs = 12.5,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  fill?: string;
+  lines: string[];
+  bold?: boolean;
+  color?: string;
+  fs?: number;
+}) {
+  const lh = fs + 4;
+  const top = y + h / 2 - ((lines.length - 1) * lh) / 2 + fs * 0.36;
+  return (
+    <g>
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx="8"
+        fill={fill}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {lines.map((t, i) => (
+        <text
+          key={i}
+          x={x + w / 2}
+          y={top + i * lh}
+          textAnchor="middle"
+          fontSize={fs}
+          fontWeight={bold ? 900 : 400}
+          fill={color}
+        >
+          {t}
+        </text>
+      ))}
+    </g>
+  );
+}
+
+function Arrow({ x1, y1, x2, y2 }: Record<"x1" | "y1" | "x2" | "y2", number>) {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  const h = 7;
+  const p = (d: number) =>
+    `${x2 - h * Math.cos(a + d)},${y2 - h * Math.sin(a + d)}`;
+  return (
+    <g stroke={INK} strokeWidth="1.8" fill={INK}>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} />
+      <polygon points={`${x2},${y2} ${p(0.45)} ${p(-0.45)}`} />
+    </g>
+  );
+}
+
+function TomonagaInfinity() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        電子と光の理論で電子の質量や電気の量を計算すると、答えが無限大になってしまう、という図
+      </title>
+      <Ball x={38} y={50} r={15} c={BLUE} t="電子" />
+      <path
+        d="M56 50 q8 -12 16 0 t16 0 t16 0"
+        fill="none"
+        stroke={YEL}
+        strokeWidth="3"
+      />
+      <text x="64" y="82" fontSize="11.5" textAnchor="middle" {...T}>
+        電子と光
+      </text>
+      <Arrow x1={112} y1={50} x2={136} y2={50} />
+      <Box
+        x={140}
+        y={28}
+        w={104}
+        h={44}
+        lines={["質量・電気の量", "を計算する"]}
+      />
+      <Arrow x1={248} y1={50} x2={272} y2={50} />
+      <text
+        x="312"
+        y="66"
+        textAnchor="middle"
+        fontSize="46"
+        fontWeight="900"
+        fill={RED}
+      >
+        ∞
+      </text>
+      <text
+        x="180"
+        y="118"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        答えが「無限大」になり、使えない
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="11.5" fill="#5A5D73">
+        量子電磁力学の行きづまり
+      </text>
+    </svg>
+  );
+}
+
+function TomonagaRenorm() {
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>
+        計算の中の質量や電気の量を、実験で測った値に置きかえると、無限大どうしが打ち消しあって意味のある答えが残る、という「くりこみ」の図
+      </title>
+      <Box
+        x={14}
+        y={14}
+        w={150}
+        h={50}
+        fill="#FDECEA"
+        lines={["計算の中の", "質量・電気の量（∞）"]}
+        fs={11.5}
+      />
+      <Box
+        x={196}
+        y={14}
+        w={150}
+        h={50}
+        fill="#E6EBFA"
+        lines={["実験で測った", "質量・電気の量"]}
+        bold
+      />
+      <text
+        x="180"
+        y="45"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        {...T}
+      >
+        ⇄
+      </text>
+      <text
+        x="180"
+        y="84"
+        textAnchor="middle"
+        fontSize="12.5"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        置きかえる ＝「くりこみ」
+      </text>
+      <Arrow x1={180} y1={92} x2={180} y2={112} />
+      <Box x={60} y={116} w={240} h={32} lines={["∞ と ∞ が打ち消しあう"]} />
+      <Arrow x1={180} y1={150} x2={180} y2={164} />
+      <Box
+        x={60}
+        y={166}
+        w={240}
+        h={28}
+        fill={YEL}
+        lines={["意味のある答えが残る"]}
+        bold
+      />
+    </svg>
+  );
+}
+
+function TomonagaThree() {
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>
+        1947年にラムシフトが実験で見つかり、1948年に朝永がくりこみで計算して測定と合った。朝永とシュウィンガーはくりこみで数を出し、ファインマンは図を使う方法をつくり、3人が1965年に受賞した、という図
+      </title>
+      <Box
+        x={10}
+        y={10}
+        w={160}
+        h={46}
+        lines={["1947年 実験", "ラムシフトが見つかる"]}
+        fs={12}
+      />
+      <Arrow x1={172} y1={33} x2={190} y2={33} />
+      <Box
+        x={192}
+        y={10}
+        w={158}
+        h={46}
+        fill="#E6EBFA"
+        lines={["1948年 朝永が計算", "測定とよく合う"]}
+        fs={12}
+        bold
+      />
+      <line x1="10" y1="72" x2="350" y2="72" stroke="#E4E2D8" />
+      <text
+        x="180"
+        y="92"
+        textAnchor="middle"
+        fontSize="12.5"
+        fontWeight="900"
+        {...T}
+      >
+        別々の道から、同じ問題を解いた3人
+      </text>
+      <Box
+        x={10}
+        y={102}
+        w={104}
+        h={50}
+        lines={["朝永", "くりこみで数を出す"]}
+        fs={11}
+      />
+      <Box
+        x={128}
+        y={102}
+        w={104}
+        h={50}
+        lines={["シュウィンガー", "くりこみで数を出す"]}
+        fs={11}
+      />
+      <Box
+        x={246}
+        y={102}
+        w={104}
+        h={50}
+        lines={["ファインマン", "図で計算する方法"]}
+        fs={11}
+      />
+      <Arrow x1={62} y1={154} x2={150} y2={172} />
+      <Arrow x1={180} y1={154} x2={180} y2={170} />
+      <Arrow x1={298} y1={154} x2={210} y2={172} />
+      <text
+        x="180"
+        y="192"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        1965年 3人で受賞
+      </text>
+    </svg>
+  );
+}
+
+function Mol({ x, y, label }: { x: number; y: number; label: string }) {
+  const pts: [number, number][] = [
+    [0, 0],
+    [26, -14],
+    [52, 0],
+    [78, -14],
+  ];
+  return (
+    <g>
+      <polyline
+        points={pts.map(([a, b]) => `${x + a},${y + b}`).join(" ")}
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      {pts.map(([a, b], i) => (
+        <circle
+          key={i}
+          cx={x + a}
+          cy={y + b}
+          r="8"
+          fill={GRAY}
+          stroke={INK}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x={x + 39} y={y + 30} textAnchor="middle" fontSize="12" {...T}>
+        {label}
+      </text>
+    </g>
+  );
+}
+
+function FukuiQuestion() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        2つの分子が近づいたとき、分子のどの場所で反応が起きるのかを前もって知る物差しがなかった、という図
+      </title>
+      <Mol x={30} y={56} label="分子A" />
+      <Mol x={250} y={56} label="分子B" />
+      <Arrow x1={126} y1={48} x2={160} y2={48} />
+      <Arrow x1={234} y1={48} x2={200} y2={48} />
+      <text
+        x="180"
+        y="40"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text
+        x="180"
+        y="112"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        どの場所で反応する？
+      </text>
+      <text x="180" y="132" textAnchor="middle" fontSize="11.5" fill="#5A5D73">
+        前もって見通す物差しがなかった
+      </text>
+    </svg>
+  );
+}
+
+function Levels({
+  x,
+  label,
+  hi,
+}: {
+  x: number;
+  label: string;
+  hi: "ho" | "lv";
+}) {
+  const ys = [150, 128, 106, 70, 48];
+  return (
+    <g>
+      {ys.map((y, i) => {
+        const filled = i < 3;
+        const on = (hi === "ho" && i === 2) || (hi === "lv" && i === 3);
+        return (
+          <g key={y}>
+            <line
+              x1={x}
+              y1={y}
+              x2={x + 70}
+              y2={y}
+              stroke={on ? RED : INK}
+              strokeWidth={on ? 4 : 2}
+            />
+            {filled ? (
+              <>
+                <circle cx={x + 26} cy={y - 6} r="4.5" fill={BLUE} />
+                <circle cx={x + 44} cy={y - 6} r="4.5" fill={BLUE} />
+              </>
+            ) : null}
+          </g>
+        );
+      })}
+      <text
+        x={x + 35}
+        y="176"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
+
+function FukuiFrontier() {
+  return (
+    <svg viewBox="0 0 360 215" role="img" className="block h-auto w-full">
+      <title>
+        分子の電子の軌道のうち、電子が入っているいちばん外側の軌道と、いちばん入りやすい空いた軌道の2つ（フロンティア軌道）が反応を決める、という図
+      </title>
+      <text x="14" y="18" fontSize="11" fill="#5A5D73">
+        ↑ エネルギーが高い
+      </text>
+      <Levels x={40} label="分子A" hi="ho" />
+      <Levels x={250} label="分子B" hi="lv" />
+      <path
+        d="M114 100 Q180 60 246 70"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <polygon points="246,70 236,66 238,76" fill={RED} />
+      <text
+        x="180"
+        y="52"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        電子がうつる
+      </text>
+      <text x="118" y="122" fontSize="10.5" {...T}>
+        いちばん外側の
+      </text>
+      <text x="118" y="135" fontSize="10.5" {...T}>
+        電子がいる軌道
+      </text>
+      <text x="246" y="92" textAnchor="end" fontSize="10.5" {...T}>
+        いちばん入りやすい
+      </text>
+      <text x="246" y="105" textAnchor="end" fontSize="10.5" {...T}>
+        空いた軌道
+      </text>
+      <text
+        x="180"
+        y="202"
+        textAnchor="middle"
+        fontSize="12.5"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        この2つ（赤い線）＝フロンティア軌道
+      </text>
+    </svg>
+  );
+}
+
+function FukuiTimeline() {
+  return (
+    <svg viewBox="0 0 360 130" role="img" className="block h-auto w-full">
+      <title>
+        1952年に最初の論文、1960年代の半ばに福井とホフマンが別々に軌道の対称性で反応の進み方を説明、1981年に2人で受賞、という年表の図
+      </title>
+      <line x1="30" y1="40" x2="330" y2="40" stroke={INK} strokeWidth="2" />
+      {[
+        [50, "1952年", "最初の論文", "（あまり注目されず）"],
+        [180, "1960年代半ば", "福井とホフマンが別々に", "軌道の対称性で説明"],
+        [310, "1981年", "2人で", "ノーベル化学賞"],
+      ].map(([x, a, b, c]) => (
+        <g key={a as string}>
+          <circle
+            cx={x as number}
+            cy="40"
+            r="7"
+            fill={YEL}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={x as number}
+            y="24"
+            textAnchor="middle"
+            fontSize="12.5"
+            fontWeight="900"
+            {...T}
+          >
+            {a}
+          </text>
+          <text x={x as number} y="66" textAnchor="middle" fontSize="11" {...T}>
+            {b}
+          </text>
+          <text x={x as number} y="82" textAnchor="middle" fontSize="11" {...T}>
+            {c}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="116"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        最初の論文から受賞まで29年
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
   "yukawa-cosmic": Cosmic,
+  "tomonaga-infinity": TomonagaInfinity,
+  "tomonaga-renorm": TomonagaRenorm,
+  "tomonaga-three": TomonagaThree,
+  "fukui-question": FukuiQuestion,
+  "fukui-frontier": FukuiFrontier,
+  "fukui-timeline": FukuiTimeline,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {

@@ -25,7 +25,16 @@ export interface NobelImage {
 }
 
 /** 自作の図解（components/nobel/figures.tsx の名前） */
-export type NobelFigKey = "yukawa-question" | "yukawa-meson" | "yukawa-cosmic";
+export type NobelFigKey =
+  | "yukawa-question"
+  | "yukawa-meson"
+  | "yukawa-cosmic"
+  | "tomonaga-infinity"
+  | "tomonaga-renorm"
+  | "tomonaga-three"
+  | "fukui-question"
+  | "fukui-frontier"
+  | "fukui-timeline";
 
 export interface NobelLaureate {
   id: string;
