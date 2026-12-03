@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 高山寺。事実は観光庁の地域観光資源の多言語解説文データベース（高山寺・石水院・茶園）と、アート鑑賞の技法の作品ページ（鳥獣人物戯画など）で確認（2026-12-03）。画像はまだ。
+// 高山寺。事実は観光庁の地域観光資源の多言語解説文データベース（高山寺・石水院・茶園）と、アート鑑賞の技法の作品ページ（鳥獣人物戯画など）で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 // 「日本最古の茶園」は解説文の一部の言語版にしかないので書かない。
 
 export const KOZANJI: KyotoSpot = {
@@ -20,6 +20,20 @@ export const KOZANJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都市右京区（栂尾）"],
   ],
+  image: {
+    src: "/media/kyoto/kozanji.jpg",
+    width: 1280,
+    height: 852,
+    alt: "緑の木々にかこまれた、苔むした石垣のそばの門と白い砂利の道",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Sekisuiin_Kozanji_Kyoto_Kyoto01s5s4592.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文データベース「高山寺」",
     url: "https://www.mlit.go.jp/tagengo-db/en/R1-00411.html",

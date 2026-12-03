@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 宇治上神社。神社の公式サイトが見つからないので、事実は文化庁の国指定文化財等データベース（本殿・拝殿）と京都府の資料で確認（2026-12-03）。画像はまだ。
+// 宇治上神社。神社の公式サイトが見つからないので、事実は文化庁の国指定文化財等データベース（本殿・拝殿）と京都府の資料で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const UJIGAMI: KyotoSpot = {
   id: "ujigami",
@@ -17,6 +17,20 @@ export const UJIGAMI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都府宇治市（宇治川の東岸、平等院の対岸）"],
   ],
+  image: {
+    src: "/media/kyoto/ujigami.jpg",
+    width: 1280,
+    height: 960,
+    alt: "横に長い拝殿と、その前に盛られた2つの円すい形の砂。両わきに灯籠",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Jim Gateley",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Ujigami_Shrine,_Uji_City,_Japan_-_panoramio.jpg",
+    },
+  },
   official: {
     label: "文化庁 国指定文化財等データベース「宇治上神社本殿」",
     url: "https://kunishitei.bunka.go.jp/bsys/maindetails/102/1946",
