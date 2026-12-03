@@ -39,16 +39,123 @@ export const KIYOMIZUDERA: KyotoSpot = {
     label: "清水寺 公式サイト（拝観の時間・料金はこちら）",
     url: "https://www.kiyomizudera.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/kiyomizudera-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石段の上に立つ朱色の仁王門",
+      caption: "仁王門。ここから境内へ",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Akonnchiroll",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kiyomizu_Temple_Niomon_Gate.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kiyomizudera-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "朱色の三重塔と、そのとなりの経堂",
+      caption: "三重塔と経堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ (Soramimi)",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyodo_Hall_and_Sanjunoto_Tower_of_Kiyomizudera_Temple.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kiyomizudera-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "大きな屋根の本堂と、木々の上に張り出した舞台",
+      caption: "本堂と舞台",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_hondo.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kiyomizudera-t4.jpg",
+      width: 1280,
+      height: 960,
+      alt: "木々に囲まれた奥の院。本堂と同じように舞台がある",
+      caption: "奥の院",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_Okunoin.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kiyomizudera-t5.jpg",
+      width: 1280,
+      height: 960,
+      alt: "山の緑の中に、遠く本堂と舞台が見える",
+      caption: "子安塔のあたりから見た本堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ (Soramimi)",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:View_of_Main_Hall_of_Kiyomizudera_Temple.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "舞台の下を見る",
       body: "舞台は「懸造り（かけづくり）」という建て方です。格子のように組んだ木材が支え合い、崖の上の舞台を支えています。床下の柱は18本。釘は1本も使っていません。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/kiyomizudera-p0.jpg",
+        width: 1280,
+        height: 853,
+        alt: "清水寺の本堂と舞台を正面から見たところ。舞台の下に、格子のように組まれた木の柱が見える",
+        caption: "舞台の下の柱。格子のように組まれている",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Suicasmo",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Main_Hall,_Kiyomizu-dera_20211123-3.jpg",
+        },
+      },
     },
     {
       title: "なぜ崖に建てたのか",
       body: "寺のはじまりは、音羽山の滝です。寺の名前も、この滝の清らかな水から来ています。滝のある山の斜面に建てたので、舞台が必要になりました。",
       kata: ["ricchi"],
+      image: {
+        src: "/media/kyoto/kiyomizudera-p1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "上から見下ろした音羽の滝。石の屋根の下から3すじの水が落ちている",
+        caption: "音羽の滝（左）。3すじの水が落ちる",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Christophe95",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Otowa_waterfall,_Kiyomizu-dera.jpg",
+        },
+      },
     },
     {
       title: "見えない本尊",

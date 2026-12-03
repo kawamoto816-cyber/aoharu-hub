@@ -6,12 +6,7 @@
 
 /** 6つの見方の型（⑤は「アートの型」。12/3 じゅんさんの決定） */
 export type KyotoKata =
-  | "ricchi"
-  | "tatemono"
-  | "butsuzo"
-  | "niwa"
-  | "sakuhin"
-  | "kurashi";
+  "ricchi" | "tatemono" | "butsuzo" | "niwa" | "sakuhin" | "kurashi";
 
 export const KYOTO_KATA: {
   key: KyotoKata;
@@ -74,6 +69,8 @@ export interface KyotoImage {
   width: number;
   height: number;
   alt: string;
+  /** 写真の下に出す短い説明（写真でめぐる、見るポイントの写真） */
+  caption?: string;
   credit: {
     via: string;
     author: string;
@@ -97,8 +94,16 @@ export interface KyotoSpot {
   data: [string, string][];
   image?: KyotoImage;
   official: { label: string; url: string };
-  points: { title: string; body: string; kata: KyotoKata[] }[];
-  stories: { title: string; body: string }[];
+  /** 写真でめぐる：歩く順にならべた写真（12/4 じゅんさん「バーチャル観光になるように」） */
+  tour?: KyotoImage[];
+  /** image は、その項目で言っているものの写真（合う写真があるときだけ） */
+  points: {
+    title: string;
+    body: string;
+    kata: KyotoKata[];
+    image?: KyotoImage;
+  }[];
+  stories: { title: string; body: string; image?: KyotoImage }[];
   values: { key: KyotoValueKey; score: 1 | 2 | 3 | 4 | 5; why: string }[];
   compare: { id: string; text: string }[];
   /** その場クイズ：現地で答えを探す3問 */

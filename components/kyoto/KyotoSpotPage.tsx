@@ -7,7 +7,12 @@ import {
   kyotoSpotHref,
   kyotoValueTotal,
 } from "@/lib/kyoto";
-import { kataLabel, type KyotoKata, type KyotoSpot } from "@/lib/kyoto/types";
+import {
+  kataLabel,
+  type KyotoImage,
+  type KyotoKata,
+  type KyotoSpot,
+} from "@/lib/kyoto/types";
 import {
   POPULARITY_PERIOD,
   POPULARITY_SOURCE,
@@ -39,11 +44,68 @@ function H2({ children }: { children: React.ReactNode }) {
   );
 }
 
+function Credit({ c }: { c: KyotoImage["credit"] }) {
+  return (
+    <>
+      出典：
+      <a
+        href={c.source}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#5A5D73] underline"
+      >
+        {c.via}
+      </a>
+      ／{c.author}／
+      {c.licenseUrl ? (
+        <a
+          href={c.licenseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#5A5D73] underline"
+        >
+          {c.license}
+        </a>
+      ) : (
+        c.license
+      )}
+    </>
+  );
+}
+
+function Photo({ im, sizes }: { im: KyotoImage; sizes: string }) {
+  return (
+    <figure className="m-0 overflow-hidden rounded-[10px] border border-[#D9D6C8] bg-white">
+      <Image
+        src={im.src}
+        alt={im.alt}
+        width={im.width}
+        height={im.height}
+        sizes={sizes}
+        className="block h-auto w-full bg-[#F7F6F1]"
+      />
+      <figcaption className="px-2.5 pb-2 pt-1.5 text-[11px] leading-snug text-[#5A5D73]">
+        {im.caption ? (
+          <b className="mb-0.5 block text-[12.5px] text-[#15172B]">
+            {im.caption}
+          </b>
+        ) : null}
+        <Credit c={im.credit} />
+      </figcaption>
+    </figure>
+  );
+}
+
 function Cards({
   items,
   story,
 }: {
-  items: { title: string; body: string; kata?: KyotoKata[] }[];
+  items: {
+    title: string;
+    body: string;
+    kata?: KyotoKata[];
+    image?: KyotoImage;
+  }[];
   story?: boolean;
 }) {
   return (
@@ -75,6 +137,11 @@ function Cards({
           <p className="m-0 mt-2.5 border-t border-dashed border-[#D9D6C8] pt-2.5 text-[14.5px] leading-[1.8]">
             {p.body}
           </p>
+          {p.image ? (
+            <div className="mt-3">
+              <Photo im={p.image} sizes="(max-width: 768px) 100vw, 720px" />
+            </div>
+          ) : null}
         </li>
       ))}
     </ol>
@@ -114,28 +181,7 @@ export function KyotoSpotPage({ s }: { s: KyotoSpot }) {
                 className="block h-auto w-full bg-[#F7F6F1]"
               />
               <figcaption className="px-3 pb-2.5 pt-2 text-[11px] leading-snug text-[#5A5D73]">
-                出典：
-                <a
-                  href={s.image.credit.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#5A5D73] underline"
-                >
-                  {s.image.credit.via}
-                </a>
-                ／{s.image.credit.author}／
-                {s.image.credit.licenseUrl ? (
-                  <a
-                    href={s.image.credit.licenseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#5A5D73] underline"
-                  >
-                    {s.image.credit.license}
-                  </a>
-                ) : (
-                  s.image.credit.license
-                )}
+                <Credit c={s.image.credit} />
               </figcaption>
             </figure>
           ) : null}
@@ -168,6 +214,31 @@ export function KyotoSpotPage({ s }: { s: KyotoSpot }) {
           </p>
         </div>
       </div>
+
+      {s.tour?.length ? (
+        <>
+          <H2>写真でめぐる（{s.tour.length}枚）</H2>
+          <p className="m-0 mb-2 text-[12.5px] text-[#5A5D73]">
+            歩く順にならべました。横にスクロールして見られます。
+          </p>
+          <ol className="m-0 flex list-none snap-x snap-mandatory gap-3 overflow-x-auto p-0 pb-2">
+            {s.tour.map((im, i) => (
+              <li
+                key={im.src}
+                className="w-[82%] flex-none snap-start sm:w-[46%]"
+              >
+                <Photo
+                  im={{
+                    ...im,
+                    caption: `${i + 1}／${s.tour!.length}　${im.caption ?? ""}`,
+                  }}
+                  sizes="(max-width: 640px) 82vw, 400px"
+                />
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : null}
 
       <H2>見るポイント</H2>
       <Cards items={s.points} />
