@@ -20,6 +20,20 @@ export const HIRANO: KyotoSpot = {
     ["桜花祭", "4月10日"],
     ["場所", "京都市北区平野宮本町"],
   ],
+  image: {
+    src: "/media/kyoto/hirano.jpg",
+    width: 1280,
+    height: 720,
+    alt: "平野神社の社殿と石灯籠",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "掬茶",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Hirano_Shrine_(Kyoto)_20260921.jpg",
+    },
+  },
   official: {
     label: "平野神社 公式サイト（拝観の案内はこちら）",
     url: "https://www.hiranojinja.com/",

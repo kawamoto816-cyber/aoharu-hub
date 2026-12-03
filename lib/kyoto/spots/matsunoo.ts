@@ -20,6 +20,20 @@ export const MATSUNOO: KyotoSpot = {
     ["庭", "重森三玲の最後の作品となった3つの庭（1975年）"],
     ["場所", "京都市西京区嵐山宮町"],
   ],
+  image: {
+    src: "/media/kyoto/matsunoo.jpg",
+    width: 1280,
+    height: 853,
+    alt: "松尾大社の手水舎。亀の像の口から水が出ている",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "foooomio",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Temizuya_at_Matsuo_Taisha_(15435489965).jpg",
+    },
+  },
   official: {
     label: "松尾大社の紹介（観光庁 多言語解説文）",
     url: "https://www.mlit.go.jp/tagengo-db/R5-00183.html",

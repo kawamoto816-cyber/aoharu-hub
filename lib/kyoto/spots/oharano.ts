@@ -23,6 +23,20 @@ export const OHARANO: KyotoSpot = {
     ["千眼桜", "満開は3日ほどの「幻の桜」"],
     ["場所", "京都市西京区大原野"],
   ],
+  image: {
+    src: "/media/kyoto/oharano.jpg",
+    width: 1280,
+    height: 853,
+    alt: "大原野神社の境内。柵に囲まれて白い花を咲かせた枝垂れ桜",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Oharano-jinja_Kyoto03bs3s4200.jpg",
+    },
+  },
   official: {
     label: "大原野神社の紹介（観光庁 多言語解説文）",
     url: "https://www.mlit.go.jp/tagengo-db/R5-00167.html",
