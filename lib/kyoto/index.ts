@@ -7,6 +7,7 @@ import { KAMIGAMO } from "./spots/kamigamo";
 import { KINKAKUJI } from "./spots/kinkakuji";
 import { KIYOMIZUDERA } from "./spots/kiyomizudera";
 import { KOZANJI } from "./spots/kozanji";
+import { NANZENJI } from "./spots/nanzenji";
 import { NIJOJO } from "./spots/nijojo";
 import { NINNAJI } from "./spots/ninnaji";
 import { NISHIHONGANJI } from "./spots/nishihonganji";
@@ -43,6 +44,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   // 世界遺産の外（12/3 夜〜）
   FUSHIMIINARI,
   SANJUSANGENDO,
+  NANZENJI,
 ];
 
 export function kyotoSpotHref(id: string): string {
