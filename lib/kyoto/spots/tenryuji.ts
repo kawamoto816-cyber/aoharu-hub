@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 天龍寺。事実は天龍寺の公式サイト（天龍寺について・境内案内）で確認（2026-12-03）。画像はまだ。
+// 天龍寺。事実は天龍寺の公式サイト（天龍寺について・境内案内）で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const TENRYUJI: KyotoSpot = {
   id: "tenryuji",
@@ -17,6 +17,20 @@ export const TENRYUJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都市右京区（嵯峨嵐山）"],
   ],
+  image: {
+    src: "/media/kyoto/tenryuji.jpg",
+    width: 1280,
+    height: 836,
+    alt: "岩をならべた池の向こうに、木々におおわれた山が広がる曹源池庭園",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Don Ramey Logan",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Sogenchi_Garden_Tenryu-ji_temple_Kyoto_Japan_Don_Ramey_Logan.jpg",
+    },
+  },
   official: {
     label: "天龍寺 公式サイト（参拝の案内はこちら）",
     url: "https://www.tenryuji.com/",

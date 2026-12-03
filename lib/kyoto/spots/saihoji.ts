@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 西芳寺（苔寺）。事実は観光庁の地域観光資源の多言語解説文データベース（西芳寺の庭園・苔について）で確認（2026-12-03）。拝観の方法は公式の案内へ。画像はまだ。
+// 西芳寺（苔寺）。事実は観光庁の地域観光資源の多言語解説文データベース（西芳寺の庭園・苔について）で確認（2026-12-03）。拝観の方法は公式の案内へ。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 // 解説文の英語版と日本語版で「最古の石庭」がどちらの段かが食いちがうので、「最古」の話は書かない。
 
 export const SAIHOJI: KyotoSpot = {
@@ -18,6 +18,20 @@ export const SAIHOJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都市西京区"],
   ],
+  image: {
+    src: "/media/kyoto/saihoji.jpg",
+    width: 1280,
+    height: 983,
+    alt: "地面一面をおおう緑の苔と木々。奥に屋根のついた門と土塀",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Michael Coghlan from Adelaide, Australia",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Moss_Carpet_(53434323828).jpg",
+    },
+  },
   official: {
     label:
       "観光庁 多言語解説文データベース「西芳寺の庭園」（拝観の方法は寺の公式の案内で確かめてください）",
