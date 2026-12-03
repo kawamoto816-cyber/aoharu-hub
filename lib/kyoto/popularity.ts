@@ -69,6 +69,7 @@ export const POPULARITY: PopularityRow[] = [
     assets: { kokuho: 4, jubun: 10, tokumei: 0, meisho: 0 },
     views: 87_080,
     alias: { title: "教王護国寺", views: 1_081 },
+    spotId: "toji",
   },
   {
     name: "西本願寺（本願寺）",
@@ -120,6 +121,7 @@ export const POPULARITY: PopularityRow[] = [
     assets: { kokuho: 2, jubun: 34, tokumei: 0, meisho: 0 },
     views: 47_461,
     alias: { title: "上賀茂神社", views: 3_974 },
+    spotId: "kamigamo",
   },
   {
     name: "天龍寺",
