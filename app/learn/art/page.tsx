@@ -249,8 +249,14 @@ export default function ArtHome() {
       </section>
 
       <section className="mt-8 rounded-[14px] border border-[#E4E2D8] bg-[#F7F6F1] px-4 py-3 text-[13.5px] leading-relaxed">
-        <b>これから足すもの</b>
-        ：国宝の全件一覧。中学生向けには
+        <b>国宝から入る</b>：
+        <Link
+          href={`${ART_HOME}/kokuho`}
+          className="font-bold text-[#1533B8] underline"
+        >
+          国宝100選を時代順に
+        </Link>
+        （全件は文化庁のデータベースへ案内しています）。中学生向けには
         <Link
           href="/learn/school"
           className="font-bold text-[#1533B8] underline"
