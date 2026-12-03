@@ -140,7 +140,12 @@ export const KENTEI_LEVELS: KenteiLevel[] = [
         href: "/learn/art/history/c20",
       },
       { label: "デザイン", status: "todo", note: "準備中です。" },
-      { label: "色彩の基本", status: "todo", note: "準備中です。" },
+      {
+        label: "色彩の基本",
+        status: "part",
+        note: "色の3つの性質・色相環と補色・三原色・色の感じ方・配色を1ページにまとめました（確かめの4問つき）。",
+        href: "/learn/art/kentei/basics/color",
+      },
     ],
     steps: [
       {
