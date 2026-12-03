@@ -102,6 +102,22 @@ export default async function Page({
             </li>
           ))}
         </ol>
+        {lesson.links ? (
+          <>
+            <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
+              作品ページで見る
+            </h2>
+            <ul className="m-0 grid gap-1 pl-5 text-[14px]">
+              {lesson.links.map((x) => (
+                <li key={x.href}>
+                  <Link href={x.href} className="text-[#1533B8] underline">
+                    {x.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         {lesson.sources ? (
           <>
             <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
@@ -124,7 +140,7 @@ export default async function Page({
           </>
         ) : null}
         <p className="m-0 mt-6 text-[12px] text-[#5A5D73]">
-          寺社の例にあげた事実は、清水寺・下鴨神社の公式サイトで確かめています（出典は各ページ）。
+          寺社の例にあげた事実は、寺社のページ（清水寺・下鴨神社は公式サイト）、作品ページ、上の出典で確かめています。
         </p>
       </article>
     </LearnShell>
