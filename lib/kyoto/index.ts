@@ -52,6 +52,7 @@ import { SHORENIN } from "./spots/shorenin";
 import { MYOHOIN } from "./spots/myohoin";
 import { MATSUNOO } from "./spots/matsunoo";
 import { HIRANO } from "./spots/hirano";
+import { OHARANO } from "./spots/oharano";
 import { SHOKOKUJI } from "./spots/shokokuji";
 import { UJIGAMI } from "./spots/ujigami";
 import { SAIHOJI } from "./spots/saihoji";
@@ -137,6 +138,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   MYOHOIN,
   MATSUNOO,
   HIRANO,
+  OHARANO,
 ];
 
 export function kyotoSpotHref(id: string): string {
