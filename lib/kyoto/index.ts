@@ -54,6 +54,7 @@ import { TOJI } from "./spots/toji";
 import { YASAKA } from "./spots/yasaka";
 import { YASUIKONPIRA } from "./spots/yasuikonpira";
 import { ZUISHININ } from "./spots/zuishinin";
+import { YOSHIMINEDERA } from "./spots/yoshiminedera";
 import type { KyotoSpot } from "./types";
 
 // 京都観光の技法：寺社のページの一覧。試作（2026-12-02）は清水寺と下鴨神社。12/3 夜に世界遺産「古都京都の文化財」の17か所がそろった（17か所とも画像あり）。そのあと世界遺産の外の寺社を足していく（伏見稲荷大社〜）。
@@ -117,6 +118,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   HONENIN,
   YASUIKONPIRA,
   SENNYUJI,
+  YOSHIMINEDERA,
 ];
 
 export function kyotoSpotHref(id: string): string {
