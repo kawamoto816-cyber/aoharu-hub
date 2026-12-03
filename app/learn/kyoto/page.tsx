@@ -17,6 +17,7 @@ import {
   anabaScore,
   assetPoints,
 } from "@/lib/kyoto/popularity";
+import { KYOTO_STAMP_HOME } from "@/lib/kyoto/stamp";
 import { KYOTO_SHINISE, kyotoShiniseHref } from "@/lib/kyoto/shinise";
 import { KYOTO_KATA } from "@/lib/kyoto/types";
 
@@ -50,6 +51,14 @@ export default function Page() {
         </p>
         <p className="m-0 mt-4 max-w-[38em] border-l-4 border-[#B8892E] py-0.5 pl-3.5 text-[18px] font-bold leading-relaxed">
           どこへ行くかではなく、どう見るか。6つの見方の型をおぼえると、はじめての寺や神社でも、自分で読みとけるようになります。
+        </p>
+        <p className="m-0 mt-4">
+          <Link
+            href={KYOTO_STAMP_HOME}
+            className="inline-flex min-h-[44px] items-center rounded-[10px] border-[1.5px] border-[#C8321E] bg-white px-4 text-[14.5px] font-black text-[#C8321E] no-underline"
+          >
+            アオハルスタンプラリー（無料）→
+          </Link>
         </p>
 
         <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">

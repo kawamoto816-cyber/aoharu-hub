@@ -80,6 +80,24 @@ export interface KyotoImage {
   };
 }
 
+/**
+ * 現場ミッション（アオハルスタンプラリー。12/4 じゅんさんの決定、無料）。
+ * 現地で見つけて・数えて・読んで答える。答えは公式・公的な資料で確かめた事実だけ。
+ * 立入禁止・撮影禁止の場所はミッションにしない。
+ */
+export interface KyotoMission {
+  /** その寺社の中での id（m1, m2…。あとから変えない） */
+  id: string;
+  kind: "find" | "count" | "read";
+  /** 現地ですること */
+  task: string;
+  choices: string[];
+  /** 正解の choices の番号（0はじまり） */
+  answer: number;
+  /** 正解のあとに出すひとこと */
+  reveal: string;
+}
+
 /** 5つの物差し（各5点） */
 export type KyotoValueKey = "古さ" | "文化財" | "歴史の舞台" | "技" | "影響";
 
@@ -106,6 +124,8 @@ export interface KyotoSpot {
   stories: { title: string; body: string; image?: KyotoImage }[];
   values: { key: KyotoValueKey; score: 1 | 2 | 3 | 4 | 5; why: string }[];
   compare: { id: string; text: string }[];
+  /** 現場ミッション（スタンプラリー）。あるページだけ */
+  missions?: KyotoMission[];
   /** その場クイズ：現地で答えを探す3問 */
   quiz: { q: string; a: string; why: string }[];
   related?: { label: string; href: string }[];

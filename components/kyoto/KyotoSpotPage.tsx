@@ -13,6 +13,8 @@ import {
   type KyotoKata,
   type KyotoSpot,
 } from "@/lib/kyoto/types";
+import { KYOTO_STAMP_HOME } from "@/lib/kyoto/stamp";
+import { KyotoMissions } from "./KyotoMissions";
 import {
   POPULARITY_PERIOD,
   POPULARITY_SOURCE,
@@ -245,6 +247,18 @@ export function KyotoSpotPage({ s }: { s: KyotoSpot }) {
 
       <H2>語りたくなる話</H2>
       <Cards items={s.stories} story />
+
+      {s.missions?.length ? (
+        <div id="mission" className="scroll-mt-20">
+          <H2>現場ミッション（アオハルスタンプラリー）</H2>
+          <KyotoMissions
+            spot={s.id}
+            name={s.name}
+            missions={s.missions}
+            stampHref={KYOTO_STAMP_HOME}
+          />
+        </div>
+      ) : null}
 
       <H2>なぜ価値が高いのか（5つの物差し）</H2>
       <div className="grid gap-2">
