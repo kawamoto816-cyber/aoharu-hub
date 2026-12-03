@@ -19,6 +19,20 @@ export const IWASHIMIZU: KyotoSpot = {
     ["石清水祭", "勅祭。9月に行われる"],
     ["場所", "京都府八幡市"],
   ],
+  image: {
+    src: "/media/kyoto/iwashimizu.jpg",
+    width: 1280,
+    height: 960,
+    alt: "石清水八幡宮の朱塗りの社殿",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "KENPEI",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Iwashimizu_Hachimangu4.jpg",
+    },
+  },
   official: {
     label: "石清水八幡宮 公式サイト（参拝の案内はこちら）",
     url: "https://www.iwashimizu.or.jp/",

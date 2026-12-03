@@ -19,6 +19,20 @@ export const MYOSHINJI: KyotoSpot = {
     ["国宝", "日本最古の銘をもつ梵鐘"],
     ["場所", "京都市右京区花園"],
   ],
+  image: {
+    src: "/media/kyoto/myoshinji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "妙心寺の仏殿。2重の屋根をもつ大きなお堂と松",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Myōshin-ji_Butsuden.jpg",
+    },
+  },
   official: {
     label: "妙心寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.myoshinji.or.jp/",

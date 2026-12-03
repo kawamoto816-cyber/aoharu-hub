@@ -24,6 +24,20 @@ export const ROKUHARAMITSUJI: KyotoSpot = {
     ["札所", "西国三十三所の第17番"],
     ["場所", "京都市東山区"],
   ],
+  image: {
+    src: "/media/kyoto/rokuharamitsuji.jpg",
+    width: 1280,
+    height: 961,
+    alt: "六波羅蜜寺の門と、奥に見える瓦屋根のお堂",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Rokuharamitsu-ji_(Higashiyama-ku,_Kyoto)_Temple_hdsr_S5_36.jpg",
+    },
+  },
   official: {
     label: "六波羅蜜寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.rokuhara.or.jp/",
