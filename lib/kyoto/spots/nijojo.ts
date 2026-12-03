@@ -39,6 +39,82 @@ export const NIJOJO: KyotoSpot = {
     label: "元離宮二条城 公式サイト（入城の案内はこちら）",
     url: "https://nijo-jocastle.city.kyoto.lg.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/nijojo-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石垣の上に白い壁の櫓がのった大きな門",
+      caption: "東大手門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:East_gate_of_Nijo_Castle.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/nijojo-t2.jpg",
+      width: 1280,
+      height: 860,
+      alt: "金の飾り金具と彫刻でかざられた唐門",
+      caption: "唐門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Sailko",
+        license: "CC BY 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoto,_castello_nijo,_porta_karamon,_01.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/nijojo-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "広い砂利の庭の向こうに立つ二の丸御殿",
+      caption: "二の丸御殿",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "CCP2017",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Nijo_Castle_2017.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/nijojo-t4.jpg",
+      width: 1280,
+      height: 960,
+      alt: "池と石組みのある庭",
+      caption: "二の丸庭園",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ (Soramimi)",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Ninomaru_Garden_of_Nijo_Castle_5.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/nijojo-t5.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石垣にはさまれた内堀",
+      caption: "本丸の内堀",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ (Soramimi)",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Inner_Moat_in_front_of_Hommaru-Yaguramon_Gate_of_Nijo_Castle.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "御殿の中の絵",
@@ -60,10 +136,40 @@ export const NIJOJO: KyotoSpot = {
     {
       title: "はじまりと終わりの城",
       body: "1603年に家康が入り、1867年10月には15代将軍・慶喜が、二の丸御殿で大政奉還を発表しました。江戸幕府の始まりと終わりの両方に立ち会った城です。",
+      image: {
+        src: "/media/kyoto/nijojo-s0.jpg",
+        width: 1280,
+        height: 808,
+        alt: "松の木の向こうに立つ、大きな屋根の二の丸御殿",
+        caption: "二の丸御殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Martin Falbisoner",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Ninomaru_Palace,_November_2016.jpg",
+        },
+      },
     },
     {
       title: "雷で焼けた天守",
       body: "1626年にできた五重の天守閣は、1750年8月、雷による火事で焼けてしまいました。いま城に天守はありません。",
+      image: {
+        src: "/media/kyoto/nijojo-s1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "高い石垣の上から見下ろした内堀と橋",
+        caption: "天守台から見た内堀と本丸西橋。天守はいまはない",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Corpse Reviver",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Nijo_Castle_J09_61.jpg",
+        },
+      },
     },
     {
       title: "城から離宮へ、そして市の城へ",

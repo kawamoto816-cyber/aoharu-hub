@@ -37,21 +37,143 @@ export const KINKAKUJI: KyotoSpot = {
     label: "金閣寺（鹿苑寺）公式サイト（相国寺。拝観の案内はこちら）",
     url: "https://www.shokoku-ji.jp/kinkakuji/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/kinkakuji-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石だたみの先に立つ瓦屋根の門",
+      caption: "総門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Somon_Gate_of_Rokuonji_Temple.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kinkakuji-t2.jpg",
+      width: 1280,
+      height: 865,
+      alt: "池の向こうに立つ金閣。水面に金閣が映っている",
+      caption: "鏡湖池ごしの金閣",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Arian Zwegers from Brussels, Belgium",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoto,_Kinkaku-ji,_Golden_Temple_(6172337393).jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kinkakuji-t3.jpg",
+      width: 1280,
+      height: 916,
+      alt: "金閣を横から見たところ。池に松の生えた島がうかぶ",
+      caption: "金閣の横から見た鏡湖池",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Zairon",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoto_Rokuon-ji_Kyoko-chi-Teich_2.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kinkakuji-t4.jpg",
+      width: 1280,
+      height: 893,
+      alt: "松の生えた島がうかぶ池",
+      caption: "鏡湖池の島",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Zairon",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoto_Rokuon-ji_Kyoko-chi-Teich_1.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kinkakuji-t5.jpg",
+      width: 1280,
+      height: 960,
+      alt: "茅葺き屋根の茶室を正面から見たところ",
+      caption: "夕佳亭",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Sekkatei_in_Rokuonji_Temple.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "3つの階で建て方がちがう",
       body: "舎利殿（金閣）は、1階が寝殿造（法水院）、2階が武家造（潮音洞）、3階が中国風の禅宗仏殿造（究竟頂）。1つの建物に、公家・武家・禅寺の3つの建て方が重なっています。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/kinkakuji-p0.jpg",
+        width: 1280,
+        height: 853,
+        alt: "松の木の向こうに立つ金閣。1階は白い壁と木の柱、2階と3階は金色",
+        caption: "1階・2階・3階で、つくりがちがう",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Ray in Manila",
+          license: "CC BY 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kinkakuji_(Golden_Pavilion),_Kyoto,_Japan_-_34036736784.jpg",
+        },
+      },
     },
     {
       title: "金は2階と3階だけ",
       body: "金箔がはられているのは2階と3階で、漆の上に純金の箔をおしています。屋根は檜の樹皮でふいた柿葺で、てっぺんに鳳凰がとまっています。",
       kata: ["tatemono", "sakuhin"],
+      image: {
+        src: "/media/kyoto/kinkakuji-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "金閣の屋根のてっぺんに立つ、金色の鳳凰",
+        caption: "屋根の上の鳳凰",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "lumoplank",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kinkaku-ji,_Ginkaku-ji_and_Daitoku-ji_-_KyotoTemples401.jpg",
+        },
+      },
     },
     {
       title: "池を中心にした庭",
       body: "境内の中心は鏡湖池（約6,600平方メートル）で、池の中に葦原島や畠山石があります。庭は特別史跡・特別名勝に指定されています。龍門滝の下には、滝を登る鯉を表した鯉魚石が置かれています。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/kinkakuji-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "木々の間を落ちる細い滝と、その下に立つ石",
+        caption: "龍門滝と鯉魚石",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "そらみみ",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Ryumonnotaki_Waterfall_and_Carp_Stone_in_Rokuonji_Temple.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -62,6 +184,21 @@ export const KINKAKUJI: KyotoSpot = {
     {
       title: "夕日の茶室",
       body: "江戸時代に庭を整えた鳳林承章が、茶人の金森宗和に建てさせた茶室が「夕佳亭」です。夕日に映える金閣がとくに美しいことから、この名がついたとされます。",
+      image: {
+        src: "/media/kyoto/kinkakuji-s1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "苔むした茅葺き屋根の小さな茶室",
+        caption: "茶室「夕佳亭」",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "そらみみ",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Sekkatei_Teahouse_in_Rokuonji_Temple.jpg",
+        },
+      },
     },
     {
       title: "昭和の金箔のはり替え",

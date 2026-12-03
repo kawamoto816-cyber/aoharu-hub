@@ -37,21 +37,128 @@ export const GINKAKUJI: KyotoSpot = {
     label: "銀閣寺（慈照寺）公式サイト（相国寺。拝観の案内はこちら）",
     url: "https://www.shokoku-ji.jp/ginkakuji/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/ginkakuji-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "両がわに高い生け垣がつづく参道",
+      caption: "参道の生け垣",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Hedge_of_Jishoji_(Ginkakuji)_Temple.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/ginkakuji-t2.jpg",
+      width: 1280,
+      height: 721,
+      alt: "白い砂を段に盛った庭",
+      caption: "銀沙灘",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Renate Hano",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Ginkaku-Ji,_Zen-Garten.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/ginkakuji-t3.jpg",
+      width: 1280,
+      height: 855,
+      alt: "木々の向こうに見える観音殿の屋根",
+      caption: "木々ごしの観音殿",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Jakub Hałun",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Silver_Pavilion,_Ginkaku-ji,_Kyoto,_20240820_1047_4990.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/ginkakuji-t4.jpg",
+      width: 1280,
+      height: 832,
+      alt: "高いところから見下ろした境内。観音殿と建物の屋根、その先に京都の町",
+      caption: "展望所から見た境内と町",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Kakidai",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:View_of_Ginkakuji_from_above.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "2つだけ残った建物",
       body: "義政の東山殿の建物でいまに残るのは、観音殿（銀閣）と東求堂の2つだけです。どちらも国宝。1550年の火事で、ほかの建物は焼けてしまいました。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/ginkakuji-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "白い砂を広げた庭の向こうに、低い屋根の建物がならぶ",
+        caption: "東求堂と銀沙灘",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "そらみみ",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Togudo_and_Ginshadan_of_Jishoji_(Ginkakuji)_Temple.JPG",
+        },
+      },
     },
     {
       title: "金閣・瑠璃殿につづく楼閣",
       body: "観音殿は、1階が心空殿、2階が潮音閣。寺は、鹿苑寺の舎利殿（金閣）、西芳寺の瑠璃殿につづく楼閣で、室町時代の楼閣の庭園建築として残るただ1つのもの、と説明しています。",
       kata: ["tatemono", "ricchi"],
+      image: {
+        src: "/media/kyoto/ginkakuji-p1.jpg",
+        width: 1280,
+        height: 1094,
+        alt: "池のほとりに立つ2階建ての観音殿。屋根の上に鳳凰",
+        caption: "観音殿（銀閣）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Laitr Keiows",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Ginkaku-ji_after_being_restored_in_2008.jpg",
+        },
+      },
     },
     {
       title: "白い砂の山",
       body: "方丈の前には、白い砂を段に盛った銀沙灘と、円すいの形に盛った向月台があります。寺は、これらは室町時代より後にできたものと考えられ、「月の光を映す」などの説明は俗説だとしています。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/ginkakuji-p2.jpg",
+        width: 1280,
+        height: 825,
+        alt: "すじ模様をつけた白い砂の庭と、円すいの形に盛った砂の山",
+        caption: "銀沙灘と向月台",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Zairon",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kyoto_Ginkaku-ji_Garten_05.jpg",
+        },
+      },
     },
   ],
   stories: [
