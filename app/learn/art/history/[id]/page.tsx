@@ -79,7 +79,7 @@ export default async function Page({
         </h2>
         <ol className="m-0 grid list-none gap-4 p-0">
           {e.points.map((p) => {
-            const w = getArtWork(p.work);
+            const w = p.work ? getArtWork(p.work) : undefined;
             return (
               <li
                 key={p.title}
@@ -110,33 +110,58 @@ export default async function Page({
             );
           })}
         </ol>
-        <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
-          この時代の作品
-        </h2>
-        <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0 sm:grid-cols-4">
-          {works.map((w) => (
-            <li key={w.id}>
-              <Link href={artWorkHref(w.id)} className="block">
-                {w.image ? (
-                  <Image
-                    src={w.image.src}
-                    alt={w.image.alt}
-                    width={160}
-                    height={160}
-                    className="aspect-square h-auto w-full rounded object-cover"
-                  />
-                ) : null}
-                <span className="mt-1 block text-[12.5px] font-bold leading-snug text-[#1533B8]">
-                  {w.title}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {works.length ? (
+          <>
+            <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
+              この時代の作品
+            </h2>
+            <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0 sm:grid-cols-4">
+              {works.map((w) => (
+                <li key={w.id}>
+                  <Link href={artWorkHref(w.id)} className="block">
+                    {w.image ? (
+                      <Image
+                        src={w.image.src}
+                        alt={w.image.alt}
+                        width={160}
+                        height={160}
+                        className="aspect-square h-auto w-full rounded object-cover"
+                      />
+                    ) : null}
+                    <span className="mt-1 block text-[12.5px] font-bold leading-snug text-[#1533B8]">
+                      {w.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
           前後の時代とのつながり
         </h2>
         <p className="m-0">{e.link}</p>
+        {e.sources ? (
+          <>
+            <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
+              出典
+            </h2>
+            <ul className="m-0 grid gap-1 pl-5 text-[13px]">
+              {e.sources.map((x) => (
+                <li key={x.url}>
+                  <a
+                    href={x.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1533B8] underline"
+                  >
+                    {x.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         <nav className="mt-9 flex flex-wrap justify-between gap-3 text-[14px] font-bold">
           {prev ? (
             <Link

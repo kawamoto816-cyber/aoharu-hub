@@ -104,9 +104,9 @@ export const KENTEI_LEVELS: KenteiLevel[] = [
     ],
     coverage: [
       {
-        label: "日本美術史（縄文〜江戸）",
+        label: "日本美術史（縄文〜昭和前期）",
         status: "ok",
-        note: "通史10ページで、時代ごとの見どころと作品を見られます。",
+        note: "通史11ページで、時代ごとの見どころと作品を見られます（近代は文章だけ）。",
         href: "/learn/art/history",
       },
       {
@@ -128,9 +128,10 @@ export const KENTEI_LEVELS: KenteiLevel[] = [
         href: "/learn/art/kata/mat",
       },
       {
-        label: "日本の近代（明治〜昭和）",
-        status: "todo",
-        note: "準備中です。",
+        label: "日本の近代（明治〜昭和前期）",
+        status: "part",
+        note: "通史「近代（明治〜昭和前期）」で、黒田清輝や近代の重要文化財を紹介しています（作品ページはまだありません）。",
+        href: "/learn/art/history/kindai",
       },
       {
         label: "20世紀の西洋美術（〜1970年代）",

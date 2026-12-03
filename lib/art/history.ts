@@ -19,11 +19,13 @@ export interface ArtHistoryEra {
   /** ひとことで */
   lead: string;
   /** この時代の見どころ。事実は work の作品ページにあることだけ */
-  points: { title: string; body: string; work: string }[];
+  points: { title: string; body: string; work?: string }[];
   /** この時代の作品（サイト内の作品ページの id） */
   works: string[];
   /** 前後の時代とのつながり（作品ページの事実から言えることだけ） */
   link: string;
+  /** 作品ページがない時代（文章だけ）の出典 */
+  sources?: { label: string; url: string }[];
 }
 
 export const ART_HISTORY: ArtHistoryEra[] = [
@@ -350,11 +352,45 @@ export const ART_HISTORY: ArtHistoryEra[] = [
       },
     ],
     works: ["doshoku", "yukimatsu", "juben", "roukaku", "yashoku", "senseki"],
-    link: "1771年の「十便十宜図」は、池大雅と与謝蕪村が、中国・清の文人の詩を1図ずつ絵にしたものです。日本の通史はここまでで、次は西洋の美術の流れへ進みます。",
+    link: "1771年の「十便十宜図」は、池大雅と与謝蕪村が、中国・清の文人の詩を1図ずつ絵にしたものです。次は明治から昭和前期の近代へ進みます。",
+  },
+  {
+    id: "kindai",
+    no: 11,
+    area: "japan",
+    title: "近代（明治〜昭和前期）",
+    span: "19世紀後半〜20世紀前半",
+    lead: "西洋の油絵を学ぶ画家と、日本の絵の伝統を新しくしようとする画家が、同じ時代に並んで歩いた時代。美術学校と国の展覧会ができ、近代の名作が生まれました。",
+    points: [
+      {
+        title: "油絵で日本の夏を描く",
+        body: "黒田清輝の「湖畔」は、1897年（明治30年）の夏、箱根の芦ノ湖のほとりで描かれた油絵です。同じ年の白馬会の展覧会に「避暑」という題で出されました。黒田は東京美術学校の西洋画科で教え、1898年に初代の教授になりました。重要文化財です。",
+      },
+      {
+        title: "国の展覧会がはじまる",
+        body: "1907年（明治40年）、文部省の美術展覧会がはじまりました。黒田清輝は、その開設にも中心となって関わりました。",
+      },
+      {
+        title: "近代の絵が重要文化財に",
+        body: "明治より後の絵画・彫刻・工芸で重要文化財に指定されたものは、2023年3月の時点で68件あります。狩野芳崖「悲母観音」（1888年）、菱田春草「黒き猫」（1910年）、横山大観「生々流転」（1923年）、高橋由一「鮭」（1877年ごろ）などです。",
+      },
+    ],
+    works: [],
+    link: "江戸時代の写生や、西洋の陰影をとり入れた渡辺崋山のこころみのあと、明治に入ると、美術学校で西洋画が教えられるようになりました（黒田清輝は東京美術学校の西洋画科の初代教授）。日本の通史はここまでで、次は西洋の美術の流れへ進みます。",
+    sources: [
+      {
+        label: "文化遺産オンライン「湖畔〈黒田清輝筆〉」",
+        url: "https://online.bunka.go.jp/db/heritages/detail/198786",
+      },
+      {
+        label: "東京国立近代美術館「重要文化財の秘密」展 出品目録（2023年）",
+        url: "https://www.momat.go.jp/wp-content/uploads/2023/03/550-list-jp.pdf",
+      },
+    ],
   },
   {
     id: "renaissance1",
-    no: 11,
+    no: 12,
     area: "west",
     title: "中世の終わり〜初期ルネサンス",
     span: "15世紀",
@@ -388,7 +424,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "renaissance2",
-    no: 12,
+    no: 13,
     area: "west",
     title: "盛期ルネサンスと北方",
     span: "16世紀",
@@ -425,7 +461,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "baroque",
-    no: 13,
+    no: 14,
     area: "west",
     title: "17世紀（バロックとオランダの黄金時代）",
     span: "17世紀",
@@ -469,7 +505,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "c18",
-    no: 14,
+    no: 15,
     area: "west",
     title: "18世紀（ロココと旅の時代）",
     span: "18世紀",
@@ -512,7 +548,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "c19a",
-    no: 15,
+    no: 16,
     area: "west",
     title: "19世紀前半〜写実",
     span: "19世紀前半〜1870年代",
@@ -550,7 +586,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "impression",
-    no: 16,
+    no: 17,
     area: "west",
     title: "印象派とその後",
     span: "1860年代〜20世紀初め",
@@ -596,7 +632,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "ancient",
-    no: 17,
+    no: 18,
     area: "world",
     title: "古代オリエントとエジプト",
     span: "紀元前3100年ごろ〜1世紀",
@@ -632,7 +668,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "asia",
-    no: 18,
+    no: 19,
     area: "world",
     title: "アジアの仏教・ヒンドゥー・中国の美術",
     span: "紀元前11世紀〜19世紀",
@@ -683,7 +719,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "islam",
-    no: 19,
+    no: 20,
     area: "world",
     title: "イスラーム世界",
     span: "9世紀〜17世紀",
@@ -719,7 +755,7 @@ export const ART_HISTORY: ArtHistoryEra[] = [
   },
   {
     id: "africa-americas",
-    no: 20,
+    no: 21,
     area: "world",
     title: "アフリカ・アメリカ・オセアニア",
     span: "紀元前1200年ごろ〜1800年ごろ",
