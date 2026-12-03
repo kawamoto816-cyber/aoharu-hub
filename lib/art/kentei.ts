@@ -1,0 +1,296 @@
+import { ART_WORKS, getArtWork } from "./index";
+import { ART_HISTORY } from "./history";
+import type { ArtWork } from "./types";
+
+// 美術検定をめざす人の学習コース（非公式）。12/3 じゅんさんの決定で、4級相当・3級相当から試作。
+// 守ること：美術検定協会の公式の教材ではない。過去問・公式テキストは使わない。練習問題は、このサイトの作品ページのデータから自作する。
+// 出題範囲・形式は、協会の2026年7月のリリース（PR TIMES）で確かめた。受験料・日程は変わるので載せない。
+
+export const KENTEI_HOME = "/learn/art/kentei";
+export const kenteiHref = (id: string) => `${KENTEI_HOME}/${id}`;
+
+export const KENTEI_SOURCES = [
+  {
+    label: "美術検定 公式サイト（一般社団法人美術検定協会）",
+    url: "https://www.bijutsukentei.com/",
+  },
+  {
+    label: "美術検定協会のお知らせ（2026年7月10日、PR TIMES）",
+    url: "https://prtimes.jp/main/html/rd/p/000000008.000046181.html",
+  },
+];
+
+export type Coverage = "ok" | "part" | "todo";
+
+export interface KenteiLevel {
+  id: "4kyu" | "3kyu";
+  title: string;
+  /** 協会の発表にある、その級のねらい */
+  aim: string;
+  /** 協会の発表にある出題範囲・形式（要約） */
+  official: { label: string; value: string }[];
+  /** このサイトで学べる範囲 */
+  coverage: { label: string; status: Coverage; note: string; href?: string }[];
+  /** 学習の道すじ */
+  steps: {
+    title: string;
+    body: string;
+    links: { label: string; href: string }[];
+  }[];
+}
+
+export const KENTEI_LEVELS: KenteiLevel[] = [
+  {
+    id: "4kyu",
+    title: "4級相当：名作を知る",
+    aim: "西洋美術・日本美術の基礎知識として、代表的な作品や作家を知る。",
+    official: [
+      { label: "試験範囲", value: "西洋美術の名作／日本美術の名作" },
+      { label: "形式", value: "選択式・美術史の問題50問・45分（オンライン）" },
+      { label: "合格の目安", value: "正答率60％" },
+    ],
+    coverage: [
+      {
+        label: "日本美術の名作",
+        status: "ok",
+        note: "国宝100点を、時代順に見られます。",
+        href: "/learn/art/kokuho",
+      },
+      {
+        label: "西洋美術の名作",
+        status: "ok",
+        note: "西洋の名作100点あまりを、作品ページで学べます（20世紀の作家はまだありません）。",
+        href: "/learn/art",
+      },
+    ],
+    steps: [
+      {
+        title: "1　作品と作者を結びつける",
+        body: "まず「作品名・作者・だいたいの時代」の3つをセットで覚えます。作品ページの「ひとことで」と基本データを読み、画像を見ながら声に出して言ってみましょう。",
+        links: [
+          { label: "国宝100選を時代順に", href: "/learn/art/kokuho" },
+          { label: "アート鑑賞の技法（図鑑）", href: "/learn/art" },
+        ],
+      },
+      {
+        title: "2　見どころを1つ言えるようにする",
+        body: "作品ページの「見どころ3つ」から、いちばん気に入った1つを自分の言葉で説明します。見方の型「見る順番」を使うと、どの作品でも見どころが見つけやすくなります。",
+        links: [
+          { label: "見方の型1「見る順番」", href: "/learn/art/kata/order" },
+        ],
+      },
+      {
+        title: "3　練習問題で確かめる",
+        body: "下の練習問題で、作品名・作者・時代を当ててみましょう。まちがえた作品は、ページを開いて見直します。",
+        links: [],
+      },
+    ],
+  },
+  {
+    id: "3kyu",
+    title: "3級相当：美術の歴史を知る",
+    aim: "西洋美術史と日本美術史の流れを知る（協会の発表では「アートの歴史を知る」）。",
+    official: [
+      {
+        label: "試験範囲",
+        value:
+          "西洋美術史と日本美術史（1970年代まで。工芸・デザインをふくむ）／色彩の基本・画材・技法など",
+      },
+      { label: "形式", value: "選択式・美術史の問題90問・60分（オンライン）" },
+      {
+        label: "合格の目安",
+        value: "正答率約60％（受験者全体の正答率で変わる）",
+      },
+    ],
+    coverage: [
+      {
+        label: "日本美術史（縄文〜江戸）",
+        status: "ok",
+        note: "通史10ページで、時代ごとの見どころと作品を見られます。",
+        href: "/learn/art/history",
+      },
+      {
+        label: "西洋美術史（15〜19世紀）",
+        status: "ok",
+        note: "通史6ページで、初期ルネサンスから印象派とその後まで。",
+        href: "/learn/art/history",
+      },
+      {
+        label: "工芸",
+        status: "part",
+        note: "見方の型「工芸の見方」と、工芸の作品ページがあります。",
+        href: "/learn/art/kata/kogei",
+      },
+      {
+        label: "技法・画材",
+        status: "part",
+        note: "見方の型「素材と技法」で、作品ごとの材料と作り方を学べます。",
+        href: "/learn/art/kata/mat",
+      },
+      {
+        label: "日本の近代（明治〜昭和）",
+        status: "todo",
+        note: "準備中です。",
+      },
+      {
+        label: "20世紀の西洋美術（〜1970年代）",
+        status: "todo",
+        note: "準備中です（作品の画像は著作権のため使えないので、文章だけの解説を予定しています）。",
+      },
+      { label: "デザイン", status: "todo", note: "準備中です。" },
+      { label: "色彩の基本", status: "todo", note: "準備中です。" },
+    ],
+    steps: [
+      {
+        title: "1　時代の順番を体に入れる",
+        body: "通史のページを、日本は縄文から江戸まで、西洋は初期ルネサンスから印象派まで、順に読みます。各時代の「ひとことで」を、つぎの時代とのつながりといっしょに覚えます。",
+        links: [{ label: "第3部「流れで見る」", href: "/learn/art/history" }],
+      },
+      {
+        title: "2　様式で時代を見分ける",
+        body: "同じ時代の作品には、共通の特徴（様式）があります。見方の型「様式で時代を見分ける」で、体つき・表し方・どこから来た様式かを見る練習をします。",
+        links: [
+          {
+            label: "見方の型5「様式で時代を見分ける」",
+            href: "/learn/art/kata/style",
+          },
+        ],
+      },
+      {
+        title: "3　材料と技法をおさえる",
+        body: "木・金銅・乾漆・油彩・テンペラなど、材料と作り方は時代と深く結びついています。見方の型「素材と技法」と「仏像の見方」を読みます。",
+        links: [
+          { label: "見方の型6「素材と技法」", href: "/learn/art/kata/mat" },
+          { label: "見方の型9「仏像の見方」", href: "/learn/art/kata/butsuzo" },
+        ],
+      },
+      {
+        title: "4　練習問題で確かめる",
+        body: "下の練習問題で、作品がどの時代のものかを当ててみましょう。",
+        links: [],
+      },
+    ],
+  },
+];
+
+export function getKenteiLevel(id: string) {
+  return KENTEI_LEVELS.find((l) => l.id === id);
+}
+
+/** 練習問題（選択式）。このサイトの作品ページのデータから機械的に作る */
+export interface KenteiQuestion {
+  id: string;
+  q: string;
+  /** 問題といっしょに見せる作品 */
+  work: {
+    id: string;
+    title: string;
+    src?: string;
+    alt?: string;
+    w?: number;
+    h?: number;
+  };
+  choices: string[];
+  answer: number;
+  why: string;
+}
+
+// 決まった順に選ぶための、簡単な並べかえ（同じ結果を毎回出す）
+function pick<T>(list: T[], n: number, seed: number): T[] {
+  const a = [...list];
+  let s = seed;
+  for (let i = a.length - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = s % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a.slice(0, n);
+}
+
+function workCard(w: ArtWork): KenteiQuestion["work"] {
+  return {
+    id: w.id,
+    title: w.title,
+    src: w.image?.src,
+    alt: w.image?.alt,
+    w: w.image?.width,
+    h: w.image?.height,
+  };
+}
+
+function choicesWith(answer: string, others: string[], seed: number) {
+  const wrong = pick(
+    [...new Set(others.filter((o) => o && o !== answer))],
+    3,
+    seed,
+  );
+  const all = pick([answer, ...wrong], 4, seed + 7);
+  return { choices: all, answer: all.indexOf(answer) };
+}
+
+// 4級：作者を当てる（日本10問・西洋10問）。西洋は通史のページにのせた作品だけ（裸の多い作品を出さないため）。
+function quiz4(): KenteiQuestion[] {
+  const westIds = new Set(
+    ART_HISTORY.filter((e) => e.area === "west").flatMap((e) => e.works),
+  );
+  // 作者が1人の名前で書ける作品だけ（「〜ら」「伝〜」「〜とされる」「（左隻は…）」などは、選択肢にすると紛らわしいので外す）
+  const clean = (a: string) =>
+    !/[（()、・]|ら$|ほか|伝|とされる|時代|中国|人々|不明|不詳|工房|一門/.test(
+      a,
+    );
+  const jp = ART_WORKS.filter(
+    (w) => w.group === "kokuho" && w.image && clean(w.artist),
+  );
+  const west = ART_WORKS.filter(
+    (w) => westIds.has(w.id) && w.image && clean(w.artist),
+  );
+  const out: KenteiQuestion[] = [];
+  const make = (pool: ArtWork[], seed: number, label: string) =>
+    pick(pool, 10, seed).forEach((w, i) => {
+      const others = pool.map((x) => x.artist);
+      const c = choicesWith(w.artist, others, seed + i * 13);
+      if (c.choices.length < 4) return;
+      out.push({
+        id: `4-${label}-${w.id}`,
+        q: `「${w.title}」をつくった（描いた）のはだれでしょう。`,
+        work: workCard(w),
+        ...c,
+        why: w.hitokoto,
+      });
+    });
+  make(jp, 11, "jp");
+  make(west, 23, "west");
+  return out;
+}
+
+// 3級：時代を当てる。通史のページの「この時代の作品」から1点ずつ。選択肢は同じ地域（日本／西洋）のほかの時代。
+function quiz3(): KenteiQuestion[] {
+  const out: KenteiQuestion[] = [];
+  for (const area of ["japan", "west"] as const) {
+    const eras = ART_HISTORY.filter((e) => e.area === area);
+    eras.forEach((e, i) => {
+      const ws = e.works
+        .map((id) => getArtWork(id))
+        .filter((w): w is ArtWork => !!w && !!w.image);
+      const w = pick(ws, 1, 31 + i)[0];
+      if (!w) return;
+      const c = choicesWith(
+        e.title,
+        eras.map((x) => x.title),
+        41 + i * 17,
+      );
+      out.push({
+        id: `3-${e.id}-${w.id}`,
+        q: `「${w.title}」がつくられたのは、どの時代でしょう。`,
+        work: workCard(w),
+        ...c,
+        why: `${e.title}（${e.span}）。${e.lead}`,
+      });
+    });
+  }
+  return out;
+}
+
+export function kenteiQuiz(id: string): KenteiQuestion[] {
+  return id === "4kyu" ? quiz4() : id === "3kyu" ? quiz3() : [];
+}

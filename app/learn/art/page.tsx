@@ -256,7 +256,15 @@ export default function ArtHome() {
         >
           国宝100選を時代順に
         </Link>
-        （全件は文化庁のデータベースへ案内しています）。中学生向けには
+        （全件は文化庁のデータベースへ案内しています）。
+        <b>検定をめざす人へ</b>：
+        <Link
+          href="/learn/art/kentei"
+          className="font-bold text-[#1533B8] underline"
+        >
+          美術検定をめざす人の学習コース（非公式・試作）
+        </Link>
+        。中学生向けには
         <Link
           href="/learn/school"
           className="font-bold text-[#1533B8] underline"
