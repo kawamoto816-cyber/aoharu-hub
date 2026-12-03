@@ -20,6 +20,20 @@ export const SHOKOKUJI: KyotoSpot = {
     ["承天閣美術館", "1984年開館。国宝5点・重要文化財143点などを収める"],
     ["場所", "京都市上京区"],
   ],
+  image: {
+    src: "/media/kyoto/shokokuji.jpg",
+    width: 1280,
+    height: 961,
+    alt: "相国寺の境内。松の並ぶ参道の奥にお堂が見える",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Shōkoku-ji_(Kamigyo-ku_Kyoto)_Temple_hdsr_S5_16.jpg",
+    },
+  },
   official: {
     label: "相国寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.shokoku-ji.jp/",

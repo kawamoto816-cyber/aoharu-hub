@@ -25,6 +25,20 @@ export const HONNOJI: KyotoSpot = {
     ["もとの場所", "西洞院通と蛸薬師通の交差点の北西あたり"],
     ["場所", "京都市中京区"],
   ],
+  image: {
+    src: "/media/kyoto/honnoji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "いまの本能寺の本堂（寺町御池）",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Honnō-ji_Kyoto_hdsr_IMG_6995.jpg",
+    },
+  },
   official: {
     label: "京都市中京区「本能寺」の資料（PDF）",
     url: "https://www.city.kyoto.lg.jp/nakagyo/cmsfiles/contents/0000318/318222/11honno.pdf",

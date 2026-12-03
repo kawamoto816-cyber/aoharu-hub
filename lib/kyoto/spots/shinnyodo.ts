@@ -20,6 +20,20 @@ export const SHINNYODO: KyotoSpot = {
     ["本堂", "江戸時代中期の再建。重要文化財"],
     ["場所", "京都市左京区"],
   ],
+  image: {
+    src: "/media/kyoto/shinnyodo.jpg",
+    width: 1280,
+    height: 960,
+    alt: "真如堂の本堂。大きな瓦屋根のお堂",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "KENPEI",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Shinshō-gokuraku-ji_hondo.jpg",
+    },
+  },
   official: {
     label: "真如堂 公式サイト（拝観の案内はこちら）",
     url: "https://shin-nyo-do.jp/",
