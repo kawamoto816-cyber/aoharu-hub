@@ -19,6 +19,20 @@ export const HIGASHIHONGANJI: KyotoSpot = {
     ["焼けた回数", "江戸時代に4度"],
     ["場所", "京都市下京区"],
   ],
+  image: {
+    src: "/media/kyoto/higashihonganji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "東本願寺の境内と、瓦屋根の大きなお堂",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Smiley.toerist",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Higashi_Hongan-ji_temple_2024_02.jpg",
+    },
+  },
   official: {
     label: "東本願寺 公式サイト（参拝の案内はこちら）",
     url: "https://www.higashihonganji.or.jp/",

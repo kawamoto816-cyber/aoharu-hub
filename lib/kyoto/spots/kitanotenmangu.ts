@@ -19,6 +19,20 @@ export const KITANOTENMANGU: KyotoSpot = {
     ["梅", "約50品種・約1500本"],
     ["場所", "京都市上京区"],
   ],
+  image: {
+    src: "/media/kyoto/kitanotenmangu.jpg",
+    width: 1280,
+    height: 852,
+    alt: "北野天満宮の社殿",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Kitano-tenmangu_Kyoto_Japan41s3s4592.jpg",
+    },
+  },
   official: {
     label: "北野天満宮 公式サイト（参拝の案内はこちら）",
     url: "https://kitanotenmangu.or.jp/",

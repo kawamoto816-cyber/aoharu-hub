@@ -20,6 +20,20 @@ export const CHIONIN: KyotoSpot = {
     ["大鐘", "高さ3.3メートル、重さ約70トン"],
     ["場所", "京都市東山区"],
   ],
+  image: {
+    src: "/media/kyoto/chionin.jpg",
+    width: 1280,
+    height: 960,
+    alt: "知恩院の三門。石段の上に、2階建ての大きな木造の門が建つ",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Daderot",
+      license: "Public domain",
+      licenseUrl: "/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Sanmon,_Chion-in_-_IMG_5072.JPG",
+    },
+  },
   official: {
     label: "知恩院 公式サイト（拝観の案内はこちら）",
     url: "https://www.chion-in.or.jp/",
