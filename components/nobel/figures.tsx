@@ -667,6 +667,360 @@ function FukuiTimeline() {
   );
 }
 
+const PART = ["#E4572E", "#F2B705", "#1533B8", "#3A9D5D", "#9A9DB0"];
+
+function Seg({
+  x,
+  y,
+  c,
+  w = 22,
+}: {
+  x: number;
+  y: number;
+  c: string;
+  w?: number;
+}) {
+  return (
+    <rect
+      x={x}
+      y={y}
+      width={w}
+      height="14"
+      rx="3"
+      fill={c}
+      stroke={INK}
+      strokeWidth="1.2"
+    />
+  );
+}
+
+function TonegawaQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        抗体は何億種類もあるのに、遺伝子の数はそれよりずっと少ない。少ない遺伝子からどうやって多くの抗体を作るのかがなぞだった、という図
+      </title>
+      <Box
+        x={14}
+        y={22}
+        w={120}
+        h={70}
+        lines={["遺伝子の数", "ずっと少ない"]}
+        bold
+      />
+      <Arrow x1={140} y1={57} x2={188} y2={57} />
+      <text
+        x="164"
+        y="46"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <rect
+        x="194"
+        y="12"
+        width="152"
+        height="90"
+        rx="8"
+        fill="#FFF7E0"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {Array.from({ length: 40 }, (_, i) => (
+        <text
+          key={i}
+          x={206 + (i % 10) * 14.5}
+          y={32 + Math.floor(i / 10) * 15}
+          fontSize="12"
+          fontWeight="900"
+          fill={PART[i % 5]}
+        >
+          Y
+        </text>
+      ))}
+      <text
+        x="270"
+        y="96"
+        textAnchor="middle"
+        fontSize="12.5"
+        fontWeight="900"
+        {...T}
+      >
+        抗体は何億種類
+      </text>
+      <text
+        x="180"
+        y="132"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        少ない遺伝子から、どうやって？
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        Y の形は抗体を表す
+      </text>
+    </svg>
+  );
+}
+
+function TonegawaParts() {
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>
+        抗体の遺伝子はいくつかの部品に分かれていて、細胞が育つあいだに部品を選んで組み合わせるので、少ない部品から多くの種類ができる、という図
+      </title>
+      <text x="14" y="20" fontSize="12.5" fontWeight="900" {...T}>
+        遺伝子の部品（グループごとに、いくつかずつある）
+      </text>
+      {[0, 1, 2, 3].map((i) => (
+        <Seg key={`a${i}`} x={14 + i * 26} y={30} c={PART[0]} />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <Seg key={`b${i}`} x={140 + i * 26} y={30} c={PART[1]} />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <Seg key={`c${i}`} x={240 + i * 26} y={30} c={PART[2]} />
+      ))}
+      <Arrow x1={180} y1={54} x2={180} y2={74} />
+      <text x="190" y="70" fontSize="11.5" fill={BLUE} fontWeight="900">
+        1つずつ選んで、つなぐ
+      </text>
+      {[0, 1, 2].map((r) => (
+        <g key={r}>
+          <Seg x={70} y={84 + r * 26} c={PART[0]} />
+          <Seg x={92} y={84 + r * 26} c={PART[1]} />
+          <Seg x={114} y={84 + r * 26} c={PART[2]} />
+          <Arrow x1={146} y1={91 + r * 26} x2={176} y2={91 + r * 26} />
+          <text
+            x="186"
+            y={96 + r * 26}
+            fontSize="13"
+            fontWeight="900"
+            fill={PART[[0, 3, 2][r]]}
+          >
+            Y
+          </text>
+          <text x="204" y={96 + r * 26} fontSize="11.5" {...T}>
+            {["抗体その1", "抗体その2", "抗体その3 …"][r]}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="186"
+        textAnchor="middle"
+        fontSize="12.5"
+        fontWeight="900"
+        {...T}
+      >
+        部品は少なくても、組み合わせで種類が増える
+      </text>
+    </svg>
+  );
+}
+
+function TonegawaCompare() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        1976年の研究で、ネズミの胎児の細胞と、抗体を作る細胞とで、抗体の遺伝子の並び方がちがうことを示した、という図
+      </title>
+      <text x="14" y="22" fontSize="12.5" fontWeight="900" {...T}>
+        胎児の細胞
+      </text>
+      <line x1="14" y1="45" x2="346" y2="45" stroke={INK} strokeWidth="2" />
+      <Seg x={40} y={38} c={PART[0]} />
+      <Seg x={150} y={38} c={PART[1]} />
+      <Seg x={270} y={38} c={PART[2]} />
+      <text x="180" y="72" textAnchor="middle" fontSize="11.5" fill="#5A5D73">
+        もとの並び方
+      </text>
+      <text x="14" y="100" fontSize="12.5" fontWeight="900" {...T}>
+        抗体を作る細胞
+      </text>
+      <line x1="14" y1="123" x2="346" y2="123" stroke={INK} strokeWidth="2" />
+      <Seg x={147} y={116} c={PART[0]} />
+      <Seg x={169} y={116} c={PART[1]} />
+      <Seg x={191} y={116} c={PART[2]} />
+      <text x="180" y="150" textAnchor="middle" fontSize="11.5" fill="#5A5D73">
+        並び方が変わっている（組みかえ）
+      </text>
+      <text
+        x="346"
+        y="22"
+        textAnchor="end"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        1976年の研究
+      </text>
+    </svg>
+  );
+}
+
+function TanakaProblem() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        質量分析は、分子をイオンにして飛ばし、届くまでの時間で重さを調べる。たんぱく質のような大きな分子は、イオンにしようとするとこわれてしまった、という図
+      </title>
+      <text x="14" y="20" fontSize="12.5" fontWeight="900" {...T}>
+        質量分析のしくみ
+      </text>
+      <Ball x={30} y={48} r={9} c={BLUE} />
+      <Arrow x1={44} y1={48} x2={250} y2={48} />
+      <Ball x={30} y={78} r={13} c={BLUE} />
+      <Arrow x1={48} y1={78} x2={170} y2={78} />
+      <rect x="300" y="32" width="10" height="62" fill={INK} />
+      <text x="322" y="60" fontSize="11" {...T}>
+        検
+      </text>
+      <text x="322" y="74" fontSize="11" {...T}>
+        出
+      </text>
+      <text x="150" y="38" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        軽いイオンは早く届く
+      </text>
+      <text x="110" y="100" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        重いイオンはおそく届く
+      </text>
+      <line x1="14" y1="112" x2="346" y2="112" stroke="#E4E2D8" />
+      <Ball x={50} y={138} r={16} c={GRAY} />
+      <text x="50" y="170" textAnchor="middle" fontSize="11" {...T}>
+        たんぱく質
+      </text>
+      <Arrow x1={78} y1={144} x2={120} y2={144} />
+      <text x="99" y="134" textAnchor="middle" fontSize="10.5" {...T}>
+        イオンに
+      </text>
+      {[
+        [140, 136],
+        [156, 152],
+        [170, 134],
+        [186, 150],
+      ].map(([x, y]) => (
+        <circle key={x} cx={x} cy={y} r="5" fill={GRAY} stroke={INK} />
+      ))}
+      <text x="214" y="140" fontSize="13" fontWeight="900" fill={RED}>
+        ✕ こわれてしまう
+      </text>
+      <text x="214" y="158" fontSize="11" fill="#5A5D73">
+        重さが測れなかった
+      </text>
+    </svg>
+  );
+}
+
+function TanakaMatrix() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        試料にコバルトの細かい粉とグリセリンを混ぜ、そこにレーザーを当てると、混ぜものがエネルギーを受け止めて、大きな分子がこわれずにイオンになる、という図
+      </title>
+      <rect
+        x="40"
+        y="120"
+        width="130"
+        height="34"
+        rx="6"
+        fill="#E6EBFA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {[52, 70, 92, 112, 134, 152].map((x, i) => (
+        <circle key={x} cx={x} cy={i % 2 ? 144 : 132} r="3" fill={INK} />
+      ))}
+      <Ball x={82} y={137} r={9} c={GRAY} />
+      <Ball x={124} y={137} r={9} c={GRAY} />
+      <text x="105" y="172" textAnchor="middle" fontSize="11.5" {...T}>
+        試料＋混ぜもの
+      </text>
+      <text x="105" y="186" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        （コバルトの粉とグリセリン）
+      </text>
+      <path d="M16 18 L92 116" stroke={RED} strokeWidth="4" />
+      <text x="20" y="14" fontSize="12" fontWeight="900" fill={RED}>
+        レーザー
+      </text>
+      <Arrow x1={124} y1={116} x2={196} y2={56} />
+      <Ball x={214} y={44} r={14} c={GRAY} t="＋" />
+      <text x="236" y="40" fontSize="12.5" fontWeight="900" {...T}>
+        こわれずに
+      </text>
+      <text x="236" y="57" fontSize="12.5" fontWeight="900" {...T}>
+        イオンになって飛ぶ
+      </text>
+      <text x="196" y="112" fontSize="11.5" fill={BLUE} fontWeight="900">
+        混ぜものが、レーザーの
+      </text>
+      <text x="196" y="128" fontSize="11.5" fill={BLUE} fontWeight="900">
+        エネルギーを受け止める
+      </text>
+    </svg>
+  );
+}
+
+function TanakaTimeline() {
+  const ev: [number, string, string, string][] = [
+    [34, "1984年10月", "開発を", "はじめる"],
+    [112, "1985年2月", "こわさずに", "イオンに成功"],
+    [190, "1987〜88年", "学会で発表", "論文・製品に"],
+    [320, "2002年", "ノーベル", "化学賞"],
+  ];
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        1984年10月に開発をはじめ、1985年2月に成功、1987年に学会で発表、1988年に論文と製品、2002年にノーベル化学賞、という年表の図
+      </title>
+      <line x1="20" y1="44" x2="340" y2="44" stroke={INK} strokeWidth="2" />
+      {ev.map(([x, a, b, c]) => (
+        <g key={a}>
+          <circle
+            cx={x}
+            cy="44"
+            r="7"
+            fill={YEL}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={x}
+            y="28"
+            textAnchor="middle"
+            fontSize="11.5"
+            fontWeight="900"
+            {...T}
+          >
+            {a}
+          </text>
+          <text x={x} y="68" textAnchor="middle" fontSize="10.5" {...T}>
+            {b}
+          </text>
+          <text x={x} y="82" textAnchor="middle" fontSize="10.5" {...T}>
+            {c}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="108"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        5人のチームの発見から、受賞まで17年
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -677,6 +1031,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "fukui-question": FukuiQuestion,
   "fukui-frontier": FukuiFrontier,
   "fukui-timeline": FukuiTimeline,
+  "tonegawa-question": TonegawaQuestion,
+  "tonegawa-parts": TonegawaParts,
+  "tonegawa-compare": TonegawaCompare,
+  "tanaka-problem": TanakaProblem,
+  "tanaka-matrix": TanakaMatrix,
+  "tanaka-timeline": TanakaTimeline,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {

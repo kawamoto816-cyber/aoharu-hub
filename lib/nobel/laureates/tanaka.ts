@@ -39,14 +39,17 @@ export const TANAKA: NobelLaureate = {
     {
       title: "何がわからなかったか",
       body: "物質の重さ（質量）を分子1つずつ測る「質量分析」では、分子を電気をおびた粒（イオン）にして飛ばし、届くまでの時間で重さを調べる。ところが、たんぱく質のような大きな分子は、イオンにしようとするとこわれてしまい、そのままの形で測ることができなかった。",
+      fig: "tanaka-problem",
     },
     {
       title: "どう考えたか",
       body: "田中たちは、試料に混ぜものをして、そこにレーザーを当てる方法を工夫した。島津製作所によると、コバルトの細かい粉とグリセリンを混ぜたものを使った。混ぜものがレーザーのエネルギーを受け止めるので、大きな分子がこわれずに、そのままイオンになって飛び出す（ソフトレーザー脱離イオン化法）。",
+      fig: "tanaka-matrix",
     },
     {
       title: "どう確かめられたか",
       body: "1985年2月、たんぱく質をこわさずにイオンにすることに成功した。1987年の学会で発表し、1988年に論文にした。ノーベル財団は、この方法が今の MALDI という分析法のもとになり、薬の開発、マラリアの診断、がんの早期発見、食品の安全の検査などに使われていると紹介している。",
+      fig: "tanaka-timeline",
     },
   ],
   stories: [
@@ -63,6 +66,36 @@ export const TANAKA: NobelLaureate = {
       body: "2002年の化学賞は、半分が「生体の大きな分子の質量を測る方法」（田中とアメリカのフェン）、もう半分が「分子の立体の形を調べる方法」（スイスのヴュートリッヒ）に贈られた。フェンは別の方法（エレクトロスプレー）で、同じ1988年に発表している。",
     },
   ],
+  impact: {
+    lead: "田中たちの方法は、いまの MALDI という分析法のもとになりました。ノーベル財団は、薬の開発や病気の診断、食品の安全の検査などに使われていると説明しています。発見が生まれた島津製作所では、質量分析の装置がいまも重点の製品とされています。",
+    items: [
+      {
+        label: "発見が生まれた会社の売上高",
+        value: "5,390億円（2025年3月期、会社全体）",
+        note: "島津製作所の連結の売上高は539,047百万円。有価証券報告書は、質量分析システムを計測機器事業の「重点機種」と位置づけている。質量分析の装置だけの売上高は、読めた範囲では見つからなかった。",
+        source: {
+          label: "島津製作所 有価証券報告書（第162期）",
+          url: "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100W5IM.pdf",
+        },
+      },
+    ],
+    moneyNote:
+      "この金額は会社全体の売上高で、田中たちの発見だけが生んだ金額ではありません。発見そのものの経済効果を示した公的な資料は、今回さがした範囲では見つかりませんでした。存命の方なので、本人の写真や収入はのせていません。",
+    image: {
+      src: "/media/nobel/tanaka-shimadzu.jpg",
+      width: 1280,
+      height: 889,
+      alt: "「島津製作所」の看板がある白い4階建ての建物と門",
+      caption: "島津製作所の本社（京都市、2006年）",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "J o",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Shimadzu-Corp-01.jpg",
+      },
+    },
+  },
   related: [
     { label: "中学理科（原子・分子）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・生体の物質）", href: "/learn/ko-rika" },
@@ -90,6 +123,10 @@ export const TANAKA: NobelLaureate = {
       label: "島津製作所「『LAMS-50K』が『IEEE マイルストーン』に認定」",
       url: "https://www.shimadzu.co.jp/today/20241209-1.html",
     },
+    {
+      label: "島津製作所 有価証券報告書（第162期、2025年6月提出）",
+      url: "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100W5IM.pdf",
+    },
   ],
-  checkedAt: "2026-12-03",
+  checkedAt: "2026-12-04",
 };

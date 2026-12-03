@@ -34,7 +34,13 @@ export type NobelFigKey =
   | "tomonaga-three"
   | "fukui-question"
   | "fukui-frontier"
-  | "fukui-timeline";
+  | "fukui-timeline"
+  | "tonegawa-question"
+  | "tonegawa-parts"
+  | "tonegawa-compare"
+  | "tanaka-problem"
+  | "tanaka-matrix"
+  | "tanaka-timeline";
 
 export interface NobelLaureate {
   id: string;
