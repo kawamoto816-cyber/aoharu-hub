@@ -1,7 +1,7 @@
 import type { KyotoSpot } from "../types";
 
 // 銀閣寺（慈照寺）。事実は相国寺の公式サイト（銀閣寺について・境内案内）と、文化庁の世界遺産推薦書・京都市の包括的保存管理計画で確認（2026-12-03）。
-// 「銀箔をはる予定だった」などの話は公式ページにないので書かない。画像はまだ。
+// 「銀箔をはる予定だった」などの話は公式ページにないので書かない。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const GINKAKUJI: KyotoSpot = {
   id: "ginkakuji",
@@ -19,6 +19,20 @@ export const GINKAKUJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都市左京区"],
   ],
+  image: {
+    src: "/media/kyoto/ginkakuji.jpg",
+    width: 1280,
+    height: 879,
+    alt: "松の木と池のある庭の奥に、2階建ての観音殿（銀閣）が木々のあいだに見える",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Marie-Sophie Mejan",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Ginkaku-ji_(Silver_pavilion).jpg",
+    },
+  },
   official: {
     label: "銀閣寺（慈照寺）公式サイト（相国寺。拝観の案内はこちら）",
     url: "https://www.shokoku-ji.jp/ginkakuji/",

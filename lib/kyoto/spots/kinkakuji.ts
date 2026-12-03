@@ -1,7 +1,7 @@
 import type { KyotoSpot } from "../types";
 
 // 金閣寺（鹿苑寺）。事実は相国寺の公式サイト（金閣寺について・境内案内）と、文化庁の世界遺産推薦書・京都市の包括的保存管理計画で確認（2026-12-03）。
-// 公式ページで確かめられなかったこと（1950年の焼失と1955年の再建など）は書かない。画像はまだ（ライセンスを確かめてから足す）。
+// 公式ページで確かめられなかったこと（1950年の焼失と1955年の再建など）は書かない。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const KINKAKUJI: KyotoSpot = {
   id: "kinkakuji",
@@ -19,6 +19,20 @@ export const KINKAKUJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都市北区"],
   ],
+  image: {
+    src: "/media/kyoto/kinkakuji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "池の向こうに、2階と3階が金色にかがやく3階建ての舎利殿。水面に建物と松の木が映っている",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Keith Pomakis",
+      license: "CC BY-SA 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Kinkakuji_2004-09-21.jpg",
+    },
+  },
   official: {
     label: "金閣寺（鹿苑寺）公式サイト（相国寺。拝観の案内はこちら）",
     url: "https://www.shokoku-ji.jp/kinkakuji/",
