@@ -105,7 +105,7 @@ export default async function Page({
         {lesson.links ? (
           <>
             <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
-              作品ページで見る
+              くわしいページへ
             </h2>
             <ul className="m-0 grid gap-1 pl-5 text-[14px]">
               {lesson.links.map((x) => (
