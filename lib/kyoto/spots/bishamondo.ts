@@ -20,6 +20,19 @@ export const BISHAMONDO: KyotoSpot = {
     ["桜", "樹齢150年をこえるしだれ桜など約80本"],
     ["場所", "京都市山科区"],
   ],
+  image: {
+    src: "/media/kyoto/bishamondo.jpg",
+    width: 1280,
+    height: 961,
+    alt: "毘沙門堂の本堂。朱塗りの柱と大きな瓦屋根",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Shigeru-a24",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Bishamondō_Hondo.JPG",
+    },
+  },
   official: {
     label: "毘沙門堂 公式サイト（拝観の案内はこちら）",
     url: "https://www.bishamon.or.jp/",

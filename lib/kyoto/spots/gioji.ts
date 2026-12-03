@@ -19,6 +19,20 @@ export const GIOJI: KyotoSpot = {
     ["庭", "苔とモミジの庭。苔は20種類以上"],
     ["場所", "京都市右京区嵯峨鳥居本"],
   ],
+  image: {
+    src: "/media/kyoto/gioji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "祇王寺の苔の庭と、奥の建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Daderot",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Giō-ji_-_Kyoto_-_DSC06285.JPG",
+    },
+  },
   official: {
     label: "祇王寺の紹介（観光庁 多言語解説文）",
     url: "https://www.mlit.go.jp/tagengo-db/en/R2-01525.html",

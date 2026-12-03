@@ -19,6 +19,19 @@ export const KAJUJI: KyotoSpot = {
     ["庭", "氷室池を中心にした池の庭"],
     ["場所", "京都市山科区"],
   ],
+  image: {
+    src: "/media/kyoto/kajuji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "勧修寺の池。水面一面に葉が広がり、花がさく",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "KATSURA Roen",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Kaju-ji_02.jpg",
+    },
+  },
   official: {
     label: "勧修寺の紹介（るるぶ&more.）",
     url: "https://rurubu.jp/andmore/spot/80027361/",
