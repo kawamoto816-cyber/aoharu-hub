@@ -139,7 +139,12 @@ export const KENTEI_LEVELS: KenteiLevel[] = [
         note: "通史「20世紀（〜1970年代）」で、ピカソ「アヴィニョンの娘たち」・抽象・レディメイド・ウォーホルを文章で紹介しています（作品の画像は著作権のため使わず、所蔵館のページへ案内します）。",
         href: "/learn/art/history/c20",
       },
-      { label: "デザイン", status: "todo", note: "準備中です。" },
+      {
+        label: "デザイン",
+        status: "part",
+        note: "アーツ・アンド・クラフツからアール・デコまで（19世紀後半〜1930年代）をまとめました。戦後のデザインはまだです。",
+        href: "/learn/art/kentei/basics/design",
+      },
       {
         label: "色彩の基本",
         status: "part",
