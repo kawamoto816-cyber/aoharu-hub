@@ -40,6 +40,7 @@ export const POPULARITY: PopularityRow[] = [
     assets: { kokuho: 1, jubun: 8, tokumei: 0, meisho: 0 },
     views: 143_899,
     alias: { title: "比叡山延暦寺", views: 4_064 },
+    spotId: "enryakuji",
   },
   {
     name: "清水寺",
