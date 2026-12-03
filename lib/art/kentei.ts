@@ -106,13 +106,13 @@ export const KENTEI_LEVELS: KenteiLevel[] = [
       {
         label: "日本美術史（縄文〜昭和前期）",
         status: "ok",
-        note: "通史11ページで、時代ごとの見どころと作品を見られます（近代は文章だけ）。",
+        note: "通史11ページ（縄文から近代まで）で、時代ごとの見どころと作品を見られます（近代は文章だけ）。",
         href: "/learn/art/history",
       },
       {
-        label: "西洋美術史（15〜19世紀）",
+        label: "西洋美術史（15世紀〜1970年代）",
         status: "ok",
-        note: "通史6ページで、初期ルネサンスから印象派とその後まで。",
+        note: "通史7ページで、初期ルネサンスから印象派、20世紀まで（20世紀は文章だけ）。",
         href: "/learn/art/history",
       },
       {
@@ -193,8 +193,8 @@ export function getKenteiLevel(id: string) {
 export interface KenteiQuestion {
   id: string;
   q: string;
-  /** 問題といっしょに見せる作品 */
-  work: {
+  /** 問題といっしょに見せる作品（文章だけの問題ではなし） */
+  work?: {
     id: string;
     title: string;
     src?: string;
@@ -203,6 +203,8 @@ export interface KenteiQuestion {
     h?: number;
   };
   choices: string[];
+  /** 作品ページがない問題で、答えのあとに出すページ */
+  more?: { label: string; href: string };
   answer: number;
   why: string;
 }
@@ -275,6 +277,102 @@ function quiz4(): KenteiQuestion[] {
   return out;
 }
 
+// 3級：作品ページのない範囲（近代・20世紀・色彩・デザイン）を、文章で確かめる問題。答えはそれぞれのページに書いた事実だけ。
+const TEXT3: KenteiQuestion[] = [
+  {
+    id: "3t-kindai-kohan",
+    q: "黒田清輝の「湖畔」（1897年）が描かれた場所はどこでしょう。",
+    choices: [
+      "琵琶湖のほとり",
+      "箱根の芦ノ湖のほとり",
+      "十和田湖のほとり",
+      "諏訪湖のほとり",
+    ],
+    answer: 1,
+    why: "1897年の夏、箱根の芦ノ湖のほとりで描かれた油絵です。",
+    more: { label: "通史「近代」", href: "/learn/art/history/kindai" },
+  },
+  {
+    id: "3t-kindai-bunten",
+    q: "文部省の美術展覧会（文展）がはじまったのは何年でしょう。",
+    choices: ["1877年", "1897年", "1907年", "1923年"],
+    answer: 2,
+    why: "1907年（明治40年）にはじまり、黒田清輝が開設の中心になりました。",
+    more: { label: "通史「近代」", href: "/learn/art/history/kindai" },
+  },
+  {
+    id: "3t-c20-picasso",
+    q: "1907年にパリで描かれた「アヴィニョンの娘たち」の作者はだれでしょう。",
+    choices: ["マティス", "モンドリアン", "ピカソ", "デュシャン"],
+    answer: 2,
+    why: "ピカソです。人物の顔はイベリアの彫刻やアフリカの仮面から着想を得ています。",
+    more: { label: "通史「20世紀」", href: "/learn/art/history/c20" },
+  },
+  {
+    id: "3t-c20-ready",
+    q: "工場で作られた既製品をそのまま作品にすることを、デュシャンは何とよんだでしょう。",
+    choices: ["レディメイド", "コラージュ", "ポップ・アート", "新造形主義"],
+    answer: 0,
+    why: "レディメイド。1917年の「泉」（男性用の小便器）が知られています。",
+    more: { label: "通史「20世紀」", href: "/learn/art/history/c20" },
+  },
+  {
+    id: "3t-c20-mondrian",
+    q: "水平と垂直の線、原色と白・黒・灰色だけで描く絵を「新造形主義」とよんだ画家はだれでしょう。",
+    choices: ["カンディンスキー", "モンドリアン", "マレーヴィチ", "ウォーホル"],
+    answer: 1,
+    why: "モンドリアンです。",
+    more: { label: "通史「20世紀」", href: "/learn/art/history/c20" },
+  },
+  {
+    id: "3t-color-hosyoku",
+    q: "色相環で、黄のちょうど反対側にある色（補色）はどれでしょう。",
+    choices: ["赤", "緑", "青紫", "だいだい"],
+    answer: 2,
+    why: "青紫。向かい合う色どうしを補色といい、となりに置くとおたがいを引き立てます。",
+    more: { label: "色彩の基本", href: "/learn/art/kentei/basics/color" },
+  },
+  {
+    id: "3t-color-light",
+    q: "光の三原色はどれでしょう。",
+    choices: [
+      "赤・黄・青",
+      "赤・緑・青",
+      "シアン・マゼンタ・イエロー",
+      "白・灰・黒",
+    ],
+    answer: 1,
+    why: "赤・緑・青。重ねるほど明るくなり、3つで白に近づきます（加法混色）。",
+    more: { label: "色彩の基本", href: "/learn/art/kentei/basics/color" },
+  },
+  {
+    id: "3t-design-bauhaus",
+    q: "1919年にワイマールでバウハウスをはじめたのはだれでしょう。",
+    choices: [
+      "ウィリアム・モリス",
+      "ヴァルター・グロピウス",
+      "ル・コルビュジエ",
+      "ジョン・ラスキン",
+    ],
+    answer: 1,
+    why: "建築家ヴァルター・グロピウスです。",
+    more: { label: "デザインの歴史", href: "/learn/art/kentei/basics/design" },
+  },
+  {
+    id: "3t-design-deco",
+    q: "1925年のパリの博覧会が大きな転機になった、幾何学的な形の様式はどれでしょう。",
+    choices: [
+      "アール・ヌーヴォー",
+      "アーツ・アンド・クラフツ",
+      "アール・デコ",
+      "ロココ",
+    ],
+    answer: 2,
+    why: "アール・デコ。アール・ヌーヴォーの曲線に対して、直線や円を組み合わせた形が特徴です。",
+    more: { label: "デザインの歴史", href: "/learn/art/kentei/basics/design" },
+  },
+];
+
 // 3級：時代を当てる。通史のページの「この時代の作品」から1点ずつ。選択肢は同じ地域（日本／西洋）のほかの時代。
 function quiz3(): KenteiQuestion[] {
   const out: KenteiQuestion[] = [];
@@ -304,5 +402,5 @@ function quiz3(): KenteiQuestion[] {
 }
 
 export function kenteiQuiz(id: string): KenteiQuestion[] {
-  return id === "4kyu" ? quiz4() : id === "3kyu" ? quiz3() : [];
+  return id === "4kyu" ? quiz4() : id === "3kyu" ? [...quiz3(), ...TEXT3] : [];
 }

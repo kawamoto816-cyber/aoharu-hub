@@ -26,7 +26,7 @@ export function KenteiQuiz({ questions }: { questions: KenteiQuestion[] }) {
               className="rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 pb-4 pt-3 shadow-[3px_3px_0_#15172B]"
             >
               <div className="flex gap-3">
-                {q.work.src && q.work.w && q.work.h ? (
+                {q.work?.src && q.work.w && q.work.h ? (
                   <Image
                     src={q.work.src}
                     alt={q.work.alt ?? ""}
@@ -74,12 +74,21 @@ export function KenteiQuiz({ questions }: { questions: KenteiQuestion[] }) {
                     {p === q.answer ? "正解" : "ざんねん"}
                   </b>
                   　答え：{q.choices[q.answer]}。{q.why}
-                  <Link
-                    href={`/learn/art/works/${q.work.id}`}
-                    className="ml-1 font-bold text-[#1533B8] underline"
-                  >
-                    作品ページへ
-                  </Link>
+                  {q.work ? (
+                    <Link
+                      href={`/learn/art/works/${q.work.id}`}
+                      className="ml-1 font-bold text-[#1533B8] underline"
+                    >
+                      作品ページへ
+                    </Link>
+                  ) : q.more ? (
+                    <Link
+                      href={q.more.href}
+                      className="ml-1 font-bold text-[#1533B8] underline"
+                    >
+                      {q.more.label}へ
+                    </Link>
+                  ) : null}
                 </p>
               ) : null}
             </li>

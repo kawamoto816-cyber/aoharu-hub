@@ -156,7 +156,7 @@ export default async function Page({
 
         <H2>練習問題（{quiz.length}問）</H2>
         <p className="m-0 mb-3 text-[13px] text-[#5A5D73]">
-          このサイトの作品ページのデータから作った、自作の問題です。本番の問題とは関係ありません。
+          このサイトの作品ページ・通史・基礎知識のページの内容から作った、自作の問題です。本番の問題とは関係ありません。
         </p>
         <KenteiQuiz questions={quiz} />
 
