@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 比叡山延暦寺。事実は延暦寺の公式サイト（歴史・祖師・東塔・国宝根本中堂大改修）で確認（2026-12-03）。画像はまだ。
+// 比叡山延暦寺。事実は延暦寺の公式サイト（歴史・祖師・東塔・国宝根本中堂大改修）で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 // 大改修の終わりの時期は公式ページの中でも書き方が分かれるので、ページには書かない。
 
 export const ENRYAKUJI: KyotoSpot = {
@@ -22,6 +22,19 @@ export const ENRYAKUJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "滋賀県大津市（比叡山）"],
   ],
+  image: {
+    src: "/media/kyoto/enryakuji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "比叡山延暦寺の朱塗りの堂。まわりを木立が囲む",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Oilstreet",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source: "https://commons.wikimedia.org/wiki/File:Enryaku-ji_building.jpg",
+    },
+  },
   official: {
     label: "比叡山延暦寺 公式サイト（参拝の案内はこちら）",
     url: "https://www.hieizan.or.jp/",

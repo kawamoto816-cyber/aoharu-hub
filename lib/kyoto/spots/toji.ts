@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 東寺（教王護国寺）。事実は東寺の公式サイト（東寺とは・五重塔）と、アート鑑賞の技法の作品ページ（立体曼荼羅・風信帖）で確認（2026-12-03）。画像はまだ。
+// 東寺（教王護国寺）。事実は東寺の公式サイト（東寺とは・五重塔）と、アート鑑賞の技法の作品ページ（立体曼荼羅・風信帖）で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const TOJI: KyotoSpot = {
   id: "toji",
@@ -21,6 +21,20 @@ export const TOJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都市南区"],
   ],
+  image: {
+    src: "/media/kyoto/toji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "東寺の五重塔と、手前の池と庭の木々",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Simone Urbinati",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Japan_2006_-_Kyoto_-_Toji_Pagoda.JPG",
+    },
+  },
   official: {
     label: "東寺 公式サイト（拝観の案内はこちら）",
     url: "https://toji.or.jp/",

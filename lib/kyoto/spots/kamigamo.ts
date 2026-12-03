@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 上賀茂神社（賀茂別雷神社）。事実は上賀茂神社の公式サイト（上賀茂神社について・境内案内・御神話）で確認（2026-12-03）。画像はまだ。
+// 上賀茂神社（賀茂別雷神社）。事実は上賀茂神社の公式サイト（上賀茂神社について・境内案内・御神話）で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const KAMIGAMO: KyotoSpot = {
   id: "kamigamo",
@@ -18,6 +18,19 @@ export const KAMIGAMO: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都市北区"],
   ],
+  image: {
+    src: "/media/kyoto/kamigamo.jpg",
+    width: 1280,
+    height: 960,
+    alt: "上賀茂神社の境内。白い砂の上に円すい形の立砂（たてずな）が2つ並び、奥に細殿が建つ",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Immanuelle",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Kamigamo_Shrine-05.jpg",
+    },
+  },
   official: {
     label: "上賀茂神社 公式サイト（参拝の案内はこちら）",
     url: "https://www.kamigamojinja.jp/",
