@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 仁和寺。事実は仁和寺の公式サイト（仁和寺について・歴史・境内のご案内）で確認（2026-12-03）。画像はまだ。
+// 仁和寺。事実は仁和寺の公式サイト（仁和寺について・歴史・境内のご案内）で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const NINNAJI: KyotoSpot = {
   id: "ninnaji",
@@ -22,6 +22,20 @@ export const NINNAJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都市右京区（御室）"],
   ],
+  image: {
+    src: "/media/kyoto/ninnaji.jpg",
+    width: 1280,
+    height: 720,
+    alt: "石だたみの参道の先に建つ、横に長い金堂。正面に階段と縁側",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Basile Morin",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Ninna-ji%27s_Golden_Hall,_front_view_of_the_Shingon_Buddhist_temple,_Uky%C5%8D-ku,_Kyoto,_Japan.jpg",
+    },
+  },
   official: {
     label: "仁和寺 公式サイト（拝観の案内はこちら）",
     url: "https://ninnaji.jp/",

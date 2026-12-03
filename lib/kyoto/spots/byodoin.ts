@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 平等院。事実は平等院の公式サイト（古今平等院・建築）と、アート鑑賞の技法の作品ページ（阿弥陀如来坐像・雲中供養菩薩像）で確認（2026-12-03）。画像はまだ。
+// 平等院。事実は平等院の公式サイト（古今平等院・建築）と、アート鑑賞の技法の作品ページ（阿弥陀如来坐像・雲中供養菩薩像）で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const BYODOIN: KyotoSpot = {
   id: "byodoin",
@@ -16,6 +16,20 @@ export const BYODOIN: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都府宇治市"],
   ],
+  image: {
+    src: "/media/kyoto/byodoin.jpg",
+    width: 1280,
+    height: 852,
+    alt: "池の向こうに、左右に翼を広げたような形の鳳凰堂。水面に建物が映っている",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Byodoin_Phoenix_Hall_Uji_2009.jpg",
+    },
+  },
   official: {
     label: "平等院 公式サイト（拝観の案内はこちら）",
     url: "https://www.byodoin.or.jp/",
