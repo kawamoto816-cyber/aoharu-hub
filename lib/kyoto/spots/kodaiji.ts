@@ -20,6 +20,20 @@ export const KODAIJI: KyotoSpot = {
     ["庭", "開山堂を中心にした池の庭。小堀遠州の作と伝えられる"],
     ["場所", "京都市東山区"],
   ],
+  image: {
+    src: "/media/kyoto/kodaiji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "高台寺のお堂。瓦屋根と白い壁、花頭窓",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "lumoplank",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Kodai-ji,_Kyoto_-_Kodaiji7300.jpg",
+    },
+  },
   official: {
     label: "高台寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.kodaiji.com/",

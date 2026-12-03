@@ -20,6 +20,20 @@ export const EIKANDO: KyotoSpot = {
     ["紅葉", "約3000本。例年11月中旬〜下旬が見ごろ"],
     ["場所", "京都市左京区"],
   ],
+  image: {
+    src: "/media/kyoto/eikando.jpg",
+    width: 1280,
+    height: 853,
+    alt: "永観堂の池と、色づいたもみじ",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Martin Falbisoner",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Eikan-do_Zenrin-ji,_November_2016_-03.jpg",
+    },
+  },
   official: {
     label: "永観堂 公式サイト（拝観の案内はこちら）",
     url: "https://www.eikando.or.jp/",

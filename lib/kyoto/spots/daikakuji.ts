@@ -20,6 +20,20 @@ export const DAIKAKUJI: KyotoSpot = {
     ["大沢池", "名勝。まわりに桜や楓が約700本"],
     ["場所", "京都市右京区嵯峨"],
   ],
+  image: {
+    src: "/media/kyoto/daikakuji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "夜の大沢池。水面に紅葉と灯りが映る",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "ttshr1970",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Daikaku-ji,_Osawa-no-ike_(Pond)_-1_(November_2013)_-_panoramio.jpg",
+    },
+  },
   official: {
     label: "大覚寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.daikakuji.or.jp/",
