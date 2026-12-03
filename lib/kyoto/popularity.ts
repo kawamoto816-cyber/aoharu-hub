@@ -124,6 +124,7 @@ export const POPULARITY: PopularityRow[] = [
     article: "天龍寺",
     assets: { kokuho: 0, jubun: 0, tokumei: 1, meisho: 0 },
     views: 41_705,
+    spotId: "tenryuji",
   },
   {
     name: "宇治上神社",
@@ -145,6 +146,7 @@ export const POPULARITY: PopularityRow[] = [
     assets: { kokuho: 0, jubun: 2, tokumei: 1, meisho: 0 },
     views: 12_222,
     alias: { title: "苔寺", views: 163 },
+    spotId: "saihoji",
   },
 ].sort((a, b) => b.views - a.views);
 
