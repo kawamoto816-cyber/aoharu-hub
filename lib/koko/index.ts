@@ -29,6 +29,7 @@ import { SHIZUOKA_2025 } from "./shizuoka-2025";
 import { SHIZUOKA_2026 } from "./shizuoka-2026";
 import { TOKYO_2025 } from "./tokyo-2025";
 import { TOKYO_2026 } from "./tokyo-2026";
+import { WAKAYAMA_2025 } from "./wakayama-2025";
 import { WAKAYAMA_2026 } from "./wakayama-2026";
 
 // 公立高校入試の過去問チャレンジ (/learn/koko-nyushi)。データの形と画面は、2次試験の過去問チャレンジ (lib/niji) と同じものを使う。
@@ -49,6 +50,7 @@ export const KOKO: NijiExam[] = [
   ...MIE_2026,
   ...MIE_2025,
   ...WAKAYAMA_2026,
+  ...WAKAYAMA_2025,
   ...HIROSHIMA_2026,
   ...HIROSHIMA_2025,
   ...KAGOSHIMA_2026,
