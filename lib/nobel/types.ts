@@ -9,6 +9,24 @@ export const FIELD_LABEL: Record<NobelField, string> = {
   medicine: "生理学・医学賞",
 };
 
+export interface NobelImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+  credit: {
+    via: string;
+    author: string;
+    license: string;
+    licenseUrl?: string;
+    source: string;
+  };
+}
+
+/** 自作の図解（components/nobel/figures.tsx の名前） */
+export type NobelFigKey = "yukawa-question" | "yukawa-meson" | "yukawa-cosmic";
+
 export interface NobelLaureate {
   id: string;
   name: string;
@@ -30,9 +48,27 @@ export interface NobelLaureate {
   /** 基本データ（ラベル、値）。出典で確かめたものだけ */
   data: [string, string][];
   /** 発見を3段で：何がわからなかったか → どう考えたか → どう確かめられたか */
-  steps: { title: string; body: string }[];
+  steps: { title: string; body: string; fig?: NobelFigKey }[];
   /** 語りたくなる話 */
-  stories: { title: string; body: string }[];
+  stories: { title: string; body: string; image?: NobelImage }[];
+  /** 本人の写真（PD/CC、クレジットつき） */
+  photo?: NobelImage;
+  /**
+   * 世の中へのひろがり（12/4 じゅんさん「経済効果も」）。
+   * 数字は公的機関・大学・企業が公表したものだけ。自分で金額を作らない。
+   * 金額の公表値がないときは moneyNote にそう書く。
+   */
+  impact?: {
+    lead: string;
+    items: {
+      label: string;
+      value: string;
+      note: string;
+      source: { label: string; url: string };
+    }[];
+    moneyNote: string;
+    image?: NobelImage;
+  };
   /** 学校の単元・関連ページ */
   related: { label: string; href: string }[];
   sources: { label: string; url: string }[];

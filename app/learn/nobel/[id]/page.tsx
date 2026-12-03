@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -11,7 +12,8 @@ import {
   prizeWeight,
   yenLabel,
 } from "@/lib/nobel/money";
-import { FIELD_LABEL } from "@/lib/nobel/types";
+import { NobelFig } from "@/components/nobel/figures";
+import { FIELD_LABEL, type NobelImage } from "@/lib/nobel/types";
 
 // /learn/nobel/[id]: ノーベル賞の受賞者1人のページ（試作のあいだは検索にのせない）。
 
@@ -31,6 +33,51 @@ export async function generateMetadata({
     description: l.hitokoto,
     robots: { index: false, follow: false },
   };
+}
+
+function Photo({ im, sizes }: { im: NobelImage; sizes: string }) {
+  const c = im.credit;
+  return (
+    <figure className="m-0 overflow-hidden rounded-[10px] border border-[#D9D6C8] bg-white">
+      <Image
+        src={im.src}
+        alt={im.alt}
+        width={im.width}
+        height={im.height}
+        sizes={sizes}
+        className="block h-auto w-full bg-[#F7F6F1]"
+      />
+      <figcaption className="px-2.5 pb-2 pt-1.5 text-[11px] leading-snug text-[#5A5D73]">
+        {im.caption ? (
+          <b className="mb-0.5 block text-[12.5px] text-[#15172B]">
+            {im.caption}
+          </b>
+        ) : null}
+        出典：
+        <a
+          href={c.source}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#5A5D73] underline"
+        >
+          {c.via}
+        </a>
+        ／{c.author}／
+        {c.licenseUrl ? (
+          <a
+            href={c.licenseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#5A5D73] underline"
+          >
+            {c.license}
+          </a>
+        ) : (
+          c.license
+        )}
+      </figcaption>
+    </figure>
+  );
 }
 
 const H2 =
@@ -77,9 +124,22 @@ export default async function Page({
             “{l.motivationEn}”（ノーベル財団の英文。訳はアオハル）
           </p>
         </div>
-        <p className="m-0 mt-4 max-w-[36em] border-l-4 border-[#1533B8] py-0.5 pl-3.5 text-[16px] font-bold leading-relaxed">
-          {l.hitokoto}
-        </p>
+        <div
+          className={
+            l.photo
+              ? "mt-4 grid items-start gap-4 sm:grid-cols-[180px_minmax(0,1fr)]"
+              : "mt-4"
+          }
+        >
+          {l.photo ? (
+            <div className="mx-auto w-[60%] max-w-[220px] sm:w-full">
+              <Photo im={l.photo} sizes="220px" />
+            </div>
+          ) : null}
+          <p className="m-0 max-w-[36em] border-l-4 border-[#1533B8] py-0.5 pl-3.5 text-[16px] font-bold leading-relaxed">
+            {l.hitokoto}
+          </p>
+        </div>
 
         {l.living ? (
           <p className="m-0 mt-3 text-[13px] text-[#5A5D73]">
@@ -98,6 +158,7 @@ export default async function Page({
                 {i + 1}. {s.title}
               </b>
               <span className="block">{s.body}</span>
+              {s.fig ? <NobelFig k={s.fig} /> : null}
             </li>
           ))}
         </ol>
@@ -108,6 +169,11 @@ export default async function Page({
             <section key={s.title}>
               <h3 className="m-0 text-[15.5px] font-black">{s.title}</h3>
               <p className="m-0 mt-1">{s.body}</p>
+              {s.image ? (
+                <div className="mt-2 max-w-[520px]">
+                  <Photo im={s.image} sizes="(max-width: 640px) 100vw, 520px" />
+                </div>
+              ) : null}
             </section>
           ))}
         </div>
@@ -156,6 +222,51 @@ export default async function Page({
             </ul>
           </>
         )}
+
+        {l.impact ? (
+          <>
+            <h2 className={H2}>世の中へのひろがり</h2>
+            <p className="m-0">{l.impact.lead}</p>
+            {l.impact.image ? (
+              <div className="mt-3 max-w-[560px]">
+                <Photo
+                  im={l.impact.image}
+                  sizes="(max-width: 640px) 100vw, 560px"
+                />
+              </div>
+            ) : null}
+            <div className="mt-3 grid gap-2.5">
+              {l.impact.items.map((x) => (
+                <div
+                  key={x.label}
+                  className="rounded-[12px] border border-[#D6DBF5] bg-[#F3F5FD] px-4 py-3"
+                >
+                  <p className="m-0 text-[12px] font-bold text-[#5A5D73]">
+                    {x.label}
+                  </p>
+                  <p className="m-0 text-[17px] font-black text-[#1533B8]">
+                    {x.value}
+                  </p>
+                  <p className="m-0 mt-0.5 text-[13.5px]">{x.note}</p>
+                  <p className="m-0 mt-1 text-[12px]">
+                    出典：
+                    <a
+                      href={x.source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#1533B8] underline"
+                    >
+                      {x.source.label}
+                    </a>
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]">
+              {l.impact.moneyNote}
+            </p>
+          </>
+        ) : null}
 
         <h2 className={H2}>学校の単元とつなげる</h2>
         <ul className="m-0 grid gap-1 pl-5">

@@ -1,6 +1,8 @@
 import type { NobelLaureate } from "../types";
 
 // 湯川秀樹（1949年 物理学賞）。事実は nobelprize.org・京都大学・大阪大学の公式ページで確かめた（2026-12-03）。
+// 12/4：ビジュアル解説（自作の図3点、写真3点）と「世の中へのひろがり」を追加。J-PARC の事実は KEK のパンフレットとリーフレットで確かめた。
+// 経済効果の金額は公表資料が見つからなかったので書かない（moneyNote）。写真は Wikimedia Commons（PD／CC BY-SA 4.0、クレジットつき）。
 
 export const YUKAWA: NobelLaureate = {
   id: "yukawa",
@@ -17,6 +19,19 @@ export const YUKAWA: NobelLaureate = {
   living: false,
   hitokoto:
     "原子核をまとめている力の正体を考え、まだだれも見たことのない粒子があるはずだと、理論の上から予言した人。日本人ではじめてノーベル賞を受けた。",
+  photo: {
+    src: "/media/nobel/yukawa.jpg",
+    width: 800,
+    height: 1120,
+    alt: "丸いめがねをかけた湯川秀樹の白黒の肖像写真",
+    caption: "湯川秀樹（1949年、ノーベル財団の写真）",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Nobel Foundation archive",
+      license: "パブリックドメイン",
+      source: "https://commons.wikimedia.org/wiki/File:Yukawa.jpg",
+    },
+  },
   data: [
     ["生まれ", "1907年1月23日、東京"],
     ["亡くなった日", "1981年9月8日、京都"],
@@ -37,20 +52,38 @@ export const YUKAWA: NobelLaureate = {
     {
       title: "何がわからなかったか",
       body: "原子の中心にある原子核は、陽子と中性子がぎゅっと集まってできている。プラスの電気をもつ陽子どうしは反発するのに、なぜ原子核はばらばらにならないのか。それを引き止めている強い力（核力）が何なのかは、わかっていなかった。",
+      fig: "yukawa-question",
     },
     {
       title: "どう考えたか",
       body: "湯川は、核力についての理論を組み立て、核力にかかわる新しい粒子があるはずだと考えた。その重さは電子の約200倍になると予言し、この粒子を「中間子（メソン）」とよんだ。",
+      fig: "yukawa-meson",
     },
     {
       title: "どう確かめられたか",
       body: "1937年、宇宙から降ってくる粒子（宇宙線）の観測で、そのくらいの重さの粒子の手がかりが見つかった。その後の研究で中間子には2種類あることがわかり、ノーベル委員会は授賞の演説で、湯川の考えの見事な裏づけだと述べた。",
+      fig: "yukawa-cosmic",
     },
   ],
   stories: [
     {
       title: "日本人ではじめてのノーベル賞",
       body: "1949年、日本人として初めてノーベル賞を受けた。京都大学は、湯川からはじまって、ゆかりの受賞者が13人になったと紹介している（2025年の時点）。",
+      image: {
+        src: "/media/nobel/yukawa-blackboard.jpg",
+        width: 800,
+        height: 602,
+        alt: "黒板の前に立ち、チョークで書いた式を指さす湯川秀樹。黒板には英語で「wave equation for mesons」と書かれている",
+        caption:
+          "1949年、コロンビア大学の黒板の前で。黒板の字は「中間子の波動方程式」",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "撮影者不明",
+          license: "パブリックドメイン",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Hideki_Yukawa_1949c.jpg",
+        },
+      },
     },
     {
       title: "発表は1934年、論文の掲載は1935年",
@@ -65,6 +98,46 @@ export const YUKAWA: NobelLaureate = {
       body: "授賞の演説は、湯川の考えが原子核や宇宙線の研究を大きく進めたとほめる一方で、核力を数の上でぴったり説明するところまでは、まだ届いていないとも述べていた。ノーベル賞は「完成」ではなく「道を開いた」ことにも贈られる。",
     },
   ],
+  impact: {
+    lead: "中間子論は、すぐに商品になる発明ではなく、物質のしくみを知るための理論です。いまは、中間子そのものを大量に作って調べる研究施設が動いています。",
+    items: [
+      {
+        label: "中間子を作る施設",
+        value: "J-PARC ハドロン実験施設（茨城県東海村）",
+        note: "加速した陽子のビームを金の標的にあて、π中間子やK中間子などのビームを作って実験している。施設のパンフレットは、核子を結びつける引力をπ中間子のやりとりで説明したのが湯川だと紹介している。",
+        source: {
+          label: "KEK「ハドロン実験施設」パンフレット",
+          url: "https://www2.kek.jp/proffice/Pamphlets/IPNS/HD_brochure.pdf",
+        },
+      },
+      {
+        label: "使った人の数",
+        value: "のべ21万人日（J-PARC 全体）",
+        note: "J-PARC は日本原子力研究開発機構と高エネルギー加速器研究機構の共同の施設。利用者の約半数は海外から。ハドロン実験施設だけの数ではない。",
+        source: {
+          label: "J-PARC リーフレット（2023年改訂）",
+          url: "https://www2.kek.jp/proffice/Pamphlets/J-PARC/J-PARCleaflet_20230810.pdf",
+        },
+      },
+    ],
+    moneyNote:
+      "中間子論の経済効果を金額で示した公的な資料は、今回さがした範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されている数字だけをのせています。",
+    image: {
+      src: "/media/nobel/yukawa-jparc.jpg",
+      width: 1280,
+      height: 960,
+      alt: "大きな建物の中に、色のついたコンクリートのブロックが山のように積まれた実験ホール",
+      caption: "J-PARC ハドロン実験施設のホール（2016年の施設公開）",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Kestrel",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:J-PARC_Hadron_Experimental_Facility_1.jpg",
+      },
+    },
+  },
   related: [
     { label: "中学理科（原子・イオン）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子核）", href: "/learn/ko-rika" },
@@ -95,6 +168,14 @@ export const YUKAWA: NobelLaureate = {
       label: "大阪大学 大学院理学研究科・理学部 湯川記念室「PHOTO GALLERY」",
       url: "https://www-yukawa.phys.sci.osaka-u.ac.jp/?p=91",
     },
+    {
+      label: "KEK「ハドロン実験施設」パンフレット（2019年）",
+      url: "https://www2.kek.jp/proffice/Pamphlets/IPNS/HD_brochure.pdf",
+    },
+    {
+      label: "J-PARC リーフレット（2023年改訂）",
+      url: "https://www2.kek.jp/proffice/Pamphlets/J-PARC/J-PARCleaflet_20230810.pdf",
+    },
   ],
-  checkedAt: "2026-12-03",
+  checkedAt: "2026-12-04",
 };
