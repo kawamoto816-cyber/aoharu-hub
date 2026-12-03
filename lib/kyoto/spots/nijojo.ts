@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 二条城（元離宮二条城）。事実は二条城の公式サイト（概要・年表。京都市元離宮二条城事務所）で確認（2026-12-03）。画像はまだ。
+// 二条城（元離宮二条城）。事実は二条城の公式サイト（概要・年表。京都市元離宮二条城事務所）で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const NIJOJO: KyotoSpot = {
   id: "nijojo",
@@ -21,6 +21,20 @@ export const NIJOJO: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["広さ", "約27万5000平方メートル（東西約600m・南北約400m）"],
   ],
+  image: {
+    src: "/media/kyoto/nijojo.jpg",
+    width: 1280,
+    height: 808,
+    alt: "松の木の向こうに、大きな屋根の二の丸御殿。手前に白い砂利の道",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Martin Falbisoner",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Ninomaru_Palace,_November_2016.jpg",
+    },
+  },
   official: {
     label: "元離宮二条城 公式サイト（入城の案内はこちら）",
     url: "https://nijo-jocastle.city.kyoto.lg.jp/",

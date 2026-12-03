@@ -1,6 +1,6 @@
 import type { KyotoSpot } from "../types";
 
-// 醍醐寺。事実は醍醐寺の公式サイト（醍醐寺略縁起・寺宝と文化財・上醍醐・醍醐の花見の特集）で確認（2026-12-03）。画像はまだ。
+// 醍醐寺。事実は醍醐寺の公式サイト（醍醐寺略縁起・寺宝と文化財・上醍醐・醍醐の花見の特集）で確認（2026-12-03）。画像は Wikimedia Commons（作者・ライセンスは image.credit）。
 
 export const DAIGOJI: KyotoSpot = {
   id: "daigoji",
@@ -20,6 +20,20 @@ export const DAIGOJI: KyotoSpot = {
     ["世界遺産", "古都京都の文化財（1994年登録）"],
     ["場所", "京都市伏見区"],
   ],
+  image: {
+    src: "/media/kyoto/daigoji.jpg",
+    width: 1280,
+    height: 956,
+    alt: "緑の木々のあいだに立つ、五重塔の上の部分と相輪",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Zairon",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Kyoto_Daigo-ji_Pagode_08.jpg",
+    },
+  },
   official: {
     label: "醍醐寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.daigoji.or.jp/",
