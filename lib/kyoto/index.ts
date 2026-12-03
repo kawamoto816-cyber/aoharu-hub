@@ -10,6 +10,7 @@ import { FUSHIMIINARI } from "./spots/fushimiinari";
 import { GINKAKUJI } from "./spots/ginkakuji";
 import { HEIANJINGU } from "./spots/heianjingu";
 import { HIGASHIHONGANJI } from "./spots/higashihonganji";
+import { HONNOJI } from "./spots/honnoji";
 import { IMAMIYA } from "./spots/imamiya";
 import { IWASHIMIZU } from "./spots/iwashimizu";
 import { JONANGU } from "./spots/jonangu";
@@ -93,6 +94,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   MIBUDERA,
   IMAMIYA,
   SHINNYODO,
+  HONNOJI,
 ];
 
 export function kyotoSpotHref(id: string): string {
