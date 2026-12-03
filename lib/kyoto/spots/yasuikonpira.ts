@@ -18,6 +18,20 @@ export const YASUIKONPIRA: KyotoSpot = {
     ["信仰", "断ち物祈願"],
     ["場所", "京都市東山区"],
   ],
+  image: {
+    src: "/media/kyoto/yasuikonpira.jpg",
+    width: 1280,
+    height: 960,
+    alt: "安井金比羅宮の参道。ちょうちんの並ぶ門",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Yanajin33",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Yasui_Kompira-gû_-_Sacred_lantern_%22Goshint%C3%B4%22.jpg",
+    },
+  },
   official: {
     label: "安井金比羅宮 公式サイト（参拝の案内はこちら）",
     url: "http://www.yasui-konpiragu.or.jp/",

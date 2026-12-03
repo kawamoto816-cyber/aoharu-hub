@@ -19,6 +19,20 @@ export const HONENIN: KyotoSpot = {
     ["名物", "白砂壇と、中庭の椿"],
     ["場所", "京都市左京区鹿ケ谷"],
   ],
+  image: {
+    src: "/media/kyoto/honenin.jpg",
+    width: 1280,
+    height: 720,
+    alt: "法然院の茅葺きの山門と石段",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "lamblukas",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Gate,_Hōnen-in_temple,_Kyoto_-_Dec_10,_2023.jpg",
+    },
+  },
   official: {
     label: "法然院 公式サイト（拝観の案内はこちら）",
     url: "http://www.honen-in.jp/",

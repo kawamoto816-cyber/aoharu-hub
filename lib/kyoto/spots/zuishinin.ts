@@ -19,6 +19,20 @@ export const ZUISHININ: KyotoSpot = {
     ["梅", "小野梅園に約200本"],
     ["場所", "京都市山科区小野"],
   ],
+  image: {
+    src: "/media/kyoto/zuishinin.jpg",
+    width: 1280,
+    height: 852,
+    alt: "隨心院の庭と、縁側のある建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Zuishinin_Kyoto03s3s4592.jpg",
+    },
+  },
   official: {
     label: "隨心院 公式サイト（拝観の案内はこちら）",
     url: "https://www.zuishinin.or.jp/",
