@@ -20,6 +20,20 @@ export const HORINJI: KyotoSpot = {
     ["建物", "1864年の禁門の変で焼け、明治以降に再建"],
     ["場所", "京都市西京区嵐山"],
   ],
+  image: {
+    src: "/media/kyoto/horinji.jpg",
+    width: 1280,
+    height: 961,
+    alt: "法輪寺の手水舎と、その先の石段",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Horinji_(Nishikyo-ku,_Kyoto)_Chōzuya_hdsr_S5_02.jpg",
+    },
+  },
   official: {
     label: "法輪寺の紹介（観光庁 多言語解説文）",
     url: "https://www.mlit.go.jp/tagengo-db/R2-01458.html",

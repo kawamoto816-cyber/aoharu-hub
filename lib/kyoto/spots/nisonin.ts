@@ -23,6 +23,19 @@ export const NISONIN: KyotoSpot = {
     ["参道", "「紅葉の馬場」。春は桜、秋は紅葉"],
     ["場所", "京都市右京区嵯峨"],
   ],
+  image: {
+    src: "/media/kyoto/nisonin.jpg",
+    width: 1280,
+    height: 853,
+    alt: "二尊院の大きな屋根のお堂と、手前の松の庭",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source: "https://commons.wikimedia.org/wiki/File:Nisonin03s3200.jpg",
+    },
+  },
   official: {
     label: "二尊院 公式サイト（拝観の案内はこちら）",
     url: "https://nisonin.jp/",

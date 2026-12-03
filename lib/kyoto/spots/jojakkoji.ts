@@ -20,6 +20,20 @@ export const JOJAKKOJI: KyotoSpot = {
     ["多宝塔", "高さ約12m。1620年の建立で、重要文化財とされる"],
     ["場所", "京都市右京区嵯峨小倉山"],
   ],
+  image: {
+    src: "/media/kyoto/jojakkoji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "常寂光寺の多宝塔と、松の木ごしに見える嵯峨野",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Daderot",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Jojakkoji_-_Kyoto_-_DSC06175.JPG",
+    },
+  },
   official: {
     label: "常寂光寺 公式サイト（拝観の案内はこちら）",
     url: "https://jojakko-ji.or.jp/about/",
