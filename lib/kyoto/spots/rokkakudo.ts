@@ -21,6 +21,20 @@ export const ROKKAKUDO: KyotoSpot = {
     ["池坊", "いけばなの発祥の地とされる。住職は代々池坊家"],
     ["場所", "京都市中京区（六角通）"],
   ],
+  image: {
+    src: "/media/kyoto/rokkakudo.jpg",
+    width: 1280,
+    height: 853,
+    alt: "六角堂の境内の道しるべと、とまっている鳩",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Sarah Stierch",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Pigeons_at_Rokkaku-dō_temple_in_Kyoto,_Japan_-_Stierch_-_A.jpg",
+    },
+  },
   official: {
     label: "六角堂の紹介（JR西日本「Blue Signal」）",
     url: "https://www.westjr.co.jp/company/info/issue/bsignal/13_vol_146/issue/01.html",

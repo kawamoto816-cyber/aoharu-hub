@@ -20,6 +20,20 @@ export const YOSHIDA: KyotoSpot = {
     ["境内の社", "菓祖神社（菓子の神）、山蔭社"],
     ["場所", "京都市左京区吉田神楽岡町"],
   ],
+  image: {
+    src: "/media/kyoto/yoshida.jpg",
+    width: 1280,
+    height: 851,
+    alt: "吉田神社の境内の朱色の鳥居",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Saigen Jiro",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Yoshida-jinja_(Kyoto),_keidaitorii.jpg",
+    },
+  },
   official: {
     label: "吉田神社の節分（nippon.com）",
     url: "https://www.nippon.com/ja/guide-to-japan/gu900080/",

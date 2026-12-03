@@ -23,6 +23,20 @@ export const UMENOMIYA: KyotoSpot = {
     ["梅産祭", "3月第1日曜。梅で造った梅ジュースがふるまわれる"],
     ["場所", "京都市右京区梅津"],
   ],
+  image: {
+    src: "/media/kyoto/umenomiya.jpg",
+    width: 1280,
+    height: 851,
+    alt: "梅宮大社の境内に立つ社殿",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Saigen Jiro",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Umenomiya-taisha_shaden.JPG",
+    },
+  },
   official: {
     label: "梅宮大社の紹介（nippon.com「京都に春を告げる梅の名所巡り」）",
     url: "https://www.nippon.com/ja/guide-to-japan/gu900084/",
