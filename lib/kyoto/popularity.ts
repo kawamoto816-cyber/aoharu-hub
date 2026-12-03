@@ -61,6 +61,7 @@ export const POPULARITY: PopularityRow[] = [
     article: "平等院",
     assets: { kokuho: 4, jubun: 1, tokumei: 0, meisho: 1 },
     views: 96_523,
+    spotId: "byodoin",
   },
   {
     name: "東寺（教王護国寺）",
@@ -88,6 +89,7 @@ export const POPULARITY: PopularityRow[] = [
     article: "仁和寺",
     assets: { kokuho: 1, jubun: 14, tokumei: 0, meisho: 0 },
     views: 56_083,
+    spotId: "ninnaji",
   },
   {
     name: "醍醐寺",
