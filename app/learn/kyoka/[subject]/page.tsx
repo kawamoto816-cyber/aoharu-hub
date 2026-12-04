@@ -5,6 +5,7 @@ import { LearnShell } from "@/components/learn/LearnShell";
 import { KYOKA, LEVEL_NAME, findKyoka, type Level } from "@/lib/learn/kyoka";
 import { bookOf } from "@/lib/lecture/book";
 import { BookToc } from "@/components/lecture/BookToc";
+import { NUMARU_HOME, numaruCourses } from "@/lib/numaru";
 
 // /learn/kyoka/<教科>: 教科ごとの入口。小・中・高それぞれ、まず「教科書（図解）」の目次 (図解レクチャーを章の順に読み進める)、
 // その下に ①覚える・②鍛える の教材を並べる。
@@ -96,6 +97,28 @@ export default async function KyokaPage({ params }: { params: Promise<{ subject:
           </div>
         </section>
       ))}
+      {(() => {
+        // 沼るシリーズのうち、この教科につながるコース（理科→ノーベル賞、社会→京都観光の技法）
+        const list = numaruCourses().filter((c) => c.kyoka === k.key);
+        if (list.length === 0) return null;
+        return (
+          <section aria-labelledby="numaru-heading" className="mt-10">
+            <h2 id="numaru-heading" className="m-0 text-[19px] font-black">
+              もっと深く：<Link href={NUMARU_HOME}>沼るシリーズ</Link>
+            </h2>
+            <ul className="m-0 mt-3 grid list-none gap-3 p-0 md:grid-cols-2">
+              {list.map((c) => (
+                <li key={c.key}>
+                  <Link href={c.href} className="flex flex-col gap-1 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-3 text-[#15172B] no-underline shadow-[3px_3px_0_#B42318]">
+                    <span className="text-[15px] font-black">{c.title} →</span>
+                    <span className="text-[12.5px] leading-[1.7] text-[#3A3D55]">{c.desc}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })()}
     </LearnShell>
   );
 }

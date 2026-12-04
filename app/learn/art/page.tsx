@@ -150,6 +150,7 @@ export default function ArtHome() {
     <LearnShell
       crumbs={[
         { href: "/learn", label: "まなぶ" },
+        { href: "/learn/numaru", label: "沼るシリーズ" },
         { label: "アート鑑賞の技法" },
       ]}
     >

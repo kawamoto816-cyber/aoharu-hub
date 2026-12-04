@@ -37,6 +37,7 @@ export default function Page() {
       narrow
       crumbs={[
         { href: "/learn", label: "まなぶ" },
+        { href: "/learn/numaru", label: "沼るシリーズ" },
         { label: "ノーベル賞（理科）" },
       ]}
     >

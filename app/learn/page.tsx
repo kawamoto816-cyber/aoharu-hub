@@ -13,7 +13,7 @@ import { LEVELS } from "@/lib/school";
 import { NoteLink } from "@/components/drill/NoteLink";
 import { ZukanLink } from "@/components/zukan/Zukan";
 import { ZUKAN_HREF } from "@/lib/zukan/words";
-import { ART_HOME, ART_WORKS } from "@/lib/art";
+import { NUMARU_HOME, numaruCourses } from "@/lib/numaru";
 import { LECTURES, getLecture, lectureHref, lectureUnitInfo } from "@/lib/lecture";
 import type { Lecture, Recitation } from "@/lib/lecture/types";
 
@@ -305,16 +305,37 @@ export default function LearnHub() {
           </Link>
         </section>
 
-        {/* 6.5 アート鑑賞の技法 */}
-        <section aria-labelledby="art-heading" className="mt-6">
-          <Link href={ART_HOME} className="flex flex-col gap-2 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-[18px] text-[#15172B] no-underline shadow-[4px_4px_0_#B42318]">
-            <span className="text-[12px] font-black tracking-[0.1em] text-[#B42318]">美術・大人の教養にも</span>
-            <span id="art-heading" className="flex items-center justify-between gap-2 text-[19px] font-black leading-[1.4]">
-              アート鑑賞の技法
-              <Arrow className="shrink-0" />
-            </span>
-            <span className="text-[13px] leading-[1.75] text-[#3A3D55]">国宝や世界の名作{ART_WORKS.length}点を、構図・光・素材などの「見方の型」で読む。見どころと語りたくなる話を、出典つきで。</span>
-          </Link>
+        {/* 6.5 沼るシリーズ（アート鑑賞の技法・京都観光の技法・ノーベル賞。一覧は lib/numaru.ts） */}
+        <section aria-labelledby="numaru-heading" className="mt-6 rounded-[20px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 shadow-[4px_4px_0_#B42318] sm:p-5">
+          <p className="m-0 text-[12px] font-black tracking-[0.1em] text-[#B42318]">大人の教養にも</p>
+          <h2 id="numaru-heading" className="m-0 mt-1 flex items-center justify-between gap-2 text-[21px] font-black leading-[1.4]">
+            <Link href={NUMARU_HOME} className="text-[#15172B] no-underline">
+              沼るシリーズ
+            </Link>
+          </h2>
+          <p className="m-0 mt-1 text-[13px] leading-[1.75] text-[#3A3D55]">学校の単元は「わかる・できる」。沼るシリーズは「面白い・語れる」。ひとつのテーマを、見方の型で深く読む。</p>
+          <ul className="m-0 mt-3 grid list-none gap-3 p-0 sm:grid-cols-3">
+            {numaruCourses().map((c) => (
+              <li key={c.key}>
+                <Link href={c.href} className="flex h-full flex-col gap-1.5 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3.5 text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]">
+                  <span className="text-[11.5px] font-black text-[#B42318]">
+                    {c.tag}
+                    {c.draft ? "・試作" : ""}
+                  </span>
+                  <span className="flex items-center justify-between gap-2 text-[16px] font-black leading-[1.4]">
+                    {c.title}
+                    <Arrow className="shrink-0" />
+                  </span>
+                  <span className="text-[12.5px] leading-[1.7] text-[#3A3D55]">{c.desc}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="m-0 mt-3 text-right text-[13px]">
+            <Link href={NUMARU_HOME} className="font-bold text-[#1533B8] underline underline-offset-2">
+              沼るシリーズの入口へ
+            </Link>
+          </p>
         </section>
 
         {/* 7. あたらしいがっこう */}

@@ -22,7 +22,7 @@ import { KYOTO_SHINISE, kyotoShiniseHref } from "@/lib/kyoto/shinise";
 import { KYOTO_KATA } from "@/lib/kyoto/types";
 
 // /learn/kyoto: 京都観光の技法（キーコンセプト「教養としての京都」。2026-12-02 じゅんさんの決定）。
-// いまは試作（トップ・建物の型・清水寺・下鴨神社）。じゅんさんの OK まで検索にのせない（noindex）、ほかのページからもリンクしない。
+// いまは試作（トップ・建物の型・清水寺・下鴨神社）。じゅんさんの OK まで検索にのせない（noindex）。2026-12-04 から /learn のトップと沼るシリーズの入口からリンクする。
 
 export const metadata: Metadata = {
   title: "京都観光の技法｜教養としての京都｜アオハルラーン",
@@ -36,6 +36,7 @@ export default function Page() {
     <LearnShell
       crumbs={[
         { href: "/learn", label: "まなぶ" },
+        { href: "/learn/numaru", label: "沼るシリーズ" },
         { label: "京都観光の技法" },
       ]}
     >
