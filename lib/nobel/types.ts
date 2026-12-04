@@ -117,7 +117,10 @@ export type NobelFigKey =
   | "bohr-lines"
   | "pavlov-question"
   | "pavlov-nerve"
-  | "pavlov-foods";
+  | "pavlov-foods"
+  | "rutherford-rays"
+  | "rutherford-change"
+  | "rutherford-chain";
 
 export interface NobelLaureate {
   id: string;

@@ -6180,6 +6180,196 @@ function PavlovFoods() {
   );
 }
 
+function RutherfordRays() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        ウランから出る線には、性質のちがうアルファ線とベータ線の2種類がある、という図
+      </title>
+      <rect
+        x="20"
+        y="64"
+        width="54"
+        height="40"
+        rx="6"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="47"
+        y="89"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        ウラン
+      </text>
+      <Arrow x1={80} y1={76} x2={190} y2={50} />
+      <Arrow x1={80} y1={92} x2={190} y2={118} />
+      <circle
+        cx="200"
+        cy="48"
+        r="7"
+        fill={RED}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="214" y="44" fontSize="12" fontWeight="900" fill={RED}>
+        アルファ線
+      </text>
+      <circle
+        cx="200"
+        cy="120"
+        r="4"
+        fill={BLUE}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text x="214" y="124" fontSize="12" fontWeight="900" fill={BLUE}>
+        ベータ線
+      </text>
+      <text x="180" y="160" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        性質のちがう2種類の線がある（1890年代の終わり）
+      </text>
+    </svg>
+  );
+}
+
+function RutherfordChange() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        放射性の元素は、線を出しながらこわれて、別の元素に変わっていく、という図
+      </title>
+      <circle
+        cx="70"
+        cy="70"
+        r="34"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="70"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        元素A
+      </text>
+      <text x="70" y="82" textAnchor="middle" fontSize="9.5" {...T}>
+        （放射性）
+      </text>
+      <Arrow x1={110} y1={70} x2={236} y2={70} />
+      <text
+        x="173"
+        y="58"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        こわれる
+      </text>
+      <Arrow x1={170} y1={76} x2={196} y2={116} />
+      <text x="214" y="128" fontSize="10.5" fill={RED}>
+        線が出る
+      </text>
+      <circle
+        cx="282"
+        cy="70"
+        r="34"
+        fill="#CDEBD6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="282"
+        y="74"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        元素B
+      </text>
+      <text x="180" y="144" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        ラザフォードとソディの「崩壊説」（1902年）
+      </text>
+    </svg>
+  );
+}
+
+function RutherfordChain() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        ラジウムは、少なくとも7つの段階をへて、つぎつぎと別の物質に変わっていく、という図
+      </title>
+      <text
+        x="180"
+        y="18"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        ラジウムは、少なくとも7つの段階をへて変わっていく
+      </text>
+      <rect
+        x="10"
+        y="40"
+        width="54"
+        height="32"
+        rx="6"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="37"
+        y="61"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        ラジウム
+      </text>
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+        <g key={i}>
+          <line
+            x1={66 + i * 40}
+            y1={56}
+            x2={82 + i * 40}
+            y2={56}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <circle
+            cx={92 + i * 40}
+            cy={56}
+            r="10"
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text x={92 + i * 40} y={60} textAnchor="middle" fontSize="10" {...T}>
+            {i + 1}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="98" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        それぞれの段階に、決まった「平均の寿命」がある
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -6264,6 +6454,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "pavlov-question": PavlovQuestion,
   "pavlov-nerve": PavlovNerve,
   "pavlov-foods": PavlovFoods,
+  "rutherford-rays": RutherfordRays,
+  "rutherford-change": RutherfordChange,
+  "rutherford-chain": RutherfordChain,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
