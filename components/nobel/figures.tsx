@@ -6370,6 +6370,319 @@ function RutherfordChain() {
   );
 }
 
+function MorganFly() {
+  const rows: [string, string][] = [
+    ["新しい世代", "およそ12日ごと"],
+    ["1年で", "30世代ほど"],
+    ["メスが産む卵", "およそ1000こ"],
+    ["染色体の数", "4つ"],
+  ];
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        ショウジョウバエは世代が短く、たくさん卵を産み、染色体が少ないので、遺伝の研究に向いている、という図
+      </title>
+      <g transform="translate(62 84)">
+        <ellipse
+          cx="-22"
+          cy="-14"
+          rx="22"
+          ry="10"
+          fill="#DDE3F7"
+          stroke={INK}
+          strokeWidth="1.2"
+          transform="rotate(-25 -22 -14)"
+        />
+        <ellipse
+          cx="22"
+          cy="-14"
+          rx="22"
+          ry="10"
+          fill="#DDE3F7"
+          stroke={INK}
+          strokeWidth="1.2"
+          transform="rotate(25 22 -14)"
+        />
+        <ellipse
+          cx="0"
+          cy="8"
+          rx="11"
+          ry="24"
+          fill={YEL}
+          stroke={INK}
+          strokeWidth="1.5"
+        />
+        <circle
+          cx="0"
+          cy="-22"
+          r="10"
+          fill={YEL}
+          stroke={INK}
+          strokeWidth="1.5"
+        />
+        <circle cx="-6" cy="-25" r="4" fill={RED} />
+        <circle cx="6" cy="-25" r="4" fill={RED} />
+      </g>
+      <text
+        x="62"
+        y="146"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ショウジョウバエ
+      </text>
+      {rows.map(([k, v], i) => (
+        <g key={k} transform={`translate(132 ${22 + i * 36})`}>
+          <rect
+            width="214"
+            height="28"
+            rx="6"
+            fill="#FFFFFF"
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="10" y="18" fontSize="10.5" {...T}>
+            {k}
+          </text>
+          <text
+            x="204"
+            y="18"
+            textAnchor="end"
+            fontSize="12"
+            fontWeight="900"
+            fill={BLUE}
+          >
+            {v}
+          </text>
+        </g>
+      ))}
+      <text x="239" y="170" textAnchor="middle" fontSize="9.5" fill="#5A5D73">
+        数は授賞式のスピーチ（1933年）による
+      </text>
+    </svg>
+  );
+}
+
+function MorganWhite() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        白い目のハエが見つかり、白い目の遺伝子は、性を決める染色体といっしょに伝わることがわかった、という図
+      </title>
+      <g transform="translate(60 70)">
+        <circle
+          cx="0"
+          cy="0"
+          r="24"
+          fill={YEL}
+          stroke={INK}
+          strokeWidth="1.5"
+        />
+        <circle
+          cx="-10"
+          cy="-4"
+          r="8"
+          fill={RED}
+          stroke={INK}
+          strokeWidth="1"
+        />
+        <circle cx="10" cy="-4" r="8" fill={RED} stroke={INK} strokeWidth="1" />
+      </g>
+      <text
+        x="60"
+        y="114"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ふつうは赤い目
+      </text>
+      <g transform="translate(150 70)">
+        <circle
+          cx="0"
+          cy="0"
+          r="24"
+          fill={YEL}
+          stroke={INK}
+          strokeWidth="1.5"
+        />
+        <circle
+          cx="-10"
+          cy="-4"
+          r="8"
+          fill="#FFFFFF"
+          stroke={INK}
+          strokeWidth="1.2"
+        />
+        <circle
+          cx="10"
+          cy="-4"
+          r="8"
+          fill="#FFFFFF"
+          stroke={INK}
+          strokeWidth="1.2"
+        />
+      </g>
+      <text
+        x="150"
+        y="114"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        白い目（変異）
+      </text>
+      <Arrow x1={184} y1={70} x2={226} y2={70} />
+      <rect
+        x="234"
+        y="34"
+        width="116"
+        height="72"
+        rx="8"
+        fill="#FFFFFF"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <rect x="250" y="48" width="84" height="14" rx="7" fill={BLUE} />
+      <circle
+        cx="300"
+        cy="55"
+        r="5"
+        fill="#FFFFFF"
+        stroke={INK}
+        strokeWidth="1"
+      />
+      <text
+        x="292"
+        y="80"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        性を決める染色体に
+      </text>
+      <text
+        x="292"
+        y="96"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        のっている
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        オスとメスで、白い目の伝わり方がちがう（伴性遺伝）
+      </text>
+    </svg>
+  );
+}
+
+function MorganMap() {
+  const genes = [30, 70, 120, 150, 210, 250];
+  const cols = [RED, YEL, BLUE, GREEN, RED, YEL];
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        遺伝子は染色体の上に首かざりの玉のように一列にならび、染色体どうしが一部を交換する（乗換え）ので、ならび順と距離の地図が作れる、という図
+      </title>
+      <text x="16" y="22" fontSize="11" fontWeight="900" {...T}>
+        遺伝子は、染色体の上に一列にならぶ
+      </text>
+      <rect
+        x="30"
+        y="36"
+        width="270"
+        height="16"
+        rx="8"
+        fill="#DDE3F7"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      {genes.map((g, i) => (
+        <circle
+          key={g}
+          cx={30 + g}
+          cy="44"
+          r="7"
+          fill={cols[i]}
+          stroke={INK}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="16" y="84" fontSize="11" fontWeight="900" {...T}>
+        乗換え：2本の染色体が、一部を入れかえる
+      </text>
+      <rect
+        x="30"
+        y="96"
+        width="140"
+        height="14"
+        rx="7"
+        fill="#DDE3F7"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <rect
+        x="170"
+        y="96"
+        width="130"
+        height="14"
+        rx="7"
+        fill="#F9D9CF"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <rect
+        x="30"
+        y="122"
+        width="140"
+        height="14"
+        rx="7"
+        fill="#F9D9CF"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <rect
+        x="170"
+        y="122"
+        width="130"
+        height="14"
+        rx="7"
+        fill="#DDE3F7"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <line
+        x1="170"
+        y1="90"
+        x2="170"
+        y2="142"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <text x="310" y="108" fontSize="9.5" {...T}>
+        1本目
+      </text>
+      <text x="310" y="134" fontSize="9.5" {...T}>
+        2本目
+      </text>
+      <text x="180" y="168" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        入れかわる割合から、遺伝子のならび順の「地図」を作った
+      </text>
+      <text x="180" y="184" textAnchor="middle" fontSize="9.5" fill="#5A5D73">
+        地図は、かけ合わせの結果を数えて計算で求めた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -6457,6 +6770,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "rutherford-rays": RutherfordRays,
   "rutherford-change": RutherfordChange,
   "rutherford-chain": RutherfordChain,
+  "morgan-fly": MorganFly,
+  "morgan-white": MorganWhite,
+  "morgan-map": MorganMap,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

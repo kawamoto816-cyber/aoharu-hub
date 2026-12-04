@@ -120,7 +120,10 @@ export type NobelFigKey =
   | "pavlov-foods"
   | "rutherford-rays"
   | "rutherford-change"
-  | "rutherford-chain";
+  | "rutherford-chain"
+  | "morgan-fly"
+  | "morgan-white"
+  | "morgan-map";
 
 export interface NobelLaureate {
   id: string;
