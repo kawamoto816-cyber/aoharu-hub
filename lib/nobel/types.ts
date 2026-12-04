@@ -60,7 +60,10 @@ export type NobelFigKey =
   | "maskawa-check"
   | "noyori-mirror"
   | "noyori-catalyst"
-  | "noyori-share";
+  | "noyori-share"
+  | "yamanaka-clock"
+  | "yamanaka-four"
+  | "yamanaka-use";
 
 export interface NobelLaureate {
   id: string;

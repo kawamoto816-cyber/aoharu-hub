@@ -2335,6 +2335,134 @@ function NoyoriShare() {
   );
 }
 
+function YamanakaClock() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        受精卵の細胞は、成長とともにいろいろな細胞に分かれていく。いちど分かれた細胞は、もとにはもどらないと考えられていた、という図
+      </title>
+      <Ball x={40} y={64} r={20} c={YEL} />
+      <text x="40" y="104" textAnchor="middle" fontSize="11" {...T}>
+        受精卵
+      </text>
+      <Arrow x1={66} y1={56} x2={196} y2={30} />
+      <Arrow x1={66} y1={64} x2={196} y2={64} />
+      <Arrow x1={66} y1={72} x2={196} y2={98} />
+      <Box x={200} y={12} w={96} h={30} lines={["皮ふの細胞"]} fs={11.5} />
+      <Box x={200} y={49} w={96} h={30} lines={["神経の細胞"]} fs={11.5} />
+      <Box x={200} y={86} w={96} h={30} lines={["筋肉の細胞"]} fs={11.5} />
+      <path
+        d="M300 126 Q180 150 60 126"
+        fill="none"
+        stroke={RED}
+        strokeWidth="1.8"
+        strokeDasharray="5 5"
+      />
+      <polygon points="60,126 70,122 68,132" fill={RED} />
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        もどれない？
+      </text>
+    </svg>
+  );
+}
+
+function YamanakaFour() {
+  return (
+    <svg viewBox="0 0 360 140" role="img" className="block h-auto w-full">
+      <title>
+        マウスの皮ふの細胞に4つの遺伝子を入れると、いろいろな細胞になれる
+        iPS細胞ができた、という図
+      </title>
+      <Box
+        x={8}
+        y={34}
+        w={92}
+        h={52}
+        lines={["皮ふの細胞", "（マウス）"]}
+        fs={11.5}
+      />
+      <text
+        x="118"
+        y="66"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        {...T}
+      >
+        ＋
+      </text>
+      {[0, 1, 2, 3].map((i) => (
+        <Ball
+          key={i}
+          x={146 + (i % 2) * 28}
+          y={46 + Math.floor(i / 2) * 28}
+          r={11}
+          c={[RED, BLUE, GREEN, YEL][i]}
+        />
+      ))}
+      <text x="160" y="104" textAnchor="middle" fontSize="11" {...T}>
+        4つの遺伝子
+      </text>
+      <Arrow x1={200} y1={60} x2={232} y2={60} />
+      <Box
+        x={236}
+        y={30}
+        w={116}
+        h={60}
+        fill={YEL}
+        lines={["iPS細胞", "いろいろな細胞に", "なれる"]}
+        bold
+        fs={11.5}
+      />
+      <text x="180" y="130" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        2006年に発表（翌年、ヒトの細胞でも成功）
+      </text>
+    </svg>
+  );
+}
+
+function YamanakaUse() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        患者の細胞からiPS細胞をつくり、病気の原因をさぐったり、薬をさがしたり、再生医療に使ったりする、という図
+      </title>
+      <Box x={8} y={50} w={84} h={48} lines={["患者の", "細胞"]} fs={11.5} />
+      <Arrow x1={96} y1={74} x2={116} y2={74} />
+      <Box
+        x={120}
+        y={50}
+        w={84}
+        h={48}
+        fill={YEL}
+        lines={["iPS細胞"]}
+        bold
+        fs={12}
+      />
+      <Arrow x1={208} y1={64} x2={232} y2={30} />
+      <Arrow x1={208} y1={74} x2={232} y2={74} />
+      <Arrow x1={208} y1={84} x2={232} y2={118} />
+      <Box
+        x={236}
+        y={8}
+        w={116}
+        h={38}
+        lines={["病気の原因をさぐる"]}
+        fs={11}
+      />
+      <Box x={236} y={55} w={116} h={38} lines={["薬をさがす"]} fs={11} />
+      <Box x={236} y={102} w={116} h={38} lines={["再生医療"]} fs={11} />
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -2371,6 +2499,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "noyori-mirror": NoyoriMirror,
   "noyori-catalyst": NoyoriCatalyst,
   "noyori-share": NoyoriShare,
+  "yamanaka-clock": YamanakaClock,
+  "yamanaka-four": YamanakaFour,
+  "yamanaka-use": YamanakaUse,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {

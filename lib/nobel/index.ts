@@ -10,6 +10,7 @@ import { SHIRAKAWA } from "./laureates/shirakawa";
 import { TANAKA } from "./laureates/tanaka";
 import { TOMONAGA } from "./laureates/tomonaga";
 import { TONEGAWA } from "./laureates/tonegawa";
+import { YAMANAKA } from "./laureates/yamanaka";
 import { YUKAWA } from "./laureates/yukawa";
 import type { NobelLaureate } from "./types";
 
@@ -29,6 +30,7 @@ export const NOBEL: NobelLaureate[] = [
   NAMBU,
   MASKAWA,
   KOBAYASHI,
+  YAMANAKA,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;
