@@ -424,6 +424,10 @@ export const KATA_LESSONS: KataLesson[] = [
         label: "老舗のページ：亀屋陸奥",
         href: "/learn/kyoto/shinise/kameya-mutsu",
       },
+      {
+        label: "老舗のページ：聖護院八ッ橋総本店",
+        href: "/learn/kyoto/shinise/shogoin-yatsuhashi",
+      },
     ],
     sources: [
       {

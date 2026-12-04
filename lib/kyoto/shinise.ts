@@ -346,7 +346,183 @@ export const KAMEYAMUTSU: KyotoShinise = {
   checkedAt: "2026-12-05",
 };
 
-export const KYOTO_SHINISE: KyotoShinise[] = [TAWARAYA, KAMEYAMUTSU];
+// 3軒目：聖護院八ッ橋総本店（12/5）。事実は店の公式サイト「聖護院八ッ橋について」「会社概要・沿革」「八橋検校と八橋忌について」で確認。
+// 「墓参に訪れる人たちに向けて作り、販売をはじめたといわれる」は公式の言い方のまま伝承として書く。
+// 公式で「近世箏曲」「近代筝曲」と書き方がちがうので、本文は「箏曲の開祖」とだけ書く。焼き八ッ橋と生八ッ橋の形・製法は公式で確かめられなかったので書かない。
+// 写真は Commons（CC BY 3.0／CC BY-SA 2.0／CC BY-SA 4.0）。店の公式サイトの写真は使っていない。
+export const SHOGOIN_YATSUHASHI: KyotoShinise = {
+  id: "shogoin-yatsuhashi",
+  name: "聖護院八ッ橋総本店",
+  reading: "しょうごいんやつはしそうほんてん",
+  trade: "京菓子（八ッ橋）",
+  hitokoto:
+    "箏の名人の墓参りに来る人のために、琴に似せた菓子を作ったのが始まりといわれる。元禄2年（1689年）創業の八ッ橋の店。",
+  data: [
+    ["創業", "元禄2年（1689年）"],
+    ["仕事", "八ッ橋などの京菓子の製造と販売"],
+    ["本店", "京都市左京区 聖護院山王町"],
+    ["屋号", "玄鶴堂"],
+    ["名前の由来", "箏曲の開祖とされる八橋検校"],
+  ],
+  official: {
+    label: "聖護院八ッ橋総本店 公式サイト",
+    url: "https://shogoin.co.jp/",
+  },
+  image: {
+    src: "/media/kyoto/shogoin-yatsuhashi.jpg",
+    width: 1280,
+    height: 960,
+    alt: "瓦屋根の古い町家の店。のれんと、大きなちょうちんが下がっている",
+    caption: "本店の店構え（2010年の写真）",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Mariemon",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Syogoin_Yatsuhasi_Main_Store.JPG",
+    },
+  },
+  points: [
+    {
+      title: "琴に似せた形",
+      body: "八ッ橋は、琴（箏）に似せて作った干菓子として始まりました。名前のもとになった八橋検校は、箏の名人です。菓子の形と琴の形を、くらべてみましょう。",
+      kata: ["kurashi", "sakuhin"],
+      fig: "yatsuhashi-koto",
+    },
+    {
+      title: "3つの材料",
+      body: "店は八ッ橋を「米粉と砂糖をあわせたものに、にっきで香りづけをしたお菓子」と説明しています。にっきの香りが、八ッ橋の目じるしです。",
+      kata: ["kurashi"],
+    },
+    {
+      title: "店先ののれん",
+      body: "店先には、店の名前を染めたのれんがかかります。のれんは、店の顔です。どんな字が書いてあるか、見てみましょう。",
+      kata: ["kurashi"],
+      image: {
+        src: "/media/kyoto/shogoin-yatsuhashi-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "格子戸の店先に、店の名前を染めたのれんがならぶ",
+        caption: "聖護院八ッ橋の店先（2018年の写真）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Carla Abanes",
+          license: "CC BY-SA 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Yatsuhashi_(40272388474).jpg",
+        },
+      },
+    },
+  ],
+  stories: [
+    {
+      title: "箏の名人",
+      body: "八橋検校は、1614年に磐城（いまの福島県いわき市）で生まれたとされる箏の名人です。1650年ごろに新しい調弦のしかたを考え、「六段の調」などの曲を作りました。1685年に亡くなり、黒谷の金戒光明寺にある常光院に葬られました。",
+    },
+    {
+      title: "墓参りの人のための菓子",
+      body: "検校が亡くなったあとも、墓参りに訪れる人がたえませんでした。亡くなって4年後の1689年、琴に似せた干菓子を「八ッ橋」と名づけ、黒谷の参道にあたる聖護院の森の茶店で売り始めたといわれます。その場所が、いまの本店の場所にあたります。",
+    },
+    {
+      title: "いまも続く墓参り",
+      body: "1949年から、店は毎年「八橋忌」の法要を開いています。命日の6月12日の朝には、社員全員が常光院で墓参りをします。",
+    },
+    {
+      title: "京都で初めての会社に",
+      body: "1926年、個人の店から株式会社になりました。店は、京都の菓子屋で初めての法人化だったと説明しています。",
+    },
+  ],
+  timeline: [
+    {
+      year: "1689年（元禄2年）",
+      text: "聖護院の森の茶店で、八ッ橋を売り始めたといわれる（創業）",
+    },
+    {
+      year: "1890年（明治23年）",
+      text: "第4回内国勧業博覧会に八ッ橋を出品",
+    },
+    {
+      year: "1900年（明治33年）",
+      text: "吉田神社の節分祭で出張販売を始める（いまも続く）",
+    },
+    {
+      year: "1905年（明治38年）",
+      text: "七条駅（いまの京都駅）で売り始める",
+    },
+    { year: "1926年（大正15年）", text: "株式会社になる" },
+    { year: "1949年（昭和24年）", text: "第1回の八橋忌を開く" },
+    {
+      year: "1967年（昭和42年）",
+      text: "つぶあん入りの生八ッ橋「聖」を売り出す",
+    },
+  ],
+  ties: [
+    {
+      name: "金戒光明寺（常光院）",
+      text: "八ッ橋の名前のもとになった八橋検校の墓が、黒谷の金戒光明寺の常光院にあります。墓参りの人の流れが、門前の菓子を生みました。店はいまも、毎年この寺で墓参りをしています。",
+      image: {
+        src: "/media/kyoto/shogoin-yatsuhashi-t1.jpg",
+        width: 1280,
+        height: 2273,
+        alt: "木々にかこまれた石段の上に、石の墓が立つ",
+        caption: "八橋検校の墓（金戒光明寺）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Kamigata0",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Tomb_of_Yatsuhasi-kengyo_in_Konkai-komyo-ji,_Kyoto.JPG",
+        },
+      },
+    },
+    {
+      name: "吉田神社",
+      text: "1900年から、吉田神社の節分祭で出張販売を続けています。神社の祭りも、町の店の大切な場です。",
+      href: "/learn/kyoto/spots/yoshida",
+    },
+  ],
+  quiz: [
+    {
+      q: "八ッ橋の名前は、だれにちなんでいますか。",
+      a: "八橋検校",
+      why: "箏曲の開祖とされる箏の名人。",
+    },
+    {
+      q: "八ッ橋は、何の形に似せて作られたといわれますか。",
+      a: "琴（箏）",
+      why: "箏の名人をしのんで作った干菓子だから。",
+    },
+    {
+      q: "八橋検校の墓がある寺は、どこですか。",
+      a: "金戒光明寺（常光院）",
+      why: "黒谷にある寺。店は毎年ここで墓参りをする。",
+    },
+  ],
+  sources: [
+    {
+      label: "聖護院八ッ橋総本店 公式サイト「聖護院八ッ橋について」",
+      url: "https://shogoin.co.jp/yatsuhashi/",
+    },
+    {
+      label: "聖護院八ッ橋総本店 公式サイト「会社概要・沿革」",
+      url: "https://shogoin.co.jp/yatsuhashi/company/",
+    },
+    {
+      label: "聖護院八ッ橋総本店 公式サイト「八橋検校と八橋忌について」",
+      url: "https://shogoin.co.jp/yatsuhashi/kengyo/",
+    },
+  ],
+  checkedAt: "2026-12-05",
+};
+
+export const KYOTO_SHINISE: KyotoShinise[] = [
+  TAWARAYA,
+  KAMEYAMUTSU,
+  SHOGOIN_YATSUHASHI,
+];
 
 export const kyotoShiniseHref = (id: string) => `/learn/kyoto/shinise/${id}`;
 

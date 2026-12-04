@@ -264,11 +264,75 @@ function MatsukazeCut() {
   );
 }
 
+// 八ッ橋：琴（箏）に似せた干菓子、という説明の図。形はイメージ
+function YatsuhashiKoto() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        琴（箏）と八ッ橋をならべた図。どちらも細長く、ゆるやかに反った形
+      </title>
+      <text
+        x="96"
+        y="22"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        琴（箏）
+      </text>
+      <path
+        d="M20 70 Q96 42 172 70 L172 86 Q96 58 20 86 Z"
+        fill="#B98A57"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      {[40, 58, 76, 94, 112, 130, 148].map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1={60 + Math.abs(x - 96) / 6}
+          x2={x - 6}
+          y2={74 + Math.abs(x - 96) / 6}
+          stroke={INK}
+          strokeWidth="1.4"
+        />
+      ))}
+      <text x="96" y="110" textAnchor="middle" fontSize="10.5" fill={NOTE}>
+        細長い胴に、弦をはる
+      </text>
+      <text
+        x="282"
+        y="22"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        八ッ橋
+      </text>
+      <path
+        d="M226 68 Q282 46 338 68 L338 82 Q282 60 226 82 Z"
+        fill="#D9A55B"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text x="282" y="110" textAnchor="middle" fontSize="10.5" fill={NOTE}>
+        琴に似せて作った干菓子
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10.5" fill={NOTE}>
+        図はイメージです（大きさや反りぐあいは実物とちがいます）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<ShiniseFigKey, () => React.JSX.Element> = {
   "unryu-roll": UnryuRoll,
   "unryu-dent": UnryuDent,
   "unryu-dragon": UnryuDragon,
   "matsukaze-cut": MatsukazeCut,
+  "yatsuhashi-koto": YatsuhashiKoto,
 };
 
 export function ShiniseFig({ k }: { k: ShiniseFigKey }) {
