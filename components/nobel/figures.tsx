@@ -7356,6 +7356,214 @@ function PlanckTimeline() {
   );
 }
 
+function KochCulture() {
+  const dots: [number, number, string][] = [
+    [40, 70, RED],
+    [58, 84, BLUE],
+    [48, 96, YEL],
+    [66, 64, RED],
+    [34, 88, BLUE],
+  ];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        まざった細菌を、かためた栄養（寒天など）の上にうすくぬると、1つずつがはなれて育って「集落」になり、1種類だけを取り出せる、という図
+      </title>
+      <circle
+        cx="52"
+        cy="80"
+        r="40"
+        fill="#F3EFE2"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {dots.map(([x, y, c], i) => (
+        <circle key={i} cx={x} cy={y} r="4" fill={c} />
+      ))}
+      <text
+        x="52"
+        y="140"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        まざった細菌
+      </text>
+      <Arrow x1={98} y1={80} x2={132} y2={80} />
+      <ellipse
+        cx="180"
+        cy="80"
+        rx="44"
+        ry="40"
+        fill="#FCEBB0"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {[
+        [160, 64, RED],
+        [196, 62, BLUE],
+        [168, 98, YEL],
+        [200, 96, RED],
+        [182, 80, BLUE],
+      ].map(([x, y, c], i) => (
+        <circle
+          key={i}
+          cx={x as number}
+          cy={y as number}
+          r="7"
+          fill={c as string}
+          stroke={INK}
+          strokeWidth="0.8"
+        />
+      ))}
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        かためた栄養の上で
+      </text>
+      <text
+        x="180"
+        y="154"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        はなれて育つ（集落）
+      </text>
+      <Arrow x1={228} y1={80} x2={262} y2={80} />
+      <circle
+        cx="306"
+        cy="80"
+        r="40"
+        fill="#F3EFE2"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {[
+        [292, 66],
+        [316, 70],
+        [300, 92],
+        [322, 94],
+        [306, 80],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="5" fill={RED} />
+      ))}
+      <text
+        x="306"
+        y="140"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        1種類だけ
+      </text>
+      <text
+        x="306"
+        y="154"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        （純粋培養）
+      </text>
+    </svg>
+  );
+}
+
+function KochSteps() {
+  const s: [string, string][] = [
+    ["見つける", "病気の体から"],
+    ["染めて見る", "顕微鏡で"],
+    ["育てる", "1種類だけ"],
+    ["うつす", "動物で確かめる"],
+  ];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        結核の菌を、見つける、染めて見る、1種類だけ育てる、動物で確かめる、の順に調べた、という図
+      </title>
+      {s.map(([a, b], i) => {
+        const x = 8 + i * 88;
+        return (
+          <g key={a}>
+            <rect
+              x={x}
+              y="40"
+              width="78"
+              height="70"
+              rx="8"
+              fill={i === 3 ? "#F9D9CF" : "#FFFFFF"}
+              stroke={INK}
+              strokeWidth="1.2"
+            />
+            <text
+              x={x + 39}
+              y="70"
+              textAnchor="middle"
+              fontSize="10.5"
+              fontWeight="900"
+              {...T}
+            >
+              {a}
+            </text>
+            <text x={x + 39} y="90" textAnchor="middle" fontSize="9.5" {...T}>
+              {b}
+            </text>
+            {i < 3 && <Arrow x1={x + 80} y1={75} x2={x + 88} y2={75} />}
+          </g>
+        );
+      })}
+      <text x="180" y="140" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        1882年3月24日、ベルリンの学会で発表した内容
+      </text>
+    </svg>
+  );
+}
+
+function KochTimeline() {
+  const ev: [string, string][] = [
+    ["1876年", "炭疽（たんそ）の菌の研究"],
+    ["1880年", "ベルリンの帝国保健局へ"],
+    ["1882年", "結核の菌を発表"],
+    ["1883年", "エジプトでコレラの菌"],
+    ["1890年", "ツベルクリンを発表"],
+    ["1905年", "ノーベル賞"],
+  ];
+  return (
+    <svg viewBox="0 0 360 230" role="img" className="block h-auto w-full">
+      <title>コッホの研究の年表</title>
+      <line x1="30" y1="20" x2="30" y2="214" stroke={GRAY} strokeWidth="2" />
+      {ev.map(([y, t], i) => (
+        <g key={y} transform={`translate(0 ${26 + i * 37})`}>
+          <circle
+            cx="30"
+            cy="0"
+            r="6"
+            fill={i === 2 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="44" y="4" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <text x="104" y="4" fontSize="10.5" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -7458,6 +7666,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "planck-curve": PlanckCurve,
   "planck-steps": PlanckSteps,
   "planck-timeline": PlanckTimeline,
+  "koch-culture": KochCulture,
+  "koch-steps": KochSteps,
+  "koch-timeline": KochTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

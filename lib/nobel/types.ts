@@ -135,7 +135,10 @@ export type NobelFigKey =
   | "raman-energy"
   | "planck-curve"
   | "planck-steps"
-  | "planck-timeline";
+  | "planck-timeline"
+  | "koch-culture"
+  | "koch-steps"
+  | "koch-timeline";
 
 export interface NobelLaureate {
   id: string;
