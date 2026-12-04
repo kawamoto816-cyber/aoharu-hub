@@ -72,7 +72,10 @@ export type NobelFigKey =
   | "ohsumi-genes"
   | "omura-soil"
   | "omura-worm"
-  | "omura-timeline";
+  | "omura-timeline"
+  | "kajita-three"
+  | "kajita-earth"
+  | "kajita-mass";
 
 export interface NobelLaureate {
   id: string;

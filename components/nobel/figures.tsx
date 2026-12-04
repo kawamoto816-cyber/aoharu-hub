@@ -2971,6 +2971,161 @@ function OmuraTimeline() {
   );
 }
 
+function KajitaThree() {
+  return (
+    <svg viewBox="0 0 360 130" role="img" className="block h-auto w-full">
+      <title>
+        ニュートリノには電子型・ミュー型・タウ型の3種類があり、飛んでいるあいだに別の型に変わることがある、という図
+      </title>
+      <Ball x={60} y={40} r={18} c={BLUE} />
+      <Ball x={180} y={40} r={18} c={RED} />
+      <Ball x={300} y={40} r={18} c={GREEN} />
+      <text
+        x="60"
+        y="78"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        電子型
+      </text>
+      <text
+        x="180"
+        y="78"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        ミュー型
+      </text>
+      <text
+        x="300"
+        y="78"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        タウ型
+      </text>
+      <path
+        d="M204 30 Q240 6 276 30"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1.8"
+      />
+      <polygon points="276,30 266,28 271,20" fill={INK} />
+      <text x="180" y="112" textAnchor="middle" fontSize="11.5" {...T}>
+        飛んでいるあいだに、別の型に変わる（ニュートリノ振動）
+      </text>
+    </svg>
+  );
+}
+
+function KajitaEarth() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        上の空から来るニュートリノは短い距離で届き、地球の裏側から来るニュートリノは1万キロ以上を飛んでくる。裏側から来たミュー型の半分近くが別の型に変わっていた、という図
+      </title>
+      <circle
+        cx="180"
+        cy="100"
+        r="62"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="146"
+        y="104"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        地球
+      </text>
+      <rect
+        x="170"
+        y="42"
+        width="20"
+        height="14"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="232" y="54" textAnchor="start" fontSize="10.5" {...T}>
+        検出器
+      </text>
+      <line x1="196" y1="50" x2="228" y2="50" stroke={INK} strokeWidth="1" />
+      <Arrow x1={180} y1={8} x2={180} y2={38} />
+      <text x="96" y="18" textAnchor="middle" fontSize="11" {...T}>
+        上の空から（短い距離）
+      </text>
+      <line
+        x1="180"
+        y1="186"
+        x2="180"
+        y2="60"
+        stroke={RED}
+        strokeWidth="1.8"
+        strokeDasharray="6 5"
+      />
+      <polygon points="180,58 175,68 185,68" fill={RED} />
+      <text x="282" y="150" textAnchor="middle" fontSize="11" {...T}>
+        地球の裏側から
+      </text>
+      <text x="282" y="165" textAnchor="middle" fontSize="11" {...T}>
+        （1万キロ以上）
+      </text>
+      <text
+        x="282"
+        y="182"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        半分近くが別の型に
+      </text>
+    </svg>
+  );
+}
+
+function KajitaMass() {
+  return (
+    <svg viewBox="0 0 360 80" role="img" className="block h-auto w-full">
+      <title>
+        ニュートリノの型が変わるということは、ニュートリノに質量があるということで、質量ゼロと考えていた理論の見直しが必要になった、という図
+      </title>
+      <Box x={8} y={14} w={100} h={50} lines={["型が変わる"]} fs={12} />
+      <Arrow x1={112} y1={39} x2={126} y2={39} />
+      <Box
+        x={130}
+        y={14}
+        w={100}
+        h={50}
+        fill={YEL}
+        lines={["質量がある"]}
+        bold
+        fs={12}
+      />
+      <Arrow x1={234} y1={39} x2={248} y2={39} />
+      <Box
+        x={252}
+        y={14}
+        w={100}
+        h={50}
+        lines={["理論の", "見直しへ"]}
+        fs={12}
+      />
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -3019,6 +3174,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "omura-soil": OmuraSoil,
   "omura-worm": OmuraWorm,
   "omura-timeline": OmuraTimeline,
+  "kajita-three": KajitaThree,
+  "kajita-earth": KajitaEarth,
+  "kajita-mass": KajitaMass,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {
