@@ -51,6 +51,21 @@ export const MANABE: NobelLaureate = {
     {
       title: "ふくざつなものを物理で",
       body: "2021年の物理学賞のテーマは「ふくざつな物理のしくみの理解」。気候のように、たくさんのものがからみあって、きちんと予測するのがむずかしいものを、物理であつかう道をひらいた3人がえらばれた。",
+      image: {
+        src: "/media/nobel/manabe-model.jpg",
+        width: 1200,
+        height: 643,
+        alt: "世界地図。ほとんどの場所が黄色からオレンジ色で、北極のまわりは赤い。下に温度の目もり",
+        caption:
+          "気候モデルが計算した気温の変化の例（アメリカ海洋大気庁の研究所 GFDL のモデル CM2.1。1971〜2000年の平均とくらべた2050年代。排出のシナリオ A1B の場合）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "NOAA Geophysical Fluid Dynamics Laboratory (GFDL)",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Projected_change_in_annual_mean_surface_air_temperature_from_the_late_20th_century_to_the_middle_21st_century,_based_on_SRES_emissions_scenario_A1B.png",
+        },
+      },
     },
     {
       title: "気象学者の物理学賞",

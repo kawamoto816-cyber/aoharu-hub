@@ -59,6 +59,22 @@ export const SAKAGUCHI: NobelLaureate = {
     {
       title: "「そんな細胞はない」と言われた時代",
       body: "Science Japan（JST）によると、坂口が研究を始めたころ、免疫の世界では「免疫をおさえる細胞は存在しない」という考えが強く、論文がことわられることもあったという。受賞が決まったあと、坂口は「頑固に続けてきたことが今日につながった」という内容のことを語っている。",
+      image: {
+        src: "/media/nobel/sakaguchi-treg.jpg",
+        width: 1200,
+        height: 1200,
+        alt: "灰色の背景に、赤くぬられた丸い細胞が2つ。青くぬられた平たい細胞にくっついている",
+        caption:
+          "電子顕微鏡で見た制御性T細胞（赤）。青は、抗原を見せる役の細胞。色はあとからつけたもの",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "NIAID",
+          license: "CC BY 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+          source:
+            "https://commons.wikimedia.org/wiki/File:T_Regulatory_Cells_(33031032718).jpg",
+        },
+      },
     },
     {
       title: "8年間の研究をささえた奨学金",

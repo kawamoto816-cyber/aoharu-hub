@@ -64,6 +64,21 @@ export const HONJO: NobelLaureate = {
     {
       title: "発見から薬まで約20年",
       body: "PD-1が見つかったのは1992年。薬の臨床試験の結果が発表されたのは2012年。基礎の発見が薬になるまでには、約20年の時間がかかっている。",
+      image: {
+        src: "/media/nobel/honjo-tcell.jpg",
+        width: 1200,
+        height: 900,
+        alt: "表面に細かいでこぼこのある、丸い細胞の拡大写真",
+        caption: "電子顕微鏡で見たT細胞（免疫の細胞）。色はあとからつけたもの",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "NIAID",
+          license: "CC BY 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+          source:
+            "https://commons.wikimedia.org/wiki/File:T_Lymphocyte_(16760076824).jpg",
+        },
+      },
     },
     {
       title: "いまも続く研究",
