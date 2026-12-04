@@ -133,6 +133,7 @@ export const AKASAKI: NobelLaureate = {
   related: [
     { label: "中学理科（電流・光とエネルギー）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・半導体と光）", href: "/learn/ko-rika" },
+    { label: "天野浩（教え子。いっしょに受賞）", href: "/learn/nobel/amano" },
     {
       label: "江崎玲於奈（半導体の研究で物理学賞）",
       href: "/learn/nobel/esaki",

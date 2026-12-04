@@ -1,4 +1,5 @@
 import { AKASAKI } from "./laureates/akasaki";
+import { AMANO } from "./laureates/amano";
 import { ESAKI } from "./laureates/esaki";
 import { FUKUI } from "./laureates/fukui";
 import { KAJITA } from "./laureates/kajita";
@@ -40,6 +41,7 @@ export const NOBEL: NobelLaureate[] = [
   NEGISHI,
   YAMANAKA,
   AKASAKI,
+  AMANO,
   OMURA,
   KAJITA,
   OHSUMI,
