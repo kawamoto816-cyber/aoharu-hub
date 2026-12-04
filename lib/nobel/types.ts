@@ -114,7 +114,10 @@ export type NobelFigKey =
   | "dna-copy"
   | "bohr-collapse"
   | "bohr-orbits"
-  | "bohr-lines";
+  | "bohr-lines"
+  | "pavlov-question"
+  | "pavlov-nerve"
+  | "pavlov-foods";
 
 export interface NobelLaureate {
   id: string;

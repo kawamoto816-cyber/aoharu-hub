@@ -5954,6 +5954,232 @@ function BohrLines() {
   );
 }
 
+function PavlovQuestion() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        食べものが胃に入ると消化の液が出る。その液は、いつ、どれだけ、何の合図で出るのか、わかっていなかった、という図
+      </title>
+      <circle
+        cx="60"
+        cy="50"
+        r="16"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="60"
+        y="26"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        食べもの
+      </text>
+      <Arrow x1={78} y1={60} x2={118} y2={84} />
+      <path
+        d="M124 70 q40 -20 62 14 q14 30 -18 46 q-40 14 -52 -18 q-6 -24 8 -42 Z"
+        fill="#F7D9D0"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="150"
+        y="104"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        胃
+      </text>
+      {[136, 150, 164].map((x) => (
+        <path
+          key={x}
+          d={`M${x} 118 v10`}
+          stroke={BLUE}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+      ))}
+      <text x="150" y="148" textAnchor="middle" fontSize="10.5" fill={BLUE}>
+        消化の液
+      </text>
+      <text
+        x="270"
+        y="50"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        液が出る合図は？
+      </text>
+      <text x="270" y="78" textAnchor="middle" fontSize="11" {...T}>
+        ・神経は関係ない？
+      </text>
+      <text x="270" y="98" textAnchor="middle" fontSize="11" {...T}>
+        ・何かがふれれば出る？
+      </text>
+      <text x="270" y="118" textAnchor="middle" fontSize="11" {...T}>
+        ・食べものでちがう？
+      </text>
+      <text x="270" y="148" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        体の中は、外から見えない
+      </text>
+    </svg>
+  );
+}
+
+function PavlovNerve() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        食べものを口に入れると、合図が神経を通って胃にとどき、胃の液が出る。神経を切ると液は出ない、という図
+      </title>
+      <text
+        x="92"
+        y="16"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        神経がつながっている
+      </text>
+      <Box x={20} y={28} w={56} h={30} lines={["口"]} />
+      <Box x={110} y={28} w={56} h={30} lines={["脳"]} />
+      <Arrow x1={78} y1={43} x2={106} y2={43} />
+      <line x1="138" y1="60" x2="138" y2="100" stroke={RED} strokeWidth="3" />
+      <text x="146" y="84" fontSize="10" fill={RED}>
+        神経
+      </text>
+      <Box x={110} y={102} w={56} h={30} lines={["胃"]} />
+      <text
+        x="92"
+        y="156"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        液が出る
+      </text>
+      <line
+        x1="184"
+        y1="14"
+        x2="184"
+        y2="166"
+        stroke={GRAY}
+        strokeWidth="1"
+        strokeDasharray="4 4"
+      />
+      <text
+        x="272"
+        y="16"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        神経を切ると
+      </text>
+      <Box x={200} y={28} w={56} h={30} lines={["口"]} />
+      <Box x={290} y={28} w={56} h={30} lines={["脳"]} />
+      <Arrow x1={258} y1={43} x2={286} y2={43} />
+      <line x1="318" y1="60" x2="318" y2="74" stroke={RED} strokeWidth="3" />
+      <line x1="318" y1="88" x2="318" y2="100" stroke={RED} strokeWidth="3" />
+      <text x="330" y="86" fontSize="12" fontWeight="900" fill={INK}>
+        ×
+      </text>
+      <Box x={290} y={102} w={56} h={30} lines={["胃"]} />
+      <text
+        x="272"
+        y="156"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        液が出ない
+      </text>
+      <text x="180" y="176" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        合図は、神経を通っていた
+      </text>
+    </svg>
+  );
+}
+
+function PavlovFoods() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        食べものの種類によって、出る胃の液の性質がちがう。パンは消化の成分がいちばん多く酸がいちばん少ない。肉は酸がいちばん多い。牛乳は消化の成分がいちばん少ない、という図
+      </title>
+      <text
+        x="180"
+        y="18"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        食べものによって、出る液がちがう
+      </text>
+      {[
+        [64, "パン", "消化の成分が", "いちばん多い", "酸はいちばん少ない"],
+        [180, "肉", "酸が", "いちばん多い", ""],
+        [296, "牛乳", "消化の成分が", "いちばん少ない", ""],
+      ].map(([x, name, a, b, c]) => (
+        <g key={String(x)}>
+          <rect
+            x={Number(x) - 50}
+            y={30}
+            width="100"
+            height="34"
+            rx="8"
+            fill="#FFF3C9"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={Number(x)}
+            y={52}
+            textAnchor="middle"
+            fontSize="13"
+            fontWeight="900"
+            {...T}
+          >
+            {name}
+          </text>
+          <path d={`M${Number(x)} 66 v14`} stroke={INK} strokeWidth="1.5" />
+          <text x={Number(x)} y={98} textAnchor="middle" fontSize="10.5" {...T}>
+            {a}
+          </text>
+          <text
+            x={Number(x)}
+            y={113}
+            textAnchor="middle"
+            fontSize="10.5"
+            fontWeight="900"
+            {...T}
+          >
+            {b}
+          </text>
+          <text x={Number(x)} y={128} textAnchor="middle" fontSize="10" {...T}>
+            {c}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="152" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        胃は、食べものに合わせて液を出し分けている
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -6035,6 +6261,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bohr-collapse": BohrCollapse,
   "bohr-orbits": BohrOrbits,
   "bohr-lines": BohrLines,
+  "pavlov-question": PavlovQuestion,
+  "pavlov-nerve": PavlovNerve,
+  "pavlov-foods": PavlovFoods,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

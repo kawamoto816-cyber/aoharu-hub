@@ -20,6 +20,7 @@ import { NEGISHI } from "./laureates/negishi";
 import { NOYORI } from "./laureates/noyori";
 import { OHSUMI } from "./laureates/ohsumi";
 import { OMURA } from "./laureates/omura";
+import { PAVLOV } from "./laureates/pavlov";
 import { RONTGEN } from "./laureates/rontgen";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
@@ -71,6 +72,7 @@ export const NOBEL: NobelLaureate[] = [
   FLEMING,
   DNA,
   BOHR,
+  PAVLOV,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;
