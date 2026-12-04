@@ -38,16 +38,93 @@ export const MATSUNOO: KyotoSpot = {
     label: "松尾大社の紹介（観光庁 多言語解説文）",
     url: "https://www.mlit.go.jp/tagengo-db/R5-00183.html",
   },
+  tour: [
+    {
+      src: "/media/kyoto/matsunoo-t1.jpg",
+      width: 1280,
+      height: 845,
+      alt: "山を背にして立つ社殿と、広い境内",
+      caption: "山を背にした社殿",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Saigen Jiro",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Matsunoo-taisha_honden-1.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/matsunoo-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石段の上の、かざりのある屋根の社殿",
+      caption: "社殿の正面",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Matsuo_Taisha_honden1.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/matsunoo-t3.jpg",
+      width: 1280,
+      height: 849,
+      alt: "川と橋のむこうに、なだらかな山がつらなる",
+      caption: "川ごしに見た松尾山",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Saigen Jiro",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Matsunoo-taisha_matsunoo-yama.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "前と後ろが同じ屋根",
       body: "本殿は「松尾造」という形で、屋根の前と後ろの長さが同じです（よくある流造は、前が長く後ろが短い）。応永年間（1394〜1428年）に建てられ、1542年に大きく修理されました。京都市内でも最古級の建物のひとつとされ、重要文化財です。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/matsunoo-p0.jpg",
+        width: 1280,
+        height: 838,
+        alt: "木々のあいだから見た本殿。白いかべと金のかざり",
+        caption: "本殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Matsunoo-taisha_honden-2.JPG",
+        },
+      },
     },
     {
       title: "酒が腐らない井戸",
       body: "境内の「亀の井」の水を加えて酒を造ると、酒が腐らないという言い伝えがあります。境内には、全国の酒造元から奉納された酒樽が並んでいます。",
       kata: ["kurashi"],
+      image: {
+        src: "/media/kyoto/matsunoo-p1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "屋根の下に酒樽がずらりと積まれている（白黒写真）",
+        caption: "奉納された酒樽",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "ketou-daisuki",
+          license: "CC BY-SA 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E5%B0%BE%E5%A4%A7%E7%A4%BE_(1482939647).jpg",
+        },
+      },
     },
     {
       title: "3つの時代の庭",
@@ -84,6 +161,39 @@ export const MATSUNOO: KyotoSpot = {
     {
       id: "tofukuji",
       text: "東福寺の本坊の庭も、松尾大社の庭も、重森三玲の作品。寺と神社で、重森の庭を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "本殿の屋根を横から見よう。前と後ろの長さは？",
+      choices: ["同じ長さ", "前が長い", "後ろが長い", "後ろには屋根がない"],
+      answer: 0,
+      reveal:
+        "同じ長さ。「松尾造」という形です（よくある流造は、前が長く後ろが短い）。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "境内の「亀の井」を見つけよう。この水で酒を造ると、どうなるといわれる？",
+      choices: [
+        "酒が腐らない",
+        "酒があまくなる",
+        "酒が金色になる",
+        "酒がふえる",
+      ],
+      answer: 0,
+      reveal:
+        "酒が腐らない、という言い伝えがあります。境内には全国の酒造元から奉納された酒樽がならびます。",
+    },
+    {
+      id: "m3",
+      kind: "count",
+      task: "神像館の神像は、ぜんぶで何体？",
+      choices: ["3体", "7体", "21体", "108体"],
+      answer: 2,
+      reveal: "21体。3柱の主な神の木像は平安時代の作で、最古級とされます。",
     },
   ],
   quiz: [

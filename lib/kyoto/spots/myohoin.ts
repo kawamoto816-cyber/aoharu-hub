@@ -45,6 +45,20 @@ export const MYOHOIN: KyotoSpot = {
       title: "国宝の台所",
       body: "庫裏は正門のすぐ内側に立つ、寺でいちばん大きな建物です。寺の台所と事務所として使われ、天井がなく、太い梁と屋根裏のつくりがそのまま見えます。16世紀末の建物で、桃山時代を代表する建築として国宝に指定されています。",
       kata: ["tatemono", "kurashi"],
+      image: {
+        src: "/media/kyoto/myohoin-p0.jpg",
+        width: 1280,
+        height: 853,
+        alt: "白いかべと、大きくそり返った屋根をもつ庫裏",
+        caption: "庫裏",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source: "https://commons.wikimedia.org/wiki/File:Myohoin01s2040.jpg",
+        },
+      },
     },
     {
       title: "勅使だけが使う玄関",
@@ -65,6 +79,21 @@ export const MYOHOIN: KyotoSpot = {
     {
       title: "大仏殿のまわりの寺",
       body: "秀吉は妙法院を、方広寺の大仏殿を中心とする大きな寺の集まりの一部にしました。その集まりは長く続きませんでしたが、妙法院はいまも近くの三十三間堂や方広寺と制度の上で結びついているとされます。",
+      image: {
+        src: "/media/kyoto/myohoin-s1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "かざりのある大きな屋根をもつ、木づくりの門",
+        caption: "境内の門",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Cun Cun",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Gate_of_Myoho-in.jpg",
+        },
+      },
     },
   ],
   values: [
@@ -90,6 +119,38 @@ export const MYOHOIN: KyotoSpot = {
     {
       id: "shorenin",
       text: "青蓮院も妙法院も、天台三門跡のひとつ。青蓮院は仮御所、妙法院は秀吉の大法会。それぞれの歴史の舞台を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "庫裏の中で上を見上げよう。天井はどうなっている？",
+      choices: [
+        "天井がなく、太い梁が見える",
+        "金色の天井がある",
+        "龍の絵がある",
+        "格子の天井がある",
+      ],
+      answer: 0,
+      reveal:
+        "天井がなく、太い梁と屋根裏のつくりがそのまま見えます。寺でいちばん大きな建物です。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "庫裏の南側の車寄せを見よう。かざられている紋は？",
+      choices: ["菊", "桐", "葵", "梅"],
+      answer: 0,
+      reveal: "菊の紋。皇室からの使者だけが使えたとされます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。1595年、となりの方広寺で大きな法会を開いたのはだれ？",
+      choices: ["織田信長", "豊臣秀吉", "徳川家康", "足利義満"],
+      answer: 1,
+      reveal: "豊臣秀吉。このとき庫裏は、たくさんの来客の食事を支えました。",
     },
   ],
   quiz: [
