@@ -80,6 +80,21 @@ export const IMAMIYA: KyotoSpot = {
     {
       title: "焼けて建て直した本殿",
       body: "明治29年に本社と疫神社が焼け、明治35年に本殿、明治41年に疫神社が再建されました。",
+      image: {
+        src: "/media/kyoto/imamiya-s2.jpg",
+        width: 1280,
+        height: 851,
+        alt: "白い砂の広場のむこうに、金色のかざりのついた屋根の社殿。両わきに灯ろう",
+        caption: "本殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Imamiya-jinja_(Kyoto),_honden.jpg",
+        },
+      },
     },
   ],
   values: [

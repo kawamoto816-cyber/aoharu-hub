@@ -24,6 +24,20 @@ export const KURUMAZAKI: KyotoSpot = {
     ["桜", "約15種類40本。「桜の宮」とも親しまれた"],
     ["場所", "京都市右京区嵯峨朝日町"],
   ],
+  image: {
+    src: "/media/kyoto/kurumazaki.jpg",
+    width: 1280,
+    height: 1179,
+    alt: "石の鳥居の奥に、朱色の柵にかこまれた中門。そのむこうに本殿",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Atelier Verde",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Kurumazaki_Shrine140517NI4.JPG",
+    },
+  },
   official: {
     label: "車折神社の紹介（nippon.com）",
     url: "https://www.nippon.com/ja/guide-to-japan/gu003013/",
@@ -38,6 +52,21 @@ export const KURUMAZAKI: KyotoSpot = {
       title: "願いをこめる祈念神石",
       body: "社務所で「祈念神石」をさずかり、本殿の前で願いごとを念じます。願いがかなったら、別の石にお礼の言葉を書いて、神社に納めるならわしです。",
       kata: ["kurashi"],
+      image: {
+        src: "/media/kyoto/kurumazaki-p1.jpg",
+        width: 1280,
+        height: 839,
+        alt: "太いつなが下がる社殿の正面。奥に金色のかざりが見える",
+        caption: "本殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Atelier Verde",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kurumazaki_Shrine140517NI5.JPG",
+        },
+      },
     },
     {
       title: "砂を三角に盛った清めの社",
