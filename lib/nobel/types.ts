@@ -93,7 +93,10 @@ export type NobelFigKey =
   | "sakaguchi-timeline"
   | "kitagawa-frame"
   | "kitagawa-gas"
-  | "kitagawa-area";
+  | "kitagawa-area"
+  | "soai-mirror"
+  | "soai-auto"
+  | "soai-amplify";
 
 export interface NobelLaureate {
   id: string;

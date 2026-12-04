@@ -4355,6 +4355,197 @@ function KitagawaArea() {
   );
 }
 
+function SoaiMirror() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        鏡うつしの2種類の分子。ふつうの反応では同じ数だけできるが、生き物は片方だけを使っている、という図
+      </title>
+      <Chiral x={100} />
+      <Chiral x={260} flip />
+      <line
+        x1="180"
+        y1="18"
+        x2="180"
+        y2="118"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+      />
+      <text x="180" y="12" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        鏡
+      </text>
+      <text
+        x="100"
+        y="136"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        左手型
+      </text>
+      <text
+        x="260"
+        y="136"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        右手型
+      </text>
+      <text
+        x="180"
+        y="160"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        生き物が使うのは片方だけ。なぜ？
+      </text>
+    </svg>
+  );
+}
+
+function SoaiAuto() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        自己触媒のしくみ。できた分子が触媒になって、自分と同じ型の分子をつくるのを助ける。くり返すうちに同じ型がふえていく、という図
+      </title>
+      <Box x={16} y={56} w={84} h={40} lines={["材料"]} />
+      <Arrow x1={104} y1={76} x2={188} y2={76} />
+      <text x="146" y="66" textAnchor="middle" fontSize="10.5" {...T}>
+        反応
+      </text>
+      <Ball x={214} y={76} r={14} c={YEL} />
+      <Ball x={250} y={62} r={14} c={YEL} />
+      <Ball x={250} y={92} r={14} c={YEL} />
+      <Ball x={286} y={76} r={14} c={YEL} />
+      <text
+        x="250"
+        y="126"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        できた分子（同じ型）
+      </text>
+      <path
+        d="M250 44 C250 14 146 14 146 52"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+        markerEnd="url(#soaiA)"
+      />
+      <defs>
+        <marker
+          id="soaiA"
+          markerUnits="userSpaceOnUse"
+          markerWidth="8"
+          markerHeight="8"
+          refX="6"
+          refY="4"
+          orient="auto"
+        >
+          <path d="M0 0 L8 4 L0 8 Z" fill={RED} />
+        </marker>
+      </defs>
+      <text
+        x="198"
+        y="14"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        できた分子が触媒になる
+      </text>
+      <text x="180" y="156" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        同じ型が、自分と同じ型をふやしていく
+      </text>
+    </svg>
+  );
+}
+
+function SoaiRatio({
+  y,
+  a,
+  label,
+  value,
+}: {
+  y: number;
+  a: number;
+  label: string;
+  value: string;
+}) {
+  const w = 190;
+  return (
+    <g>
+      <text
+        x="76"
+        y={y + 14}
+        textAnchor="end"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        {label}
+      </text>
+      <rect
+        x="84"
+        y={y}
+        width={w * a}
+        height="20"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <rect
+        x={84 + w * a}
+        y={y}
+        width={w * (1 - a)}
+        height="20"
+        fill={BLUE}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text x="282" y={y + 14} fontSize="10.5" fontWeight="900" {...T}>
+        {value}
+      </text>
+    </g>
+  );
+}
+
+function SoaiAmplify() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        片寄りがふえるようす。1995年の実験では、片方が2%多い状態から87%多い状態になった。2003年の反応では、生成物の99.99%が片方になりうる、という図
+      </title>
+      <text
+        x="180"
+        y="16"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        2つの型の割合（黄＝片方の型、青＝もう片方の型）
+      </text>
+      <SoaiRatio y={32} a={0.51} label="はじめ" value="2%多い" />
+      <SoaiRatio y={72} a={0.935} label="1995年" value="87%多い" />
+      <SoaiRatio y={112} a={0.9999} label="2003年" value="99.99%" />
+      <text x="180" y="156" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        「2%多い」は51：49、「87%多い」は93.5：6.5の割合
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -4415,6 +4606,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "kitagawa-frame": KitagawaFrame,
   "kitagawa-gas": KitagawaGas,
   "kitagawa-area": KitagawaArea,
+  "soai-mirror": SoaiMirror,
+  "soai-auto": SoaiAuto,
+  "soai-amplify": SoaiAmplify,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
