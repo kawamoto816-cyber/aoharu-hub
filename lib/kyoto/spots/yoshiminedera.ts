@@ -37,6 +37,53 @@ export const YOSHIMINEDERA: KyotoSpot = {
     label: "善峯寺の紹介（観光庁 多言語解説文）",
     url: "https://www.mlit.go.jp/tagengo-db/R5-00174.html",
   },
+  tour: [
+    {
+      src: "/media/kyoto/yoshiminedera-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "屋根の広がった、六角形の小さなお堂",
+      caption: "けいしょう殿",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Yanajin33",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Yoshimine-dera_Temple_-_Keish%C3%B4-den.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/yoshiminedera-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石垣の上から細く水が落ち、下に池がある",
+      caption: "青蓮の滝",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Yanajin33",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Yoshimine-dera_Temple_-_Waterfall_of_Sh%C3%B4ren.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/yoshiminedera-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "境内の小さな稲荷の社",
+      caption: "稲荷大明神",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Yanajin33",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Yoshimine-dera_Temple_-_Inari.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "地をはう龍の松",
@@ -79,6 +126,32 @@ export const YOSHIMINEDERA: KyotoSpot = {
     {
       id: "mimurotoji",
       text: "三室戸寺は西国三十三所の第10番、善峯寺は第20番。どちらも季節の花で知られる観音の寺です。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "「遊龍の松」を、はしからはしまで歩いて見よう。全長はおよそ何m？",
+      choices: ["約7m", "約17m", "約37m", "約100m"],
+      answer: 2,
+      reveal: "約37m。横に長くのびる五葉松で、国の天然記念物です。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。遊龍の松の樹齢は？",
+      choices: ["100年以上", "300年以上", "600年以上", "2000年以上"],
+      answer: 2,
+      reveal: "600年以上。木の支えにそって横にのび、石段の上を通ります。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "応仁の乱のあと、復興を助けた徳川綱吉の母はだれ？",
+      choices: ["桂昌院", "北政所", "春日局", "天璋院"],
+      answer: 0,
+      reveal: "桂昌院。お堂を建てるための資金や調度品を寄進しました。",
     },
   ],
   quiz: [

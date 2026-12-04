@@ -46,6 +46,21 @@ export const YASUIKONPIRA: KyotoSpot = {
       title: "断ち物祈願",
       body: "崇徳天皇が、讃岐の金刀比羅宮にこもって一切の欲を断ち切ることを祈ったことから、断ち物祈願の信仰があるとされます。人間関係だけでなく、お酒やタバコ、病気など、自分で断ちたいものも「縁」にふくまれるとされます。",
       kata: ["butsuzo", "kurashi"],
+      image: {
+        src: "/media/kyoto/yasuikonpira-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "石の鳥居に「悪縁を切り良縁を結ぶ祈願所」と書かれた白い幕がかかる",
+        caption: "鳥居にかかる「悪縁を切り良縁を結ぶ祈願所」の幕",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Suicasmo",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Yasui_Kompira-gu_torii.jpg",
+        },
+      },
     },
     {
       title: "藤の花",
@@ -82,6 +97,39 @@ export const YASUIKONPIRA: KyotoSpot = {
     {
       id: "nonomiya",
       text: "野宮神社は縁結びの神社として知られ、安井金比羅宮は縁切り縁結びの碑で知られます。人の「縁」を願う形のちがいを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "拝殿のとなりの「縁切り縁結び碑」を見つけよう。どんな形？",
+      choices: [
+        "絵馬のような形の大きな石で、穴があいている",
+        "丸い玉の形の石",
+        "細長い石の柱",
+        "木でできた門",
+      ],
+      answer: 0,
+      reveal:
+        "絵馬のような形の巨石。高さ約1.5m・幅約3mで、まん中の穴をくぐります。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "碑をくぐる前に願いを書く、身代わりのお札を何という？",
+      choices: ["形代", "絵馬", "護符", "短冊"],
+      answer: 0,
+      reveal:
+        "形代。表からくぐって悪い縁を切り、裏からくぐって良い縁を結ぶとされます。",
+    },
+    {
+      id: "m3",
+      kind: "find",
+      task: "本殿の北側の「久志塚」を見つけよう。何を供養する塚？",
+      choices: ["使い古した櫛", "古い筆", "古い人形", "古い針"],
+      answer: 0,
+      reveal: "使い古した櫛。「久志」は櫛のことです。",
     },
   ],
   quiz: [

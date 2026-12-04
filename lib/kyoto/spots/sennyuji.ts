@@ -38,6 +38,52 @@ export const SENNYUJI: KyotoSpot = {
     label: "泉涌寺の紹介（文化庁広報誌「ぶんかる」）",
     url: "https://www.bunka.go.jp/prmagazine/rensai/bunkazai/bunkazai_032.html",
   },
+  tour: [
+    {
+      src: "/media/kyoto/sennyuji-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "白いへいのあいだに立つ、瓦屋根の大きな門",
+      caption: "大門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Sennyuji_daimon.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/sennyuji-t2.jpg",
+      width: 1280,
+      height: 961,
+      alt: "松と山を背にした、かざりのある屋根の建物",
+      caption: "境内の建物",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Hyppolyte de Saint-Rambert",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Sennyuji_(Higashiyama_Kyoto)_Temple_hdsr_S5_21.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/sennyuji-t3.jpg",
+      width: 1280,
+      height: 961,
+      alt: "砂利の広場のおくに立つ、瓦屋根の門",
+      caption: "境内の門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Hyppolyte de Saint-Rambert",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Sennyuji_(Higashiyama_Kyoto)_Temple_hdsr_S5_18.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "宋で学んだ僧の寺",
@@ -48,6 +94,21 @@ export const SENNYUJI: KyotoSpot = {
       title: "下っていく参道",
       body: "京都御所から移したとされる大門（重要文化財）をくぐると、参道を下った先に仏殿があります。仏殿は1668年に徳川家綱が再興したもので、狩野探幽の天井絵があり、運慶作と伝わる三尊仏がまつられています。",
       kata: ["tatemono", "butsuzo"],
+      image: {
+        src: "/media/kyoto/sennyuji-p1.jpg",
+        width: 1280,
+        height: 851,
+        alt: "二重の屋根をもつ大きな仏殿。おくにもう1つのお堂がつづく",
+        caption: "仏殿と、おくの舎利殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Sen-nyu-ji,_butsuden_and_shariden.JPG",
+        },
+      },
     },
     {
       title: "楊貴妃観音",
@@ -84,6 +145,32 @@ export const SENNYUJI: KyotoSpot = {
     {
       id: "manpukuji",
       text: "泉涌寺は宋の寺を、萬福寺は明の寺を手本にしました。中国の時代のちがいで、建物がどう変わるかを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "大門をくぐって仏殿へ向かおう。参道はどうなっている？",
+      choices: ["下っていく", "上っていく", "平らにつづく", "橋をわたる"],
+      answer: 0,
+      reveal: "下っていく。参道を下った先に仏殿があります。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。1668年に仏殿を再興した将軍はだれ？",
+      choices: ["徳川家康", "徳川家光", "徳川家綱", "徳川綱吉"],
+      answer: 2,
+      reveal: "徳川家綱。仏殿には狩野探幽の天井絵があります。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "「楊貴妃観音」は、どこの国から伝わったとされる？",
+      choices: ["インド", "中国", "朝鮮", "ベトナム"],
+      answer: 1,
+      reveal: "中国。1255年に伝わったとされ、色あざやかな彩色が残っています。",
     },
   ],
   quiz: [
