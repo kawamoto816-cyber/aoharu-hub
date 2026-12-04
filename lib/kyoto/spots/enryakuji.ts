@@ -39,16 +39,93 @@ export const ENRYAKUJI: KyotoSpot = {
     label: "比叡山延暦寺 公式サイト（参拝の案内はこちら）",
     url: "https://www.hieizan.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/enryakuji-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "朱色の2階建ての門",
+      caption: "文殊楼",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Enryakuji_monjyuro.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/enryakuji-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "朱色の柱の大きなお堂",
+      caption: "大講堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Enryakuji_Daikodo2.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/enryakuji-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "木々の間に立つ朱色の舞台づくりのお堂",
+      caption: "横川中堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Enryakuji_yokawa_cyudo1.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "1200年の灯",
       body: "根本中堂の本尊・薬師如来の前には「不滅の法灯」がともされています。3つの大きな灯籠で、約1200年にわたって灯りつづけているとされます。",
       kata: ["butsuzo", "kurashi"],
+      image: {
+        src: "/media/kyoto/enryakuji-p0.jpg",
+        width: 1280,
+        height: 853,
+        alt: "木々の間から見下ろした、大きな屋根の根本中堂",
+        caption: "根本中堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Enryakuji_Konponchudo04n4272.jpg",
+        },
+      },
     },
     {
       title: "3つの地域に分かれた山の寺",
       body: "延暦寺は1つの建物ではなく、山の上の東塔・西塔・横川の3つの地域（三塔）に多くのお堂が広がる寺です。根本中堂は、三塔でいちばん大きな中堂で、寺全体の総本堂です。",
       kata: ["ricchi", "tatemono"],
+      image: {
+        src: "/media/kyoto/enryakuji-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "石垣の上に立つ朱色の舞台づくりのお堂と紅葉",
+        caption: "横川中堂（三塔のひとつ、横川）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Oilstreet",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Enryaku-ji_Yokokawa-chudo-r.jpg",
+        },
+      },
     },
     {
       title: "焼き討ちと再建",
@@ -81,6 +158,37 @@ export const ENRYAKUJI: KyotoSpot = {
     {
       id: "toji",
       text: "同じ平安時代のはじめに開かれた、空海の東寺と比べましょう。最澄の天台宗と、空海の真言宗です。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "read",
+      task: "根本中堂の案内を読もう。本尊の前でともされ続けている灯を何とよぶ？",
+      choices: ["不滅の法灯", "常夜灯", "万灯", "献灯"],
+      answer: 0,
+      reveal: "不滅の法灯。約1200年にわたってともされてきたとされます。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "山の案内図を見よう。延暦寺の3つの地域（三塔）の組み合わせは？",
+      choices: [
+        "東塔・西塔・横川",
+        "東塔・南塔・北塔",
+        "上塔・中塔・下塔",
+        "金堂・講堂・塔",
+      ],
+      answer: 0,
+      reveal: "東塔・西塔・横川の3つです。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内で寺の歴史を読もう。1571年に延暦寺を焼き討ちしたのは？",
+      choices: ["織田信長", "豊臣秀吉", "足利尊氏", "平清盛"],
+      answer: 0,
+      reveal: "織田信長です。そのあと秀吉や徳川家によって建て直されました。",
     },
   ],
   quiz: [

@@ -42,11 +42,41 @@ export const SAIHOJI: KyotoSpot = {
       title: "上と下の2つの庭",
       body: "庭は2段に分かれています。下の段は黄金池を中心に歩いて回る池泉回遊式の庭、上の段は石で景色を表す枯山水の庭です。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/saihoji-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "池のほとりの苔におおわれた地面と、まっすぐ立つ木々",
+        caption: "池と苔の庭",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Yanajin33",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Saih%C3%B4-ji_Temple_-_Garden2.jpg",
+        },
+      },
     },
     {
       title: "苔は、はじめからではない",
       body: "苔は、はじめから庭をおおっていたわけではありません。とくに江戸時代に寺があれていたあいだに、少しずつ広がったとされます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/saihoji-p1.jpg",
+        width: 1280,
+        height: 850,
+        alt: "木もれ日がさす、一面の苔",
+        caption: "庭をおおう苔",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Bryan Ledgard",
+          license: "CC BY 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Saihoji_Temple_moss_gardens,_Kyoto_(6289621641).jpg",
+        },
+      },
     },
     {
       title: "島が高くなった理由（1つの説）",
@@ -87,6 +117,32 @@ export const SAIHOJI: KyotoSpot = {
     {
       id: "ginkakuji",
       text: "銀閣寺は、西芳寺の瑠璃殿につづく楼閣として観音殿を説明しています。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "read",
+      task: "庭の案内で、下の段の庭の中心にある池の名前を確かめよう。",
+      choices: ["黄金池", "鏡湖池", "曹源池", "阿字池"],
+      answer: 0,
+      reveal: "黄金池です。歩いて回る池泉回遊式の庭の中心。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。庭をおおう苔は、何種類ぐらい？",
+      choices: ["約10種類", "約50種類", "120種類をこえる", "1000種類をこえる"],
+      answer: 2,
+      reveal: "120種類をこえます。「苔寺」とよばれる理由です。",
+    },
+    {
+      id: "m3",
+      kind: "find",
+      task: "上の段の庭を見よう。どんな庭？",
+      choices: ["石で景色を表す枯山水", "花の庭", "砂浜の庭", "田んぼの庭"],
+      answer: 0,
+      reveal: "枯山水です。下の段の池の庭と見くらべられます。",
     },
   ],
   quiz: [

@@ -35,11 +35,72 @@ export const UJIGAMI: KyotoSpot = {
     label: "文化庁 国指定文化財等データベース「宇治上神社本殿」",
     url: "https://kunishitei.bunka.go.jp/bsys/maindetails/102/1946",
   },
+  tour: [
+    {
+      src: "/media/kyoto/ujigami-t1.jpg",
+      width: 1280,
+      height: 851,
+      alt: "朱色の鳥居と、神社の名を刻んだ石柱",
+      caption: "鳥居",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Saigen Jiro",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Ujigami-jinja,_torii.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/ujigami-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "格子の戸がならぶ本殿の正面",
+      caption: "本殿の覆屋",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Saigen Jiro",
+        license: "Public domain",
+        source:
+          "https://commons.wikimedia.org/wiki/File:%E5%AE%87%E6%B2%BB%E4%B8%8A%E7%A5%9E%E7%A4%BE_%E6%9C%AC%E6%AE%BF%E8%A6%86%E5%B1%8B.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/ujigami-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "木々の間から見た本殿の屋根",
+      caption: "ななめから見た本殿",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Jim G",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:DSC21849,_Ujigami_Shrine,_Uji_City,_Japan.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "建物の中に3つの社",
       body: "本殿は、1つの大きな建物（覆屋）の中に、小さな社（内殿）が3つならぶ形です。覆屋と内殿は壁や屋根を共有していて、はじめから1つのものとして作られたと考えられています。まん中の社は、左右より小さく作られています。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/ujigami-p0.jpg",
+        width: 1280,
+        height: 840,
+        alt: "石段の上に立つ、横に長い屋根の本殿",
+        caption: "本殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Ujigami-jinja,_honden.jpg",
+        },
+      },
     },
     {
       title: "いちばん古い流造",
@@ -50,6 +111,21 @@ export const UJIGAMI: KyotoSpot = {
       title: "住まいのような拝殿",
       body: "本殿の一段下に建つ拝殿は鎌倉時代前期の建物で、横に長く、住まいのような形をしています。宇治の離宮の建物を移したという言い伝えもありますが、文化庁は比較的新しい説としています。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/ujigami-p2.jpg",
+        width: 1280,
+        height: 848,
+        alt: "横に長い屋根の拝殿と、その前の砂の山",
+        caption: "拝殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Ujigami-jinja,_haiden.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -77,6 +153,32 @@ export const UJIGAMI: KyotoSpot = {
     {
       id: "byodoin",
       text: "宇治川をはさんで向かいあう平等院と比べましょう。同じころに栄えた寺と神社です。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "本殿の格子の中をのぞこう。小さな社はいくつならんでいる？",
+      choices: ["1つ", "2つ", "3つ", "5つ"],
+      answer: 2,
+      reveal: "3つ。大きな建物（覆屋）の中にならんでいます。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "3つの社を見くらべよう。大きさがちがうのは、どれ？",
+      choices: ["左の社", "まん中の社", "右の社", "どれも同じ"],
+      answer: 1,
+      reveal: "まん中の社が、左右より小さく作られています。",
+    },
+    {
+      id: "m3",
+      kind: "find",
+      task: "宇治川の向こう岸にある、有名な寺は？ 神社へ行く道で確かめよう。",
+      choices: ["平等院", "萬福寺", "三室戸寺", "醍醐寺"],
+      answer: 0,
+      reveal: "平等院です。川をはさんで向かいあっています。",
     },
   ],
   quiz: [

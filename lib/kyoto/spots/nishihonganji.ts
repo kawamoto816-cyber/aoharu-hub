@@ -35,21 +35,128 @@ export const NISHIHONGANJI: KyotoSpot = {
     label: "本願寺 公式サイト（参拝の案内はこちら）",
     url: "https://www.hongwanji.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/nishihonganji-t1.jpg",
+      width: 1280,
+      height: 798,
+      alt: "通りに面して立つ大きな門",
+      caption: "御影堂門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Kakidai",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Goeid%C5%8D-mon,_Nishi_Hongwanji.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/nishihonganji-t2.jpg",
+      width: 1280,
+      height: 828,
+      alt: "金の飾り金具がついた、反った屋根の門",
+      caption: "阿弥陀堂門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Kakidai",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Amidad%C5%8D-mon,_Nishi_Hongwanji_2018.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/nishihonganji-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "色あざやかな彫刻と金具でかざられた唐門",
+      caption: "唐門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Karamon_of_West_Honganji_Temple.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/nishihonganji-t4.jpg",
+      width: 1280,
+      height: 853,
+      alt: "池ごしに見た3階建ての楼閣",
+      caption: "飛雲閣（池ごし）",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Saigen Jiro",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Nishi-Honganji,_Hiunkaku-1.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "世界でも大きな木造建築",
       body: "御影堂は高さ29メートル、227本の柱が約11万5000枚の瓦の屋根を支えます。外陣は441畳あり、1200人以上が一度にお参りできます。寺は、世界でも最大級の木造建築の1つと説明しています。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/nishihonganji-p0.jpg",
+        width: 1280,
+        height: 623,
+        alt: "横に長い大きな屋根の御影堂をななめから見たところ",
+        caption: "御影堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Zairon",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kyoto_Nishi_Hongan-ji_Gr%C3%BCnderhalle_Au%C3%9Fen.jpg",
+        },
+      },
     },
     {
       title: "2つのお堂、2つの主役",
       body: "御影堂の中心には親鸞聖人の木像、阿弥陀堂の中心には阿弥陀如来の木像がまつられています。開いた人をまつるお堂と、本尊をまつるお堂が、ならんで建っています。",
       kata: ["butsuzo", "tatemono"],
+      image: {
+        src: "/media/kyoto/nishihonganji-p1.jpg",
+        width: 1280,
+        height: 808,
+        alt: "大きな瓦屋根の阿弥陀堂を正面から見たところ",
+        caption: "阿弥陀堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Kakidai",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Amida_Hall,_Nishi_Hongwanji_01.jpg",
+        },
+      },
     },
     {
       title: "金閣・銀閣とならぶ楼閣",
       body: "境内の滴翠園にある飛雲閣は、金閣・銀閣とあわせて「京都三名閣」とよばれる3階建ての楼閣です。2階には36人の歌人がえがかれた「歌仙之間」があります。",
       kata: ["tatemono", "sakuhin"],
+      image: {
+        src: "/media/kyoto/nishihonganji-p2.jpg",
+        width: 1280,
+        height: 850,
+        alt: "池のほとりに立つ3階建ての楼閣",
+        caption: "飛雲閣",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Nishi-Honganji,_Hiunkaku-2.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -81,6 +188,33 @@ export const NISHIHONGANJI: KyotoSpot = {
     {
       id: "kinkakuji",
       text: "金閣・銀閣と、京都三名閣の1つ飛雲閣を比べましょう。どれも池のそばに建つ楼閣です。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "read",
+      task: "御影堂の案内を読もう。お堂の中心にまつられているのは、だれの像？",
+      choices: ["親鸞聖人", "法然上人", "空海", "阿弥陀如来"],
+      answer: 0,
+      reveal:
+        "親鸞聖人の木像です。となりの阿弥陀堂には阿弥陀如来がまつられています。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "御影堂の広さを案内でさがそう。外陣は何畳？",
+      choices: ["100畳", "227畳", "441畳", "1200畳"],
+      answer: 2,
+      reveal: "441畳。1200人以上が入れる広さです。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "境内の案内で「京都三名閣」をさがそう。金閣・銀閣とならぶ楼閣の名前は？",
+      choices: ["飛雲閣", "瑠璃殿", "舎利殿", "潮音閣"],
+      answer: 0,
+      reveal: "飛雲閣です。3階建ての楼閣。",
     },
   ],
   quiz: [

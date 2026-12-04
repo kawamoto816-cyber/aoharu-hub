@@ -43,6 +43,21 @@ export const KOZANJI: KyotoSpot = {
       title: "明恵のころから残るただ1つの建物",
       body: "石水院は、明恵の時代から寺に残るただ1つの建物です。もとはお経を納める建物でしたが、1228年の洪水で失われ、宮中にあった住まいの建物を移して建て直されました。いまの場所には1889年に移されました。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/kozanji-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "木々に囲まれた、低い屋根の建物",
+        caption: "石水院",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Yanajin33",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:K%C3%B4zan-ji_Buddhist_Temple_-_Sekisui-in_-_Shoin.jpg",
+        },
+      },
     },
     {
       title: "戦火をこえた宝物",
@@ -53,6 +68,21 @@ export const KOZANJI: KyotoSpot = {
       title: "山の中の茶畑",
       body: "栄西が中国から持ち帰った茶の種を明恵にゆずり、明恵が寺の近くで育てたと伝えられます。いまも小さな茶畑があり、5月に少しだけ摘まれます。",
       kata: ["kurashi", "niwa"],
+      image: {
+        src: "/media/kyoto/kozanji-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "山の斜面にある、柵で囲まれた小さな茶畑",
+        caption: "茶園",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Yanajin33",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:K%C3%B4zan-ji_Buddhist_Temple_-_Tea_garden.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -88,6 +118,32 @@ export const KOZANJI: KyotoSpot = {
     {
       id: "byodoin",
       text: "どちらも、アート鑑賞の技法の作品ページで国宝を見られる寺です。平安時代の仏像と、鎌倉時代の絵巻・肖像を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "明恵の時代から寺に残る、ただ1つの建物をさがそう。名前は？",
+      choices: ["石水院", "金堂", "開山堂", "茶室"],
+      answer: 0,
+      reveal: "石水院です。もとはお経を納める建物でした。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "茶園の案内を読もう。明恵に茶の種をゆずったと伝えられるのは？",
+      choices: ["栄西", "最澄", "空海", "千利休"],
+      answer: 0,
+      reveal: "栄西です。中国から持ち帰った種と伝えられます。",
+    },
+    {
+      id: "m3",
+      kind: "find",
+      task: "鳥獣人物戯画の絵（複製や案内）をさがそう。人間のように遊んでいる動物は？",
+      choices: ["兎と蛙", "犬と猫", "鶴と亀", "牛と馬"],
+      answer: 0,
+      reveal: "兎や蛙です。墨の線だけでえがかれた4巻の絵巻。",
     },
   ],
   quiz: [
