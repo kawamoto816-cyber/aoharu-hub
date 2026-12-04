@@ -7213,6 +7213,149 @@ function RamanEnergy() {
   );
 }
 
+function PlanckCurve() {
+  const real = Array.from({ length: 41 }, (_, i) => {
+    const x = 0.15 + i * 0.12;
+    const y = (x * x * x) / (Math.exp(x) - 1);
+    return `${30 + i * 7},${130 - y * 70}`;
+  }).join(" ");
+  const classic = Array.from({ length: 17 }, (_, i) => {
+    const x = 0.15 + i * 0.12;
+    const y = x * x;
+    return [30 + i * 7, 130 - y * 70] as const;
+  })
+    .filter(([, y]) => y >= 14)
+    .map(([x, y]) => `${x},${y}`)
+    .join(" ");
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        熱い物が出す光の強さは、実際には山の形になるのに、古い物理の計算では、波長の短い光ほど強くなり、どこまでも大きくなってしまう、という図
+      </title>
+      <line x1="30" y1="132" x2="330" y2="132" stroke={INK} strokeWidth="1.5" />
+      <line x1="30" y1="132" x2="30" y2="20" stroke={INK} strokeWidth="1.5" />
+      <polyline points={real} fill="none" stroke={BLUE} strokeWidth="3" />
+      <polyline
+        points={classic}
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+        strokeDasharray="6 4"
+      />
+      <text x="96" y="16" fontSize="10.5" fontWeight="900" fill={RED}>
+        ↑ 古い計算：どこまでも大きく
+      </text>
+      <text x="200" y="100" fontSize="10.5" fontWeight="900" fill={BLUE}>
+        実際の光：山の形
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" {...T}>
+        光の振動数（右ほど、波長が短い）→
+      </text>
+      <text x="180" y="172" textAnchor="middle" fontSize="10" fill="#5A5D73">
+        熱い物（黒体）が出す光の強さ。図は形のイメージ
+      </text>
+    </svg>
+  );
+}
+
+function PlanckSteps() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        エネルギーは、なめらかな坂ではなく、hνという決まった大きさの階段のように、とびとびの値しかとれない、という図
+      </title>
+      <text
+        x="90"
+        y="20"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        それまでの考え
+      </text>
+      <polygon
+        points="20,140 160,140 160,40"
+        fill="#DDE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="90" y="160" textAnchor="middle" fontSize="10" {...T}>
+        なめらかな坂（どんな値も）
+      </text>
+      <text
+        x="270"
+        y="20"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        プランクの考え
+      </text>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect
+          key={i}
+          x={200 + i * 28}
+          y={120 - i * 20}
+          width="28"
+          height={20 + i * 20}
+          fill="#FCEBB0"
+          stroke={INK}
+          strokeWidth="1.2"
+        />
+      ))}
+      <text
+        x="214"
+        y="114"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        hν
+      </text>
+      <text x="270" y="160" textAnchor="middle" fontSize="10" {...T}>
+        hνずつの階段（とびとび）
+      </text>
+    </svg>
+  );
+}
+
+function PlanckTimeline() {
+  const ev: [string, string][] = [
+    ["1879年", "ミュンヘンで博士に"],
+    ["1889年", "ベルリン大学へ（キルヒホフのあと）"],
+    ["1900年", "エネルギー量子の考えを発表"],
+    ["その後", "アインシュタイン・ボーアが発展"],
+    ["1919年", "1918年のノーベル賞を受ける"],
+  ];
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>プランクと量子の考えの年表</title>
+      <line x1="30" y1="20" x2="30" y2="184" stroke={GRAY} strokeWidth="2" />
+      {ev.map(([y, t], i) => (
+        <g key={y} transform={`translate(0 ${26 + i * 38})`}>
+          <circle
+            cx="30"
+            cy="0"
+            r="6"
+            fill={i === 2 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="44" y="4" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <text x="104" y="4" fontSize="10.5" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -7312,6 +7455,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "raman-scatter": RamanScatter,
   "raman-lines": RamanLines,
   "raman-energy": RamanEnergy,
+  "planck-curve": PlanckCurve,
+  "planck-steps": PlanckSteps,
+  "planck-timeline": PlanckTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

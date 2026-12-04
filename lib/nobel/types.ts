@@ -132,7 +132,10 @@ export type NobelFigKey =
   | "landsteiner-timeline"
   | "raman-scatter"
   | "raman-lines"
-  | "raman-energy";
+  | "raman-energy"
+  | "planck-curve"
+  | "planck-steps"
+  | "planck-timeline";
 
 export interface NobelLaureate {
   id: string;
