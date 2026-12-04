@@ -3821,6 +3821,276 @@ function ManabeShare() {
   );
 }
 
+function Mouse({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <ellipse
+        cx={x}
+        cy={y}
+        rx="30"
+        ry="17"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx={x + 26}
+        cy={y - 14}
+        r="7"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle cx={x + 22} cy={y - 2} r="1.8" fill={INK} />
+      <path
+        d={`M${x - 30} ${y} q-14 -4 -18 10`}
+        fill="none"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+    </g>
+  );
+}
+
+function SakaguchiPuzzle() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        マウスから胸腺を取りのぞくと、免疫が弱まると予想されたのに、じっさいには自分の組織を攻撃する炎症が起きた、という図
+      </title>
+      <Mouse x={80} y={84} />
+      <circle cx="76" cy="84" r="6" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="84" y="124" textAnchor="middle" fontSize="10.5" {...T}>
+        胸腺（T細胞が育つ場所）
+      </text>
+      <text
+        x="84"
+        y="140"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        を取りのぞく
+      </text>
+      <Arrow x1={126} y1={66} x2={166} y2={44} />
+      <Arrow x1={126} y1={100} x2={166} y2={122} />
+      <rect
+        x="172"
+        y="22"
+        width="176"
+        height="44"
+        rx="8"
+        fill="#fff"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+      />
+      <text x="260" y="40" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        予想
+      </text>
+      <text x="260" y="56" textAnchor="middle" fontSize="11.5" {...T}>
+        免疫が弱まるはず
+      </text>
+      <rect
+        x="172"
+        y="100"
+        width="176"
+        height="48"
+        rx="8"
+        fill="#FBE3DC"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="260"
+        y="118"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        じっさい
+      </text>
+      <text
+        x="260"
+        y="136"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        自分の組織を攻撃する炎症
+      </text>
+    </svg>
+  );
+}
+
+function SakaguchiTreg() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        攻撃するT細胞が自分の組織を攻撃しようとするのを、制御性T細胞がおさえている、という図
+      </title>
+      <circle
+        cx="64"
+        cy="74"
+        r="38"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="64"
+        y="71"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        攻撃する
+      </text>
+      <text
+        x="64"
+        y="86"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        T細胞
+      </text>
+      <line
+        x1="106"
+        y1="74"
+        x2="232"
+        y2="74"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="6 5"
+      />
+      <line x1="168" y1="60" x2="168" y2="88" stroke={INK} strokeWidth="4" />
+      <line x1="168" y1="88" x2="168" y2="104" stroke={INK} strokeWidth="1.5" />
+      <circle
+        cx="168"
+        cy="126"
+        r="24"
+        fill="#CDEBD6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="168"
+        y="124"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        制御性
+      </text>
+      <text
+        x="168"
+        y="137"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        T細胞
+      </text>
+      <rect
+        x="240"
+        y="40"
+        width="104"
+        height="68"
+        rx="10"
+        fill="#FFF3C9"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="292"
+        y="71"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        自分の体の
+      </text>
+      <text
+        x="292"
+        y="86"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        組織
+      </text>
+      <text
+        x="168"
+        y="24"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        「おさえる役」が攻撃を止める
+      </text>
+    </svg>
+  );
+}
+
+function SakaguchiTimeline() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        1977年に愛知県がんセンターへ、1979年に研究を始め、1995年に制御性T細胞を見分け、2003年にFoxp3とのつながりを示し、2025年にノーベル賞、という年表
+      </title>
+      <line x1="16" y1="40" x2="344" y2="40" stroke={INK} strokeWidth="2" />
+      {[
+        [34, "1977", "がん", "センターへ"],
+        [104, "1979", "研究を", "始める"],
+        [180, "1995", "細胞を", "見分ける"],
+        [256, "2003", "Foxp3と", "つながる"],
+        [326, "2025", "ノーベル", "賞"],
+      ].map(([x, y, a, b]) => (
+        <g key={String(x)}>
+          <circle
+            cx={Number(x)}
+            cy={40}
+            r="6"
+            fill={x === 326 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={Number(x)}
+            y={24}
+            textAnchor="middle"
+            fontSize="11.5"
+            fontWeight="900"
+            {...T}
+          >
+            {y}
+          </text>
+          <text x={Number(x)} y={64} textAnchor="middle" fontSize="10" {...T}>
+            {a}
+          </text>
+          <text x={Number(x)} y={78} textAnchor="middle" fontSize="10" {...T}>
+            {b}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="108" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        研究を始めてから受賞まで、46年
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -3875,6 +4145,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "led-rgb": LedRgb,
   "led-layers": LedLayers,
   "led-compare": LedCompare,
+  "sakaguchi-puzzle": SakaguchiPuzzle,
+  "sakaguchi-treg": SakaguchiTreg,
+  "sakaguchi-timeline": SakaguchiTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

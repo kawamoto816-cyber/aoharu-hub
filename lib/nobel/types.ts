@@ -87,7 +87,10 @@ export type NobelFigKey =
   | "yoshino-use"
   | "manabe-co2"
   | "manabe-column"
-  | "manabe-share";
+  | "manabe-share"
+  | "sakaguchi-puzzle"
+  | "sakaguchi-treg"
+  | "sakaguchi-timeline";
 
 export interface NobelLaureate {
   id: string;
