@@ -86,6 +86,7 @@ export const SUZUKI: NobelLaureate = {
   related: [
     { label: "中学理科（化学変化と原子・分子）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・有機化合物と触媒）", href: "/learn/ko-rika" },
+    { label: "根岸英一（いっしょに受賞）", href: "/learn/nobel/negishi" },
     { label: "野依良治（触媒の研究で化学賞）", href: "/learn/nobel/noyori" },
   ],
   sources: [
