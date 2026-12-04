@@ -3126,6 +3126,161 @@ function KajitaMass() {
   );
 }
 
+function LedRgb() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        赤・緑・青の3色の光がそろうと白い光になる。赤と緑のLEDは早くからあったが、青だけが30年ものあいだ作れなかった、という図
+      </title>
+      <circle cx="70" cy="52" r="32" fill={RED} opacity="0.85" />
+      <circle cx="108" cy="52" r="32" fill={GREEN} opacity="0.85" />
+      <circle cx="89" cy="84" r="32" fill={BLUE} opacity="0.85" />
+      <circle cx="89" cy="64" r="9" fill="#fff" stroke={INK} strokeWidth="1" />
+      <text x="89" y="138" textAnchor="middle" fontSize="11" {...T}>
+        赤＋緑＋青＝白
+      </text>
+      <Box
+        x={186}
+        y={10}
+        w={166}
+        h={34}
+        lines={["赤・緑のLED：早くからあった"]}
+        fs={10.5}
+      />
+      <Box
+        x={186}
+        y={54}
+        w={166}
+        h={50}
+        fill="#CFE3F7"
+        lines={["青のLED", "30年ものあいだ作れなかった"]}
+        bold
+        fs={10.5}
+      />
+      <text x="269" y="128" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        青がないと、白い光が作れない
+      </text>
+    </svg>
+  );
+}
+
+function LedLayers() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        LEDは、電子が多いn型の層と、電子が足りない（穴が多い）p型の層を重ねたもの。電子と穴がまん中で出会うと光が出る、という図
+      </title>
+      <rect
+        x="60"
+        y="14"
+        width="240"
+        height="36"
+        fill="#FDF3CF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="37" textAnchor="middle" fontSize="12" {...T}>
+        p型の層（電子が足りない＝穴が多い）
+      </text>
+      <rect
+        x="60"
+        y="50"
+        width="240"
+        height="22"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="66"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        ここで出会って光が出る
+      </text>
+      <rect
+        x="60"
+        y="72"
+        width="240"
+        height="36"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="95" textAnchor="middle" fontSize="12" {...T}>
+        n型の層（電子が多い）
+      </text>
+      <Arrow x1={308} y1={61} x2={346} y2={61} />
+      <Arrow x1={52} y1={61} x2={14} y2={61} />
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        青い光には「窒化ガリウム」が必要。
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        きれいな結晶も、p型の層も、作るのがむずかしかった
+      </text>
+    </svg>
+  );
+}
+
+function Bar({
+  y,
+  w,
+  label,
+  value,
+  c,
+}: {
+  y: number;
+  w: number;
+  label: string;
+  value: string;
+  c: string;
+}) {
+  return (
+    <g>
+      <text x="92" y={y + 13} textAnchor="end" fontSize="11" {...T}>
+        {label}
+      </text>
+      <rect
+        x="98"
+        y={y}
+        width={w}
+        height="18"
+        fill={c}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text x={104 + w} y={y + 13} fontSize="11" fontWeight="900" {...T}>
+        {value}
+      </text>
+    </g>
+  );
+}
+
+function LedCompare() {
+  return (
+    <svg viewBox="0 0 360 210" role="img" className="block h-auto w-full">
+      <title>
+        明るさの効率は、白熱電球が16、蛍光灯が70近く、LEDの最高記録が300あまり（ルーメン毎ワット）。寿命は白熱電球が1000時間、蛍光灯が約1万時間、LEDが10万時間、というグラフ
+      </title>
+      <text x="8" y="16" fontSize="11.5" fontWeight="900" {...T}>
+        同じ電気でどれだけ明るいか（ルーメン／ワット）
+      </text>
+      <Bar y={24} w={10} label="白熱電球" value="16" c={GRAY} />
+      <Bar y={48} w={44} label="蛍光灯" value="70近く" c={GRAY} />
+      <Bar y={72} w={190} label="LED（記録）" value="300あまり" c={YEL} />
+      <text x="8" y="122" fontSize="11.5" fontWeight="900" {...T}>
+        どれだけ長く使えるか（時間）
+      </text>
+      <Bar y={130} w={2} label="白熱電球" value="1,000" c={GRAY} />
+      <Bar y={154} w={19} label="蛍光灯" value="約10,000" c={GRAY} />
+      <Bar y={178} w={190} label="LED" value="100,000" c={YEL} />
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -3177,6 +3332,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "kajita-three": KajitaThree,
   "kajita-earth": KajitaEarth,
   "kajita-mass": KajitaMass,
+  "led-rgb": LedRgb,
+  "led-layers": LedLayers,
+  "led-compare": LedCompare,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {

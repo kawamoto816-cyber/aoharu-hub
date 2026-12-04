@@ -75,7 +75,10 @@ export type NobelFigKey =
   | "omura-timeline"
   | "kajita-three"
   | "kajita-earth"
-  | "kajita-mass";
+  | "kajita-mass"
+  | "led-rgb"
+  | "led-layers"
+  | "led-compare";
 
 export interface NobelLaureate {
   id: string;
