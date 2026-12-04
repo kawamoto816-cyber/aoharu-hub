@@ -57,6 +57,20 @@ export const OHSUMI: NobelLaureate = {
     {
       title: "何時間も見つづけた",
       body: "液胞の中で粒が動き回るようすを、大隅は何時間も見つづけたという。液胞は、光学顕微鏡で見える細胞の中の小さな器官だった。",
+      image: {
+        src: "/media/nobel/ohsumi-yeast.jpg",
+        width: 1200,
+        height: 1200,
+        alt: "灰色の背景に、丸い細胞がいくつか。小さな細胞が親の細胞にくっついているものもある",
+        caption: "顕微鏡で見た酵母（出芽酵母）の細胞",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Masur",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:S_cerevisiae_under_DIC_microscopy.jpg",
+        },
+      },
     },
     {
       title: "毎日つくるたんぱく質は、食べる量より多い",

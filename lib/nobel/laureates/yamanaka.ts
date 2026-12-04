@@ -56,6 +56,22 @@ export const YAMANAKA: NobelLaureate = {
     {
       title: "時計の針をもどす",
       body: "科学技術振興機構は、この発見を、細胞の「時計の針をもどす」技術と紹介している。皮ふの細胞にわずか4つの遺伝子を入れるだけで、一見不可能に思えることが実現できた、と書いている。",
+      image: {
+        src: "/media/nobel/yamanaka-ips.jpg",
+        width: 1200,
+        height: 960,
+        alt: "黒い背景に、紫と緑にそまった細胞がぎっしり集まった丸いかたまり",
+        caption:
+          "ヒトのiPS細胞のかたまり。多能性の目印になる分子を、色でそめて見えるようにしたもの",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Daria Goliusova",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BC%D0%BC%D1%83%D0%BD%D0%BE%D1%86%D0%B8%D1%82%D0%BE%D1%85%D0%B8%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%BA%D1%80%D0%B0%D1%88%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B_%D0%BA%D0%BB%D0%B5%D1%82%D0%BE%D0%BA_%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D0%B0.tif",
+        },
+      },
     },
     {
       title: "4つから、3つへ",

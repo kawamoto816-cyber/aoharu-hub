@@ -71,6 +71,20 @@ export const OMURA: NobelLaureate = {
     {
       title: "日本でも使われる薬",
       body: "イベルメクチンは、日本では2002年に発売され、九州南部や沖縄に患者がいる腸の寄生虫の病気に使われるようになった。2006年には、疥癬（かいせん）という皮ふの病気にも使えるようになった。",
+      image: {
+        src: "/media/nobel/omura-ivermectin.jpg",
+        width: 1200,
+        height: 936,
+        alt: "黒い背景に、灰色・白・赤の玉を棒でつないだ、大きな分子の模型",
+        caption: "イベルメクチンの分子の模型（灰色は炭素、白は水素、赤は酸素）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Ben Mills",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Ivermectin-B1a-from-xtal-3D-bs-17.png",
+        },
+      },
     },
   ],
   impact: {
