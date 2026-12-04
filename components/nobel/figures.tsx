@@ -5737,6 +5737,223 @@ function DnaCopy() {
   );
 }
 
+function BohrCollapse() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        それまでの理論では、原子核のまわりを回る電子は光を出しながらエネルギーを失い、うずをまいて原子核に落ちてしまうはずだった、という図
+      </title>
+      <path
+        d={Array.from({ length: 90 }, (_, n) => {
+          const t = (n / 89) * Math.PI * 6;
+          const r = 62 - (n / 89) * 54;
+          return `${n === 0 ? "M" : "L"}${(100 + r * Math.cos(t)).toFixed(1)} ${(88 + r * Math.sin(t)).toFixed(1)}`;
+        }).join(" ")}
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="1.8"
+        strokeDasharray="5 3"
+      />
+      <circle
+        cx="100"
+        cy="88"
+        r="8"
+        fill={RED}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="162"
+        cy="88"
+        r="5"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="100" y="170" textAnchor="middle" fontSize="11" {...T}>
+        うずをまいて落ちるはず
+      </text>
+      <text
+        x="262"
+        y="34"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        それまでの理論だと
+      </text>
+      <text x="262" y="58" textAnchor="middle" fontSize="11" {...T}>
+        ・原子はつぶれてしまう
+      </text>
+      <text x="262" y="76" textAnchor="middle" fontSize="11" {...T}>
+        ・光はなめらかな色の帯になる
+      </text>
+      <text
+        x="262"
+        y="108"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        じっさいは
+      </text>
+      <text x="262" y="130" textAnchor="middle" fontSize="11" {...T}>
+        ・原子はつぶれない
+      </text>
+      <text x="262" y="148" textAnchor="middle" fontSize="11" {...T}>
+        ・光は決まった色の線だけ
+      </text>
+    </svg>
+  );
+}
+
+function BohrOrbits() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        電子は決まった軌道だけを回る。外がわの軌道から内がわの軌道へとびうつるとき、差のエネルギーが光として出る、という図
+      </title>
+      {[22, 46, 78].map((r) => (
+        <circle
+          key={r}
+          cx="110"
+          cy="96"
+          r={r}
+          fill="none"
+          stroke={GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <circle
+        cx="110"
+        cy="96"
+        r="8"
+        fill={RED}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="188"
+        cy="96"
+        r="5"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+        strokeDasharray="2 2"
+      />
+      <circle
+        cx="156"
+        cy="96"
+        r="5"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <Arrow x1={182} y1={96} x2={164} y2={96} />
+      <path
+        d="M160 86 q8 -10 16 0 q8 10 16 0 q8 -10 16 0 q8 10 16 0 q8 -10 16 0"
+        fill="none"
+        stroke="#7A3FC4"
+        strokeWidth="2.5"
+      />
+      <text
+        x="262"
+        y="72"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill="#7A3FC4"
+      >
+        光が出る
+      </text>
+      <text x="270" y="116" textAnchor="middle" fontSize="10.5" {...T}>
+        光のエネルギー
+      </text>
+      <text x="270" y="132" textAnchor="middle" fontSize="10.5" {...T}>
+        ＝2つの軌道の
+      </text>
+      <text x="270" y="148" textAnchor="middle" fontSize="10.5" {...T}>
+        エネルギーの差
+      </text>
+      <text x="110" y="186" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        ゆるされた軌道は、とびとび
+      </text>
+    </svg>
+  );
+}
+
+function BohrLines() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        水素の出す光は、赤、青緑、青、紫の決まった色の線になる。ボーアの考えで計算すると、この線の位置が説明できた、という図
+      </title>
+      <text
+        x="180"
+        y="18"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        水素が出す光（目に見える線。位置はイメージ）
+      </text>
+      <rect
+        x="30"
+        y="30"
+        width="300"
+        height="46"
+        fill="#15172B"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {[
+        [296, "#E4572E"],
+        [148, "#3FC4C4"],
+        [96, "#4A6CF2"],
+        [68, "#7A3FC4"],
+      ].map(([x, c]) => (
+        <line
+          key={String(x)}
+          x1={Number(x)}
+          y1={32}
+          x2={Number(x)}
+          y2={74}
+          stroke={String(c)}
+          strokeWidth="4"
+        />
+      ))}
+      <text x="296" y="92" textAnchor="middle" fontSize="10" {...T}>
+        赤
+      </text>
+      <text x="148" y="92" textAnchor="middle" fontSize="10" {...T}>
+        青緑
+      </text>
+      <text x="96" y="92" textAnchor="middle" fontSize="10" {...T}>
+        青
+      </text>
+      <text x="68" y="92" textAnchor="middle" fontSize="10" {...T}>
+        紫
+      </text>
+      <text
+        x="180"
+        y="118"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        軌道のとびうつりで、線の色が計算どおりに出る
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        計算した定数と、実験の値とのちがいは1%
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -5815,6 +6032,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "dna-parts": DnaParts,
   "dna-helix": DnaHelix,
   "dna-copy": DnaCopy,
+  "bohr-collapse": BohrCollapse,
+  "bohr-orbits": BohrOrbits,
+  "bohr-lines": BohrLines,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

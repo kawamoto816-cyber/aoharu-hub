@@ -111,7 +111,10 @@ export type NobelFigKey =
   | "fleming-timeline"
   | "dna-parts"
   | "dna-helix"
-  | "dna-copy";
+  | "dna-copy"
+  | "bohr-collapse"
+  | "bohr-orbits"
+  | "bohr-lines";
 
 export interface NobelLaureate {
   id: string;
