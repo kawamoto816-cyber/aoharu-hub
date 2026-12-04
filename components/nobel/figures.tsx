@@ -5245,6 +5245,205 @@ function RontgenSpread() {
   );
 }
 
+function FlemingPlate() {
+  const dots: [number, number][] = [];
+  for (let i = 0; i < 46; i++) {
+    const a = (i * 137.5 * Math.PI) / 180;
+    const r = 12 + ((i * 29) % 52);
+    const x = 110 + r * Math.cos(a);
+    const y = 86 + r * Math.sin(a);
+    if ((x - 132) ** 2 + (y - 66) ** 2 > 34 ** 2) dots.push([x, y]);
+  }
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        細菌を育てている丸い皿にカビが生え、カビのまわりだけ細菌が消えている、という図
+      </title>
+      <circle
+        cx="110"
+        cy="86"
+        r="72"
+        fill="#F4EBD0"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <circle
+        cx="132"
+        cy="66"
+        r="34"
+        fill="#fff"
+        stroke={GRAY}
+        strokeWidth="1.2"
+        strokeDasharray="4 3"
+      />
+      {dots.map(([x, y], i) => (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r="3.2"
+          fill={YEL}
+          stroke={INK}
+          strokeWidth="0.8"
+        />
+      ))}
+      <circle
+        cx="132"
+        cy="66"
+        r="13"
+        fill={GREEN}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <line x1="145" y1="60" x2="216" y2="36" stroke={INK} strokeWidth="1" />
+      <text x="220" y="40" fontSize="11.5" fontWeight="900" fill={GREEN}>
+        たまたま生えたカビ
+      </text>
+      <line x1="160" y1="80" x2="216" y2="80" stroke={INK} strokeWidth="1" />
+      <text x="220" y="78" fontSize="11.5" fontWeight="900" fill={RED}>
+        まわりだけ
+      </text>
+      <text x="220" y="94" fontSize="11.5" fontWeight="900" fill={RED}>
+        細菌が消えている
+      </text>
+      <line x1="150" y1="128" x2="216" y2="134" stroke={INK} strokeWidth="1" />
+      <text x="220" y="138" fontSize="11" {...T}>
+        細菌のかたまり
+      </text>
+      <text x="110" y="174" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        細菌を育てている皿
+      </text>
+    </svg>
+  );
+}
+
+function FlemingDilute() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        カビを育てた液を500倍から800倍にうすめても、細菌がふえるのをおさえた、という図
+      </title>
+      <path
+        d="M40 40 h44 v70 a22 22 0 0 1 -44 0 Z"
+        fill="#CDEBD6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="62"
+        y="30"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        カビを育てた液
+      </text>
+      <Arrow x1={96} y1={84} x2={146} y2={84} />
+      <text x="121" y="74" textAnchor="middle" fontSize="10.5" {...T}>
+        うすめる
+      </text>
+      <path
+        d="M158 40 h44 v70 a22 22 0 0 1 -44 0 Z"
+        fill="#EEF7F0"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="30"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        500〜800倍
+      </text>
+      <Arrow x1={214} y1={84} x2={258} y2={84} />
+      <circle
+        cx="302"
+        cy="84"
+        r="36"
+        fill="#F4EBD0"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="302"
+        y="80"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        細菌が
+      </text>
+      <text
+        x="302"
+        y="95"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        ふえない
+      </text>
+      <text x="180" y="156" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        それほどうすめても、ブドウ球菌がふえるのをおさえた
+      </text>
+    </svg>
+  );
+}
+
+function FlemingTimeline() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        1922年にリゾチーム、1928年にカビに気づく、1929年に論文、1938年にオックスフォードで研究が決まる、1941年に人への使用の結果、1945年にノーベル賞、という年表
+      </title>
+      <line x1="16" y1="40" x2="344" y2="40" stroke={INK} strokeWidth="2" />
+      {[
+        [30, "1922", "リゾ", "チーム"],
+        [90, "1928", "カビに", "気づく"],
+        [150, "1929", "論文", ""],
+        [210, "1938", "オックス", "フォード"],
+        [270, "1941", "人への", "使用の結果"],
+        [330, "1945", "ノーベル", "賞"],
+      ].map(([x, y, a, b]) => (
+        <g key={String(x)}>
+          <circle
+            cx={Number(x)}
+            cy={40}
+            r="6"
+            fill={x === 330 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={Number(x)}
+            y={24}
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            {y}
+          </text>
+          <text x={Number(x)} y={64} textAnchor="middle" fontSize="9.5" {...T}>
+            {a}
+          </text>
+          <text x={Number(x)} y={78} textAnchor="middle" fontSize="9.5" {...T}>
+            {b}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="108" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        カビに気づいてから、薬になるまで10年あまり
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -5317,6 +5516,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "rontgen-setup": RontgenSetup,
   "rontgen-through": RontgenThrough,
   "rontgen-spread": RontgenSpread,
+  "fleming-plate": FlemingPlate,
+  "fleming-dilute": FlemingDilute,
+  "fleming-timeline": FlemingTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

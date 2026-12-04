@@ -105,7 +105,10 @@ export type NobelFigKey =
   | "einstein-timeline"
   | "rontgen-setup"
   | "rontgen-through"
-  | "rontgen-spread";
+  | "rontgen-spread"
+  | "fleming-plate"
+  | "fleming-dilute"
+  | "fleming-timeline";
 
 export interface NobelLaureate {
   id: string;
