@@ -66,7 +66,10 @@ export type NobelFigKey =
   | "yamanaka-use"
   | "coupling-meet"
   | "coupling-three"
-  | "coupling-use";
+  | "coupling-use"
+  | "ohsumi-recycle"
+  | "ohsumi-vacuole"
+  | "ohsumi-genes";
 
 export interface NobelLaureate {
   id: string;

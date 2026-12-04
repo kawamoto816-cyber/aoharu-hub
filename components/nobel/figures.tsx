@@ -2618,6 +2618,210 @@ function CouplingUse() {
   );
 }
 
+function OhsumiRecycle() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        細胞は、自分の中のたんぱく質を分解してアミノ酸にもどし、それを材料に新しいたんぱく質をつくる。細胞の中のリサイクル、という図
+      </title>
+      <Box
+        x={8}
+        y={50}
+        w={104}
+        h={50}
+        lines={["細胞の中の", "たんぱく質"]}
+        fs={11.5}
+      />
+      <Arrow x1={116} y1={66} x2={140} y2={50} />
+      <Box
+        x={144}
+        y={12}
+        w={80}
+        h={44}
+        fill={YEL}
+        lines={["分解する"]}
+        bold
+        fs={12}
+      />
+      <Arrow x1={228} y1={40} x2={250} y2={62} />
+      <Box
+        x={248}
+        y={50}
+        w={104}
+        h={50}
+        fill="#CDEBD6"
+        lines={["アミノ酸", "（材料）"]}
+        fs={11.5}
+      />
+      <path
+        d="M300 104 Q180 150 62 104"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1.8"
+      />
+      <polygon points="62,104 73,103 68,113" fill={INK} />
+      <text
+        x="180"
+        y="146"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        新しいたんぱく質をつくる
+      </text>
+    </svg>
+  );
+}
+
+function OhsumiVacuole() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        栄養がなくなった酵母の細胞では、細胞質の一部が膜に包まれて液胞に運ばれる。分解する酵素がない酵母では、液胞の中に粒がたまって動き回るのが見えた、という図
+      </title>
+      <text
+        x="90"
+        y="16"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        ふつうのとき
+      </text>
+      <ellipse
+        cx="90"
+        cy="82"
+        rx="74"
+        ry="54"
+        fill="#FDF3CF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="104"
+        cy="84"
+        r="28"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="104" y="88" textAnchor="middle" fontSize="11" {...T}>
+        液胞
+      </text>
+      <text x="90" y="152" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        酵母の細胞
+      </text>
+      <Arrow x1={170} y1={82} x2={192} y2={82} />
+      <text
+        x="270"
+        y="16"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        栄養がなくなると
+      </text>
+      <ellipse
+        cx="270"
+        cy="82"
+        rx="74"
+        ry="54"
+        fill="#FDF3CF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="284"
+        cy="84"
+        r="34"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {[
+        [272, 72],
+        [292, 68],
+        [300, 90],
+        [280, 98],
+        [266, 92],
+        [288, 82],
+      ].map(([x, y], i) => (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r="5"
+          fill={RED}
+          stroke={INK}
+          strokeWidth="1"
+        />
+      ))}
+      <circle cx="222" cy="70" r="6" fill={RED} stroke={INK} strokeWidth="1" />
+      <Arrow x1={230} y1={72} x2={248} y2={78} />
+      <text
+        x="270"
+        y="152"
+        textAnchor="middle"
+        fontSize="10.5"
+        fill={RED}
+        fontWeight="900"
+      >
+        粒が液胞の中で動き回る
+      </text>
+    </svg>
+  );
+}
+
+function OhsumiGenes() {
+  return (
+    <svg viewBox="0 0 360 130" role="img" className="block h-auto w-full">
+      <title>
+        1993年からオートファジーにかかわる遺伝子をさがし、おもな14個を見つけた。のちに全部で18個とされ、同じなかまの遺伝子はヒトや植物にもある、という図
+      </title>
+      <Box
+        x={8}
+        y={14}
+        w={104}
+        h={56}
+        lines={["1993年から", "遺伝子をさがす"]}
+        fs={11.5}
+      />
+      <Arrow x1={116} y1={42} x2={132} y2={42} />
+      <Box
+        x={136}
+        y={14}
+        w={96}
+        h={56}
+        fill={YEL}
+        lines={["ATG遺伝子", "おもな14個"]}
+        bold
+        fs={11.5}
+      />
+      <Arrow x1={236} y1={42} x2={252} y2={42} />
+      <Box
+        x={256}
+        y={14}
+        w={96}
+        h={56}
+        lines={["のちに", "全部で18個"]}
+        fs={11.5}
+      />
+      <Box
+        x={60}
+        y={86}
+        w={240}
+        h={34}
+        fill="#CDEBD6"
+        lines={["酵母だけでなく、ヒトや植物にもある"]}
+        fs={11.5}
+      />
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -2660,6 +2864,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "coupling-meet": CouplingMeet,
   "coupling-three": CouplingThree,
   "coupling-use": CouplingUse,
+  "ohsumi-recycle": OhsumiRecycle,
+  "ohsumi-vacuole": OhsumiVacuole,
+  "ohsumi-genes": OhsumiGenes,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {
