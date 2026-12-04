@@ -81,7 +81,10 @@ export type NobelFigKey =
   | "led-compare"
   | "honjo-brake"
   | "honjo-release"
-  | "honjo-timeline";
+  | "honjo-timeline"
+  | "yoshino-relay"
+  | "yoshino-cell"
+  | "yoshino-use";
 
 export interface NobelLaureate {
   id: string;

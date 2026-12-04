@@ -3501,6 +3501,161 @@ function HonjoTimeline() {
   );
 }
 
+function YoshinoRelay() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        1970年代にウィッティンガムが2ボルトあまりの電池を、1980年にグッドイナフが4ボルトを出せる正極を、1985年に吉野が世の中で使える電池をつくった、という図
+      </title>
+      <Box
+        x={8}
+        y={12}
+        w={108}
+        h={84}
+        lines={[
+          "ウィッティンガム",
+          "1970年代",
+          "2ボルトあまり",
+          "爆発しやすい",
+        ]}
+        fs={10.5}
+      />
+      <Arrow x1={118} y1={54} x2={124} y2={54} />
+      <Box
+        x={126}
+        y={12}
+        w={108}
+        h={84}
+        lines={["グッドイナフ", "1980年", "4ボルトを出せる", "正極"]}
+        fs={10.5}
+      />
+      <Arrow x1={236} y1={54} x2={242} y2={54} />
+      <Box
+        x={244}
+        y={12}
+        w={108}
+        h={84}
+        fill={YEL}
+        lines={["吉野彰", "1985年", "世の中で使える", "電池"]}
+        bold
+        fs={10.5}
+      />
+      <text x="180" y="122" textAnchor="middle" fontSize="11.5" {...T}>
+        1991年、リチウムイオン電池が発売される
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        3人が3分の1ずつ受賞（2019年）
+      </text>
+    </svg>
+  );
+}
+
+function YoshinoCell() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        リチウムイオン電池は、コバルトの酸化物の正極と、石油コークス（炭素の材料）の負極のあいだを、リチウムイオンが行ったり来たりする、という図
+      </title>
+      <rect
+        x="20"
+        y="20"
+        width="100"
+        height="84"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="70"
+        y="56"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        負極
+      </text>
+      <text x="70" y="74" textAnchor="middle" fontSize="10.5" {...T}>
+        石油コークス
+      </text>
+      <text x="70" y="88" textAnchor="middle" fontSize="10.5" {...T}>
+        （炭素の材料）
+      </text>
+      <rect
+        x="240"
+        y="20"
+        width="100"
+        height="84"
+        fill="#FDF3CF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="290"
+        y="56"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        正極
+      </text>
+      <text x="290" y="74" textAnchor="middle" fontSize="10.5" {...T}>
+        コバルトの
+      </text>
+      <text x="290" y="88" textAnchor="middle" fontSize="10.5" {...T}>
+        酸化物
+      </text>
+      <Ball x={150} y={46} r={9} c={RED} />
+      <Ball x={180} y={46} r={9} c={RED} />
+      <Ball x={210} y={46} r={9} c={RED} />
+      <Arrow x1={136} y1={72} x2={224} y2={72} />
+      <Arrow x1={224} y1={90} x2={136} y2={90} />
+      <text
+        x="180"
+        y="124"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        リチウムイオンが行ったり来たり
+      </text>
+      <text x="180" y="142" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        はげしく反応する金属のリチウムを、負極に使わない
+      </text>
+    </svg>
+  );
+}
+
+function YoshinoUse() {
+  return (
+    <svg viewBox="0 0 360 110" role="img" className="block h-auto w-full">
+      <title>
+        リチウムイオン電池は、けいたい電話、ノートパソコン、電気自動車に使われ、太陽光や風力でつくった電気をためることもできる、という図
+      </title>
+      <Box x={8} y={10} w={80} h={44} lines={["けいたい", "電話"]} fs={11} />
+      <Box x={96} y={10} w={80} h={44} lines={["ノート", "パソコン"]} fs={11} />
+      <Box x={184} y={10} w={80} h={44} lines={["電気", "自動車"]} fs={11} />
+      <Box
+        x={272}
+        y={10}
+        w={80}
+        h={44}
+        fill="#CDEBD6"
+        lines={["太陽光・風力", "の電気をためる"]}
+        fs={10}
+      />
+      <text x="180" y="82" textAnchor="middle" fontSize="11.5" {...T}>
+        軽くて、じょうぶで、何百回も充電できる
+      </text>
+      <text x="180" y="100" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        化石燃料にたよらない社会への道
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -3558,6 +3713,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
+  "yoshino-relay": YoshinoRelay,
+  "yoshino-cell": YoshinoCell,
+  "yoshino-use": YoshinoUse,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {
