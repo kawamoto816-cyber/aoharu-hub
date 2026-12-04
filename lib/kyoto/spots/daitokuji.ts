@@ -36,11 +36,73 @@ export const DAITOKUJI: KyotoSpot = {
     label: "大徳寺の紹介（nippon.com）",
     url: "https://www.nippon.com/ja/guide-to-japan/gu900056/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/daitokuji-t1.jpg",
+      width: 1280,
+      height: 853,
+      alt: "正面から見た勅使門。白いへいがつづく",
+      caption: "勅使門を正面から",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:160206_Daitoku-ji_Kyoto_Japan02s3.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/daitokuji-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "石だたみの道の左に、二重の屋根のお堂と松の木がならぶ",
+      caption: "松と石だたみの境内",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:251230_Daitoku-ji_Kyoto_Japan01s3.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/daitokuji-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "松の木のむこうに見える、二重の屋根の大きなお堂",
+      caption: "松のむこうのお堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:090228_Daitoku-ji_Kyoto_Japan03s5.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "一直線の伽藍と、22の塔頭",
       body: "勅使門・三門・仏殿・法堂が一直線にならび、すべて重要文化財です。そのまわりに、戦国の武将たちが建てた塔頭が広がり、いまも2つの別院と22の塔頭が残ります。",
       kata: ["tatemono", "ricchi"],
+      image: {
+        src: "/media/kyoto/daitokuji-p0.jpg",
+        width: 1280,
+        height: 853,
+        alt: "丸くもり上がった屋根の門。うしろに朱色の大きな門が見える",
+        caption: "勅使門。うしろに朱色の三門が見える",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:160206_Daitoku-ji_Kyoto_Japan01s3.jpg",
+        },
+      },
     },
     {
       title: "利休の三門「金毛閣」",
@@ -65,6 +127,21 @@ export const DAITOKUJI: KyotoSpot = {
     {
       title: "聚楽第から来たと伝わる唐門",
       body: "方丈の南の唐門（国宝）は、秀吉の聚楽第から移したと伝わります。唐破風の下には豊臣家の「五七桐」の金具があり、「日暮門」ともよばれます。",
+      image: {
+        src: "/media/kyoto/daitokuji-s2.jpg",
+        width: 1280,
+        height: 991,
+        alt: "かざりの多い屋根をもつ門の白黒写真",
+        caption: "唐門（古い写真）",
+        credit: {
+          via: "Wikimedia Commons",
+          author:
+            "Imperial Japanese Commission to the Panama-Pacific International Exposition",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Karamon_of_Daitokuji_(119).jpg",
+        },
+      },
     },
   ],
   values: [
@@ -90,6 +167,33 @@ export const DAITOKUJI: KyotoSpot = {
     {
       id: "kitanotenmangu",
       text: "秀吉は1585年に大徳寺で、1587年に北野で大きな茶会を開きました。2つの茶会の場所を地図で確かめましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "勅使門から奥へ、一直線にならぶ重要文化財の建物を数えよう。いくつ？",
+      choices: ["2つ", "3つ", "4つ", "5つ"],
+      answer: 2,
+      reveal: "4つ。勅使門・三門・仏殿・法堂がならびます。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "朱色の三門を見つけよう。この門のもう1つの名前は？",
+      choices: ["金毛閣", "矢の根門", "日暮門", "三光門"],
+      answer: 0,
+      reveal: "金毛閣。千利休が上の階を造ったことで知られます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。応仁の乱のあと、大徳寺を立て直した僧はだれ？",
+      choices: ["栄西", "一休宗純", "夢窓疎石", "沢庵"],
+      answer: 1,
+      reveal:
+        "一休宗純。寺には、きびしい表情の老僧としてえがかれた肖像画が伝わります。",
     },
   ],
   quiz: [

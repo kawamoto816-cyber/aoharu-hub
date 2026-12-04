@@ -38,6 +38,53 @@ export const KODAIJI: KyotoSpot = {
     label: "高台寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.kodaiji.com/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/kodaiji-t1.jpg",
+      width: 1280,
+      height: 853,
+      alt: "赤いもみじにかこまれた池",
+      caption: "庭の池ともみじ",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "lumoplank",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kodai-ji,_Kyoto_-_Kodaiji7301.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kodaiji-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "こけの丘と池、屋根つきの廊下が見える庭",
+      caption: "初夏の庭",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Celuici",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kodai-ji_gardens,_May_2017_1.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kodaiji-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "石のあいだの水に、赤い落ち葉がうかぶ",
+      caption: "水にうかぶ落ち葉",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KimonBerlin",
+        license: "CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Red_leaves_in_water,_Kodai-ji_(2645259938).jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "霊屋の高台寺蒔絵",
@@ -53,6 +100,21 @@ export const KODAIJI: KyotoSpot = {
       title: "山の上の2つの茶室",
       body: "境内のいちばん上に、傘亭と時雨亭という2つの茶室があります（重要文化財）。どちらも伏見城から移したもので、千利休の好みと伝わります。",
       kata: ["tatemono", "kurashi"],
+      image: {
+        src: "/media/kyoto/kodaiji-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "かやぶき屋根の小さな建物。丸い窓がある",
+        caption: "傘亭・時雨亭",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Ｈｉｒｏ２００６",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%8F%B0%E5%AF%BA_%E5%82%98%E4%BA%AD%E3%83%BB%E6%99%82%E9%9B%A8%E4%BA%AD.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -67,6 +129,21 @@ export const KODAIJI: KyotoSpot = {
     {
       title: "船と車の天井",
       body: "開山堂の天井には、秀吉の御座船と御所車の天井を移したと伝わる部分があります。開山堂は、もとは持仏堂でした。",
+      image: {
+        src: "/media/kyoto/kodaiji-s2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "松の木のあいだに立つ、瓦屋根のお堂",
+        caption: "開山堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Ｈｉｒｏ２００６",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%8F%B0%E5%AF%BA_%E9%96%8B%E5%B1%B1%E5%A0%82.jpg",
+        },
+      },
     },
   ],
   values: [
@@ -96,6 +173,37 @@ export const KODAIJI: KyotoSpot = {
     {
       id: "daitokuji",
       text: "大徳寺では秀吉が信長の葬儀を行い、高台寺ではねねが秀吉をとむらいました。豊臣家と寺のつながりを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "屋根のある階段の廊下「臥龍廊」を見つけよう。何に見えることから名づけられた？",
+      choices: ["龍", "虎", "川", "橋"],
+      answer: 0,
+      reveal: "龍。階段と屋根瓦が龍のうろこのように見えます。",
+    },
+    {
+      id: "m2",
+      kind: "count",
+      task: "境内のいちばん上まで上ろう。茶室はいくつある？",
+      choices: ["1つ", "2つ", "3つ", "4つ"],
+      answer: 1,
+      reveal: "2つ。傘亭と時雨亭で、どちらも伏見城から移したものです。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。霊屋にまつられている2人はだれ？",
+      choices: [
+        "織田信長とお市",
+        "豊臣秀吉と北政所",
+        "徳川家康と北政所",
+        "豊臣秀頼と淀殿",
+      ],
+      answer: 1,
+      reveal: "豊臣秀吉と北政所。北政所の像の下が墓所です。",
     },
   ],
   quiz: [

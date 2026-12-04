@@ -38,6 +38,53 @@ export const EIKANDO: KyotoSpot = {
     label: "永観堂 公式サイト（拝観の案内はこちら）",
     url: "https://www.eikando.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/eikando-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "山の木々のあいだに立つ多宝塔",
+      caption: "山の中腹の多宝塔",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Zairon",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoto_Eikan-do_Zenrin-ji_Pagode_1.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/eikando-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "雲のあいだから光がさす空と、遠くに広がる京都の町",
+      caption: "多宝塔から見た京都の町",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KimonBerlin",
+        license: "CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoto_from_Eikan-do_pagoda_(2639560683).jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/eikando-t3.jpg",
+      width: 1280,
+      height: 899,
+      alt: "若葉のもみじにかこまれた、白いかべの建物",
+      caption: "入口のあたり",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Zairon",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoto_Eikan-do_Zenrin-ji_Eingangsbereich_2.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "ふり返る阿弥陀",
@@ -84,6 +131,32 @@ export const EIKANDO: KyotoSpot = {
     {
       id: "tofukuji",
       text: "東福寺も永観堂も紅葉で知られます。谷を橋から見下ろす東福寺と、池のまわりの永観堂。紅葉の見せ方を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "本尊の阿弥陀如来の前に立とう。顔はどちらを向いている？",
+      choices: ["正面", "斜め後ろ", "真上", "真下"],
+      answer: 1,
+      reveal: "斜め後ろ。ふり返る姿から「みかえり阿弥陀」とよばれます。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。永観堂の正式な名前は？",
+      choices: ["禅林寺", "南禅寺", "法然院", "知恩院"],
+      answer: 0,
+      reveal: "禅林寺。永観律師の名前から「永観堂」とよばれます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "境内のもみじは、およそ何本？",
+      choices: ["約300本", "約1000本", "約3000本", "約1万本"],
+      answer: 2,
+      reveal: "約3000本。「モミジの永観堂」ともよばれます。",
     },
   ],
   quiz: [
