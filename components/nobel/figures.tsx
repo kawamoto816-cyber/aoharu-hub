@@ -2822,6 +2822,155 @@ function OhsumiGenes() {
   );
 }
 
+function OmuraSoil() {
+  return (
+    <svg viewBox="0 0 360 140" role="img" className="block h-auto w-full">
+      <title>
+        土の中から見つけた新しい菌がつくる物質エバーメクチンをもとに、製薬会社との共同研究で薬イベルメクチンができた、という図
+      </title>
+      <Box
+        x={8}
+        y={20}
+        w={76}
+        h={56}
+        fill="#EADFC8"
+        lines={["土"]}
+        bold
+        fs={13}
+      />
+      <Arrow x1={88} y1={48} x2={100} y2={48} />
+      <Box
+        x={104}
+        y={20}
+        w={76}
+        h={56}
+        lines={["新種の菌", "（放線菌）"]}
+        fs={11}
+      />
+      <Arrow x1={184} y1={48} x2={196} y2={48} />
+      <Box
+        x={200}
+        y={20}
+        w={76}
+        h={56}
+        lines={["エバー", "メクチン"]}
+        fs={11}
+      />
+      <Arrow x1={280} y1={48} x2={292} y2={48} />
+      <Box
+        x={296}
+        y={20}
+        w={58}
+        h={56}
+        fill={YEL}
+        lines={["イベル", "メクチン"]}
+        bold
+        fs={10.5}
+      />
+      <text x="48" y="96" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        静岡県・川奈
+      </text>
+      <text x="142" y="96" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        大村が発見
+      </text>
+      <text x="238" y="96" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        菌がつくる物質
+      </text>
+      <text x="325" y="96" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        薬
+      </text>
+      <text x="180" y="126" textAnchor="middle" fontSize="11" {...T}>
+        アメリカのメルク社との共同研究で薬になった
+      </text>
+    </svg>
+  );
+}
+
+function OmuraWorm() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        イベルメクチンは、目が見えなくなるオンコセルカ症と、手足がはれるリンパ系フィラリア症という、寄生虫による2つの病気にきく、という図
+      </title>
+      <Box
+        x={130}
+        y={8}
+        w={100}
+        h={34}
+        fill={YEL}
+        lines={["イベルメクチン"]}
+        bold
+        fs={12}
+      />
+      <Arrow x1={160} y1={44} x2={96} y2={64} />
+      <Arrow x1={200} y1={44} x2={264} y2={64} />
+      <Box
+        x={8}
+        y={68}
+        w={164}
+        h={44}
+        lines={["オンコセルカ症（河川盲目症）", "目が見えなくなることがある"]}
+        fs={10.5}
+      />
+      <Box
+        x={188}
+        y={68}
+        w={164}
+        h={44}
+        lines={["リンパ系フィラリア症（象皮病）", "手足などがはれる"]}
+        fs={10.5}
+      />
+    </svg>
+  );
+}
+
+function OmuraTimeline() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        1981年に動物の薬として発売、1987年に人の薬として承認、1988年から無償でくばりはじめ、2012年には世界で3億人以上に使われた、という年表
+      </title>
+      <line x1="20" y1="40" x2="340" y2="40" stroke={INK} strokeWidth="2" />
+      {[
+        [40, "1981年", "動物の薬", "として発売"],
+        [130, "1987年", "人の薬", "として承認"],
+        [220, "1988年", "無償で", "くばりはじめる"],
+        [310, "2012年", "3億人以上に", "使われる"],
+      ].map(([x, y, a, b]) => (
+        <g key={String(x)}>
+          <circle
+            cx={Number(x)}
+            cy={40}
+            r="6"
+            fill={x === 310 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={Number(x)}
+            y={24}
+            textAnchor="middle"
+            fontSize="11.5"
+            fontWeight="900"
+            {...T}
+          >
+            {y}
+          </text>
+          <text x={Number(x)} y={64} textAnchor="middle" fontSize="10.5" {...T}>
+            {a}
+          </text>
+          <text x={Number(x)} y={79} textAnchor="middle" fontSize="10.5" {...T}>
+            {b}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="108" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        イベルメクチンのあゆみ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -2867,6 +3016,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ohsumi-recycle": OhsumiRecycle,
   "ohsumi-vacuole": OhsumiVacuole,
   "ohsumi-genes": OhsumiGenes,
+  "omura-soil": OmuraSoil,
+  "omura-worm": OmuraWorm,
+  "omura-timeline": OmuraTimeline,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {
