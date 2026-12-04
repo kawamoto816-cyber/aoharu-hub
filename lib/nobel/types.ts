@@ -54,7 +54,10 @@ export type NobelFigKey =
   | "shimomura-tag"
   | "nambu-pencil"
   | "nambu-super"
-  | "nambu-share";
+  | "nambu-share"
+  | "maskawa-balance"
+  | "maskawa-six"
+  | "maskawa-check";
 
 export interface NobelLaureate {
   id: string;

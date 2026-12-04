@@ -1987,6 +1987,141 @@ function NambuShare() {
   );
 }
 
+function MaskawaBalance() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        宇宙のはじまりに、反物質100億個につき物質が1個だけ多かった。そのわずかな差が、いまの世界をつくる物質としてのこった、という図
+      </title>
+      <Box
+        x={8}
+        y={14}
+        w={150}
+        h={54}
+        fill="#CFE3F7"
+        lines={["反物質", "100億個"]}
+        fs={12}
+      />
+      <Box
+        x={8}
+        y={78}
+        w={150}
+        h={54}
+        fill={YEL}
+        lines={["物質", "100億個 ＋ 1個"]}
+        bold
+        fs={12}
+      />
+      <Arrow x1={164} y1={74} x2={206} y2={74} />
+      <text x="191" y="62" textAnchor="middle" fontSize="9.5" fill="#5A5D73">
+        打ち消しあう
+      </text>
+      <Ball x={250} y={74} r={16} c={RED} t="1" />
+      <text
+        x="310"
+        y="70"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        のこった
+      </text>
+      <text
+        x="310"
+        y="86"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        物質
+      </text>
+      <text x="270" y="122" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        このわずかな差が、いまの世界に
+      </text>
+    </svg>
+  );
+}
+
+function MaskawaSix() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        クォークが3つの家族（世代）、あわせて6種類あれば、対称性の破れを説明できる、という図
+      </title>
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <rect
+            x={24 + i * 108}
+            y={12}
+            width={96}
+            height={100}
+            rx="8"
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={72 + i * 108}
+            y={30}
+            textAnchor="middle"
+            fontSize="11.5"
+            fontWeight="900"
+            {...T}
+          >
+            {`${i + 1}つめの家族`}
+          </text>
+          <Ball x={72 + i * 108} y={56} r={13} c={BLUE} />
+          <Ball x={72 + i * 108} y={90} r={13} c={BLUE} />
+        </g>
+      ))}
+      <text x="180" y="134" textAnchor="middle" fontSize="11.5" {...T}>
+        クォークが6種類あれば、説明できる
+      </text>
+    </svg>
+  );
+}
+
+function MaskawaCheck() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        1972年の小林と益川の予言が、2001年にアメリカの BaBar と日本の Belle
+        という2つの検出器で、べつべつに確かめられた、という図
+      </title>
+      <Box
+        x={8}
+        y={30}
+        w={110}
+        h={56}
+        fill={YEL}
+        lines={["1972年", "小林・益川の", "理論"]}
+        bold
+        fs={11.5}
+      />
+      <Arrow x1={122} y1={48} x2={176} y2={30} />
+      <Arrow x1={122} y1={68} x2={176} y2={90} />
+      <Box
+        x={180}
+        y={8}
+        w={172}
+        h={44}
+        lines={["2001年 BaBar", "（アメリカ・スタンフォード）"]}
+        fs={11}
+      />
+      <Box
+        x={180}
+        y={68}
+        w={172}
+        h={44}
+        lines={["2001年 Belle", "（日本・つくば）"]}
+        fs={11}
+      />
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -2017,6 +2152,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "nambu-pencil": NambuPencil,
   "nambu-super": NambuSuper,
   "nambu-share": NambuShare,
+  "maskawa-balance": MaskawaBalance,
+  "maskawa-six": MaskawaSix,
+  "maskawa-check": MaskawaCheck,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {
