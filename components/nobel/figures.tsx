@@ -4091,6 +4091,270 @@ function SakaguchiTimeline() {
   );
 }
 
+function Lattice({
+  x,
+  y,
+  n = 3,
+  d = 40,
+}: {
+  x: number;
+  y: number;
+  n?: number;
+  d?: number;
+}) {
+  const pts = Array.from({ length: n }, (_, i) => i);
+  return (
+    <g>
+      {pts.map((i) => (
+        <g key={i}>
+          <line
+            x1={x}
+            y1={y + i * d}
+            x2={x + (n - 1) * d}
+            y2={y + i * d}
+            stroke={BLUE}
+            strokeWidth="4"
+          />
+          <line
+            x1={x + i * d}
+            y1={y}
+            x2={x + i * d}
+            y2={y + (n - 1) * d}
+            stroke={BLUE}
+            strokeWidth="4"
+          />
+        </g>
+      ))}
+      {pts.map((i) =>
+        pts.map((j) => (
+          <circle
+            key={`${i}-${j}`}
+            cx={x + i * d}
+            cy={y + j * d}
+            r="7"
+            fill={YEL}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+        )),
+      )}
+    </g>
+  );
+}
+
+function KitagawaFrame() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        金属のイオンをつなぎ目に、有機分子を棒にして組み立てると、中にすきまのある骨組みができる、という図
+      </title>
+      <Lattice x={24} y={36} />
+      <circle
+        cx="150"
+        cy="46"
+        r="7"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="164" y="50" fontSize="11.5" fontWeight="900" {...T}>
+        金属のイオン（つなぎ目）
+      </text>
+      <line x1="140" y1="80" x2="160" y2="80" stroke={BLUE} strokeWidth="4" />
+      <text x="168" y="84" fontSize="11.5" fontWeight="900" {...T}>
+        有機分子（棒）
+      </text>
+      <rect
+        x="142"
+        y="104"
+        width="16"
+        height="16"
+        fill="#fff"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="3 3"
+      />
+      <text x="168" y="116" fontSize="11.5" fontWeight="900" {...T}>
+        すきま（穴）
+      </text>
+      <text x="180" y="156" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        ジャングルジムのような骨組みが、規則正しくくり返す
+      </text>
+    </svg>
+  );
+}
+
+function KitagawaGas() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        骨組みの穴に気体の分子が入り、また出ていく。出し入れしても骨組みの形は変わらない、という図
+      </title>
+      <Lattice x={30} y={40} />
+      <Lattice x={250} y={40} />
+      {[
+        [270, 60],
+        [310, 60],
+        [270, 100],
+        [310, 100],
+      ].map(([cx, cy]) => (
+        <circle
+          key={`${cx}-${cy}`}
+          cx={cx}
+          cy={cy}
+          r="6"
+          fill={RED}
+          stroke={INK}
+          strokeWidth="1.2"
+        />
+      ))}
+      <Arrow x1={136} y1={66} x2={222} y2={66} />
+      <text
+        x="180"
+        y="56"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        吸いこむ
+      </text>
+      <Arrow x1={222} y1={98} x2={136} y2={98} />
+      <text
+        x="180"
+        y="116"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        出す
+      </text>
+      <text x="70" y="22" textAnchor="middle" fontSize="11" {...T}>
+        空の骨組み
+      </text>
+      <text x="290" y="22" textAnchor="middle" fontSize="11" {...T}>
+        気体が入った骨組み
+      </text>
+      <text
+        x="180"
+        y="156"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        メタン・窒素・酸素を出し入れしても、形は変わらない
+      </text>
+    </svg>
+  );
+}
+
+function KitagawaArea() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        1グラムあたりの表面の広さをくらべた図。活性炭はサッカー場のおよそ半分、ゼオライトはバスケットボールのコート1面ほど、北川たちの材料はサッカー場1面以上
+      </title>
+      <text
+        x="180"
+        y="18"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        1グラムあたりの表面の広さ（北川の講演から）
+      </text>
+      <rect
+        x="20"
+        y="62"
+        width="50"
+        height="64"
+        fill="#CDEBD6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="45"
+        y="144"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        活性炭
+      </text>
+      <text x="45" y="158" textAnchor="middle" fontSize="9.5" {...T}>
+        サッカー場の約半分
+      </text>
+      <rect
+        x="136"
+        y="96"
+        width="34"
+        height="30"
+        fill="#FFF3C9"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="153"
+        y="144"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        ゼオライト
+      </text>
+      <text x="153" y="158" textAnchor="middle" fontSize="9.5" {...T}>
+        バスケのコート1面
+      </text>
+      <rect
+        x="230"
+        y="62"
+        width="100"
+        height="64"
+        fill="#CDEBD6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <line x1="280" y1="62" x2="280" y2="126" stroke={INK} strokeWidth="1" />
+      <circle
+        cx="280"
+        cy="94"
+        r="10"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1"
+      />
+      <text
+        x="280"
+        y="50"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        ＋それ以上
+      </text>
+      <text
+        x="280"
+        y="144"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        北川たちの材料
+      </text>
+      <text x="280" y="158" textAnchor="middle" fontSize="9.5" {...T}>
+        サッカー場1面以上
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -4148,6 +4412,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "sakaguchi-puzzle": SakaguchiPuzzle,
   "sakaguchi-treg": SakaguchiTreg,
   "sakaguchi-timeline": SakaguchiTimeline,
+  "kitagawa-frame": KitagawaFrame,
+  "kitagawa-gas": KitagawaGas,
+  "kitagawa-area": KitagawaArea,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

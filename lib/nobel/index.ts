@@ -4,6 +4,7 @@ import { ESAKI } from "./laureates/esaki";
 import { FUKUI } from "./laureates/fukui";
 import { HONJO } from "./laureates/honjo";
 import { KAJITA } from "./laureates/kajita";
+import { KITAGAWA } from "./laureates/kitagawa";
 import { KOBAYASHI } from "./laureates/kobayashi";
 import { KOSHIBA } from "./laureates/koshiba";
 import { MANABE } from "./laureates/manabe";
@@ -55,6 +56,7 @@ export const NOBEL: NobelLaureate[] = [
   YOSHINO,
   MANABE,
   SAKAGUCHI,
+  KITAGAWA,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

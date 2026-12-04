@@ -90,7 +90,10 @@ export type NobelFigKey =
   | "manabe-share"
   | "sakaguchi-puzzle"
   | "sakaguchi-treg"
-  | "sakaguchi-timeline";
+  | "sakaguchi-timeline"
+  | "kitagawa-frame"
+  | "kitagawa-gas"
+  | "kitagawa-area";
 
 export interface NobelLaureate {
   id: string;
