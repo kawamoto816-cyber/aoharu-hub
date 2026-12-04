@@ -38,6 +38,53 @@ export const SHOKOKUJI: KyotoSpot = {
     label: "相国寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.shokoku-ji.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/shokokuji-t1.jpg",
+      width: 1280,
+      height: 961,
+      alt: "生け垣のあいだの道のおくに、石の鳥居と小さな社",
+      caption: "境内の小さな社",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Hyppolyte de Saint-Rambert",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dkoku-ji_(Kamigyo-ku_Kyoto)_Temple_hdsr_S5_09.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/shokokuji-t2.jpg",
+      width: 1280,
+      height: 961,
+      alt: "そり返った屋根をもつ、木づくりの建物",
+      caption: "境内の建物",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Hyppolyte de Saint-Rambert",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dkoku-ji_(Kamigyo-ku_Kyoto)_Temple_hdsr_S5_14.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/shokokuji-t3.jpg",
+      width: 1280,
+      height: 961,
+      alt: "門の柱のあいだから見た、まっすぐな石だたみの道",
+      caption: "門から見た境内の道",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Hyppolyte de Saint-Rambert",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dkoku-ji_(Kamigyo-ku_Kyoto)_Jotenkaku_Museum_hdsr_S5_03.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "将軍の屋敷の隣の寺",
@@ -53,6 +100,21 @@ export const SHOKOKUJI: KyotoSpot = {
       title: "金閣・銀閣の宝をあずかる美術館",
       body: "承天閣美術館は、創建600年の記念として1984年に建てられ、相国寺と金閣寺・銀閣寺などに伝わる美術品をおさめています。伊藤若冲の水墨の障壁画（重要文化財）の一部も展示されています。",
       kata: ["sakuhin"],
+      image: {
+        src: "/media/kyoto/shokokuji-p2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "木々のあいだの石だたみのおくに、白いかべと瓦屋根の建物",
+        caption: "承天閣美術館",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:150815_Jotenkaku_Museum_Kyoto_Japan01s3.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -80,6 +142,33 @@ export const SHOKOKUJI: KyotoSpot = {
     {
       id: "myoshinji",
       text: "相国寺の法堂にも、妙心寺の法堂にも天井に龍がいます。2つの龍と、「八方睨み」「鳴き龍」のちがいを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "法堂の天井を見上げよう（公開のとき）。えがかれている動物は？",
+      choices: ["龍", "虎", "鳳凰", "獅子"],
+      answer: 0,
+      reveal:
+        "龍。決まった場所で手を打つと音がひびくので「鳴き龍」ともよばれます。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。相国寺を建てた室町幕府の将軍はだれ？",
+      choices: ["足利尊氏", "足利義満", "足利義政", "足利義昭"],
+      answer: 1,
+      reveal: "足利義満。将軍の屋敷のとなりに建てられました。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "相国寺は、京都五山の第何位？",
+      choices: ["第1位", "第2位", "第3位", "第5位"],
+      answer: 1,
+      reveal: "第2位。法堂は1605年の建物で、境内に残るいちばん古い建物です。",
     },
   ],
   quiz: [

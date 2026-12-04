@@ -49,11 +49,41 @@ export const ADASHINO: KyotoSpot = {
       title: "西院の河原",
       body: "境内の「西院の河原」には、このあたりにほうむられた人々の石仏や石塔が約8000体並びます。明治時代の中ごろに、地元の人々がまわりの無縁仏の墓を集めてまつりました。中央に向かって並び、まん中には十三重の塔と阿弥陀如来坐像があります。",
       kata: ["butsuzo", "kurashi"],
+      image: {
+        src: "/media/kyoto/adashino-p1.jpg",
+        width: 1280,
+        height: 947,
+        alt: "たくさんの石仏がならび、おくに十三重の石の塔が立つ",
+        caption: "西院の河原。石仏と十三重の塔",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Zairon",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kyoto_Adashino_Nenbutsu-ji_3.jpg",
+        },
+      },
     },
     {
       title: "竹林の小径",
       body: "境内には竹林と、その中を抜ける小径があります。秋には楓が色づき、石仏の並ぶ景色が赤く染まります。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/adashino-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "竹林の中をのぼっていく、石段の小道",
+        caption: "竹林の小径",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Yanajin33",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Le_Temple_Adashino-Nenbutsu-ji_-_La_for%C3%AAt_de_bambous.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -85,6 +115,32 @@ export const ADASHINO: KyotoSpot = {
     {
       id: "chionin",
       text: "化野念仏寺を念仏の寺に改めたとされる法然は浄土宗の開祖で、知恩院の御影堂にまつられています。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "西院の河原のまん中の石の塔を見よう。何重の塔？",
+      choices: ["三重", "五重", "十三重", "十五重"],
+      answer: 2,
+      reveal: "十三重。石仏や石塔が、中央に向かってならんでいます。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。ならんでいる石仏・石塔は、およそ何体？",
+      choices: ["約800体", "約3000体", "約8000体", "約3万体"],
+      answer: 2,
+      reveal: "約8000体。明治時代の中ごろに、地元の人々が集めてまつりました。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "この寺を念仏の道場に改めたといわれる僧はだれ？",
+      choices: ["空海", "法然", "親鸞", "一遍"],
+      answer: 1,
+      reveal: "法然。寺伝では、空海が開いたのが始まりとされます。",
     },
   ],
   quiz: [

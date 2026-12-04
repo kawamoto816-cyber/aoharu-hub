@@ -37,6 +37,53 @@ export const JINGOJI: KyotoSpot = {
     label: "神護寺 公式サイト（拝観の案内はこちら）",
     url: "http://www.jingoji.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/jingoji-t1.jpg",
+      width: 1280,
+      height: 857,
+      alt: "広い石段の上に立つ、横に長い金堂",
+      caption: "金堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "ketou-daisuki",
+        license: "CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E8%AD%B7%E5%AF%BA%EF%BC%A0%E9%AB%98%E9%9B%84_(2050248588).jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/jingoji-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "赤いもみじごしに見た金堂の屋根",
+      caption: "もみじと金堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Nankou Oronain",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E8%AD%B7%E5%AF%BA%E9%87%91%E5%A0%82_%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA_Main_hall_of_Jingoji_2013.11.21_-_panoramio_(1).jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/jingoji-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "まっすぐな杉の木が立ちならぶ山の斜面",
+      caption: "山の杉木立",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KimonBerlin",
+        license: "CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Jingo-ji_(6920612150).jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "色をほとんどぬらない仏",
@@ -47,6 +94,21 @@ export const JINGOJI: KyotoSpot = {
       title: "空海の住まい",
       body: "唐から帰った空海は、809年から14年間、この寺で過ごしました。空海の住まいを再建した大師堂（重要文化財）には、板彫の弘法大師像がまつられています。",
       kata: ["tatemono", "butsuzo"],
+      image: {
+        src: "/media/kyoto/jingoji-p1.jpg",
+        width: 1280,
+        height: 848,
+        alt: "紅葉の木々にかこまれた、板ぶき屋根の大師堂",
+        caption: "大師堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Nankou Oronain",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E8%AD%B7%E5%AF%BA%E3%81%AB%E3%81%A6%E5%A4%A7%E5%B8%AB%E5%A0%82_%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA_Daishi-d%C5%8D_in_Jingoji_2013.11.21_-_panoramio.jpg",
+        },
+      },
     },
     {
       title: "谷に向かってかわらけを投げる",
@@ -83,6 +145,33 @@ export const JINGOJI: KyotoSpot = {
     {
       id: "kozanji",
       text: "神護寺と高山寺は、どちらも右京区の山の中の寺。山の寺の立地と建物の並び方を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "地蔵院の前から谷を見下ろそう。厄除けに投げるものは？",
+      choices: ["素焼きの小皿", "豆", "小石", "おみくじ"],
+      answer: 0,
+      reveal:
+        "素焼きの小皿（かわらけ）。神護寺は、かわらけ投げの発祥の地ともいわれます。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。空海はこの寺で何年間すごした？",
+      choices: ["3年間", "7年間", "14年間", "30年間"],
+      answer: 2,
+      reveal: "14年間。唐から帰った空海が、809年からすごしました。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "国宝の梵鐘は、「日本◯名鐘」の1つ。◯に入る数は？",
+      choices: ["二", "三", "五", "七"],
+      answer: 1,
+      reveal: "三。「日本三名鐘」の1つとされます。",
     },
   ],
   quiz: [
