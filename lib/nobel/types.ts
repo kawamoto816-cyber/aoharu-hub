@@ -43,7 +43,10 @@ export type NobelFigKey =
   | "tanaka-timeline"
   | "shirakawa-common"
   | "shirakawa-chain"
-  | "shirakawa-move";
+  | "shirakawa-move"
+  | "koshiba-neutrino"
+  | "koshiba-tank"
+  | "koshiba-sn";
 
 export interface NobelLaureate {
   id: string;

@@ -1178,6 +1178,257 @@ function ShirakawaMove() {
   );
 }
 
+function KoshibaNeutrino() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        太陽の核融合で生まれたニュートリノは、物質とほとんど反応せず、地球も人の体も通りぬけてしまうので、つかまえるのがむずかしい、という図
+      </title>
+      <circle
+        cx="44"
+        cy="70"
+        r="30"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="44"
+        y="74"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        太陽
+      </text>
+      <text x="44" y="118" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        核融合で生まれる
+      </text>
+      <circle
+        cx="262"
+        cy="70"
+        r="40"
+        fill="#E6EBFA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="262"
+        y="74"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        地球
+      </text>
+      {[52, 70, 88].map((y) => (
+        <g key={y}>
+          <line
+            x1="78"
+            y1={y}
+            x2="346"
+            y2={y}
+            stroke={RED}
+            strokeWidth="1.5"
+            strokeDasharray="6 5"
+          />
+          <polygon points={`346,${y} 338,${y - 4} 338,${y + 4}`} fill={RED} />
+        </g>
+      ))}
+      <text
+        x="150"
+        y="40"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        ニュートリノ
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        ほとんど何とも反応せず、通りぬける
+      </text>
+      <text x="180" y="158" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        毎秒、何兆個もが私たちの体を通りぬけている
+      </text>
+    </svg>
+  );
+}
+
+function KoshibaTank() {
+  const dots: [number, number][] = [];
+  for (let i = 0; i < 7; i++) {
+    dots.push([96 + i * 28, 44], [96 + i * 28, 156]);
+  }
+  for (let i = 1; i < 4; i++) {
+    dots.push([84, 44 + i * 28], [276, 44 + i * 28]);
+  }
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>
+        カミオカンデは鉱山の中の大きな水のタンクで、内がわは光電子増倍管でおおわれている。ニュートリノがまれに水の中で反応して出す光を、光電子増倍管がとらえる、という図
+      </title>
+      <rect x="0" y="0" width="360" height="200" fill="#D9D6C8" />
+      <text x="10" y="18" fontSize="11.5" fontWeight="900" {...T}>
+        鉱山の中（地下）
+      </text>
+      <rect
+        x="76"
+        y="36"
+        width="208"
+        height="128"
+        rx="10"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      {dots.map(([x, y]) => (
+        <circle
+          key={`${x}-${y}`}
+          cx={x}
+          cy={y}
+          r="5.5"
+          fill={YEL}
+          stroke={INK}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        水のタンク
+      </text>
+      <line
+        x1="10"
+        y1="60"
+        x2="170"
+        y2="100"
+        stroke={RED}
+        strokeWidth="1.8"
+        strokeDasharray="6 5"
+      />
+      <text x="14" y="50" fontSize="11" fontWeight="900" fill={RED}>
+        ニュートリノ
+      </text>
+      <polygon
+        points="170,100 232,84 232,122"
+        fill="#FFF7B0"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <circle cx="170" cy="100" r="4" fill={RED} />
+      <text x="204" y="72" fontSize="10.5" fontWeight="900" {...T}>
+        光
+      </text>
+      <text x="290" y="60" fontSize="10.5" {...T}>
+        光電子
+      </text>
+      <text x="290" y="74" fontSize="10.5" {...T}>
+        増倍管が
+      </text>
+      <text x="290" y="88" fontSize="10.5" {...T}>
+        光を記録
+      </text>
+      <text
+        x="180"
+        y="188"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        光の向きから、どこから来たかがわかる
+      </text>
+    </svg>
+  );
+}
+
+function KoshibaSn() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        1987年2月23日、約17万光年はなれた超新星 SN 1987A
+        からのニュートリノが地球に届き、検出器を通りぬけた約1京個のうち12個をカミオカンデがつかまえた、という図
+      </title>
+      <rect x="0" y="0" width="360" height="110" fill="#15172B" />
+      <polygon
+        points="40,30 46,48 64,54 46,60 40,78 34,60 16,54 34,48"
+        fill={YEL}
+      />
+      <text
+        x="8"
+        y="96"
+        textAnchor="start"
+        fontSize="11"
+        fill="#fff"
+        fontWeight="900"
+      >
+        超新星 SN 1987A
+      </text>
+      <line
+        x1="68"
+        y1="54"
+        x2="286"
+        y2="54"
+        stroke={RED}
+        strokeWidth="1.8"
+        strokeDasharray="6 5"
+      />
+      <polygon points="286,54 278,50 278,58" fill={RED} />
+      <text x="176" y="42" textAnchor="middle" fontSize="11.5" fill="#fff">
+        約17万光年
+      </text>
+      <circle
+        cx="316"
+        cy="54"
+        r="22"
+        fill="#CFE3F7"
+        stroke="#fff"
+        strokeWidth="1.5"
+      />
+      <text
+        x="316"
+        y="58"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        地球
+      </text>
+      <text x="176" y="74" textAnchor="middle" fontSize="11" fill="#fff">
+        1987年2月23日に届く
+      </text>
+      <Box
+        x={14}
+        y={122}
+        w={150}
+        h={40}
+        lines={["検出器を通りぬけた数", "約1京個（10の16乗）"]}
+        fs={11}
+      />
+      <Arrow x1={168} y1={142} x2={196} y2={142} />
+      <Box
+        x={200}
+        y={122}
+        w={146}
+        h={40}
+        fill={YEL}
+        lines={["つかまえた数", "12個"]}
+        bold
+        fs={12}
+      />
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -1197,6 +1448,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "shirakawa-common": ShirakawaCommon,
   "shirakawa-chain": ShirakawaChain,
   "shirakawa-move": ShirakawaMove,
+  "koshiba-neutrino": KoshibaNeutrino,
+  "koshiba-tank": KoshibaTank,
+  "koshiba-sn": KoshibaSn,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {
