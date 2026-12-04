@@ -6839,6 +6839,175 @@ function InsulinTimeline() {
   );
 }
 
+function LandsteinerClump() {
+  const cells = (cx: number, cy: number, clump: boolean) =>
+    [0, 1, 2, 3, 4, 5].map((i) => {
+      const a = (i / 6) * Math.PI * 2;
+      const r = clump ? 9 : 26;
+      return (
+        <circle
+          key={i}
+          cx={cx + r * Math.cos(a) + (clump ? 0 : (i % 2) * 6)}
+          cy={cy + r * Math.sin(a)}
+          r="7"
+          fill={RED}
+          stroke={INK}
+          strokeWidth="1"
+        />
+      );
+    });
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        ある人の血清に、別の人の赤血球をまぜると、かたまる組み合わせと、かたまらない組み合わせがある、という図
+      </title>
+      <text
+        x="90"
+        y="22"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        かたまらない
+      </text>
+      <circle
+        cx="90"
+        cy="82"
+        r="48"
+        fill="#FCEBB0"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      {cells(90, 82, false)}
+      <text
+        x="270"
+        y="22"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        かたまる（凝集）
+      </text>
+      <circle
+        cx="270"
+        cy="82"
+        r="48"
+        fill="#FCEBB0"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      {cells(270, 82, true)}
+      <text x="180" y="152" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        黄色：ある人の血清　赤：別の人の赤血球（1900年）
+      </text>
+    </svg>
+  );
+}
+
+function LandsteinerGroups() {
+  const g: [string, string[], string][] = [
+    ["A型", ["A"], YEL],
+    ["B型", ["B"], BLUE],
+    ["AB型", ["A", "B"], GREEN],
+    ["O型", [], GRAY],
+  ];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        赤血球の表面にある2種類の目じるしAとBの、あるなしで、血液はA型・B型・AB型・O型の4つに分かれる、という図
+      </title>
+      {g.map(([name, marks, col], i) => {
+        const cx = 50 + i * 87;
+        return (
+          <g key={name}>
+            <circle
+              cx={cx}
+              cy="70"
+              r="30"
+              fill="#F9D9CF"
+              stroke={INK}
+              strokeWidth="1.5"
+            />
+            {marks.map((m, k) => (
+              <g key={m}>
+                <rect
+                  x={cx - 22 + k * 24}
+                  y="34"
+                  width="20"
+                  height="16"
+                  rx="3"
+                  fill={col}
+                  stroke={INK}
+                  strokeWidth="1"
+                />
+                <text
+                  x={cx - 12 + k * 24}
+                  y="46"
+                  textAnchor="middle"
+                  fontSize="10"
+                  fontWeight="900"
+                  fill={col === BLUE || col === GREEN ? "#FFFFFF" : INK}
+                >
+                  {m}
+                </text>
+              </g>
+            ))}
+            <text
+              x={cx}
+              y="122"
+              textAnchor="middle"
+              fontSize="13"
+              fontWeight="900"
+              {...T}
+            >
+              {name}
+            </text>
+          </g>
+        );
+      })}
+      <text x="180" y="156" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        Oは「AやBの目じるしがない」ことをあらわす
+      </text>
+    </svg>
+  );
+}
+
+function LandsteinerTimeline() {
+  const ev: [string, string][] = [
+    ["1900年", "血液がかたまる組み合わせに気づく"],
+    ["1901年", "血液を3つのグループに分ける"],
+    ["その翌年", "別の研究者がもう1つ（AB）を見つける"],
+    ["1909年", "A・B・AB・Oの4つの分け方"],
+    ["1930年", "ノーベル賞"],
+  ];
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>血液型の発見の年表</title>
+      <line x1="30" y1="20" x2="30" y2="184" stroke={GRAY} strokeWidth="2" />
+      {ev.map(([y, t], i) => (
+        <g key={y} transform={`translate(0 ${26 + i * 38})`}>
+          <circle
+            cx="30"
+            cy="0"
+            r="6"
+            fill={i === 4 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="44" y="4" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <text x="112" y="4" fontSize="10.5" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -6932,6 +7101,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "insulin-sugar": InsulinSugar,
   "insulin-duct": InsulinDuct,
   "insulin-timeline": InsulinTimeline,
+  "landsteiner-clump": LandsteinerClump,
+  "landsteiner-groups": LandsteinerGroups,
+  "landsteiner-timeline": LandsteinerTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

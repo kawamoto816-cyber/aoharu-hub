@@ -126,7 +126,10 @@ export type NobelFigKey =
   | "morgan-map"
   | "insulin-sugar"
   | "insulin-duct"
-  | "insulin-timeline";
+  | "insulin-timeline"
+  | "landsteiner-clump"
+  | "landsteiner-groups"
+  | "landsteiner-timeline";
 
 export interface NobelLaureate {
   id: string;
