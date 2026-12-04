@@ -1636,6 +1636,168 @@ function EsakiThree() {
   );
 }
 
+const GREEN = "#3A9D5D";
+
+function ShimomuraJelly() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        オワンクラゲの光る器官から、青く光るたんぱく質と、紫外線をあてると緑に光るたんぱく質（GFP）の2つが見つかった、という図
+      </title>
+      <path
+        d="M20 86 Q70 10 120 86 Z"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M32 86 v26 M52 86 v34 M70 86 v38 M88 86 v34 M108 86 v26"
+        stroke={INK}
+        strokeWidth="1.2"
+        fill="none"
+      />
+      <path d="M22 86 H118" stroke={GREEN} strokeWidth="4" />
+      <text
+        x="70"
+        y="146"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        オワンクラゲ
+      </text>
+      <text x="70" y="162" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        光る器官をもつ
+      </text>
+      <Arrow x1={130} y1={60} x2={166} y2={40} />
+      <Arrow x1={130} y1={90} x2={166} y2={116} />
+      <Box
+        x={170}
+        y={14}
+        w={182}
+        h={52}
+        fill="#CFE3F7"
+        lines={["1つめのたんぱく質", "青く光る"]}
+        fs={11.5}
+      />
+      <Box
+        x={170}
+        y={92}
+        w={182}
+        h={66}
+        fill="#CDEBD6"
+        lines={[
+          "2つめのたんぱく質（GFP）",
+          "自分では光らないが、",
+          "紫外線をあてると緑に光る",
+        ]}
+        fs={11}
+      />
+    </svg>
+  );
+}
+
+function ShimomuraTag() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        調べたいたんぱく質に GFP
+        を目印としてつなぐと、細胞の中でそのたんぱく質がある場所が緑に光って見える、という図
+      </title>
+      <Ball x={36} y={46} r={18} c={GRAY} />
+      <text x="36" y="84" textAnchor="middle" fontSize="10.5" {...T}>
+        調べたいもの
+      </text>
+      <text
+        x="70"
+        y="52"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        {...T}
+      >
+        ＋
+      </text>
+      <Ball x={104} y={46} r={14} c={GREEN} />
+      <text x="104" y="84" textAnchor="middle" fontSize="10.5" {...T}>
+        GFP（目印）
+      </text>
+      <Arrow x1={130} y1={46} x2={164} y2={46} />
+      <ellipse
+        cx="262"
+        cy="70"
+        rx="88"
+        ry="58"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="232"
+        cy="62"
+        r="20"
+        fill="#EFEDE4"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <g>
+        <circle
+          cx="286"
+          cy="50"
+          r="9"
+          fill={GRAY}
+          stroke={INK}
+          strokeWidth="1.2"
+        />
+        <circle
+          cx="298"
+          cy="44"
+          r="7"
+          fill={GREEN}
+          stroke={INK}
+          strokeWidth="1.2"
+        />
+        <circle
+          cx="300"
+          cy="92"
+          r="9"
+          fill={GRAY}
+          stroke={INK}
+          strokeWidth="1.2"
+        />
+        <circle
+          cx="312"
+          cy="86"
+          r="7"
+          fill={GREEN}
+          stroke={INK}
+          strokeWidth="1.2"
+        />
+        <circle
+          cx="262"
+          cy="104"
+          r="9"
+          fill={GRAY}
+          stroke={INK}
+          strokeWidth="1.2"
+        />
+        <circle
+          cx="274"
+          cy="98"
+          r="7"
+          fill={GREEN}
+          stroke={INK}
+          strokeWidth="1.2"
+        />
+      </g>
+      <text x="180" y="150" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        細胞の中で、どこにあるかが緑に光って見える
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -1661,6 +1823,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "esaki-wall": EsakiWall,
   "esaki-diode": EsakiDiode,
   "esaki-three": EsakiThree,
+  "shimomura-jelly": ShimomuraJelly,
+  "shimomura-tag": ShimomuraTag,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {
