@@ -39,6 +39,53 @@ export const KENNINJI: KyotoSpot = {
     label: "建仁寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.kenninji.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/kenninji-t1.jpg",
+      width: 1280,
+      height: 851,
+      alt: "二重の屋根をもつ大きなお堂と松の木",
+      caption: "法堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Asturio Cantabrio",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kennin-ji_hatto_ac.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kenninji-t2.jpg",
+      width: 1280,
+      height: 851,
+      alt: "2階建ての三門を正面から見たところ",
+      caption: "三門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Asturio Cantabrio",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kennin-ji_sanmon_ac_(1).jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kenninji-t3.jpg",
+      width: 1280,
+      height: 961,
+      alt: "三門の太い柱のあいだから、おくの法堂が見える",
+      caption: "三門から法堂を見る",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Haruo.takagi",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kenninji20150216_5.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "天井の2匹の龍",
@@ -49,11 +96,40 @@ export const KENNINJI: KyotoSpot = {
       title: "一直線にならぶ伽藍",
       body: "勅使門・三門・法堂・方丈が、一直線にならんでいます。勅使門（重要文化財）の柱や扉には戦いの矢の跡が残り、「矢の根門」ともよばれます。",
       kata: ["tatemono", "ricchi"],
+      image: {
+        src: "/media/kyoto/kenninji-p1.jpg",
+        width: 1280,
+        height: 851,
+        alt: "松の木のあいだに立つ、銅ぶきの屋根の門",
+        caption: "勅使門（矢の根門）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Asturio Cantabrio",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kennin-ji_chokushimon_ac.jpg",
+        },
+      },
     },
     {
       title: "本物と複製",
       body: "国宝の「風神雷神図屏風」（俵屋宗達）は建仁寺の宝ですが、原本は京都国立博物館に寄託されています。寺では、高精細のデジタル複製を見ることができます。本物を守りながら見せるくふうです。",
       kata: ["sakuhin"],
+      image: {
+        src: "/media/kyoto/kenninji-p2.jpg",
+        width: 1280,
+        height: 568,
+        alt: "金色の地に、右に風の袋をもつ緑の風神、左に太鼓をせおう白い雷神がえがかれた屏風",
+        caption: "俵屋宗達「風神雷神図屏風」（国宝）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "俵屋宗達（17世紀の作品）",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Fujinraijin-tawaraya.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -89,6 +165,38 @@ export const KENNINJI: KyotoSpot = {
     {
       id: "sanjusangendo",
       text: "三十三間堂には風神・雷神の像、建仁寺には風神雷神の絵。同じ神を、彫刻と絵でどう表しているかを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "法堂の天井を見上げよう。龍は何匹？",
+      choices: ["1匹", "2匹", "3匹", "8匹"],
+      answer: 1,
+      reveal: "2匹。「双龍図」で、大きさは畳108枚分です。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "勅使門を見つけよう。この門のもう1つの名前は？",
+      choices: ["三光門", "矢の根門", "赤門", "黒門"],
+      answer: 1,
+      reveal: "矢の根門。柱や扉に、戦いの矢の跡が残っています。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "「風神雷神図屏風」の原本は、いまどこに預けられている？",
+      choices: [
+        "東京国立博物館",
+        "京都国立博物館",
+        "奈良国立博物館",
+        "建仁寺の法堂",
+      ],
+      answer: 1,
+      reveal:
+        "京都国立博物館。寺では高精細のデジタル複製を見ることができます。",
     },
   ],
   quiz: [

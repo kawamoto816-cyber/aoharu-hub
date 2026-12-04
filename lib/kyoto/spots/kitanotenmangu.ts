@@ -37,21 +37,113 @@ export const KITANOTENMANGU: KyotoSpot = {
     label: "北野天満宮 公式サイト（参拝の案内はこちら）",
     url: "https://kitanotenmangu.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/kitanotenmangu-t1.jpg",
+      width: 1280,
+      height: 853,
+      alt: "かざりの多い屋根をもつ門。中央に額がかかる",
+      caption: "中門（三光門）",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "掬茶",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Chokugaku-Gomon_Gate_of_Kitano_Tenman-g%C5%AB_(outer)_202609.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kitanotenmangu-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "内がわから見た三光門",
+      caption: "三光門を内がわから",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "掬茶",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Chokugaku-Gomon_Gate_of_Kitano_Tenman-g%C5%AB_(inner)_202609.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kitanotenmangu-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "石の灯籠がならぶ道にそって、白やうすピンクの梅が咲く",
+      caption: "梅が咲く境内",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "先従隗始",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kitano_Tanman-g%C5%AB_20240309_08.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "1つの屋根でつながる社殿",
       body: "いまの社殿は1607年に豊臣秀頼が建てたもので、国宝です。本殿と拝殿を「石の間」がつなぎ、全体が1つの屋根でつながっています。楼門と拝殿のあいだに立つ中門（三光門）は重要文化財です。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/kitanotenmangu-p0.jpg",
+        width: 1280,
+        height: 852,
+        alt: "横から見た社殿。屋根がいくつも重なってつながっている",
+        caption: "社殿を横から。屋根がつながっている",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kitano-tenmangu_Kyoto_Japan38s3s4592.jpg",
+        },
+      },
     },
     {
       title: "牛は天神の使い",
       body: "境内や参道には、牛の像がたくさんあります。牛は天神の使いとされ、道真が丑年生まれだったことが由来といわれます。いくつあるか、数えながら歩いてみましょう。",
       kata: ["butsuzo"],
+      image: {
+        src: "/media/kyoto/kitanotenmangu-p1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "台の上にねそべる黒い牛の像。赤い前かけをつけている",
+        caption: "境内の牛の像",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Yanajin33",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kitano_Tenmangu_-_Cattle.jpg",
+        },
+      },
     },
     {
       title: "境内に残る秀吉の土塁",
       body: "社地の西側には、豊臣秀吉が1591年に京の町のまわりに築いた土塁「御土居」が残っています。国の史跡で、北野天満宮の境内ではよい形で残っています。秋には、社殿の横の約400本の楓が色づきます。",
       kata: ["ricchi", "niwa"],
+      image: {
+        src: "/media/kyoto/kitanotenmangu-p2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "木々にかこまれた、土の盛り上がりと石の灯籠",
+        caption: "境内に残る御土居のあたり",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "掬茶",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Odoi_in_Kitano_Tenman-g%C5%AB.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -62,6 +154,21 @@ export const KITANOTENMANGU: KyotoSpot = {
     {
       title: "梅をこよなく愛した",
       body: "道真は子どものころから梅を和歌に詠み、梅をこよなく愛したと伝えられます。境内には約50品種・約1500本の梅があり、2月から3月にかけて梅花祭が行われます。",
+      image: {
+        src: "/media/kyoto/kitanotenmangu-s1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "こいピンクの梅の花のむこうに、社殿の屋根が見える",
+        caption: "梅の花と社殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Tmv",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kitano_Tenman-g%C5%AB_Shrine_and_Plum_Blossom.jpg",
+        },
+      },
     },
     {
       title: "北野大茶湯と、芸能のはじまり",
@@ -91,6 +198,33 @@ export const KITANOTENMANGU: KyotoSpot = {
     {
       id: "fushimiinari",
       text: "伏見稲荷大社はキツネ、北野天満宮は牛。神の使いとされる動物の像を、2つの神社で探してみましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "境内で牛の像を見つけよう。牛は何の使いとされている？",
+      choices: ["天神", "稲荷", "八幡", "春日"],
+      answer: 0,
+      reveal: "天神。道真が丑年生まれだったことが由来といわれます。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "楼門と拝殿のあいだの門を見つけよう。中門のもう1つの名前は？",
+      choices: ["三光門", "矢の根門", "応天門", "勅使門"],
+      answer: 0,
+      reveal: "三光門。重要文化財です。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。いまの社殿を1607年に建てたのはだれ？",
+      choices: ["豊臣秀吉", "豊臣秀頼", "徳川家康", "菅原道真"],
+      answer: 1,
+      reveal:
+        "豊臣秀頼。社殿は国宝で、本殿と拝殿を「石の間」がつないでいます。",
     },
   ],
   quiz: [

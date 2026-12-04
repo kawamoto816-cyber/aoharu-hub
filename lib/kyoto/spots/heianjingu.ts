@@ -40,16 +40,93 @@ export const HEIANJINGU: KyotoSpot = {
     label: "平安神宮 公式サイト（参拝の案内はこちら）",
     url: "https://www.heianjingu.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/heianjingu-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "緑の屋根と朱色の柱の、2階建ての大きな門",
+      caption: "応天門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "そらみみ",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Otemmon_of_Heian_Shrine.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/heianjingu-t2.jpg",
+      width: 1280,
+      height: 855,
+      alt: "睡蓮の葉がうかぶ池に、丸い飛び石がならぶ",
+      caption: "神苑の池と飛び石",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Jakub Hałun",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Heian_Shrine_Garden,_Kyoto,_Japan,_20240820_0954_4946.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/heianjingu-t3.jpg",
+      width: 1280,
+      height: 854,
+      alt: "木々にかこまれた、睡蓮の葉がうかぶ池",
+      caption: "神苑の池",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Jakub Hałun",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Heian_Shrine_Garden,_Kyoto,_Japan,_20240820_0951_4939.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "平安京の役所を8分の5で",
       body: "社殿は、平安京で政治が行われた朝堂院を、8分の5の大きさで再現したものです。正面の応天門、奥の大極殿（外拝殿）など、創建のときの建物が国の重要文化財になっています。",
       kata: ["tatemono", "ricchi"],
+      image: {
+        src: "/media/kyoto/heianjingu-p0.jpg",
+        width: 1280,
+        height: 853,
+        alt: "白い砂の広場のむこうに、緑の屋根と朱色の柱の横に長い建物",
+        caption: "大極殿（外拝殿）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "ttshr1970",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Heian_Shrine,_Daigokuden_(Worship_Hall)_-1_(November_2008)_-_panoramio.jpg",
+        },
+      },
     },
     {
       title: "4つの庭をめぐる神苑",
       body: "社殿のまわりの神苑は、西・中・東・南の4つの庭からなる回遊式の庭で、国の名勝です。作ったのは七代目小川治兵衛で、西と中は1895年、東は1916年に作られました。近くの疏水から水を引いた池があります。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/heianjingu-p1.jpg",
+        width: 1280,
+        height: 819,
+        alt: "池の上にかかる屋根つきの橋。水面に建物がうつる",
+        caption: "東神苑の泰平閣（橋殿）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Kakidai",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Taihei-kaku,_Heian-jing%C5%AB.jpg",
+        },
+      },
     },
     {
       title: "最初と最後の天皇",
@@ -86,6 +163,32 @@ export const HEIANJINGU: KyotoSpot = {
     {
       id: "nanzenji",
       text: "南禅寺の水路閣も、平安神宮の神苑の池も、明治の琵琶湖疏水とつながっています。疏水が京都の町に何をもたらしたかを考えましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "正面の大きな門を見つけよう。この門の名前は？",
+      choices: ["応天門", "朱雀門", "羅城門", "建礼門"],
+      answer: 0,
+      reveal: "応天門。創建のときの建物で、国の重要文化財です。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "社殿は、平安京の朝堂院を何分の何の大きさで再現している？",
+      choices: ["2分の1", "3分の2", "8分の5", "同じ大きさ"],
+      answer: 2,
+      reveal: "8分の5。奥の大極殿（外拝殿）も同じ考えで建てられました。",
+    },
+    {
+      id: "m3",
+      kind: "count",
+      task: "神苑をめぐろう。庭はいくつに分かれている？",
+      choices: ["2つ", "3つ", "4つ", "5つ"],
+      answer: 2,
+      reveal: "4つ。西・中・東・南の庭からなり、七代目小川治兵衛が作りました。",
     },
   ],
   quiz: [
