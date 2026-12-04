@@ -66,6 +66,21 @@ export const KAJITA: NobelLaureate = {
     {
       title: "地下1000mの巨大な水そう",
       body: "スーパーカミオカンデは、神岡の鉱山あとの地下約1000mにある。高さも直径も約40mのタンクに5万トンの純水を入れ、1万個以上の光センサーで、ニュートリノが水の中で出すかすかな光をとらえる。1996年に観測が始まった。",
+      image: {
+        src: "/media/nobel/kajita-pmt.jpg",
+        width: 1200,
+        height: 900,
+        alt: "大きな電球のような形の、ガラスの光センサー。オレンジ色の光に照らされて展示されている",
+        caption: "スーパーカミオカンデ用の光センサー（光電子増倍管）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Mike Peel",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+          source:
+            "https://commons.wikimedia.org/wiki/File:At_Tokyo_2024_073.jpg",
+        },
+      },
     },
     {
       title: "つかまえるのはむずかしい",

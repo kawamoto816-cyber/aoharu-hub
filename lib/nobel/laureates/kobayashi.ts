@@ -63,6 +63,21 @@ export const KOBAYASHI: NobelLaureate = {
     {
       title: "予言を確かめた研究所で",
       body: "小林は1979年に高エネルギー加速器研究機構へ移り、物理部門の長や、素粒子原子核研究所の所長をつとめた。2001年に予言を確かめた検出器の1つ Belle は、つくばにある。",
+      image: {
+        src: "/media/nobel/kobayashi-belle.jpg",
+        width: 1200,
+        height: 900,
+        alt: "横にねかせた大きな円筒形の装置。丸い面に、細い線が放射状にびっしりならんでいる",
+        caption: "Belle 検出器の部品（中央飛跡検出器）。国立科学博物館の展示",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Photaro",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Belle_Central_Drift_Chamber.jpg",
+        },
+      },
     },
     {
       title: "予言から約30年",

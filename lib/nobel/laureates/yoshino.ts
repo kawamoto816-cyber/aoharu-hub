@@ -54,6 +54,22 @@ export const YOSHINO: NobelLaureate = {
     {
       title: "3人のリレー",
       body: "リチウムイオン電池は、1人の発明ではない。ウィッティンガムが土台をつくり、グッドイナフが強い正極を見つけ、吉野が世の中で使える電池に仕上げた。3人はノーベル賞を3分の1ずつ受けた。",
+      image: {
+        src: "/media/nobel/yoshino-cell.jpg",
+        width: 1200,
+        height: 1110,
+        alt: "金属のつつと、そこに入れる巻いたシートのかたまり、丸いふた。後ろに小さな硬貨",
+        caption:
+          "ふたをする前の円筒形のリチウムイオン電池。巻いたシートを金属のつつに入れる（後ろは大きさをくらべるための硬貨）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "RudolfSimon",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Lithium-Ion_Cell_cylindric.JPG",
+        },
+      },
     },
     {
       title: "会社の研究者として",
