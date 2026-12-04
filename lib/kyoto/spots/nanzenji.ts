@@ -38,6 +38,53 @@ export const NANZENJI: KyotoSpot = {
     label: "南禅寺 公式サイト（拝観の案内はこちら）",
     url: "https://nanzenji.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/nanzenji-t1.jpg",
+      width: 1280,
+      height: 906,
+      alt: "青空の下、ななめ前から見た三門。まわりに赤いもみじ",
+      caption: "ななめから見た三門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "lumoplank",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Nanzen-ji,_Kyoto_-_Nanzenji7340.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/nanzenji-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "レンガのアーチがおくまでつづく水路閣",
+      caption: "水路閣のアーチを近くから",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:251213_Nanzen-ji_Suirokaku_Kyoto_Japan03s3.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/nanzenji-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "木々と落ち葉のあいだを、まっすぐのびる水路",
+      caption: "水路閣のあたりの水路",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:251213_Nanzen-ji_Suirokaku_Kyoto_Japan05s3.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "御所から来た方丈",
@@ -48,11 +95,41 @@ export const NANZENJI: KyotoSpot = {
       title: "三門は戦いの供養",
       body: "三門は、藤堂高虎が大坂夏の陣で亡くなった人々をとむらうために、1628年に建て直しました。高さは22メートルあります。",
       kata: ["tatemono", "sakuhin"],
+      image: {
+        src: "/media/kyoto/nanzenji-p1.jpg",
+        width: 1280,
+        height: 720,
+        alt: "木々のむこうに立つ、2階建ての大きな三門",
+        caption: "南禅寺の三門",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Marc Costa Carcereny",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Nanzen-ji_-_Sanmon_gate_(Jan._2018).jpg",
+        },
+      },
     },
     {
       title: "寺の中を水が通る",
       body: "水路閣は、明治時代に琵琶湖の水を京都へ引いた琵琶湖疏水の一部で、1888年に完成しました。設計は田辺朔郎です。お寺の境内を、半円のアーチがならぶレンガの水路橋が横切ります。",
       kata: ["ricchi", "tatemono"],
+      image: {
+        src: "/media/kyoto/nanzenji-p2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "アーチがならぶレンガづくりの水路橋。こけがついている",
+        caption: "水路閣。レンガのアーチがならぶ",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:251213_Nanzen-ji_Suirokaku_Kyoto_Japan04s3.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -67,6 +144,20 @@ export const NANZENJI: KyotoSpot = {
     {
       title: "日本で初めての水力発電所の近く",
       body: "南禅寺のそばの蹴上には、琵琶湖疏水の水で発電する発電所が明治24年（1891年）に動き出しました。京都市は、日本で最初の水力発電所と説明しています。",
+      image: {
+        src: "/media/kyoto/nanzenji-s2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "赤いレンガのかべと、アーチ形の窓がある建物",
+        caption: "蹴上発電所のレンガの建物",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Daderot",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Keage_Power_Station_-_IMG_5703.JPG",
+        },
+      },
     },
   ],
   values: [
@@ -88,6 +179,32 @@ export const NANZENJI: KyotoSpot = {
     {
       id: "tenryuji",
       text: "天龍寺も臨済宗の大本山で、天皇のために建てられた禅寺です。南禅寺は上皇の離宮から、天龍寺は天皇の供養から。はじまりのちがいを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "read",
+      task: "三門を見上げて、高さを予想しよう。およそ何メートル？",
+      choices: ["約12メートル", "約22メートル", "約32メートル", "約42メートル"],
+      answer: 1,
+      reveal: "22メートル。藤堂高虎が1628年に建て直しました。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "水路閣を見つけて、アーチにさわれる所まで近づこう。何でできている？",
+      choices: ["木", "石だけ", "レンガ", "鉄"],
+      answer: 2,
+      reveal: "レンガ。琵琶湖疏水の一部で、半円のアーチがならびます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "水路閣が完成したのは何年？",
+      choices: ["1628年", "1788年", "1888年", "1934年"],
+      answer: 2,
+      reveal: "1888年。設計は田辺朔郎です。",
     },
   ],
   quiz: [

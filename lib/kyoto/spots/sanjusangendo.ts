@@ -44,6 +44,21 @@ export const SANJUSANGENDO: KyotoSpot = {
       title: "「三十三間」は柱の間の数",
       body: "「三十三間堂」は、お堂の内側で柱と柱の間が33あることから来た呼び名です。外から長い側を数えると、太い柱の間は35あります。中と外で数がちがう理由を、実際に数えて確かめてみましょう。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/sanjusangendo-p0.jpg",
+        width: 1280,
+        height: 853,
+        alt: "砂利の広場のむこうに、横に長くのびる三十三間堂の本堂",
+        caption: "横に長い本堂。外から柱の間を数えてみよう",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Sanjusangendo_temple01s1408.jpg",
+        },
+      },
     },
     {
       title: "1000体と中尊",
@@ -68,6 +83,21 @@ export const SANJUSANGENDO: KyotoSpot = {
     {
       title: "秀吉の門と、慶安の瓦",
       body: "16世紀の終わりに豊臣秀吉が修理の費用を出し、南大門と土塀も秀吉の命で造られました。1650年（慶安3年）の修理の年が刻まれた瓦も残っています。",
+      image: {
+        src: "/media/kyoto/sanjusangendo-s2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "道に面して立つ、瓦屋根の大きな門",
+        caption: "南大門",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "KeraKera55",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%8D%81%E4%B8%89%E9%96%93%E5%A0%82_%E5%8D%97%E5%A4%A7%E9%96%80.jpg",
+        },
+      },
     },
     {
       title: "新成人の弓",
@@ -101,6 +131,34 @@ export const SANJUSANGENDO: KyotoSpot = {
     {
       id: "toji",
       text: "東寺の講堂も、たくさんの仏像をならべて見せるお堂です。並べ方のちがい（立体曼荼羅と1000体の列）を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "本堂を外から見て、長い側の太い柱の間を数えよう。いくつ？",
+      choices: ["31", "33", "35", "37"],
+      answer: 2,
+      reveal:
+        "35。お堂の内側で数えると33で、これが「三十三間堂」の名前のもとです。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "南大門を見つけよう。この門を造らせたのはだれ？",
+      choices: ["後白河上皇", "源頼朝", "豊臣秀吉", "徳川家康"],
+      answer: 2,
+      reveal:
+        "豊臣秀吉。16世紀の終わりに修理の費用を出し、南大門と土塀も秀吉の命で造られました。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。いまの本堂が建て直されたのは何年？",
+      choices: ["1164年", "1266年", "1650年", "1701年"],
+      answer: 1,
+      reveal: "1266年。1249年の火事のあとに建て直されました。",
     },
   ],
   quiz: [

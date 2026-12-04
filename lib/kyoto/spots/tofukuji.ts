@@ -37,6 +37,53 @@ export const TOFUKUJI: KyotoSpot = {
     label: "東福寺 公式サイト（拝観の案内はこちら）",
     url: "https://tofukuji.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/tofukuji-t1.jpg",
+      width: 1280,
+      height: 853,
+      alt: "赤とオレンジのもみじが谷をうめている",
+      caption: "通天橋から見たもみじ",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Luka Peternel",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Tofukuji-maple-autumn-2017-Luka-Peternel.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/tofukuji-t2.jpg",
+      width: 1280,
+      height: 740,
+      alt: "正面から見た三門。太い柱がならぶ",
+      caption: "三門を正面から",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Zairon",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoto_Tofuku-ji_San-mon_6.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/tofukuji-t3.jpg",
+      width: 1280,
+      height: 772,
+      alt: "下から見上げた本堂の大きな屋根",
+      caption: "本堂の屋根",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Zairon",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoto_Tofuku-ji_Hondo_Dach.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "名前は奈良の2つの大寺から",
@@ -47,11 +94,41 @@ export const TOFUKUJI: KyotoSpot = {
       title: "国宝の三門",
       body: "三門は国宝です。解体修理で見つかった墨書から、1405年から1413年ごろに屋根や2階が造られたことがわかっています。禅寺の門なのに、つくりは大仏様に近いと説明されています。2階には十六羅漢像がまつられています。",
       kata: ["tatemono", "butsuzo"],
+      image: {
+        src: "/media/kyoto/tofukuji-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "池のむこうに立つ、2階建ての大きな三門",
+        caption: "国宝の三門",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "ttshr1970",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Tofuku-ji,_Sanmon_(Main_Gate)_-1_(November,_2013)_-_panoramio.jpg",
+        },
+      },
     },
     {
       title: "谷をわたる橋の廊下",
       body: "方丈の北には「洗玉澗」という谷があり、臥雲橋・通天橋・偃月橋の3つの屋根つきの橋がかかります。境内には約2000本のもみじがあり、秋には橋の上から谷の紅葉を見下ろせます。",
       kata: ["niwa", "ricchi"],
+      image: {
+        src: "/media/kyoto/tofukuji-p2.jpg",
+        width: 1280,
+        height: 850,
+        alt: "赤やオレンジのもみじのむこうに、屋根つきの橋と本堂の屋根が見える",
+        caption: "もみじの谷にかかる通天橋",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "lumoplank",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Tofuku-ji,_Kyoto_-_Tofukuji6592.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -66,6 +143,21 @@ export const TOFUKUJI: KyotoSpot = {
     {
       title: "火事と再建",
       body: "三門は1319年・1334年・1336年の火事のあとに建て直されました。本堂は1881年の火事で焼け、1934年に再建されました。中にまつられた釈迦像は高さ15メートルあります。",
+      image: {
+        src: "/media/kyoto/tofukuji-s2.jpg",
+        width: 1280,
+        height: 810,
+        alt: "木々のあいだに立つ、大きな屋根の本堂",
+        caption: "1934年に再建された本堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Zairon",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kyoto_Tofuku-ji_Hondo_1.jpg",
+        },
+      },
     },
   ],
   values: [
@@ -87,6 +179,32 @@ export const TOFUKUJI: KyotoSpot = {
     {
       id: "saihoji",
       text: "西芳寺は苔の庭、東福寺は苔と敷石の市松模様の庭。同じ苔でも、昔の庭と昭和の庭で使い方がちがいます。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "方丈の北の谷にかかる、屋根つきの橋はいくつ？",
+      choices: ["1つ", "2つ", "3つ", "4つ"],
+      answer: 2,
+      reveal: "3つ。臥雲橋・通天橋・偃月橋です。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "三門を見つけよう。この門の文化財としての指定は？",
+      choices: ["国宝", "重要文化財", "京都府の文化財", "指定なし"],
+      answer: 0,
+      reveal: "国宝。2階には十六羅漢像がまつられています。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。いまの本堂が再建されたのは何年？",
+      choices: ["1255年", "1413年", "1881年", "1934年"],
+      answer: 3,
+      reveal: "1934年。1881年の火事で焼けたあとに再建されました。",
     },
   ],
   quiz: [
