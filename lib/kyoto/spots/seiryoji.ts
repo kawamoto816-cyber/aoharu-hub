@@ -21,6 +21,19 @@ export const SEIRYOJI: KyotoSpot = {
     ["霊宝館", "春（4〜5月）と秋（10〜11月）に特別公開"],
     ["場所", "京都市右京区嵯峨"],
   ],
+  image: {
+    src: "/media/kyoto/seiryoji.jpg",
+    width: 1280,
+    height: 711,
+    alt: "青空の下に立つ、清凉寺の二階建ての大きな門",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Zairon",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Kyoto_Seiryo-ji_3.jpg",
+    },
+  },
   official: {
     label: "清凉寺 公式サイト（拝観の案内はこちら）",
     url: "http://seiryoji.or.jp/precincts.html",

@@ -21,6 +21,20 @@ export const KEGONJI: KyotoSpot = {
     ["幸福地蔵", "山門のわきの、わらじをはいた地蔵"],
     ["場所", "京都市西京区松室"],
   ],
+  image: {
+    src: "/media/kyoto/kegonji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "こけの上に木と花が植えられた、華厳寺の庭",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Yanajin33",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Le_Temple_Bouddhiste_Kegon-ji_-_Le_jardin1.jpg",
+    },
+  },
   official: {
     label: "華厳寺（鈴虫寺）の紹介（観光庁 多言語解説文）",
     url: "https://www.mlit.go.jp/tagengo-db/R5-00187.html",
