@@ -47,6 +47,21 @@ export const ROKUHARAMITSUJI: KyotoSpot = {
       title: "疫病を退けるための観音",
       body: "本尊の十一面観音立像（国宝）は、951年ごろに造られたと考えられています。平安京に疫病がはやったとき、空也がその退散を願って造ったと伝えられます。高さは約2.6メートルあります。",
       kata: ["butsuzo"],
+      image: {
+        src: "/media/kyoto/rokuharamitsuji-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "朱色の柱と白いかべの本堂。手前に銅の灯籠が立つ",
+        caption: "本堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "KENPEI",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Rokuharamitsuji1.jpg",
+        },
+      },
     },
     {
       title: "念仏を唱える空也の像",
@@ -67,6 +82,21 @@ export const ROKUHARAMITSUJI: KyotoSpot = {
     {
       title: "源平の史跡",
       body: "公式サイトは、この寺を「源平両氏の中心史蹟」と紹介しています。平清盛と伝わる像も、この寺に伝わっています。",
+      image: {
+        src: "/media/kyoto/rokuharamitsuji-s1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "道から見た寺。さくのむこうに朱色の本堂と松の木が見える",
+        caption: "道から見た六波羅蜜寺",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "先従隗始",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Rokuharamitsu-ji_Temple_20200909.jpg",
+        },
+      },
     },
     {
       title: "踊りながらの念仏",
@@ -92,6 +122,32 @@ export const ROKUHARAMITSUJI: KyotoSpot = {
     {
       id: "yasaka",
       text: "八坂神社は疫病をしずめる神、六波羅蜜寺は疫病の中で念仏を広めた空也の寺。災いへの祈りの形を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "read",
+      task: "案内を読もう。六波羅蜜寺を開いた僧はだれ？",
+      choices: ["空海", "最澄", "空也", "法然"],
+      answer: 2,
+      reveal: "空也。疫病がはやったとき、念仏を人々に広めました。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "宝物館で空也上人立像を見よう。この像を作った仏師は？",
+      choices: ["運慶", "快慶", "康勝", "定朝"],
+      answer: 2,
+      reveal: "康勝。運慶の息子で、鎌倉時代の仏師です。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "本尊の十一面観音立像の高さは、およそどれくらい？",
+      choices: ["約1メートル", "約2.6メートル", "約5メートル", "約15メートル"],
+      answer: 1,
+      reveal: "約2.6メートル。951年ごろに造られたと考えられる国宝です。",
     },
   ],
   quiz: [

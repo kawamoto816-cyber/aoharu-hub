@@ -29,14 +29,60 @@ export const MYOSHINJI: KyotoSpot = {
       author: "Hyppolyte de Saint-Rambert",
       license: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Myōshin-ji_Butsuden.jpg",
+      source: "https://commons.wikimedia.org/wiki/File:Myōshin-ji_Butsuden.jpg",
     },
   },
   official: {
     label: "妙心寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.myoshinji.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/myoshinji-t1.jpg",
+      width: 1280,
+      height: 853,
+      alt: "二重の屋根をもつ仏殿と、手前の大きな松",
+      caption: "仏殿",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Hyppolyte de Saint-Rambert",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:My%C5%8Dshin-ji_Butsuden.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/myoshinji-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "上が丸くとがった形の、木の格子の窓",
+      caption: "仏殿と法堂の窓の形",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Hyppolyte de Saint-Rambert",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:My%C5%8Dshin-ji_ouverture.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/myoshinji-t3.jpg",
+      width: 1280,
+      height: 851,
+      alt: "夜の法堂。五色の幕がかかり、中から明かりがもれる",
+      caption: "夜の法堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Tomomarusan",
+        license: "CC BY 2.5",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Myoshinji-temple_Hoden001.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "八方睨みの龍",
@@ -47,6 +93,21 @@ export const MYOSHINJI: KyotoSpot = {
       title: "一直線の伽藍と46の塔頭",
       body: "勅使門・三門・仏殿・法堂が南から一直線にならび、三門・仏殿・法堂は重要文化財です。そのまわりに46の塔頭が並び、境内は東西約500メートル、南北約600メートルあります。",
       kata: ["tatemono", "ricchi"],
+      image: {
+        src: "/media/kyoto/myoshinji-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "黒っぽい大きなお堂が手前からおくへならび、遠くに朱色の門が見える",
+        caption: "一直線にならぶお堂。おくに朱色の三門",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Myoshinji03n2040.jpg",
+        },
+      },
     },
     {
       title: "日本最古の銘の鐘",
@@ -91,6 +152,38 @@ export const MYOSHINJI: KyotoSpot = {
     {
       id: "nanzenji",
       text: "南禅寺は亀山法皇の離宮から、妙心寺は花園法皇の離宮から寺になりました。上皇・法皇と禅寺のつながりを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "法堂の天井の龍を、場所を変えながら見上げよう。どうなる？",
+      choices: [
+        "どこから見ても目が合う",
+        "見る場所で色が変わる",
+        "鳴き声のような音がする",
+        "龍が2匹に見える",
+      ],
+      answer: 0,
+      reveal:
+        "どこから見ても目が合う。「八方睨みの龍」とよばれ、狩野探幽が描きました。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "浴室を見つけよう。この建物のもう1つの名前は？",
+      choices: ["明智風呂", "太閤風呂", "利休風呂", "信長風呂"],
+      answer: 0,
+      reveal: "明智風呂。明智光秀の菩提をとむらうために建てたとされます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "境内の地図を見よう。塔頭はいくつある？",
+      choices: ["12", "22", "46", "108"],
+      answer: 2,
+      reveal: "46。境内は東西約500メートル、南北約600メートルあります。",
     },
   ],
   quiz: [

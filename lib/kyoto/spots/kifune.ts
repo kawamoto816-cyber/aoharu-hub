@@ -41,6 +41,51 @@ export const KIFUNE: KyotoSpot = {
     label: "貴船神社 公式サイト（参拝の案内はこちら）",
     url: "https://kifunejinja.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/kifune-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "こけにおおわれた、石を積んだ大きなかたまり",
+      caption: "奥宮の境内の船形石",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "nnh",
+        license: "Public domain",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kifune-jinja_funagataiwa.jpeg",
+      },
+    },
+    {
+      src: "/media/kyoto/kifune-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "高い木々のあいだに、朱色のさくと小さな社が見える",
+      caption: "木立の中の結社",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "nnh",
+        license: "Public domain",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kifune-jinja_yuinoyashiro2.jpeg",
+      },
+    },
+    {
+      src: "/media/kyoto/kifune-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "こけむした大きな石と、朱色のさくにかこまれた社",
+      caption: "結社の境内",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Yanajin33",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kifune-jinja_Shint%C3%B4_Shrine_-_Yui-no-yashiro.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "鴨川のみなもと",
@@ -51,6 +96,20 @@ export const KIFUNE: KyotoSpot = {
       title: "3つのお社をめぐる",
       body: "お参りは、本宮・結社（中宮）・奥宮の3つをめぐる「三社詣」です。本宮では社殿前の石垣から湧く水が御神水とされ、奥宮は、玉依姫命が「黄船」に乗ってたどり着いたと伝わる、はじまりの地です。",
       kata: ["ricchi", "butsuzo"],
+      image: {
+        src: "/media/kyoto/kifune-p1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "森の中に立つ、木づくりの社殿。前に案内の立て札がある",
+        caption: "奥宮の本殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "nnh",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kifune-jinja_okumiya-honden.jpeg",
+        },
+      },
     },
     {
       title: "水にうかべるおみくじ",
@@ -66,6 +125,20 @@ export const KIFUNE: KyotoSpot = {
     {
       title: "和泉式部と結社",
       body: "結社（中宮）には、良い縁をさずける磐長姫命がまつられています。平安時代の歌人・和泉式部がここにお参りして、夫との仲を取りもどしたという話が伝わります。",
+      image: {
+        src: "/media/kyoto/kifune-s1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "朱色のさくにかこまれた小さな社。両わきに朱色の灯籠が立つ",
+        caption: "結社（中宮）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "nnh",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kifune-jinja_yuinoyashiro.jpeg",
+        },
+      },
     },
     {
       title: "1300年以上前の記録",
@@ -91,6 +164,33 @@ export const KIFUNE: KyotoSpot = {
     {
       id: "kuramadera",
       text: "鞍馬寺と貴船神社は、同じ山あいにあるお寺と神社。山の寺と、川の神社のちがいを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "お参りでめぐるお社を数えよう。「三社詣」でめぐるのはいくつ？",
+      choices: ["2つ", "3つ", "5つ", "7つ"],
+      answer: 1,
+      reveal: "3つ。本宮・結社（中宮）・奥宮をめぐります。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "本宮で御神水を見つけよう。水はどこから湧いている？",
+      choices: ["社殿前の石垣", "大きな木の根もと", "池の中", "鳥居の下"],
+      answer: 0,
+      reveal:
+        "社殿前の石垣。この水におみくじをひたすと文字がうかび上がります。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "そばを流れる貴船川は、京都のどの川の源流？",
+      choices: ["桂川", "鴨川", "宇治川", "高野川"],
+      answer: 1,
+      reveal: "鴨川。貴船神社は御所の真北にあたります。",
     },
   ],
   quiz: [
