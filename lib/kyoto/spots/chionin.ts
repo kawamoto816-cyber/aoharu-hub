@@ -37,21 +37,109 @@ export const CHIONIN: KyotoSpot = {
     label: "知恩院 公式サイト（拝観の案内はこちら）",
     url: "https://www.chion-in.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/chionin-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "ななめ前から見た三門。上の階に額がかかっている",
+      caption: "ななめから見た三門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Lombroso",
+        license: "Public domain",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Chion-in_(Sanmon_1).jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/chionin-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "ななめから見た御影堂。大きな瓦屋根が広がる",
+      caption: "ななめから見た御影堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Lombroso",
+        license: "Public domain",
+        source: "https://commons.wikimedia.org/wiki/File:Chion-in_(Mieido).jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/chionin-t3.jpg",
+      width: 1280,
+      height: 854,
+      alt: "下から見上げた大鐘楼の屋根と柱",
+      caption: "大鐘楼を見上げる",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "machu.",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Chion-in_dai-shoro_by_machu._in_Kyoto.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "日本最大級の木造の門",
       body: "三門は、徳川秀忠が1619年に建てることを決め、1621年に完成しました。高さ24メートル、横幅50メートルで、2階建ての門として日本最大級です。かかっている「華頂山」の額は、畳2枚分の大きさがあります。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/chionin-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "石段の上に立つ、2階建ての大きな木の門",
+        caption: "三門。石段の下から見上げる",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Daderot",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Sanmon,_Chion-in_-_IMG_5072.JPG",
+        },
+      },
     },
     {
       title: "法然をまつる御影堂",
       body: "御影堂（国宝）は、徳川家光が再建したお堂です。正面45メートル、奥行き35メートルあり、中央に法然の木像がまつられています。約9年かけた大修理を終えています。",
       kata: ["tatemono", "butsuzo"],
+      image: {
+        src: "/media/kyoto/chionin-p1.jpg",
+        width: 1280,
+        height: 720,
+        alt: "広場のむこうに、横に広い大きなお堂が立つ。手前に香炉がある",
+        caption: "御影堂を正面から",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Basile Morin",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Chion-in%27s_main_hall_Mieido_front_view_behind_an_incense_altar_in_Kyoto_Japan.jpg",
+        },
+      },
     },
     {
       title: "17人で撞く大鐘",
       body: "大鐘楼の鐘は、高さ3.3メートル、直径2.8メートル、重さ約70トン。大みそかの除夜の鐘では、親綱1人と子綱16人の17人で撞きます。",
       kata: ["kurashi"],
+      image: {
+        src: "/media/kyoto/chionin-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "木々に囲まれた、太い柱の鐘楼。中に大きな鐘がつるされている",
+        caption: "大鐘楼",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "KENPEI",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Chion-in_daishoro1.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -87,6 +175,33 @@ export const CHIONIN: KyotoSpot = {
     {
       id: "enryakuji",
       text: "法然は比叡山延暦寺で修行してから、山を下りて念仏を広めました。山の上の寺と、町に近い寺のちがいを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "read",
+      task: "三門を見上げよう。かかっている額の文字は？",
+      choices: ["知恩院", "華頂山", "東山", "浄土宗"],
+      answer: 1,
+      reveal: "華頂山。額は畳2枚分の大きさがあります。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "三門の高さを予想しよう。およそ何メートル？",
+      choices: ["約14メートル", "約24メートル", "約34メートル", "約44メートル"],
+      answer: 1,
+      reveal:
+        "24メートル。横幅は50メートルで、2階建ての門として日本最大級です。",
+    },
+    {
+      id: "m3",
+      kind: "find",
+      task: "大鐘楼を見つけよう。除夜の鐘は何人で撞く？",
+      choices: ["1人", "5人", "17人", "33人"],
+      answer: 2,
+      reveal: "17人。親綱1人と子綱16人で撞きます。",
     },
   ],
   quiz: [
