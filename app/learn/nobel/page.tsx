@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { NobelList, type NobelListItem } from "@/components/nobel/NobelList";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { NOBEL, nobelHref } from "@/lib/nobel";
 import { prizeWeight, yenLabel } from "@/lib/nobel/money";
-import { FIELD_LABEL } from "@/lib/nobel/types";
 
 // /learn/nobel: 沼るシリーズ「ノーベル賞（理科）」の入口。試作のあいだは検索にのせない。
 
@@ -15,7 +14,20 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const list = [...NOBEL].sort((a, b) => a.year - b.year);
+  const items: NobelListItem[] = [...NOBEL]
+    .sort((a, b) => a.year - b.year)
+    .map((l) => {
+      const w = prizeWeight(l.year, l.share);
+      return {
+        id: l.id,
+        href: nobelHref(l.id),
+        name: l.name,
+        year: l.year,
+        field: l.field,
+        motivationJa: l.motivationJa,
+        weight: w ? yenLabel(w.yen) : null,
+      };
+    });
   return (
     <LearnShell
       narrow
@@ -35,30 +47,7 @@ export default function Page() {
           受賞者1人ずつ、「何がわからなかったか → どう考えたか →
           どう確かめられたか」の3段で読みます。日本出身の受賞者は全員をとり上げる予定です（いまは試作）。
         </p>
-        <ul className="m-0 mt-6 grid list-none gap-3 p-0">
-          {list.map((l) => {
-            const w = prizeWeight(l.year, l.share);
-            return (
-              <li key={l.id}>
-                <Link
-                  href={nobelHref(l.id)}
-                  className="block rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-3 text-[#15172B] shadow-[3px_3px_0_#15172B]"
-                >
-                  <span className="block text-xs font-bold text-[#5A5D73]">
-                    {l.year}年 {FIELD_LABEL[l.field]}
-                  </span>
-                  <b className="block text-[17px]">{l.name}</b>
-                  <span className="block text-[13.5px]">{l.motivationJa}</span>
-                  {w && (
-                    <span className="mt-1 block text-[12.5px] text-[#5A5D73]">
-                      賞金の重み {yenLabel(w.yen)}
-                    </span>
-                  )}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <NobelList items={items} />
         <p className="m-0 mt-4 text-[13px] text-[#5A5D73]">
           「賞金の重み」は、受賞の年の賞金を今に近い価値に直した遊びの指標です。本人の収入ではありません。くわしい式は各ページの下にあります。
         </p>
