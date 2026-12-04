@@ -1429,6 +1429,213 @@ function KoshibaSn() {
   );
 }
 
+function EsakiWall() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        ボールはかべをこえられずにはね返るが、波としてふるまう電子は、うすいかべならすりぬけることがある、という図
+      </title>
+      <text x="8" y="16" fontSize="12" fontWeight="900" {...T}>
+        ふつうのボール
+      </text>
+      <rect
+        x="170"
+        y="24"
+        width="20"
+        height="56"
+        fill={GRAY}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <Ball x={60} y={62} r={12} c={RED} />
+      <Arrow x1={78} y1={62} x2={160} y2={62} />
+      <path
+        d="M160 50 Q120 30 90 44"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1.5"
+        strokeDasharray="4 4"
+      />
+      <text x="270" y="58" textAnchor="middle" fontSize="12" {...T}>
+        こえられない
+      </text>
+      <text x="270" y="74" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        （はね返る）
+      </text>
+      <line x1="0" y1="94" x2="360" y2="94" stroke="#D9D6C8" />
+      <text x="8" y="112" fontSize="12" fontWeight="900" {...T}>
+        電子（波としてふるまう）
+      </text>
+      <rect
+        x="170"
+        y="120"
+        width="20"
+        height="56"
+        fill={GRAY}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M20 150 q10 -24 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 q5 -12 10 -12"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.2"
+      />
+      <path
+        d="M190 150 q10 -8 20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.2"
+        opacity="0.6"
+      />
+      <Arrow x1={276} y1={150} x2={300} y2={150} />
+      <text
+        x="300"
+        y="130"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        すりぬける
+      </text>
+      <text x="180" y="188" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        うすいかべ
+      </text>
+    </svg>
+  );
+}
+
+function EsakiDiode() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        江崎が半導体の中でトンネル効果を確かめ、それを使った部品「トンネルダイオード（エサキダイオード）」が生まれた、という図
+      </title>
+      <Box
+        x={10}
+        y={14}
+        w={104}
+        h={56}
+        lines={["半導体で", "ごくうすい", "かべをつくる"]}
+        fs={11.5}
+      />
+      <Arrow x1={118} y1={42} x2={136} y2={42} />
+      <Box
+        x={140}
+        y={14}
+        w={96}
+        h={56}
+        lines={["電子が", "すりぬける", "（トンネル効果）"]}
+        fs={11.5}
+      />
+      <Arrow x1={240} y1={42} x2={258} y2={42} />
+      <Box
+        x={262}
+        y={14}
+        w={90}
+        h={56}
+        fill={YEL}
+        lines={["トンネル", "ダイオード"]}
+        bold
+        fs={12}
+      />
+      <line x1="60" y1="112" x2="300" y2="112" stroke={INK} strokeWidth="1.8" />
+      <polygon
+        points="160,96 160,128 192,112"
+        fill={BLUE}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <line x1="192" y1="96" x2="192" y2="128" stroke={INK} strokeWidth="2.5" />
+      <text x="180" y="146" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        回路図でのダイオードの記号
+      </text>
+    </svg>
+  );
+}
+
+function EsakiThree() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        1973年のノーベル物理学賞は、半分を江崎とジェーバーが分け（4分の1ずつ）、のこり半分をジョセフソンが受けた、という図
+      </title>
+      <Box
+        x={8}
+        y={12}
+        w={108}
+        h={64}
+        fill={YEL}
+        lines={["江崎玲於奈", "半導体の", "トンネル効果"]}
+        fs={11.5}
+      />
+      <Box
+        x={126}
+        y={12}
+        w={108}
+        h={64}
+        lines={["ジェーバー", "超伝導体の", "トンネル効果"]}
+        fs={11.5}
+      />
+      <Box
+        x={244}
+        y={12}
+        w={108}
+        h={64}
+        lines={["ジョセフソン", "超伝導体を流れる", "電流の理論"]}
+        fs={11}
+      />
+      <rect
+        x="8"
+        y="100"
+        width="86"
+        height="30"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="94"
+        y="100"
+        width="86"
+        height="30"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="180"
+        y="100"
+        width="172"
+        height="30"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="51"
+        y="120"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        4分の1
+      </text>
+      <text x="137" y="120" textAnchor="middle" fontSize="12" {...T}>
+        4分の1
+      </text>
+      <text x="266" y="120" textAnchor="middle" fontSize="12" {...T}>
+        2分の1
+      </text>
+      <text x="180" y="152" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        1973年 ノーベル物理学賞の分け方
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -1451,6 +1658,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "koshiba-neutrino": KoshibaNeutrino,
   "koshiba-tank": KoshibaTank,
   "koshiba-sn": KoshibaSn,
+  "esaki-wall": EsakiWall,
+  "esaki-diode": EsakiDiode,
+  "esaki-three": EsakiThree,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {

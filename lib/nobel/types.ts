@@ -46,7 +46,10 @@ export type NobelFigKey =
   | "shirakawa-move"
   | "koshiba-neutrino"
   | "koshiba-tank"
-  | "koshiba-sn";
+  | "koshiba-sn"
+  | "esaki-wall"
+  | "esaki-diode"
+  | "esaki-three";
 
 export interface NobelLaureate {
   id: string;

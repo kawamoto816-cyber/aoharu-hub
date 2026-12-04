@@ -1,3 +1,4 @@
+import { ESAKI } from "./laureates/esaki";
 import { FUKUI } from "./laureates/fukui";
 import { KOSHIBA } from "./laureates/koshiba";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -12,6 +13,7 @@ export const NOBEL_HOME = "/learn/nobel";
 export const NOBEL: NobelLaureate[] = [
   YUKAWA,
   TOMONAGA,
+  ESAKI,
   FUKUI,
   TONEGAWA,
   SHIRAKAWA,
