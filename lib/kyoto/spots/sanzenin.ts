@@ -38,11 +38,73 @@ export const SANZENIN: KyotoSpot = {
     label: "三千院 公式サイト（拝観の案内はこちら）",
     url: "https://www.sanzenin.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/sanzenin-t1.jpg",
+      width: 1280,
+      height: 853,
+      alt: "赤いもみじの下の石段と坂道。「三千院」ときざまれた石の柱が立つ",
+      caption: "三千院への道",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "ttshr1970",
+        license: "CC BY 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Sanzen-in,_Approach_to_Sanzen-in_-1_(November_2014)_-_panoramio.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/sanzenin-t2.jpg",
+      width: 1280,
+      height: 883,
+      alt: "お堂の軒先。木の先に金色の金具がついている",
+      caption: "軒先の金具",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Chi King",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Sanzen-in_%E4%B8%89%E5%8D%83%E9%99%A2_(KYOTO-JAPAN)_(4951385664).jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/sanzenin-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "杉の木立と、一面のこけ。おくに小さなお堂が見える",
+      caption: "杉とこけの庭",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Motokoka",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Japanese_garden,_Sanzen-in_05.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "舟の底のような天井",
       body: "往生極楽院の天井は、舟をひっくり返したような形の「舟底天井」です。中の大きな阿弥陀三尊をおさめるためのくふうです。天井の絵は煤で黒くなっていますが、菩薩や天女の姿が少し見えます。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/sanzenin-p0.jpg",
+        width: 1280,
+        height: 853,
+        alt: "紅葉とこけの庭のおくに立つ、小さなお堂",
+        caption: "往生極楽院",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Tetsuhiro Terada",
+          license: "CC BY 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Tetsuhiro_Terada,_Sanzen-in,_Ojo-Gokuraku-in_(Amitabha_Hall).jpg",
+        },
+      },
     },
     {
       title: "ひざまずく脇侍",
@@ -53,6 +115,21 @@ export const SANZENIN: KyotoSpot = {
       title: "2つの庭",
       body: "宸殿の前の有清園は、苔と杉木立の中を歩いてめぐる池の庭で、往生極楽院はこの庭の中に建ちます。客殿からは、座ってながめる池の庭・聚碧園が見えます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/sanzenin-p2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "こけの上に杉の木が立ちならび、おくにお堂が見える",
+        caption: "こけと杉木立の庭",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Chi King",
+          license: "CC BY 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Sanzen-in_%E4%B8%89%E5%8D%83%E9%99%A2_(KYOTO-JAPAN)_(4950791861).jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -84,6 +161,38 @@ export const SANZENIN: KyotoSpot = {
     {
       id: "byodoin",
       text: "平等院では阿弥陀如来のまわりに雲中供養菩薩がならび、三千院では阿弥陀の左右に2体の菩薩がひざをつきます。平安時代の阿弥陀と菩薩の置き方を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "往生極楽院の天井を見上げよう。何をひっくり返したような形？",
+      choices: ["舟", "かさ", "おわん", "はこ"],
+      answer: 0,
+      reveal:
+        "舟。「舟底天井」とよばれ、大きな阿弥陀三尊をおさめるためのくふうです。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "阿弥陀三尊の左右の菩薩を見よう。どんな座り方をしている？",
+      choices: [
+        "あぐらをかいている",
+        "ひざをついて座っている",
+        "立っている",
+        "いすにすわっている",
+      ],
+      answer: 1,
+      reveal: "ひざをついて座る「大和坐り」。人をむかえに来る姿です。",
+    },
+    {
+      id: "m3",
+      kind: "count",
+      task: "名前のついた池の庭はいくつある？",
+      choices: ["1つ", "2つ", "3つ", "4つ"],
+      answer: 1,
+      reveal: "2つ。歩いてめぐる有清園と、座ってながめる聚碧園です。",
     },
   ],
   quiz: [

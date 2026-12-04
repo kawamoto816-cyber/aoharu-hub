@@ -39,6 +39,53 @@ export const KURAMADERA: KyotoSpot = {
     label: "鞍馬寺 公式サイト（参拝の案内はこちら）",
     url: "https://www.kuramadera.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/kuramadera-t1.jpg",
+      width: 1280,
+      height: 961,
+      alt: "口をあけた石の虎の像の顔",
+      caption: "仁王門のそばの虎の像",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Hyppolyte de Saint-Rambert",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kurama-Dera_(Kyoto_Sakyo-ku)_gate_Niomon_hdsr_S5_04.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kuramadera-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "桜の木のむこうに見える本殿金堂",
+      caption: "桜と本殿金堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kurama-dera_hondenkondo2.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kuramadera-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "朱色の手すりのむこうに、山なみが広がる",
+      caption: "境内から見た山なみ",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Daderot",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Trees_-_Kurama-dera_-_Kyoto_-_DSC06694.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "都の北を守る寺",
@@ -49,11 +96,41 @@ export const KURAMADERA: KyotoSpot = {
       title: "狛犬ではなく虎",
       body: "本殿金堂の前では、狛犬ではなく「阿吽の虎」が本尊を守っています。本尊は秘仏で、60年に1度、丙寅の年にだけ開帳されます。",
       kata: ["butsuzo"],
+      image: {
+        src: "/media/kyoto/kuramadera-p1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "朱色の柱と五色の幕のある本殿金堂。桜が咲いている",
+        caption: "本殿金堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "KENPEI",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kurama-dera_hondenkondo1.jpg",
+        },
+      },
     },
     {
       title: "仁王門の仁王像",
       body: "入口の仁王門には、鎌倉時代の仏師・湛慶の作と伝えられる仁王像が立っています。",
       kata: ["butsuzo", "sakuhin"],
+      image: {
+        src: "/media/kyoto/kuramadera-p2.jpg",
+        width: 1280,
+        height: 961,
+        alt: "石段の上に立つ、2階建ての仁王門。両がわに朱色の灯籠がならぶ",
+        caption: "仁王門",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Hyppolyte de Saint-Rambert",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kurama-Dera_(Kyoto_Sakyo-ku)_gate_Niomon_hdsr_S5_08.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -68,6 +145,21 @@ export const KURAMADERA: KyotoSpot = {
     {
       title: "となりの由岐神社",
       body: "鞍馬には由岐神社もあり、樹齢約800年のご神木「大杉さん」が立ちます。豊臣秀頼が再建したと言われる拝殿は重要文化財です。",
+      image: {
+        src: "/media/kyoto/kuramadera-s2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "石の鳥居のおくに、石段をまたぐように建つ拝殿",
+        caption: "由岐神社の拝殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "KENPEI",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Yuki-jinja_haiden.jpg",
+        },
+      },
     },
   ],
   values: [
@@ -85,6 +177,32 @@ export const KURAMADERA: KyotoSpot = {
     {
       id: "kitanotenmangu",
       text: "北野天満宮には牛の像、鞍馬寺には虎の像。神や仏を守る動物のちがいを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "本殿金堂の前で、本尊を守っている動物を見つけよう。何の動物？",
+      choices: ["犬", "虎", "鹿", "きつね"],
+      answer: 1,
+      reveal: "虎。「阿吽の虎」とよばれます。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "仁王門の仁王像は、だれの作と伝えられている？",
+      choices: ["運慶", "快慶", "湛慶", "定朝"],
+      answer: 2,
+      reveal: "湛慶。鎌倉時代の仏師です。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "由岐神社のご神木「大杉さん」の樹齢は、およそ何年？",
+      choices: ["約100年", "約300年", "約800年", "約2000年"],
+      answer: 2,
+      reveal: "約800年。拝殿は重要文化財です。",
     },
   ],
   quiz: [
