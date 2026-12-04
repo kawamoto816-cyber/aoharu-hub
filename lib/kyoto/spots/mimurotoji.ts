@@ -38,11 +38,71 @@ export const MIMUROTOJI: KyotoSpot = {
     label: "三室戸寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.mimurotoji.com/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/mimurotoji-t1.jpg",
+      width: 1280,
+      height: 853,
+      alt: "青むらさき色のアジサイの花を近くから",
+      caption: "アジサイの花",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Naokijp",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_at_Mimuroto-ji_Garden_003.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/mimurotoji-t2.jpg",
+      width: 1280,
+      height: 850,
+      alt: "むらさきの幕がかかった本堂と、うしろの山",
+      caption: "幕のかかった本堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Jnn",
+        license: "CC BY 2.1 jp",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.1/jp/",
+        source: "https://commons.wikimedia.org/wiki/File:Mimurotoji5537.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/mimurotoji-t3.jpg",
+      width: 1280,
+      height: 850,
+      alt: "赤いもみじの枝ごしに見た本堂",
+      caption: "もみじごしの本堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Jnn",
+        license: "CC BY 2.1 jp",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.1/jp/",
+        source: "https://commons.wikimedia.org/wiki/File:Mimurotoji5544.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "花でめぐる1年",
       body: "5000坪の大きな庭では、5月にツツジ、6月にアジサイ、7月にハスが咲きつぎます。アジサイは50種・1万株あり、「幻のあじさい」とよばれる七段花もあります。秋には紅葉も見られます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/mimurotoji-p0.jpg",
+        width: 1280,
+        height: 853,
+        alt: "こいピンクや青のアジサイのむこうに、朱色の門が見える",
+        caption: "アジサイと朱色の門",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Naokijp",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_at_Mimuroto-ji_Garden_002.jpg",
+        },
+      },
     },
     {
       title: "山から出た仏",
@@ -67,6 +127,21 @@ export const MIMUROTOJI: KyotoSpot = {
     {
       title: "観音めぐりの寺",
       body: "三室戸寺は、観音の寺をめぐる西国三十三所の第10番札所として親しまれています。本尊は千手観音です。",
+      image: {
+        src: "/media/kyoto/mimurotoji-s2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "山を背にして立つ、重なった屋根の本堂。前に石の灯籠がならぶ",
+        caption: "本堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "小池 隆",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%AE%A4%E6%88%B8%E5%AF%BA%E6%9C%AC%E5%A0%82.JPG",
+        },
+      },
     },
   ],
   values: [
@@ -84,6 +159,32 @@ export const MIMUROTOJI: KyotoSpot = {
     {
       id: "manpukuji",
       text: "同じ宇治の萬福寺は江戸時代の明の様式の寺、三室戸寺は奈良時代の終わりに始まったと伝わる花の寺。宇治の寺を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "境内で、宇治の昔話に出てくる動物の像をさがそう。どの組み合わせ？",
+      choices: ["ウサギとヘビ", "キツネとタヌキ", "サルとカニ", "ツルとカメ"],
+      answer: 0,
+      reveal: "ウサギやヘビ。宇治に伝わる昔話に出てくる動物です。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。三室戸寺は西国三十三所の第何番の札所？",
+      choices: ["第1番", "第10番", "第16番", "第33番"],
+      answer: 1,
+      reveal: "第10番。本尊は千手観音です。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "「幻のあじさい」とよばれる種類の名前は？",
+      choices: ["七段花", "八重桜", "九輪草", "十月桜"],
+      answer: 0,
+      reveal: "七段花。アジサイは50種・1万株あります。",
     },
   ],
   quiz: [

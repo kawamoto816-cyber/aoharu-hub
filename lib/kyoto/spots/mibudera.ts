@@ -52,6 +52,20 @@ export const MIBUDERA: KyotoSpot = {
       title: "唐招提寺から来た本尊",
       body: "1962年に本堂が全焼し、もとの本尊などを失いました。そのあと、奈良の唐招提寺から延命地蔵菩薩立像（重要文化財）が本尊として移されました。",
       kata: ["butsuzo"],
+      image: {
+        src: "/media/kyoto/mibudera-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "石だたみのおくに立つ、朱色の柱の本堂",
+        caption: "本堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "KENPEI",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source: "https://commons.wikimedia.org/wiki/File:Mibu-dera_hondo.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -87,6 +101,33 @@ export const MIBUDERA: KyotoSpot = {
     {
       id: "toji",
       text: "東寺は密教の寺、壬生寺は鑑真ゆかりの律宗の寺。同じ京都の町なかでも、宗派によって寺の成り立ちがちがいます。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "壬生狂言を演じる大念仏堂を見つけよう。もう1つの名前は？",
+      choices: ["狂言堂", "能楽堂", "神楽殿", "舞殿"],
+      answer: 0,
+      reveal: "狂言堂。1856年に建て直された重要文化財です。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "壬生塚の案内を読もう。まつられている新選組の隊士は何人？",
+      choices: ["3人", "7人", "11人", "47人"],
+      answer: 2,
+      reveal: "11人。近藤勇の像と、芹沢鴨らの墓があります。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "いまの本尊は、どこの寺から移された？",
+      choices: ["東大寺", "唐招提寺", "薬師寺", "興福寺"],
+      answer: 1,
+      reveal:
+        "奈良の唐招提寺。1962年の火事でもとの本尊を失ったあと、延命地蔵菩薩立像が移されました。",
     },
   ],
   quiz: [

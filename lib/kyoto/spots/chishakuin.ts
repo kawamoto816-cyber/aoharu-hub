@@ -37,11 +37,71 @@ export const CHISHAKUIN: KyotoSpot = {
     label: "智積院 公式サイト（拝観の案内はこちら）",
     url: "https://chisan.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/chishakuin-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "木々のあいだをまっすぐのびる石だたみの道。おくにお堂の屋根が見える",
+      caption: "金堂への道",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "KENPEI",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Chishakuin_kondo1.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/chishakuin-t2.jpg",
+      width: 1280,
+      height: 828,
+      alt: "五色の幕と白い幕がかかった大きなお堂",
+      caption: "金堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Ｈｉｒｏ２００６",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:%E6%99%BA%E7%A9%8D%E9%99%A2_%E9%87%91_%E5%A0%82.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/chishakuin-t3.jpg",
+      width: 1280,
+      height: 868,
+      alt: "池にかかる石の橋と、かりこんだ木々",
+      caption: "庭の池と石橋",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Sherwin John Carlquist",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:(Photograph_of_garden_bridge_in_Chishaku-in_Temple,_Japan)_-_DPLA_-_cb9a5cca2fd8fcf64a62334f6dac5b6f.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "等伯一門の金の障壁画",
       body: "収蔵庫には、長谷川等伯一門が描いた桃山時代の障壁画が残ります。いちばん有名なのが「楓図」と、等伯の息子・久蔵が25歳ごろに描いたとされる「桜図」で、ほかに「松に秋草図」「雪松の図」なども国宝です。",
       kata: ["sakuhin"],
+      image: {
+        src: "/media/kyoto/chishakuin-p0.jpg",
+        width: 1280,
+        height: 406,
+        alt: "金色の地に、太い楓の幹と、赤や緑の葉、秋の草花がえがかれた絵",
+        caption: "長谷川等伯「楓図」（部分）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Hasegawa Tōhaku",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%C3%89rable_entour%C3%A9_d%27herbes_d%27automne_(d%C3%A9tail)_par_Hasegawa_T%C5%8Dhaku.jpg",
+        },
+      },
     },
     {
       title: "秀吉の子をとむらう寺の跡",
@@ -52,6 +112,21 @@ export const CHISHAKUIN: KyotoSpot = {
       title: "廬山をかたどった庭",
       body: "名勝の庭は、中国の名山・廬山をかたどった池のまわりをめぐる庭で、「利休好みの庭」として知られています。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/chishakuin-p2.jpg",
+        width: 1280,
+        height: 870,
+        alt: "石と丸くかりこんだ木が、山の斜面のように組まれた庭と池",
+        caption: "名勝の庭",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Sherwin John Carlquist",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:(Photograph_of_a_Japanese_garden_in_Chishaku-in_Temple,_Japan)_-_DPLA_-_30bcf6d240aaf962138e0734f41b4bad.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -79,6 +154,32 @@ export const CHISHAKUIN: KyotoSpot = {
     {
       id: "sanjusangendo",
       text: "智積院と三十三間堂は、どちらも東山区にあります。桃山の金の絵と、鎌倉の1000体の観音を続けて見くらべましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "収蔵庫で「楓図」を見よう。描いたのはだれ？",
+      choices: ["狩野永徳", "長谷川等伯", "俵屋宗達", "尾形光琳"],
+      answer: 1,
+      reveal: "長谷川等伯。となりの「桜図」は、息子の久蔵が描いたとされます。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "名勝の庭をながめよう。かたどっている中国の山は？",
+      choices: ["泰山", "黄山", "廬山", "峨眉山"],
+      answer: 2,
+      reveal: "廬山。「利休好みの庭」として知られています。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。この場所にもとあった、秀吉が子のために建てた寺は？",
+      choices: ["祥雲寺", "方広寺", "高台寺", "豊国寺"],
+      answer: 0,
+      reveal: "祥雲寺。3歳で亡くなった鶴松の菩提をとむらう寺でした。",
     },
   ],
   quiz: [
