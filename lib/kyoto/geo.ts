@@ -57,6 +57,7 @@ export const KYOTO_GEO: Record<string, KyotoGeo> = {
   mimurotoji: { lat: 34.90048, lng: 135.81919, src: "photo" },
   myohoin: { lat: 34.99036, lng: 135.77561, src: "cat" },
   myoshinji: { lat: 35.02317, lng: 135.72018, src: "cat" },
+  nagaokatenmangu: { lat: 34.92283, lng: 135.68633, src: "cat" },
   nanzenji: { lat: 35.01111, lng: 135.79417, src: "cat" },
   nijojo: { lat: 35.01351, lng: 135.7497, src: "cat" },
   ninnaji: { lat: 35.03111, lng: 135.71389, src: "cat" },
