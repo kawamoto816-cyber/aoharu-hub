@@ -43,6 +43,21 @@ export const YOSHIDA: KyotoSpot = {
       title: "八角形の大元宮",
       body: "大元宮は八角形のめずらしい建物で、重要文化財です。全国の神々をまつり、ここにお参りすると全国の神々にお参りしたのと同じご利益があるとされます。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/yoshida-p0.jpg",
+        width: 1280,
+        height: 830,
+        alt: "かやぶき屋根の、角の多いめずらしい形の社殿。朱色の柱と段がある",
+        caption: "八角形の大元宮",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Yoshida-jinja_(Kyoto),_Daigengu,_shaden.jpg",
+        },
+      },
     },
     {
       title: "鬼を追う方相氏",
@@ -59,6 +74,21 @@ export const YOSHIDA: KyotoSpot = {
     {
       title: "吉田神道",
       body: "室町時代の末、吉田兼倶が「吉田神道（唯一神道）」を始め、神道の世界で大きな力をもつようになりました。大元宮は、その教えを形にした社とされます。",
+      image: {
+        src: "/media/kyoto/yoshida-s0.jpg",
+        width: 1280,
+        height: 843,
+        alt: "石段の上に立つ、朱色の門",
+        caption: "大元宮の神門",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Yoshida-jinja_(Kyoto),_Daigengu,_shinmon.jpg",
+        },
+      },
     },
     {
       title: "お菓子と料理の神",
@@ -88,6 +118,32 @@ export const YOSHIDA: KyotoSpot = {
     {
       id: "mibudera",
       text: "壬生寺の節分会と、吉田神社の節分祭。寺と神社の節分の行事を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "大元宮を、まわりを歩いて見よう。どんな形の建物？",
+      choices: ["八角形", "六角形", "四角形", "円形"],
+      answer: 0,
+      reveal: "八角形。全国の神々をまつる、重要文化財です。",
+    },
+    {
+      id: "m2",
+      kind: "count",
+      task: "節分祭の追儺式の案内を読もう。方相氏が戦う鬼は何匹？",
+      choices: ["1匹", "2匹", "3匹", "5匹"],
+      answer: 2,
+      reveal: "3匹。赤・青・黄の鬼です。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "859年に吉田神社を開いた人はだれ？",
+      choices: ["藤原山蔭", "藤原道長", "吉田兼倶", "菅原道真"],
+      answer: 0,
+      reveal: "藤原山蔭。奈良の春日の神を迎えました。",
     },
   ],
   quiz: [

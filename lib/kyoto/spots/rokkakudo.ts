@@ -44,6 +44,21 @@ export const ROKKAKUDO: KyotoSpot = {
       title: "六角形のお堂",
       body: "本堂が六角形なので「六角堂」とよばれ、「六角さん」の愛称で親しまれています。何度も火事にあい、いまの建物は明治時代に再建されたものですが、六角形の形は始まりから変わらないとされます。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/rokkakudo-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "赤い大きな提灯と五色の幕がかかった本堂の正面",
+        caption: "本堂の正面",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Yanajin33",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E9%A0%82%E6%B3%95%E5%AF%BA_%E5%85%AD%E8%A7%92%E5%A0%82_-_%E6%9C%AC%E5%A0%823.JPG",
+        },
+      },
     },
     {
       title: "京都のへそ",
@@ -85,6 +100,34 @@ export const ROKKAKUDO: KyotoSpot = {
     {
       id: "mimurotoji",
       text: "三室戸寺も六角堂も、観音をまつる西国三十三所の札所。お堂の形を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "本堂の屋根を、少しはなれて見よう。どんな形？",
+      choices: ["六角形", "八角形", "四角形", "円形"],
+      answer: 0,
+      reveal:
+        "六角形。だから「六角堂」とよばれ、「六角さん」の愛称で親しまれています。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "本堂の前で「へそ石」を見つけよう。何を示すと伝わる石？",
+      choices: ["京都の中心", "お堂の入口", "川のあと", "お墓の場所"],
+      answer: 0,
+      reveal: "京都の中心。「京都のへそ」ともいわれます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。本尊の如意輪観音の大きさは、およそどれくらい？",
+      choices: ["約5.5cm", "約55cm", "約5.5m", "約15m"],
+      answer: 0,
+      reveal:
+        "約5.5cm（1寸8分）。聖徳太子が守り仏にしていたと伝わる、小さな秘仏です。",
     },
   ],
   quiz: [

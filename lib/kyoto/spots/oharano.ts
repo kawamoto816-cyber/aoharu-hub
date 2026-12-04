@@ -46,11 +46,41 @@ export const OHARANO: KyotoSpot = {
       title: "狛犬ではなく狛鹿",
       body: "春日大明神が、白い鹿に乗って藤原家の祖先の前に現れたという伝説から、鹿が神の使いとされます。狛犬のかわりに雄と雌の鹿の石像が置かれ、手水舎でも銅の鹿の口から水が出ます。",
       kata: ["butsuzo", "kurashi"],
+      image: {
+        src: "/media/kyoto/oharano-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "石の台の上にすわる、角のある鹿の像。うしろに朱色の社殿",
+        caption: "狛犬のかわりの鹿の像",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Yanajin33",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Ooharano-jinja_Shika_no_zo.jpg",
+        },
+      },
     },
     {
       title: "4つ並んだ春日造",
       body: "本殿は春日造で、4つの社殿にそれぞれ春日大明神をまつります。いまの本殿は1822年の建物とされます。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/oharano-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "朱色の柱とかやぶき屋根の小さな社殿が、横にならんでいる",
+        caption: "ならんだ春日造の本殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "ChiefHira",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Oharano_jinja_Honden.JPG",
+        },
+      },
     },
     {
       title: "参道の池と幻の桜",
@@ -87,6 +117,33 @@ export const OHARANO: KyotoSpot = {
     {
       id: "yoshiminedera",
       text: "善峯寺と大原野神社は、どちらも西京区大原野にあります。山の寺と、ふもとの神社を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "本殿の前を見よう。狛犬のかわりに置かれている動物は？",
+      choices: ["鹿", "きつね", "牛", "猿"],
+      answer: 0,
+      reveal:
+        "鹿。春日大明神が白い鹿に乗って現れたという伝説から、神の使いとされます。",
+    },
+    {
+      id: "m2",
+      kind: "count",
+      task: "本殿の社殿を数えよう。いくつならんでいる？",
+      choices: ["2つ", "3つ", "4つ", "5つ"],
+      answer: 2,
+      reveal: "4つ。春日造の社殿に、それぞれ春日大明神をまつります。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。満開が3日ほどしかない「幻の桜」の名前は？",
+      choices: ["千眼桜", "魁桜", "渓仙桜", "御室桜"],
+      answer: 0,
+      reveal: "千眼桜。柵に囲まれた枝垂れ桜です。",
     },
   ],
   quiz: [
