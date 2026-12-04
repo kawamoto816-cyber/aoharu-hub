@@ -57,7 +57,10 @@ export type NobelFigKey =
   | "nambu-share"
   | "maskawa-balance"
   | "maskawa-six"
-  | "maskawa-check";
+  | "maskawa-check"
+  | "noyori-mirror"
+  | "noyori-catalyst"
+  | "noyori-share";
 
 export interface NobelLaureate {
   id: string;

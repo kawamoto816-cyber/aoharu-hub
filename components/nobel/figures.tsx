@@ -2122,6 +2122,219 @@ function MaskawaCheck() {
   );
 }
 
+function Chiral({ x, flip }: { x: number; flip?: boolean }) {
+  const d = flip ? -1 : 1;
+  return (
+    <g>
+      <line x1={x} y1={70} x2={x} y2={36} stroke={INK} strokeWidth="2" />
+      <line
+        x1={x}
+        y1={70}
+        x2={x - 30 * d}
+        y2={92}
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <line
+        x1={x}
+        y1={70}
+        x2={x + 30 * d}
+        y2={92}
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <line
+        x1={x}
+        y1={70}
+        x2={x + 8 * d}
+        y2={104}
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <Ball x={x} y={70} r={12} c={GRAY} />
+      <Ball x={x} y={34} r={9} c={RED} />
+      <Ball x={x - 30 * d} y={92} r={9} c={BLUE} />
+      <Ball x={x + 30 * d} y={92} r={9} c={YEL} />
+      <Ball x={x + 8 * d} y={106} r={9} c={GREEN} />
+    </g>
+  );
+}
+
+function NoyoriMirror() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        右手と左手のように、鏡にうつした形どうしで、重ねあわせることができない2つの分子がある、という図
+      </title>
+      <Chiral x={100} />
+      <Chiral x={260} flip />
+      <line
+        x1="180"
+        y1="14"
+        x2="180"
+        y2="124"
+        stroke={INK}
+        strokeWidth="1.5"
+        strokeDasharray="5 5"
+      />
+      <text x="180" y="12" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        鏡
+      </text>
+      <text
+        x="100"
+        y="140"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        左手の形
+      </text>
+      <text
+        x="260"
+        y="140"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        右手の形
+      </text>
+      <text x="180" y="156" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        部品は同じでも、重ねあわせられない
+      </text>
+    </svg>
+  );
+}
+
+function NoyoriCatalyst() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        ふつうに作ると2つの形がまざってできるが、片方の形をした触媒を使うと、ほしい形だけを作ることができる、という図
+      </title>
+      <Box
+        x={8}
+        y={10}
+        w={96}
+        h={44}
+        lines={["ふつうに", "作ると"]}
+        fs={11.5}
+      />
+      <Arrow x1={108} y1={32} x2={150} y2={32} />
+      <Box
+        x={154}
+        y={10}
+        w={198}
+        h={44}
+        lines={["左手の形と右手の形が", "まざってできる"]}
+        fs={11.5}
+      />
+      <Box
+        x={8}
+        y={78}
+        w={96}
+        h={56}
+        fill={YEL}
+        lines={["片方の形の", "触媒を", "使うと"]}
+        bold
+        fs={11.5}
+      />
+      <Arrow x1={108} y1={106} x2={150} y2={106} />
+      <Box
+        x={154}
+        y={78}
+        w={198}
+        h={56}
+        fill="#CDEBD6"
+        lines={["ほしい形だけができる", "触媒1個で、数百万個"]}
+        fs={11.5}
+      />
+    </svg>
+  );
+}
+
+function NoyoriShare() {
+  return (
+    <svg viewBox="0 0 360 130" role="img" className="block h-auto w-full">
+      <title>
+        2001年のノーベル化学賞は、半分をノールズと野依が分け（4分の1ずつ）、のこり半分をシャープレスが受けた、という図
+      </title>
+      <Box
+        x={8}
+        y={10}
+        w={108}
+        h={50}
+        lines={["ノールズ", "水素を足す反応"]}
+        fs={11}
+      />
+      <Box
+        x={126}
+        y={10}
+        w={108}
+        h={50}
+        fill={YEL}
+        lines={["野依良治", "水素を足す反応"]}
+        fs={11}
+      />
+      <Box
+        x={244}
+        y={10}
+        w={108}
+        h={50}
+        lines={["シャープレス", "酸化の反応"]}
+        fs={11}
+      />
+      <rect
+        x="8"
+        y="76"
+        width="86"
+        height="26"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="94"
+        y="76"
+        width="86"
+        height="26"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="180"
+        y="76"
+        width="172"
+        height="26"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="51" y="94" textAnchor="middle" fontSize="12" {...T}>
+        4分の1
+      </text>
+      <text
+        x="137"
+        y="94"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        4分の1
+      </text>
+      <text x="266" y="94" textAnchor="middle" fontSize="12" {...T}>
+        2分の1
+      </text>
+      <text x="180" y="122" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        2001年 ノーベル化学賞の分け方
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -2155,6 +2368,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "maskawa-balance": MaskawaBalance,
   "maskawa-six": MaskawaSix,
   "maskawa-check": MaskawaCheck,
+  "noyori-mirror": NoyoriMirror,
+  "noyori-catalyst": NoyoriCatalyst,
+  "noyori-share": NoyoriShare,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {

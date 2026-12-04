@@ -4,6 +4,7 @@ import { KOBAYASHI } from "./laureates/kobayashi";
 import { KOSHIBA } from "./laureates/koshiba";
 import { MASKAWA } from "./laureates/maskawa";
 import { NAMBU } from "./laureates/nambu";
+import { NOYORI } from "./laureates/noyori";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
 import { TANAKA } from "./laureates/tanaka";
@@ -21,6 +22,7 @@ export const NOBEL: NobelLaureate[] = [
   FUKUI,
   TONEGAWA,
   SHIRAKAWA,
+  NOYORI,
   KOSHIBA,
   TANAKA,
   SHIMOMURA,
