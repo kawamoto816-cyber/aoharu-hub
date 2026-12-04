@@ -169,10 +169,106 @@ function UnryuDragon() {
   );
 }
 
+// 松風：直径およそ45.5cmの一文字鍋で丸く焼き、短冊の形に切り分ける、という説明の図
+function MatsukazeCut() {
+  const xs = [78, 100, 122, 144, 166];
+  return (
+    <svg viewBox="0 0 360 204" role="img" className="block h-auto w-full">
+      <title>
+        松風の切り分け方のイメージ。大きな丸い形に焼いたものを、短冊の形に切り分ける
+      </title>
+      <circle
+        cx="112"
+        cy="88"
+        r="62"
+        fill="#C98A3C"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      {xs.map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1="30"
+          x2={x}
+          y2="146"
+          stroke="#FFFFFF"
+          strokeWidth="1.6"
+          strokeDasharray="5 4"
+        />
+      ))}
+      <line
+        x1="50"
+        y1="88"
+        x2="174"
+        y2="88"
+        stroke="#FFFFFF"
+        strokeWidth="1.6"
+        strokeDasharray="5 4"
+      />
+      <line x1="50" y1="162" x2="174" y2="162" stroke={INK} strokeWidth="1.2" />
+      <line x1="50" y1="157" x2="50" y2="167" stroke={INK} strokeWidth="1.2" />
+      <line
+        x1="174"
+        y1="157"
+        x2="174"
+        y2="167"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x="112"
+        y="178"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        直径およそ45.5cm
+      </text>
+      <path
+        d="M190 88 H226 M218 81 L227 88 L218 95"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <rect
+        x="244"
+        y="62"
+        width="30"
+        height="52"
+        fill="#C98A3C"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text x="284" y="84" fontSize="12" fontWeight="900" {...T}>
+        短冊の形
+      </text>
+      <text x="284" y="100" fontSize="10.5" fill={NOTE}>
+        （これが松風）
+      </text>
+      <text
+        x="112"
+        y="22"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        丸く焼く
+      </text>
+      <text x="180" y="198" textAnchor="middle" fontSize="10.5" fill={NOTE}>
+        図はイメージです（切る線の数や向きは実物とちがいます）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<ShiniseFigKey, () => React.JSX.Element> = {
   "unryu-roll": UnryuRoll,
   "unryu-dent": UnryuDent,
   "unryu-dragon": UnryuDragon,
+  "matsukaze-cut": MatsukazeCut,
 };
 
 export function ShiniseFig({ k }: { k: ShiniseFigKey }) {

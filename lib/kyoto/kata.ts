@@ -420,6 +420,10 @@ export const KATA_LESSONS: KataLesson[] = [
         label: "老舗のページ：俵屋吉富",
         href: "/learn/kyoto/shinise/tawaraya-yoshitomi",
       },
+      {
+        label: "老舗のページ：亀屋陸奥",
+        href: "/learn/kyoto/shinise/kameya-mutsu",
+      },
     ],
     sources: [
       {

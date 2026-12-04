@@ -6,7 +6,8 @@ import type { KyotoImage, KyotoKata } from "./types";
 //   使える写真がないときは、公式の説明をもとにした図（fig。「図はイメージ」と明記）と、ゆかりの寺社の写真で見せる。
 // 広告ではない（店からの依頼・対価はない）。味や品質の優劣は書かない。
 
-export type ShiniseFigKey = "unryu-roll" | "unryu-dent" | "unryu-dragon";
+export type ShiniseFigKey =
+  "unryu-roll" | "unryu-dent" | "unryu-dragon" | "matsukaze-cut";
 
 export interface KyotoShinise {
   id: string;
@@ -171,7 +172,181 @@ export const TAWARAYA: KyotoShinise = {
   checkedAt: "2026-12-03",
 };
 
-export const KYOTO_SHINISE: KyotoShinise[] = [TAWARAYA];
+// 2軒目：亀屋陸奥（12/5）。事実は店の公式サイト「亀屋陸奥について」「松風」と、京都市「京のまち企業訪問」で確認。
+// 創業・松風の由来・屋号の由来は、公式も「伝えられています」「伝わる」と書いているので、そのとおり伝承として書く。
+// 石山合戦の長さは公式のページで「10年余り」「11年間」と書き方がちがうので、年数は書かない。顕如の歌は書き写さない。
+// 写真は Commons の CC0 の2枚（撮影者 Kykk wiki）。店の公式サイトの写真は使っていない。
+export const KAMEYAMUTSU: KyotoShinise = {
+  id: "kameya-mutsu",
+  name: "亀屋陸奥",
+  reading: "かめやむつ",
+  trade: "京菓子司（本願寺の御供物司）",
+  hitokoto:
+    "戦いのさなかに生まれたと伝わる菓子「松風」を、いまも焼きつづける。西本願寺の門前で、寺のお供えを調えてきた店。",
+  data: [
+    ["創業", "応永28年（1421年）と伝わる"],
+    ["仕事", "和菓子の製造と販売。本願寺の御供物を調えて納める"],
+    ["本店", "京都市下京区 西中筋通七条上る（西本願寺の前）"],
+    ["代表する菓子", "松風（まつかぜ）"],
+    ["建物", "2015年、京都市の「京都を彩る建物や庭園」に選ばれた"],
+  ],
+  official: {
+    label: "亀屋陸奥 公式サイト",
+    url: "https://www.kameyamutsu.jp/",
+  },
+  image: {
+    src: "/media/kyoto/kameyamutsu.jpg",
+    width: 1280,
+    height: 960,
+    alt: "皿にのった、うすい四角の焼き菓子が2切れ。おくに、同じ菓子がならんだ箱",
+    caption: "松風。短冊の形に切り分けてある",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Kykk wiki",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+      source: "https://commons.wikimedia.org/wiki/File:Matsukaze.jpg",
+    },
+  },
+  points: [
+    {
+      title: "表のつぶつぶ",
+      body: "松風の表には、小さなつぶがたくさんついています。これはケシの実です。生地を鍋に流しこんだあと、表にふりかけて焼き上げます。",
+      kata: ["kurashi"],
+    },
+    {
+      title: "大きな丸から、短冊へ",
+      body: "松風は、直径およそ45.5cmの「一文字鍋」で、大きな丸い形に焼きます。それを短冊の形に切り分けたものが、店にならぶ松風です。切り口のまっすぐな線を見てみましょう。",
+      kata: ["kurashi"],
+      fig: "matsukaze-cut",
+    },
+    {
+      title: "味噌の入った菓子",
+      body: "生地は、小麦粉・砂糖・麦芽飴・白味噌を混ぜ合わせ、自然に発酵させて作ります。菓子に味噌が入るのは、なぜでしょう。下の「物語」も読んで考えてみましょう。",
+      kata: ["kurashi"],
+      image: {
+        src: "/media/kyoto/kameyamutsu-p1.jpg",
+        width: 652,
+        height: 489,
+        alt: "白い皿にのった、丸く焼いた菓子。表は茶色く、つぶがちらばっている",
+        caption:
+          "丸いまま焼いた「西六條寺内松風」。こちらは白味噌のかわりに浜納豆を使う",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Kykk wiki",
+          license: "CC0",
+          licenseUrl:
+            "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Matsukaze_at_Kameyamutsu.jpg",
+        },
+      },
+    },
+  ],
+  stories: [
+    {
+      title: "籠城の中で生まれた",
+      body: "1570年（元亀元年）、織田信長と本願寺のあいだで石山合戦が始まりました。店の三代目・大塚治右衛門春近が、小麦粉に麦芽飴と白味噌を練り合わせて焼いた菓子を作り、本願寺11世の顕如上人や門徒たちがそれを口にして戦いぬいた、と伝わっています。兵糧（戦いのときの食べ物）として考えられたとも伝えられています。",
+    },
+    {
+      title: "名前は上人の歌から",
+      body: "「松風」という名前は、戦いのあとに顕如上人が詠んだ歌にちなむと伝えられています。店の年表では、本願寺が六条堀川へ移った1591年に名づけられたとされています。",
+    },
+    {
+      title: "「亀屋」と「陸奥」",
+      body: "江戸時代、豊臣秀吉が聚楽第の池に浮かべて楽しんだと伝わる、檜づくりの大きな亀をゆずり受けました。1715年には朝廷から「陸奥大掾（むつだいじょう）」という名のりを許されました。この2つから「亀屋陸奥」と名のるようになったといいます。",
+    },
+    {
+      title: "寺のお供えを調える",
+      body: "店は、本願寺の御供物司（ごくもつし）です。歴代の門主の命日の法要、春と秋の彼岸、お盆などの行事のたびに、お供えを調えて納めています。1月の御正忌報恩講に納める「御華束（おけそく）」は、筒の形に巻いた麦わらに、串にさした菓子を盛りつけたもので、直径はおよそ60cm、高さは1.5mあります。",
+    },
+  ],
+  timeline: [
+    { year: "1421年（応永28年）", text: "創業と伝わる" },
+    {
+      year: "1457年（長禄元年）",
+      text: "蓮如上人が本願寺8世に。このころから、お供えの調達などを担うと伝わる",
+    },
+    {
+      year: "1570年（元亀元年）",
+      text: "石山合戦が始まる。籠城の中で、松風のもとになる菓子が生まれる",
+    },
+    {
+      year: "1591年（天正19年）",
+      text: "本願寺が六条堀川へ移る。菓子が「松風」と名づけられる",
+    },
+    {
+      year: "1715年（正徳5年）",
+      text: "「陸奥大掾」を許され、「亀屋陸奥」を名のる",
+    },
+    {
+      year: "1900年（明治33年）",
+      text: "パリ万国博覧会に菓子の標本を出し、銀賞を受ける",
+    },
+    { year: "1964年（昭和39年）", text: "株式会社亀屋陸奥になる" },
+    {
+      year: "2015年（平成27年）",
+      text: "店の建物が「京都を彩る建物や庭園」に選ばれる",
+    },
+  ],
+  ties: [
+    {
+      name: "西本願寺",
+      text: "本願寺が六条堀川の地に落ち着いたあと、店も境内の近くに土地を与えられました。いまも寺の前で、行事のたびにお供えを納めています。寺の行事が、町の仕事を何百年も支えてきた例です。",
+      href: "/learn/kyoto/spots/nishihonganji",
+      image: {
+        src: "/media/kyoto/nishihonganji.jpg",
+        width: 1280,
+        height: 960,
+        alt: "広い境内に、大きな屋根のお堂が2つならんでいる",
+        caption: "西本願寺（店のすぐ前にある、ゆかりの寺）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "京都新観光提言懇談会メンバー",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Desolation_of_Nishi-Honganji_temple_by_Covid19_(1).jpg",
+        },
+      },
+    },
+  ],
+  quiz: [
+    {
+      q: "松風の表についている小さなつぶは、何ですか。",
+      a: "ケシの実",
+      why: "生地を鍋に流しこんだあと、表にふりかけて焼く。",
+    },
+    {
+      q: "松風のもとになる菓子は、何という戦いの中で生まれたと伝わりますか。",
+      a: "石山合戦",
+      why: "1570年に始まった、織田信長と本願寺の戦い。",
+    },
+    {
+      q: "「松風」の名前は、だれの歌にちなむと伝えられていますか。",
+      a: "顕如上人",
+      why: "本願寺11世。戦いのあとに詠んだ歌にちなむと伝わる。",
+    },
+  ],
+  sources: [
+    {
+      label:
+        "亀屋陸奥 公式サイト「亀屋陸奥について」（沿革・屋号の由来・御供物）",
+      url: "https://www.kameyamutsu.jp/about/",
+    },
+    {
+      label: "亀屋陸奥 公式サイト「松風」（由来・材料・焼き方）",
+      url: "https://www.kameyamutsu.jp/products/matsukaze/",
+    },
+    {
+      label: "京都市「京のまち企業訪問」株式会社亀屋陸奥",
+      url: "https://kigyo.city.kyoto.lg.jp/kyomachi/company/single/1991.php",
+    },
+  ],
+  checkedAt: "2026-12-05",
+};
+
+export const KYOTO_SHINISE: KyotoShinise[] = [TAWARAYA, KAMEYAMUTSU];
 
 export const kyotoShiniseHref = (id: string) => `/learn/kyoto/shinise/${id}`;
 
