@@ -4998,6 +4998,253 @@ function EinsteinTimeline() {
   );
 }
 
+function RontgenSetup() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        ガラスの管の中を流れる陰極線は、管のすぐ近くまでしかとどかない、と考えられていた、という図
+      </title>
+      <ellipse
+        cx="120"
+        cy="80"
+        rx="80"
+        ry="34"
+        fill="#EAF2FB"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="28"
+        y="72"
+        width="16"
+        height="16"
+        fill={GRAY}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <rect
+        x="196"
+        y="72"
+        width="16"
+        height="16"
+        fill={GRAY}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x="36"
+        y="66"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        −
+      </text>
+      <text
+        x="204"
+        y="66"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        ＋
+      </text>
+      <Arrow x1={52} y1={80} x2={186} y2={80} />
+      <text
+        x="120"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        陰極線
+      </text>
+      <text x="120" y="134" textAnchor="middle" fontSize="11" {...T}>
+        空気をほとんどぬいたガラスの管
+      </text>
+      <line
+        x1="232"
+        y1="44"
+        x2="232"
+        y2="116"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+      />
+      <text x="292" y="72" textAnchor="middle" fontSize="11" {...T}>
+        陰極線は
+      </text>
+      <text x="292" y="88" textAnchor="middle" fontSize="11" {...T}>
+        ここまでしか
+      </text>
+      <text x="292" y="104" textAnchor="middle" fontSize="11" {...T}>
+        とどかないはず
+      </text>
+      <text x="180" y="158" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        陰極線の性質は、すでによく知られていた
+      </text>
+    </svg>
+  );
+}
+
+function RontgenThrough() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        黒い紙でおおった管から、2メートルはなれた蛍光の板が光った。光ももれず、陰極線もとどかないのに、未知の線がとどいている、という図
+      </title>
+      <rect
+        x="20"
+        y="52"
+        width="110"
+        height="56"
+        fill="#2A2C3E"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <ellipse
+        cx="75"
+        cy="80"
+        rx="42"
+        ry="18"
+        fill="none"
+        stroke="#9A9DB0"
+        strokeWidth="1.2"
+        strokeDasharray="4 3"
+      />
+      <text x="75" y="126" textAnchor="middle" fontSize="11" {...T}>
+        厚い黒い紙でおおった管
+      </text>
+      {[66, 80, 94].map((y) => (
+        <line
+          key={y}
+          x1="134"
+          y1={y}
+          x2="286"
+          y2={y}
+          stroke={RED}
+          strokeWidth="2"
+          strokeDasharray="6 5"
+        />
+      ))}
+      <text
+        x="210"
+        y="56"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        X線（正体不明の線）
+      </text>
+      <line
+        x1="140"
+        y1="140"
+        x2="286"
+        y2="140"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <line
+        x1="140"
+        y1="135"
+        x2="140"
+        y2="145"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <line
+        x1="286"
+        y1="135"
+        x2="286"
+        y2="145"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text x="213" y="156" textAnchor="middle" fontSize="11" {...T}>
+        2メートル
+      </text>
+      <rect
+        x="292"
+        y="44"
+        width="14"
+        height="72"
+        fill="#B8F27A"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="322"
+        y="34"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        板が光る
+      </text>
+      <text x="326" y="84" textAnchor="middle" fontSize="9.5" {...T}>
+        蛍光の
+      </text>
+      <text x="326" y="97" textAnchor="middle" fontSize="9.5" {...T}>
+        板
+      </text>
+    </svg>
+  );
+}
+
+function RontgenSpread() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        1895年11月8日に発見、12月28日に論文が受理、1896年1月1日に90通を発送、1月6日に新聞が報道、1896年の終わりまでに1,000点以上の本と論文、1901年にノーベル賞、という年表
+      </title>
+      <line x1="16" y1="40" x2="344" y2="40" stroke={INK} strokeWidth="2" />
+      {[
+        [30, "11/8", "発見", "(1895)"],
+        [90, "12/28", "論文が", "受理"],
+        [150, "1/1", "90通を", "発送(1896)"],
+        [210, "1/6", "新聞が", "報道"],
+        [270, "1896末", "1,000点", "以上"],
+        [330, "1901", "ノーベル", "賞"],
+      ].map(([x, y, a, b]) => (
+        <g key={String(x)}>
+          <circle
+            cx={Number(x)}
+            cy={40}
+            r="6"
+            fill={x === 330 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={Number(x)}
+            y={24}
+            textAnchor="middle"
+            fontSize="10.5"
+            fontWeight="900"
+            {...T}
+          >
+            {y}
+          </text>
+          <text x={Number(x)} y={64} textAnchor="middle" fontSize="9.5" {...T}>
+            {a}
+          </text>
+          <text x={Number(x)} y={78} textAnchor="middle" fontSize="9.5" {...T}>
+            {b}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="108" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        発見から2か月で、世界じゅうに広まった
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -5067,6 +5314,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "einstein-puzzle": EinsteinPuzzle,
   "einstein-quanta": EinsteinQuanta,
   "einstein-timeline": EinsteinTimeline,
+  "rontgen-setup": RontgenSetup,
+  "rontgen-through": RontgenThrough,
+  "rontgen-spread": RontgenSpread,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

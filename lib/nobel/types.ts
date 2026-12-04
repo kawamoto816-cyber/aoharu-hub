@@ -102,7 +102,10 @@ export type NobelFigKey =
   | "curie-timeline"
   | "einstein-puzzle"
   | "einstein-quanta"
-  | "einstein-timeline";
+  | "einstein-timeline"
+  | "rontgen-setup"
+  | "rontgen-through"
+  | "rontgen-spread";
 
 export interface NobelLaureate {
   id: string;
