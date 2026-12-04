@@ -5444,6 +5444,299 @@ function FlemingTimeline() {
   );
 }
 
+const BASE: Record<string, string> = {
+  A: "#E4572E",
+  T: "#F2B705",
+  G: "#1533B8",
+  C: "#3A9D5D",
+};
+
+function BaseBox({
+  x,
+  y,
+  b,
+  w = 26,
+}: {
+  x: number;
+  y: number;
+  b: string;
+  w?: number;
+}) {
+  return (
+    <g>
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height="18"
+        rx="3"
+        fill={BASE[b]}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x={x + w / 2}
+        y={y + 13}
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={b === "T" ? INK : "#fff"}
+      >
+        {b}
+      </text>
+    </g>
+  );
+}
+
+function DnaParts() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        DNAは糖とリン酸と4種類の塩基A・T・G・Cからできている。AとTの量、GとCの量はほぼ同じとわかっていたが、立体の形はわかっていなかった、という図
+      </title>
+      <text
+        x="100"
+        y="18"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        4種類の塩基
+      </text>
+      {["A", "T", "G", "C"].map((b, i) => (
+        <BaseBox key={b} x={40 + i * 32} y={28} b={b} />
+      ))}
+      <text x="100" y="78" textAnchor="middle" fontSize="11" {...T}>
+        量をはかると…
+      </text>
+      <BaseBox x={36} y={90} b="A" w={50} />
+      <text
+        x="100"
+        y="104"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        ≒
+      </text>
+      <BaseBox x={114} y={90} b="T" w={50} />
+      <BaseBox x={46} y={118} b="G" w={40} />
+      <text
+        x="100"
+        y="132"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        ≒
+      </text>
+      <BaseBox x={114} y={118} b="C" w={40} />
+      <text x="100" y="158" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        シャルガフ（1949年）
+      </text>
+      <rect
+        x="210"
+        y="40"
+        width="130"
+        height="92"
+        rx="10"
+        fill="#fff"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+      />
+      <text
+        x="275"
+        y="78"
+        textAnchor="middle"
+        fontSize="26"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text
+        x="275"
+        y="104"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        立体の形は？
+      </text>
+      <text x="275" y="120" textAnchor="middle" fontSize="10.5" {...T}>
+        どうやってコピーする？
+      </text>
+    </svg>
+  );
+}
+
+function DnaHelix() {
+  const pairs: [string, string][] = [
+    ["A", "T"],
+    ["G", "C"],
+    ["T", "A"],
+    ["C", "G"],
+    ["A", "T"],
+    ["G", "C"],
+  ];
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        2本のくさりがらせんにからみあい、内がわでAはTと、GはCと対になって結びつく、という二重らせんの図
+      </title>
+      {[0, 1].map((k) => (
+        <path
+          key={k}
+          d={Array.from({ length: 49 }, (_, n) => {
+            const y = 26 + n * 2.6;
+            const x =
+              80 + (k === 0 ? 1 : -1) * 30 * Math.sin((n / 48) * Math.PI * 3);
+            return `${n === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
+          }).join(" ")}
+          fill="none"
+          stroke={BLUE}
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+      ))}
+      {Array.from({ length: 11 }, (_, n) => {
+        const y = 32 + n * 11.4;
+        const half = Math.abs(30 * Math.sin(((y - 26) / 124.8) * Math.PI * 3));
+        return half > 6 ? (
+          <line
+            key={n}
+            x1={(80 - half + 3).toFixed(1)}
+            y1={y.toFixed(1)}
+            x2={(80 + half - 3).toFixed(1)}
+            y2={y.toFixed(1)}
+            stroke={INK}
+            strokeWidth="1.8"
+          />
+        ) : null;
+      })}
+      <text
+        x="80"
+        y="172"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        二重らせん
+      </text>
+      <text x="80" y="186" textAnchor="middle" fontSize="9.5" fill="#5A5D73">
+        （くさりは糖とリン酸）
+      </text>
+      <text
+        x="250"
+        y="18"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        ほどいて横から見ると
+      </text>
+      <line x1="186" y1="28" x2="186" y2="160" stroke={BLUE} strokeWidth="5" />
+      <line x1="314" y1="28" x2="314" y2="160" stroke={BLUE} strokeWidth="5" />
+      {pairs.map(([a, b], i) => (
+        <g key={i}>
+          <BaseBox x={190} y={32 + i * 21} b={a} w={56} />
+          <BaseBox x={254} y={32 + i * 21} b={b} w={56} />
+        </g>
+      ))}
+      <text
+        x="250"
+        y="178"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        AはTと、GはCと、かならず対になる
+      </text>
+    </svg>
+  );
+}
+
+function DnaCopy() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        2本のくさりがファスナーのように開き、それぞれのくさりに決まった相手の塩基がついて、もとと同じDNAが2つできる、という図
+      </title>
+      <text
+        x="60"
+        y="16"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        もとのDNA
+      </text>
+      {(["A", "G", "T", "C"] as const).map((a, i) => {
+        const b = { A: "T", G: "C", T: "A", C: "G" }[a];
+        return (
+          <g key={i}>
+            <BaseBox x={22} y={26 + i * 22} b={a} w={36} />
+            <BaseBox x={62} y={26 + i * 22} b={b} w={36} />
+          </g>
+        );
+      })}
+      <Arrow x1={108} y1={68} x2={138} y2={68} />
+      <text x="123" y="58" textAnchor="middle" fontSize="10" {...T}>
+        開く
+      </text>
+      {[0, 1].map((k) => (
+        <g key={k}>
+          <text
+            x={198 + k * 104}
+            y="16"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            {k === 0 ? "コピー1" : "コピー2"}
+          </text>
+          {(["A", "G", "T", "C"] as const).map((a, i) => {
+            const b = { A: "T", G: "C", T: "A", C: "G" }[a];
+            return (
+              <g key={i}>
+                <g opacity={k === 0 ? 1 : 0.45}>
+                  <BaseBox x={160 + k * 104} y={26 + i * 22} b={a} w={36} />
+                </g>
+                <g opacity={k === 0 ? 0.45 : 1}>
+                  <BaseBox x={200 + k * 104} y={26 + i * 22} b={b} w={36} />
+                </g>
+              </g>
+            );
+          })}
+        </g>
+      ))}
+      <text x="180" y="132" textAnchor="middle" fontSize="10.5" {...T}>
+        こい色＝もとのくさり、うすい色＝新しくついた塩基
+      </text>
+      <text
+        x="180"
+        y="164"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        相手が決まっているから、同じものが2つできる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -5519,6 +5812,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "fleming-plate": FlemingPlate,
   "fleming-dilute": FlemingDilute,
   "fleming-timeline": FlemingTimeline,
+  "dna-parts": DnaParts,
+  "dna-helix": DnaHelix,
+  "dna-copy": DnaCopy,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

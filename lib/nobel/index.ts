@@ -1,6 +1,7 @@
 import { AKASAKI } from "./laureates/akasaki";
 import { AMANO } from "./laureates/amano";
 import { CURIE } from "./laureates/curie";
+import { DNA } from "./laureates/dna";
 import { EINSTEIN } from "./laureates/einstein";
 import { ESAKI } from "./laureates/esaki";
 import { FLEMING } from "./laureates/fleming";
@@ -67,6 +68,7 @@ export const NOBEL: NobelLaureate[] = [
   EINSTEIN,
   RONTGEN,
   FLEMING,
+  DNA,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;
