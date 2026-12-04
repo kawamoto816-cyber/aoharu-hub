@@ -96,10 +96,15 @@ export type NobelFigKey =
   | "kitagawa-area"
   | "soai-mirror"
   | "soai-auto"
-  | "soai-amplify";
+  | "soai-amplify"
+  | "curie-rays"
+  | "curie-ore"
+  | "curie-timeline";
 
 export interface NobelLaureate {
   id: string;
+  /** 一覧での分け方。"world"＝世界の受賞者。書かなければ日本出身 */
+  group?: "world";
   name: string;
   /** よみ */
   reading: string;

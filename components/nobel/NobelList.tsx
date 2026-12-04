@@ -48,7 +48,7 @@ export function NobelList({ items }: { items: NobelListItem[] }) {
     })),
   ];
   return (
-    <div className="mt-6">
+    <div className="mt-4">
       <div
         className="flex flex-wrap gap-2"
         role="group"
@@ -74,12 +74,12 @@ export function NobelList({ items }: { items: NobelListItem[] }) {
       </div>
       {groups.map((g) => (
         <section key={g.era} className="mt-6">
-          <h2 className="m-0 flex items-baseline gap-2 text-[15px] font-black">
+          <h3 className="m-0 flex items-baseline gap-2 text-[15px] font-black">
             {g.era}
             <span className="text-xs font-normal text-[#5A5D73]">
               {g.list.length}人
             </span>
-          </h2>
+          </h3>
           <ul className="m-0 mt-2.5 grid list-none gap-3 p-0 sm:grid-cols-2">
             {g.list.map((l) => (
               <li key={l.id} className="min-w-0">

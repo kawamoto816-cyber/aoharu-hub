@@ -4546,6 +4546,196 @@ function SoaiAmplify() {
   );
 }
 
+function CurieRays() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        ウランの塩を、光を当てずに写真の乾板の上に置いておくだけで、乾板に跡がつく。目に見えない線が出ている、という図
+      </title>
+      <rect
+        x="40"
+        y="96"
+        width="150"
+        height="16"
+        fill="#D9DCE8"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="115" y="130" textAnchor="middle" fontSize="11" {...T}>
+        写真の乾板（引き出しの中）
+      </text>
+      <path
+        d="M92 96 l14 -26 l26 0 l12 26 Z"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="118"
+        y="60"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        ウランの塩
+      </text>
+      {[100, 112, 124, 136].map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1={98}
+          x2={x}
+          y2={110}
+          stroke={RED}
+          strokeWidth="2"
+          strokeDasharray="3 3"
+        />
+      ))}
+      <Arrow x1={200} y1={104} x2={236} y2={104} />
+      <rect
+        x="244"
+        y="82"
+        width="90"
+        height="44"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <ellipse cx="289" cy="104" rx="24" ry="12" fill="#5A5D73" opacity="0.7" />
+      <text x="289" y="142" textAnchor="middle" fontSize="11" {...T}>
+        乾板に跡がつく
+      </text>
+      <text
+        x="180"
+        y="24"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        光を当てていないのに、なぜ？
+      </text>
+    </svg>
+  );
+}
+
+function CurieOre() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        線の強さをくらべた図。ウランをふくむ鉱石ピッチブレンドは、ウランそのものよりずっと強い線を出す。鉱石の中に、まだ知られていない元素がかくれているはずだ、という考え
+      </title>
+      <text
+        x="180"
+        y="18"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        線の強さをくらべる（長さはイメージ）
+      </text>
+      <text x="92" y="52" textAnchor="end" fontSize="11" {...T}>
+        ウラン
+      </text>
+      <rect
+        x="98"
+        y="38"
+        width="70"
+        height="20"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text x="92" y="92" textAnchor="end" fontSize="11" {...T}>
+        ピッチブレンド
+      </text>
+      <rect
+        x="98"
+        y="78"
+        width="70"
+        height="20"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <rect
+        x="168"
+        y="78"
+        width="150"
+        height="20"
+        fill={RED}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <path d="M243 102 v14" stroke={INK} strokeWidth="1.5" />
+      <text
+        x="243"
+        y="132"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        この分は、どこから？
+      </text>
+      <text x="180" y="156" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        まだ知られていない元素が、鉱石の中にかくれているはず
+      </text>
+    </svg>
+  );
+}
+
+function CurieTimeline() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        1896年にベクレルが発見、1898年7月にポロニウム、1898年12月にラジウムを発表、1903年に物理学賞、1910年に金属のラジウム、1911年に化学賞、という年表
+      </title>
+      <line x1="16" y1="40" x2="344" y2="40" stroke={INK} strokeWidth="2" />
+      {[
+        [30, "1896", "ベクレル", "の発見"],
+        [90, "1898.7", "ポロ", "ニウム"],
+        [150, "1898.12", "ラジ", "ウム"],
+        [210, "1903", "物理", "学賞"],
+        [270, "1910", "金属の", "ラジウム"],
+        [330, "1911", "化学", "賞"],
+      ].map(([x, y, a, b]) => (
+        <g key={String(x)}>
+          <circle
+            cx={Number(x)}
+            cy={40}
+            r="6"
+            fill={x === 210 || x === 330 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={Number(x)}
+            y={24}
+            textAnchor="middle"
+            fontSize="10.5"
+            fontWeight="900"
+            {...T}
+          >
+            {y}
+          </text>
+          <text x={Number(x)} y={64} textAnchor="middle" fontSize="10" {...T}>
+            {a}
+          </text>
+          <text x={Number(x)} y={78} textAnchor="middle" fontSize="10" {...T}>
+            {b}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="108" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        赤い丸がノーベル賞（2つの分野で受賞）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -4609,6 +4799,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "soai-mirror": SoaiMirror,
   "soai-auto": SoaiAuto,
   "soai-amplify": SoaiAmplify,
+  "curie-rays": CurieRays,
+  "curie-ore": CurieOre,
+  "curie-timeline": CurieTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

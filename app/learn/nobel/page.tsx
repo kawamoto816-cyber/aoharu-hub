@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const items: NobelListItem[] = [...NOBEL]
+  const all: (NobelListItem & { world: boolean })[] = [...NOBEL]
     .sort((a, b) => a.year - b.year)
     .map((l) => {
       const w = prizeWeight(l.year, l.share);
@@ -26,8 +26,12 @@ export default function Page() {
         field: l.field,
         motivationJa: l.motivationJa,
         weight: w ? yenLabel(w.yen) : null,
+        world: l.group === "world",
       };
     });
+  const items = all.filter((l) => !l.world);
+  const world = all.filter((l) => l.world);
+  const h2 = "m-0 mt-9 border-b-2 border-[#15172B] pb-1 text-[19px] font-black";
   return (
     <LearnShell
       narrow
@@ -46,9 +50,17 @@ export default function Page() {
         <p className="m-0 mt-4 max-w-[36em] border-l-4 border-[#1533B8] py-0.5 pl-3.5 text-[16px] font-bold leading-relaxed">
           受賞者1人ずつ、「何がわからなかったか → どう考えたか →
           どう確かめられたか」の3段で読みます。1949年の湯川秀樹から2026年まで、日本出身の受賞者
-          {items.length}人をとり上げています（いまは試作）。
+          {items.length}
+          人をとり上げています。世界の受賞者も、少しずつ足していきます（いまは試作）。
         </p>
+        <h2 className={h2}>日本出身の受賞者</h2>
         <NobelList items={items} />
+        {world.length > 0 && (
+          <>
+            <h2 className={h2}>世界の受賞者</h2>
+            <NobelList items={world} />
+          </>
+        )}
         <p className="m-0 mt-4 text-[13px] text-[#5A5D73]">
           「賞金の重み」は、受賞の年の賞金を今に近い価値に直した遊びの指標です。本人の収入ではありません。くわしい式は各ページの下にあります。
         </p>
