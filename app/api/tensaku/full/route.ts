@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { checkAppAccess, getCurrentUserId, getFreeTierStatus, logUsage } from "@/lib/aoharu-entitlements";
 import { FULL_MAX_CHARS, runFull } from "@/lib/tensaku/full";
-import { MIN_CHARS, type DocKind } from "@/lib/tensaku/preview";
+import { MIN_CHARS, TASK_MAX_CHARS, type DocKind } from "@/lib/tensaku/preview";
 import { consumeTicket, getTickets } from "@/lib/tensaku/ticket";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 
@@ -13,7 +13,7 @@ async function lifetimeFreeScores(userId: string): Promise<number> {
 
 // 登録後の全文添削 (/tensaku から使う)。テンサクンと同じ回数枠で数える。
 //   GET  /api/tensaku/full            → { signedIn, unlimited, remaining, quota }
-//   POST /api/tensaku/full { kind, target, text } → FullResult (点数・観点・指摘・改善のポイント)
+//   POST /api/tensaku/full { kind, target, task?, text } → FullResult (点数・観点・指摘・改善のポイント)
 // 入力文は保存しない。利用ログには種類と文字数だけを残す。添削に失敗した回は数えない。
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
   const userId = await getCurrentUserId();
   if (!userId) return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
 
-  let body: { kind?: string; target?: string; text?: string };
+  let body: { kind?: string; target?: string; task?: string; text?: string };
   try {
     body = await req.json();
   } catch {
@@ -45,6 +45,7 @@ export async function POST(req: Request) {
   }
   const kind = (KINDS.includes(body.kind as DocKind) ? body.kind : "shibo") as DocKind;
   const target = String(body.target ?? "").trim().slice(0, 60);
+  const task = String(body.task ?? "").trim().slice(0, TASK_MAX_CHARS);
   const text = String(body.text ?? "").trim();
   if (text.length < MIN_CHARS) return NextResponse.json({ error: "too_short", min: MIN_CHARS }, { status: 400 });
   if (text.length > FULL_MAX_CHARS) return NextResponse.json({ error: "too_long", max: FULL_MAX_CHARS }, { status: 400 });
@@ -60,13 +61,13 @@ export async function POST(req: Request) {
   const partial = !unlimited && !byTicket && (await lifetimeFreeScores(userId).catch(() => 0)) >= 1;
 
   try {
-    const full = await runFull({ kind, target, text });
+    const full = await runFull({ kind, target, task, text });
     const result = partial
       ? { ...full, criteria: full.criteria.map((c) => ({ ...c, comment: "" })), points: full.points.slice(0, 1), lockedPoints: Math.max(0, full.points.length - 1) }
       : full;
     if (byTicket) await consumeTicket(userId);
     // 1通分で使った回は、無料の枠の数え方（score）に入れない
-    await logUsage({ userId, appKey: APP, action: byTicket ? "score_ticket" : ACTION, metadata: { source: "hub_tensaku", kind, length: text.length } });
+    await logUsage({ userId, appKey: APP, action: byTicket ? "score_ticket" : ACTION, metadata: { source: "hub_tensaku", kind, length: text.length, task: task ? 1 : 0 } });
     return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);

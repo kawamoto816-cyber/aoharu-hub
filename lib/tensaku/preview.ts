@@ -18,6 +18,30 @@ export const DOC_LABEL: Record<DocKind, string> = {
 };
 
 export const MIN_CHARS = 80;
+// 課題文・設問（任意）。小論文は課題の条件（「家庭でできる取り組みに限って」など）を読まないと、条件どおりに書いた答えを
+// 「範囲が狭い」と指摘してしまう（2026-11-18 の利用者の声）。志望先とは別の欄で受けて、AIに「課題」としてわたす。
+export const TASK_MAX_CHARS = 600;
+
+/** AIにわたす本文の前置き（書類の種類・志望先・課題）。お試しと全文添削で同じものを使う */
+export function buildUserMessage(input: { kind: DocKind; target: string; task?: string; text: string }): string {
+  const task = (input.task ?? "").trim();
+  return [
+    `書類の種類: ${DOC_LABEL[input.kind]}`,
+    input.target ? `志望先（大学・学部）: ${input.target}` : "志望先: 未記入",
+    task ? "課題・設問（受験生が写したもの。条件はこれが正しい）:\n<<<\n" + maskPersonal(task) + "\n>>>" : "課題・設問: 未記入",
+    "本文:",
+    "<<<",
+    maskPersonal(input.text),
+    ">>>",
+  ].join("\n");
+}
+
+/** 課題の読み方のきまり（お試し・全文添削の SYSTEM の両方に入れる） */
+export const TASK_RULES = `課題・設問の扱い:
+- 課題・設問が書かれていたら、それを最優先の前提にする。課題が決めている範囲・立場・条件（例:「家庭でできる取り組みのなかで」「あなたの住む地域について」「具体例を1つ挙げて」）は、受験生が勝手に狭めたものではない。
+- 課題の条件どおりに書いた部分を「範囲が狭い」「限定しすぎ」「社会全体の視点がない」などと指摘しない。条件の外の話（たとえば課題が家庭に限っているのに、国や学校の対策）を求めない。
+- 本文が課題の条件からはずれているとき（条件の外の話が中心、問いに答えていない）は、それを指摘してよい。
+- 課題・設問が未記入なら、本文の範囲の取り方を「課題の読み違い」と決めつけない。範囲について言うときは「課題がこの範囲を求めているなら問題ない」とことわる。`;
 // 小論文は1,000〜1,200字の課題も多いため、お試しも1,200字まで受ける (2026-10: 800字だと小論文の人が貼れずに離脱していた)
 export const MAX_CHARS = 1200;
 const PER_IP_PER_DAY = 3;
@@ -79,6 +103,8 @@ export async function takeDailyQuota(): Promise<boolean> {
 const SYSTEM = `あなたは大学受験（総合型選抜・学校推薦型選抜）の書類を添削する、経験豊富な指導者です。
 受験生が書いた文章の「いちばん直すと良くなる箇所」を3つだけ選び、短く具体的に指摘します。
 
+${TASK_RULES}
+
 守ること:
 - 指摘は3つ。重要な順に並べる。
 - quote には本文からそのまま抜き出した箇所を30字以内で入れる（言い換えない）。
@@ -90,18 +116,11 @@ const SYSTEM = `あなたは大学受験（総合型選抜・学校推薦型選�
 - 出力は次のJSONだけ。前後に文章を付けない。
 {"summary":"...","points":[{"quote":"...","problem":"...","hint":"..."},{"quote":"...","problem":"...","hint":"..."},{"quote":"...","problem":"...","hint":"..."}]}`;
 
-export async function runPreview(input: { kind: DocKind; target: string; text: string }): Promise<PreviewResult> {
+export async function runPreview(input: { kind: DocKind; target: string; task?: string; text: string }): Promise<PreviewResult> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("not_configured");
   const model = process.env.TENSAKU_PREVIEW_MODEL ?? "claude-haiku-4-5";
-  const user = [
-    `書類の種類: ${DOC_LABEL[input.kind]}`,
-    input.target ? `志望先（大学・学部）: ${input.target}` : "志望先: 未記入",
-    "本文:",
-    "<<<",
-    maskPersonal(input.text),
-    ">>>",
-  ].join("\n");
+  const user = buildUserMessage(input);
 
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",

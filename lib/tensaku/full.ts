@@ -1,4 +1,4 @@
-import { DOC_LABEL, maskPersonal, type DocKind } from "./preview";
+import { TASK_RULES, buildUserMessage, type DocKind } from "./preview";
 
 // /tensaku の「登録後の全文添削」。テンサクン本体 (essay.bluespring.co.jp) はスマホで画面がはみ出すため、
 // スマホでも崩れないこのページの中で、点数・観点別の評価・すべての指摘・改善のポイントまで返す。
@@ -29,11 +29,13 @@ export interface FullResult {
 const SYSTEM = `あなたは大学受験（総合型選抜・学校推薦型選抜）の書類を添削する、経験豊富な指導者です。
 受験生が書いた文章を、大学の先生が読む目線で採点し、直すべき箇所をすべて具体的に示します。
 
+${TASK_RULES}
+
 採点:
 - 次の4観点を、それぞれ0〜25点で採点する。合計が100点満点。
   1. 結論と主張の明確さ（何を言いたいかが一読で分かるか）
   2. 具体性と根拠（体験・事実・数字で裏付けられているか）
-  3. 志望先・課題との接続（志望理由書なら大学で学ぶ内容とのつながり、小論文なら課題への答え）
+  3. 志望先・課題との接続（志望理由書なら大学で学ぶ内容とのつながり、小論文なら課題・設問の条件どおりに問いに答えているか）
   4. 構成と表現（段落の流れ、文の長さ、言葉づかい）
 - 書きかけ・短い文章でも、その時点の出来で採点する。甘くも辛くもしない。
 
@@ -52,18 +54,11 @@ function clampScore(n: unknown): number {
   return Number.isFinite(v) ? Math.max(0, Math.min(25, v)) : 0;
 }
 
-export async function runFull(input: { kind: DocKind; target: string; text: string }): Promise<FullResult> {
+export async function runFull(input: { kind: DocKind; target: string; task?: string; text: string }): Promise<FullResult> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("not_configured");
   const model = process.env.TENSAKU_FULL_MODEL ?? process.env.TENSAKU_PREVIEW_MODEL ?? "claude-haiku-4-5";
-  const user = [
-    `書類の種類: ${DOC_LABEL[input.kind]}`,
-    input.target ? `志望先（大学・学部）: ${input.target}` : "志望先: 未記入",
-    "本文:",
-    "<<<",
-    maskPersonal(input.text),
-    ">>>",
-  ].join("\n");
+  const user = buildUserMessage(input);
 
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",

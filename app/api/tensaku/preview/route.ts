@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { checkIpLimit, hashIp, MAX_CHARS, MIN_CHARS, runPreview, takeDailyQuota, type DocKind } from "@/lib/tensaku/preview";
+import { checkIpLimit, hashIp, MAX_CHARS, MIN_CHARS, TASK_MAX_CHARS, runPreview, takeDailyQuota, type DocKind } from "@/lib/tensaku/preview";
 
-// POST /api/tensaku/preview  { kind, target, text } → { summary, points[3] }
+// POST /api/tensaku/preview  { kind, target, task?, text } → { summary, points[3] }
 // 登録前のお試し添削。入力文は保存しない。上限は lib/tensaku/preview.ts を参照。
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -9,7 +9,7 @@ export const maxDuration = 60;
 const KINDS: DocKind[] = ["shibo", "shoronbun", "jiko"];
 
 export async function POST(req: Request) {
-  let body: { kind?: string; target?: string; text?: string };
+  let body: { kind?: string; target?: string; task?: string; text?: string };
   try {
     body = await req.json();
   } catch {
@@ -17,6 +17,7 @@ export async function POST(req: Request) {
   }
   const kind = (KINDS.includes(body.kind as DocKind) ? body.kind : "shibo") as DocKind;
   const target = String(body.target ?? "").trim().slice(0, 60);
+  const task = String(body.task ?? "").trim().slice(0, TASK_MAX_CHARS);
   const text = String(body.text ?? "").trim();
   if (text.length < MIN_CHARS) return NextResponse.json({ error: "too_short", min: MIN_CHARS }, { status: 400 });
   if (text.length > MAX_CHARS) return NextResponse.json({ error: "too_long", max: MAX_CHARS }, { status: 400 });
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
   if (!(await takeDailyQuota())) return NextResponse.json({ error: "limit_daily" }, { status: 429 });
 
   try {
-    const result = await runPreview({ kind, target, text });
+    const result = await runPreview({ kind, target, task, text });
     return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);

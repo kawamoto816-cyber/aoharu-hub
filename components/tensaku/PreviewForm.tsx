@@ -22,6 +22,7 @@ const KIND_LABEL: Record<Kind, string> = { shibo: "志望理由書", shoronbun: 
 const MIN = 80;
 const PREVIEW_MAX = 1200; // lib/tensaku/preview.ts の MAX_CHARS と同じ
 const FULL_MAX = 2000;
+const TASK_MAX = 600; // lib/tensaku/preview.ts の TASK_MAX_CHARS と同じ
 const DRAFT_KEY = "tensaku_draft_v1";
 
 interface Point {
@@ -88,7 +89,7 @@ function saveLastScore(kind: Kind, r: FullResult) {
   }
 }
 
-function readDraft(): { kind?: Kind; target?: string; text?: string } {
+function readDraft(): { kind?: Kind; target?: string; task?: string; text?: string } {
   try {
     return JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "{}");
   } catch {
@@ -127,6 +128,7 @@ function PointList({ points, handFont }: { points: Point[]; handFont: string }) 
 export function PreviewForm({ handFont, initialKind = "shibo" }: { handFont: string; initialKind?: Kind }) {
   const [kind, setKind] = useState<Kind>(initialKind);
   const [target, setTarget] = useState("");
+  const [task, setTask] = useState("");
   const [text, setText] = useState("");
   const [loading, setLoading] = useState<null | "preview" | "full">(null);
   const [error, setError] = useState<string | null>(null);
@@ -146,6 +148,7 @@ export function PreviewForm({ handFont, initialKind = "shibo" }: { handFont: str
     /* eslint-disable react-hooks/set-state-in-effect -- 初回だけ sessionStorage から復元する */
     if (d.text) setText(d.text);
     if (d.target) setTarget(d.target);
+    if (d.task) setTask(d.task);
     if (d.kind && d.kind in KIND_LABEL) setKind(d.kind);
     setLearnId(learnIdFromLocation());
     /* eslint-enable react-hooks/set-state-in-effect */
@@ -157,11 +160,11 @@ export function PreviewForm({ handFont, initialKind = "shibo" }: { handFont: str
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ kind, target, text }));
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ kind, target, task, text }));
     } catch {
       /* 保存できない環境では何もしない */
     }
-  }, [kind, target, text]);
+  }, [kind, target, task, text]);
 
   const len = text.trim().length;
   const signedIn = Boolean(status?.signedIn);
@@ -190,7 +193,7 @@ export function PreviewForm({ handFont, initialKind = "shibo" }: { handFont: str
       const res = await fetch("/api/tensaku/preview", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind, target, text }),
+        body: JSON.stringify({ kind, target, task, text }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -230,7 +233,7 @@ export function PreviewForm({ handFont, initialKind = "shibo" }: { handFont: str
       const res = await fetch("/api/tensaku/full", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind, target, text }),
+        body: JSON.stringify({ kind, target, task, text }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -281,17 +284,40 @@ export function PreviewForm({ handFont, initialKind = "shibo" }: { handFont: str
       </div>
 
       <label className="mt-5 block text-sm font-bold" htmlFor="tensaku-target">
-        {kind === "shoronbun" ? "志望先・課題（任意）" : "志望先（任意）"}
+        志望先（任意）
       </label>
       <input
         id="tensaku-target"
         value={target}
         onChange={(e) => setTarget(e.target.value)}
         maxLength={60}
-        placeholder={kind === "shoronbun" ? "例: 社会学部／地方の人口減少への対策" : "例: 同志社大学 社会学部"}
+        placeholder="例: 同志社大学 社会学部"
         className="mt-2 w-full rounded-xl border-[1.5px] border-[#C9C7BC] px-4 py-3 text-base outline-none focus:border-[#1533B8]"
       />
       <DeadlineNote target={target} />
+
+      {/* 課題・設問（2026-12-04）。小論文で課題の条件を読まずに指摘してしまうことがあったので、志望先とは別の欄にした */}
+      <label className="mt-5 block text-sm font-bold" htmlFor="tensaku-task">
+        {kind === "shoronbun" ? "課題文・設問（できるだけ写してください）" : "設問・書く条件（任意）"}
+      </label>
+      <textarea
+        id="tensaku-task"
+        value={task}
+        onChange={(e) => setTask(e.target.value)}
+        maxLength={TASK_MAX}
+        rows={kind === "shoronbun" ? 4 : 2}
+        placeholder={
+          kind === "shoronbun"
+            ? "例: 子どものスマートフォンの使いすぎについて、家庭としておこなえる取り組みのなかで、あなたが効果的だと考えるものを挙げ、800字以内で論じなさい。"
+            : "例: 本学で学びたいことと、卒業後の目標を800字以内で書きなさい。"
+        }
+        className="mt-2 w-full resize-y rounded-xl border-[1.5px] border-[#C9C7BC] px-4 py-3 text-base leading-[1.8] outline-none focus:border-[#1533B8]"
+      />
+      <p className="m-0 mt-1 text-xs text-[#5A5D73]">
+        {kind === "shoronbun"
+          ? "課題の条件（「家庭で」「地域で」など）をAIが読んだうえで添削します。課題がないと、条件どおりに書いたところを「範囲が狭い」と読みちがえることがあります。"
+          : "書く条件があれば、それにそって添削します。"}
+      </p>
 
       <label className="mt-5 block text-sm font-bold" htmlFor="tensaku-text">
         文章を書く・貼る（{MIN}〜{max}字）
