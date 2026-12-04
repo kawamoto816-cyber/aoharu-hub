@@ -7564,6 +7564,204 @@ function KochTimeline() {
   );
 }
 
+function BecquerelQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        X線が出るとき管が光っていたので、光る物（りん光を出す物）もX線を出すのではないか、と考えた、という図
+      </title>
+      <rect
+        x="14"
+        y="40"
+        width="110"
+        height="60"
+        rx="10"
+        fill="#FFFFFF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="69"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        X線の管
+      </text>
+      <text x="69" y="84" textAnchor="middle" fontSize="10" {...T}>
+        ぼんやり光っていた
+      </text>
+      <Arrow x1={130} y1={70} x2={170} y2={70} />
+      <text
+        x="150"
+        y="58"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={RED}
+      >
+        ?
+      </text>
+      <rect
+        x="176"
+        y="40"
+        width="170"
+        height="60"
+        rx="10"
+        fill="#FCEBB0"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="261"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        光る物（ウランの塩など）も
+      </text>
+      <text
+        x="261"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        X線を出すのでは？
+      </text>
+      <text x="180" y="136" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        ポアンカレとX線の話をしたあと、確かめることにした
+      </text>
+    </svg>
+  );
+}
+
+function BecquerelPlate() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        黒い紙でつつんだ写真の板の上にウランの塩をおくと、光を当てなくても、板が黒くなった、という図
+      </title>
+      <rect x="30" y="96" width="140" height="22" rx="3" fill="#15172B" />
+      <text
+        x="100"
+        y="111"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill="#FFFFFF"
+      >
+        黒い紙でつつんだ写真の板
+      </text>
+      <rect
+        x="70"
+        y="72"
+        width="60"
+        height="22"
+        rx="4"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x="100"
+        y="87"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ウランの塩
+      </text>
+      {[0, 1, 2].map((i) => (
+        <line
+          key={i}
+          x1={84 + i * 16}
+          y1="94"
+          x2={84 + i * 16}
+          y2="104"
+          stroke={RED}
+          strokeWidth="2"
+          strokeDasharray="2 2"
+        />
+      ))}
+      <text x="100" y="146" textAnchor="middle" fontSize="10.5" {...T}>
+        光を当てなくても…
+      </text>
+      <Arrow x1={182} y1={100} x2={214} y2={100} />
+      <rect
+        x="222"
+        y="60"
+        width="120"
+        height="80"
+        rx="4"
+        fill="#F3EFE2"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <ellipse cx="282" cy="100" rx="34" ry="16" fill="#5A5D73" opacity="0.8" />
+      <text
+        x="282"
+        y="160"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        板が黒くなった
+      </text>
+      <text
+        x="180"
+        y="30"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        1896年、ウランは自分で、見えない放射線を出していた
+      </text>
+    </svg>
+  );
+}
+
+function BecquerelTimeline() {
+  const ev: [string, string][] = [
+    ["1896年", "ベクレルが、ウランの出す放射線を見つける"],
+    ["その後", "キュリー夫妻が、ほかの元素を調べる"],
+    ["", "ポロニウム・ラジウムを見つける"],
+    ["1903年", "3人でノーベル物理学賞"],
+  ];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>放射能の発見からノーベル賞までの年表</title>
+      <line x1="30" y1="20" x2="30" y2="150" stroke={GRAY} strokeWidth="2" />
+      {ev.map(([y, t], i) => (
+        <g key={i} transform={`translate(0 ${28 + i * 38})`}>
+          <circle
+            cx="30"
+            cy="0"
+            r="6"
+            fill={i === 3 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="44" y="4" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <text x="100" y="4" fontSize="10.5" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -7669,6 +7867,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "koch-culture": KochCulture,
   "koch-steps": KochSteps,
   "koch-timeline": KochTimeline,
+  "becquerel-question": BecquerelQuestion,
+  "becquerel-plate": BecquerelPlate,
+  "becquerel-timeline": BecquerelTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

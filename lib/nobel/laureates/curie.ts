@@ -155,6 +155,7 @@ export const CURIE: NobelLaureate = {
       label: "ラザフォード（放射性の元素がこわれて変わる）",
       href: "/learn/nobel/rutherford",
     },
+    { label: "ベクレル（放射能の発見）", href: "/learn/nobel/becquerel" },
   ],
   sources: [
     {

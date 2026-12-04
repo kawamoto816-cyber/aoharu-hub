@@ -138,7 +138,10 @@ export type NobelFigKey =
   | "planck-timeline"
   | "koch-culture"
   | "koch-steps"
-  | "koch-timeline";
+  | "koch-timeline"
+  | "becquerel-question"
+  | "becquerel-plate"
+  | "becquerel-timeline";
 
 export interface NobelLaureate {
   id: string;
