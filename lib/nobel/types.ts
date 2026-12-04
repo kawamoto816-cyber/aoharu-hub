@@ -129,7 +129,10 @@ export type NobelFigKey =
   | "insulin-timeline"
   | "landsteiner-clump"
   | "landsteiner-groups"
-  | "landsteiner-timeline";
+  | "landsteiner-timeline"
+  | "raman-scatter"
+  | "raman-lines"
+  | "raman-energy";
 
 export interface NobelLaureate {
   id: string;

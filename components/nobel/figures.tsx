@@ -7008,6 +7008,211 @@ function LandsteinerTimeline() {
   );
 }
 
+function RamanScatter() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        1つの色にしぼった光を物質に当てると、散らばった光の中に、ほんの少しだけ、ちがう色の光がまじっている、という図
+      </title>
+      <rect
+        x="10"
+        y="62"
+        width="56"
+        height="36"
+        rx="6"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="38"
+        y="84"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        水銀灯
+      </text>
+      <Arrow x1={70} y1={80} x2={140} y2={80} />
+      <text x="105" y="70" textAnchor="middle" fontSize="9.5" {...T}>
+        1つの色
+      </text>
+      <circle
+        cx="170"
+        cy="80"
+        r="26"
+        fill="#DDE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="170"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        物質
+      </text>
+      <Arrow x1={196} y1={70} x2={270} y2={30} />
+      <Arrow x1={200} y1={80} x2={280} y2={80} />
+      <Arrow x1={196} y1={92} x2={270} y2={132} />
+      <text x="276" y="28" fontSize="10" fontWeight="900" fill={BLUE}>
+        同じ色（多い）
+      </text>
+      <text x="286" y="84" fontSize="10" fontWeight="900" fill={RED}>
+        ちがう色
+      </text>
+      <text x="286" y="98" fontSize="9" fill={RED}>
+        （ほんの少し）
+      </text>
+      <text x="276" y="140" fontSize="10" fontWeight="900" fill={BLUE}>
+        同じ色（多い）
+      </text>
+      <text x="180" y="164" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        散らばった光を分光器で調べた（1928年）
+      </text>
+    </svg>
+  );
+}
+
+function RamanLines() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        分光器で見ると、もとの光の線の両がわに、同じ間かくで新しい線があらわれる、という図
+      </title>
+      <rect x="20" y="30" width="320" height="60" rx="6" fill="#15172B" />
+      <line
+        x1="180"
+        y1="34"
+        x2="180"
+        y2="86"
+        stroke="#FFFFFF"
+        strokeWidth="5"
+      />
+      <line
+        x1="120"
+        y1="40"
+        x2="120"
+        y2="80"
+        stroke="#7FA3FF"
+        strokeWidth="2.5"
+      />
+      <line
+        x1="240"
+        y1="40"
+        x2="240"
+        y2="80"
+        stroke="#FF8A65"
+        strokeWidth="2.5"
+      />
+      <text
+        x="180"
+        y="108"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        もとの光
+      </text>
+      <text
+        x="120"
+        y="108"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        新しい線
+      </text>
+      <text
+        x="240"
+        y="108"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        新しい線
+      </text>
+      <text x="180" y="136" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        間かくは物質ごとに決まっている → 分子を知る手がかり
+      </text>
+    </svg>
+  );
+}
+
+function RamanEnergy() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        光と分子のあいだでエネルギーがやりとりされるので、出てくる光の色が少し変わる、という図
+      </title>
+      <Arrow x1={20} y1={70} x2={120} y2={70} />
+      <text
+        x="70"
+        y="58"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        入る光
+      </text>
+      <circle
+        cx="160"
+        cy="70"
+        r="10"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="200"
+        cy="70"
+        r="10"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M170 70 q5 -8 10 0 q5 8 10 0"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="100"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        ふるえる分子
+      </text>
+      <Arrow x1={222} y1={70} x2={330} y2={70} />
+      <text
+        x="276"
+        y="58"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        出る光（色が少し変わる）
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        光と分子のあいだで、エネルギーがやりとりされる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -7104,6 +7309,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "landsteiner-clump": LandsteinerClump,
   "landsteiner-groups": LandsteinerGroups,
   "landsteiner-timeline": LandsteinerTimeline,
+  "raman-scatter": RamanScatter,
+  "raman-lines": RamanLines,
+  "raman-energy": RamanEnergy,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
