@@ -30,6 +30,7 @@ import { RAMAN } from "./laureates/raman";
 import { PLANCK } from "./laureates/planck";
 import { KOCH } from "./laureates/koch";
 import { BECQUEREL } from "./laureates/becquerel";
+import { JJTHOMSON } from "./laureates/jjthomson";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -89,6 +90,7 @@ export const NOBEL: NobelLaureate[] = [
   PLANCK,
   KOCH,
   BECQUEREL,
+  JJTHOMSON,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

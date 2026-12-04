@@ -7762,6 +7762,155 @@ function BecquerelTimeline() {
   );
 }
 
+function JjthomsonTube() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        空気をぬいたガラス管に電気を流すと出る「陰極線」の正体は何か、という問いの図
+      </title>
+      <path
+        d="M30 60 Q30 40 60 40 L300 40 Q330 40 330 70 Q330 100 300 100 L60 100 Q30 100 30 80 Z"
+        fill="#EEF2FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="42"
+        y="56"
+        width="10"
+        height="28"
+        fill={GRAY}
+        stroke={INK}
+        strokeWidth="1"
+      />
+      <text x="47" y="122" textAnchor="middle" fontSize="10" {...T}>
+        陰極（−）
+      </text>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle key={i} cx={90 + i * 46} cy={70} r="4" fill={BLUE} />
+      ))}
+      <line
+        x1="58"
+        y1="70"
+        x2="300"
+        y2="70"
+        stroke={BLUE}
+        strokeWidth="1.5"
+        strokeDasharray="4 4"
+      />
+      <text
+        x="190"
+        y="30"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        空気をぬいたガラス管
+      </text>
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        この「陰極線」の正体は？
+      </text>
+    </svg>
+  );
+}
+
+function JjthomsonMass() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        陰極線のつぶ（電子）は、いちばん軽い水素の原子より、およそ1000分の1しか重さがない、という図
+      </title>
+      <circle
+        cx="100"
+        cy="80"
+        r="44"
+        fill="#FCEBB0"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="100"
+        y="78"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        水素の原子
+      </text>
+      <text x="100" y="94" textAnchor="middle" fontSize="9.5" {...T}>
+        いちばん軽い原子
+      </text>
+      <circle cx="260" cy="80" r="4" fill={BLUE} />
+      <text
+        x="260"
+        y="104"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        電子（−）
+      </text>
+      <text
+        x="180"
+        y="84"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        {...T}
+      >
+        ≫
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        重さは、水素の原子のおよそ1000分の1（授賞式のスピーチ）
+      </text>
+    </svg>
+  );
+}
+
+function JjthomsonTimeline() {
+  const ev: [string, string][] = [
+    ["1884年", "ケンブリッジのキャベンディッシュ教授に"],
+    ["1897年", "王立研究所の講演で発表（4月30日）"],
+    ["1906年", "ノーベル物理学賞"],
+    ["1908年", "ナイトの称号"],
+    ["1937年", "息子のジョージもノーベル物理学賞"],
+  ];
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>J.J.トムソンの年表</title>
+      <line x1="30" y1="20" x2="30" y2="184" stroke={GRAY} strokeWidth="2" />
+      {ev.map(([y, t], i) => (
+        <g key={y} transform={`translate(0 ${26 + i * 38})`}>
+          <circle
+            cx="30"
+            cy="0"
+            r="6"
+            fill={i === 1 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="44" y="4" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <text x="104" y="4" fontSize="10.5" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -7870,6 +8019,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "becquerel-question": BecquerelQuestion,
   "becquerel-plate": BecquerelPlate,
   "becquerel-timeline": BecquerelTimeline,
+  "jjthomson-tube": JjthomsonTube,
+  "jjthomson-mass": JjthomsonMass,
+  "jjthomson-timeline": JjthomsonTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

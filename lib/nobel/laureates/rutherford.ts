@@ -127,6 +127,10 @@ export const RUTHERFORD: NobelLaureate = {
       href: "/learn/nobel/bohr",
     },
     { label: "湯川秀樹（原子核の中の力）", href: "/learn/nobel/yukawa" },
+    {
+      label: "J.J.トムソン（ラザフォードの先生・電子の発見）",
+      href: "/learn/nobel/jjthomson",
+    },
   ],
   sources: [
     {
