@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { KYOKA } from "@/lib/learn/kyoka";
 import { hasLecture, lectureHref } from "@/lib/lecture";
 import { hasMoshi, moshiHref } from "@/lib/moshi";
+import { getUnitMoshi, unitMoshiHref } from "@/lib/moshi/unit";
 import { JUGYO_HOME, hasJugyo, jugyoHref } from "@/lib/jugyo";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -35,7 +36,15 @@ function Marks({ u }: { u: SchoolUnit }) {
   );
 }
 
+// 模試の入口。単元模試（/learn/moshi/<単元>）があればそれを、なければ定期テスト模試（中学の数学・理科）を出す。
+function moshiOf(id: string): { href: string; label: string } | null {
+  if (getUnitMoshi(id)) return { href: unitMoshiHref(id), label: "単元模試" };
+  if (hasMoshi(id)) return { href: moshiHref([id]), label: "定期テスト模試" };
+  return null;
+}
+
 function Box({ u }: { u: SchoolUnit }) {
+  const moshi = moshiOf(u.id);
   if (u.href)
     return (
       <span className="inline-flex items-stretch gap-1">
@@ -48,8 +57,8 @@ function Box({ u }: { u: SchoolUnit }) {
             図解
           </Link>
         )}
-        {hasMoshi(u.id) && (
-          <Link href={moshiHref([u.id])} aria-label={`${u.name}の定期テスト模試`} className="inline-flex min-h-[38px] items-center rounded-[10px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-2 text-[11.5px] font-black text-[#15172B] no-underline">
+        {moshi && (
+          <Link href={moshi.href} aria-label={`${u.name}の${moshi.label}`} className="inline-flex min-h-[38px] items-center rounded-[10px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-2 text-[11.5px] font-black text-[#15172B] no-underline">
             模試
           </Link>
         )}
