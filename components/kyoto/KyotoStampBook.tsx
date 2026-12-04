@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
+import type { KyotoGeo } from "@/lib/kyoto/geo";
 import { stampDate } from "@/lib/kyoto/stamp";
+import { KyotoNaviButton } from "./KyotoNavi";
 import { KyotoStampSync, StampSeal, useStamps } from "./KyotoStamp";
 
 // スタンプ帳（自分だけのページ）。スタンプは端末に残り、登録するとアカウントにも残る。無料。
@@ -12,7 +14,14 @@ export function KyotoStampBook({
   spots,
   here,
 }: {
-  spots: { id: string; name: string; href: string; missions: number }[];
+  spots: {
+    id: string;
+    name: string;
+    href: string;
+    missions: number;
+    geo?: KyotoGeo;
+    access?: string;
+  }[];
   here: string;
 }) {
   const { isLoaded, isSignedIn } = useAuth();
@@ -74,6 +83,17 @@ export function KyotoStampBook({
                   {n}／{s.missions}
                 </span>
               </Link>
+              {s.geo && (
+                <KyotoNaviButton
+                  target={{
+                    id: s.id,
+                    name: s.name,
+                    href: s.href,
+                    access: s.access,
+                    geo: s.geo,
+                  }}
+                />
+              )}
             </li>
           );
         })}

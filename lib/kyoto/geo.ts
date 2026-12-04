@@ -1,0 +1,135 @@
+// 京都観光の技法「ここへ行く」（方角と距離の案内）で使う、寺社のおおよその位置（緯度・経度）。
+// 出どころ：Wikimedia Commons のカテゴリについている座標（Wikidata 由来）。2026-12-04 に取得。
+//   src: "cat" = その寺社（または境内の建物）のカテゴリの座標 ／ "photo" = その寺社で撮られた写真の撮影位置（境内のどこか。数十メートルずれることがある）
+// 座標が確かめられなかった寺社（化野念仏寺・永観堂・法輪寺・今宮神社・常寂光寺・吉田神社）は入れていない。入れていない寺社では「ここへ行く」を出さない。
+// 案内は「方角と距離」だけで、道順は出さない。到着の判定は ARRIVE_M メートル以内。
+
+export type KyotoGeo = { lat: number; lng: number; src: "cat" | "photo" };
+
+export const ARRIVE_M = 120;
+
+export const KYOTO_GEO: Record<string, KyotoGeo> = {
+  bishamondo: { lat: 35.00161, lng: 135.81886, src: "cat" },
+  byodoin: { lat: 34.88928, lng: 135.80765, src: "cat" },
+  chionin: { lat: 35.00521, lng: 135.7834, src: "cat" },
+  chishakuin: { lat: 34.9881, lng: 135.7764, src: "cat" },
+  daigoji: { lat: 34.95111, lng: 135.81944, src: "cat" },
+  daikakuji: { lat: 35.02824, lng: 135.67774, src: "cat" },
+  daitokuji: { lat: 35.04389, lng: 135.74611, src: "cat" },
+  enkoji: { lat: 35.04509, lng: 135.79704, src: "cat" },
+  enryakuji: { lat: 35.07056, lng: 135.84111, src: "cat" },
+  fushimiinari: { lat: 34.96737, lng: 135.77333, src: "photo" },
+  genkoan: { lat: 35.05481, lng: 135.73172, src: "cat" },
+  ginkakuji: { lat: 35.02667, lng: 135.79833, src: "cat" },
+  gioji: { lat: 35.02339, lng: 135.66675, src: "cat" },
+  gokonomiya: { lat: 34.93448, lng: 135.7675, src: "cat" },
+  goojinja: { lat: 35.02194, lng: 135.765, src: "cat" },
+  heianjingu: { lat: 35.01667, lng: 135.78222, src: "cat" },
+  higashihonganji: { lat: 34.99081, lng: 135.75844, src: "cat" },
+  hirano: { lat: 35.0326, lng: 135.73223, src: "photo" },
+  hokongoin: { lat: 35.01916, lng: 135.71594, src: "cat" },
+  honenin: { lat: 35.02397, lng: 135.79742, src: "cat" },
+  honnoji: { lat: 35.01029, lng: 135.76828, src: "cat" },
+  iwashimizu: { lat: 34.87949, lng: 135.7, src: "cat" },
+  jakkoin: { lat: 35.1241, lng: 135.82104, src: "cat" },
+  jingoji: { lat: 35.05502, lng: 135.67087, src: "cat" },
+  jonangu: { lat: 34.95056, lng: 135.74674, src: "cat" },
+  kajuji: { lat: 34.96121, lng: 135.80756, src: "cat" },
+  kamigamo: { lat: 35.06051, lng: 135.75275, src: "cat" },
+  kamigoryo: { lat: 35.03653, lng: 135.76168, src: "cat" },
+  kegonji: { lat: 34.99363, lng: 135.68486, src: "cat" },
+  kenninji: { lat: 35.00099, lng: 135.77366, src: "cat" },
+  kifune: { lat: 35.12173, lng: 135.76299, src: "cat" },
+  kinkakuji: { lat: 35.0395, lng: 135.7285, src: "cat" },
+  kitanotenmangu: { lat: 35.03101, lng: 135.7351, src: "photo" },
+  kiyomizudera: { lat: 34.99483, lng: 135.785, src: "cat" },
+  kodaiji: { lat: 35.00076, lng: 135.78111, src: "cat" },
+  koetsuji: { lat: 35.05339, lng: 135.73035, src: "cat" },
+  komyoji: { lat: 34.93847, lng: 135.67519, src: "cat" },
+  koryuji: { lat: 35.01434, lng: 135.70738, src: "photo" },
+  kozanji: { lat: 35.06014, lng: 135.67856, src: "cat" },
+  kuramadera: { lat: 35.11806, lng: 135.77074, src: "cat" },
+  kurumazaki: { lat: 35.01583, lng: 135.68917, src: "cat" },
+  manpukuji: { lat: 34.91389, lng: 135.8075, src: "cat" },
+  manshuin: { lat: 35.04882, lng: 135.80306, src: "cat" },
+  matsunoo: { lat: 34.99997, lng: 135.68501, src: "cat" },
+  mibudera: { lat: 35.0016, lng: 135.74334, src: "cat" },
+  mimurotoji: { lat: 34.90048, lng: 135.81919, src: "photo" },
+  myohoin: { lat: 34.99036, lng: 135.77561, src: "cat" },
+  myoshinji: { lat: 35.02317, lng: 135.72018, src: "cat" },
+  nanzenji: { lat: 35.01111, lng: 135.79417, src: "cat" },
+  nijojo: { lat: 35.01351, lng: 135.7497, src: "cat" },
+  ninnaji: { lat: 35.03111, lng: 135.71389, src: "cat" },
+  nishihonganji: { lat: 34.99141, lng: 135.7517, src: "cat" },
+  nisonin: { lat: 35.0212, lng: 135.668, src: "cat" },
+  nonomiya: { lat: 35.01778, lng: 135.67417, src: "cat" },
+  oharano: { lat: 34.96028, lng: 135.65611, src: "cat" },
+  rokkakudo: { lat: 35.00722, lng: 135.76028, src: "cat" },
+  rokudochinnoji: { lat: 34.99845, lng: 135.77522, src: "cat" },
+  rokuharamitsuji: { lat: 34.99711, lng: 135.77333, src: "cat" },
+  rokuoin: { lat: 35.01667, lng: 135.68444, src: "cat" },
+  ryoanji: { lat: 35.03444, lng: 135.71833, src: "cat" },
+  saihoji: { lat: 34.9925, lng: 135.68417, src: "cat" },
+  sanjusangendo: { lat: 34.98682, lng: 135.77243, src: "photo" },
+  sanzenin: { lat: 35.11972, lng: 135.83444, src: "cat" },
+  seimei: { lat: 35.02775, lng: 135.75103, src: "cat" },
+  seiryoji: { lat: 35.02349, lng: 135.67429, src: "cat" },
+  sekizanzenin: { lat: 35.05586, lng: 135.80133, src: "cat" },
+  sennyuji: { lat: 34.97806, lng: 135.78056, src: "cat" },
+  shimogamo: { lat: 35.03907, lng: 135.77301, src: "cat" },
+  shinnyodo: { lat: 35.02189, lng: 135.79042, src: "cat" },
+  shisendo: { lat: 35.04374, lng: 135.79624, src: "cat" },
+  shokokuji: { lat: 35.03306, lng: 135.76235, src: "cat" },
+  shorenin: { lat: 35.00731, lng: 135.7832, src: "cat" },
+  tenryuji: { lat: 35.01575, lng: 135.674, src: "photo" },
+  tofukuji: { lat: 34.97571, lng: 135.77368, src: "cat" },
+  toji: { lat: 34.98032, lng: 135.7476, src: "cat" },
+  toyokuni: { lat: 34.9914, lng: 135.773, src: "cat" },
+  ujigami: { lat: 34.89207, lng: 135.8114, src: "cat" },
+  umenomiya: { lat: 35.00407, lng: 135.69489, src: "cat" },
+  yasaka: { lat: 35.00364, lng: 135.77853, src: "cat" },
+  yasuikonpira: { lat: 34.99992, lng: 135.77578, src: "cat" },
+  yoshiminedera: { lat: 34.93817, lng: 135.6442, src: "cat" },
+  zuishinin: { lat: 34.95949, lng: 135.81629, src: "cat" },
+};
+
+const R = 6371000;
+const rad = (d: number) => (d * Math.PI) / 180;
+
+/** 2点のあいだの距離（メートル） */
+export function distanceM(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number },
+): number {
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/** a から見た b の方角（北を0度として時計回り、0〜360） */
+export function bearingDeg(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number },
+): number {
+  const y = Math.sin(rad(b.lng - a.lng)) * Math.cos(rad(b.lat));
+  const x =
+    Math.cos(rad(a.lat)) * Math.sin(rad(b.lat)) -
+    Math.sin(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.cos(rad(b.lng - a.lng));
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+
+const DIRS = ["北", "北東", "東", "南東", "南", "南西", "西", "北西"];
+/** 方角のことば（8方位） */
+export function dirWord(deg: number): string {
+  return DIRS[Math.round(deg / 45) % 8];
+}
+
+/** 距離のことば（近いほど細かく） */
+export function distWord(m: number): string {
+  if (m < 1000) return `${Math.max(10, Math.round(m / 10) * 10)}メートル`;
+  if (m < 10000) return `${(m / 1000).toFixed(1)}キロ`;
+  return `${Math.round(m / 1000)}キロ`;
+}

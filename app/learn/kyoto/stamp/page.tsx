@@ -3,6 +3,7 @@ import Link from "next/link";
 import { KyotoStampBook } from "@/components/kyoto/KyotoStampBook";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { KYOTO_HOME, KYOTO_SPOTS, kyotoSpotHref } from "@/lib/kyoto";
+import { KYOTO_GEO } from "@/lib/kyoto/geo";
 import { KYOTO_STAMP_HOME } from "@/lib/kyoto/stamp";
 
 // /learn/kyoto/stamp: アオハルスタンプラリーのスタンプ帳（自分だけのページ。12/4 じゅんさんの決定、無料）。
@@ -21,6 +22,9 @@ export default function Page() {
     name: s.name,
     href: `${kyotoSpotHref(s.id)}#mission`,
     missions: s.missions!.length,
+    // 「ここへ行く」（方角と距離の案内）。位置が確かめられた寺社だけ
+    geo: KYOTO_GEO[s.id],
+    access: s.data.find(([k]) => k === "場所")?.[1],
   }));
   return (
     <LearnShell
@@ -49,6 +53,9 @@ export default function Page() {
         </h2>
         <ul className="m-0 grid gap-1 pl-5 text-[14px]">
           <li>スタンプは無料です。登録しなくても、この端末の中に残ります。</li>
+          <li>
+            「ここへ行く」は、いまいる場所からの方角と距離を出します。位置は画面の中で使うだけで、サイトには送られません。道順は出ないので、歩ける道をえらんで進んでください。
+          </li>
           <li>
             ミッションで撮った写真は、画面に表示するだけです。サイトには送られず、保存もされません。
           </li>
