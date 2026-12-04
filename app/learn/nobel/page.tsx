@@ -45,7 +45,8 @@ export default function Page() {
         </h1>
         <p className="m-0 mt-4 max-w-[36em] border-l-4 border-[#1533B8] py-0.5 pl-3.5 text-[16px] font-bold leading-relaxed">
           受賞者1人ずつ、「何がわからなかったか → どう考えたか →
-          どう確かめられたか」の3段で読みます。日本出身の受賞者は全員をとり上げる予定です（いまは試作）。
+          どう確かめられたか」の3段で読みます。1949年の湯川秀樹から2026年まで、日本出身の受賞者
+          {items.length}人をとり上げています（いまは試作）。
         </p>
         <NobelList items={items} />
         <p className="m-0 mt-4 text-[13px] text-[#5A5D73]">
