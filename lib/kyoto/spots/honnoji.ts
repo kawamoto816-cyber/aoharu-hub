@@ -73,6 +73,20 @@ export const HONNOJI: KyotoSpot = {
       title: "「能」の字のなぞ",
       body: "本能寺の「能」の字は、ふつうとちがう形（異体字）で書かれます。「火事をきらって字を変えた」という俗説がありますが、変で焼けた建物の瓦にも同じ字が使われていたことがわかり、この俗説は成り立たなくなりました。",
       kata: ["kurashi"],
+      image: {
+        src: "/media/kyoto/honnoji-p2.jpg",
+        width: 1280,
+        height: 1280,
+        alt: "丸い瓦。まん中に、ふつうとちがう形の「能」の字",
+        caption: "本能寺跡から出土した軒丸瓦。「能」の字が見える",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E6%9C%AC%E8%83%BD%E5%AF%BA%E8%B7%A1%E5%87%BA%E5%9C%9F_%E8%BB%92%E4%B8%B8%E7%93%A6.JPG",
+        },
+      },
     },
   ],
   stories: [
@@ -83,6 +97,21 @@ export const HONNOJI: KyotoSpot = {
     {
       title: "何度も建て直された寺",
       body: "本能寺は、変より前にもこわされたり焼き討ちにあったりして、何度も建て直されました。変のあとの跡地は片付けられ、そこに建物が建てられることはありませんでした。",
+      image: {
+        src: "/media/kyoto/honnoji-s1.jpg",
+        width: 1280,
+        height: 836,
+        alt: "建物の前に立つ灰色の石碑。「本能寺跡」ときざまれている",
+        caption: "もとの本能寺の跡に建つ「本能寺跡」の石碑",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Honnoji-ato,_sekihi.jpg",
+        },
+      },
     },
   ],
   values: [

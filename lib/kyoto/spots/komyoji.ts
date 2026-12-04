@@ -44,6 +44,20 @@ export const KOMYOJI: KyotoSpot = {
       title: "もみじのトンネル",
       body: "山門から左に約200m続く「もみじ参道」には、約250本のもみじがトンネルのように並びます。春と夏は緑、秋は赤く色づきます。御影堂へ上る石段「女人坂」も見どころです。",
       kata: ["niwa", "ricchi"],
+      image: {
+        src: "/media/kyoto/komyoji-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "赤く色づいたもみじの下の石段を、人びとが歩いている。奥に門",
+        caption: "紅葉の石段",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "江戸村のとくぞう",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source: "https://commons.wikimedia.org/wiki/File:Komyo-ji-1.jpg",
+        },
+      },
     },
     {
       title: "法然をまつる御影堂",

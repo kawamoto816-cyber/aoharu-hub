@@ -62,6 +62,21 @@ export const SEKIZANZENIN: KyotoSpot = {
       title: "屋根の上の猿",
       body: "拝殿の屋根の上には、比叡山を守る日吉大社の神猿の像がすわっています。見上げて探してみましょう。",
       kata: ["butsuzo", "tatemono"],
+      image: {
+        src: "/media/kyoto/sekizanzenin-p1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "かわら屋根の上に、金あみにかこまれた猿の像がすわっている",
+        caption: "屋根の上の猿の像",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Wikiwikiyarou",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:SekizanZen%27in_Monkey.jpg",
+        },
+      },
     },
     {
       title: "比叡山のふもとの紅葉",
@@ -77,6 +92,21 @@ export const SEKIZANZENIN: KyotoSpot = {
     {
       title: "福禄寿のおみくじ",
       body: "赤山禅院は都七福神の福禄寿の寺で、福禄寿の姿をしたおみくじがあります。",
+      image: {
+        src: "/media/kyoto/sekizanzenin-s1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "木立の中のお堂。のき先に赤いちょうちんがならぶ",
+        caption: "福禄寿殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Wikiwikiyarou",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:SekizanZen%27in_Fukurokuju.jpg",
+        },
+      },
     },
   ],
   values: [
