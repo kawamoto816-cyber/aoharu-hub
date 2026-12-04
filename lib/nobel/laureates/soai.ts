@@ -69,6 +69,21 @@ export const SOAI: NobelLaureate = {
     {
       title: "はじまりはパスツール",
       body: "ノーベル財団の解説は、鏡うつしの分子の研究が、1800年代なかばのパスツールの酒石酸の研究から始まったと書いている。1857年には、細菌が酒石酸の片方の型だけを発酵させることも見つかった。",
+      image: {
+        src: "/media/nobel/soai-pasteur.jpg",
+        width: 1200,
+        height: 786,
+        alt: "古い紙に、茶色のインクで書かれた手書きのフランス語のメモ",
+        caption:
+          "パスツールの手書きの講義メモ（結晶の構造や酒石酸などについての講義のためのもの）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Louis Pasteur",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Louis_Pasteur_lecture_notes_on_crystal_structure,_tartaric_acid,_and_arsenites_(2_of_4)_-_DPLA_-_0a2b205ef479f0cd614a9b107ef3dfe8_(page_1).jpg",
+        },
+      },
     },
   ],
   impact: {

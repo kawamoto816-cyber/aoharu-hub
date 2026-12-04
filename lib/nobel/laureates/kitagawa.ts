@@ -62,6 +62,21 @@ export const KITAGAWA: NobelLaureate = {
     {
       title: "清水寺の舞台のように",
       body: "北川は講演で、この骨組みを、くぎを使わずに139本のケヤキの柱を組んだ清水寺の舞台にたとえている。金属のイオンと有機分子は、あらかじめ「どうつながるか」が決まっていて、まぜるとひとりでに組み上がる。",
+      image: {
+        src: "/media/nobel/kitagawa-kiyomizu.jpg",
+        width: 1200,
+        height: 900,
+        alt: "大きな屋根の本堂と、木々の上に張り出した舞台。舞台の下に、組まれた柱が見える",
+        caption: "清水寺の本堂と舞台。くぎを使わずに柱を組んでいる",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "KENPEI",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_hondo.jpg",
+        },
+      },
     },
     {
       title: "1ミクロンの結晶に100万個の穴",
