@@ -1798,6 +1798,195 @@ function ShimomuraTag() {
   );
 }
 
+function NambuPencil() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        たとえ：先を下にして立てたえんぴつは、どの向きにもたおれることができるが、たおれると1つの向きだけがえらばれる、という図
+      </title>
+      <text
+        x="90"
+        y="16"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        立っているとき
+      </text>
+      <ellipse
+        cx="90"
+        cy="128"
+        rx="62"
+        ry="14"
+        fill="#EFEDE4"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <polygon
+        points="84,40 96,40 96,112 90,126 84,112"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <g stroke={GRAY} strokeWidth="1.4" strokeDasharray="4 4">
+        <line x1="90" y1="128" x2="40" y2="122" />
+        <line x1="90" y1="128" x2="140" y2="122" />
+        <line x1="90" y1="128" x2="62" y2="138" />
+        <line x1="90" y1="128" x2="118" y2="138" />
+      </g>
+      <text x="90" y="160" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        どの向きも同じ（対称）
+      </text>
+      <Arrow x1={166} y1={90} x2={196} y2={90} />
+      <text
+        x="270"
+        y="16"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        たおれたあと
+      </text>
+      <ellipse
+        cx="270"
+        cy="128"
+        rx="62"
+        ry="14"
+        fill="#EFEDE4"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <polygon
+        points="258,122 264,132 326,118 322,108 266,118"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="160"
+        textAnchor="middle"
+        fontSize="11"
+        fill={RED}
+        fontWeight="900"
+      >
+        1つの向きがえらばれる
+      </text>
+    </svg>
+  );
+}
+
+function NambuSuper() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        1957年の超伝導の理論を手がかりに、南部が1960年から1961年に、対称性の自発的な破れの考えを素粒子の世界にあてはめた、という図
+      </title>
+      <Box
+        x={8}
+        y={20}
+        w={132}
+        h={64}
+        fill="#CFE3F7"
+        lines={["1957年", "超伝導の理論", "（BCS理論）"]}
+        fs={11.5}
+      />
+      <Arrow x1={144} y1={52} x2={196} y2={52} />
+      <text x="170" y="40" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        手がかり
+      </text>
+      <Box
+        x={200}
+        y={20}
+        w={152}
+        h={64}
+        fill={YEL}
+        lines={["1960〜1961年 南部", "素粒子の世界に", "あてはめる"]}
+        bold
+        fs={11.5}
+      />
+      <text x="180" y="108" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        金属の中の電子の話から、素粒子の話へ
+      </text>
+    </svg>
+  );
+}
+
+function NambuShare() {
+  return (
+    <svg viewBox="0 0 360 130" role="img" className="block h-auto w-full">
+      <title>
+        2008年のノーベル物理学賞は、半分を南部が、のこり半分を小林と益川が4分の1ずつ受けた、という図
+      </title>
+      <Box
+        x={8}
+        y={10}
+        w={170}
+        h={50}
+        fill={YEL}
+        lines={["南部陽一郎", "対称性の自発的な破れ"]}
+        fs={11.5}
+      />
+      <Box
+        x={182}
+        y={10}
+        w={170}
+        h={50}
+        lines={["小林誠・益川敏英", "クォークは3世代以上と予言"]}
+        fs={11}
+      />
+      <rect
+        x="8"
+        y="76"
+        width="172"
+        height="26"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="180"
+        y="76"
+        width="86"
+        height="26"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="266"
+        y="76"
+        width="86"
+        height="26"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="94"
+        y="94"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        2分の1
+      </text>
+      <text x="223" y="94" textAnchor="middle" fontSize="12" {...T}>
+        4分の1
+      </text>
+      <text x="309" y="94" textAnchor="middle" fontSize="12" {...T}>
+        4分の1
+      </text>
+      <text x="180" y="122" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        2008年 ノーベル物理学賞の分け方
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -1825,6 +2014,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "esaki-three": EsakiThree,
   "shimomura-jelly": ShimomuraJelly,
   "shimomura-tag": ShimomuraTag,
+  "nambu-pencil": NambuPencil,
+  "nambu-super": NambuSuper,
+  "nambu-share": NambuShare,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {

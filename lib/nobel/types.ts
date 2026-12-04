@@ -51,7 +51,10 @@ export type NobelFigKey =
   | "esaki-diode"
   | "esaki-three"
   | "shimomura-jelly"
-  | "shimomura-tag";
+  | "shimomura-tag"
+  | "nambu-pencil"
+  | "nambu-super"
+  | "nambu-share";
 
 export interface NobelLaureate {
   id: string;
