@@ -46,6 +46,21 @@ export const UMENOMIYA: KyotoSpot = {
       title: "楼門の上の酒樽",
       body: "梅宮大社は酒造の神として信仰され、楼門の上や境内に、酒造りの人びとが名酒を願って奉納した酒樽が並びます。",
       kata: ["tatemono", "kurashi"],
+      image: {
+        src: "/media/kyoto/umenomiya-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "2階建ての楼門。上の階に酒樽がずらりとならぶ",
+        caption: "楼門の上にならぶ酒樽",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "KENPEI",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Umenomiya_Taisha_romon.jpg",
+        },
+      },
     },
     {
       title: "またげ石",
@@ -87,6 +102,32 @@ export const UMENOMIYA: KyotoSpot = {
     {
       id: "kitanotenmangu",
       text: "北野天満宮も梅宮大社も、梅の名所。梅がそれぞれの神社にとってどんな意味をもつか比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "楼門を見上げよう。上の階にならんでいるものは？",
+      choices: ["酒樽", "提灯", "絵馬", "鈴"],
+      answer: 0,
+      reveal: "酒樽。酒造りの人びとが名酒を願って奉納したものです。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "本殿のそばで「またげ石」を見つけよう。どうすると子どもを授かるといわれる？",
+      choices: ["夫婦でまたぐ", "3回なでる", "水をかける", "まわりを回る"],
+      answer: 0,
+      reveal: "夫婦でまたぐ。子授け・安産の神として信仰されています。",
+    },
+    {
+      id: "m3",
+      kind: "count",
+      task: "神苑はいくつに分かれている？",
+      choices: ["2つ", "3つ", "4つ", "5つ"],
+      answer: 1,
+      reveal: "3つ。北・東・西に分かれ、西と北の神苑を中心に梅が咲きます。",
     },
   ],
   quiz: [

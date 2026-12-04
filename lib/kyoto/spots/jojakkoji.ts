@@ -53,6 +53,21 @@ export const JOJAKKOJI: KyotoSpot = {
       title: "石段の上の多宝塔",
       body: "多宝塔は高さ約12mで、和様と唐様をあわせた形です。中には釈迦如来と多宝仏がまつられています（非公開）。塔のあたりからは嵯峨と京都の町が見わたせます。",
       kata: ["tatemono", "ricchi"],
+      image: {
+        src: "/media/kyoto/jojakkoji-p2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "松の木と青もみじのあいだに立つ多宝塔。遠くに町が見える",
+        caption: "多宝塔",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Casey Yee",
+          license: "CC BY-SA 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:J%C5%8Djakkoji_Tah%C5%8Dt%C5%8D_May_17,_2009.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -84,6 +99,32 @@ export const JOJAKKOJI: KyotoSpot = {
     {
       id: "shisendo",
       text: "詩仙堂は武士をやめた石川丈山の山荘、常寂光寺は藤原定家の山荘の跡と伝わる地。都の外れの山荘を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "仁王門の屋根を見上げよう。何でふかれている？",
+      choices: ["瓦", "茅（かや）", "銅の板", "石"],
+      answer: 1,
+      reveal: "茅（かや）。境内でいちばん古い建物です。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。仁王門がここへ移されたのは何年？",
+      choices: ["1392年", "1616年", "1788年", "1868年"],
+      answer: 1,
+      reveal: "1616年。もとは本圀寺の客殿の南門でした。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "石段の上の多宝塔の高さは、およそ何m？",
+      choices: ["約6m", "約12m", "約24m", "約55m"],
+      answer: 1,
+      reveal: "約12m。和様と唐様をあわせた形です。",
     },
   ],
   quiz: [

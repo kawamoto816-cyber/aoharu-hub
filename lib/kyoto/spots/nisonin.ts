@@ -65,6 +65,21 @@ export const NISONIN: KyotoSpot = {
     {
       title: "天皇の分骨",
       body: "境内には、嵯峨天皇・土御門天皇・後嵯峨天皇・亀山天皇などの分骨を納めたと伝わる場所があります。",
+      image: {
+        src: "/media/kyoto/nisonin-s1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "木々のむこうに広がる、嵯峨野の家なみと山",
+        caption: "境内の高いところから見た嵯峨野",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Daderot",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Nisonin_-_Kyoto_-_DSC06236.JPG",
+        },
+      },
     },
   ],
   values: [
@@ -86,6 +101,33 @@ export const NISONIN: KyotoSpot = {
     {
       id: "komyoji",
       text: "光明寺も二尊院も、法然ゆかりの寺。法然とのかかわり方を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "本堂で本尊を見よう。ならんで立つ仏像は何体？",
+      choices: ["1体", "2体", "3体", "5体"],
+      answer: 1,
+      reveal:
+        "2体。右に釈迦如来、左に阿弥陀如来で、「遣迎二尊像」とよばれます。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "総門を見つけよう。この門は、もとはどこの城にあった？",
+      choices: ["伏見城", "大坂城", "二条城", "安土城"],
+      answer: 0,
+      reveal: "伏見城。1613年に角倉了以が移して寄進したものとされます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "長い参道「紅葉の馬場」は、およそ何m？",
+      choices: ["約30m", "約100m", "約300m", "約1km"],
+      answer: 1,
+      reveal: "約100m。モミジとサクラが交互に植えられています。",
     },
   ],
   quiz: [
