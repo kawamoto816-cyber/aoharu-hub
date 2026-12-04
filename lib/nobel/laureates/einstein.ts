@@ -125,6 +125,7 @@ export const EINSTEIN: NobelLaureate = {
     { label: "高校理科（物理・光電効果と原子）", href: "/learn/ko-rika" },
     { label: "マリー・キュリー（世界の受賞者）", href: "/learn/nobel/curie" },
     { label: "江崎玲於奈（量子のトンネル効果）", href: "/learn/nobel/esaki" },
+    { label: "ボーア（光の粒と原子のモデル）", href: "/learn/nobel/bohr" },
   ],
   sources: [
     {

@@ -151,6 +151,10 @@ export const CURIE: NobelLaureate = {
     { label: "中学理科（原子・放射線）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子核と放射線）", href: "/learn/ko-rika" },
     { label: "湯川秀樹（原子核の中の力）", href: "/learn/nobel/yukawa" },
+    {
+      label: "ラザフォード（放射性の元素がこわれて変わる）",
+      href: "/learn/nobel/rutherford",
+    },
   ],
   sources: [
     {

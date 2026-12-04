@@ -156,6 +156,10 @@ export const FLEMING: NobelLaureate = {
       href: "/learn/nobel/omura",
     },
     { label: "レントゲン（世界の受賞者）", href: "/learn/nobel/rontgen" },
+    {
+      label: "バンティングとマクラウド（インスリンの発見）",
+      href: "/learn/nobel/insulin",
+    },
   ],
   sources: [
     {

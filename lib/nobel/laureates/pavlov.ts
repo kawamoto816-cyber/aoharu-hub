@@ -121,6 +121,10 @@ export const PAVLOV: NobelLaureate = {
       label: "大隅良典（細胞の中のリサイクル）",
       href: "/learn/nobel/ohsumi",
     },
+    {
+      label: "バンティングとマクラウド（すい臓とインスリン）",
+      href: "/learn/nobel/insulin",
+    },
   ],
   sources: [
     {

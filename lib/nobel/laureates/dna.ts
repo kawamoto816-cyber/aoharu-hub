@@ -145,6 +145,7 @@ export const DNA: NobelLaureate = {
     },
     { label: "山中伸弥（細胞の初期化）", href: "/learn/nobel/yamanaka" },
     { label: "レントゲン（X線を見つけた人）", href: "/learn/nobel/rontgen" },
+    { label: "モーガン（遺伝子は染色体の上に）", href: "/learn/nobel/morgan" },
   ],
   sources: [
     {
