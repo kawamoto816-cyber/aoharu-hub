@@ -48,6 +48,21 @@ export const HONNOJI: KyotoSpot = {
       title: "変のときの本能寺は別の場所",
       body: "1582年の本能寺の変のとき、本能寺は、北は六角・南は蛸薬師・東は西洞院・西は油小路に囲まれた場所にあり、堀をめぐらせた城のような寺でした。いまの寺町御池の本能寺は、そのあと豊臣秀吉の命で移った場所です。",
       kata: ["ricchi"],
+      image: {
+        src: "/media/kyoto/honnoji-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "ビルにかこまれた境内に立つ、大きな瓦屋根の本堂",
+        caption: "いまの本能寺（寺町御池）の本堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "そらみみ",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Hondo_of_Honnoji_Temple.JPG",
+        },
+      },
     },
     {
       title: "地面の下に残る火事の跡",
@@ -85,6 +100,39 @@ export const HONNOJI: KyotoSpot = {
     {
       id: "chishakuin",
       text: "本能寺は秀吉の命で場所を移り、智積院は秀吉の子の寺の跡に開かれました。秀吉が京都の寺を動かした例を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "寺の名前が書かれた所で「能」の字を見よう。どうなっている？",
+      choices: [
+        "ふつうとちがう形で書かれている",
+        "赤い字で書かれている",
+        "ひらがなで書かれている",
+        "字がぬけている",
+      ],
+      answer: 0,
+      reveal:
+        "ふつうとちがう形（異体字）。「火事をきらって変えた」という俗説は、成り立たなくなりました。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "いまの本能寺は、本能寺の変のときと同じ場所？",
+      choices: ["同じ場所", "ちがう場所"],
+      answer: 1,
+      reveal:
+        "ちがう場所。変のときの本能寺は、西洞院や油小路に囲まれた所にありました。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "本能寺をいまの場所に移すよう命じたのはだれ？",
+      choices: ["織田信長", "明智光秀", "豊臣秀吉", "徳川家康"],
+      answer: 2,
+      reveal: "豊臣秀吉。変のあと、寺町御池のいまの場所に移りました。",
     },
   ],
   quiz: [

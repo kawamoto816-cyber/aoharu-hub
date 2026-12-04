@@ -48,6 +48,21 @@ export const SHINNYODO: KyotoSpot = {
       title: "三重塔と紅葉",
       body: "石畳の参道の両側にカエデが並び、その奥に三重塔が見えます。境内には本堂・三重塔・大師堂・鐘楼堂が建ち、秋は紅葉の名所として知られます。",
       kata: ["tatemono", "niwa"],
+      image: {
+        src: "/media/kyoto/shinnyodo-p1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "青もみじのあいだから見上げた三重塔の屋根",
+        caption: "三重塔",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Hikomi Moneru",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E7%9C%9F%E6%AD%A3%E6%A5%B5%E6%A5%BD%E5%AF%BA_(%E7%9C%9F%E5%A6%82%E5%A0%82)%E4%B8%89%E9%87%8D%E5%A1%94_Shinsh%C5%8Dgokuraku-ji_(Shinnyo-d%C5%8D)_-_panoramio.jpg",
+        },
+      },
     },
     {
       title: "春の大涅槃図",
@@ -80,6 +95,37 @@ export const SHINNYODO: KyotoSpot = {
     {
       id: "enryakuji",
       text: "真如堂の本尊は、比叡山の常行堂から来た阿弥陀如来。本山の延暦寺とのつながりを確かめましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "石畳の参道を歩こう。両側にならぶ木は？",
+      choices: ["カエデ", "松", "竹", "杉"],
+      answer: 0,
+      reveal: "カエデ。そのおくに三重塔が見えます。秋は紅葉の名所です。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。本尊の阿弥陀如来は何とよばれている？",
+      choices: [
+        "うなずきの弥陀",
+        "みかえり阿弥陀",
+        "山越阿弥陀",
+        "ほほえみ阿弥陀",
+      ],
+      answer: 0,
+      reveal: "うなずきの弥陀。慈覚大師円仁の作と伝えられる秘仏です。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "本尊を年に1度、特別に拝観できるのは何月何日？",
+      choices: ["3月1日", "8月16日", "11月15日", "12月31日"],
+      answer: 2,
+      reveal: "11月15日。十夜の大法要の最後の日です。",
     },
   ],
   quiz: [

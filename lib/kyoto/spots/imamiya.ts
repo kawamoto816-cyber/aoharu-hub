@@ -51,6 +51,21 @@ export const IMAMIYA: KyotoSpot = {
       title: "西陣とともに",
       body: "江戸時代、西陣出身の桂昌院（徳川家光の側室で、綱吉の母）が、荒れていた社殿を1694年に造営し、今宮神社の再興に力をつくしました。今宮祭では、西陣の町内から鉾が出ます。",
       kata: ["kurashi", "tatemono"],
+      image: {
+        src: "/media/kyoto/imamiya-p2.jpg",
+        width: 1280,
+        height: 851,
+        alt: "朱色の2階建ての楼門。前に狛犬と松の木",
+        caption: "楼門",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Imamiya-jinja_(Kyoto),_roumon.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -82,6 +97,34 @@ export const IMAMIYA: KyotoSpot = {
     {
       id: "daitokuji",
       text: "今宮神社への参道は、大徳寺の境内を通って南北にのびています。大正時代に新しく作られた参道です。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "read",
+      task: "案内を読もう。1694年に社殿を造営した、徳川綱吉の母はだれ？",
+      choices: ["北政所", "桂昌院", "春日局", "淀殿"],
+      answer: 1,
+      reveal: "桂昌院。西陣の出身で、今宮神社の再興に力をつくしました。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "今宮神社のはじまりは、何がはやったときの御霊会？",
+      choices: ["疫病", "ききん", "大火", "地震"],
+      answer: 0,
+      reveal:
+        "疫病。994年、疫神をまつって御霊会を行ったのがはじまりとされます。",
+    },
+    {
+      id: "m3",
+      kind: "find",
+      task: "やすらい祭の案内をさがそう。疫神を集めるために使うものは？",
+      choices: ["花傘", "大きなうちわ", "たいまつ", "鈴"],
+      answer: 0,
+      reveal:
+        "桜や椿でかざった花傘。中に入ると1年の厄をのがれられると伝わります。",
     },
   ],
   quiz: [
