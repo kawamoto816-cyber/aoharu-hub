@@ -138,6 +138,7 @@ export const AKASAKI: NobelLaureate = {
       label: "江崎玲於奈（半導体の研究で物理学賞）",
       href: "/learn/nobel/esaki",
     },
+    { label: "中村修二（いっしょに受賞）", href: "/learn/nobel/nakamura" },
   ],
   sources: [
     {

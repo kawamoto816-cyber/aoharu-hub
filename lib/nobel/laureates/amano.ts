@@ -111,6 +111,7 @@ export const AMANO: NobelLaureate = {
     { label: "中学理科（電流・光とエネルギー）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・半導体と光）", href: "/learn/ko-rika" },
     { label: "赤崎勇（先生。いっしょに受賞）", href: "/learn/nobel/akasaki" },
+    { label: "中村修二（いっしょに受賞）", href: "/learn/nobel/nakamura" },
   ],
   sources: [
     {
