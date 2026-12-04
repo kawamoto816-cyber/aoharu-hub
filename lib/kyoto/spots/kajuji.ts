@@ -36,6 +36,53 @@ export const KAJUJI: KyotoSpot = {
     label: "勧修寺の紹介（るるぶ&more.）",
     url: "https://rurubu.jp/andmore/spot/80027361/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/kajuji-t1.jpg",
+      width: 1280,
+      height: 852,
+      alt: "広い庭のおくに立つ、瓦屋根の横に長い建物",
+      caption: "境内の建物",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:101229_Kaju-ji_Kyoto_Japan03s3.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kajuji-t2.jpg",
+      width: 1280,
+      height: 852,
+      alt: "そり返った屋根の門と、白いかべの建物",
+      caption: "境内の門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:101229_Kaju-ji_Kyoto_Japan13s3.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/kajuji-t3.jpg",
+      width: 1280,
+      height: 852,
+      alt: "竹林を背にした、かやぶき屋根の建物",
+      caption: "かやぶき屋根の建物",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:101229_Kaju-ji_Kyoto_Japan07s3.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "氷で占った池",
@@ -78,6 +125,44 @@ export const KAJUJI: KyotoSpot = {
     {
       id: "bishamondo",
       text: "毘沙門堂と勧修寺は、どちらも山科の門跡寺院。庭と建物のちがいを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "前庭で「勧修寺型」の灯籠を見つけよう。どんな形？",
+      choices: [
+        "背が低く、笠が大きい",
+        "背が高く、細い",
+        "丸い玉の形",
+        "屋根が2つある",
+      ],
+      answer: 0,
+      reveal:
+        "背が低く、大きな笠をのせた形。水戸光圀が寄進したものだといいます。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。平安時代、氷室池の氷の厚さで占ったものは？",
+      choices: [
+        "その年の作物のでき具合",
+        "戦いの勝ち負け",
+        "天皇の寿命",
+        "雨の量",
+      ],
+      answer: 0,
+      reveal: "その年の作物のでき具合。いまはスイレンや花菖蒲がさきます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "明治時代、宸殿は何に使われていた？",
+      choices: ["小学校の校舎", "病院", "役場", "倉庫"],
+      answer: 0,
+      reveal:
+        "勧修小学校の校舎。寺の建物が、地域の学びの場にもなっていました。",
     },
   ],
   quiz: [
