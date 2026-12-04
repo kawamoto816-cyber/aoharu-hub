@@ -41,10 +41,18 @@ export function isResendConfigured(): boolean {
 // ------------------------------------------------------------------
 // Drive
 // ------------------------------------------------------------------
+// Google Drive は、ときどき一時的な 500 / 503 / 429 を返す（2026-12-04 09:30 の送信ジョブが export の 500 で止まった）。
+// そのときは少し待って、最大3回まで読み直す。
 async function driveFetch(url: string): Promise<Response> {
   const token = await getGoogleAccessToken();
   if (!token) throw new Error("GA4_SERVICE_ACCOUNT_JSON が未設定です (Drive を読めません)");
-  return fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  const waits = [1500, 4000];
+  for (let i = 0; ; i++) {
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    const retryable = res.status === 429 || res.status >= 500;
+    if (!retryable || i >= waits.length) return res;
+    await new Promise((r) => setTimeout(r, waits[i]));
+  }
 }
 
 export async function findApprovalDocs(date: string): Promise<{ id: string; name: string }[]> {
