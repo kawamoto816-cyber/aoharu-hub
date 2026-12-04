@@ -110,6 +110,7 @@ export const MASKAWA: NobelLaureate = {
   related: [
     { label: "中学理科（原子のつくり）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子と素粒子）", href: "/learn/ko-rika" },
+    { label: "小林誠（共同研究の相手）", href: "/learn/nobel/kobayashi" },
     { label: "南部陽一郎（同じ年の物理学賞）", href: "/learn/nobel/nambu" },
   ],
   sources: [
