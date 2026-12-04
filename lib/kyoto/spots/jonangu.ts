@@ -39,6 +39,53 @@ export const JONANGU: KyotoSpot = {
     label: "城南宮 公式サイト（参拝の案内はこちら）",
     url: "https://www.jonangu.com/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/jonangu-t1.jpg",
+      width: 1280,
+      height: 853,
+      alt: "朱色の鳥居と、「城南宮」ときざまれた大きな石の柱",
+      caption: "鳥居と社号標",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "foooomio",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:J%C5%8Dnan_Torii,_J%C5%8Dnan-g%C5%AB,_Fushimi,_Kyoto_-_Apr_27,_2014.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/jonangu-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "道をまたぐ石の鳥居",
+      caption: "石の鳥居",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Wikiwikiyarou",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Jonangu_shrine_Torii.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/jonangu-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "木々にかこまれた、屋根のある小さな建物",
+      caption: "境内の一角",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY 2.5",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Jonangu_Kyoto27n4272.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "方角の災いをよける",
@@ -54,6 +101,21 @@ export const JONANGU: KyotoSpot = {
       title: "源氏物語の草木の庭",
       body: "本殿を囲む神苑は「源氏物語花の庭」とよばれ、『源氏物語』にゆかりのある草木80種あまりが植えられています。春の山・平安の庭・室町の庭・桃山の庭・城南離宮の庭の5つに分かれ、時代ごとの庭の形を歩いて見くらべられます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/jonangu-p2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "草花と松の木のあいだをぬける、庭の小道",
+        caption: "神苑の小道",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Jonangu_Kyoto47n4272.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -89,6 +151,32 @@ export const JONANGU: KyotoSpot = {
     {
       id: "toji",
       text: "東寺は平安京の南の入口に建てられた寺。城南宮は平安城の南にしずまる宮。都の南の守りを地図で確かめましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "神苑を歩こう。庭はいくつに分かれている？",
+      choices: ["3つ", "4つ", "5つ", "7つ"],
+      answer: 2,
+      reveal: "5つ。春の山・平安の庭・室町の庭・桃山の庭・城南離宮の庭です。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "城南宮の神紋を見つけよう。あらわしている3つは？",
+      choices: ["太陽・月・星", "松・竹・梅", "天・地・人", "山・川・海"],
+      answer: 0,
+      reveal: "太陽・月・星。「三光」とよばれる神紋です。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "4月29日の「曲水の宴」で、和歌を詠む歌人は何人？",
+      choices: ["3人", "5人", "7人", "12人"],
+      answer: 2,
+      reveal: "7人。平安装束で、流れてくる盃の酒をいただきながら詠みます。",
     },
   ],
   quiz: [

@@ -47,6 +47,21 @@ export const IWASHIMIZU: KyotoSpot = {
       title: "前後に2つ並ぶ本殿",
       body: "本殿は、内殿と外殿を前後にならべてつないだ「八幡造」です。文化庁は、同じ形の本殿の中で現存最古で最大のものと説明しています。1634年に江戸幕府が建て替え、2016年に楼門などとともに国宝になりました。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/iwashimizu-p1.jpg",
+        width: 1280,
+        height: 857,
+        alt: "石段の上に立つ、朱色の柱と金のかざりの社殿。石の灯籠がならぶ",
+        caption: "朱色の楼門と社殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Iwashimizu_hachimangu02s3200.jpg",
+        },
+      },
     },
     {
       title: "3柱の神",
@@ -66,6 +81,21 @@ export const IWASHIMIZU: KyotoSpot = {
     {
       title: "エジソンと男山の竹",
       body: "エジソンが白熱電球の光る部分に、男山のあたりでとれた真竹を使ったという話が伝わり、境内の近くには記念碑があります。",
+      image: {
+        src: "/media/kyoto/iwashimizu-s2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "まっすぐな竹がびっしりと立つ竹林",
+        caption: "男山の竹林",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "掬茶",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Bamboo_forest_in_Otokoyama.jpg",
+        },
+      },
     },
   ],
   values: [
@@ -83,6 +113,33 @@ export const IWASHIMIZU: KyotoSpot = {
     {
       id: "shimogamo",
       text: "下鴨神社は2つの川の合流点、石清水八幡宮は3つの川の合流点。川が出会う場所にまつられた神社を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "男山から見下ろそう。ふもとで合流する川はいくつ？",
+      choices: ["2つ", "3つ", "4つ", "5つ"],
+      answer: 1,
+      reveal: "3つ。桂川・宇治川・木津川が合流します。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。本殿が国宝になったのは何年？",
+      choices: ["1634年", "1868年", "1994年", "2016年"],
+      answer: 3,
+      reveal:
+        "2016年。内殿と外殿を前後にならべた「八幡造」で、1634年に建て替えられました。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "八幡神を宇佐から男山にむかえた僧はだれ？",
+      choices: ["行基", "行教", "空海", "最澄"],
+      answer: 1,
+      reveal: "行教。朝廷が山の上に社を建て、860年に完成しました。",
     },
   ],
   quiz: [

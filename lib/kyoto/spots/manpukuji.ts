@@ -38,11 +38,73 @@ export const MANPUKUJI: KyotoSpot = {
     label: "萬福寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.obakusan.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/manpukuji-t1.jpg",
+      width: 1280,
+      height: 964,
+      alt: "松の木のあいだに立つ、2階建ての大きな門。石だたみの道がまっすぐのびる",
+      caption: "三門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "ONO Masanobu",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Manpuku-ji_Sanmon_2025.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/manpukuji-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "白いかべに、上が丸いアーチ形の入口がある門",
+      caption: "白いかべの丸い門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:260117_Manpuku-ji_Uji_Kyoto_pref_Japan41s3.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/manpukuji-t3.jpg",
+      width: 1280,
+      height: 853,
+      alt: "石段の上に立つ、白いかべの門",
+      caption: "石段の上の門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:260117_Manpuku-ji_Uji_Kyoto_pref_Japan57s3.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "中国の寺をそのまま写す",
       body: "萬福寺は、中国の明の様式を今に伝える寺で、建物は左右対称に並びます。隠元が中国で住職をしていた同じ名前の萬福寺の姿を写したとされます。法堂の手すりの卍くずしの模様や、アーチ形の天井を探してみましょう。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/manpukuji-p0.jpg",
+        width: 1280,
+        height: 948,
+        alt: "卍をくずした模様の手すりのむこうに、そり返った屋根のお堂が見える",
+        caption: "法堂の卍くずしの手すりと大雄宝殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "NEXT-EXIT",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Daiyuhoden_and_railing_of_Hatto,_Manpukuji,_Japan.jpg",
+        },
+      },
     },
     {
       title: "チーク材の本堂",
@@ -67,6 +129,21 @@ export const MANPUKUJI: KyotoSpot = {
     {
       title: "布袋さま",
       body: "天王殿（国宝）には布袋の坐像がまつられ、中国では弥勒菩薩の化身と伝えられています。萬福寺では、2月と8月をのぞく毎月「ほていまつり」が開かれます。",
+      image: {
+        src: "/media/kyoto/manpukuji-s2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "石段の上に立つ、横に広い屋根のお堂",
+        caption: "天王殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Yanajin33",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%C3%94baku-san_Manpuku-ji_Buddhist_Temple_-_Ten%27n%C3%B4-den.jpg",
+        },
+      },
     },
   ],
   values: [
@@ -84,6 +161,33 @@ export const MANPUKUJI: KyotoSpot = {
     {
       id: "byodoin",
       text: "同じ宇治にある平等院は平安時代、萬福寺は江戸時代。宇治で、時代のちがう2つの寺を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "法堂の手すりを見よう。何の形をくずした模様？",
+      choices: ["卍", "菊", "波", "雲"],
+      answer: 0,
+      reveal: "卍。「卍くずし」の模様で、中国の明の様式を伝えています。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "斎堂の前で、魚の形をした木の道具を見つけよう。名前は？",
+      choices: ["開梆", "木魚", "雲版", "梵鐘"],
+      answer: 0,
+      reveal:
+        "開梆。たたいて儀式や食事の時刻を知らせます。木魚の原型ともいわれます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。大雄宝殿に使われている、東南アジア原産の木は？",
+      choices: ["ひのき", "けやき", "チーク", "杉"],
+      answer: 2,
+      reveal: "チーク材。日本ではほかにないといわれる建物で、国宝です。",
     },
   ],
   quiz: [
