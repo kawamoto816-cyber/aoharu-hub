@@ -34,16 +34,92 @@ export const BYODOIN: KyotoSpot = {
     label: "平等院 公式サイト（拝観の案内はこちら）",
     url: "https://www.byodoin.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/byodoin-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "朱色の柱の門と、そこへ続く石だたみ",
+      caption: "入口の門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Vitalie Ciubotaru",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Byodo-In-01.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/byodoin-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "池に映る鳳凰堂",
+      caption: "鳳凰堂と阿字池",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Yamaguchi 1951",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:%E5%B9%B3%E7%AD%89%E9%99%A2%E9%B3%B3%E5%87%B0%E5%A0%82.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/byodoin-t3.jpg",
+      width: 1280,
+      height: 732,
+      alt: "松の木ごしに、ななめから見た鳳凰堂",
+      caption: "ななめから見た鳳凰堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Martin Falbisoner",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Phoenix_Hall,_Byodo-in,_November_2016_-02.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "池の向こうの極楽",
       body: "鳳凰堂は池（阿字池）の中の島に東を向いて建ち、池の向こうに西方の極楽浄土を表しています。寺は、藤原氏の摂関政治の時代の建物としてただ1つ残るものと説明しています。",
       kata: ["ricchi", "niwa"],
+      image: {
+        src: "/media/kyoto/byodoin-p0.jpg",
+        width: 1280,
+        height: 669,
+        alt: "池の中の島に建つ鳳凰堂を正面から見たところ。左右に翼のような廊下がのびる",
+        caption: "池ごしの鳳凰堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Martin Falbisoner",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Phoenix_Hall,_Byodo-in,_November_2016_-01.jpg",
+        },
+      },
     },
     {
       title: "なぜ「鳳凰堂」か",
       body: "正面から見ると鳥が翼を広げたように見えること、屋根に1対の鳳凰がのっていることから、江戸時代のはじめから鳳凰堂とよばれるようになりました。いまの鳳凰は1968年につけかえた2代目です。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/byodoin-p1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "屋根のはしに立つ金色の鳳凰の像",
+        caption: "屋根の上の鳳凰",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Dr.InSide",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:By%C5%8Dd%C5%8D-in_Phoenix-Statue_09.2014.jpg",
+        },
+      },
     },
     {
       title: "中の阿弥陀と52体の菩薩",
@@ -76,6 +152,32 @@ export const BYODOIN: KyotoSpot = {
     {
       id: "kinkakuji",
       text: "どちらも池の上に建物を見せる寺です。平安時代の阿弥陀堂と、室町時代の舎利殿を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "鳳凰堂の屋根の上を見よう。鳳凰はいくつ？",
+      choices: ["1つ", "2つ", "3つ", "4つ"],
+      answer: 1,
+      reveal: "2つ（1対）。これが「鳳凰堂」の名前の由来のひとつです。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "池をはさんで鳳凰堂を正面から見よう。鳳凰堂は、どの方角を向いている？",
+      choices: ["東", "西", "南", "北"],
+      answer: 0,
+      reveal: "東を向いています。池の向こうに西方の極楽浄土を表しています。",
+    },
+    {
+      id: "m3",
+      kind: "find",
+      task: "10円玉を出して、目の前の建物と見くらべよう。10円玉にえがかれているのは？",
+      choices: ["鳳凰堂", "観音堂", "表門", "鐘楼"],
+      answer: 0,
+      reveal: "鳳凰堂です。10円硬貨の発行は1951年にはじまりました。",
     },
   ],
   quiz: [

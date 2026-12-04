@@ -38,6 +38,67 @@ export const DAIGOJI: KyotoSpot = {
     label: "醍醐寺 公式サイト（拝観の案内はこちら）",
     url: "https://www.daigoji.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/daigoji-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "木々の間の参道の先に立つ仁王門",
+      caption: "仁王門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Shigeru-a24",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Daigoji_Nioumon.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/daigoji-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "大きな屋根の金堂を正面から見たところ",
+      caption: "金堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Suicasmo",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Golden_Hall,_Daigoji_20161116-2.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/daigoji-t3.jpg",
+      width: 1280,
+      height: 956,
+      alt: "木々の間から見える五重塔の上の部分",
+      caption: "木々ごしの五重塔",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Zairon",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Kyoto_Daigo-ji_Pagode_08.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/daigoji-t4.jpg",
+      width: 1280,
+      height: 960,
+      alt: "池のほとりの朱色の小さなお堂と、朱色の橋",
+      caption: "弁天堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Motokoka",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Bentendo_Hall,_Daigo-ji.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "山の上の湧き水",
@@ -48,6 +109,21 @@ export const DAIGOJI: KyotoSpot = {
       title: "京都府でいちばん古い木造建築",
       body: "五重塔は、醍醐天皇の冥福を祈るために朱雀天皇が建てはじめ、村上天皇の951年に完成しました。応仁・文明の乱で下醍醐の建物が焼けたときも残りました。寺は京都府でもっとも古い木造の建物と説明しています。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/daigoji-p1.jpg",
+        width: 1280,
+        height: 979,
+        alt: "五重塔を下から見上げたところ。軒の下の組物が見える",
+        caption: "五重塔",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Zairon",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kyoto_Daigo-ji_Pagode_10.jpg",
+        },
+      },
     },
     {
       title: "宝物館の作品",
@@ -84,6 +160,32 @@ export const DAIGOJI: KyotoSpot = {
     {
       id: "kiyomizudera",
       text: "火事のたびに建て直してきた清水寺と、戦乱をくぐりぬけて平安時代の塔が残った醍醐寺。建物の残り方を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "read",
+      task: "五重塔の案内板をさがそう。塔ができたのは何年？",
+      choices: ["794年", "951年", "1192年", "1598年"],
+      answer: 1,
+      reveal: "951年。京都府でいちばん古い木造建築です。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内で「醍醐の花見」をさがそう。1598年に花見を開いたのは？",
+      choices: ["豊臣秀吉", "織田信長", "徳川家康", "足利義満"],
+      answer: 0,
+      reveal: "豊臣秀吉です。桜の馬場に700本の桜が植えられたと伝わります。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "寺のはじまりになった、山の上の湧き水の名前を案内でさがそう。",
+      choices: ["醍醐水", "音羽の水", "亀の井", "御香水"],
+      answer: 0,
+      reveal: "醍醐水です。上醍醐の山上にわいています。",
     },
   ],
   quiz: [

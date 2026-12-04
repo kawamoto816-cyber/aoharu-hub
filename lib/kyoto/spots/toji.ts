@@ -39,16 +39,107 @@ export const TOJI: KyotoSpot = {
     label: "東寺 公式サイト（拝観の案内はこちら）",
     url: "https://toji.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/toji-t1.jpg",
+      width: 1280,
+      height: 912,
+      alt: "大きな瓦屋根の南大門を正面から見たところ",
+      caption: "南大門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Kakidai",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Toji-Nandaimon_2015.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/toji-t2.jpg",
+      width: 1280,
+      height: 851,
+      alt: "2重の屋根をもつ大きな金堂",
+      caption: "金堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Saigen Jiro",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Toji,_kondou-2.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/toji-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石と木々に囲まれた池",
+      caption: "瓢箪池",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Yanajin33",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:T%C3%B4-ji_Buddhist_Temple_-_Hy%C3%B4tan-ike_Pond.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/toji-t4.jpg",
+      width: 1280,
+      height: 853,
+      alt: "桜の花ごしに見える五重塔",
+      caption: "桜と五重塔",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Oren Rozen",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Japan_080416_Toji_03.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "日本一高い木造の塔",
       body: "五重塔は高さ約55メートルで、木造の建物として日本一の高さです。雷で4回焼け、いまの塔は寛永21年（1644年）に建てられた5代目です。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/toji-p0.jpg",
+        width: 1280,
+        height: 852,
+        alt: "夜空を背にした五重塔と、手前のしだれ桜",
+        caption: "五重塔としだれ桜",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Nakai_Chan",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kyoto-Toji_Temple-xl.jpg",
+        },
+      },
     },
     {
       title: "講堂の立体曼荼羅",
       body: "講堂には、空海が置いた仏像の群れ（立体曼荼羅）がならびます。839年に開眼しました。中央の大日如来のまわりに、如来・菩薩・明王・天がならび、4つのグループを1か所で見くらべられます。",
       kata: ["butsuzo", "sakuhin"],
+      image: {
+        src: "/media/kyoto/toji-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "朱色の柱と白い壁の講堂をななめから見たところ",
+        caption: "講堂（中に立体曼荼羅がある）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Daderot",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Lecture_Hall_-_Toji_-_Kyoto,_Japan_-_DSC07057.jpg",
+        },
+      },
     },
     {
       title: "平安京の入り口",
@@ -85,6 +176,32 @@ export const TOJI: KyotoSpot = {
     {
       id: "daigoji",
       text: "同じ真言宗の醍醐寺の五重塔（951年、京都府最古の木造建築）と比べましょう。古さと高さのちがいです。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "read",
+      task: "五重塔を見上げて、高さを予想しよう。およそ何メートル？",
+      choices: ["約24メートル", "約36メートル", "約55メートル", "約80メートル"],
+      answer: 2,
+      reveal: "約55メートル。木造の建物として日本一の高さです。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。いまの五重塔は何代目？",
+      choices: ["2代目", "3代目", "5代目", "8代目"],
+      answer: 2,
+      reveal: "5代目。雷で4回焼け、いまの塔は1644年に建てられました。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "境内の案内で、東寺をまかされた僧の名前をさがそう。",
+      choices: ["空海", "最澄", "法然", "栄西"],
+      answer: 0,
+      reveal: "空海（弘法大師）です。",
     },
   ],
   quiz: [
