@@ -63,6 +63,21 @@ export const SEIRYOJI: KyotoSpot = {
     {
       title: "桂昌院の復興",
       body: "応仁の乱や嵯峨の大火で建物を失いましたが、徳川綱吉の母・桂昌院の願いで復興しました。いまの本堂は1701年の再建です。",
+      image: {
+        src: "/media/kyoto/seiryoji-s1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "青空の下、松の木と瓦屋根のお堂がならぶ境内",
+        caption: "境内のお堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Mti",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Seiry%C5%8Dji_No,1.JPG",
+        },
+      },
     },
   ],
   values: [
@@ -84,6 +99,37 @@ export const SEIRYOJI: KyotoSpot = {
     {
       id: "yoshiminedera",
       text: "善峯寺も清凉寺も、桂昌院が復興に力をつくした寺。将軍の母が支えた寺を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "read",
+      task: "案内を読もう。本尊の釈迦如来像が「三国伝来」とよばれる、3つの国は？",
+      choices: [
+        "インド・中国・日本",
+        "中国・朝鮮・日本",
+        "インド・タイ・日本",
+        "ペルシャ・中国・日本",
+      ],
+      answer: 0,
+      reveal: "インド・中国・日本。奝然が宋で写させて持ち帰りました。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "1953年、釈迦如来像の中から見つかったものは？",
+      choices: ["絹でつくった五臓六腑", "金の小判", "古い刀", "木の実"],
+      answer: 0,
+      reveal: "絹でつくった五臓六腑。経典や版画なども納められていました。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "いまの本堂が再建されたのは何年？",
+      choices: ["896年", "1467年", "1701年", "1953年"],
+      answer: 2,
+      reveal: "1701年。徳川綱吉の母・桂昌院の願いで復興しました。",
     },
   ],
   quiz: [

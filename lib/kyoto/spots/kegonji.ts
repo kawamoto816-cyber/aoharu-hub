@@ -49,6 +49,21 @@ export const KEGONJI: KyotoSpot = {
       title: "鈴虫説法",
       body: "客殿では、鈴虫の声を聞きながら約30分の説法が行われます。寺の歴史や禅の考え方、仏教のたとえ話が日本語で語られ、お茶と茶菓子が出されます。",
       kata: ["kurashi"],
+      image: {
+        src: "/media/kyoto/kegonji-p1.jpg",
+        width: 1280,
+        height: 961,
+        alt: "生け垣のむこうに広がる、京都の町と遠くの山",
+        caption: "寺から見た京都の町",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Hyppolyte de Saint-Rambert",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Kegonji_(Nishikyo_Kyoto)_hdsr_Temple_S5_143.jpg",
+        },
+      },
     },
     {
       title: "わらじの幸福地蔵",
@@ -85,6 +100,33 @@ export const KEGONJI: KyotoSpot = {
     {
       id: "matsunoo",
       text: "松尾大社も華厳寺も西京区。神社と寺、それぞれの「神の使い」と「鈴虫」の話を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "山門のわきの幸福地蔵の足もとを見よう。何をはいている？",
+      choices: ["わらじ", "げた", "くつ", "何もはいていない"],
+      answer: 0,
+      reveal: "わらじ。願いをかなえに、家まで歩いて来てくれるといわれます。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "客殿で耳をすまそう。一年中鳴いている虫は？",
+      choices: ["鈴虫", "こおろぎ", "せみ", "まつむし"],
+      answer: 0,
+      reveal:
+        "鈴虫。温度・湿度・えさを28年かけて研究し、一年中鳴くように工夫しました。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "幸福地蔵に祈るとき、伝えるとよいとされることは？",
+      choices: ["自分の住所", "生まれた年", "好きな食べもの", "家族の人数"],
+      answer: 0,
+      reveal: "自分の住所。地蔵が家まで来て願いをかなえてくれるといわれます。",
     },
   ],
   quiz: [
