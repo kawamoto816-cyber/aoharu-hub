@@ -3656,6 +3656,171 @@ function YoshinoUse() {
   );
 }
 
+function ManabeCo2() {
+  return (
+    <svg viewBox="0 0 360 110" role="img" className="block h-auto w-full">
+      <title>
+        大気の中の二酸化炭素がふえると、地球の表面の気温が上がる、という図
+      </title>
+      <Box
+        x={8}
+        y={24}
+        w={150}
+        h={56}
+        fill="#CFE3F7"
+        lines={["大気の中の", "二酸化炭素がふえる"]}
+        fs={12}
+      />
+      <Arrow x1={164} y1={52} x2={196} y2={52} />
+      <Box
+        x={202}
+        y={24}
+        w={150}
+        h={56}
+        fill="#F3D6D0"
+        lines={["地球の表面の", "気温が上がる"]}
+        bold
+        fs={12}
+      />
+      <text x="180" y="102" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        真鍋が、物理のモデルで示したこと
+      </text>
+    </svg>
+  );
+}
+
+function ManabeColumn() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        太陽から入るエネルギーと地球から出ていくエネルギーのつりあいと、空気が上下に動いて熱を運ぶこと。この2つのかかわりを、真鍋ははじめて調べた、という図
+      </title>
+      <rect
+        x="0"
+        y="130"
+        width="360"
+        height="20"
+        fill="#CDEBD6"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        地球の表面
+      </text>
+      <polygon
+        points="52,14 58,30 74,36 58,42 52,58 46,42 30,36 46,30"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1"
+      />
+      <Arrow x1={70} y1={54} x2={104} y2={124} />
+      <text x="44" y="108" textAnchor="middle" fontSize="10.5" {...T}>
+        入るエネルギー
+      </text>
+      <Arrow x1={300} y1={124} x2={300} y2={24} />
+      <text x="300" y="16" textAnchor="middle" fontSize="10.5" {...T}>
+        出ていくエネルギー
+      </text>
+      <Arrow x1={170} y1={124} x2={170} y2={56} />
+      <Arrow x1={206} y1={56} x2={206} y2={124} />
+      <text
+        x="188"
+        y="44"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        空気の上下の動き
+      </text>
+      <text x="180" y="166" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        エネルギーのつりあい × 空気の動き
+      </text>
+    </svg>
+  );
+}
+
+function ManabeShare() {
+  return (
+    <svg viewBox="0 0 360 130" role="img" className="block h-auto w-full">
+      <title>
+        2021年のノーベル物理学賞は、半分を真鍋とハッセルマンが分け（4分の1ずつ）、のこり半分をパリージが受けた、という図
+      </title>
+      <Box
+        x={8}
+        y={10}
+        w={108}
+        h={50}
+        fill={YEL}
+        lines={["真鍋淑郎", "気候のモデル"]}
+        fs={11}
+      />
+      <Box
+        x={126}
+        y={10}
+        w={108}
+        h={50}
+        lines={["ハッセルマン", "天気と気候をつなぐ"]}
+        fs={10.5}
+      />
+      <Box
+        x={244}
+        y={10}
+        w={108}
+        h={50}
+        lines={["パリージ", "乱れた物質の規則"]}
+        fs={10.5}
+      />
+      <rect
+        x="8"
+        y="76"
+        width="86"
+        height="26"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="94"
+        y="76"
+        width="86"
+        height="26"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="180"
+        y="76"
+        width="172"
+        height="26"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="51"
+        y="94"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        4分の1
+      </text>
+      <text x="137" y="94" textAnchor="middle" fontSize="12" {...T}>
+        4分の1
+      </text>
+      <text x="266" y="94" textAnchor="middle" fontSize="12" {...T}>
+        2分の1
+      </text>
+      <text x="180" y="122" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        2021年 ノーベル物理学賞の分け方
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -3716,6 +3881,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yoshino-relay": YoshinoRelay,
   "yoshino-cell": YoshinoCell,
   "yoshino-use": YoshinoUse,
+  "manabe-co2": ManabeCo2,
+  "manabe-column": ManabeColumn,
+  "manabe-share": ManabeShare,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {

@@ -84,7 +84,10 @@ export type NobelFigKey =
   | "honjo-timeline"
   | "yoshino-relay"
   | "yoshino-cell"
-  | "yoshino-use";
+  | "yoshino-use"
+  | "manabe-co2"
+  | "manabe-column"
+  | "manabe-share";
 
 export interface NobelLaureate {
   id: string;

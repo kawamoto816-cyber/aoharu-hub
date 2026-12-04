@@ -6,6 +6,7 @@ import { HONJO } from "./laureates/honjo";
 import { KAJITA } from "./laureates/kajita";
 import { KOBAYASHI } from "./laureates/kobayashi";
 import { KOSHIBA } from "./laureates/koshiba";
+import { MANABE } from "./laureates/manabe";
 import { MASKAWA } from "./laureates/maskawa";
 import { NAKAMURA } from "./laureates/nakamura";
 import { NAMBU } from "./laureates/nambu";
@@ -51,6 +52,7 @@ export const NOBEL: NobelLaureate[] = [
   OHSUMI,
   HONJO,
   YOSHINO,
+  MANABE,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;
