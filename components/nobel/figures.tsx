@@ -2463,6 +2463,161 @@ function YamanakaUse() {
   );
 }
 
+function CouplingMeet() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        ふだんは反応しにくい2つの炭素原子が、パラジウム原子の上で出会い、近づくことでつながる、という図
+      </title>
+      <text
+        x="62"
+        y="16"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        はなれたまま
+      </text>
+      <Ball x={34} y={52} r={15} c={GRAY} t="C" />
+      <Ball x={92} y={52} r={15} c={GRAY} t="C" />
+      <text x="62" y="92" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        反応しにくい
+      </text>
+      <Arrow x1={124} y1={52} x2={150} y2={52} />
+      <text
+        x="208"
+        y="16"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        パラジウムの上で出会う
+      </text>
+      <Ball x={208} y={74} r={22} c={YEL} t="Pd" />
+      <Ball x={186} y={44} r={14} c={GRAY} t="C" />
+      <Ball x={230} y={44} r={14} c={GRAY} t="C" />
+      <Arrow x1={262} y1={52} x2={288} y2={52} />
+      <line x1="308" y1="52" x2="338" y2="52" stroke={INK} strokeWidth="4" />
+      <Ball x={306} y={52} r={14} c={GRAY} t="C" />
+      <Ball x={340} y={52} r={14} c={GRAY} t="C" />
+      <text
+        x="323"
+        y="92"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        つながる
+      </text>
+      <text x="180" y="136" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        パラジウム（Pd）は反応を助けるが、できあがったものには入らない
+      </text>
+    </svg>
+  );
+}
+
+function CouplingThree() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        ヘックが1960年代の末にパラジウムの研究を始め、根岸が1977年に亜鉛を、鈴木が1979年にホウ素を使いはじめた。3人が3分の1ずつ受賞した、という図
+      </title>
+      <Box
+        x={8}
+        y={12}
+        w={108}
+        h={70}
+        lines={["ヘック", "1960年代の末", "パラジウムの", "研究を始める"]}
+        fs={11}
+      />
+      <Box
+        x={126}
+        y={12}
+        w={108}
+        h={70}
+        lines={["根岸英一", "1977年", "亜鉛を使う"]}
+        fs={11.5}
+      />
+      <Box
+        x={244}
+        y={12}
+        w={108}
+        h={70}
+        lines={["鈴木章", "1979年", "ホウ素を使う"]}
+        fs={11.5}
+      />
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <rect
+            x={8 + i * 114.7}
+            y={100}
+            width={114.7}
+            height={26}
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={65 + i * 114.7}
+            y={118}
+            textAnchor="middle"
+            fontSize="12"
+            {...T}
+          >
+            3分の1
+          </text>
+        </g>
+      ))}
+      <text x="180" y="144" textAnchor="middle" fontSize="11" fill="#5A5D73">
+        2010年 ノーベル化学賞の分け方
+      </text>
+    </svg>
+  );
+}
+
+function CouplingUse() {
+  return (
+    <svg viewBox="0 0 360 130" role="img" className="block h-auto w-full">
+      <title>
+        炭素をつなぐ反応が、薬、農作物を守る薬、うすいディスプレイの材料などに使われている、という図
+      </title>
+      <Box
+        x={110}
+        y={8}
+        w={140}
+        h={36}
+        fill={YEL}
+        lines={["炭素をつなぐ反応"]}
+        bold
+        fs={12}
+      />
+      <Arrow x1={150} y1={46} x2={70} y2={76} />
+      <Arrow x1={180} y1={46} x2={180} y2={76} />
+      <Arrow x1={210} y1={46} x2={290} y2={76} />
+      <Box x={8} y={80} w={108} h={42} lines={["薬"]} fs={12} />
+      <Box
+        x={126}
+        y={80}
+        w={108}
+        h={42}
+        lines={["作物をカビから", "守る薬"]}
+        fs={11}
+      />
+      <Box
+        x={244}
+        y={80}
+        w={108}
+        h={42}
+        lines={["光る材料", "（うすい画面）"]}
+        fs={11}
+      />
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -2502,6 +2657,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yamanaka-clock": YamanakaClock,
   "yamanaka-four": YamanakaFour,
   "yamanaka-use": YamanakaUse,
+  "coupling-meet": CouplingMeet,
+  "coupling-three": CouplingThree,
+  "coupling-use": CouplingUse,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {

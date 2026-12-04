@@ -7,6 +7,7 @@ import { NAMBU } from "./laureates/nambu";
 import { NOYORI } from "./laureates/noyori";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
+import { SUZUKI } from "./laureates/suzuki";
 import { TANAKA } from "./laureates/tanaka";
 import { TOMONAGA } from "./laureates/tomonaga";
 import { TONEGAWA } from "./laureates/tonegawa";
@@ -30,6 +31,7 @@ export const NOBEL: NobelLaureate[] = [
   NAMBU,
   MASKAWA,
   KOBAYASHI,
+  SUZUKI,
   YAMANAKA,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);

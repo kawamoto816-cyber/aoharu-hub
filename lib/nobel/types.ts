@@ -63,7 +63,10 @@ export type NobelFigKey =
   | "noyori-share"
   | "yamanaka-clock"
   | "yamanaka-four"
-  | "yamanaka-use";
+  | "yamanaka-use"
+  | "coupling-meet"
+  | "coupling-three"
+  | "coupling-use";
 
 export interface NobelLaureate {
   id: string;
