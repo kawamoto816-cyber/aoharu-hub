@@ -99,7 +99,10 @@ export type NobelFigKey =
   | "soai-amplify"
   | "curie-rays"
   | "curie-ore"
-  | "curie-timeline";
+  | "curie-timeline"
+  | "einstein-puzzle"
+  | "einstein-quanta"
+  | "einstein-timeline";
 
 export interface NobelLaureate {
   id: string;

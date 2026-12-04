@@ -4736,6 +4736,268 @@ function CurieTimeline() {
   );
 }
 
+function Metal({ x, y, w = 130 }: { x: number; y: number; w?: number }) {
+  return (
+    <g>
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height="18"
+        fill="#D9DCE8"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x={x + w / 2} y={y + 34} textAnchor="middle" fontSize="10.5" {...T}>
+        金属
+      </text>
+    </g>
+  );
+}
+
+function EinsteinPuzzle() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        振動数の低い赤い光は、どんなに強くしても電子が飛び出さない。振動数の高い紫の光は、弱くても電子が飛び出す、という図
+      </title>
+      <text
+        x="90"
+        y="18"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        強い赤い光
+      </text>
+      {[52, 72, 92, 112, 132].map((x) => (
+        <path
+          key={x}
+          d={`M${x} 28 q5 8 0 16 q-5 8 0 16 q5 8 0 16 q-5 8 0 16`}
+          fill="none"
+          stroke={RED}
+          strokeWidth="2.5"
+        />
+      ))}
+      <Metal x={25} y={98} />
+      <text
+        x="90"
+        y="158"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        電子は出ない
+      </text>
+      <text
+        x="270"
+        y="18"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        弱い紫の光
+      </text>
+      <path
+        d="M262 28 q4 4 0 8 q-4 4 0 8 q4 4 0 8 q-4 4 0 8 q4 4 0 8 q-4 4 0 8 q4 4 0 8 q-4 4 0 8"
+        fill="none"
+        stroke="#7A3FC4"
+        strokeWidth="2.5"
+      />
+      <Metal x={205} y={98} />
+      <Arrow x1={282} y1={94} x2={316} y2={62} />
+      <circle
+        cx="322"
+        cy="56"
+        r="6"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="322" y="42" textAnchor="middle" fontSize="10" {...T}>
+        電子
+      </text>
+      <text
+        x="270"
+        y="158"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        電子が飛び出す
+      </text>
+      <text x="180" y="176" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        決め手は、光の強さではなく振動数（色）
+      </text>
+    </svg>
+  );
+}
+
+function EinsteinQuanta() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        光はエネルギーのつぶ。電子はつぶを1つまるごと受けとり、エネルギーの一部を金属の外へ出るために使い、残りが運動のエネルギーになる、という図
+      </title>
+      <circle
+        cx="60"
+        cy="40"
+        r="13"
+        fill="#7A3FC4"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="60"
+        y="18"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        光のつぶ1つ
+      </text>
+      <Arrow x1={72} y1={50} x2={104} y2={86} />
+      <Metal x={60} y={96} w={140} />
+      <circle
+        cx="112"
+        cy="96"
+        r="6"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <Arrow x1={120} y1={90} x2={166} y2={54} />
+      <circle
+        cx="172"
+        cy="48"
+        r="6"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="188" y="44" fontSize="10.5" {...T}>
+        電子
+      </text>
+      <text
+        x="282"
+        y="22"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        つぶ1つのエネルギー
+      </text>
+      <rect
+        x="226"
+        y="30"
+        width="112"
+        height="22"
+        fill="#7A3FC4"
+        stroke={INK}
+        strokeWidth="1.2"
+        opacity="0.85"
+      />
+      <text
+        x="282"
+        y="72"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        ＝
+      </text>
+      <rect
+        x="226"
+        y="82"
+        width="50"
+        height="22"
+        fill={GRAY}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <rect
+        x="276"
+        y="82"
+        width="62"
+        height="22"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text x="251" y="120" textAnchor="middle" fontSize="9.5" {...T}>
+        外へ出る
+      </text>
+      <text x="251" y="132" textAnchor="middle" fontSize="9.5" {...T}>
+        ために使う
+      </text>
+      <text x="307" y="120" textAnchor="middle" fontSize="9.5" {...T}>
+        電子の運動の
+      </text>
+      <text x="307" y="132" textAnchor="middle" fontSize="9.5" {...T}>
+        エネルギー
+      </text>
+      <text x="180" y="168" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        つぶが小さすぎる（振動数が低い）と、外へ出る分に足りない
+      </text>
+    </svg>
+  );
+}
+
+function EinsteinTimeline() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        1887年にヘルツが気づき、1899年にレーナルトが電子とつきとめ、1900年にプランクが量子の考えを出し、アインシュタインが光のつぶで説明し、1922年にノーベル賞、1923年にミリカンがノーベル賞、という年表
+      </title>
+      <line x1="16" y1="40" x2="344" y2="40" stroke={INK} strokeWidth="2" />
+      {[
+        [34, "1887", "ヘルツ", "が気づく"],
+        [104, "1899", "レーナルト", "電子と判明"],
+        [174, "1900", "プランク", "の量子"],
+        [250, "1922", "アインシュ", "タイン受賞"],
+        [322, "1923", "ミリカン", "受賞"],
+      ].map(([x, y, a, b]) => (
+        <g key={String(x)}>
+          <circle
+            cx={Number(x)}
+            cy={40}
+            r="6"
+            fill={x === 250 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={Number(x)}
+            y={24}
+            textAnchor="middle"
+            fontSize="11.5"
+            fontWeight="900"
+            {...T}
+          >
+            {y}
+          </text>
+          <text x={Number(x)} y={64} textAnchor="middle" fontSize="10" {...T}>
+            {a}
+          </text>
+          <text x={Number(x)} y={78} textAnchor="middle" fontSize="10" {...T}>
+            {b}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="108" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        1922年に受けたのは「1921年の賞」
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -4802,6 +5064,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "curie-rays": CurieRays,
   "curie-ore": CurieOre,
   "curie-timeline": CurieTimeline,
+  "einstein-puzzle": EinsteinPuzzle,
+  "einstein-quanta": EinsteinQuanta,
+  "einstein-timeline": EinsteinTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
