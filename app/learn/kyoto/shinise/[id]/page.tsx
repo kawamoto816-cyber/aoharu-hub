@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { Photo } from "@/components/kyoto/KyotoSpotPage";
+import { ShiniseFig, ShiniseTimeline } from "@/components/kyoto/ShiniseFigs";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { KYOTO_HOME } from "@/lib/kyoto";
 import { KYOTO_SHINISE, getKyotoShinise } from "@/lib/kyoto/shinise";
@@ -64,6 +67,12 @@ export default async function Page({
           {s.hitokoto}
         </p>
 
+        {s.image && (
+          <div className="mt-5">
+            <Photo im={s.image} sizes="(max-width: 600px) 100vw, 560px" />
+          </div>
+        )}
+
         <dl className="m-0 mt-5 grid grid-cols-[7.5em_minmax(0,1fr)] gap-x-3 gap-y-1 rounded-[12px] border border-[#E4E2D8] bg-white px-4 py-3 text-[14px]">
           {s.data.map(([k, v]) => (
             <div key={k} className="contents">
@@ -97,6 +106,12 @@ export default async function Page({
                 {p.title}
               </b>
               <p className="m-0 mt-1">{p.body}</p>
+              {p.fig && <ShiniseFig k={p.fig} />}
+              {p.image && (
+                <div className="mt-2">
+                  <Photo im={p.image} sizes="(max-width: 600px) 100vw, 520px" />
+                </div>
+              )}
               <p className="m-0 mt-1.5">
                 {p.kata.map((k) => (
                   <span
@@ -133,11 +148,27 @@ export default async function Page({
             >
               <b className="block text-[15.5px]">{t.name}</b>
               <p className="m-0 mt-1">{t.text}</p>
+              {t.image && (
+                <div className="mt-2">
+                  <Photo im={t.image} sizes="(max-width: 600px) 100vw, 520px" />
+                </div>
+              )}
+              {t.href && (
+                <p className="m-0 mt-2 text-[14px]">
+                  <Link
+                    href={t.href}
+                    className="font-bold text-[#1533B8] underline"
+                  >
+                    {t.name}のページを見る →
+                  </Link>
+                </p>
+              )}
             </li>
           ))}
         </ul>
 
         <H2>年表</H2>
+        <ShiniseTimeline items={s.timeline} />
         <ol className="m-0 grid list-none gap-0 border-l-2 border-[#B8892E] p-0 pl-4">
           {s.timeline.map((t) => (
             <li key={t.year} className="relative py-1.5">

@@ -1,8 +1,12 @@
-import type { KyotoKata } from "./types";
+import type { KyotoImage, KyotoKata } from "./types";
 
 // 京都観光の技法「⑥ くらしの型」：老舗のページ（試作）。12/3 じゅんさんの指定で、1軒目は俵屋吉富。
-// 守ること：事実は店の公式サイト・京都市の資料で確かめ、出典を sources に残す。価格・営業時間・商品の写真は載せず、公式へリンクする。
+// 守ること：事実は店の公式サイト・京都市の資料で確かめ、出典を sources に残す。価格・営業時間は載せず、公式へリンクする。
+// 写真（2026-12-04 じゅんさんの決定）：自由に使える（CC・パブリックドメイン）写真なら、商品の写真ものせてよい。店の公式サイトの写真は使わない。クレジット必須。
+//   使える写真がないときは、公式の説明をもとにした図（fig。「図はイメージ」と明記）と、ゆかりの寺社の写真で見せる。
 // 広告ではない（店からの依頼・対価はない）。味や品質の優劣は書かない。
+
+export type ShiniseFigKey = "unryu-roll" | "unryu-dent" | "unryu-dragon";
 
 export interface KyotoShinise {
   id: string;
@@ -13,12 +17,21 @@ export interface KyotoShinise {
   hitokoto: string;
   data: [string, string][];
   official: { label: string; url: string };
-  points: { title: string; body: string; kata: KyotoKata[] }[];
+  /** メインの写真（店構えなど。使える写真があるときだけ） */
+  image?: KyotoImage;
+  points: {
+    title: string;
+    body: string;
+    kata: KyotoKata[];
+    image?: KyotoImage;
+    /** 図（components/kyoto/ShiniseFigs.tsx のキー） */
+    fig?: ShiniseFigKey;
+  }[];
   stories: { title: string; body: string }[];
   /** 年表（公式の沿革にある年だけ） */
   timeline: { year: string; text: string }[];
   /** 寺社とのつながり */
-  ties: { name: string; text: string }[];
+  ties: { name: string; text: string; href?: string; image?: KyotoImage }[];
   quiz: { q: string; a: string; why: string }[];
   sources: { label: string; url: string }[];
   checkedAt: string;
@@ -47,16 +60,19 @@ export const TAWARAYA: KyotoShinise = {
       title: "上の「くぼみ」",
       body: "雲龍の上には、くぼみがあります。巻簾（まきす）で手で巻くときにできるもので、手巻きの「証し」とされています。",
       kata: ["kurashi"],
+      fig: "unryu-dent",
     },
     {
       title: "巻いてある菓子",
       body: "雲龍は、村雨餡（むらさめあん）とよばれるそぼろで、小倉餡を巻きこんだ菓子です。ひとつひとつ手で巻き上げます。切ったときの切り口も見てみましょう。",
       kata: ["kurashi"],
+      fig: "unryu-roll",
     },
     {
       title: "龍の姿",
       body: "この形は、龍のたくましさや雄々しさを菓子で表そうとしたものです。どこが龍に見えるか、考えてみましょう。",
       kata: ["kurashi", "sakuhin"],
+      fig: "unryu-dragon",
     },
   ],
   stories: [
@@ -95,6 +111,22 @@ export const TAWARAYA: KyotoShinise = {
     {
       name: "相国寺",
       text: "代表する菓子「雲龍」は、相国寺の「雲龍図」から生まれ、名前も相国寺の管長がつけました。寺の美術が、町の仕事の新しい品を生んだ例です。",
+      href: "/learn/kyoto/spots/shokokuji",
+      image: {
+        src: "/media/kyoto/shokokuji.jpg",
+        width: 1280,
+        height: 961,
+        alt: "相国寺の境内。松の並ぶ参道の奥にお堂が見える",
+        caption: "相国寺（店から歩いて行ける、ゆかりの寺）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Hyppolyte de Saint-Rambert",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Shōkoku-ji_(Kamigyo-ku_Kyoto)_Temple_hdsr_S5_16.jpg",
+        },
+      },
     },
   ],
   quiz: [

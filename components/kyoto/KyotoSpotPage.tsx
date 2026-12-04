@@ -75,7 +75,7 @@ function Credit({ c }: { c: KyotoImage["credit"] }) {
   );
 }
 
-function Photo({ im, sizes }: { im: KyotoImage; sizes: string }) {
+export function Photo({ im, sizes }: { im: KyotoImage; sizes: string }) {
   return (
     <figure className="m-0 overflow-hidden rounded-[10px] border border-[#D9D6C8] bg-white">
       <Image
