@@ -91,6 +91,10 @@ export const NOYORI: NobelLaureate = {
   related: [
     { label: "中学理科（化学変化と原子・分子）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・有機化合物と触媒）", href: "/learn/ko-rika" },
+    {
+      label: "硤合憲三（右手型・左手型の片寄りをふやす反応で化学賞）",
+      href: "/learn/nobel/soai",
+    },
   ],
   sources: [
     {

@@ -141,6 +141,10 @@ export const YUKAWA: NobelLaureate = {
   related: [
     { label: "中学理科（原子・イオン）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子核）", href: "/learn/ko-rika" },
+    {
+      label: "北川進（湯川の本で「無用の用」を知った化学者）",
+      href: "/learn/nobel/kitagawa",
+    },
   ],
   sources: [
     {

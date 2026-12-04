@@ -93,6 +93,7 @@ export const YOSHINO: NobelLaureate = {
     { label: "中学理科（化学変化とイオン・電池）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・電池と酸化還元）", href: "/learn/ko-rika" },
     { label: "白川英樹（化学賞）", href: "/learn/nobel/shirakawa" },
+    { label: "北川進（2025年 化学賞）", href: "/learn/nobel/kitagawa" },
   ],
   sources: [
     {

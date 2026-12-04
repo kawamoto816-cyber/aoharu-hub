@@ -87,6 +87,14 @@ export const TONEGAWA: NobelLaureate = {
   related: [
     { label: "中学理科（遺伝・細胞）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・免疫）", href: "/learn/ko-rika" },
+    {
+      label: "本庶佑（免疫のブレーキで生理学・医学賞）",
+      href: "/learn/nobel/honjo",
+    },
+    {
+      label: "坂口志文（免疫をおさえる細胞で生理学・医学賞）",
+      href: "/learn/nobel/sakaguchi",
+    },
   ],
   sources: [
     {

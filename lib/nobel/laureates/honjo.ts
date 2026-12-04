@@ -102,6 +102,10 @@ export const HONJO: NobelLaureate = {
       label: "利根川進（免疫の研究で生理学・医学賞）",
       href: "/learn/nobel/tonegawa",
     },
+    {
+      label: "坂口志文（免疫をおさえる細胞で生理学・医学賞）",
+      href: "/learn/nobel/sakaguchi",
+    },
   ],
   sources: [
     {
