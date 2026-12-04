@@ -6683,6 +6683,162 @@ function MorganMap() {
   );
 }
 
+function InsulinSugar() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        すい臓の中の「ランゲルハンス島」が、血液の中の糖をととのえる物質を出していると考えられていた、という図
+      </title>
+      <path
+        d="M30 90 C 60 50, 130 50, 170 70 C 200 85, 220 80, 240 70 L 246 92 C 220 104, 196 108, 166 96 C 130 82, 70 120, 30 90 Z"
+        fill="#F9D9CF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {[
+        [80, 82],
+        [120, 74],
+        [160, 84],
+        [205, 88],
+      ].map(([x, y]) => (
+        <circle
+          key={x}
+          cx={x}
+          cy={y}
+          r="7"
+          fill={YEL}
+          stroke={INK}
+          strokeWidth="1"
+        />
+      ))}
+      <text
+        x="130"
+        y="40"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        すい臓
+      </text>
+      <text x="130" y="132" textAnchor="middle" fontSize="10.5" {...T}>
+        黄色の点：ランゲルハンス島（1869年に見つかる）
+      </text>
+      <Arrow x1={252} y1={80} x2={290} y2={80} />
+      <rect
+        x="296"
+        y="52"
+        width="56"
+        height="56"
+        rx="8"
+        fill="#FFFFFF"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x="324"
+        y="76"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        血液の
+      </text>
+      <text
+        x="324"
+        y="92"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        糖
+      </text>
+      <text x="180" y="160" textAnchor="middle" fontSize="10" fill="#5A5D73">
+        すい臓をとった犬は糖尿病になる（1889年）
+      </text>
+    </svg>
+  );
+}
+
+function InsulinDuct() {
+  const box = (x: number, label: string, sub: string, fill: string) => (
+    <g transform={`translate(${x} 40)`}>
+      <rect
+        width="100"
+        height="70"
+        rx="8"
+        fill={fill}
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x="50"
+        y="30"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        {label}
+      </text>
+      <text x="50" y="50" textAnchor="middle" fontSize="9.5" {...T}>
+        {sub}
+      </text>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        すい臓の管をしばると、消化液トリプシンをつくる細胞はこわれるが、島はのこる。そこからインスリンを取り出す、という図
+      </title>
+      {box(8, "管をしばる", "すい臓の管", "#FFFFFF")}
+      <Arrow x1={112} y1={75} x2={128} y2={75} />
+      {box(130, "トリプシンの", "細胞がこわれる", "#F9D9CF")}
+      <Arrow x1={234} y1={75} x2={250} y2={75} />
+      {box(252, "島がのこる", "→ とり出す", "#FCEBB0")}
+      <text x="180" y="140" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        トリプシンがインスリンをこわしてしまうのを、さけるくふう
+      </text>
+    </svg>
+  );
+}
+
+function InsulinTimeline() {
+  const ev: [string, string][] = [
+    ["1869年", "ランゲルハンスが島を記す"],
+    ["1889年", "すい臓をとると糖尿病に"],
+    ["1921年5月", "トロントで実験開始"],
+    ["1922年1月", "はじめて患者に注射"],
+    ["1923年", "ノーベル賞"],
+  ];
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>インスリンの発見までの年表</title>
+      <line x1="40" y1="20" x2="40" y2="184" stroke={GRAY} strokeWidth="2" />
+      {ev.map(([y, t], i) => (
+        <g key={y} transform={`translate(0 ${26 + i * 38})`}>
+          <circle
+            cx="40"
+            cy="0"
+            r="6"
+            fill={i >= 2 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="56" y="4" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <text x="140" y="4" fontSize="11" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -6773,6 +6929,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "morgan-fly": MorganFly,
   "morgan-white": MorganWhite,
   "morgan-map": MorganMap,
+  "insulin-sugar": InsulinSugar,
+  "insulin-duct": InsulinDuct,
+  "insulin-timeline": InsulinTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
