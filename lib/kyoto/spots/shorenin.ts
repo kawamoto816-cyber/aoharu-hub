@@ -39,11 +39,71 @@ export const SHORENIN: KyotoSpot = {
     label: "青蓮院門跡 公式サイト（拝観の案内はこちら）",
     url: "https://www.shorenin.com/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/shorenin-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "苔の庭のおくに立つ、大きな屋根の建物",
+      caption: "庭から見た建物",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Christophe95",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dren-in.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/shorenin-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "新緑のもみじの下をぬける、庭の小道",
+      caption: "新緑の小道",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Daderot",
+        license: "Public domain",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dren-in,_Kyoto_-_IMG_5040.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/shorenin-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "太い木の根と、竹林、わたり廊下",
+      caption: "木の根と竹林",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Sjaak Kempe",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:20131014_13_Kyoto_-_Higashiyama_-_Shoren-in_Temple_(10512545485).jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "池をめぐる2つの庭",
       body: "龍心池を中心とする池泉回遊式の庭は、室町時代の絵師・相阿弥の作と伝わります。北側の「霧島の庭」は小堀遠州の作とされ、名前はキリシマツツジから来ています。歩いてめぐることができます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/shorenin-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "木々のあいだから見下ろした、池と建物の屋根。遠くに町が見える",
+        caption: "上から見た池と建物",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Christophe95",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dren-in_overview.jpg",
+        },
+      },
     },
     {
       title: "門前の大きな楠",
@@ -54,6 +114,21 @@ export const SHORENIN: KyotoSpot = {
       title: "山の上の青不動",
       body: "国宝の青不動は、日本三不動のひとつです（ほかは高野山の赤不動、三井寺の黄不動）。本物は、2014年に華頂山の山頂（飛地境内の将軍塚）に建てられた青龍殿の奥殿に安置され、参拝する人は精密な複製を見ます。",
       kata: ["butsuzo", "sakuhin"],
+      image: {
+        src: "/media/kyoto/shorenin-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "石でかこまれ、草におおわれた丸い塚",
+        caption: "将軍塚",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "tanohei",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:%E5%B0%86%E8%BB%8D%E5%A1%9A.JPG",
+        },
+      },
     },
   ],
   stories: [
@@ -89,6 +164,38 @@ export const SHORENIN: KyotoSpot = {
     {
       id: "sanzenin",
       text: "三千院と青蓮院は、どちらも天台宗の三門跡のひとつ。町の中と大原の山里、場所のちがいを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "門の前で、目じるしになる大きな木を見つけよう。何の木？",
+      choices: ["楠", "松", "杉", "桜"],
+      answer: 0,
+      reveal: "楠。天然記念物に指定されているとされます。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。青蓮院が「粟田御所」とよばれるのはなぜ？",
+      choices: [
+        "仮の御所になったから",
+        "天皇が生まれたから",
+        "御所の木を移したから",
+        "御所の北にあるから",
+      ],
+      answer: 0,
+      reveal:
+        "1788年の天明の大火で御所が焼けたとき、後桜町上皇の仮御所になったからです。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "日本三不動のうち、青蓮院の不動は何色？",
+      choices: ["赤", "黄", "青", "白"],
+      answer: 2,
+      reveal: "青。ほかは高野山の赤不動、三井寺の黄不動です。",
     },
   ],
   quiz: [

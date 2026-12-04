@@ -51,6 +51,21 @@ export const ENKOJI: KyotoSpot = {
       title: "牛をさがす庭",
       body: "十牛之庭は、禅の修行の道のりを牛にたとえた『十牛図』をもとにした池泉回遊式の庭で、苔と紅葉で知られます。書院に座ってながめます。水琴窟の澄んだ音も聞けます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/enkoji-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "書院の中から見た庭。柱のむこうに、赤やオレンジのもみじが広がる",
+        caption: "書院から見た十牛之庭",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "lumoplank",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Enko-ji,_Kyoto_-_Enkoji7725.jpg",
+        },
+      },
     },
     {
       title: "白砂の雲海と龍",
@@ -66,6 +81,21 @@ export const ENKOJI: KyotoSpot = {
     {
       title: "家康をまつる東照宮",
       body: "境内には家康をまつる東照宮があり、家康の歯をうめたと伝わる墓もあります。ここから京都の町を見わたせるとされます。",
+      image: {
+        src: "/media/kyoto/enkoji-s1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "しだれ桜のむこうに、京都の町と遠くの山が見える",
+        caption: "境内から見た京都の町",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Ita140188",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Enk%C5%8D-ji,_Kyoto_Gardens_12.jpg",
+        },
+      },
     },
   ],
   values: [
@@ -87,6 +117,33 @@ export const ENKOJI: KyotoSpot = {
     {
       id: "manshuin",
       text: "曼殊院と圓光寺は、どちらも一乗寺の寺。白砂の枯山水を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "書院にすわって「十牛之庭」をながめよう。庭の名前のもとになった動物は？",
+      choices: ["牛", "馬", "鹿", "虎"],
+      answer: 0,
+      reveal:
+        "牛。禅の修行の道のりを牛にたとえた『十牛図』をもとにした庭です。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。木活字は何の木でできている？",
+      choices: ["サクラ", "ヒノキ", "スギ", "ケヤキ"],
+      answer: 0,
+      reveal: "サクラ。家康から授かった木活字で、中国の書物が印刷されました。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "残っている木活字は、およそ何個？",
+      choices: ["約520個", "約5200個", "約5万2千個", "約52万個"],
+      answer: 2,
+      reveal: "5万2千個あまり。本文用・注用・カタカナ・記号があります。",
     },
   ],
   quiz: [

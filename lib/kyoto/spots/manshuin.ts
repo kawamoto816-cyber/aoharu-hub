@@ -40,6 +40,53 @@ export const MANSHUIN: KyotoSpot = {
     label: "曼殊院の紹介（るるぶ&more.）",
     url: "https://rurubu.jp/andmore/article/17966",
   },
+  tour: [
+    {
+      src: "/media/kyoto/manshuin-t1.jpg",
+      width: 1280,
+      height: 852,
+      alt: "建物の軒のあいだから見た庭。白い砂と紅葉",
+      caption: "軒ごしに見た庭",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Lordcolus",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Manshuin_Garden_Nov_16,_2010.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/manshuin-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "白い砂の道と、丸くかりこんだ木。右に書院の屋根",
+      caption: "庭と書院",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "bethom33",
+        license: "CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Manshuin_Garden,_Kyoto_-_01_Oct_31,_2016.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/manshuin-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石段の上の、瓦屋根の小さな門",
+      caption: "拝観の入口になる通用門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Yanajin33",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Manshu-in_Buddhist_Temple_-_Entrance.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "門の5本の線",
@@ -55,6 +102,21 @@ export const MANSHUIN: KyotoSpot = {
       title: "白砂の川と2つの島",
       body: "枯山水の庭は国の名勝で、「小堀遠州好み」といわれます。白砂は川の流れや池を表すといわれ、中には亀島と鶴島があります。鶴島には樹齢400年の五葉松が植えられています。小書院は海にうかぶ屋形船にたとえられます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/manshuin-p2.jpg",
+        width: 1280,
+        height: 960,
+        alt: "白い砂の庭にうかぶ島のような苔の上に、えだを横にのばした松が立つ",
+        caption: "枯山水の庭と、樹齢400年の五葉松",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Daderot",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Manshuin_Temple,_Kyoto_-_garden.JPG",
+        },
+      },
     },
   ],
   stories: [
@@ -98,6 +160,33 @@ export const MANSHUIN: KyotoSpot = {
     {
       id: "kitanotenmangu",
       text: "曼殊院は明治のはじめまで北野天満宮を管理していました。寺と神社のつながりを確かめましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "門の白いかべの線を数えよう。何本？",
+      choices: ["3本", "5本", "7本", "9本"],
+      answer: 1,
+      reveal:
+        "5本。「定規筋」といい、門跡寺院の格式の高さを示すしるしとされます。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "枯山水の庭で、鶴島に立つ木を見つけよう。何の木？",
+      choices: ["五葉松", "しだれ桜", "もみじ", "竹"],
+      answer: 0,
+      reveal: "五葉松。樹齢400年とされます。白砂は川の流れや池をあらわします。",
+    },
+    {
+      id: "m3",
+      kind: "find",
+      task: "拝観する人は、どの門から入る？",
+      choices: ["正面の勅使門", "西側の通用門", "北側の裏門", "東側の山門"],
+      answer: 1,
+      reveal: "西側の通用門。正面の勅使門は天皇家のための門です。",
     },
   ],
   quiz: [
