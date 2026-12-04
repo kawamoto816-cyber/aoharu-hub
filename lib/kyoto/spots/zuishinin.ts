@@ -37,6 +37,53 @@ export const ZUISHININ: KyotoSpot = {
     label: "隨心院 公式サイト（拝観の案内はこちら）",
     url: "https://www.zuishinin.or.jp/",
   },
+  tour: [
+    {
+      src: "/media/kyoto/zuishinin-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "石だたみのおくに立つ、むらさきの幕がかかった小さなお堂",
+      caption: "大師堂",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Naokijp",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Zuishin-in_Taishi-Hall.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/zuishinin-t2.jpg",
+      width: 1280,
+      height: 853,
+      alt: "山を背にして立つ、瓦屋根の門と白いすじの入ったへい",
+      caption: "山を背にした門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY 2.5",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Zuishinin_Kyoto09s3s4410.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/zuishinin-t3.jpg",
+      width: 1280,
+      height: 852,
+      alt: "木立の中につづく、朱色のへいと小さな建物",
+      caption: "木立の中の朱色のへい",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "663highland",
+        license: "CC BY 2.5",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Zuishinin_Kyoto11s3s4592.jpg",
+      },
+    },
+  ],
   points: [
     {
       title: "小野小町の伝説",

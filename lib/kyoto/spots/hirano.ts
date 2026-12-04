@@ -43,11 +43,41 @@ export const HIRANO: KyotoSpot = {
       title: "2つ並んだ本殿",
       body: "本殿は「比翼春日造」という特別な形で、「平野造」ともよばれます。2棟の建物に4つの神殿があり、重要文化財です。荒れていた神社を、公家の西洞院時慶が後陽成天皇の許しを得て再建したときに建てられました。",
       kata: ["tatemono"],
+      image: {
+        src: "/media/kyoto/hirano-p0.jpg",
+        width: 1280,
+        height: 851,
+        alt: "軒の下から見た本殿。金のかざりのある社殿がならぶ",
+        caption: "本殿（第三殿・第四殿）",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Hirano-jinja_(Kyoto,_Kyoto)_honden_3_%26_4.JPG",
+        },
+      },
     },
     {
       title: "都のお花見を告げる桜",
       body: "境内には約60品種・400本の桜があります。この神社が発祥とされる早咲きの「魁桜（さきがけざくら）」は、例年3月中旬〜下旬に咲き、京都のお花見の始まりを告げるといわれます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/hirano-p1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "しだれ桜が咲く境内と、石だたみの道",
+        caption: "3月の早咲きの桜と境内",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "中司智大",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Hirano_shrine_in_Kyoto.jpg",
+        },
+      },
     },
     {
       title: "平野の夜桜",
@@ -59,6 +89,21 @@ export const HIRANO: KyotoSpot = {
     {
       title: "桓武天皇の母の祖神",
       body: "平野神社は、桓武天皇の母・高野新笠の祖神として平城京にまつられていた神のほこらが始まりとされます。平安遷都のとき、いまの場所に移されたと伝わります。",
+      image: {
+        src: "/media/kyoto/hirano-s0.jpg",
+        width: 1280,
+        height: 851,
+        alt: "青空の下に立つ、朱色の大きな鳥居",
+        caption: "鳥居",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Saigen Jiro",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Hirano-jinja_(Kyoto,_Kyoto)_torii.JPG",
+        },
+      },
     },
     {
       title: "花山天皇の桜",

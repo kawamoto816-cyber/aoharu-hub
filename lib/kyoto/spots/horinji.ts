@@ -59,10 +59,40 @@ export const HORINJI: KyotoSpot = {
     {
       title: "ふり返ってはいけない橋",
       body: "十三まいりの帰り、渡月橋を渡りきる前に寺の方をふり返ると、授かった知恵がもとに戻ってしまうという言い伝えがあります。",
+      image: {
+        src: "/media/kyoto/horinji-s0.jpg",
+        width: 1280,
+        height: 851,
+        alt: "川にかかる長い橋と、うしろの山。山の中腹に小さく塔が見える",
+        caption: "渡月橋。正面の山に法輪寺の多宝塔が見える",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Hyougushi",
+          license: "CC BY-SA 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Togetsukyo_east_side_view_and_Arashiyama_by_Hyougushi.jpg",
+        },
+      },
     },
     {
       title: "明けの明星",
       body: "空海の弟子の道昌は、829年にここで100日間の修行をしました。満願の日、明けの明星が落ちてきて、虚空蔵菩薩の姿を衣に焼きつけたと伝わります。道昌はその姿を彫って本尊にしたとされます。",
+      image: {
+        src: "/media/kyoto/horinji-s1.jpg",
+        width: 1280,
+        height: 960,
+        alt: "石段の上、新緑の木々のあいだに立つ多宝塔",
+        caption: "多宝塔",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "KENPEI",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Horinji_(Nishikyo-ku,_Kyoto)_tahoto.jpg",
+        },
+      },
     },
   ],
   values: [
