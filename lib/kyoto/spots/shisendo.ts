@@ -48,11 +48,40 @@ export const SHISENDO: KyotoSpot = {
       title: "でこぼこの土地の家",
       body: "建物の本来の名前は「凹凸窠（おうとつか）」で、でこぼこの土地に建てた住まいという意味です。坂道の上の山門「小有洞」から入ります。",
       kata: ["ricchi", "tatemono"],
+      image: {
+        src: "/media/kyoto/shisendo-p1.jpg",
+        width: 1280,
+        height: 853,
+        alt: "木の手すりのある縁側と、丸くかりこんだ木のならぶ庭",
+        caption: "建物の縁側と庭",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Fg2",
+          license: "Public domain",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Shisendo_DSC0480.jpg",
+        },
+      },
     },
     {
       title: "白砂とサツキの庭",
       body: "白砂をしいた唐様の庭を、サツキの低い木が囲み、山の木々を借景にしています。庭には小川が流れ、ししおどし（添水）がひびきます。ししおどしは丈山が考えたものだといわれます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/shisendo-p2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "丸くかりこんだサツキと、赤く色づいたもみじの庭",
+        caption: "サツキのかりこみと紅葉",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "ttshr1970",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Shisen-do,_Garden_-2_(November_2014)_-_panoramio.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -84,6 +113,33 @@ export const SHISENDO: KyotoSpot = {
     {
       id: "daitokuji",
       text: "大徳寺の法堂の龍も、詩仙堂の詩人の肖像も、狩野探幽の作品。探幽の描き分けを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "「詩仙の間」の肖像を数えよう。中国の詩人は何人？",
+      choices: ["12人", "24人", "36人", "100人"],
+      answer: 2,
+      reveal: "36人。狩野探幽が描き、石川丈山が漢詩を書きそえました。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "庭で、ときどきひびく音のもとをさがそう。何の音？",
+      choices: ["ししおどし", "鐘", "水琴窟", "風鈴"],
+      answer: 0,
+      reveal: "ししおどし（添水）。石川丈山が考えたものだといわれます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。この建物の本来の名前は？",
+      choices: ["凹凸窠", "小有洞", "丈山寺", "詩仙閣"],
+      answer: 0,
+      reveal:
+        "凹凸窠（おうとつか）。でこぼこの土地に建てた住まい、という意味です。",
     },
   ],
   quiz: [

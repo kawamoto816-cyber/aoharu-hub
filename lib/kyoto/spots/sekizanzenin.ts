@@ -42,6 +42,21 @@ export const SEKIZANZENIN: KyotoSpot = {
       title: "都の鬼門を守る",
       body: "赤山禅院は御所から見て北東にあり、鬼門にあたります。そのため古くから、方除け・厄除けを祈る場所として御所を守ってきたとされます。本殿には「皇城表鬼門」と大きく書かれています。",
       kata: ["ricchi"],
+      image: {
+        src: "/media/kyoto/sekizanzenin-p0.jpg",
+        width: 1280,
+        height: 960,
+        alt: "石段の上の本殿。入口に大きな数珠の形の輪がかかる",
+        caption: "本殿",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Wikiwikiyarou",
+          license: "CC BY-SA 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:SekizanZen%27in_Main_Hall.jpg",
+        },
+      },
     },
     {
       title: "屋根の上の猿",
@@ -83,6 +98,32 @@ export const SEKIZANZENIN: KyotoSpot = {
     {
       id: "jonangu",
       text: "城南宮は平安城の南を、赤山禅院は御所の北東（鬼門）を守るとされます。都を守る寺社を地図で確かめましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "拝殿の屋根の上を見上げよう。すわっている動物は？",
+      choices: ["猿", "鳩", "龍", "鹿"],
+      answer: 0,
+      reveal: "猿。比叡山を守る日吉大社の神猿の像です。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "本殿に大きく書かれた5文字を読もう。何と書いてある？",
+      choices: ["皇城表鬼門", "赤山大明神", "比叡山延暦寺", "都七福神社"],
+      answer: 0,
+      reveal: "皇城表鬼門。御所から見て北東の鬼門を守ってきたとされます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "赤山禅院は、都七福神のどの神の寺？",
+      choices: ["大黒天", "弁財天", "福禄寿", "布袋"],
+      answer: 2,
+      reveal: "福禄寿。福禄寿の姿をしたおみくじがあります。",
     },
   ],
   quiz: [

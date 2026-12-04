@@ -64,6 +64,21 @@ export const KOMYOJI: KyotoSpot = {
     {
       title: "念仏の聖地",
       body: "光明寺は、法然が日本で初めて念仏の教えを説いた聖地と紹介されています。",
+      image: {
+        src: "/media/kyoto/komyoji-s1.jpg",
+        width: 1280,
+        height: 851,
+        alt: "青空の下、広い境内に立つ大きな瓦屋根のお堂",
+        caption: "境内の大きなお堂",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "663highland",
+          license: "CC BY 2.5",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:131130_Komyoji_Nagaokakyo_Kyoto_pref_Japan06s3.jpg",
+        },
+      },
     },
   ],
   values: [
@@ -85,6 +100,33 @@ export const KOMYOJI: KyotoSpot = {
     {
       id: "yoshiminedera",
       text: "善峯寺と光明寺は、どちらも京都の西山のふもと・中腹にある紅葉の寺。山の高さのちがいを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "釈迦堂の前の庭の石を数えよう。3つの大きな石のほかに、石はいくつ？",
+      choices: ["8", "12", "18", "48"],
+      answer: 2,
+      reveal: "18。阿弥陀仏の48の願いのうち、第18の願いをあらわしています。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。もみじ参道のもみじは、およそ何本？",
+      choices: ["約50本", "約250本", "約1000本", "約3000本"],
+      answer: 1,
+      reveal: "約250本。山門から左に約200m、トンネルのようにならびます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "御影堂の本尊の法然の像は、何でできている？",
+      choices: ["木", "銅", "紙（張り子）", "石"],
+      answer: 2,
+      reveal:
+        "紙（張り子）。法然が、母からの手紙の紙を使って自分で作ったとされます。",
     },
   ],
   quiz: [
