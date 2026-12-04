@@ -78,7 +78,10 @@ export type NobelFigKey =
   | "kajita-mass"
   | "led-rgb"
   | "led-layers"
-  | "led-compare";
+  | "led-compare"
+  | "honjo-brake"
+  | "honjo-release"
+  | "honjo-timeline";
 
 export interface NobelLaureate {
   id: string;

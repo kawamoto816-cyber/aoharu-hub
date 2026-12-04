@@ -3281,6 +3281,226 @@ function LedCompare() {
   );
 }
 
+function HonjoBrake() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        免疫の細胞（T細胞）の表面にはPD-1というブレーキがある。ブレーキがおされると、がん細胞への攻撃が止まってしまう、という図
+      </title>
+      <circle
+        cx="96"
+        cy="70"
+        r="46"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="96"
+        y="66"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        免疫の細胞
+      </text>
+      <text x="96" y="82" textAnchor="middle" fontSize="10.5" {...T}>
+        （T細胞）
+      </text>
+      <rect
+        x="140"
+        y="60"
+        width="26"
+        height="20"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="153"
+        y="50"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        PD-1
+      </text>
+      <rect
+        x="166"
+        y="64"
+        width="26"
+        height="12"
+        fill={RED}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="252"
+        cy="70"
+        r="46"
+        fill="#F3D6D0"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="262"
+        y="74"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        がん細胞
+      </text>
+      <text
+        x="180"
+        y="136"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        ブレーキがおされる → 攻撃が止まる
+      </text>
+    </svg>
+  );
+}
+
+function HonjoRelease() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        PD-1に薬（抗体）がくっつくと、ブレーキがおされなくなり、免疫の細胞ががん細胞を攻撃できるようになる、という図
+      </title>
+      <circle
+        cx="96"
+        cy="70"
+        r="46"
+        fill="#CFE3F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="96"
+        y="66"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        免疫の細胞
+      </text>
+      <text x="96" y="82" textAnchor="middle" fontSize="10.5" {...T}>
+        （T細胞）
+      </text>
+      <rect
+        x="140"
+        y="60"
+        width="26"
+        height="20"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M166 56 h14 v28 h-14 Z"
+        fill={GREEN}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="14"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        薬（抗体）がふたをする
+      </text>
+      <circle
+        cx="262"
+        cy="70"
+        r="46"
+        fill="#F3D6D0"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="262"
+        y="74"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        がん細胞
+      </text>
+      <Arrow x1={184} y1={98} x2={214} y2={98} />
+      <text
+        x="180"
+        y="136"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        ブレーキがはずれる → 攻撃できる
+      </text>
+    </svg>
+  );
+}
+
+function HonjoTimeline() {
+  return (
+    <svg viewBox="0 0 360 120" role="img" className="block h-auto w-full">
+      <title>
+        1992年にPD-1を発見、1998年にブレーキのはたらきがわかり、2002年にがんで証明、2012年に薬の臨床試験の結果が発表され、2018年にノーベル賞、という年表
+      </title>
+      <line x1="16" y1="40" x2="344" y2="40" stroke={INK} strokeWidth="2" />
+      {[
+        [34, "1992", "PD-1を", "発見"],
+        [104, "1998", "ブレーキと", "わかる"],
+        [180, "2002", "がんで", "証明"],
+        [256, "2012", "薬の試験の", "結果"],
+        [326, "2018", "ノーベル", "賞"],
+      ].map(([x, y, a, b]) => (
+        <g key={String(x)}>
+          <circle
+            cx={Number(x)}
+            cy={40}
+            r="6"
+            fill={x === 326 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={Number(x)}
+            y={24}
+            textAnchor="middle"
+            fontSize="11.5"
+            fontWeight="900"
+            {...T}
+          >
+            {y}
+          </text>
+          <text x={Number(x)} y={64} textAnchor="middle" fontSize="10" {...T}>
+            {a}
+          </text>
+          <text x={Number(x)} y={78} textAnchor="middle" fontSize="10" {...T}>
+            {b}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="108" textAnchor="middle" fontSize="10.5" fill="#5A5D73">
+        発見から薬になるまで、約20年
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -3335,6 +3555,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "led-rgb": LedRgb,
   "led-layers": LedLayers,
   "led-compare": LedCompare,
+  "honjo-brake": HonjoBrake,
+  "honjo-release": HonjoRelease,
+  "honjo-timeline": HonjoTimeline,
 };
 
 export function NobelFig({ k }: { k: NobelFigKey }) {
