@@ -37,6 +37,53 @@ export const GIOJI: KyotoSpot = {
     label: "祇王寺の紹介（観光庁 多言語解説文）",
     url: "https://www.mlit.go.jp/tagengo-db/en/R2-01525.html",
   },
+  tour: [
+    {
+      src: "/media/kyoto/gioji-t1.jpg",
+      width: 1280,
+      height: 960,
+      alt: "木の根もとをおおう、こんもりとした苔",
+      caption: "木の根もとの苔",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Yanajin33",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Gi%C3%B4-ji_Buddhist_Temple_-_Garden.jpg",
+      },
+    },
+    {
+      src: "/media/kyoto/gioji-t2.jpg",
+      width: 1280,
+      height: 960,
+      alt: "木々のあいだの小道のおくに立つ、かやぶき屋根の小さな門",
+      caption: "かやぶきの門",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Daderot",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Gi%C5%8D-ji_-_Kyoto_-_DSC06267.JPG",
+      },
+    },
+    {
+      src: "/media/kyoto/gioji-t3.jpg",
+      width: 1280,
+      height: 960,
+      alt: "木もれ日のさす苔の庭と、おくの建物の屋根",
+      caption: "木もれ日の庭",
+      credit: {
+        via: "Wikimedia Commons",
+        author: "Daderot",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source:
+          "https://commons.wikimedia.org/wiki/File:Gi%C5%8D-ji_-_Kyoto_-_DSC06265.JPG",
+      },
+    },
+  ],
   points: [
     {
       title: "『平家物語』の祇王",
@@ -52,6 +99,21 @@ export const GIOJI: KyotoSpot = {
       title: "苔の庭",
       body: "境内のほとんどが苔におおわれ、20種類以上の苔があります。椿や小川、竹林、石灯籠のあいだを小道が通り、秋はモミジが色づきます。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/gioji-p2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "細い木々の下に、明るい緑の苔が一面に広がる",
+        caption: "苔の庭",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "ttshr1970",
+          license: "CC BY 3.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Gio-ji,_Moss_Garden_-1_(October_2011)_-_panoramio.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -83,6 +145,33 @@ export const GIOJI: KyotoSpot = {
     {
       id: "saihoji",
       text: "西芳寺も祇王寺も苔の庭で知られます。苔の庭の広さと雰囲気を比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "count",
+      task: "本堂で、本尊の大日如来のほかにならぶ像を数えよう。何人？",
+      choices: ["2人", "3人", "5人", "8人"],
+      answer: 2,
+      reveal: "5人。祇王・祇女・刀自・仏御前・平清盛の像です。",
+    },
+    {
+      id: "m2",
+      kind: "read",
+      task: "案内を読もう。庭の苔は何種類以上？",
+      choices: ["5種類以上", "10種類以上", "20種類以上", "100種類以上"],
+      answer: 2,
+      reveal: "20種類以上。境内のほとんどが苔におおわれています。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "祇王は、だれに愛された白拍子だった？",
+      choices: ["源頼朝", "平清盛", "源義経", "後白河法皇"],
+      answer: 1,
+      reveal:
+        "平清盛。清盛の心が仏御前にうつると、祇王は都をはなれて尼になりました。",
     },
   ],
   quiz: [

@@ -52,6 +52,21 @@ export const BISHAMONDO: KyotoSpot = {
       title: "春の桜と秋の坂道",
       body: "宸殿の前には樹齢150年をこえるしだれ桜があり、境内には約80本の桜が咲きます。秋には、勅使門へ続く坂道が紅葉で染まります。江戸時代はじめの池の庭「晩翠園」もあります。",
       kata: ["niwa"],
+      image: {
+        src: "/media/kyoto/bishamondo-p2.jpg",
+        width: 1280,
+        height: 853,
+        alt: "池のまわりに、丸くかりこんだ赤い木と紅葉がならぶ庭",
+        caption: "秋の池の庭",
+        credit: {
+          via: "Wikimedia Commons",
+          author: "Suicasmo",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source:
+            "https://commons.wikimedia.org/wiki/File:Bishamond%C5%8D_20161113-2.jpg",
+        },
+      },
     },
   ],
   stories: [
@@ -83,6 +98,38 @@ export const BISHAMONDO: KyotoSpot = {
     {
       id: "sanzenin",
       text: "三千院と毘沙門堂は、どちらも皇族が住職をつとめた天台宗の門跡寺院。御所とつながる寺のつくりを比べましょう。",
+    },
+  ],
+  missions: [
+    {
+      id: "m1",
+      kind: "find",
+      task: "宸殿の襖絵を、歩きながら見よう。どう見える？",
+      choices: [
+        "絵が動いているように見える",
+        "色が変わって見える",
+        "絵が消えて見える",
+        "絵が二重に見える",
+      ],
+      answer: 0,
+      reveal:
+        "絵が動いているように見える。「逆遠近法」という描き方で、狩野益信の作品です。",
+    },
+    {
+      id: "m2",
+      kind: "find",
+      task: "霊殿の天井を見上げよう。えがかれている動物は？",
+      choices: ["龍", "虎", "鶴", "鯉"],
+      answer: 0,
+      reveal: "龍。「八方睨みの龍」とよばれます。",
+    },
+    {
+      id: "m3",
+      kind: "read",
+      task: "案内を読もう。本殿は、どこの建物の様式を取り入れている？",
+      choices: ["金閣", "日光東照宮", "伊勢神宮", "清水寺"],
+      answer: 1,
+      reveal: "日光東照宮。1666年の建物で、徳川家の寄進によるものです。",
     },
   ],
   quiz: [
