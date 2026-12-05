@@ -417,7 +417,10 @@ export type NobelFigKey =
   | "erlanger-speed"
   | "gasser-question"
   | "gasser-groups"
-  | "gasser-arrive";
+  | "gasser-arrive"
+  | "pauli-question"
+  | "pauli-seats"
+  | "pauli-nucleus";
 
 export interface NobelLaureate {
   id: string;

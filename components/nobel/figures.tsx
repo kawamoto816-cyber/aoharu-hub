@@ -22306,6 +22306,108 @@ function GasserArrive() {
   );
 }
 
+function PauliQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>たくさんの電子は、どう軌道に入っている？</title>
+      <circle cx="100" cy="80" r="8" fill={RED} />
+      {[25, 45, 65].map((r) => (
+        <circle
+          key={r}
+          cx="100"
+          cy="80"
+          r={r}
+          fill="none"
+          stroke={GRAY}
+          strokeWidth="1.2"
+        />
+      ))}
+      {[
+        [125, 80],
+        [100, 35],
+        [55, 95],
+        [150, 60],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="5" fill={BLUE} />
+      ))}
+      <text
+        x="260"
+        y="85"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        どう入っている？
+      </text>
+    </svg>
+  );
+}
+
+function PauliSeats() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>同じ状態（同じ組の量子数）に、2つの電子は入れない</title>
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <rect
+            x={40 + i * 100}
+            y="50"
+            width="70"
+            height="40"
+            rx="6"
+            fill="#F3F4F6"
+            stroke={GRAY}
+            strokeWidth="1.5"
+          />
+          <circle cx={75 + i * 100} cy="70" r="8" fill={BLUE} />
+        </g>
+      ))}
+      <circle
+        cx="95"
+        cy="70"
+        r="8"
+        fill="#FECACA"
+        stroke={RED}
+        strokeWidth="1.5"
+        strokeDasharray="3 2"
+      />
+      <line x1="88" y1="63" x2="102" y2="77" stroke={RED} strokeWidth="2" />
+      <text x="180" y="125" textAnchor="middle" fontSize="11" {...T}>
+        1つの状態に入れる電子は1つだけ（排他原理）
+      </text>
+    </svg>
+  );
+}
+
+function PauliNucleus() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>陽子や中性子にもあてはまる</title>
+      {[
+        [160, 65, RED],
+        [180, 60, GRAY],
+        [170, 80, RED],
+        [190, 78, GRAY],
+        [178, 95, RED],
+        [198, 92, GRAY],
+      ].map(([x, y, c], i) => (
+        <circle
+          key={i}
+          cx={x as number}
+          cy={y as number}
+          r="10"
+          fill={c as string}
+          opacity="0.8"
+        />
+      ))}
+      <text x="180" y="135" textAnchor="middle" fontSize="11" {...T}>
+        原子核の中の陽子・中性子にもあてはまる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -22690,6 +22792,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "gasser-question": GasserQuestion,
   "gasser-groups": GasserGroups,
   "gasser-arrive": GasserArrive,
+  "pauli-question": PauliQuestion,
+  "pauli-seats": PauliSeats,
+  "pauli-nucleus": PauliNucleus,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
