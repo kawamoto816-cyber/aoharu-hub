@@ -120,6 +120,7 @@ export const WILLSTATTER: NobelLaureate = {
       href: "/learn/nobel/hfischer",
     },
     { label: "クーン（教え子）", href: "/learn/nobel/kuhn" },
+    { label: "サムナー（酵素を結晶にした）", href: "/learn/nobel/sumner" },
   ],
   sources: [
     {

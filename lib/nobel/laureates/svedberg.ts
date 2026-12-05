@@ -105,6 +105,7 @@ export const SVEDBERG: NobelLaureate = {
     { label: "高校理科（化学・コロイド）", href: "/learn/ko-rika" },
     { label: "ペラン（原子の実在）", href: "/learn/nobel/perrin" },
     { label: "ジグモンディ（コロイドのつぶ）", href: "/learn/nobel/zsigmondy" },
+    { label: "サムナー（ウプサラで研究した）", href: "/learn/nobel/sumner" },
   ],
   sources: [
     {

@@ -23032,6 +23032,167 @@ function BridgmanPressure() {
   );
 }
 
+function SumnerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酵素だけを、純粋にとり出せるか？</title>
+      <circle
+        cx="110"
+        cy="85"
+        r="50"
+        fill="#ECFDF5"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      {[
+        [90, 70],
+        [120, 60],
+        [100, 105],
+        [135, 95],
+        [80, 92],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="6" fill={i === 2 ? RED : GRAY} />
+      ))}
+      <text x="110" y="150" textAnchor="middle" fontSize="11" {...T}>
+        細胞の中（赤が酵素）
+      </text>
+      <text
+        x="260"
+        y="80"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        酵素だけを
+      </text>
+      <text
+        x="260"
+        y="100"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        とり出せる？
+      </text>
+    </svg>
+  );
+}
+
+function SumnerUrease() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ウレアーゼは、尿素をアンモニアと二酸化炭素に分ける</title>
+      <rect
+        x="20"
+        y="60"
+        width="80"
+        height="40"
+        rx="8"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="60" y="85" textAnchor="middle" fontSize="12" {...T}>
+        尿素
+      </text>
+      <line x1="105" y1="80" x2="185" y2="80" stroke={GRAY} strokeWidth="2" />
+      <circle cx="145" cy="80" r="16" fill={RED} />
+      <text
+        x="145"
+        y="118"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ウレアーゼ
+      </text>
+      <rect
+        x="200"
+        y="35"
+        width="130"
+        height="34"
+        rx="8"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="265" y="57" textAnchor="middle" fontSize="12" {...T}>
+        アンモニア
+      </text>
+      <rect
+        x="200"
+        y="92"
+        width="130"
+        height="34"
+        rx="8"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="265" y="114" textAnchor="middle" fontSize="12" {...T}>
+        二酸化炭素
+      </text>
+    </svg>
+  );
+}
+
+function SumnerCrystal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>豆から酵素の結晶をとり出した（1926年）</title>
+      <ellipse
+        cx="80"
+        cy="85"
+        rx="40"
+        ry="26"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="80" y="130" textAnchor="middle" fontSize="11" {...T}>
+        ある種類の豆
+      </text>
+      <line x1="130" y1="85" x2="200" y2="85" stroke={GRAY} strokeWidth="2" />
+      {[
+        [240, 70],
+        [270, 95],
+        [300, 65],
+      ].map(([x, y], i) => (
+        <polygon
+          key={i}
+          points={`${x},${y - 18} ${x + 14},${y} ${x},${y + 18} ${x - 14},${y}`}
+          fill="#EFF6FF"
+          stroke={BLUE}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text
+        x="270"
+        y="135"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        結晶＝タンパク質
+      </text>
+      <text
+        x="180"
+        y="25"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        1926年
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -23431,6 +23592,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bridgman-question": BridgmanQuestion,
   "bridgman-seal": BridgmanSeal,
   "bridgman-pressure": BridgmanPressure,
+  "sumner-question": SumnerQuestion,
+  "sumner-urease": SumnerUrease,
+  "sumner-crystal": SumnerCrystal,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

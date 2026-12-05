@@ -115,6 +115,7 @@ export const BUCHNER: NobelLaureate = {
       href: "/learn/nobel/efischer",
     },
     { label: "ハーデン（発酵と補酵素）", href: "/learn/nobel/harden" },
+    { label: "サムナー（酵素を結晶にした）", href: "/learn/nobel/sumner" },
   ],
   sources: [
     {
