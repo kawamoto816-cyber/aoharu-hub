@@ -107,6 +107,7 @@ export const SHERRINGTON: NobelLaureate = {
     { label: "カハール（神経のつくり）", href: "/learn/nobel/cajal" },
     { label: "エイドリアン（神経の信号）", href: "/learn/nobel/adrian" },
     { label: "デール（神経の化学伝達）", href: "/learn/nobel/dale" },
+    { label: "ハイマンス（呼吸の反射）", href: "/learn/nobel/heymans" },
   ],
   sources: [
     {

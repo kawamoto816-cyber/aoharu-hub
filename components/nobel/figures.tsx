@@ -21305,6 +21305,154 @@ function ButenandtHormones() {
   );
 }
 
+function HeymansQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>呼吸中枢は、体の状態をどうやって知る？</title>
+      <ellipse
+        cx="90"
+        cy="70"
+        rx="55"
+        ry="40"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="90" y="66" textAnchor="middle" fontSize="11" {...T}>
+        延髄の
+      </text>
+      <text x="90" y="82" textAnchor="middle" fontSize="11" {...T}>
+        呼吸中枢
+      </text>
+      <line x1="150" y1="70" x2="220" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="220,64 232,70 220,76" fill={GRAY} />
+      <rect
+        x="240"
+        y="50"
+        width="90"
+        height="40"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="285" y="75" textAnchor="middle" fontSize="11" {...T}>
+        呼吸の筋肉
+      </text>
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        体の状態をどう知る？
+      </text>
+    </svg>
+  );
+}
+
+function HeymansSensor() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>首の頸動脈洞と、心臓の近くの大動脈に注目</title>
+      <path
+        d="M180 140 L180 90 Q180 70 160 60 L130 20"
+        fill="none"
+        stroke={RED}
+        strokeWidth="6"
+      />
+      <path
+        d="M180 90 Q180 70 200 60 L230 20"
+        fill="none"
+        stroke={RED}
+        strokeWidth="6"
+      />
+      <circle
+        cx="180"
+        cy="88"
+        r="9"
+        fill="#FDE68A"
+        stroke="#D97706"
+        strokeWidth="2"
+      />
+      <text x="235" y="92" fontSize="11" {...T}>
+        頸動脈洞のあたり
+      </text>
+      <path
+        d="M100 150 Q100 120 140 118 L180 118"
+        fill="none"
+        stroke={RED}
+        strokeWidth="6"
+      />
+      <circle
+        cx="115"
+        cy="124"
+        r="9"
+        fill="#FDE68A"
+        stroke="#D97706"
+        strokeWidth="2"
+      />
+      <text x="20" y="150" fontSize="11" {...T}>
+        大動脈のあたり
+      </text>
+    </svg>
+  );
+}
+
+function HeymansReflex() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>化学受容器が血液の成分をはかり、呼吸中枢へ知らせる</title>
+      <rect
+        x="20"
+        y="50"
+        width="100"
+        height="40"
+        rx="8"
+        fill="#FDE68A"
+        stroke="#D97706"
+        strokeWidth="1.5"
+      />
+      <text x="70" y="75" textAnchor="middle" fontSize="11" {...T}>
+        化学受容器
+      </text>
+      <line
+        x1="125"
+        y1="70"
+        x2="185"
+        y2="70"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <polygon points="185,64 197,70 185,76" fill={BLUE} />
+      <rect
+        x="200"
+        y="50"
+        width="70"
+        height="40"
+        rx="8"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="235" y="75" textAnchor="middle" fontSize="11" {...T}>
+        呼吸中枢
+      </text>
+      <line x1="275" y1="70" x2="300" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="300,64 312,70 300,76" fill={GRAY} />
+      <text x="335" y="75" textAnchor="middle" fontSize="11" {...T}>
+        呼吸
+      </text>
+      <text x="70" y="115" textAnchor="middle" fontSize="10" {...T}>
+        血液の成分をはかる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -21665,6 +21813,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "butenandt-question": ButenandtQuestion,
   "butenandt-crystal": ButenandtCrystal,
   "butenandt-hormones": ButenandtHormones,
+  "heymans-question": HeymansQuestion,
+  "heymans-sensor": HeymansSensor,
+  "heymans-reflex": HeymansReflex,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

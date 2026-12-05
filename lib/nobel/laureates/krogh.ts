@@ -112,6 +112,7 @@ export const KROGH: NobelLaureate = {
     },
     { label: "アイントホーフェン（心電図）", href: "/learn/nobel/einthoven" },
     { label: "ヒル（筋肉の熱）", href: "/learn/nobel/hill" },
+    { label: "ハイマンス（呼吸の調節）", href: "/learn/nobel/heymans" },
   ],
   sources: [
     {

@@ -393,7 +393,10 @@ export type NobelFigKey =
   | "ruzicka-ring"
   | "butenandt-question"
   | "butenandt-crystal"
-  | "butenandt-hormones";
+  | "butenandt-hormones"
+  | "heymans-question"
+  | "heymans-sensor"
+  | "heymans-reflex";
 
 export interface NobelLaureate {
   id: string;
