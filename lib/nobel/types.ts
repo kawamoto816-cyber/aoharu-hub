@@ -171,7 +171,10 @@ export type NobelFigKey =
   | "rayleigh-timeline"
   | "arrhenius-question"
   | "arrhenius-ions"
-  | "arrhenius-timeline";
+  | "arrhenius-timeline"
+  | "cajal-question"
+  | "cajal-stain"
+  | "cajal-two";
 
 export interface NobelLaureate {
   id: string;

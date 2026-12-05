@@ -9611,6 +9611,205 @@ function ArrheniusTimeline() {
   );
 }
 
+// カハール：ふつうの顕微鏡では、細胞の形が見分けにくい
+function CajalQuestion() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        脳の細胞はこまかく入りくんでいて、1つひとつの形を見分けにくかった
+      </title>
+      <circle
+        cx="90"
+        cy="80"
+        r="64"
+        fill="#F3EFE6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {Array.from({ length: 26 }).map((_, i) => (
+        <circle
+          key={i}
+          cx={52 + ((i * 37) % 80)}
+          cy={42 + ((i * 23) % 78)}
+          r="5"
+          fill="#D8D2C4"
+        />
+      ))}
+      <text x="90" y="162" textAnchor="middle" fontSize="11" {...T}>
+        染めないと…
+      </text>
+      <text
+        x="250"
+        y="70"
+        textAnchor="middle"
+        fontSize="28"
+        fontWeight="900"
+        fill={RED}
+      >
+        ?
+      </text>
+      <text x="250" y="100" textAnchor="middle" fontSize="11" {...T}>
+        1つひとつの形が
+      </text>
+      <text x="250" y="118" textAnchor="middle" fontSize="11" {...T}>
+        見分けられない
+      </text>
+    </svg>
+  );
+}
+
+// ゴルジの黒い反応：銀で染めると、神経細胞の形が黒く浮かびあがる
+function CajalStain() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>硝酸銀で染めると、神経細胞の体と突起、細い枝まで黒く見える</title>
+      <rect
+        x="20"
+        y="16"
+        width="320"
+        height="130"
+        rx="10"
+        fill="#F7E7C4"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <circle cx="140" cy="80" r="14" fill={INK} />
+      {[
+        "M140 66 L120 30 L108 22",
+        "M128 72 L90 50 L70 44",
+        "M128 88 L92 112 L74 128",
+        "M150 92 L170 124 L166 140",
+        "M154 80 L230 80 L290 70 L320 66",
+      ].map((d, i) => (
+        <path
+          key={i}
+          d={d}
+          fill="none"
+          stroke={INK}
+          strokeWidth={i === 4 ? 3 : 2}
+          strokeLinecap="round"
+        />
+      ))}
+      <path
+        d="M120 30 L130 22 M90 50 L88 36 M92 112 L106 128 M290 70 L300 84"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1.4"
+      />
+      <text x="180" y="168" textAnchor="middle" fontSize="10.5" {...T}>
+        硝酸銀で染めると、突起や細い枝まで黒くたどれる
+      </text>
+      <text x="300" y="40" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        図はイメージ
+      </text>
+    </svg>
+  );
+}
+
+// ゴルジとカハールの考えのちがい
+function CajalTwo() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        ゴルジは神経がつながった網と考え、カハールは1つひとつ独立した細胞がシナプスで信号を伝えると考えた
+      </title>
+      <rect
+        x="10"
+        y="14"
+        width="160"
+        height="130"
+        rx="10"
+        fill="#FFF7D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="34"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        ゴルジの考え
+      </text>
+      <path
+        d="M30 70 Q60 50 90 70 T150 70 M30 100 Q60 80 90 100 T150 100 M60 60 L60 110 M120 60 L120 110"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text x="90" y="134" textAnchor="middle" fontSize="10.5" {...T}>
+        切れ目なくつながった網
+      </text>
+      <rect
+        x="190"
+        y="14"
+        width="160"
+        height="130"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="34"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        カハールの考え
+      </text>
+      {[215, 270, 325].map((x, i) => (
+        <g key={x}>
+          <circle cx={x} cy="85" r="9" fill={INK} />
+          {i < 2 && (
+            <line
+              x1={x + 9}
+              y1="85"
+              x2={x + 40}
+              y2="85"
+              stroke={INK}
+              strokeWidth="2"
+            />
+          )}
+          {i < 2 && (
+            <circle
+              cx={x + 46}
+              cy="85"
+              r="3"
+              fill="#fff"
+              stroke={RED}
+              strokeWidth="1.5"
+            />
+          )}
+        </g>
+      ))}
+      <text x="270" y="122" textAnchor="middle" fontSize="10.5" {...T}>
+        1つひとつ独立した細胞
+      </text>
+      <text x="270" y="137" textAnchor="middle" fontSize="9.5" fill={RED}>
+        すきま（シナプス）で信号を伝える
+      </text>
+      <text
+        x="180"
+        y="168"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        長い議論のすえ、カハールの考えが認められた
+      </text>
+      <text x="180" y="184" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        図はイメージです
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -9749,6 +9948,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "arrhenius-question": ArrheniusQuestion,
   "arrhenius-ions": ArrheniusIons,
   "arrhenius-timeline": ArrheniusTimeline,
+  "cajal-question": CajalQuestion,
+  "cajal-stain": CajalStain,
+  "cajal-two": CajalTwo,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
