@@ -121,6 +121,10 @@ export const WILLSTATTER: NobelLaureate = {
     },
     { label: "クーン（教え子）", href: "/learn/nobel/kuhn" },
     { label: "サムナー（酵素を結晶にした）", href: "/learn/nobel/sumner" },
+    {
+      label: "ロビンソン（植物の色素とアルカロイド）",
+      href: "/learn/nobel/robinson",
+    },
   ],
   sources: [
     {

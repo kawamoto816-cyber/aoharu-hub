@@ -447,7 +447,10 @@ export type NobelFigKey =
   | "muller-dose"
   | "appleton-question"
   | "appleton-reflect"
-  | "appleton-layers";
+  | "appleton-layers"
+  | "robinson-question"
+  | "robinson-amino"
+  | "robinson-synthesis";
 
 export interface NobelLaureate {
   id: string;

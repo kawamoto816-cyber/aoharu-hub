@@ -23679,6 +23679,142 @@ function AppletonLayers() {
   );
 }
 
+function RobinsonQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>植物は、どうやってアルカロイドをつくる？</title>
+      <line x1="90" y1="140" x2="90" y2="60" stroke={GREEN} strokeWidth="4" />
+      <ellipse cx="70" cy="80" rx="20" ry="10" fill={GREEN} />
+      <ellipse cx="110" cy="65" rx="20" ry="10" fill={GREEN} />
+      <circle cx="90" cy="50" r="12" fill="#FBCFE8" />
+      <text x="90" y="155" textAnchor="middle" fontSize="11" {...T}>
+        植物
+      </text>
+      <line x1="130" y1="90" x2="190" y2="90" stroke={GRAY} strokeWidth="2" />
+      <rect
+        x="200"
+        y="70"
+        width="120"
+        height="40"
+        rx="8"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="260" y="95" textAnchor="middle" fontSize="12" {...T}>
+        アルカロイド
+      </text>
+      <text
+        x="160"
+        y="80"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function RobinsonAmino() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>アミノ酸が、アルカロイドづくりに大切な役わり</title>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={60 + i * 35}
+          cy="80"
+          r="14"
+          fill="#FEF3C7"
+          stroke={YEL}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="95" y="120" textAnchor="middle" fontSize="11" {...T}>
+        アミノ酸
+      </text>
+      <line x1="150" y1="80" x2="210" y2="80" stroke={GRAY} strokeWidth="2" />
+      <rect
+        x="220"
+        y="60"
+        width="110"
+        height="40"
+        rx="8"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="275" y="85" textAnchor="middle" fontSize="12" {...T}>
+        アルカロイド
+      </text>
+      <text
+        x="180"
+        y="30"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        植物の中で
+      </text>
+    </svg>
+  );
+}
+
+function RobinsonSynthesis() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>3つのかんたんな分子から、アルカロイドを組み立てる（1917年）</title>
+      {[0, 1, 2].map((i) => (
+        <rect
+          key={i}
+          x="30"
+          y={30 + i * 38}
+          width="70"
+          height="28"
+          rx="6"
+          fill="#F3F4F6"
+          stroke={GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="65" y="150" textAnchor="middle" fontSize="11" {...T}>
+        かんたんな分子 3つ
+      </text>
+      <line x1="110" y1="80" x2="200" y2="80" stroke={GRAY} strokeWidth="2" />
+      <polygon
+        points="260,40 300,60 300,100 260,120 220,100 220,60"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="260"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        アルカロイド
+      </text>
+      <text
+        x="155"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1917年
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -24093,6 +24229,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "appleton-question": AppletonQuestion,
   "appleton-reflect": AppletonReflect,
   "appleton-layers": AppletonLayers,
+  "robinson-question": RobinsonQuestion,
+  "robinson-amino": RobinsonAmino,
+  "robinson-synthesis": RobinsonSynthesis,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
