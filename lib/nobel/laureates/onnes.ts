@@ -113,6 +113,10 @@ export const ONNES: NobelLaureate = {
       href: "/learn/nobel/waals",
     },
     { label: "ラムゼー（ヘリウムを見つけた）", href: "/learn/nobel/ramsay" },
+    {
+      label: "ブリッジマン（とても高い圧力の研究）",
+      href: "/learn/nobel/bridgman",
+    },
   ],
   sources: [
     {

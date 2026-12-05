@@ -429,7 +429,10 @@ export type NobelFigKey =
   | "chain-medicine"
   | "florey-question"
   | "florey-team"
-  | "florey-medicine";
+  | "florey-medicine"
+  | "bridgman-question"
+  | "bridgman-seal"
+  | "bridgman-pressure";
 
 export interface NobelLaureate {
   id: string;

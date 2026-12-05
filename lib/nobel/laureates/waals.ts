@@ -115,6 +115,10 @@ export const WAALS: NobelLaureate = {
       label: "カメルリング・オネス（ヘリウムの液化）",
       href: "/learn/nobel/onnes",
     },
+    {
+      label: "ブリッジマン（とても高い圧力の研究）",
+      href: "/learn/nobel/bridgman",
+    },
   ],
   sources: [
     {

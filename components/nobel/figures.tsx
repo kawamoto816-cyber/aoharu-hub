@@ -22885,6 +22885,153 @@ function FloreyMedicine() {
   );
 }
 
+function BridgmanQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>高い圧力をかけると、装置がこわれてしまう</title>
+      <rect
+        x="130"
+        y="40"
+        width="100"
+        height="80"
+        rx="8"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <path
+        d="M180 40 L172 60 L186 75 L176 95"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      {[
+        [110, 80, -1],
+        [250, 80, 1],
+      ].map(([x, y, d], i) => (
+        <line
+          key={i}
+          x1={x}
+          y1={y}
+          x2={x + d * 30}
+          y2={y}
+          stroke={RED}
+          strokeWidth="2"
+        />
+      ))}
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        すき間から、もれる・こわれる
+      </text>
+      <text
+        x="180"
+        y="25"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        どうすれば高い圧力に？
+      </text>
+    </svg>
+  );
+}
+
+function BridgmanSeal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>すき間をふさぐしかけと、外からのささえ</title>
+      <rect
+        x="120"
+        y="35"
+        width="120"
+        height="90"
+        rx="6"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <rect x="150" y="20" width="60" height="22" rx="4" fill={YEL} />
+      <text x="180" y="35" textAnchor="middle" fontSize="10" {...T}>
+        ふた
+      </text>
+      <rect x="146" y="42" width="68" height="6" fill={GREEN} />
+      <text
+        x="290"
+        y="48"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        すき間をふさぐ
+      </text>
+      <rect x="108" y="30" width="8" height="100" fill={GRAY} />
+      <rect x="244" y="30" width="8" height="100" fill={GRAY} />
+      <text x="60" y="85" textAnchor="middle" fontSize="11" {...T}>
+        外からささえる
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        もれをなくして、もっと高い圧力へ
+      </text>
+    </svg>
+  );
+}
+
+function BridgmanPressure() {
+  const bars = [
+    { label: "大気", h: 6 },
+    { label: "10万気圧", h: 100 },
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>大気の10万倍までの圧力で、100をこえる物質を調べた</title>
+      {bars.map((b, i) => (
+        <g key={b.label}>
+          <rect
+            x={70 + i * 90}
+            y={130 - b.h}
+            width="50"
+            height={b.h}
+            fill={i ? BLUE : GRAY}
+          />
+          <text
+            x={95 + i * 90}
+            y="148"
+            textAnchor="middle"
+            fontSize="11"
+            {...T}
+          >
+            {b.label}
+          </text>
+        </g>
+      ))}
+      <text
+        x="290"
+        y="70"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        100をこえる
+      </text>
+      <text
+        x="290"
+        y="90"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        物質を調べた
+      </text>
+      <text x="150" y="22" textAnchor="middle" fontSize="10" {...T}>
+        （棒の長さは目安）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -23281,6 +23428,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "florey-question": FloreyQuestion,
   "florey-team": FloreyTeam,
   "florey-medicine": FloreyMedicine,
+  "bridgman-question": BridgmanQuestion,
+  "bridgman-seal": BridgmanSeal,
+  "bridgman-pressure": BridgmanPressure,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
