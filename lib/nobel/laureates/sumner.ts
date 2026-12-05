@@ -116,6 +116,10 @@ export const SUMNER: NobelLaureate = {
       label: "スヴェドベリ（ウプサラで研究した先）",
       href: "/learn/nobel/svedberg",
     },
+    {
+      label: "ノースロップ（ほかの酵素も結晶に・同じ年の受賞）",
+      href: "/learn/nobel/northrop",
+    },
   ],
   sources: [
     {

@@ -23193,6 +23193,131 @@ function SumnerCrystal() {
   );
 }
 
+function NorthropQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ウレアーゼのほかの酵素も、結晶にできる？</title>
+      <polygon
+        points="80,50 100,80 80,110 60,80"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="80" y="135" textAnchor="middle" fontSize="11" {...T}>
+        ウレアーゼ（サムナー）
+      </text>
+      {[200, 250, 300].map((x) => (
+        <g key={x}>
+          <circle
+            cx={x}
+            cy="80"
+            r="18"
+            fill="#F3F4F6"
+            stroke={GRAY}
+            strokeWidth="1.5"
+            strokeDasharray="4 3"
+          />
+          <text
+            x={x}
+            y="86"
+            textAnchor="middle"
+            fontSize="16"
+            fontWeight="900"
+            fill={RED}
+          >
+            ？
+          </text>
+        </g>
+      ))}
+      <text x="250" y="135" textAnchor="middle" fontSize="11" {...T}>
+        ほかの酵素は？
+      </text>
+    </svg>
+  );
+}
+
+function NorthropPepsin() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>消化の酵素ペプシンを結晶にした（1929年）</title>
+      <path
+        d="M60 50 L100 50 L100 75 L115 115 L45 115 L60 75 Z"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="80" y="138" textAnchor="middle" fontSize="11" {...T}>
+        とり出す前
+      </text>
+      <line x1="130" y1="85" x2="200" y2="85" stroke={GRAY} strokeWidth="2" />
+      <polygon
+        points="260,55 285,85 260,115 235,85"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="260"
+        y="138"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        ペプシンの結晶
+      </text>
+      <text
+        x="180"
+        y="28"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        1929年
+      </text>
+    </svg>
+  );
+}
+
+function NorthropEnzymes() {
+  const names = ["ペプシン", "トリプシン", "キモトリプシン"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>同じ方法で、ほかの消化の酵素も結晶に。どれもタンパク質</title>
+      {names.map((n, i) => (
+        <g key={n}>
+          <polygon
+            points={`${70 + i * 110},45 ${92 + i * 110},75 ${70 + i * 110},105 ${48 + i * 110},75`}
+            fill="#EFF6FF"
+            stroke={BLUE}
+            strokeWidth="1.5"
+          />
+          <text
+            x={70 + i * 110}
+            y="125"
+            textAnchor="middle"
+            fontSize="11"
+            {...T}
+          >
+            {n}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        どれもタンパク質
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -23595,6 +23720,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "sumner-question": SumnerQuestion,
   "sumner-urease": SumnerUrease,
   "sumner-crystal": SumnerCrystal,
+  "northrop-question": NorthropQuestion,
+  "northrop-pepsin": NorthropPepsin,
+  "northrop-enzymes": NorthropEnzymes,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
