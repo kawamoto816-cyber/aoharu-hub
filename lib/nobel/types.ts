@@ -222,7 +222,10 @@ export type NobelFigKey =
   | "werner-mirror"
   | "laue-unknown"
   | "laue-grating"
-  | "laue-pattern";
+  | "laue-pattern"
+  | "bragg-question"
+  | "bragg-layers"
+  | "bragg-structure";
 
 export interface NobelLaureate {
   id: string;

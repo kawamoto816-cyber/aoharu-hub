@@ -106,6 +106,7 @@ export const LAUE: NobelLaureate = {
     { label: "高校理科（物理・波の回折）", href: "/learn/ko-rika" },
     { label: "レントゲン（X線の発見）", href: "/learn/nobel/rontgen" },
     { label: "プランク（ラウエの先生）", href: "/learn/nobel/planck" },
+    { label: "ブラッグ父子（X線で結晶を調べる）", href: "/learn/nobel/bragg" },
   ],
   sources: [
     {

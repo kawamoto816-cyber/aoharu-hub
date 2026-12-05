@@ -12828,6 +12828,195 @@ function LauePattern() {
   );
 }
 
+function BraggQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>回折の模様から、原子のならびをどう読みとるか</title>
+      <circle cx="80" cy="75" r="50" fill="#1A1C2E" />
+      {[
+        [0, 0],
+        [0, -30],
+        [0, 30],
+        [-30, 0],
+        [30, 0],
+        [-21, -21],
+        [21, 21],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={80 + x} cy={75 + y} r="3.5" fill="#fff" />
+      ))}
+      <text x="80" y="145" textAnchor="middle" fontSize="10" {...T}>
+        ラウエの回折の模様（1912年）
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="220"
+        y="35"
+        width="120"
+        height="80"
+        rx="10"
+        fill="#F1F2F7"
+        stroke={GRAY}
+        strokeWidth="1.3"
+      />
+      <text
+        x="280"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        原子のならび
+      </text>
+      <text x="280" y="95" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function BraggLayers() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        X線の波長・当たる角度・原子の層の間かくには、決まった関係がある
+      </title>
+      {[0, 1, 2].map((r) => (
+        <g key={r}>
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((c) => (
+            <circle
+              key={c}
+              cx={60 + c * 32}
+              cy={100 + r * 26}
+              r="4"
+              fill={INK}
+            />
+          ))}
+        </g>
+      ))}
+      <line x1="40" y1="30" x2="156" y2="100" stroke={BLUE} strokeWidth="2" />
+      <line x1="156" y1="100" x2="272" y2="30" stroke={BLUE} strokeWidth="2" />
+      <line
+        x1="40"
+        y1="56"
+        x2="170"
+        y2="126"
+        stroke={BLUE}
+        strokeWidth="1.5"
+        strokeDasharray="4 3"
+      />
+      <line
+        x1="170"
+        y1="126"
+        x2="300"
+        y2="56"
+        stroke={BLUE}
+        strokeWidth="1.5"
+        strokeDasharray="4 3"
+      />
+      <text x="40" y="22" fontSize="10" fill={BLUE}>
+        X線
+      </text>
+      <line
+        x1="330"
+        y1="100"
+        x2="330"
+        y2="126"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="322" y="118" textAnchor="end" fontSize="9.5" fill={RED}>
+        層の間かく
+      </text>
+      <text
+        x="180"
+        y="182"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        波長・当たる角度・層の間かくに、決まった関係
+      </text>
+    </svg>
+  );
+}
+
+function BraggStructure() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        父と子の共同研究（1913〜1914年）が、X線で結晶を調べる新しい分野をつくった
+      </title>
+      <rect
+        x="20"
+        y="30"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="80"
+        y="60"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        父 ヘンリー
+      </text>
+      <rect
+        x="220"
+        y="30"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#EAF7EE"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="280"
+        y="60"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        子 ローレンス
+      </text>
+      <text x="180" y="60" textAnchor="middle" fontSize="16" {...T}>
+        ＋
+      </text>
+      <rect
+        x="70"
+        y="100"
+        width="220"
+        height="40"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="180"
+        y="125"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        X線で結晶のつくりを調べる分野
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -13017,6 +13206,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "laue-unknown": LaueUnknown,
   "laue-grating": LaueGrating,
   "laue-pattern": LauePattern,
+  "bragg-question": BraggQuestion,
+  "bragg-layers": BraggLayers,
+  "bragg-structure": BraggStructure,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
