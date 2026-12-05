@@ -390,7 +390,10 @@ export type NobelFigKey =
   | "lawrence-isotopes"
   | "ruzicka-question"
   | "ruzicka-isoprene"
-  | "ruzicka-ring";
+  | "ruzicka-ring"
+  | "butenandt-question"
+  | "butenandt-crystal"
+  | "butenandt-hormones";
 
 export interface NobelLaureate {
   id: string;

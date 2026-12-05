@@ -110,6 +110,7 @@ export const RUZICKA: NobelLaureate = {
     { label: "ヴィンダウス（ステロール）", href: "/learn/nobel/windaus" },
     { label: "ヴィーラント（胆汁酸）", href: "/learn/nobel/wieland" },
     { label: "クーン（同じころの化学賞）", href: "/learn/nobel/kuhn" },
+    { label: "ブーテナント（同じ年の受賞）", href: "/learn/nobel/butenandt" },
   ],
   sources: [
     {

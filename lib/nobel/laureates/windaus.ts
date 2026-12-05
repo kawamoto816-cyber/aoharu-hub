@@ -113,6 +113,7 @@ export const WINDAUS: NobelLaureate = {
       href: "/learn/nobel/hfischer",
     },
     { label: "ルジチカ（テルペンとホルモン）", href: "/learn/nobel/ruzicka" },
+    { label: "ブーテナント（教え子）", href: "/learn/nobel/butenandt" },
   ],
   sources: [
     {

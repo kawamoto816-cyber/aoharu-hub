@@ -21188,6 +21188,123 @@ function RuzickaRing() {
   );
 }
 
+function ButenandtQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ホルモンは、体の中で信号を伝える物質</title>
+      <rect
+        x="30"
+        y="50"
+        width="80"
+        height="40"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="70" y="75" textAnchor="middle" fontSize="11" {...T}>
+        器官
+      </text>
+      <rect
+        x="250"
+        y="50"
+        width="80"
+        height="40"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="290" y="75" textAnchor="middle" fontSize="11" {...T}>
+        細胞
+      </text>
+      {[140, 170, 200].map((x) => (
+        <circle key={x} cx={x} cy="70" r="6" fill={RED} />
+      ))}
+      <text x="180" y="45" textAnchor="middle" fontSize="11" {...T}>
+        ホルモン（信号）
+      </text>
+      <text
+        x="180"
+        y="125"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        どんな物質？
+      </text>
+    </svg>
+  );
+}
+
+function ButenandtCrystal() {
+  const crystal = (x: number) =>
+    `${x},40 ${x + 18},55 ${x + 18},85 ${x},100 ${x - 18},85 ${x - 18},55`;
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ホルモンを純粋な結晶としてとり出す</title>
+      <polygon
+        points={crystal(110)}
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="110" y="125" textAnchor="middle" fontSize="11" {...T}>
+        エストロン（1929年）
+      </text>
+      <polygon
+        points={crystal(250)}
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="250" y="125" textAnchor="middle" fontSize="11" {...T}>
+        アンドロステロン（1931年）
+      </text>
+    </svg>
+  );
+}
+
+function ButenandtHormones() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>アンドロステロンからテストステロンを作る</title>
+      <rect
+        x="25"
+        y="50"
+        width="120"
+        height="40"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="85" y="75" textAnchor="middle" fontSize="11" {...T}>
+        アンドロステロン
+      </text>
+      <line x1="150" y1="70" x2="200" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="200,64 212,70 200,76" fill={GRAY} />
+      <rect
+        x="217"
+        y="50"
+        width="120"
+        height="40"
+        rx="8"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="277" y="75" textAnchor="middle" fontSize="11" {...T}>
+        テストステロン
+      </text>
+      <text x="180" y="120" textAnchor="middle" fontSize="11" {...T}>
+        1939年、ルジチカも別に同じことをなしとげた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -21545,6 +21662,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ruzicka-question": RuzickaQuestion,
   "ruzicka-isoprene": RuzickaIsoprene,
   "ruzicka-ring": RuzickaRing,
+  "butenandt-question": ButenandtQuestion,
+  "butenandt-crystal": ButenandtCrystal,
+  "butenandt-hormones": ButenandtHormones,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
