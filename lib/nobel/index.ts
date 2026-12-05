@@ -83,6 +83,7 @@ import { CTRWILSON } from "./laureates/ctrwilson";
 import { WINDAUS } from "./laureates/windaus";
 import { RICHARDSON } from "./laureates/richardson";
 import { NICOLLE } from "./laureates/nicolle";
+import { BROGLIE } from "./laureates/broglie";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -195,6 +196,7 @@ export const NOBEL: NobelLaureate[] = [
   WINDAUS,
   RICHARDSON,
   NICOLLE,
+  BROGLIE,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

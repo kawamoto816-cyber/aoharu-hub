@@ -297,7 +297,10 @@ export type NobelFigKey =
   | "richardson-law"
   | "nicolle-question"
   | "nicolle-clean"
-  | "nicolle-louse";
+  | "nicolle-louse"
+  | "broglie-question"
+  | "broglie-wave"
+  | "broglie-crystal";
 
 export interface NobelLaureate {
   id: string;

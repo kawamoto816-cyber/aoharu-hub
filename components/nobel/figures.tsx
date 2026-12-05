@@ -16696,6 +16696,130 @@ function NicolleLouse() {
   );
 }
 
+function BroglieQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光は波でもつぶでもある。では電子は？</title>
+      <text
+        x="90"
+        y="30"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        光
+      </text>
+      <path
+        d="M40 60 q8 -12 16 0 t16 0 t16 0 t16 0 t16 0 t16 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <circle cx="70" cy="95" r="6" fill={YEL} />
+      <circle cx="95" cy="95" r="6" fill={YEL} />
+      <circle cx="120" cy="95" r="6" fill={YEL} />
+      <text x="90" y="125" textAnchor="middle" fontSize="10" {...T}>
+        波でも、つぶでもある
+      </text>
+      <text
+        x="270"
+        y="30"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        電子
+      </text>
+      <circle
+        cx="270"
+        cy="78"
+        r="12"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="82" textAnchor="middle" fontSize="10" {...T}>
+        e
+      </text>
+      <text x="270" y="125" textAnchor="middle" fontSize="10" fill={RED}>
+        つぶ。でも波でもある？
+      </text>
+    </svg>
+  );
+}
+
+function BroglieWave() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子のようなつぶも、波としてあらわせる</title>
+      <circle
+        cx="60"
+        cy="80"
+        r="12"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="60" y="84" textAnchor="middle" fontSize="10" {...T}>
+        e
+      </text>
+      <text x="110" y="85" textAnchor="middle" fontSize="16" fill={GRAY}>
+        ＝
+      </text>
+      <path
+        d="M140 80 q10 -20 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1924年、電子も「波」としてあらわせると考えた
+      </text>
+    </svg>
+  );
+}
+
+function BroglieCrystal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子を結晶にあてると、波のように広がった</title>
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2, 3].map((c) => (
+          <circle
+            key={`${r}-${c}`}
+            cx={150 + c * 16}
+            cy={50 + r * 16}
+            r="4"
+            fill={GRAY}
+          />
+        )),
+      )}
+      <text x="174" y="135" textAnchor="middle" fontSize="10" {...T}>
+        結晶
+      </text>
+      <line x1="30" y1="74" x2="140" y2="74" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="64" textAnchor="middle" fontSize="10" {...T}>
+        電子の流れ
+      </text>
+      <line x1="210" y1="74" x2="320" y2="30" stroke={RED} strokeWidth="2" />
+      <line x1="210" y1="74" x2="320" y2="74" stroke={RED} strokeWidth="2" />
+      <line x1="210" y1="74" x2="320" y2="118" stroke={RED} strokeWidth="2" />
+      <text x="290" y="150" textAnchor="middle" fontSize="10" fill={RED}>
+        波のように広がる（1927年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -16960,6 +17084,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "nicolle-question": NicolleQuestion,
   "nicolle-clean": NicolleClean,
   "nicolle-louse": NicolleLouse,
+  "broglie-question": BroglieQuestion,
+  "broglie-wave": BroglieWave,
+  "broglie-crystal": BroglieCrystal,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
