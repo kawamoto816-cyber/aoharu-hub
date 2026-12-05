@@ -471,7 +471,10 @@ export type NobelFigKey =
   | "giauque-cold"
   | "whess-question"
   | "whess-brain"
-  | "whess-map";
+  | "whess-map"
+  | "powell-question"
+  | "powell-emulsion"
+  | "powell-pion";
 
 export interface NobelLaureate {
   id: string;

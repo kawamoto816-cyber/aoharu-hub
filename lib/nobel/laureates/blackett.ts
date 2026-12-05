@@ -122,6 +122,10 @@ export const BLACKETT: NobelLaureate = {
       href: "/learn/nobel/franck",
     },
     { label: "ヘス（宇宙線）", href: "/learn/nobel/hess" },
+    {
+      label: "パウエル（写真の乳剤で宇宙線を調べた）",
+      href: "/learn/nobel/powell",
+    },
   ],
   sources: [
     {

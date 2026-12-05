@@ -145,6 +145,10 @@ export const YUKAWA: NobelLaureate = {
       label: "北川進（湯川の本で「無用の用」を知った化学者）",
       href: "/learn/nobel/kitagawa",
     },
+    {
+      label: "パウエル（予言した中間子を見つけた）",
+      href: "/learn/nobel/powell",
+    },
   ],
   sources: [
     {

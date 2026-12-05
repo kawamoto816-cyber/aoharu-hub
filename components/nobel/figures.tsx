@@ -24817,6 +24817,126 @@ function WhessMap() {
   );
 }
 
+function PowellQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>陽子と中性子を結びつける力を伝える粒はある？</title>
+      <circle cx="120" cy="80" r="22" fill={RED} />
+      <text
+        x="120"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill="#fff"
+      >
+        陽子
+      </text>
+      <circle cx="240" cy="80" r="22" fill={GRAY} />
+      <text
+        x="240"
+        y="85"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill="#fff"
+      >
+        中性子
+      </text>
+      <circle cx="180" cy="80" r="7" fill={YEL} />
+      <text
+        x="180"
+        y="125"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        中間子は本当にある？
+      </text>
+      <text x="180" y="30" textAnchor="middle" fontSize="11" {...T}>
+        湯川の予言
+      </text>
+    </svg>
+  );
+}
+
+function PowellEmulsion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>乳剤の中を通った粒が、すじを残す</title>
+      <rect
+        x="40"
+        y="40"
+        width="280"
+        height="80"
+        rx="4"
+        fill="#F3F4F6"
+        stroke={GRAY}
+      />
+      <path
+        d="M60 60 L140 75 L230 70 L300 100"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text x="180" y="30" textAnchor="middle" fontSize="11" {...T}>
+        写真の乳剤
+      </text>
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        すじの長さ＝粒が進んだ道のり
+      </text>
+    </svg>
+  );
+}
+
+function PowellPion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>宇宙線が原子核にぶつかって、パイ中間子ができる</title>
+      <line
+        x1="30"
+        y1="30"
+        x2="150"
+        y2="80"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="5 3"
+      />
+      <text x="40" y="22" fontSize="11" {...T}>
+        宇宙線
+      </text>
+      <circle cx="160" cy="84" r="12" fill={GRAY} />
+      <text x="160" y="115" textAnchor="middle" fontSize="10" {...T}>
+        原子核
+      </text>
+      <path
+        d="M172 80 L240 55 L300 60"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text
+        x="300"
+        y="45"
+        textAnchor="end"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        パイ中間子（1947年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -25255,6 +25375,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "whess-question": WhessQuestion,
   "whess-brain": WhessBrain,
   "whess-map": WhessMap,
+  "powell-question": PowellQuestion,
+  "powell-emulsion": PowellEmulsion,
+  "powell-pion": PowellPion,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
