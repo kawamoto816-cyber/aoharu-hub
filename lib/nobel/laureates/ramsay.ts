@@ -111,6 +111,10 @@ export const RAMSAY: NobelLaureate = {
     },
     { label: "キュリー（放射能）", href: "/learn/nobel/curie" },
     { label: "ラザフォード（原子核の発見）", href: "/learn/nobel/rutherford" },
+    {
+      label: "ソディ（ラジウムからヘリウム・同位体）",
+      href: "/learn/nobel/soddy",
+    },
   ],
   sources: [
     {

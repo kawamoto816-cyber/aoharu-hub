@@ -14256,6 +14256,189 @@ function NernstThird() {
   );
 }
 
+function SoddyPuzzle() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        知られている元素とそっくりなのに、放射能がちがう物質がたくさん見つかった
+      </title>
+      <rect
+        x="20"
+        y="50"
+        width="80"
+        height="60"
+        rx="8"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="60"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        元素X
+      </text>
+      <text x="140" y="85" textAnchor="middle" fontSize="16" {...T}>
+        ≒
+      </text>
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <rect
+            x={180 + i * 58}
+            y="50"
+            width="50"
+            height="60"
+            rx="8"
+            fill="#FDEDE8"
+            stroke={RED}
+            strokeWidth="1.5"
+          />
+          <text
+            x={205 + i * 58}
+            y="85"
+            textAnchor="middle"
+            fontSize="14"
+            fill={RED}
+          >
+            ？
+          </text>
+        </g>
+      ))}
+      <text x="180" y="140" textAnchor="middle" fontSize="10" {...T}>
+        化学的にはそっくり。でも放射能がちがう
+      </text>
+    </svg>
+  );
+}
+
+function SoddyShift() {
+  const cells = ["", "", "", "", ""];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        アルファ線を出すと、元素は周期表で2つ前の場所にうつる（変位則）
+      </title>
+      {cells.map((_, i) => (
+        <rect
+          key={i}
+          x={40 + i * 56}
+          y="60"
+          width="50"
+          height="40"
+          rx="4"
+          fill={i === 1 ? "#FFF6DB" : i === 3 ? "#EEF1FB" : "#F4F5FA"}
+          stroke={i === 1 ? YEL : i === 3 ? BLUE : GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text
+        x="233"
+        y="85"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        もと
+      </text>
+      <text
+        x="121"
+        y="85"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        あと
+      </text>
+      <path
+        d="M233 55 Q177 15 121 55"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <polygon points="121,55 118,44 128,48" fill={RED} />
+      <text
+        x="177"
+        y="28"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        アルファ線を出すと2つ前へ
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="10" {...T}>
+        周期表のならび
+      </text>
+    </svg>
+  );
+}
+
+function SoddyIsotope() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>同位体：化学的には同じで、重さがちがう原子</title>
+      <rect
+        x="20"
+        y="20"
+        width="320"
+        height="110"
+        rx="12"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x="180"
+        y="40"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        同じ元素（化学的な性質は同じ）
+      </text>
+      <circle
+        cx="110"
+        cy="85"
+        r="20"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="110" y="89" textAnchor="middle" fontSize="10" fill={BLUE}>
+        軽い
+      </text>
+      <circle
+        cx="250"
+        cy="85"
+        r="28"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="250" y="89" textAnchor="middle" fontSize="10" fill={RED}>
+        重い
+      </text>
+      <text
+        x="180"
+        y="155"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ＝ 同位体（1913年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -14469,6 +14652,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "nernst-equilibrium": NernstEquilibrium,
   "nernst-cold": NernstCold,
   "nernst-third": NernstThird,
+  "soddy-puzzle": SoddyPuzzle,
+  "soddy-shift": SoddyShift,
+  "soddy-isotope": SoddyIsotope,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

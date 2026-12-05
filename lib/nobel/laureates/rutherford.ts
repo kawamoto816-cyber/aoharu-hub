@@ -131,6 +131,7 @@ export const RUTHERFORD: NobelLaureate = {
       label: "J.J.トムソン（ラザフォードの先生・電子の発見）",
       href: "/learn/nobel/jjthomson",
     },
+    { label: "ソディ（同位体）", href: "/learn/nobel/soddy" },
   ],
   sources: [
     {

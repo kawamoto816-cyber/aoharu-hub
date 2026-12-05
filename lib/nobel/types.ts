@@ -246,7 +246,10 @@ export type NobelFigKey =
   | "guillaume-invar"
   | "nernst-equilibrium"
   | "nernst-cold"
-  | "nernst-third";
+  | "nernst-third"
+  | "soddy-puzzle"
+  | "soddy-shift"
+  | "soddy-isotope";
 
 export interface NobelLaureate {
   id: string;
