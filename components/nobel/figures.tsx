@@ -12283,6 +12283,169 @@ function CarrelCold() {
   );
 }
 
+function RichetQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>同じものが2回入ると、体はいつも守られるのか</title>
+      <rect
+        x="20"
+        y="40"
+        width="130"
+        height="60"
+        rx="10"
+        fill="#EAF7EE"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="85"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        1回目
+      </text>
+      <text x="85" y="86" textAnchor="middle" fontSize="10" {...T}>
+        守る力（免疫）がつく？
+      </text>
+      <line x1="150" y1="70" x2="210" y2="70" stroke={GRAY} strokeWidth="1.5" />
+      <rect
+        x="210"
+        y="40"
+        width="130"
+        height="60"
+        rx="10"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="275"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        2回目
+      </text>
+      <text x="275" y="86" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10.5" {...T}>
+        2回目も、体はいつも守られるのだろうか
+      </text>
+    </svg>
+  );
+}
+
+function RichetSecond() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        1回目の少しの毒ではほとんど反応しないが、2〜3週間後の2回目ではげしい反応
+      </title>
+      <line x1="30" y1="130" x2="330" y2="130" stroke={INK} strokeWidth="1.3" />
+      <circle cx="70" cy="130" r="6" fill={BLUE} />
+      <text x="70" y="152" textAnchor="middle" fontSize="10" {...T}>
+        1回目（少し）
+      </text>
+      <rect x="30" y="104" width="80" height="16" rx="4" fill="#EAF7EE" />
+      <text x="70" y="116" textAnchor="middle" fontSize="9.5" fill={GREEN}>
+        ほぼ反応なし
+      </text>
+      <text x="180" y="122" textAnchor="middle" fontSize="10" fill={GRAY}>
+        2〜3週間
+      </text>
+      <circle cx="290" cy="130" r="6" fill={RED} />
+      <text x="290" y="152" textAnchor="middle" fontSize="10" {...T}>
+        2回目（少し）
+      </text>
+      <path
+        d="M275 110 L285 60 L295 110 Z"
+        fill="#F7C7BC"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="290"
+        y="50"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        はげしい反応
+      </text>
+      <text x="180" y="175" textAnchor="middle" fontSize="10" fill={GRAY}>
+        2回を同時か数日以内にすると、反応は起きなかった
+      </text>
+    </svg>
+  );
+}
+
+function RichetAllergy() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>守るプロフィラキシーの反対で、アナフィラキシーと名づけた</title>
+      <rect
+        x="20"
+        y="30"
+        width="140"
+        height="56"
+        rx="10"
+        fill="#EAF7EE"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="54"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        プロフィラキシー
+      </text>
+      <text x="90" y="74" textAnchor="middle" fontSize="10" {...T}>
+        体を守る
+      </text>
+      <text x="180" y="64" textAnchor="middle" fontSize="11" fill={GRAY}>
+        ⇔
+      </text>
+      <rect
+        x="200"
+        y="30"
+        width="140"
+        height="56"
+        rx="10"
+        fill="#FFF0EC"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="54"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        アナフィラキシー
+      </text>
+      <text x="270" y="74" textAnchor="middle" fontSize="10" {...T}>
+        体が敏感になる
+      </text>
+      <text x="180" y="125" textAnchor="middle" fontSize="10.5" {...T}>
+        アレルギーの理解に、大切な意味をもった
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -12463,6 +12626,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "carrel-vessel": CarrelVessel,
   "carrel-triangle": CarrelTriangle,
   "carrel-cold": CarrelCold,
+  "richet-question": RichetQuestion,
+  "richet-second": RichetSecond,
+  "richet-allergy": RichetAllergy,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

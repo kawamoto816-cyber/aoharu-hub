@@ -213,7 +213,10 @@ export type NobelFigKey =
   | "onnes-super"
   | "carrel-vessel"
   | "carrel-triangle"
-  | "carrel-cold";
+  | "carrel-cold"
+  | "richet-question"
+  | "richet-second"
+  | "richet-allergy";
 
 export interface NobelLaureate {
   id: string;
