@@ -18341,6 +18341,126 @@ function AdrianCount() {
   );
 }
 
+function SchrodingerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水素はうまく説明できたが、複雑な原子には広げられなかった</title>
+      <circle cx="90" cy="70" r="8" fill={RED} />
+      <circle
+        cx="90"
+        cy="70"
+        r="32"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <circle cx="122" cy="70" r="4" fill={BLUE} />
+      <text x="90" y="128" textAnchor="middle" fontSize="11" {...T}>
+        水素：説明できた
+      </text>
+      <circle cx="270" cy="70" r="10" fill={RED} />
+      {[24, 36, 48].map((r) => (
+        <circle
+          key={r}
+          cx="270"
+          cy="70"
+          r={r}
+          fill="none"
+          stroke={GRAY}
+          strokeWidth="1"
+          strokeDasharray="3 3"
+        />
+      ))}
+      <text
+        x="330"
+        y="40"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="270" y="140" textAnchor="middle" fontSize="11" {...T}>
+        複雑な原子：広げられない
+      </text>
+    </svg>
+  );
+}
+
+function SchrodingerWave() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子を、つぶとしても波としても考える</title>
+      <circle cx="70" cy="70" r="12" fill={BLUE} />
+      <text x="70" y="115" textAnchor="middle" fontSize="11" {...T}>
+        つぶ
+      </text>
+      <text x="140" y="75" textAnchor="middle" fontSize="16" {...T}>
+        ＝
+      </text>
+      <path
+        d="M180 70 q15 -30 30 0 t30 0 t30 0 t30 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <text x="240" y="115" textAnchor="middle" fontSize="11" {...T}>
+        波
+      </text>
+      <text
+        x="180"
+        y="148"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        電子を波として考えて、計算する
+      </text>
+    </svg>
+  );
+}
+
+function SchrodingerLevels() {
+  const ys = [120, 80, 55, 40];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>波動方程式で、電子のエネルギーの段を計算できた</title>
+      {ys.map((y, i) => (
+        <line
+          key={y}
+          x1="80"
+          y1={y}
+          x2="220"
+          y2={y}
+          stroke={i === 0 ? RED : BLUE}
+          strokeWidth="2.5"
+        />
+      ))}
+      <text x="230" y="124" fontSize="10" {...T}>
+        いちばん低い段
+      </text>
+      <text x="230" y="44" fontSize="10" {...T}>
+        高い段
+      </text>
+      <text x="40" y="85" textAnchor="middle" fontSize="10" fill={GRAY}>
+        エネルギー
+      </text>
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1926年 波動方程式で、段を正しく計算できた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -18641,6 +18761,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "adrian-question": AdrianQuestion,
   "adrian-amp": AdrianAmp,
   "adrian-count": AdrianCount,
+  "schrodinger-question": SchrodingerQuestion,
+  "schrodinger-wave": SchrodingerWave,
+  "schrodinger-levels": SchrodingerLevels,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

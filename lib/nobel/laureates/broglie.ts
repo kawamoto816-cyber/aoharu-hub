@@ -104,6 +104,10 @@ export const BROGLIE: NobelLaureate = {
     { label: "アインシュタイン（光の量子）", href: "/learn/nobel/einstein" },
     { label: "コンプトン（光のつぶ）", href: "/learn/nobel/compton" },
     { label: "ハイゼンベルク（量子力学）", href: "/learn/nobel/heisenberg" },
+    {
+      label: "シュレーディンガー（波動方程式）",
+      href: "/learn/nobel/schrodinger",
+    },
   ],
   sources: [
     {

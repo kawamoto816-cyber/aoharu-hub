@@ -111,6 +111,10 @@ export const HEISENBERG: NobelLaureate = {
     { label: "高校理科（物理・原子）", href: "/learn/ko-rika" },
     { label: "ボーア（原子のモデル）", href: "/learn/nobel/bohr" },
     { label: "ド・ブロイ（電子の波）", href: "/learn/nobel/broglie" },
+    {
+      label: "シュレーディンガー（波動方程式）",
+      href: "/learn/nobel/schrodinger",
+    },
   ],
   sources: [
     {

@@ -333,7 +333,10 @@ export type NobelFigKey =
   | "sherrington-integrate"
   | "adrian-question"
   | "adrian-amp"
-  | "adrian-count";
+  | "adrian-count"
+  | "schrodinger-question"
+  | "schrodinger-wave"
+  | "schrodinger-levels";
 
 export interface NobelLaureate {
   id: string;
