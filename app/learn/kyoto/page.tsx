@@ -152,6 +152,21 @@ export default function Page() {
           ))}
         </ul>
 
+        <Link
+          href="/learn/kyoto/hisoka"
+          className="mt-4 block rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] px-4 py-3 text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]"
+        >
+          <span className="text-[11.5px] font-black text-[#B8892E]">
+            番外編
+          </span>
+          <b className="block text-[17px]">
+            「京都人の密かな愉しみ」聖地巡礼版
+          </b>
+          <span className="block text-[13.5px]">
+            ドラマに出てくるといわれる場所を、根拠の強さとあわせて一覧に。
+          </span>
+        </Link>
+
         <h2 className="m-0 mb-3 mt-9 border-b border-[#E4E2D8] pb-1.5 text-[19px] font-black">
           ランキングから入る（人気ランキング・世界遺産17か所）
         </h2>
