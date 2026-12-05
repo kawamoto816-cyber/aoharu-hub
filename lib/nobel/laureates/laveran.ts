@@ -116,6 +116,7 @@ export const LAVERAN: NobelLaureate = {
     { label: "高校理科（生物・病気とからだ）", href: "/learn/ko-rika" },
     { label: "ロス（蚊がマラリアを運ぶ）", href: "/learn/nobel/ross" },
     { label: "大村智（寄生虫の病気の薬）", href: "/learn/nobel/omura" },
+    { label: "ニコル（シラミと発疹チフス）", href: "/learn/nobel/nicolle" },
   ],
   sources: [
     {

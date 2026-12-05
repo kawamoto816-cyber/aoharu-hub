@@ -112,6 +112,7 @@ export const ROSS: NobelLaureate = {
       label: "ラヴラン（マラリアの原虫を見つけた）",
       href: "/learn/nobel/laveran",
     },
+    { label: "ニコル（シラミと発疹チフス）", href: "/learn/nobel/nicolle" },
   ],
   sources: [
     {

@@ -294,7 +294,10 @@ export type NobelFigKey =
   | "windaus-uv"
   | "richardson-glow"
   | "richardson-out"
-  | "richardson-law";
+  | "richardson-law"
+  | "nicolle-question"
+  | "nicolle-clean"
+  | "nicolle-louse";
 
 export interface NobelLaureate {
   id: string;

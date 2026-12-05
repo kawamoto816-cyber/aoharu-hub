@@ -16571,6 +16571,131 @@ function RichardsonLaw() {
   );
 }
 
+function NicolleQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>発疹チフスは、何によってうつるのか</title>
+      <circle
+        cx="90"
+        cy="70"
+        r="26"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="90" y="74" textAnchor="middle" fontSize="10" {...T}>
+        病人
+      </text>
+      <text x="180" y="62" textAnchor="middle" fontSize="18" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="82" textAnchor="middle" fontSize="16" fill={GRAY}>
+        →
+      </text>
+      <circle
+        cx="270"
+        cy="70"
+        r="26"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="74" textAnchor="middle" fontSize="10" {...T}>
+        ほかの人
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fill={GRAY}>
+        昆虫がうつす病気もある。発疹チフスも？
+      </text>
+    </svg>
+  );
+}
+
+function NicolleClean() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体を清潔にできた病人は、ほかの人にうつさなくなった</title>
+      <circle
+        cx="90"
+        cy="70"
+        r="26"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="90" y="74" textAnchor="middle" fontSize="10" {...T}>
+        病人
+      </text>
+      <text x="90" y="120" textAnchor="middle" fontSize="10" fill={BLUE}>
+        体を清潔にする
+      </text>
+      <line x1="130" y1="70" x2="230" y2="70" stroke={GRAY} strokeWidth="2" />
+      <line x1="170" y1="55" x2="190" y2="85" stroke={RED} strokeWidth="3" />
+      <line x1="190" y1="55" x2="170" y2="85" stroke={RED} strokeWidth="3" />
+      <circle
+        cx="270"
+        cy="70"
+        r="26"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="74" textAnchor="middle" fontSize="10" {...T}>
+        うつらない
+      </text>
+    </svg>
+  );
+}
+
+function NicolleLouse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>コロモジラミが、かむことで発疹チフスをうつす</title>
+      <rect
+        x="30"
+        y="50"
+        width="90"
+        height="44"
+        rx="10"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="75" y="76" textAnchor="middle" fontSize="10" {...T}>
+        感染したサル
+      </text>
+      <ellipse cx="180" cy="72" rx="16" ry="10" fill={INK} />
+      <text
+        x="180"
+        y="110"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        コロモジラミ
+      </text>
+      <line x1="122" y1="72" x2="160" y2="72" stroke={GRAY} strokeWidth="1.5" />
+      <line x1="198" y1="72" x2="224" y2="72" stroke={GRAY} strokeWidth="1.5" />
+      <rect
+        x="226"
+        y="50"
+        width="112"
+        height="44"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="282" y="76" textAnchor="middle" fontSize="9" {...T}>
+        感染していないサル
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fill={GRAY}>
+        1909年、シラミがかむとうつることを示した
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -16832,6 +16957,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "richardson-glow": RichardsonGlow,
   "richardson-out": RichardsonOut,
   "richardson-law": RichardsonLaw,
+  "nicolle-question": NicolleQuestion,
+  "nicolle-clean": NicolleClean,
+  "nicolle-louse": NicolleLouse,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
