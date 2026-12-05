@@ -116,6 +116,10 @@ export const CHAIN: NobelLaureate = {
       href: "/learn/nobel/hopkins",
     },
     { label: "高校理科（生物・免疫と病原体）", href: "/learn/ko-rika" },
+    {
+      label: "フローリー（いっしょに研究・同じ年の受賞）",
+      href: "/learn/nobel/florey",
+    },
   ],
   sources: [
     {

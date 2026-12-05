@@ -165,6 +165,10 @@ export const FLEMING: NobelLaureate = {
       label: "チェイン（ペニシリンを純粋にとり出した）",
       href: "/learn/nobel/chain",
     },
+    {
+      label: "フローリー（ペニシリンをくすりにした）",
+      href: "/learn/nobel/florey",
+    },
   ],
   sources: [
     {

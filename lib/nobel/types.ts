@@ -426,7 +426,10 @@ export type NobelFigKey =
   | "virtanen-milk"
   | "chain-question"
   | "chain-purify"
-  | "chain-medicine";
+  | "chain-medicine"
+  | "florey-question"
+  | "florey-team"
+  | "florey-medicine";
 
 export interface NobelLaureate {
   id: string;

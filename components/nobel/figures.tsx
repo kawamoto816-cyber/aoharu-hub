@@ -22752,6 +22752,139 @@ function ChainMedicine() {
   );
 }
 
+function FloreyQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ペニシリンは本当にくすりになる？</title>
+      <circle
+        cx="110"
+        cy="85"
+        r="40"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="110" y="90" textAnchor="middle" fontSize="12" {...T}>
+        ペニシリン
+      </text>
+      <text
+        x="200"
+        y="95"
+        textAnchor="middle"
+        fontSize="28"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <rect
+        x="235"
+        y="60"
+        width="80"
+        height="50"
+        rx="10"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="275" y="90" textAnchor="middle" fontSize="12" {...T}>
+        くすり
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        こわれやすく、純粋につくるのがむずかしい
+      </text>
+    </svg>
+  );
+}
+
+function FloreyTeam() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>フローリーとチェインが、科学者のチームをひきいる</title>
+      {[0, 1].map((i) => (
+        <g key={i}>
+          <circle cx={140 + i * 80} cy="50" r="14" fill={i ? GREEN : BLUE} />
+          <rect
+            x={126 + i * 80}
+            y="66"
+            width="28"
+            height="22"
+            rx="6"
+            fill={i ? GREEN : BLUE}
+          />
+        </g>
+      ))}
+      <text x="140" y="105" textAnchor="middle" fontSize="11" {...T}>
+        フローリー
+      </text>
+      <text x="220" y="105" textAnchor="middle" fontSize="11" {...T}>
+        チェイン
+      </text>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle key={i} cx={100 + i * 40} cy="130" r="9" fill={GRAY} />
+      ))}
+      <text
+        x="180"
+        y="22"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        1939年 チームをひきいる
+      </text>
+    </svg>
+  );
+}
+
+function FloreyMedicine() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ペニシリンが、体の中で細菌をたおす</title>
+      <rect
+        x="60"
+        y="35"
+        width="240"
+        height="95"
+        rx="40"
+        fill="#FFF7ED"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      {[
+        [110, 70],
+        [140, 100],
+        [200, 65],
+        [240, 95],
+      ].map(([x, y], i) => (
+        <g key={i}>
+          <ellipse
+            cx={x}
+            cy={y}
+            rx="10"
+            ry="6"
+            fill={i < 2 ? "#FECACA" : RED}
+          />
+          {i < 2 && (
+            <line
+              x1={x - 10}
+              y1={y - 8}
+              x2={x + 10}
+              y2={y + 8}
+              stroke={RED}
+              strokeWidth="2"
+            />
+          )}
+        </g>
+      ))}
+      <circle cx="170" cy="85" r="8" fill={YEL} />
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        1940年の報告：体の中で細菌をたおすくすり
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -23145,6 +23278,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "chain-question": ChainQuestion,
   "chain-purify": ChainPurify,
   "chain-medicine": ChainMedicine,
+  "florey-question": FloreyQuestion,
+  "florey-team": FloreyTeam,
+  "florey-medicine": FloreyMedicine,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
