@@ -110,6 +110,10 @@ export const TISELIUS: NobelLaureate = {
       href: "/learn/nobel/svedberg",
     },
     { label: "高校理科（化学・物質の分離）", href: "/learn/ko-rika" },
+    {
+      label: "マーティン（進む速さのちがいで物質を分ける）",
+      href: "/learn/nobel/amartin",
+    },
   ],
   sources: [
     {

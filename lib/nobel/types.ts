@@ -489,7 +489,10 @@ export type NobelFigKey =
   | "theiler-vaccine"
   | "bloch-question"
   | "bloch-radio"
-  | "bloch-measure";
+  | "bloch-measure"
+  | "amartin-question"
+  | "amartin-separate"
+  | "amartin-gas";
 
 export interface NobelLaureate {
   id: string;

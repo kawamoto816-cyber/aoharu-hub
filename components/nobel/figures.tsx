@@ -25552,6 +25552,102 @@ function BlochMeasure() {
   );
 }
 
+function AmartinQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>紙にしずくを落とすと、物質ごとに広がり方がちがう</title>
+      <rect
+        x="40"
+        y="25"
+        width="280"
+        height="110"
+        rx="4"
+        fill="#FFFBEB"
+        stroke={GRAY}
+      />
+      <circle cx="180" cy="80" r="14" fill={INK} opacity="0.7" />
+      <circle
+        cx="180"
+        cy="80"
+        r="32"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="4"
+        opacity="0.6"
+      />
+      <circle
+        cx="180"
+        cy="80"
+        r="48"
+        fill="none"
+        stroke={RED}
+        strokeWidth="4"
+        opacity="0.5"
+      />
+      <text x="180" y="152" textAnchor="middle" fontSize="11" {...T}>
+        しずくの模様（色は目安）
+      </text>
+    </svg>
+  );
+}
+
+function AmartinSeparate() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>進む速さのちがいで、まざった物質が分かれる</title>
+      <line x1="30" y1="120" x2="330" y2="120" stroke={GRAY} strokeWidth="2" />
+      <circle cx="60" cy="100" r="10" fill={INK} />
+      <text x="60" y="140" textAnchor="middle" fontSize="10" {...T}>
+        はじめ
+      </text>
+      <circle cx="160" cy="100" r="9" fill={RED} />
+      <circle cx="230" cy="100" r="9" fill={BLUE} />
+      <circle cx="300" cy="100" r="9" fill={YEL} />
+      <line x1="80" y1="70" x2="300" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="300,64 312,70 300,76" fill={GRAY} />
+      <text x="190" y="55" textAnchor="middle" fontSize="11" {...T}>
+        進む向き
+      </text>
+    </svg>
+  );
+}
+
+function AmartinGas() {
+  const items = ["紙や液体で分ける", "気体を使って分ける"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>クロマトグラフィーは、気体を使う方法にも広がった</title>
+      {items.map((t, i) => (
+        <g key={t}>
+          <rect
+            x={30 + i * 170}
+            y="55"
+            width="140"
+            height="45"
+            rx="8"
+            fill={i ? "#ECFDF5" : "#EFF6FF"}
+            stroke={i ? GREEN : BLUE}
+          />
+          <text
+            x={100 + i * 170}
+            y="82"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            fill={INK}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <line x1="172" y1="77" x2="198" y2="77" stroke={GRAY} strokeWidth="2" />
+      <text x="180" y="135" textAnchor="middle" fontSize="11" {...T}>
+        1940年代 → のちに気体の方法も
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -26008,6 +26104,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bloch-question": BlochQuestion,
   "bloch-radio": BlochRadio,
   "bloch-measure": BlochMeasure,
+  "amartin-question": AmartinQuestion,
+  "amartin-separate": AmartinSeparate,
+  "amartin-gas": AmartinGas,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
