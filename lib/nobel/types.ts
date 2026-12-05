@@ -150,7 +150,10 @@ export type NobelFigKey =
   | "marconi-braun"
   | "ehrlich-stain"
   | "ehrlich-unit"
-  | "ehrlich-two";
+  | "ehrlich-two"
+  | "behring-toxin"
+  | "behring-serum"
+  | "behring-timeline";
 
 export interface NobelLaureate {
   id: string;

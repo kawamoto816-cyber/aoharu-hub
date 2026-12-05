@@ -8361,6 +8361,152 @@ function EhrlichTwo() {
   );
 }
 
+// ベーリング：細菌を殺すのではなく、細菌の「毒」を打ち消す
+function BehringToxin() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>細菌が毒を出す。抗毒素は、その毒を打ち消す</title>
+      <ellipse
+        cx="60"
+        cy="70"
+        rx="34"
+        ry="18"
+        fill={GRAY}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="60" y="110" textAnchor="middle" fontSize="11" {...T}>
+        細菌
+      </text>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={120 + i * 22}
+          cy={60 + (i % 2) * 18}
+          r="7"
+          fill={RED}
+        />
+      ))}
+      <text x="142" y="110" textAnchor="middle" fontSize="11" fill={RED}>
+        毒
+      </text>
+      <path
+        d="M200 70 H232 M224 63 L233 70 L224 77"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <circle cx="270" cy="70" r="7" fill={RED} />
+      <path
+        d="M290 58 v14 M290 72 l-8 -8 M290 72 l8 -8"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+        strokeLinecap="round"
+        transform="rotate(90 290 66)"
+      />
+      <text x="290" y="110" textAnchor="middle" fontSize="11" fill={BLUE}>
+        抗毒素が毒を打ち消す
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10.5" fill={GRAY}>
+        細菌を殺すのではなく、毒にはたらく、という考え
+      </text>
+    </svg>
+  );
+}
+
+// ベーリングと北里：弱めた毒を少しずつ → 血に抗毒素 → その血清をうつす
+function BehringSerum() {
+  const box = (x: number, t1: string, t2: string) => (
+    <g>
+      <rect
+        x={x}
+        y="40"
+        width="96"
+        height="70"
+        rx="10"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x={x + 48}
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        {t1}
+      </text>
+      <text x={x + 48} y="88" textAnchor="middle" fontSize="10" {...T}>
+        {t2}
+      </text>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        弱めた毒を少しずつ動物にあたえると、血に抗毒素ができ、その血清をべつの動物にうつすと効く
+      </title>
+      {box(6, "弱めた毒を", "少しずつあたえる")}
+      {box(132, "血の中に", "抗毒素ができる")}
+      {box(258, "その血清を", "べつの動物へ")}
+      <path
+        d="M104 75 H128 M120 68 L129 75 L120 82 M230 75 H254 M246 68 L255 75 L246 82"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        1890年 ベーリングと北里柴三郎が発表
+      </text>
+    </svg>
+  );
+}
+
+// ベーリングの年表
+function BehringTimeline() {
+  const ev: [string, string][] = [
+    ["1888年", "ベルリンでコッホの助手に"],
+    ["1890年", "北里とともに抗毒素を発表"],
+    ["1900年", "馬の血清がジフテリアの治療と予防に"],
+    ["1901年", "ノーベル生理学・医学賞"],
+    ["1913年", "毒と抗毒素をまぜたものを発表"],
+  ];
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>ベーリングの年表</title>
+      <line x1="30" y1="20" x2="30" y2="184" stroke={GRAY} strokeWidth="2" />
+      {ev.map(([y, t], i) => (
+        <g key={y} transform={`translate(0 ${26 + i * 38})`}>
+          <circle
+            cx="30"
+            cy="0"
+            r="6"
+            fill={i === 1 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="44" y="4" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <text x="104" y="4" fontSize="10.5" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -8478,6 +8624,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ehrlich-stain": EhrlichStain,
   "ehrlich-unit": EhrlichUnit,
   "ehrlich-two": EhrlichTwo,
+  "behring-toxin": BehringToxin,
+  "behring-serum": BehringSerum,
+  "behring-timeline": BehringTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
