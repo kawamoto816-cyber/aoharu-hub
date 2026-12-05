@@ -111,6 +111,7 @@ export const CAJAL: NobelLaureate = {
     { label: "高校理科（生物・神経系）", href: "/learn/ko-rika" },
     { label: "パブロフ（消化と条件反射）", href: "/learn/nobel/pavlov" },
     { label: "ロス（マラリアと蚊）", href: "/learn/nobel/ross" },
+    { label: "シェリントン（反射のしくみ）", href: "/learn/nobel/sherrington" },
   ],
   sources: [
     {

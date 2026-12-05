@@ -18051,6 +18051,159 @@ function LangmuirChess() {
   );
 }
 
+function SherringtonQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>考えなくても体が動く「反射」は、どうおこるのか</title>
+      <circle
+        cx="90"
+        cy="75"
+        r="28"
+        fill="#FDF3D8"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="90" y="79" textAnchor="middle" fontSize="10" {...T}>
+        しげき
+      </text>
+      <text x="155" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <circle
+        cx="230"
+        cy="75"
+        r="34"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="230" y="72" textAnchor="middle" fontSize="10" {...T}>
+        筋肉が
+      </text>
+      <text x="230" y="88" textAnchor="middle" fontSize="10" {...T}>
+        かってに動く
+      </text>
+      <text x="300" y="50" fontSize="18" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fill={GRAY}>
+        意識しないで動く「反射」のしくみは？
+      </text>
+    </svg>
+  );
+}
+
+function SherringtonPair() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>片方の筋肉がちぢむと、反対がわの筋肉はゆるむ</title>
+      <rect
+        x="40"
+        y="40"
+        width="120"
+        height="44"
+        rx="20"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="100"
+        y="67"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ちぢむ
+      </text>
+      <rect
+        x="200"
+        y="45"
+        width="120"
+        height="34"
+        rx="16"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="260" y="67" textAnchor="middle" fontSize="11" {...T}>
+        ゆるむ
+      </text>
+      <text x="180" y="67" textAnchor="middle" fontSize="14" {...T}>
+        ⇔
+      </text>
+      <text
+        x="180"
+        y="125"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ゆるめる合図（抑制）も、反射の大切な役目
+      </text>
+    </svg>
+  );
+}
+
+function SherringtonIntegrate() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>脳とせきずいが、たくさんの反射をまとめてはたらかせる</title>
+      <ellipse
+        cx="180"
+        cy="40"
+        rx="50"
+        ry="22"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="44" textAnchor="middle" fontSize="10" {...T}>
+        脳
+      </text>
+      <rect
+        x="170"
+        y="62"
+        width="20"
+        height="60"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text x="215" y="95" fontSize="10" {...T}>
+        せきずい
+      </text>
+      {[0, 1, 2].map((i) => (
+        <line
+          key={`l${i}`}
+          x1="170"
+          y1={75 + i * 18}
+          x2="100"
+          y2={70 + i * 25}
+          stroke={GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <line
+          key={`r${i}`}
+          x1="190"
+          y1={75 + i * 18}
+          x2="280"
+          y2={110 + i * 10}
+          stroke={GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fill={GRAY}>
+        1906年『神経系の統合作用』にまとめた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -18345,6 +18498,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "langmuir-question": LangmuirQuestion,
   "langmuir-layer": LangmuirLayer,
   "langmuir-chess": LangmuirChess,
+  "sherrington-question": SherringtonQuestion,
+  "sherrington-pair": SherringtonPair,
+  "sherrington-integrate": SherringtonIntegrate,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

@@ -327,7 +327,10 @@ export type NobelFigKey =
   | "heisenberg-uncertainty"
   | "langmuir-question"
   | "langmuir-layer"
-  | "langmuir-chess";
+  | "langmuir-chess"
+  | "sherrington-question"
+  | "sherrington-pair"
+  | "sherrington-integrate";
 
 export interface NobelLaureate {
   id: string;

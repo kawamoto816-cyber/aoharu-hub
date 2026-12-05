@@ -125,6 +125,7 @@ export const PAVLOV: NobelLaureate = {
       label: "バンティングとマクラウド（すい臓とインスリン）",
       href: "/learn/nobel/insulin",
     },
+    { label: "シェリントン（反射のしくみ）", href: "/learn/nobel/sherrington" },
   ],
   sources: [
     {
