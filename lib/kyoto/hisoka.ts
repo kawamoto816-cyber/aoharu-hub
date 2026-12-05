@@ -107,6 +107,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "日傘の場面",
     level: "multi",
     sources: [1, 5, 6],
+    spot: "uhoin",
   },
   {
     name: "本法寺",
