@@ -117,6 +117,7 @@ export const PLANCK: NobelLaureate = {
   related: [
     { label: "中学理科（光と熱）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子と光の粒）", href: "/learn/ko-rika" },
+    { label: "ヴィーン（熱放射の変位則）", href: "/learn/nobel/wien" },
     { label: "アインシュタイン（光の粒）", href: "/learn/nobel/einstein" },
     { label: "ボーア（原子のモデル）", href: "/learn/nobel/bohr" },
     { label: "朝永振一郎（量子の物理）", href: "/learn/nobel/tomonaga" },

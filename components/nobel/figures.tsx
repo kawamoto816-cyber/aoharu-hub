@@ -11638,6 +11638,160 @@ function WaalsCritical() {
   );
 }
 
+function WienGlow() {
+  const c = ["#8B1E1E", "#E4572E", "#F2A93B", "#FFF4D6"];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>熱い物は光を出す。温度で、どの波長がどれだけ強く出るのか</title>
+      {c.map((col, i) => (
+        <g key={col}>
+          <rect
+            x={20 + i * 85}
+            y="40"
+            width="70"
+            height="50"
+            rx="8"
+            fill={col}
+            stroke={INK}
+            strokeWidth="1"
+          />
+        </g>
+      ))}
+      <line
+        x1="20"
+        y1="110"
+        x2="340"
+        y2="110"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="20" y="128" fontSize="10" {...T}>
+        低い温度
+      </text>
+      <text x="340" y="128" textAnchor="end" fontSize="10" {...T}>
+        高い温度
+      </text>
+      <text x="180" y="158" textAnchor="middle" fontSize="10.5" {...T}>
+        温度で、どの波長の光がどれだけ強く出るのか？
+      </text>
+    </svg>
+  );
+}
+
+function WienShift() {
+  const curve = (peak: number, h: number, w: number) => {
+    let d = "";
+    for (let x = 0; x <= 280; x += 5) {
+      const y = 140 - h * Math.exp(-Math.pow((x - peak) / w, 2));
+      d += (x === 0 ? "M" : "L") + (40 + x) + " " + y.toFixed(1) + " ";
+    }
+    return d;
+  };
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        温度が上がると、いちばん強い放射の波長は短いほうへうつる（変位則）
+      </title>
+      <line x1="40" y1="140" x2="330" y2="140" stroke={INK} strokeWidth="1.3" />
+      <line x1="40" y1="140" x2="40" y2="20" stroke={INK} strokeWidth="1.3" />
+      <path d={curve(170, 30, 45)} fill="none" stroke={GRAY} strokeWidth="2" />
+      <path
+        d={curve(100, 100, 90)}
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <line
+        x1="140"
+        y1="40"
+        x2="210"
+        y2="110"
+        stroke={BLUE}
+        strokeWidth="1.5"
+        strokeDasharray="4 3"
+      />
+      <text x="150" y="34" fontSize="10" fontWeight="900" fill={RED}>
+        高い温度
+      </text>
+      <text x="225" y="84" fontSize="10" fill={GRAY}>
+        低い温度
+      </text>
+      <text x="185" y="158" textAnchor="middle" fontSize="10" {...T}>
+        波長（左ほど短い）
+      </text>
+      <text
+        x="180"
+        y="182"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        山のいちばん高い所が、短い波長のほうへうつる（1893年）
+      </text>
+    </svg>
+  );
+}
+
+function WienPlanck() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        ヴィーンの式は短い波長で合い、長い波長では合わなかった。1900年にプランクの式
+      </title>
+      <rect
+        x="20"
+        y="30"
+        width="150"
+        height="56"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="95"
+        y="54"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ヴィーンの式
+      </text>
+      <text x="95" y="74" textAnchor="middle" fontSize="10" {...T}>
+        短い波長 ○ ／ 長い波長 ×
+      </text>
+      <rect
+        x="190"
+        y="30"
+        width="150"
+        height="56"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="265"
+        y="54"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        プランクの式（1900年）
+      </text>
+      <text x="265" y="74" textAnchor="middle" fontSize="10" {...T}>
+        長い波長でもよく合う
+      </text>
+      <text x="180" y="125" textAnchor="middle" fontSize="10.5" {...T}>
+        ここから、量子の物理が始まった
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -11806,6 +11960,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "waals-gap": WaalsGap,
   "waals-molecule": WaalsMolecule,
   "waals-critical": WaalsCritical,
+  "wien-glow": WienGlow,
+  "wien-shift": WienShift,
+  "wien-planck": WienPlanck,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
