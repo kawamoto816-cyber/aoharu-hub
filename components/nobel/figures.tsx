@@ -12127,6 +12127,162 @@ function OnnesSuper() {
   );
 }
 
+function CarrelVessel() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>切れた血管の端と端を、どうぬい合わせるか</title>
+      <rect
+        x="20"
+        y="55"
+        width="120"
+        height="40"
+        rx="20"
+        fill="#F7C7BC"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <ellipse cx="140" cy="75" rx="8" ry="20" fill="#E4572E" />
+      <rect
+        x="220"
+        y="55"
+        width="120"
+        height="40"
+        rx="20"
+        fill="#F7C7BC"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <ellipse cx="220" cy="75" rx="8" ry="20" fill="#E4572E" />
+      <text x="180" y="80" textAnchor="middle" fontSize="20" fill={GRAY}>
+        ？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10.5" {...T}>
+        細くてやわらかい血管を、どうつなぐ？
+      </text>
+    </svg>
+  );
+}
+
+function CarrelTriangle() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>3本の支えの糸で、丸い切り口を三角形に広げてぬう</title>
+      <circle
+        cx="90"
+        cy="85"
+        r="40"
+        fill="#F7C7BC"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="90" y="145" textAnchor="middle" fontSize="10" {...T}>
+        丸い切り口
+      </text>
+      <text x="180" y="90" textAnchor="middle" fontSize="20" fill={GRAY}>
+        →
+      </text>
+      <polygon
+        points="270,40 315,120 225,120"
+        fill="#F7C7BC"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      {[
+        [270, 40],
+        [315, 120],
+        [225, 120],
+      ].map(([x, y], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r="5" fill={BLUE} />
+        </g>
+      ))}
+      <text x="270" y="145" textAnchor="middle" fontSize="10" {...T}>
+        3本の糸で三角形に
+      </text>
+      <text
+        x="180"
+        y="172"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        細い絹糸で、端と端をぬい合わせる
+      </text>
+    </svg>
+  );
+}
+
+function CarrelCold() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        1910年、冷やして保存した血管を、長い時間のあとでも移植に使えると示した
+      </title>
+      <rect
+        x="30"
+        y="30"
+        width="110"
+        height="90"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="85"
+        y="56"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        冷やして保存
+      </text>
+      <rect
+        x="55"
+        y="74"
+        width="60"
+        height="18"
+        rx="9"
+        fill="#F7C7BC"
+        stroke={RED}
+        strokeWidth="1.2"
+      />
+      <line x1="150" y1="75" x2="210" y2="75" stroke={GRAY} strokeWidth="1.5" />
+      <text x="180" y="66" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        長い時間
+      </text>
+      <rect
+        x="220"
+        y="30"
+        width="110"
+        height="90"
+        rx="10"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="275"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        移植に使える
+      </text>
+      <text x="275" y="90" textAnchor="middle" fontSize="10" fill={RED}>
+        （1910年）
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10.5" {...T}>
+        血管の一部を取りかえたり、臓器を移植したりする研究へ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -12304,6 +12460,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "onnes-cold": OnnesCold,
   "onnes-helium": OnnesHelium,
   "onnes-super": OnnesSuper,
+  "carrel-vessel": CarrelVessel,
+  "carrel-triangle": CarrelTriangle,
+  "carrel-cold": CarrelCold,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

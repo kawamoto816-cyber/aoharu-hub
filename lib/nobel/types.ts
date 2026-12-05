@@ -210,7 +210,10 @@ export type NobelFigKey =
   | "grignard-join"
   | "onnes-cold"
   | "onnes-helium"
-  | "onnes-super";
+  | "onnes-super"
+  | "carrel-vessel"
+  | "carrel-triangle"
+  | "carrel-cold";
 
 export interface NobelLaureate {
   id: string;
