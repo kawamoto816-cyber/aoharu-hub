@@ -357,7 +357,10 @@ export type NobelFigKey =
   | "spemann-organizer"
   | "debye-question"
   | "debye-dipole"
-  | "debye-diffraction";
+  | "debye-diffraction"
+  | "hess-question"
+  | "hess-balloon"
+  | "hess-cosmic";
 
 export interface NobelLaureate {
   id: string;

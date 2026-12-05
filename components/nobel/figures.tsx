@@ -19629,6 +19629,138 @@ function DebyeDiffraction() {
   );
 }
 
+function HessQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>空の高いところでは、空気のイオンの量はどうなっている？</title>
+      <rect x="20" y="120" width="320" height="16" fill="#E9F5EC" />
+      <text x="40" y="132" fontSize="10" {...T}>
+        地面
+      </text>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle
+          key={i}
+          cx={70 + i * 50}
+          cy={105 - (i % 2) * 8}
+          r="5"
+          fill={BLUE}
+        />
+      ))}
+      <text
+        x="180"
+        y="40"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="300" y="60" textAnchor="end" fontSize="10" {...T}>
+        空の高いところ
+      </text>
+      <text x="330" y="153" textAnchor="end" fontSize="10" fill={GRAY}>
+        ● イオン
+      </text>
+    </svg>
+  );
+}
+
+function HessBalloon() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>高さとイオンの量：はじめへり、高くなると多くなった</title>
+      <line x1="60" y1="140" x2="60" y2="15" stroke={GRAY} strokeWidth="1.5" />
+      <line
+        x1="60"
+        y1="140"
+        x2="330"
+        y2="140"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="40" y="20" fontSize="10" {...T}>
+        高さ
+      </text>
+      <text x="300" y="155" fontSize="10" {...T}>
+        イオンの量
+      </text>
+      <path
+        d="M160 135 Q100 105 130 75 T260 20"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <ellipse
+        cx="275"
+        cy="40"
+        rx="14"
+        ry="18"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <line x1="275" y1="58" x2="275" y2="70" stroke={GRAY} strokeWidth="1" />
+      <rect x="269" y="70" width="12" height="8" fill={GRAY} />
+      <text x="200" y="110" fontSize="10" fill={GRAY}>
+        はじめはへる
+      </text>
+      <text x="170" y="35" fontSize="10" fontWeight="900" fill={RED}>
+        高いと多くなる
+      </text>
+    </svg>
+  );
+}
+
+function HessCosmic() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>宇宙からやってくる放射線「宇宙線」</title>
+      {[0, 1, 2, 3].map((i) => (
+        <line
+          key={i}
+          x1={60 + i * 70}
+          y1="10"
+          x2={90 + i * 70}
+          y2="95"
+          stroke={RED}
+          strokeWidth="2"
+          strokeDasharray="6 4"
+        />
+      ))}
+      <text
+        x="180"
+        y="25"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        宇宙から
+      </text>
+      <path
+        d="M20 110 Q180 85 340 110"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="180" y="125" textAnchor="middle" fontSize="10" {...T}>
+        空気（上の方）
+      </text>
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        夜や日食のときも同じ → 太陽からではない
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -19953,6 +20085,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "debye-question": DebyeQuestion,
   "debye-dipole": DebyeDipole,
   "debye-diffraction": DebyeDiffraction,
+  "hess-question": HessQuestion,
+  "hess-balloon": HessBalloon,
+  "hess-cosmic": HessCosmic,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
