@@ -240,7 +240,10 @@ export type NobelFigKey =
   | "bordet-test"
   | "krogh-muscle"
   | "krogh-capillary"
-  | "krogh-open";
+  | "krogh-open"
+  | "guillaume-expand"
+  | "guillaume-series"
+  | "guillaume-invar";
 
 export interface NobelLaureate {
   id: string;

@@ -125,6 +125,10 @@ export const MICHELSON: NobelLaureate = {
       label: "リップマン（干渉で色をのこす写真）",
       href: "/learn/nobel/lippmann",
     },
+    {
+      label: "ギヨーム（温度でのびない合金インバー）",
+      href: "/learn/nobel/guillaume",
+    },
   ],
   sources: [
     {

@@ -13938,6 +13938,158 @@ function KroghOpen() {
   );
 }
 
+function GuillaumeExpand() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ふつうの金属は、あたたまるとのびる</title>
+      <text x="20" y="45" fontSize="10" {...T}>
+        つめたい
+      </text>
+      <rect
+        x="80"
+        y="33"
+        width="180"
+        height="16"
+        rx="3"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="20" y="105" fontSize="10" {...T}>
+        あたたかい
+      </text>
+      <rect
+        x="80"
+        y="93"
+        width="230"
+        height="16"
+        rx="3"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <line
+        x1="260"
+        y1="60"
+        x2="260"
+        y2="125"
+        stroke={GRAY}
+        strokeDasharray="3 3"
+      />
+      <text
+        x="285"
+        y="135"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        のびる
+      </text>
+      <text x="180" y="152" textAnchor="middle" fontSize="9" {...T}>
+        ものさしや時計のふりこがずれる
+      </text>
+    </svg>
+  );
+}
+
+function GuillaumeSeries() {
+  const bars = [
+    { x: 50, h: 70 },
+    { x: 100, h: 55 },
+    { x: 150, h: 12 },
+    { x: 200, h: 40 },
+    { x: 250, h: 60 },
+  ];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>ニッケルの量を変えた合金を、次々に調べた</title>
+      <line x1="30" y1="125" x2="330" y2="125" stroke={INK} strokeWidth="1.5" />
+      {bars.map((b, i) => (
+        <rect
+          key={i}
+          x={b.x}
+          y={125 - b.h}
+          width="30"
+          height={b.h}
+          fill={i === 2 ? RED : GRAY}
+        />
+      ))}
+      <text x="20" y="30" fontSize="10" {...T}>
+        のび方
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" {...T}>
+        ニッケルの量を変える →
+      </text>
+      <text
+        x="165"
+        y="40"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        ほとんどのびない！
+      </text>
+    </svg>
+  );
+}
+
+function GuillaumeInvar() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        インバーは、温度が変わっても長さがほとんど変わらない。精密な道具に使われた
+      </title>
+      <rect
+        x="30"
+        y="30"
+        width="160"
+        height="16"
+        rx="3"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="30"
+        y="60"
+        width="161"
+        height="16"
+        rx="3"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="110"
+        y="98"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        インバー
+      </text>
+      <text x="110" y="114" textAnchor="middle" fontSize="9" {...T}>
+        つめたくても、あたたかくても同じ長さ
+      </text>
+      <line x1="270" y1="25" x2="270" y2="95" stroke={INK} strokeWidth="2" />
+      <circle
+        cx="270"
+        cy="105"
+        r="12"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="140" textAnchor="middle" fontSize="10" {...T}>
+        時計のふりこ など
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -14145,6 +14297,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "krogh-muscle": KroghMuscle,
   "krogh-capillary": KroghCapillary,
   "krogh-open": KroghOpen,
+  "guillaume-expand": GuillaumeExpand,
+  "guillaume-series": GuillaumeSeries,
+  "guillaume-invar": GuillaumeInvar,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
