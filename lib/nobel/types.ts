@@ -366,7 +366,10 @@ export type NobelFigKey =
   | "canderson-positron"
   | "dale-question"
   | "dale-ach"
-  | "dale-messenger";
+  | "dale-messenger"
+  | "davisson-question"
+  | "davisson-beam"
+  | "davisson-pattern";
 
 export interface NobelLaureate {
   id: string;

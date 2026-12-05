@@ -20080,6 +20080,169 @@ function DaleMessenger() {
   );
 }
 
+function DavissonQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子は、つぶだけでなく波としてもふるまう？</title>
+      <circle
+        cx="80"
+        cy="70"
+        r="14"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="80"
+        y="75"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        −
+      </text>
+      <text x="80" y="112" textAnchor="middle" fontSize="11" {...T}>
+        電子（つぶ）
+      </text>
+      <path
+        d="M180 70 q15 -25 30 0 t30 0 t30 0 t30 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <text x="240" y="112" textAnchor="middle" fontSize="11" {...T}>
+        波としても？
+      </text>
+      <text
+        x="140"
+        y="76"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function DavissonBeam() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子の流れをニッケルの結晶にあてる</title>
+      <rect
+        x="20"
+        y="55"
+        width="60"
+        height="30"
+        rx="4"
+        fill="#E5E7EB"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="50" y="75" textAnchor="middle" fontSize="9" {...T}>
+        電子を出す
+      </text>
+      <line
+        x1="80"
+        y1="70"
+        x2="190"
+        y2="70"
+        stroke={BLUE}
+        strokeWidth="2.5"
+        strokeDasharray="6 4"
+      />
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2, 3].map((c) => (
+          <circle
+            key={`${r}-${c}`}
+            cx={205 + c * 14}
+            cy={49 + r * 14}
+            r="4"
+            fill={GRAY}
+          />
+        )),
+      )}
+      <text
+        x="226"
+        y="122"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ニッケルの結晶
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fill={GRAY}>
+        1919年から研究、1924年からジャーマーと
+      </text>
+    </svg>
+  );
+}
+
+function DavissonPattern() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>結晶から、波のような回折のもようがあらわれた</title>
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2, 3].map((c) => (
+          <circle
+            key={`${r}-${c}`}
+            cx={60 + c * 14}
+            cy={49 + r * 14}
+            r="4"
+            fill={GRAY}
+          />
+        )),
+      )}
+      {[20, 35, 50].map((rr) => (
+        <path
+          key={rr}
+          d={`M120 70 m0 ${-rr} a${rr} ${rr} 0 0 1 0 ${rr * 2}`}
+          fill="none"
+          stroke={RED}
+          strokeWidth="1.5"
+        />
+      ))}
+      <rect
+        x="250"
+        y="25"
+        width="16"
+        height="90"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1"
+      />
+      {[35, 55, 75, 95].map((y, i) => (
+        <rect
+          key={y}
+          x="250"
+          y={y}
+          width="16"
+          height="6"
+          fill={i % 2 ? "#FBE3DA" : RED}
+        />
+      ))}
+      <text x="258" y="135" textAnchor="middle" fontSize="10" {...T}>
+        もよう
+      </text>
+      <text
+        x="160"
+        y="152"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1927年 電子が波のように回折した
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -20413,6 +20576,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "dale-question": DaleQuestion,
   "dale-ach": DaleAch,
   "dale-messenger": DaleMessenger,
+  "davisson-question": DavissonQuestion,
+  "davisson-beam": DavissonBeam,
+  "davisson-pattern": DavissonPattern,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

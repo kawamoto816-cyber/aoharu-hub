@@ -109,6 +109,7 @@ export const RICHARDSON: NobelLaureate = {
     { label: "中学理科（電流と電子）", href: "/learn/chu-rika" },
     { label: "J・J・トムソン（電子の発見）", href: "/learn/nobel/jjthomson" },
     { label: "アインシュタイン（光電効果）", href: "/learn/nobel/einstein" },
+    { label: "デヴィッソン（教え子）", href: "/learn/nobel/davisson" },
   ],
   sources: [
     {
