@@ -242,6 +242,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "名水の場面",
     level: "single",
     sources: [5],
+    spot: "nishikitenmangu",
   },
   {
     name: "直珈琲（木屋町）",
