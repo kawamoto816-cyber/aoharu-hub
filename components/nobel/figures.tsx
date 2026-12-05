@@ -11218,6 +11218,198 @@ function LippmannColor() {
   );
 }
 
+function KocherNeck() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        甲状腺は首にあり、はれて大きくなると息がしにくくなることがある
+      </title>
+      <ellipse
+        cx="120"
+        cy="40"
+        rx="34"
+        ry="30"
+        fill="#F1F2F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="100"
+        y="66"
+        width="40"
+        height="80"
+        rx="10"
+        fill="#F1F2F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="114"
+        y="70"
+        width="12"
+        height="70"
+        fill="#D8E6F3"
+        stroke={GRAY}
+        strokeWidth="1"
+      />
+      <path
+        d="M96 96 q-12 12 0 24 q12 4 24 -6 q12 10 24 6 q12 -12 0 -24 q-12 -4 -24 6 q-12 -10 -24 -6z"
+        fill="#F7C7BC"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="40"
+        y="112"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        甲状腺
+      </text>
+      <text x="146" y="142" fontSize="9.5" fill={GRAY}>
+        気管
+      </text>
+      <text
+        x="250"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        はれて大きくなると
+      </text>
+      <text x="250" y="90" textAnchor="middle" fontSize="11" {...T}>
+        息がしにくくなる
+      </text>
+      <text x="250" y="124" textAnchor="middle" fontSize="10" fill={GRAY}>
+        手術でとるのは、危険だった
+      </text>
+    </svg>
+  );
+}
+
+function KocherTotal() {
+  const s = ["筋力が弱くなる", "手足や顔のむくみ", "貧血"];
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>甲状腺を全部とると、しばらくして重い障害が出ることがあった</title>
+      <rect
+        x="20"
+        y="40"
+        width="110"
+        height="60"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="75"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        甲状腺を
+      </text>
+      <text
+        x="75"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        全部とる
+      </text>
+      <line x1="130" y1="70" x2="170" y2="70" stroke={GRAY} strokeWidth="1.5" />
+      <text x="150" y="60" textAnchor="middle" fontSize="9" fill={GRAY}>
+        しばらくして
+      </text>
+      {s.map((t, i) => (
+        <g key={t}>
+          <rect
+            x="180"
+            y={22 + i * 40}
+            width="160"
+            height="30"
+            rx="8"
+            fill="#fff"
+            stroke={RED}
+            strokeWidth="1.2"
+          />
+          <text
+            x="260"
+            y={42 + i * 40}
+            textAnchor="middle"
+            fontSize="11"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="170" textAnchor="middle" fontSize="10.5" {...T}>
+        甲状腺は、体に欠かせないはたらきをしている
+      </text>
+    </svg>
+  );
+}
+
+function KocherKeep() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>手術では、はたらける甲状腺の一部を必ずのこす</title>
+      <path
+        d="M90 60 q-30 30 0 60 q30 10 60 -15 q30 25 60 15 q30 -30 0 -60 q-30 -10 -60 15 q-30 -25 -60 -15z"
+        fill="#F1F2F7"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="5 3"
+      />
+      <path
+        d="M180 75 q20 -12 40 -10 q18 25 0 50 q-20 2 -40 -10z"
+        fill="#F7C7BC"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="110" y="95" textAnchor="middle" fontSize="10" fill={GRAY}>
+        とる
+      </text>
+      <text
+        x="210"
+        y="95"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        のこす
+      </text>
+      <text
+        x="300"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        1883年
+      </text>
+      <text x="300" y="98" textAnchor="middle" fontSize="10" {...T}>
+        全部とらない
+      </text>
+      <text x="180" y="155" textAnchor="middle" fontSize="10.5" {...T}>
+        この原則で、何千人もの人が健康をとりもどした
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -11380,6 +11572,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "lippmann-wave": LippmannWave,
   "lippmann-plate": LippmannPlate,
   "lippmann-color": LippmannColor,
+  "kocher-neck": KocherNeck,
+  "kocher-total": KocherTotal,
+  "kocher-keep": KocherKeep,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

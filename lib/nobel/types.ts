@@ -195,7 +195,10 @@ export type NobelFigKey =
   | "moissan-gas"
   | "lippmann-wave"
   | "lippmann-plate"
-  | "lippmann-color";
+  | "lippmann-color"
+  | "kocher-neck"
+  | "kocher-total"
+  | "kocher-keep";
 
 export interface NobelLaureate {
   id: string;
