@@ -288,7 +288,10 @@ export type NobelFigKey =
   | "compton-wave"
   | "ctrwilson-question"
   | "ctrwilson-drop"
-  | "ctrwilson-track";
+  | "ctrwilson-track"
+  | "windaus-sterol"
+  | "windaus-family"
+  | "windaus-uv";
 
 export interface NobelLaureate {
   id: string;

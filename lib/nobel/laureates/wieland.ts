@@ -106,6 +106,10 @@ export const WIELAND: NobelLaureate = {
     { label: "中学理科（消化と吸収）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・有機化合物）", href: "/learn/ko-rika" },
     { label: "ヴィルシュテッター（葉緑素）", href: "/learn/nobel/willstatter" },
+    {
+      label: "ヴィンダウス（ステロールとビタミンD）",
+      href: "/learn/nobel/windaus",
+    },
   ],
   sources: [
     {

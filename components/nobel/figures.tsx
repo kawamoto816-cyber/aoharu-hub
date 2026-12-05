@@ -16292,6 +16292,184 @@ function CtrwilsonTrack() {
   );
 }
 
+function WindausSterol() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体の細胞にあるコレステロールは、どんなつくりか</title>
+      <rect
+        x="30"
+        y="45"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#FDF3D8"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        コレステロール
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="210"
+        y="45"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="70" textAnchor="middle" fontSize="10" {...T}>
+        つくりは
+      </text>
+      <text x="270" y="92" textAnchor="middle" fontSize="14" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        体の細胞の大切な材料
+      </text>
+    </svg>
+  );
+}
+
+function WindausFamily() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>コレステロールと胆汁酸は、なかまの物質だった</title>
+      <circle
+        cx="90"
+        cy="75"
+        r="42"
+        fill="#FDF3D8"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="72"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ステロール
+      </text>
+      <text x="90" y="88" textAnchor="middle" fontSize="8" {...T}>
+        コレステロールなど
+      </text>
+      <text
+        x="180"
+        y="80"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        なかま
+      </text>
+      <circle
+        cx="270"
+        cy="75"
+        r="42"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="80"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        胆汁酸
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fill={GRAY}>
+        1919年、コレステロールを胆汁酸のなかまの物質にかえて示した
+      </text>
+    </svg>
+  );
+}
+
+function WindausUv() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>エルゴステロールに紫外線があたると、ビタミンDができる</title>
+      <rect
+        x="20"
+        y="60"
+        width="100"
+        height="44"
+        rx="10"
+        fill="#FDF3D8"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text
+        x="70"
+        y="86"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        エルゴステロール
+      </text>
+      {[0, 1, 2].map((i) => (
+        <line
+          key={i}
+          x1={130 + i * 18}
+          y1="20"
+          x2={150 + i * 18}
+          y2="55"
+          stroke="#7B3FB8"
+          strokeWidth="2"
+        />
+      ))}
+      <text x="165" y="18" textAnchor="middle" fontSize="10" fill="#7B3FB8">
+        紫外線
+      </text>
+      <text x="180" y="88" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="230"
+        y="60"
+        width="110"
+        height="44"
+        rx="10"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="285"
+        y="86"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ビタミンD
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        ビタミンDが足りないと、骨が弱くなる病気（くる病）になる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -16547,6 +16725,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ctrwilson-question": CtrwilsonQuestion,
   "ctrwilson-drop": CtrwilsonDrop,
   "ctrwilson-track": CtrwilsonTrack,
+  "windaus-sterol": WindausSterol,
+  "windaus-family": WindausFamily,
+  "windaus-uv": WindausUv,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
