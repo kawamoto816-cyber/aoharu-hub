@@ -408,7 +408,10 @@ export type NobelFigKey =
   | "dam-clot"
   | "doisy-question"
   | "doisy-k1k2"
-  | "doisy-synthesis";
+  | "doisy-synthesis"
+  | "hevesy-question"
+  | "hevesy-mark"
+  | "hevesy-trace";
 
 export interface NobelLaureate {
   id: string;

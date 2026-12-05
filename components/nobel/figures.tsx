@@ -21949,6 +21949,128 @@ function DoisySynthesis() {
   );
 }
 
+function HevesyQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>元素は体や植物の中をどう動く？</title>
+      <path d="M90 140 L90 60" stroke="#16A34A" strokeWidth="4" />
+      <ellipse
+        cx="70"
+        cy="60"
+        rx="22"
+        ry="10"
+        fill="#BBF7D0"
+        stroke="#16A34A"
+        strokeWidth="1.5"
+      />
+      <ellipse
+        cx="112"
+        cy="45"
+        rx="22"
+        ry="10"
+        fill="#BBF7D0"
+        stroke="#16A34A"
+        strokeWidth="1.5"
+      />
+      {[130, 110, 90].map((y) => (
+        <circle key={y} cx="90" cy={y} r="4" fill={GRAY} />
+      ))}
+      <text
+        x="240"
+        y="80"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        どう動く？
+      </text>
+    </svg>
+  );
+}
+
+function HevesyMark() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>放射線を出す同位体で、目じるしをつける</title>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <circle
+          key={i}
+          cx={50 + (i % 3) * 30}
+          cy={55 + Math.floor(i / 3) * 30}
+          r="10"
+          fill="#E5E7EB"
+          stroke={GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="80" y="125" textAnchor="middle" fontSize="11" {...T}>
+        ふつうの鉛
+      </text>
+      <line x1="150" y1="70" x2="200" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="200,64 212,70 200,76" fill={GRAY} />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <circle
+          key={i}
+          cx={240 + (i % 3) * 30}
+          cy={55 + Math.floor(i / 3) * 30}
+          r="10"
+          fill={i === 1 || i === 3 ? "#FDE68A" : "#E5E7EB"}
+          stroke={i === 1 || i === 3 ? "#D97706" : GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="270" y="125" textAnchor="middle" fontSize="11" {...T}>
+        目じるしの入った鉛
+      </text>
+    </svg>
+  );
+}
+
+function HevesyTrace() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>目じるしを追って、物質の動きがわかる</title>
+      <path d="M60 140 L60 40" stroke="#16A34A" strokeWidth="4" />
+      <ellipse
+        cx="40"
+        cy="45"
+        rx="20"
+        ry="9"
+        fill="#BBF7D0"
+        stroke="#16A34A"
+        strokeWidth="1.5"
+      />
+      <ellipse
+        cx="80"
+        cy="35"
+        rx="20"
+        ry="9"
+        fill="#BBF7D0"
+        stroke="#16A34A"
+        strokeWidth="1.5"
+      />
+      {[130, 105, 80, 55].map((y) => (
+        <circle
+          key={y}
+          cx="60"
+          cy={y}
+          r="5"
+          fill="#FDE68A"
+          stroke="#D97706"
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="230" y="70" textAnchor="middle" fontSize="11" {...T}>
+        目じるしを追いかけると
+      </text>
+      <text x="230" y="90" textAnchor="middle" fontSize="11" {...T}>
+        物質の動きがわかる（1923年〜）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -22324,6 +22446,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "doisy-question": DoisyQuestion,
   "doisy-k1k2": DoisyK1k2,
   "doisy-synthesis": DoisySynthesis,
+  "hevesy-question": HevesyQuestion,
+  "hevesy-mark": HevesyMark,
+  "hevesy-trace": HevesyTrace,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

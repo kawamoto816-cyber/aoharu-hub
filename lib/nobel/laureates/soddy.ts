@@ -111,6 +111,7 @@ export const SODDY: NobelLaureate = {
       href: "/learn/nobel/aston",
     },
     { label: "ユーリー（重水素）", href: "/learn/nobel/urey" },
+    { label: "ヘヴェシー（同位体のトレーサー）", href: "/learn/nobel/hevesy" },
   ],
   sources: [
     {
