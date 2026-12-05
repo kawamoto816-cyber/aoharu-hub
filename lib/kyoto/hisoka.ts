@@ -207,6 +207,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "筆者の解釈で、根拠は書かれていない",
     level: "single",
     sources: [3],
+    spot: "yukijinja",
   },
   {
     name: "高台寺和久傳",
