@@ -9246,6 +9246,191 @@ function OstwaldCatalyst() {
   );
 }
 
+// レイリー：2つの窒素の重さをくらべる
+function RayleighWeigh() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>空気からとった窒素は、化合物からつくった窒素より重かった</title>
+      <rect
+        x="30"
+        y="30"
+        width="120"
+        height="70"
+        rx="10"
+        fill="#FFF7D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="58"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        空気からとった
+      </text>
+      <text
+        x="90"
+        y="78"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        窒素
+      </text>
+      <text
+        x="180"
+        y="72"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ＞
+      </text>
+      <rect
+        x="210"
+        y="30"
+        width="120"
+        height="70"
+        rx="10"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="58"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        化合物から
+      </text>
+      <text
+        x="270"
+        y="78"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        つくった窒素
+      </text>
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        同じ体積で、いつも少しだけ重い
+      </text>
+    </svg>
+  );
+}
+
+// レイリー：空気の窒素には、重い気体がまじっている
+function RayleighMix() {
+  const dots: [number, number, boolean][] = [
+    [40, 50, false],
+    [70, 80, false],
+    [100, 45, false],
+    [130, 85, true],
+    [60, 115, false],
+    [110, 115, false],
+    [150, 55, false],
+    [160, 110, false],
+  ];
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>空気の窒素の中に、重い気体（アルゴン）がまじっていた</title>
+      <rect
+        x="20"
+        y="24"
+        width="160"
+        height="116"
+        rx="12"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {dots.map(([x, y, a], i) => (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r={a ? 11 : 8}
+          fill={a ? RED : "#C9CCE0"}
+          stroke={INK}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="100" y="160" textAnchor="middle" fontSize="10.5" {...T}>
+        空気からとった「窒素」
+      </text>
+      <circle
+        cx="220"
+        cy="60"
+        r="8"
+        fill="#C9CCE0"
+        stroke={INK}
+        strokeWidth="1"
+      />
+      <text x="236" y="64" fontSize="10.5" {...T}>
+        窒素
+      </text>
+      <circle cx="220" cy="96" r="11" fill={RED} stroke={INK} strokeWidth="1" />
+      <text x="238" y="100" fontSize="10.5" fill={RED}>
+        重い気体（アルゴン）
+      </text>
+      <text x="180" y="182" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        図はイメージです（つぶの数や大きさは実際とちがいます）
+      </text>
+    </svg>
+  );
+}
+
+// レイリーの年表
+function RayleighTimeline() {
+  const ev: [string, string][] = [
+    ["1877年", "『音の理論』を出しはじめる"],
+    ["1879年", "キャベンディッシュ研究所の所長に"],
+    ["1894年", "ラムゼーとアルゴンをとり出す"],
+    ["1904年", "ノーベル物理学賞（ラムゼーは化学賞）"],
+    ["1905年", "王立協会の会長に"],
+  ];
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>レイリーの年表</title>
+      <line x1="30" y1="20" x2="30" y2="184" stroke={GRAY} strokeWidth="2" />
+      {ev.map(([y, t], i) => (
+        <g key={y} transform={`translate(0 ${26 + i * 38})`}>
+          <circle
+            cx="30"
+            cy="0"
+            r="6"
+            fill={i === 2 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="44" y="4" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <text x="104" y="4" fontSize="10.5" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -9378,6 +9563,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ostwald-question": OstwaldQuestion,
   "ostwald-speed": OstwaldSpeed,
   "ostwald-catalyst": OstwaldCatalyst,
+  "rayleigh-weigh": RayleighWeigh,
+  "rayleigh-mix": RayleighMix,
+  "rayleigh-timeline": RayleighTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

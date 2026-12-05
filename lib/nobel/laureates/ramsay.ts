@@ -105,6 +105,10 @@ export const RAMSAY: NobelLaureate = {
   related: [
     { label: "中学理科（気体の性質）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・周期表）", href: "/learn/ko-rika" },
+    {
+      label: "レイリー（アルゴンをともに発見）",
+      href: "/learn/nobel/rayleigh",
+    },
     { label: "キュリー（放射能）", href: "/learn/nobel/curie" },
     { label: "ラザフォード（原子核の発見）", href: "/learn/nobel/rutherford" },
   ],

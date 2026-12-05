@@ -165,7 +165,10 @@ export type NobelFigKey =
   | "ramsay-table"
   | "ostwald-question"
   | "ostwald-speed"
-  | "ostwald-catalyst";
+  | "ostwald-catalyst"
+  | "rayleigh-weigh"
+  | "rayleigh-mix"
+  | "rayleigh-timeline";
 
 export interface NobelLaureate {
   id: string;
