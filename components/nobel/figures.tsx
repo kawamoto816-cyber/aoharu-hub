@@ -18204,6 +18204,143 @@ function SherringtonIntegrate() {
   );
 }
 
+function AdrianQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>強いしげきのとき、神経の信号はどう変わる？</title>
+      <line x1="40" y1="80" x2="320" y2="80" stroke={GRAY} strokeWidth="3" />
+      <text x="40" y="60" fontSize="11" fontWeight="900" {...T}>
+        しげき
+      </text>
+      <text
+        x="320"
+        y="60"
+        textAnchor="end"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        脳へ
+      </text>
+      <text x="180" y="72" textAnchor="middle" fontSize="16" fill={RED}>
+        ⚡
+      </text>
+      <text x="180" y="115" textAnchor="middle" fontSize="11" {...T}>
+        1本の神経の信号は、とても小さい
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        強いしげきでは、どう変わる？
+      </text>
+    </svg>
+  );
+}
+
+function AdrianAmp() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>小さな信号を5,000倍に大きくして、1本の神経せんいを調べる</title>
+      <path d="M30 80 l10 -4 l10 4" fill="none" stroke={BLUE} strokeWidth="2" />
+      <text x="40" y="110" textAnchor="middle" fontSize="10" {...T}>
+        小さな信号
+      </text>
+      <rect
+        x="120"
+        y="55"
+        width="120"
+        height="50"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="78"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        5,000倍に
+      </text>
+      <text x="180" y="95" textAnchor="middle" fontSize="10" {...T}>
+        大きくする装置
+      </text>
+      <line x1="65" y1="80" x2="115" y2="80" stroke={GRAY} strokeWidth="1.5" />
+      <line x1="245" y1="80" x2="270" y2="80" stroke={GRAY} strokeWidth="1.5" />
+      <path
+        d="M275 80 l15 -40 l15 40"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text x="290" y="110" textAnchor="middle" fontSize="10" {...T}>
+        はかれる大きさ
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fill={GRAY}>
+        1本の神経せんいの信号を調べた
+      </text>
+    </svg>
+  );
+}
+
+function AdrianCount() {
+  const weak = [0, 1, 2];
+  const strong = [0, 1, 2, 3, 4, 5, 6, 7];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>信号の大きさは同じ。強いしげきでは回数がふえる</title>
+      <text x="20" y="45" fontSize="11" fontWeight="900" {...T}>
+        弱い
+      </text>
+      <line x1="70" y1="50" x2="340" y2="50" stroke={GRAY} strokeWidth="1" />
+      {weak.map((i) => (
+        <line
+          key={`w${i}`}
+          x1={100 + i * 90}
+          y1="50"
+          x2={100 + i * 90}
+          y2="22"
+          stroke={BLUE}
+          strokeWidth="3"
+        />
+      ))}
+      <text x="20" y="105" fontSize="11" fontWeight="900" {...T}>
+        強い
+      </text>
+      <line x1="70" y1="110" x2="340" y2="110" stroke={GRAY} strokeWidth="1" />
+      {strong.map((i) => (
+        <line
+          key={`s${i}`}
+          x1={90 + i * 33}
+          y1="110"
+          x2={90 + i * 33}
+          y2="82"
+          stroke={RED}
+          strokeWidth="3"
+        />
+      ))}
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        高さは同じ。強いと、回数がふえる（1928年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -18501,6 +18638,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "sherrington-question": SherringtonQuestion,
   "sherrington-pair": SherringtonPair,
   "sherrington-integrate": SherringtonIntegrate,
+  "adrian-question": AdrianQuestion,
+  "adrian-amp": AdrianAmp,
+  "adrian-count": AdrianCount,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

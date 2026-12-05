@@ -330,7 +330,10 @@ export type NobelFigKey =
   | "langmuir-chess"
   | "sherrington-question"
   | "sherrington-pair"
-  | "sherrington-integrate";
+  | "sherrington-integrate"
+  | "adrian-question"
+  | "adrian-amp"
+  | "adrian-count";
 
 export interface NobelLaureate {
   id: string;
