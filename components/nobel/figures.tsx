@@ -18621,6 +18621,160 @@ function DiracPositron() {
   );
 }
 
+function UreyQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水素にも、重い仲間（同位体）はあるのだろうか</title>
+      <circle
+        cx="110"
+        cy="70"
+        r="22"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="110"
+        y="75"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        H
+      </text>
+      <text x="110" y="118" textAnchor="middle" fontSize="11" {...T}>
+        ふつうの水素
+      </text>
+      <circle
+        cx="250"
+        cy="70"
+        r="30"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="4 4"
+      />
+      <text
+        x="250"
+        y="78"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="250" y="122" textAnchor="middle" fontSize="11" {...T}>
+        重い仲間はある？
+      </text>
+    </svg>
+  );
+}
+
+function UreyDistill() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>液体の水素を少しずつ蒸発させて、重い水素を濃くする</title>
+      <rect
+        x="120"
+        y="60"
+        width="120"
+        height="70"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="100"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        液体の水素
+      </text>
+      {[0, 1, 2].map((i) => (
+        <line
+          key={i}
+          x1={150 + i * 30}
+          y1="55"
+          x2={150 + i * 30}
+          y2="25"
+          stroke={GRAY}
+          strokeWidth="1.5"
+          strokeDasharray="3 3"
+        />
+      ))}
+      <text x="270" y="40" fontSize="10" fill={GRAY}>
+        蒸発させる
+      </text>
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        少しずつ分けて、重い水素を濃くする（1931年）
+      </text>
+    </svg>
+  );
+}
+
+function UreyDeuterium() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ふつうの水素の2倍の重さの「重水素」</title>
+      <rect
+        x="60"
+        y="80"
+        width="50"
+        height="20"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="85" y="125" textAnchor="middle" fontSize="11" {...T}>
+        水素（1）
+      </text>
+      <rect
+        x="230"
+        y="60"
+        width="50"
+        height="40"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="255"
+        y="125"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        重水素（2倍）
+      </text>
+      <line x1="30" y1="100" x2="330" y2="100" stroke={GRAY} strokeWidth="1" />
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1932年 重水素をとり出した
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -18927,6 +19081,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "dirac-question": DiracQuestion,
   "dirac-merge": DiracMerge,
   "dirac-positron": DiracPositron,
+  "urey-question": UreyQuestion,
+  "urey-distill": UreyDistill,
+  "urey-deuterium": UreyDeuterium,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

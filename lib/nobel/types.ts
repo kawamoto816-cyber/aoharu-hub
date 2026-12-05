@@ -339,7 +339,10 @@ export type NobelFigKey =
   | "schrodinger-levels"
   | "dirac-question"
   | "dirac-merge"
-  | "dirac-positron";
+  | "dirac-positron"
+  | "urey-question"
+  | "urey-distill"
+  | "urey-deuterium";
 
 export interface NobelLaureate {
   id: string;

@@ -107,6 +107,7 @@ export const ASTON: NobelLaureate = {
     { label: "ソディ（同位体という考え）", href: "/learn/nobel/soddy" },
     { label: "J・J・トムソン（電子の発見）", href: "/learn/nobel/jjthomson" },
     { label: "田中耕一（質量分析）", href: "/learn/nobel/tanaka" },
+    { label: "ユーリー（重水素）", href: "/learn/nobel/urey" },
   ],
   sources: [
     {

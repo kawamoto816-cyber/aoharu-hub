@@ -110,6 +110,7 @@ export const SODDY: NobelLaureate = {
       label: "アストン（質量分析器で同位体を見つけた）",
       href: "/learn/nobel/aston",
     },
+    { label: "ユーリー（重水素）", href: "/learn/nobel/urey" },
   ],
   sources: [
     {
