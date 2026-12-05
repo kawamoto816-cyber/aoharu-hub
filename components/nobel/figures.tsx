@@ -12446,6 +12446,201 @@ function RichetAllergy() {
   );
 }
 
+function WernerPuzzle() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>原子価は決まった手の数か、中心から一様にはたらく力か</title>
+      <circle
+        cx="90"
+        cy="75"
+        r="24"
+        fill="#F1F2F7"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      {[0, 1, 2, 3].map((i) => {
+        const a = (i * Math.PI) / 2;
+        return (
+          <line
+            key={i}
+            x1={90 + 24 * Math.cos(a)}
+            y1={75 + 24 * Math.sin(a)}
+            x2={90 + 46 * Math.cos(a)}
+            y2={75 + 46 * Math.sin(a)}
+            stroke={GRAY}
+            strokeWidth="3"
+          />
+        );
+      })}
+      <text x="90" y="145" textAnchor="middle" fontSize="10" {...T}>
+        決まった数の「手」
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <circle
+        cx="270"
+        cy="75"
+        r="24"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+        const a = (i * Math.PI) / 4;
+        return (
+          <line
+            key={i}
+            x1={270 + 28 * Math.cos(a)}
+            y1={75 + 28 * Math.sin(a)}
+            x2={270 + 44 * Math.cos(a)}
+            y2={75 + 44 * Math.sin(a)}
+            stroke={BLUE}
+            strokeWidth="1.2"
+            strokeDasharray="3 2"
+          />
+        );
+      })}
+      <text
+        x="270"
+        y="145"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        中心から一様にはたらく力
+      </text>
+    </svg>
+  );
+}
+
+function WernerOctahedron() {
+  const pts: [number, number][] = [
+    [180, 25],
+    [180, 145],
+    [120, 85],
+    [240, 85],
+    [150, 105],
+    [210, 65],
+  ];
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>配位数6：中心の原子のまわりに6つが八面体の頂点にならぶ</title>
+      {pts.map(([x, y], i) => (
+        <line
+          key={i}
+          x1="180"
+          y1="85"
+          x2={x}
+          y2={y}
+          stroke={GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <polygon
+        points="120,85 150,105 240,85 210,65"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="1"
+        strokeDasharray="4 3"
+      />
+      {pts.map(([x, y], i) => (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r="10"
+          fill="#EAF7EE"
+          stroke={GREEN}
+          strokeWidth="1.5"
+        />
+      ))}
+      <circle
+        cx="180"
+        cy="85"
+        r="14"
+        fill="#FFF4D6"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="90"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        M
+      </text>
+      <text x="262" y="70" fontSize="10" {...T}>
+        中心の金属
+      </text>
+      <text x="262" y="88" fontSize="10" {...T}>
+        ＋まわりに6つ
+      </text>
+      <text
+        x="180"
+        y="180"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        配位数6 → 八面体の頂点にならぶ（1893年）
+      </text>
+    </svg>
+  );
+}
+
+function WernerMirror() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>鏡にうつしたように左右が逆の2つの形を取り出した</title>
+      <line
+        x1="180"
+        y1="20"
+        x2="180"
+        y2="120"
+        stroke={GRAY}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <text x="180" y="138" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        鏡
+      </text>
+      <circle
+        cx="100"
+        cy="70"
+        r="12"
+        fill="#FFF4D6"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <line x1="100" y1="70" x2="60" y2="40" stroke={INK} strokeWidth="1.5" />
+      <line x1="100" y1="70" x2="130" y2="105" stroke={INK} strokeWidth="1.5" />
+      <circle cx="60" cy="40" r="8" fill={BLUE} />
+      <circle cx="130" cy="105" r="8" fill={GREEN} />
+      <circle
+        cx="260"
+        cy="70"
+        r="12"
+        fill="#FFF4D6"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <line x1="260" y1="70" x2="300" y2="40" stroke={INK} strokeWidth="1.5" />
+      <line x1="260" y1="70" x2="230" y2="105" stroke={INK} strokeWidth="1.5" />
+      <circle cx="300" cy="40" r="8" fill={BLUE} />
+      <circle cx="230" cy="105" r="8" fill={GREEN} />
+      <text x="180" y="160" textAnchor="middle" fontSize="10.5" {...T}>
+        左右が逆の2つの形を、40以上の系列で取り出した
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -12629,6 +12824,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "richet-question": RichetQuestion,
   "richet-second": RichetSecond,
   "richet-allergy": RichetAllergy,
+  "werner-puzzle": WernerPuzzle,
+  "werner-octahedron": WernerOctahedron,
+  "werner-mirror": WernerMirror,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

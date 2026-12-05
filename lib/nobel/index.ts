@@ -55,6 +55,7 @@ import { GRIGNARD } from "./laureates/grignard";
 import { ONNES } from "./laureates/onnes";
 import { CARREL } from "./laureates/carrel";
 import { RICHET } from "./laureates/richet";
+import { WERNER } from "./laureates/werner";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -139,6 +140,7 @@ export const NOBEL: NobelLaureate[] = [
   ONNES,
   CARREL,
   RICHET,
+  WERNER,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;
