@@ -21728,6 +21728,111 @@ function SternSplit() {
   );
 }
 
+function DamQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>出血がなかなか止まらない。何が足りない？</title>
+      <path
+        d="M90 30 C70 60 60 80 60 95 a30 30 0 0 0 60 0 C120 80 110 60 90 30 Z"
+        fill="#FECACA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="90" y="140" textAnchor="middle" fontSize="11" {...T}>
+        血がなかなか止まらない
+      </text>
+      <text
+        x="260"
+        y="80"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        何が足りない？
+      </text>
+    </svg>
+  );
+}
+
+function DamSeed() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>麻の実に、血が固まるのに必要な物質がある</title>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <ellipse
+          key={i}
+          cx={50 + (i % 3) * 22}
+          cy={60 + Math.floor(i / 3) * 22}
+          rx="9"
+          ry="6"
+          fill="#D6C29A"
+          stroke="#92400E"
+          strokeWidth="1.2"
+        />
+      ))}
+      <text x="72" y="125" textAnchor="middle" fontSize="11" {...T}>
+        麻の実
+      </text>
+      <line x1="130" y1="70" x2="190" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="190,64 202,70 190,76" fill={GRAY} />
+      <rect
+        x="210"
+        y="45"
+        width="120"
+        height="50"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="66" textAnchor="middle" fontSize="12" {...T}>
+        ビタミンK
+      </text>
+      <text x="270" y="84" textAnchor="middle" fontSize="10" {...T}>
+        血が固まるのに必要
+      </text>
+    </svg>
+  );
+}
+
+function DamClot() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ビタミンKがあると、血が固まって出血が止まる</title>
+      <rect
+        x="40"
+        y="60"
+        width="110"
+        height="20"
+        rx="10"
+        fill="#FECACA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="95" y="110" textAnchor="middle" fontSize="11" {...T}>
+        ビタミンKが足りない
+      </text>
+      <circle cx="150" cy="70" r="6" fill={RED} />
+      <circle cx="160" cy="82" r="5" fill={RED} />
+      <rect
+        x="210"
+        y="60"
+        width="110"
+        height="20"
+        rx="10"
+        fill="#FECACA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <rect x="312" y="58" width="16" height="24" rx="4" fill="#7F1D1D" />
+      <text x="265" y="110" textAnchor="middle" fontSize="11" {...T}>
+        ビタミンKがある（固まる）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -22097,6 +22202,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "stern-question": SternQuestion,
   "stern-beam": SternBeam,
   "stern-split": SternSplit,
+  "dam-question": DamQuestion,
+  "dam-seed": DamSeed,
+  "dam-clot": DamClot,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

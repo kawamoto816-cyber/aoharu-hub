@@ -110,6 +110,7 @@ export const KARRER: NobelLaureate = {
     { label: "ヴェルナー（先生）", href: "/learn/nobel/werner" },
     { label: "エールリッヒ（フランクフルトで）", href: "/learn/nobel/ehrlich" },
     { label: "クーン（カロテノイドとビタミン）", href: "/learn/nobel/kuhn" },
+    { label: "ダム（ビタミンK）", href: "/learn/nobel/dam" },
   ],
   sources: [
     {

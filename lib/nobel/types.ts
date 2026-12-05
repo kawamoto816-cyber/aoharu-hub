@@ -402,7 +402,10 @@ export type NobelFigKey =
   | "domagk-sulfa"
   | "stern-question"
   | "stern-beam"
-  | "stern-split";
+  | "stern-split"
+  | "dam-question"
+  | "dam-seed"
+  | "dam-clot";
 
 export interface NobelLaureate {
   id: string;

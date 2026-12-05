@@ -111,6 +111,7 @@ export const PREGL: NobelLaureate = {
       label: "エミール・フィッシャー（糖とたんぱく質の化学）",
       href: "/learn/nobel/efischer",
     },
+    { label: "ダム（教え子）", href: "/learn/nobel/dam" },
   ],
   sources: [
     {
