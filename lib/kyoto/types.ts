@@ -103,7 +103,7 @@ export type KyotoValueKey = "古さ" | "文化財" | "歴史の舞台" | "技" |
 
 export interface KyotoSpot {
   id: string;
-  kind: "tera" | "jinja" | "shiro";
+  kind: "tera" | "jinja" | "shiro" | "rikyu";
   name: string;
   reading: string;
   /** 正式な名前など */

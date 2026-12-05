@@ -75,6 +75,13 @@ function Credit({ c }: { c: KyotoImage["credit"] }) {
   );
 }
 
+const KIND_LABEL: Record<KyotoSpot["kind"], string> = {
+  tera: "寺",
+  jinja: "神社",
+  shiro: "城",
+  rikyu: "離宮",
+};
+
 export function Photo({ im, sizes }: { im: KyotoImage; sizes: string }) {
   return (
     <figure className="m-0 overflow-hidden rounded-[10px] border border-[#D9D6C8] bg-white">
@@ -157,7 +164,7 @@ export function KyotoSpotPage({ s }: { s: KyotoSpot }) {
   return (
     <article className="text-[15px] leading-[1.85] text-[#15172B]">
       <p className="m-0 text-xs font-black tracking-wider text-[#5A5D73]">
-        京都観光の技法 ／ {s.kind === "tera" ? "寺" : "神社"}
+        京都観光の技法 ／ {KIND_LABEL[s.kind]}
       </p>
       <h1 className="m-0 mt-1 text-[26px] font-black leading-snug sm:text-[30px]">
         {s.name}
