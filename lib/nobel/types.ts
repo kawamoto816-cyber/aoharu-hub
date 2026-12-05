@@ -186,7 +186,10 @@ export type NobelFigKey =
   | "michelson-meter"
   | "laveran-blood"
   | "laveran-protozoa"
-  | "laveran-mosquito";
+  | "laveran-mosquito"
+  | "buchner-before"
+  | "buchner-juice"
+  | "buchner-enzyme";
 
 export interface NobelLaureate {
   id: string;

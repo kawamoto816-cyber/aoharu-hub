@@ -114,6 +114,7 @@ export const EFISCHER: NobelLaureate = {
     { label: "中学理科（消化と栄養）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・糖とたんぱく質）", href: "/learn/ko-rika" },
     { label: "ファント・ホッフ（立体化学）", href: "/learn/nobel/vanthoff" },
+    { label: "ブフナー（細胞のない発酵）", href: "/learn/nobel/buchner" },
   ],
   sources: [
     {

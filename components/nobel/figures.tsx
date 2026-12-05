@@ -10605,6 +10605,234 @@ function LaveranMosquito() {
   );
 }
 
+function BuchnerBefore() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        それまでの考え：糖からアルコールをつくるには、生きた酵母が必要
+      </title>
+      <rect
+        x="14"
+        y="50"
+        width="80"
+        height="50"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="54"
+        y="80"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        糖
+      </text>
+      <circle
+        cx="180"
+        cy="75"
+        r="34"
+        fill="#EAF7EE"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="72"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        生きた
+      </text>
+      <text
+        x="180"
+        y="88"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        酵母
+      </text>
+      <rect
+        x="266"
+        y="50"
+        width="80"
+        height="50"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="306"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        アルコール
+      </text>
+      <line x1="94" y1="75" x2="146" y2="75" stroke={GRAY} strokeWidth="1.5" />
+      <line x1="214" y1="75" x2="266" y2="75" stroke={GRAY} strokeWidth="1.5" />
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        発酵は「生きていることのあらわれ」と考えられていた
+      </text>
+    </svg>
+  );
+}
+
+function BuchnerJuice() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>酵母の細胞をすりつぶして、生きた酵母のいない汁をしぼり出す</title>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={40 + i * 22}
+          cy={70}
+          r="10"
+          fill="#EAF7EE"
+          stroke={GREEN}
+          strokeWidth="1.3"
+        />
+      ))}
+      <text x="62" y="104" textAnchor="middle" fontSize="10.5" {...T}>
+        酵母の細胞
+      </text>
+      <line x1="100" y1="70" x2="140" y2="70" stroke={GRAY} strokeWidth="1.5" />
+      <path
+        d="M150 50 Q180 100 210 50"
+        fill="#F1F2F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="104" textAnchor="middle" fontSize="10.5" {...T}>
+        すりつぶす・しぼる
+      </text>
+      <line x1="220" y1="70" x2="256" y2="70" stroke={GRAY} strokeWidth="1.5" />
+      <rect
+        x="266"
+        y="40"
+        width="70"
+        height="60"
+        rx="8"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="301"
+        y="76"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        汁
+      </text>
+      <text x="301" y="118" textAnchor="middle" fontSize="10" fill={RED}>
+        生きた酵母はいない
+      </text>
+      <text x="180" y="152" textAnchor="middle" fontSize="10.5" {...T}>
+        1893年に最初の実験 → 中断 → 1896年に再開
+      </text>
+    </svg>
+  );
+}
+
+function BuchnerEnzyme() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>1897年：汁だけでもアルコールができた。発酵を起こすのは酵素</title>
+      <rect
+        x="14"
+        y="40"
+        width="80"
+        height="50"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="54"
+        y="70"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        糖
+      </text>
+      <rect
+        x="140"
+        y="30"
+        width="80"
+        height="70"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="62"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        酵母の汁
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="9.5" {...T}>
+        （酵素）
+      </text>
+      <rect
+        x="266"
+        y="40"
+        width="80"
+        height="50"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="306"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        アルコール
+      </text>
+      <line x1="94" y1="65" x2="140" y2="65" stroke={GRAY} strokeWidth="1.5" />
+      <line x1="220" y1="65" x2="266" y2="65" stroke={GRAY} strokeWidth="1.5" />
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        生きた細胞がなくても、発酵は起こる
+      </text>
+      <text x="180" y="152" textAnchor="middle" fontSize="10" fill={GRAY}>
+        起こしているのは、細胞がつくる物質（酵素）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -10758,6 +10986,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "laveran-blood": LaveranBlood,
   "laveran-protozoa": LaveranProtozoa,
   "laveran-mosquito": LaveranMosquito,
+  "buchner-before": BuchnerBefore,
+  "buchner-juice": BuchnerJuice,
+  "buchner-enzyme": BuchnerEnzyme,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
