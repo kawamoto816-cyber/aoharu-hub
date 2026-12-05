@@ -108,6 +108,10 @@ export const CHADWICK: NobelLaureate = {
       href: "/learn/nobel/joliotcurie",
     },
     { label: "ローレンス（サイクロトロン）", href: "/learn/nobel/lawrence" },
+    {
+      label: "コッククロフト（加速器で原子核を変えた）",
+      href: "/learn/nobel/cockcroft",
+    },
   ],
   sources: [
     {

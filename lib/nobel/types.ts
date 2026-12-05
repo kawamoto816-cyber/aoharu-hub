@@ -480,7 +480,10 @@ export type NobelFigKey =
   | "kendall-cortisone"
   | "diels-question"
   | "diels-ring"
-  | "diels-industry";
+  | "diels-industry"
+  | "cockcroft-question"
+  | "cockcroft-accel"
+  | "cockcroft-split";
 
 export interface NobelLaureate {
   id: string;

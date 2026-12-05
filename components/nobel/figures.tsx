@@ -25202,6 +25202,121 @@ function DielsIndustry() {
   );
 }
 
+function CockcroftQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>アルファ粒子では、起こせる反応が少なかった</title>
+      <circle cx="60" cy="80" r="12" fill={YEL} />
+      <text x="60" y="115" textAnchor="middle" fontSize="10" {...T}>
+        アルファ粒子
+      </text>
+      <line
+        x1="75"
+        y1="80"
+        x2="200"
+        y2="80"
+        stroke={GRAY}
+        strokeWidth="2"
+        strokeDasharray="5 3"
+      />
+      <circle
+        cx="240"
+        cy="80"
+        r="28"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <text x="240" y="84" textAnchor="middle" fontSize="11" {...T}>
+        原子核
+      </text>
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        起こせる反応はわずか
+      </text>
+    </svg>
+  );
+}
+
+function CockcroftAccel() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>強い電気で陽子を速くする加速器</title>
+      <rect
+        x="40"
+        y="55"
+        width="220"
+        height="40"
+        rx="6"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      {[0, 1, 2, 3].map((i) => (
+        <circle key={i} cx={70 + i * 55} cy="75" r={5 + i} fill={RED} />
+      ))}
+      <line x1="265" y1="75" x2="320" y2="75" stroke={RED} strokeWidth="3" />
+      <text x="150" y="40" textAnchor="middle" fontSize="11" {...T}>
+        強い電気の力
+      </text>
+      <text
+        x="150"
+        y="125"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        加速器で陽子をどんどん速く
+      </text>
+    </svg>
+  );
+}
+
+function CockcroftSplit() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>リチウムの原子核が、2つのアルファ粒子に分かれた</title>
+      <circle cx="40" cy="80" r="7" fill={RED} />
+      <text x="40" y="105" textAnchor="middle" fontSize="10" {...T}>
+        陽子
+      </text>
+      <line x1="50" y1="80" x2="120" y2="80" stroke={RED} strokeWidth="2.5" />
+      <circle cx="150" cy="80" r="24" fill={GRAY} />
+      <text
+        x="150"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill="#fff"
+      >
+        リチウム
+      </text>
+      <line x1="178" y1="70" x2="250" y2="35" stroke={INK} strokeWidth="2" />
+      <line x1="178" y1="90" x2="250" y2="125" stroke={INK} strokeWidth="2" />
+      <circle cx="265" cy="30" r="13" fill={YEL} />
+      <circle cx="265" cy="130" r="13" fill={YEL} />
+      <text
+        x="310"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={INK}
+      >
+        アルファ粒子×2
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -25649,6 +25764,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "diels-question": DielsQuestion,
   "diels-ring": DielsRing,
   "diels-industry": DielsIndustry,
+  "cockcroft-question": CockcroftQuestion,
+  "cockcroft-accel": CockcroftAccel,
+  "cockcroft-split": CockcroftSplit,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

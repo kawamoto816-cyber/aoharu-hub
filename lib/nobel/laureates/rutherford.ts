@@ -135,6 +135,10 @@ export const RUTHERFORD: NobelLaureate = {
     { label: "C・T・R・ウィルソン（霧箱）", href: "/learn/nobel/ctrwilson" },
     { label: "チャドウィック（中性子）", href: "/learn/nobel/chadwick" },
     { label: "ヘヴェシー（同位体のトレーサー）", href: "/learn/nobel/hevesy" },
+    {
+      label: "コッククロフト（加速器で原子核を変えた）",
+      href: "/learn/nobel/cockcroft",
+    },
   ],
   sources: [
     {
