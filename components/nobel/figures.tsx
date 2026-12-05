@@ -9046,6 +9046,206 @@ function RamsayTable() {
   );
 }
 
+// オストワルト：「触媒」という言葉はあったが、しくみはわからなかった
+function OstwaldQuestion() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>
+        1835年に触媒という言葉ができたが、しくみははっきりしなかった
+      </title>
+      <rect
+        x="14"
+        y="24"
+        width="150"
+        height="80"
+        rx="10"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="89"
+        y="50"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        1835年
+      </text>
+      <text x="89" y="72" textAnchor="middle" fontSize="10.5" {...T}>
+        ベルツェリウスが
+      </text>
+      <text x="89" y="90" textAnchor="middle" fontSize="10.5" {...T}>
+        「触媒」と名づける
+      </text>
+      <path
+        d="M170 64 H200 M192 57 L201 64 L192 71"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <rect
+        x="208"
+        y="24"
+        width="140"
+        height="80"
+        rx="10"
+        fill="#FFF7D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="278"
+        y="60"
+        textAnchor="middle"
+        fontSize="24"
+        fontWeight="900"
+        fill={RED}
+      >
+        ?
+      </text>
+      <text x="278" y="90" textAnchor="middle" fontSize="10.5" {...T}>
+        しくみがわからない
+      </text>
+      <text x="180" y="134" textAnchor="middle" fontSize="10" fill={GRAY}>
+        少しの物質が、自分は変わらずに反応を進めるように見えた
+      </text>
+    </svg>
+  );
+}
+
+// オストワルト：たくさんの反応の速さをはかる
+function OstwaldSpeed() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        反応の速さをはかり、くらべる。速い反応ほど、決まった時間に多く進む
+      </title>
+      <line x1="40" y1="130" x2="330" y2="130" stroke={INK} strokeWidth="1.5" />
+      <line x1="40" y1="130" x2="40" y2="20" stroke={INK} strokeWidth="1.5" />
+      <text x="330" y="148" textAnchor="end" fontSize="10" {...T}>
+        時間 →
+      </text>
+      <text x="46" y="18" fontSize="10" {...T}>
+        進んだ量
+      </text>
+      <path
+        d="M40 130 Q90 40 320 34"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <path
+        d="M40 130 Q170 100 320 74"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <text x="250" y="28" fontSize="10.5" fontWeight="900" fill={RED}>
+        速い反応
+      </text>
+      <text x="250" y="94" fontSize="10.5" fontWeight="900" fill={BLUE}>
+        おそい反応
+      </text>
+      <text x="180" y="166" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        図はイメージです（線の形は説明のためのもの）
+      </text>
+    </svg>
+  );
+}
+
+// オストワルト：触媒は、自分は変わらずに、反応の速さを変える
+function OstwaldCatalyst() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        触媒は、反応の速さを変えるが、最後にできるものの一部にはならない
+      </title>
+      <rect
+        x="10"
+        y="40"
+        width="80"
+        height="50"
+        rx="8"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="50"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        もとの物質
+      </text>
+      <path
+        d="M96 65 H250 M242 58 L251 65 L242 72"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <circle
+        cx="173"
+        cy="65"
+        r="16"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="173"
+        y="69"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        触媒
+      </text>
+      <text x="173" y="30" textAnchor="middle" fontSize="10.5" fill={RED}>
+        速さを変える
+      </text>
+      <rect
+        x="256"
+        y="40"
+        width="94"
+        height="50"
+        rx="8"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="303"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        できたもの
+      </text>
+      <text
+        x="180"
+        y="122"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        触媒は、できたものの一部にならない
+      </text>
+      <text x="180" y="146" textAnchor="middle" fontSize="10" fill={GRAY}>
+        速さを上げることも、下げることもある（授賞式のスピーチ）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -9175,6 +9375,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ramsay-question": RamsayQuestion,
   "ramsay-gases": RamsayGases,
   "ramsay-table": RamsayTable,
+  "ostwald-question": OstwaldQuestion,
+  "ostwald-speed": OstwaldSpeed,
+  "ostwald-catalyst": OstwaldCatalyst,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

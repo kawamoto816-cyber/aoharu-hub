@@ -162,7 +162,10 @@ export type NobelFigKey =
   | "zeeman-pair"
   | "ramsay-question"
   | "ramsay-gases"
-  | "ramsay-table";
+  | "ramsay-table"
+  | "ostwald-question"
+  | "ostwald-speed"
+  | "ostwald-catalyst";
 
 export interface NobelLaureate {
   id: string;
