@@ -112,6 +112,10 @@ export const OSTWALD: NobelLaureate = {
     { label: "高校理科（化学・反応の速さと平衡）", href: "/learn/ko-rika" },
     { label: "アレニウス（電離説）", href: "/learn/nobel/arrhenius" },
     { label: "野依良治（触媒の研究）", href: "/learn/nobel/noyori" },
+    {
+      label: "ネルンスト（熱から化学平衡を計算）",
+      href: "/learn/nobel/nernst",
+    },
   ],
   sources: [
     {

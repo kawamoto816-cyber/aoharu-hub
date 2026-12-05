@@ -14090,6 +14090,172 @@ function GuillaumeInvar() {
   );
 }
 
+function NernstEquilibrium() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>化学反応は、どこまで進んで止まるのか</title>
+      <rect
+        x="20"
+        y="50"
+        width="90"
+        height="50"
+        rx="8"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="65"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        もとの物質
+      </text>
+      <line x1="120" y1="68" x2="230" y2="68" stroke={INK} strokeWidth="1.5" />
+      <polygon points="230,68 220,63 220,73" fill={INK} />
+      <line x1="230" y1="84" x2="120" y2="84" stroke={INK} strokeWidth="1.5" />
+      <polygon points="120,84 130,79 130,89" fill={INK} />
+      <rect
+        x="240"
+        y="50"
+        width="100"
+        height="50"
+        rx="8"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="290"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        できる物質
+      </text>
+      <text x="175" y="130" textAnchor="middle" fontSize="10" {...T}>
+        どこでつりあう？ 計算で知りたい
+      </text>
+      <text x="175" y="45" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function NernstCold() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>絶対零度に近い、とても低い温度でのふるまいに注目した</title>
+      <line x1="60" y1="20" x2="60" y2="150" stroke={INK} strokeWidth="2" />
+      <rect
+        x="52"
+        y="20"
+        width="16"
+        height="130"
+        rx="8"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect x="55" y="125" width="10" height="22" rx="4" fill={BLUE} />
+      <text x="80" y="35" fontSize="9" {...T}>
+        高い温度
+      </text>
+      <text x="80" y="145" fontSize="9" fontWeight="900" fill={BLUE}>
+        絶対零度の近く
+      </text>
+      <rect
+        x="170"
+        y="55"
+        width="170"
+        height="60"
+        rx="10"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="255"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        出入りする熱
+      </text>
+      <text x="255" y="100" textAnchor="middle" fontSize="9" {...T}>
+        → 取り出せる仕事を計算
+      </text>
+    </svg>
+  );
+}
+
+function NernstThird() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>熱定理で、たくさんの反応の平衡が計算でき、工業にも使われた</title>
+      <rect
+        x="20"
+        y="45"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#FFF6DB"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text
+        x="80"
+        y="72"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        熱定理
+      </text>
+      <text x="80" y="90" textAnchor="middle" fontSize="9" {...T}>
+        （熱力学の第三法則）
+      </text>
+      <line x1="145" y1="75" x2="195" y2="75" stroke={GRAY} strokeWidth="2" />
+      <polygon points="195,75 185,70 185,80" fill={GRAY} />
+      <rect
+        x="205"
+        y="25"
+        width="135"
+        height="40"
+        rx="8"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text x="272" y="50" textAnchor="middle" fontSize="10" {...T}>
+        反応の平衡を計算
+      </text>
+      <rect
+        x="205"
+        y="85"
+        width="135"
+        height="40"
+        rx="8"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.2"
+      />
+      <text x="272" y="110" textAnchor="middle" fontSize="10" {...T}>
+        アンモニア合成など
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -14300,6 +14466,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "guillaume-expand": GuillaumeExpand,
   "guillaume-series": GuillaumeSeries,
   "guillaume-invar": GuillaumeInvar,
+  "nernst-equilibrium": NernstEquilibrium,
+  "nernst-cold": NernstCold,
+  "nernst-third": NernstThird,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

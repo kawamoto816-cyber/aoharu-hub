@@ -243,7 +243,10 @@ export type NobelFigKey =
   | "krogh-open"
   | "guillaume-expand"
   | "guillaume-series"
-  | "guillaume-invar";
+  | "guillaume-invar"
+  | "nernst-equilibrium"
+  | "nernst-cold"
+  | "nernst-third";
 
 export interface NobelLaureate {
   id: string;
