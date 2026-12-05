@@ -113,6 +113,7 @@ export const KOCH: NobelLaureate = {
     { label: "高校理科（生物・免疫）", href: "/learn/ko-rika" },
     { label: "フレミング（ペニシリンの発見）", href: "/learn/nobel/fleming" },
     { label: "大村智（感染症の薬）", href: "/learn/nobel/omura" },
+    { label: "エイクマン（脚気とビタミン）", href: "/learn/nobel/eijkman" },
   ],
   sources: [
     {

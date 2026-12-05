@@ -16820,6 +16820,120 @@ function BroglieCrystal() {
   );
 }
 
+function EijkmanQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>脚気の原因は何か</title>
+      <circle
+        cx="120"
+        cy="70"
+        r="44"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="120"
+        y="68"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        脚気
+      </text>
+      <text x="120" y="84" textAnchor="middle" fontSize="9" {...T}>
+        筋肉がやせ、まひ
+      </text>
+      <text x="230" y="78" textAnchor="middle" fontSize="22" fill={RED}>
+        原因は？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        アジアのオランダ領で、原因を調べる仕事をまかされた
+      </text>
+    </svg>
+  );
+}
+
+function EijkmanHen() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>精米した米を食べたニワトリに、脚気ににた症状が出た</title>
+      <ellipse
+        cx="90"
+        cy="75"
+        rx="40"
+        ry="18"
+        fill="#FFFFFF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="90" y="79" textAnchor="middle" fontSize="10" {...T}>
+        精米した米
+      </text>
+      <text x="170" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <circle
+        cx="260"
+        cy="72"
+        r="44"
+        fill="#FDF3D8"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="260" y="70" textAnchor="middle" fontSize="10" {...T}>
+        ニワトリ
+      </text>
+      <text x="260" y="86" textAnchor="middle" fontSize="9" fill={RED}>
+        脚気ににた症状
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        たまたま気づいたことが、手がかりになった
+      </text>
+    </svg>
+  );
+}
+
+function EijkmanHusk() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>米の外がわに、病気をふせぐ物質があった</title>
+      <ellipse
+        cx="110"
+        cy="72"
+        rx="50"
+        ry="26"
+        fill="#E9D9B0"
+        stroke="#A8823A"
+        strokeWidth="3"
+      />
+      <ellipse
+        cx="110"
+        cy="72"
+        rx="40"
+        ry="18"
+        fill="#FFFFFF"
+        stroke={GRAY}
+        strokeWidth="1"
+      />
+      <text x="110" y="76" textAnchor="middle" fontSize="9" {...T}>
+        米の中身
+      </text>
+      <line x1="160" y1="60" x2="200" y2="45" stroke={INK} strokeWidth="1" />
+      <text x="205" y="42" fontSize="10" fontWeight="900" fill={RED}>
+        外がわに大切な物質
+      </text>
+      <text x="205" y="62" fontSize="10" {...T}>
+        ＝ のちの「ビタミンB1」
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        1897年、米の外がわに病気をふせぐ物質があると考えた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -17087,6 +17201,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "broglie-question": BroglieQuestion,
   "broglie-wave": BroglieWave,
   "broglie-crystal": BroglieCrystal,
+  "eijkman-question": EijkmanQuestion,
+  "eijkman-hen": EijkmanHen,
+  "eijkman-husk": EijkmanHusk,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
