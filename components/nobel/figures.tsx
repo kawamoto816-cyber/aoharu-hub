@@ -20414,6 +20414,169 @@ function SzentgyorgyiPaprika() {
   );
 }
 
+function GpthomsonQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子は、つぶなのに波のようにふるまう？</title>
+      <circle
+        cx="80"
+        cy="70"
+        r="14"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="80"
+        y="75"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        −
+      </text>
+      <text x="80" y="112" textAnchor="middle" fontSize="11" {...T}>
+        電子（つぶ）
+      </text>
+      <text
+        x="140"
+        y="76"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={GRAY}
+      >
+        ？
+      </text>
+      <path
+        d="M180 70 q15 -25 30 0 t30 0 t30 0 t30 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <text x="240" y="112" textAnchor="middle" fontSize="11" {...T}>
+        波のようにも？
+      </text>
+    </svg>
+  );
+}
+
+function GpthomsonFilm() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子の流れを、とてもうすい金属の膜に通す</title>
+      <rect
+        x="20"
+        y="55"
+        width="60"
+        height="30"
+        rx="4"
+        fill="#E5E7EB"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="50" y="75" textAnchor="middle" fontSize="9" {...T}>
+        電子を出す
+      </text>
+      <line
+        x1="80"
+        y1="70"
+        x2="178"
+        y2="70"
+        stroke={BLUE}
+        strokeWidth="2.5"
+        strokeDasharray="6 4"
+      />
+      <rect
+        x="180"
+        y="25"
+        width="5"
+        height="90"
+        fill="#D1D5DB"
+        stroke={GRAY}
+        strokeWidth="1"
+      />
+      <text x="182" y="132" textAnchor="middle" fontSize="11" {...T}>
+        うすい金属の膜
+      </text>
+      <line
+        x1="185"
+        y1="70"
+        x2="290"
+        y2="70"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="6 4"
+      />
+      <line
+        x1="185"
+        y1="70"
+        x2="290"
+        y2="40"
+        stroke={BLUE}
+        strokeWidth="1.2"
+        strokeDasharray="4 4"
+      />
+      <line
+        x1="185"
+        y1="70"
+        x2="290"
+        y2="100"
+        stroke={BLUE}
+        strokeWidth="1.2"
+        strokeDasharray="4 4"
+      />
+      <rect
+        x="292"
+        y="25"
+        width="10"
+        height="90"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1"
+      />
+      <text x="297" y="18" textAnchor="middle" fontSize="10" {...T}>
+        もようを見る
+      </text>
+    </svg>
+  );
+}
+
+function GpthomsonRings() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>膜を通った電子が、回折のもようを作った</title>
+      <rect
+        x="110"
+        y="10"
+        width="140"
+        height="120"
+        rx="6"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1"
+      />
+      {[12, 26, 40, 54].map((r) => (
+        <circle
+          key={r}
+          cx="180"
+          cy="70"
+          r={r}
+          fill="none"
+          stroke={RED}
+          strokeWidth="2"
+        />
+      ))}
+      <circle cx="180" cy="70" r="3" fill={BLUE} />
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        波として説明できるもよう（回折）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -20753,6 +20916,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "szentgyorgyi-question": SzentgyorgyiQuestion,
   "szentgyorgyi-catalyst": SzentgyorgyiCatalyst,
   "szentgyorgyi-paprika": SzentgyorgyiPaprika,
+  "gpthomson-question": GpthomsonQuestion,
+  "gpthomson-film": GpthomsonFilm,
+  "gpthomson-rings": GpthomsonRings,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

@@ -372,7 +372,10 @@ export type NobelFigKey =
   | "davisson-pattern"
   | "szentgyorgyi-question"
   | "szentgyorgyi-catalyst"
-  | "szentgyorgyi-paprika";
+  | "szentgyorgyi-paprika"
+  | "gpthomson-question"
+  | "gpthomson-film"
+  | "gpthomson-rings";
 
 export interface NobelLaureate {
   id: string;

@@ -105,6 +105,7 @@ export const DAVISSON: NobelLaureate = {
     { label: "ド・ブロイ（電子の波）", href: "/learn/nobel/broglie" },
     { label: "リチャードソン（先生）", href: "/learn/nobel/richardson" },
     { label: "J・J・トムソン（電子の発見）", href: "/learn/nobel/jjthomson" },
+    { label: "G・P・トムソン（同じ年の受賞）", href: "/learn/nobel/gpthomson" },
   ],
   sources: [
     {

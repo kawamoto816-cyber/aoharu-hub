@@ -116,6 +116,10 @@ export const JJTHOMSON: NobelLaureate = {
     { label: "ラザフォード（原子核の発見）", href: "/learn/nobel/rutherford" },
     { label: "ボーア（原子のモデル）", href: "/learn/nobel/bohr" },
     { label: "リチャードソン（熱電子）", href: "/learn/nobel/richardson" },
+    {
+      label: "G・P・トムソン（息子・電子の回折）",
+      href: "/learn/nobel/gpthomson",
+    },
   ],
   sources: [
     {
