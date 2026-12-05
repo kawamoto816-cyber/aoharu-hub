@@ -394,6 +394,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "燃える秋",
     level: "multi",
     sources: [2, 3],
+    spot: "ikkyuji",
   },
   {
     name: "地蔵院（西京区）",
