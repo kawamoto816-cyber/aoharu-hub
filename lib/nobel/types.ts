@@ -177,7 +177,10 @@ export type NobelFigKey =
   | "cajal-two"
   | "vanthoff-flat"
   | "vanthoff-3d"
-  | "vanthoff-osmotic";
+  | "vanthoff-osmotic"
+  | "efischer-sugars"
+  | "efischer-make"
+  | "efischer-purine";
 
 export interface NobelLaureate {
   id: string;

@@ -10058,6 +10058,184 @@ function VanthoffOsmotic() {
   );
 }
 
+// フィッシャー：よく似た糖がたくさんある
+function EfischerSugars() {
+  const n = ["ブドウ糖", "果糖", "マンノース"];
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>ブドウ糖、果糖、マンノースなど、よく似た糖がたくさんあった</title>
+      {n.map((t, i) => (
+        <g key={t} transform={`translate(${20 + i * 112} 24)`}>
+          <rect
+            x="0"
+            y="0"
+            width="96"
+            height="70"
+            rx="10"
+            fill="#FFF7D6"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <polygon
+            points="48,14 70,26 70,46 48,58 26,46 26,26"
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.3"
+          />
+          <text
+            x="48"
+            y="90"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="140" textAnchor="middle" fontSize="10.5" fill={RED}>
+        よく似ているけれど、つくりはどうちがう？
+      </text>
+    </svg>
+  );
+}
+
+// フィッシャー：グリセロールから糖をつくる
+function EfischerMake() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        1890年、グリセロールからブドウ糖・果糖・マンノースを人工的につくった
+      </title>
+      <rect
+        x="14"
+        y="44"
+        width="100"
+        height="56"
+        rx="10"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="64"
+        y="77"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        グリセロール
+      </text>
+      <path
+        d="M120 72 H170 M162 65 L171 72 L162 79"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text x="145" y="58" textAnchor="middle" fontSize="10" fill={BLUE}>
+        1890年
+      </text>
+      {["ブドウ糖", "果糖", "マンノース"].map((t, i) => (
+        <g key={t} transform={`translate(186 ${18 + i * 42})`}>
+          <rect
+            x="0"
+            y="0"
+            width="150"
+            height="34"
+            rx="8"
+            fill="#FFF7D6"
+            stroke={INK}
+            strokeWidth="1.3"
+          />
+          <text
+            x="75"
+            y="22"
+            textAnchor="middle"
+            fontSize="11.5"
+            fontWeight="900"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="156" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        図はイメージです（とちゅうの反応は省いています）
+      </text>
+    </svg>
+  );
+}
+
+// フィッシャー：尿酸もカフェインも、同じプリンの骨組み
+function EfischerPurine() {
+  const n = ["尿酸", "カフェイン", "キサンチン", "アデニン"];
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>尿酸やカフェインなどは、プリンという同じ骨組みをもつ</title>
+      <rect
+        x="130"
+        y="14"
+        width="100"
+        height="50"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="45"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        プリン
+      </text>
+      {n.map((t, i) => {
+        const x = 20 + i * 84;
+        return (
+          <g key={t}>
+            <line
+              x1="180"
+              y1="64"
+              x2={x + 36}
+              y2="110"
+              stroke={GRAY}
+              strokeWidth="1.5"
+            />
+            <rect
+              x={x}
+              y="110"
+              width="72"
+              height="34"
+              rx="8"
+              fill="#fff"
+              stroke={INK}
+              strokeWidth="1.3"
+            />
+            <text
+              x={x + 36}
+              y="132"
+              textAnchor="middle"
+              fontSize="10.5"
+              fontWeight="900"
+              {...T}
+            >
+              {t}
+            </text>
+          </g>
+        );
+      })}
+      <text x="180" y="170" textAnchor="middle" fontSize="10.5" {...T}>
+        同じ骨組みをもつなかま。プリンは1898年に合成
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -10202,6 +10380,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "vanthoff-flat": VanthoffFlat,
   "vanthoff-3d": Vanthoff3d,
   "vanthoff-osmotic": VanthoffOsmotic,
+  "efischer-sugars": EfischerSugars,
+  "efischer-make": EfischerMake,
+  "efischer-purine": EfischerPurine,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
