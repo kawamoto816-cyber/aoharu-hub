@@ -85,6 +85,7 @@ import { SHODENJI } from "./spots/shodenji";
 import { TORININ } from "./spots/torinin";
 import { YOGENIN } from "./spots/yogenin";
 import { HOKYOIN } from "./spots/hokyoin";
+import { ENRIAN } from "./spots/enrian";
 import { GENKOAN } from "./spots/genkoan";
 import { GINKAKUJI } from "./spots/ginkakuji";
 import { GIOJI } from "./spots/gioji";
@@ -321,6 +322,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   TORININ,
   YOGENIN,
   HOKYOIN,
+  ENRIAN,
 ];
 
 export function kyotoSpotHref(id: string): string {
