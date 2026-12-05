@@ -107,6 +107,10 @@ export const STERN: NobelLaureate = {
     { label: "アインシュタイン（ともに研究）", href: "/learn/nobel/einstein" },
     { label: "ボーア（原子のモデル）", href: "/learn/nobel/bohr" },
     { label: "ド・ブロイ（物質の波）", href: "/learn/nobel/broglie" },
+    {
+      label: "ブロッホ（原子核の磁気を正確に測った）",
+      href: "/learn/nobel/bloch",
+    },
   ],
   sources: [
     {

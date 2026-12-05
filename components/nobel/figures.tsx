@@ -25444,6 +25444,114 @@ function TheilerVaccine() {
   );
 }
 
+function BlochQuestion() {
+  const xs = [70, 130, 190, 250, 310];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子核は小さな磁石。磁場の中で向きがそろう</title>
+      {xs.map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="80" r="14" fill="#EFF6FF" stroke={BLUE} />
+          <line x1={x} y1="95" x2={x} y2="62" stroke={RED} strokeWidth="2.5" />
+          <polygon points={`${x - 5},66 ${x + 5},66 ${x},58`} fill={RED} />
+        </g>
+      ))}
+      <text x="180" y="30" textAnchor="middle" fontSize="11" {...T}>
+        磁場の中
+      </text>
+      <text
+        x="180"
+        y="135"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        小さな磁石の向きがそろう
+      </text>
+    </svg>
+  );
+}
+
+function BlochRadio() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電波で向きを変え、もどるときに出る電波をとらえる</title>
+      <path
+        d="M20 80 q10 -15 20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={YEL}
+        strokeWidth="3"
+      />
+      <text x="60" y="55" textAnchor="middle" fontSize="10" {...T}>
+        電波をあてる
+      </text>
+      <circle cx="180" cy="80" r="20" fill="#EFF6FF" stroke={BLUE} />
+      <line x1="170" y1="92" x2="192" y2="66" stroke={RED} strokeWidth="2.5" />
+      <path
+        d="M220 80 q10 -15 20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={GREEN}
+        strokeWidth="3"
+      />
+      <text x="290" y="55" textAnchor="middle" fontSize="10" {...T}>
+        もどるとき電波が出る
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        元素ごとに決まった周波数
+      </text>
+    </svg>
+  );
+}
+
+function BlochMeasure() {
+  const st = ["固体", "液体", "気体"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>固体・液体・気体の中の原子核を調べられる</title>
+      {st.map((t, i) => (
+        <g key={t}>
+          <rect
+            x={30 + i * 105}
+            y="50"
+            width="90"
+            height="45"
+            rx="8"
+            fill="#F3F4F6"
+            stroke={GRAY}
+          />
+          <text
+            x={75 + i * 105}
+            y="78"
+            textAnchor="middle"
+            fontSize="12"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        1946年、原子核の磁気を正確に測る方法
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -25897,6 +26005,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "theiler-question": TheilerQuestion,
   "theiler-virus": TheilerVirus,
   "theiler-vaccine": TheilerVaccine,
+  "bloch-question": BlochQuestion,
+  "bloch-radio": BlochRadio,
+  "bloch-measure": BlochMeasure,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

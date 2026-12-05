@@ -486,7 +486,10 @@ export type NobelFigKey =
   | "cockcroft-split"
   | "theiler-question"
   | "theiler-virus"
-  | "theiler-vaccine";
+  | "theiler-vaccine"
+  | "bloch-question"
+  | "bloch-radio"
+  | "bloch-measure";
 
 export interface NobelLaureate {
   id: string;

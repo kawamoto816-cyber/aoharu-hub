@@ -115,6 +115,10 @@ export const HEISENBERG: NobelLaureate = {
       label: "シュレーディンガー（波動方程式）",
       href: "/learn/nobel/schrodinger",
     },
+    {
+      label: "ブロッホ（ライプツィヒでの教え子・核磁気）",
+      href: "/learn/nobel/bloch",
+    },
   ],
   sources: [
     {
