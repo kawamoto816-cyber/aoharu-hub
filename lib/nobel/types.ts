@@ -321,7 +321,10 @@ export type NobelFigKey =
   | "bergius-fuel"
   | "warburg-question"
   | "warburg-oxygen"
-  | "warburg-iron";
+  | "warburg-iron"
+  | "heisenberg-question"
+  | "heisenberg-matrix"
+  | "heisenberg-uncertainty";
 
 export interface NobelLaureate {
   id: string;

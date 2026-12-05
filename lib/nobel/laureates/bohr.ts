@@ -150,6 +150,7 @@ export const BOHR: NobelLaureate = {
       label: "フランク（電子と原子の衝突の実験）",
       href: "/learn/nobel/franck",
     },
+    { label: "ハイゼンベルク（量子力学）", href: "/learn/nobel/heisenberg" },
   ],
   sources: [
     {

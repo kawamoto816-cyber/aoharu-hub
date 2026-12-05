@@ -17796,6 +17796,128 @@ function WarburgIron() {
   );
 }
 
+function HeisenbergQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子は、本当に決まった軌道を回っているのか</title>
+      <circle cx="180" cy="75" r="10" fill={RED} />
+      <ellipse
+        cx="180"
+        cy="75"
+        rx="70"
+        ry="40"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="5 5"
+      />
+      <circle cx="250" cy="75" r="6" fill={BLUE} />
+      <text x="290" y="45" fontSize="18" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fill={GRAY}>
+        ボーアの原子：電子は惑星のような軌道を回る？
+      </text>
+    </svg>
+  );
+}
+
+function HeisenbergMatrix() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>見える量だけで、行列を使って原子をあらわす</title>
+      <text x="80" y="60" textAnchor="middle" fontSize="10" {...T}>
+        原子が出す光
+      </text>
+      <text x="80" y="78" textAnchor="middle" fontSize="10" {...T}>
+        （観測できる量）
+      </text>
+      <text x="160" y="72" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <text x="200" y="80" fontSize="40" {...T}>
+        [
+      </text>
+      {[0, 1, 2].map((r) =>
+        [0, 1, 2].map((c) => (
+          <text
+            key={`${r}-${c}`}
+            x={222 + c * 22}
+            y={52 + r * 20}
+            fontSize="12"
+            fill={BLUE}
+          >
+            ■
+          </text>
+        )),
+      )}
+      <text x="290" y="80" fontSize="40" {...T}>
+        ]
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1925年、行列を使う量子力学
+      </text>
+    </svg>
+  );
+}
+
+function HeisenbergUncertainty() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>位置と速さを、同時にいくらでも正確に決めることはできない</title>
+      <rect
+        x="40"
+        y="40"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="100" y="75" textAnchor="middle" fontSize="11" {...T}>
+        位置
+      </text>
+      <text x="180" y="78" textAnchor="middle" fontSize="16" {...T}>
+        と
+      </text>
+      <rect
+        x="200"
+        y="40"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="260" y="75" textAnchor="middle" fontSize="11" {...T}>
+        速さ（運動量）
+      </text>
+      <text
+        x="180"
+        y="135"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        両方を同時に、かぎりなく正確には決められない
+      </text>
+      <text x="180" y="152" textAnchor="middle" fontSize="9" fill={GRAY}>
+        1927年 不確定性関係
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -18084,6 +18206,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "warburg-question": WarburgQuestion,
   "warburg-oxygen": WarburgOxygen,
   "warburg-iron": WarburgIron,
+  "heisenberg-question": HeisenbergQuestion,
+  "heisenberg-matrix": HeisenbergMatrix,
+  "heisenberg-uncertainty": HeisenbergUncertainty,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
