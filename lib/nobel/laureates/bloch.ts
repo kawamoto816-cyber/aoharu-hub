@@ -117,6 +117,10 @@ export const BLOCH: NobelLaureate = {
     },
     { label: "デバイ（チューリッヒでの先生）", href: "/learn/nobel/debye" },
     { label: "シュテルン（分子線と磁石）", href: "/learn/nobel/stern" },
+    {
+      label: "パーセル（同じ発見を別々に・同じ年の受賞）",
+      href: "/learn/nobel/purcell",
+    },
   ],
   sources: [
     {
