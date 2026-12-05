@@ -165,6 +165,7 @@ export const RONTGEN: NobelLaureate = {
     { label: "高校理科（物理・電子と原子）", href: "/learn/ko-rika" },
     { label: "マリー・キュリー（放射能の研究）", href: "/learn/nobel/curie" },
     { label: "アインシュタイン（光のつぶ）", href: "/learn/nobel/einstein" },
+    { label: "バークラ（元素ごとの特性X線）", href: "/learn/nobel/barkla" },
   ],
   sources: [
     {

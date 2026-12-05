@@ -13375,6 +13375,165 @@ function WillstatterMg() {
   );
 }
 
+function BarklaSecondary() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>物にX線を当てると、物からもX線が出てくる。それは何か</title>
+      <line x1="20" y1="80" x2="140" y2="80" stroke={BLUE} strokeWidth="3" />
+      <polygon points="140,80 130,74 130,86" fill={BLUE} />
+      <text x="70" y="70" textAnchor="middle" fontSize="10" {...T}>
+        当てるX線
+      </text>
+      <rect
+        x="145"
+        y="50"
+        width="50"
+        height="60"
+        rx="6"
+        fill="#E8E9F2"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="170" y="125" textAnchor="middle" fontSize="10" {...T}>
+        物
+      </text>
+      <line
+        x1="200"
+        y1="70"
+        x2="280"
+        y2="30"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <line
+        x1="200"
+        y1="80"
+        x2="290"
+        y2="80"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <line
+        x1="200"
+        y1="90"
+        x2="280"
+        y2="130"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <text x="320" y="85" textAnchor="middle" fontSize="18" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function BarklaTwo() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        出てくるX線は2種類。そのまま散らばったものと、物によって決まったもの
+      </title>
+      <rect
+        x="20"
+        y="55"
+        width="60"
+        height="60"
+        rx="6"
+        fill="#E8E9F2"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="50" y="90" textAnchor="middle" fontSize="11" {...T}>
+        物
+      </text>
+      <line x1="85" y1="70" x2="170" y2="40" stroke={BLUE} strokeWidth="2" />
+      <line x1="85" y1="100" x2="170" y2="130" stroke={RED} strokeWidth="2" />
+      <rect
+        x="175"
+        y="18"
+        width="170"
+        height="44"
+        rx="8"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="260"
+        y="37"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        ① 散らばったX線
+      </text>
+      <text x="260" y="53" textAnchor="middle" fontSize="9" {...T}>
+        当てたX線がそのまま
+      </text>
+      <rect
+        x="175"
+        y="108"
+        width="170"
+        height="44"
+        rx="8"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="260"
+        y="127"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ② その物ならではのX線
+      </text>
+      <text x="260" y="143" textAnchor="middle" fontSize="9" {...T}>
+        物によって決まっている
+      </text>
+    </svg>
+  );
+}
+
+function BarklaElements() {
+  const rows = [
+    { name: "元素A", x: 120, c: RED },
+    { name: "元素B", x: 190, c: YEL },
+    { name: "元素C", x: 260, c: BLUE },
+  ];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>元素ごとに、出てくる特性X線はちがう</title>
+      {rows.map((r, i) => (
+        <g key={r.name}>
+          <text x="20" y={40 + i * 45} fontSize="11" fontWeight="900" {...T}>
+            {r.name}
+          </text>
+          <line
+            x1="80"
+            y1={36 + i * 45}
+            x2="320"
+            y2={36 + i * 45}
+            stroke={GRAY}
+            strokeWidth="1"
+          />
+          <rect x={r.x - 4} y={18 + i * 45} width="8" height="18" fill={r.c} />
+        </g>
+      ))}
+      <text x="200" y="160" textAnchor="middle" fontSize="10" {...T}>
+        X線の種類（元素ごとに決まった位置）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -13573,6 +13732,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "willstatter-leaf": WillstatterLeaf,
   "willstatter-two": WillstatterTwo,
   "willstatter-mg": WillstatterMg,
+  "barkla-secondary": BarklaSecondary,
+  "barkla-two": BarklaTwo,
+  "barkla-elements": BarklaElements,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

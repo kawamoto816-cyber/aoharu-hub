@@ -107,6 +107,7 @@ export const LAUE: NobelLaureate = {
     { label: "レントゲン（X線の発見）", href: "/learn/nobel/rontgen" },
     { label: "プランク（ラウエの先生）", href: "/learn/nobel/planck" },
     { label: "ブラッグ父子（X線で結晶を調べる）", href: "/learn/nobel/bragg" },
+    { label: "バークラ（元素ごとの特性X線）", href: "/learn/nobel/barkla" },
   ],
   sources: [
     {

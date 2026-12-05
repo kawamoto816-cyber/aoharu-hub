@@ -231,7 +231,10 @@ export type NobelFigKey =
   | "richards-elements"
   | "willstatter-leaf"
   | "willstatter-two"
-  | "willstatter-mg";
+  | "willstatter-mg"
+  | "barkla-secondary"
+  | "barkla-two"
+  | "barkla-elements";
 
 export interface NobelLaureate {
   id: string;
