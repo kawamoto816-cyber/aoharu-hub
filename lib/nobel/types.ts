@@ -228,7 +228,10 @@ export type NobelFigKey =
   | "bragg-structure"
   | "richards-scale"
   | "richards-water"
-  | "richards-elements";
+  | "richards-elements"
+  | "willstatter-leaf"
+  | "willstatter-two"
+  | "willstatter-mg";
 
 export interface NobelLaureate {
   id: string;

@@ -13173,6 +13173,208 @@ function RichardsElements() {
   );
 }
 
+function WillstatterLeaf() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>葉っぱを緑に見せる葉緑素は、どんな物質か</title>
+      <path
+        d="M60 120 Q40 60 110 30 Q150 90 60 120 Z"
+        fill="#7CC48C"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <line
+        x1="60"
+        y1="120"
+        x2="110"
+        y2="30"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text x="90" y="145" textAnchor="middle" fontSize="10" {...T}>
+        緑の葉
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="220"
+        y="40"
+        width="120"
+        height="70"
+        rx="10"
+        fill="#EAF7EE"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="280"
+        y="68"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        葉緑素
+      </text>
+      <text x="280" y="92" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function WillstatterTwo() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>葉緑素は2種類のまざりもの。それぞれを純粋な形で取り出した</title>
+      <circle
+        cx="80"
+        cy="75"
+        r="40"
+        fill="#BFE3C8"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="80"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        葉緑素
+      </text>
+      <line x1="125" y1="65" x2="215" y2="45" stroke={GRAY} strokeWidth="1.5" />
+      <line
+        x1="125"
+        y1="85"
+        x2="215"
+        y2="105"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="220"
+        y="25"
+        width="110"
+        height="40"
+        rx="8"
+        fill="#7CC48C"
+        stroke={GREEN}
+        strokeWidth="1.3"
+      />
+      <text
+        x="275"
+        y="50"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill="#fff"
+      >
+        1種類め
+      </text>
+      <rect
+        x="220"
+        y="85"
+        width="110"
+        height="40"
+        rx="8"
+        fill="#D9EFA8"
+        stroke={GREEN}
+        strokeWidth="1.3"
+      />
+      <text
+        x="275"
+        y="110"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        2種類め
+      </text>
+      <text x="180" y="158" textAnchor="middle" fontSize="10.5" {...T}>
+        どの植物でも同じ。2種類のまざりもの（1906〜1914年）
+      </text>
+    </svg>
+  );
+}
+
+function WillstatterMg() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        葉緑素にはマグネシウムが欠かせない。ヘモグロビンとの関係も指摘した
+      </title>
+      <circle
+        cx="100"
+        cy="75"
+        r="45"
+        fill="#EAF7EE"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="100"
+        cy="75"
+        r="18"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="100"
+        y="80"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        Mg
+      </text>
+      <text
+        x="100"
+        y="140"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        葉緑素
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="13" fill={GRAY}>
+        ↔
+      </text>
+      <circle
+        cx="260"
+        cy="75"
+        r="45"
+        fill="#FFF0EC"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="260"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ヘモグロビン
+      </text>
+      <text x="260" y="140" textAnchor="middle" fontSize="10.5" {...T}>
+        血液の赤血球
+      </text>
+      <text x="180" y="165" textAnchor="middle" fontSize="10" fill={GRAY}>
+        葉緑素にはマグネシウムが欠かせない
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -13368,6 +13570,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "richards-scale": RichardsScale,
   "richards-water": RichardsWater,
   "richards-elements": RichardsElements,
+  "willstatter-leaf": WillstatterLeaf,
+  "willstatter-two": WillstatterTwo,
+  "willstatter-mg": WillstatterMg,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
