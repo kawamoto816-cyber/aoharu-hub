@@ -255,7 +255,10 @@ export type NobelFigKey =
   | "aston-whole"
   | "einthoven-weak"
   | "einthoven-string"
-  | "einthoven-ecg";
+  | "einthoven-ecg"
+  | "hill-question"
+  | "hill-heat"
+  | "hill-phases";
 
 export interface NobelLaureate {
   id: string;

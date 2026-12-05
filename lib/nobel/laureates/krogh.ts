@@ -111,6 +111,7 @@ export const KROGH: NobelLaureate = {
       href: "/learn/nobel/arrhenius",
     },
     { label: "アイントホーフェン（心電図）", href: "/learn/nobel/einthoven" },
+    { label: "ヒル（筋肉の熱）", href: "/learn/nobel/hill" },
   ],
   sources: [
     {

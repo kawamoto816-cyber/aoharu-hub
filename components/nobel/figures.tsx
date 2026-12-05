@@ -14719,6 +14719,166 @@ function EinthovenEcg() {
   );
 }
 
+function HillQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>それまでの考え：筋肉の動きと化学反応は同時に起こる</title>
+      <text x="20" y="45" fontSize="10" fontWeight="900" {...T}>
+        動き
+      </text>
+      <rect
+        x="80"
+        y="32"
+        width="160"
+        height="18"
+        rx="4"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="20" y="95" fontSize="10" fontWeight="900" {...T}>
+        化学反応
+      </text>
+      <rect
+        x="80"
+        y="82"
+        width="160"
+        height="18"
+        rx="4"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="300" y="75" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+      <text x="160" y="135" textAnchor="middle" fontSize="10" {...T}>
+        同時にならんで起こる？
+      </text>
+    </svg>
+  );
+}
+
+function HillHeat() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>筋肉が動くときの、とてもわずかな熱（約0.003℃）をはかった</title>
+      <rect
+        x="30"
+        y="55"
+        width="130"
+        height="40"
+        rx="20"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="95"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        カエルの筋肉
+      </text>
+      <path
+        d="M95 50 q-6 -10 0 -20 q6 -10 0 -20"
+        fill="none"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <line x1="170" y1="75" x2="210" y2="75" stroke={GRAY} strokeWidth="2" />
+      <polygon points="210,75 202,70 202,80" fill={GRAY} />
+      <rect
+        x="220"
+        y="45"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x="280"
+        y="70"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        約0.003℃
+      </text>
+      <text x="280" y="90" textAnchor="middle" fontSize="9" {...T}>
+        100分の数秒で
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" {...T}>
+        ほんのわずかな熱の変化
+      </text>
+    </svg>
+  );
+}
+
+function HillPhases() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>筋肉の化学反応は、はたらく段階と回復する段階にわかれる</title>
+      <line x1="20" y1="130" x2="340" y2="130" stroke={INK} strokeWidth="1.5" />
+      <text x="330" y="150" textAnchor="end" fontSize="9" {...T}>
+        時間 →
+      </text>
+      <rect
+        x="30"
+        y="50"
+        width="120"
+        height="70"
+        rx="10"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        はたらく段階
+      </text>
+      <text x="90" y="100" textAnchor="middle" fontSize="9" {...T}>
+        酸素はいらない
+      </text>
+      <rect
+        x="170"
+        y="50"
+        width="160"
+        height="70"
+        rx="10"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="250"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        回復する段階
+      </text>
+      <text x="250" y="100" textAnchor="middle" fontSize="9" {...T}>
+        酸素が必要
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -14941,6 +15101,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "einthoven-weak": EinthovenWeak,
   "einthoven-string": EinthovenString,
   "einthoven-ecg": EinthovenEcg,
+  "hill-question": HillQuestion,
+  "hill-heat": HillHeat,
+  "hill-phases": HillPhases,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
