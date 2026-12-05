@@ -20953,6 +20953,136 @@ function KuhnCarotenes() {
   );
 }
 
+function LawrenceQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>つぶを速くするには、とても高い電圧が必要だった</title>
+      <circle cx="50" cy="70" r="8" fill={BLUE} />
+      <line
+        x1="62"
+        y1="70"
+        x2="250"
+        y2="70"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="6 4"
+      />
+      <polygon points="250,64 262,70 250,76" fill={BLUE} />
+      <circle
+        cx="290"
+        cy="70"
+        r="22"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="290" y="110" textAnchor="middle" fontSize="11" {...T}>
+        原子核
+      </text>
+      <text x="150" y="50" textAnchor="middle" fontSize="11" {...T}>
+        速いつぶほど入りこみやすい
+      </text>
+      <text
+        x="150"
+        y="130"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        でも、とても高い電圧が必要
+      </text>
+    </svg>
+  );
+}
+
+function LawrenceSpiral() {
+  const pts: string[] = [];
+  for (let i = 0; i <= 80; i++) {
+    const a = i * 0.3;
+    const r = 4 + i * 0.75;
+    pts.push(
+      `${(180 + r * Math.cos(a)).toFixed(1)},${(75 + r * Math.sin(a)).toFixed(1)}`,
+    );
+  }
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電気と磁石の力で、渦まきのように回しながら速くする</title>
+      <circle
+        cx="180"
+        cy="75"
+        r="66"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <line
+        x1="180"
+        y1="9"
+        x2="180"
+        y2="141"
+        stroke={GRAY}
+        strokeWidth="2"
+        strokeDasharray="3 3"
+      />
+      <polyline
+        points={pts.join(" ")}
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="1.8"
+      />
+      <text x="60" y="40" textAnchor="middle" fontSize="11" {...T}>
+        磁石の力で
+      </text>
+      <text x="60" y="56" textAnchor="middle" fontSize="11" {...T}>
+        回る
+      </text>
+      <text x="300" y="40" textAnchor="middle" fontSize="11" {...T}>
+        電気の力で
+      </text>
+      <text x="300" y="56" textAnchor="middle" fontSize="11" {...T}>
+        速くなる
+      </text>
+    </svg>
+  );
+}
+
+function LawrenceIsotopes() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>速いつぶを原子にぶつけて、放射性同位体が見つかった</title>
+      <circle cx="50" cy="70" r="8" fill={BLUE} />
+      <line x1="62" y1="70" x2="130" y2="70" stroke={BLUE} strokeWidth="2.5" />
+      <polygon points="130,63 144,70 130,77" fill={BLUE} />
+      <circle
+        cx="170"
+        cy="70"
+        r="20"
+        fill="#E5E7EB"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <text x="170" y="110" textAnchor="middle" fontSize="11" {...T}>
+        原子
+      </text>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <circle
+          key={i}
+          cx={240 + (i % 3) * 30}
+          cy={50 + Math.floor(i / 3) * 34}
+          r="11"
+          fill="#FBE3DA"
+          stroke={RED}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="270" y="120" textAnchor="middle" fontSize="11" {...T}>
+        放射性同位体が数百種類
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -21304,6 +21434,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "kuhn-question": KuhnQuestion,
   "kuhn-chromatography": KuhnChromatography,
   "kuhn-carotenes": KuhnCarotenes,
+  "lawrence-question": LawrenceQuestion,
+  "lawrence-spiral": LawrenceSpiral,
+  "lawrence-isotopes": LawrenceIsotopes,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

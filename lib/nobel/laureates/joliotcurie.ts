@@ -102,6 +102,7 @@ export const JOLIOTCURIE: NobelLaureate = {
     { label: "マリー・キュリー（母）", href: "/learn/nobel/curie" },
     { label: "ラザフォード（原子核）", href: "/learn/nobel/rutherford" },
     { label: "チャドウィック（中性子）", href: "/learn/nobel/chadwick" },
+    { label: "ローレンス（サイクロトロン）", href: "/learn/nobel/lawrence" },
   ],
   sources: [
     {

@@ -107,6 +107,7 @@ export const CHADWICK: NobelLaureate = {
       label: "イレーヌ・ジョリオ＝キュリー（人工放射能）",
       href: "/learn/nobel/joliotcurie",
     },
+    { label: "ローレンス（サイクロトロン）", href: "/learn/nobel/lawrence" },
   ],
   sources: [
     {
