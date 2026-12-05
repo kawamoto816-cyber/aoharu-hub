@@ -105,6 +105,7 @@ export const HFISCHER: NobelLaureate = {
     { label: "中学理科（血液と光合成）", href: "/learn/chu-rika" },
     { label: "ヴィルシュテッター（葉緑素）", href: "/learn/nobel/willstatter" },
     { label: "エミール・フィッシャー（糖）", href: "/learn/nobel/efischer" },
+    { label: "ワールブルク（呼吸酵素）", href: "/learn/nobel/warburg" },
   ],
   sources: [
     {

@@ -119,6 +119,7 @@ export const EFISCHER: NobelLaureate = {
       label: "ヴィンダウス（ステロールとビタミンD）",
       href: "/learn/nobel/windaus",
     },
+    { label: "ワールブルク（呼吸酵素）", href: "/learn/nobel/warburg" },
   ],
   sources: [
     {

@@ -17674,6 +17674,128 @@ function BergiusFuel() {
   );
 }
 
+function WarburgQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞の呼吸を進めているのは、どんな酵素か</title>
+      <circle
+        cx="180"
+        cy="75"
+        r="60"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="60" textAnchor="middle" fontSize="10" {...T}>
+        細胞
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="10" {...T}>
+        栄養 → エネルギー
+      </text>
+      <text x="180" y="100" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fill={GRAY}>
+        呼吸には酵素が必要。どんな酵素だろう
+      </text>
+    </svg>
+  );
+}
+
+function WarburgOxygen() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>生きた細胞が使う酸素の量をはかる</title>
+      <rect
+        x="120"
+        y="35"
+        width="120"
+        height="80"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle
+          key={i}
+          cx={145 + i * 18}
+          cy="85"
+          r="6"
+          fill="#E9F5EC"
+          stroke={GREEN}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="180" y="60" textAnchor="middle" fontSize="10" {...T}>
+        生きた細胞
+      </text>
+      <text x="70" y="78" textAnchor="middle" fontSize="11" fill={BLUE}>
+        酸素 →
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fill={GRAY}>
+        どれだけ酸素を使うかをはかって、はたらく酵素をさがした
+      </text>
+    </svg>
+  );
+}
+
+function WarburgIron() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>呼吸酵素は、血の色素ににた赤い鉄の色素だった</title>
+      <circle
+        cx="110"
+        cy="75"
+        r="36"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="110"
+        y="72"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        Fe
+      </text>
+      <text x="110" y="88" textAnchor="middle" fontSize="9" {...T}>
+        呼吸酵素
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="14" {...T}>
+        ≒
+      </text>
+      <circle
+        cx="250"
+        cy="75"
+        r="36"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="250" y="72" textAnchor="middle" fontSize="10" {...T}>
+        ヘモグロビン
+      </text>
+      <text x="250" y="88" textAnchor="middle" fontSize="9" {...T}>
+        血の色素
+      </text>
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1928年、鉄をふくむ赤い色素だとつきとめた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -17959,6 +18081,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bergius-question": BergiusQuestion,
   "bergius-hydrogen": BergiusHydrogen,
   "bergius-fuel": BergiusFuel,
+  "warburg-question": WarburgQuestion,
+  "warburg-oxygen": WarburgOxygen,
+  "warburg-iron": WarburgIron,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
