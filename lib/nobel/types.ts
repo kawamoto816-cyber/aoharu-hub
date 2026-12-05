@@ -381,7 +381,10 @@ export type NobelFigKey =
   | "haworth-vitaminc"
   | "karrer-question"
   | "karrer-carotene"
-  | "karrer-vitamins";
+  | "karrer-vitamins"
+  | "kuhn-question"
+  | "kuhn-chromatography"
+  | "kuhn-carotenes";
 
 export interface NobelLaureate {
   id: string;

@@ -20829,6 +20829,130 @@ function KarrerVitamins() {
   );
 }
 
+function KuhnQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>カロテンには、いくつかの種類があるらしい</title>
+      <rect
+        x="30"
+        y="45"
+        width="110"
+        height="50"
+        rx="8"
+        fill="#FDE68A"
+        stroke="#D97706"
+        strokeWidth="1.5"
+      />
+      <text x="85" y="75" textAnchor="middle" fontSize="12" {...T}>
+        カロテン
+      </text>
+      <line x1="145" y1="70" x2="195" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="195,64 207,70 195,76" fill={GRAY} />
+      <rect
+        x="212"
+        y="45"
+        width="110"
+        height="50"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="267" y="75" textAnchor="middle" fontSize="12" {...T}>
+        ビタミンAのもと
+      </text>
+      <text
+        x="85"
+        y="125"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        何種類ある？
+      </text>
+    </svg>
+  );
+}
+
+function KuhnChromatography() {
+  const bands = [
+    ["#F59E0B", 40],
+    ["#EF4444", 70],
+    ["#FBBF24", 100],
+  ] as const;
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>まざった物質を、分けてとり出す（クロマトグラフィー）</title>
+      <circle
+        cx="70"
+        cy="70"
+        r="28"
+        fill="#FDBA74"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="70" y="118" textAnchor="middle" fontSize="11" {...T}>
+        まざった物質
+      </text>
+      <line x1="105" y1="70" x2="170" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="170,64 182,70 170,76" fill={GRAY} />
+      <rect
+        x="200"
+        y="25"
+        width="40"
+        height="100"
+        rx="4"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      {bands.map(([c, y]) => (
+        <rect key={y} x="202" y={y} width="36" height="10" fill={c} />
+      ))}
+      <text x="300" y="75" textAnchor="middle" fontSize="11" {...T}>
+        分かれて出てくる
+      </text>
+    </svg>
+  );
+}
+
+function KuhnCarotenes() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>3種類めのカロテンと、8種類の新しいカロテノイド</title>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={60 + i * 45}
+          cy="60"
+          r="18"
+          fill={i === 2 ? "#EF4444" : "#FDE68A"}
+          stroke={GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="105" y="105" textAnchor="middle" fontSize="11" {...T}>
+        3種類めのカロテン（1933年）
+      </text>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <circle
+          key={i}
+          cx={225 + (i % 4) * 28}
+          cy={45 + Math.floor(i / 4) * 30}
+          r="10"
+          fill="#FDBA74"
+          stroke={GRAY}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="267" y="105" textAnchor="middle" fontSize="11" {...T}>
+        新しいカロテノイド8種類
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -21177,6 +21301,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "karrer-question": KarrerQuestion,
   "karrer-carotene": KarrerCarotene,
   "karrer-vitamins": KarrerVitamins,
+  "kuhn-question": KuhnQuestion,
+  "kuhn-chromatography": KuhnChromatography,
+  "kuhn-carotenes": KuhnCarotenes,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

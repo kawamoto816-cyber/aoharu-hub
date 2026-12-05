@@ -119,6 +119,7 @@ export const WILLSTATTER: NobelLaureate = {
       label: "ハンス・フィッシャー（ヘミンと葉緑素）",
       href: "/learn/nobel/hfischer",
     },
+    { label: "クーン（教え子）", href: "/learn/nobel/kuhn" },
   ],
   sources: [
     {
