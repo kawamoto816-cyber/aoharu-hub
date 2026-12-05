@@ -147,7 +147,10 @@ export type NobelFigKey =
   | "jjthomson-timeline"
   | "marconi-wire"
   | "marconi-distance"
-  | "marconi-braun";
+  | "marconi-braun"
+  | "ehrlich-stain"
+  | "ehrlich-unit"
+  | "ehrlich-two";
 
 export interface NobelLaureate {
   id: string;

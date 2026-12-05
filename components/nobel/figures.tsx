@@ -8122,6 +8122,245 @@ function MarconiBraun() {
   );
 }
 
+// エールリヒ：色素で、細胞や細菌を染め分ける
+function EhrlichStain() {
+  const dots: [number, number, string][] = [
+    [40, 60, BLUE],
+    [70, 90, RED],
+    [100, 55, BLUE],
+    [130, 95, RED],
+    [60, 125, BLUE],
+    [115, 130, RED],
+  ];
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        染める前は見分けにくいものも、色素で染めると色で見分けられる
+      </title>
+      <circle
+        cx="85"
+        cy="92"
+        r="66"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {dots.map(([x, y], i) => (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r="9"
+          fill="#E6E6EC"
+          stroke={GRAY}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="85" y="174" textAnchor="middle" fontSize="11" {...T}>
+        染める前
+      </text>
+      <path
+        d="M162 92 H198 M190 85 L199 92 L190 99"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text x="180" y="78" textAnchor="middle" fontSize="10.5" fill={BLUE}>
+        色素
+      </text>
+      <circle
+        cx="275"
+        cy="92"
+        r="66"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {dots.map(([x, y, c], i) => (
+        <circle
+          key={i}
+          cx={x + 190}
+          cy={y}
+          r="9"
+          fill={c}
+          stroke={INK}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="275" y="174" textAnchor="middle" fontSize="11" {...T}>
+        染めると、色で見分けられる
+      </text>
+    </svg>
+  );
+}
+
+// エールリヒ：血清の強さを「単位」でそろえる
+function EhrlichUnit() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>強さのわからない血清を、基準とくらべて単位で表す</title>
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={`translate(${24 + i * 56} 30)`}>
+          <rect
+            x="0"
+            y="0"
+            width="30"
+            height="70"
+            rx="6"
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <rect
+            x="2"
+            y={70 - (i + 1) * 18}
+            width="26"
+            height={(i + 1) * 18 - 2}
+            rx="4"
+            fill={YEL}
+          />
+          <text
+            x="15"
+            y="94"
+            textAnchor="middle"
+            fontSize="16"
+            fontWeight="900"
+            {...T}
+          >
+            ?
+          </text>
+        </g>
+      ))}
+      <text x="96" y="148" textAnchor="middle" fontSize="11" {...T}>
+        強さがわからない血清
+      </text>
+      <path
+        d="M200 66 H236 M228 59 L237 66 L228 73"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <rect
+        x="252"
+        y="30"
+        width="90"
+        height="70"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="297"
+        y="60"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        基準とくらべて
+      </text>
+      <text
+        x="297"
+        y="80"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        「単位」で表す
+      </text>
+      <text x="297" y="148" textAnchor="middle" fontSize="11" {...T}>
+        同じものさしで
+      </text>
+    </svg>
+  );
+}
+
+// エールリヒとメチニコフ：授賞式のスピーチが説明した、2つの免疫
+function EhrlichTwo() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        細胞が病原菌を食べる免疫（メチニコフ）と、毒にはたらく抗体の免疫（エールリヒ）
+      </title>
+      <rect
+        x="10"
+        y="14"
+        width="160"
+        height="118"
+        rx="10"
+        fill="#FFF7D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="36"
+        textAnchor="middle"
+        fontSize="12.5"
+        fontWeight="900"
+        {...T}
+      >
+        メチニコフ
+      </text>
+      <circle
+        cx="78"
+        cy="78"
+        r="22"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle cx="112" cy="78" r="6" fill={RED} />
+      <text x="90" y="122" textAnchor="middle" fontSize="10.5" {...T}>
+        細胞が病原菌を食べる
+      </text>
+      <rect
+        x="190"
+        y="14"
+        width="160"
+        height="118"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="36"
+        textAnchor="middle"
+        fontSize="12.5"
+        fontWeight="900"
+        {...T}
+      >
+        エールリヒ
+      </text>
+      <path
+        d="M252 66 v14 M252 80 l-9 -9 M252 80 l9 -9"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <circle cx="290" cy="76" r="8" fill={YEL} stroke={INK} strokeWidth="1" />
+      <text x="270" y="122" textAnchor="middle" fontSize="10.5" {...T}>
+        抗体が毒にはたらく
+      </text>
+      <text
+        x="180"
+        y="160"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        1908年 2人で 免疫の研究に ノーベル賞
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -8236,6 +8475,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "marconi-wire": MarconiWire,
   "marconi-distance": MarconiDistance,
   "marconi-braun": MarconiBraun,
+  "ehrlich-stain": EhrlichStain,
+  "ehrlich-unit": EhrlichUnit,
+  "ehrlich-two": EhrlichTwo,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
