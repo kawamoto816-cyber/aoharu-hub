@@ -15913,6 +15913,165 @@ function SvedbergSediment() {
   );
 }
 
+function WielandBile() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>胆汁の中の胆汁酸は、どんなつくりの物質か</title>
+      <path
+        d="M60 40 Q110 20 130 70 Q140 120 90 130 Q40 120 50 80 Z"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="92"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        胆汁
+      </text>
+      <text x="180" y="85" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="220"
+        y="50"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="280" y="75" textAnchor="middle" fontSize="10" {...T}>
+        胆汁酸のつくりは
+      </text>
+      <text x="280" y="96" textAnchor="middle" fontSize="14" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function WielandStudy() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子がどうつながっているかを、長い年月をかけて調べた</title>
+      {[
+        [60, 80],
+        [100, 55],
+        [140, 80],
+        [140, 120],
+        [100, 140],
+        [60, 120],
+      ].map(([x, y], i, a) => (
+        <line
+          key={"l" + i}
+          x1={x}
+          y1={y}
+          x2={a[(i + 1) % a.length][0]}
+          y2={a[(i + 1) % a.length][1]}
+          stroke={INK}
+          strokeWidth="1.5"
+        />
+      ))}
+      {[
+        [60, 80],
+        [100, 55],
+        [140, 80],
+        [140, 120],
+        [100, 140],
+        [60, 120],
+      ].map(([x, y], i) => (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r="7"
+          fill="#EEF1FB"
+          stroke={BLUE}
+          strokeWidth="1.2"
+        />
+      ))}
+      <text
+        x="250"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        原子のつながり方
+      </text>
+      <text x="250" y="95" textAnchor="middle" fontSize="10" {...T}>
+        1912年ごろから
+      </text>
+      <text x="250" y="113" textAnchor="middle" fontSize="10" {...T}>
+        長い年月をかけて調べる
+      </text>
+    </svg>
+  );
+}
+
+function WielandSteroid() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>胆汁酸の研究が、ステロイドの炭素の骨組みの解明につながった</title>
+      <rect
+        x="20"
+        y="50"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="80"
+        y="76"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        胆汁酸のつくり
+      </text>
+      <text x="80" y="95" textAnchor="middle" fontSize="9" {...T}>
+        1920年代はじめ
+      </text>
+      <line x1="145" y1="80" x2="205" y2="80" stroke={GRAY} strokeWidth="2" />
+      <polygon points="205,80 196,75 196,85" fill={GRAY} />
+      <rect
+        x="215"
+        y="50"
+        width="125"
+        height="60"
+        rx="10"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="277"
+        y="76"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        ステロイドの骨組み
+      </text>
+      <text x="277" y="95" textAnchor="middle" fontSize="9" {...T}>
+        1932年
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -16159,6 +16318,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "svedberg-question": SvedbergQuestion,
   "svedberg-spin": SvedbergSpin,
   "svedberg-sediment": SvedbergSediment,
+  "wieland-bile": WielandBile,
+  "wieland-study": WielandStudy,
+  "wieland-steroid": WielandSteroid,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

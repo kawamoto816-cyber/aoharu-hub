@@ -279,7 +279,10 @@ export type NobelFigKey =
   | "perrin-sediment"
   | "svedberg-question"
   | "svedberg-spin"
-  | "svedberg-sediment";
+  | "svedberg-sediment"
+  | "wieland-bile"
+  | "wieland-study"
+  | "wieland-steroid";
 
 export interface NobelLaureate {
   id: string;

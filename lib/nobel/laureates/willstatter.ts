@@ -111,6 +111,10 @@ export const WILLSTATTER: NobelLaureate = {
       label: "エミール・フィッシャー（生き物の体の化学）",
       href: "/learn/nobel/efischer",
     },
+    {
+      label: "ヴィーラント（ミュンヘンでのあとつぎ・胆汁酸）",
+      href: "/learn/nobel/wieland",
+    },
   ],
   sources: [
     {
