@@ -309,7 +309,10 @@ export type NobelFigKey =
   | "hopkins-milk"
   | "harden-question"
   | "harden-filter"
-  | "harden-phosphate";
+  | "harden-phosphate"
+  | "hfischer-question"
+  | "hfischer-map"
+  | "hfischer-synth";
 
 export interface NobelLaureate {
   id: string;

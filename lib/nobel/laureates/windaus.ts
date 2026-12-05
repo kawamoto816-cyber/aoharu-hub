@@ -108,6 +108,10 @@ export const WINDAUS: NobelLaureate = {
     { label: "高校理科（化学・有機化合物）", href: "/learn/ko-rika" },
     { label: "ヴィーラント（胆汁酸）", href: "/learn/nobel/wieland" },
     { label: "エミール・フィッシャー（糖）", href: "/learn/nobel/efischer" },
+    {
+      label: "ハンス・フィッシャー（ヘミンと葉緑素）",
+      href: "/learn/nobel/hfischer",
+    },
   ],
   sources: [
     {

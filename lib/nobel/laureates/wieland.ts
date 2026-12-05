@@ -110,6 +110,10 @@ export const WIELAND: NobelLaureate = {
       label: "ヴィンダウス（ステロールとビタミンD）",
       href: "/learn/nobel/windaus",
     },
+    {
+      label: "ハンス・フィッシャー（ヘミンと葉緑素）",
+      href: "/learn/nobel/hfischer",
+    },
   ],
   sources: [
     {

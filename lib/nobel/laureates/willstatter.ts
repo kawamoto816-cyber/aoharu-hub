@@ -115,6 +115,10 @@ export const WILLSTATTER: NobelLaureate = {
       label: "ヴィーラント（ミュンヘンでのあとつぎ・胆汁酸）",
       href: "/learn/nobel/wieland",
     },
+    {
+      label: "ハンス・フィッシャー（ヘミンと葉緑素）",
+      href: "/learn/nobel/hfischer",
+    },
   ],
   sources: [
     {

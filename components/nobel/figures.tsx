@@ -17252,6 +17252,141 @@ function HardenPhosphate() {
   );
 }
 
+function HfischerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>血の赤い色素と、葉の緑の色素は、どんなつくりか</title>
+      <circle
+        cx="100"
+        cy="70"
+        r="36"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="100"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ヘミン
+      </text>
+      <text x="100" y="82" textAnchor="middle" fontSize="9" {...T}>
+        血の色素
+      </text>
+      <circle
+        cx="260"
+        cy="70"
+        r="36"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="260"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        葉緑素
+      </text>
+      <text x="260" y="82" textAnchor="middle" fontSize="9" {...T}>
+        葉の色素
+      </text>
+      <text x="180" y="76" textAnchor="middle" fontSize="18" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        どちらも生き物に欠かせない色素
+      </text>
+    </svg>
+  );
+}
+
+function HfischerMap() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ピロールという物質の化学を調べ、色素のつくりを明らかにした</title>
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i}>
+          <polygon
+            points={`${110 + (i % 2) * 70},${30 + Math.floor(i / 2) * 60} ${140 + (i % 2) * 70},${40 + Math.floor(i / 2) * 60} ${135 + (i % 2) * 70},${70 + Math.floor(i / 2) * 60} ${105 + (i % 2) * 70},${70 + Math.floor(i / 2) * 60} ${100 + (i % 2) * 70},${40 + Math.floor(i / 2) * 60}`}
+            fill="#F4F5FA"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+        </g>
+      ))}
+      <text x="290" y="70" fontSize="10" {...T}>
+        小さな輪
+      </text>
+      <text x="290" y="86" fontSize="10" {...T}>
+        （ピロール）
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fill={GRAY}>
+        ピロールの化学から、天然の色素のつくりにせまった
+      </text>
+    </svg>
+  );
+}
+
+function HfischerSynth() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1929年、ヘミンを人の手で合成した</title>
+      <rect
+        x="30"
+        y="55"
+        width="100"
+        height="40"
+        rx="8"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="80" y="79" textAnchor="middle" fontSize="10" {...T}>
+        小さな材料
+      </text>
+      <text x="165" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <circle
+        cx="260"
+        cy="75"
+        r="34"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="260"
+        y="79"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ヘミン
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1929年、人の手でつくることに成功
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -17528,6 +17663,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "harden-question": HardenQuestion,
   "harden-filter": HardenFilter,
   "harden-phosphate": HardenPhosphate,
+  "hfischer-question": HfischerQuestion,
+  "hfischer-map": HfischerMap,
+  "hfischer-synth": HfischerSynth,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
