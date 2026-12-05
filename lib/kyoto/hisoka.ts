@@ -333,6 +333,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "托鉢の場面",
     level: "multi",
     sources: [5, 6],
+    spot: "koshoji",
   },
   {
     name: "福寿園 宇治茶工房",
