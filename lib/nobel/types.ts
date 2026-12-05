@@ -267,7 +267,10 @@ export type NobelFigKey =
   | "pregl-mg"
   | "siegbahn-question"
   | "siegbahn-spectrograph"
-  | "siegbahn-levels";
+  | "siegbahn-levels"
+  | "zsigmondy-colloid"
+  | "zsigmondy-ultra"
+  | "zsigmondy-particles";
 
 export interface NobelLaureate {
   id: string;

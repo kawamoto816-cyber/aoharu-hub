@@ -15354,6 +15354,142 @@ function SiegbahnLevels() {
   );
 }
 
+function ZsigmondyColloid() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>コロイドのつぶは小さすぎて、ふつうの顕微鏡では見えない</title>
+      <rect
+        x="30"
+        y="35"
+        width="100"
+        height="90"
+        rx="8"
+        fill="#FDF7F5"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="80" y="145" textAnchor="middle" fontSize="10" {...T}>
+        コロイドの液
+      </text>
+      <text x="180" y="85" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <circle
+        cx="270"
+        cy="80"
+        r="45"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="78" textAnchor="middle" fontSize="10" {...T}>
+        ふつうの顕微鏡
+      </text>
+      <text
+        x="270"
+        y="98"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        見えない
+      </text>
+    </svg>
+  );
+}
+
+function ZsigmondyUltra() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>見る向きと直角の方向から光を当てる（限外顕微鏡）</title>
+      <rect
+        x="140"
+        y="70"
+        width="80"
+        height="50"
+        rx="6"
+        fill="#FDF7F5"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="140" textAnchor="middle" fontSize="9" {...T}>
+        コロイドの液
+      </text>
+      <line x1="20" y1="95" x2="140" y2="95" stroke={YEL} strokeWidth="4" />
+      <polygon points="140,95 130,89 130,101" fill={YEL} />
+      <text x="70" y="85" textAnchor="middle" fontSize="10" {...T}>
+        横から光
+      </text>
+      <line
+        x1="180"
+        y1="65"
+        x2="180"
+        y2="20"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <circle
+        cx="180"
+        cy="15"
+        r="8"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="230" y="22" fontSize="10" fontWeight="900" fill={BLUE}>
+        上から見る
+      </text>
+    </svg>
+  );
+}
+
+function ZsigmondyParticles() {
+  const pts = [
+    [60, 60],
+    [90, 90],
+    [120, 55],
+    [75, 115],
+    [140, 100],
+    [105, 75],
+    [150, 65],
+    [65, 90],
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>コロイドの液の中に、光るつぶが見えた</title>
+      <rect x="30" y="30" width="150" height="110" rx="8" fill={INK} />
+      {pts.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="3" fill={YEL} />
+      ))}
+      <rect
+        x="210"
+        y="50"
+        width="130"
+        height="60"
+        rx="10"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="275"
+        y="76"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        つぶがまざった
+      </text>
+      <text x="275" y="94" textAnchor="middle" fontSize="10" {...T}>
+        不均一なもの
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -15588,6 +15724,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "siegbahn-question": SiegbahnQuestion,
   "siegbahn-spectrograph": SiegbahnSpectrograph,
   "siegbahn-levels": SiegbahnLevels,
+  "zsigmondy-colloid": ZsigmondyColloid,
+  "zsigmondy-ultra": ZsigmondyUltra,
+  "zsigmondy-particles": ZsigmondyParticles,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
