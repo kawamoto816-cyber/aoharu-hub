@@ -9431,6 +9431,186 @@ function RayleighTimeline() {
   );
 }
 
+// アレニウス：塩をとかした水には電気が流れる。なぜ？
+function ArrheniusQuestion() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        真水にはほとんど電気が流れないが、塩をとかした水には流れる。なぜか
+      </title>
+      {[0, 1].map((i) => (
+        <g key={i} transform={`translate(${30 + i * 170} 20)`}>
+          <rect
+            x="0"
+            y="30"
+            width="130"
+            height="80"
+            rx="6"
+            fill="#EAF0FF"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <line x1="30" y1="10" x2="30" y2="90" stroke={INK} strokeWidth="3" />
+          <line
+            x1="100"
+            y1="10"
+            x2="100"
+            y2="90"
+            stroke={INK}
+            strokeWidth="3"
+          />
+          <circle
+            cx="65"
+            cy="10"
+            r="9"
+            fill={i === 1 ? YEL : "#fff"}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <path d="M30 10 H56 M74 10 H100" stroke={INK} strokeWidth="1.5" />
+          <text
+            x="65"
+            y="130"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            {i === 0 ? "真水" : "塩をとかした水"}
+          </text>
+          <text
+            x="65"
+            y="146"
+            textAnchor="middle"
+            fontSize="10"
+            fill={i === 1 ? RED : GRAY}
+          >
+            {i === 0 ? "ほとんど流れない" : "電気が流れる"}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// アレニウス：電解質は水の中で＋と－のイオンに分かれる
+function ArrheniusIons() {
+  const ions: [number, number, string][] = [
+    [210, 50, "+"],
+    [250, 90, "−"],
+    [290, 55, "+"],
+    [230, 120, "−"],
+    [300, 110, "+"],
+    [270, 140, "−"],
+  ];
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        塩は水にとけると、プラスのイオンとマイナスのイオンに分かれる
+      </title>
+      <rect
+        x="20"
+        y="60"
+        width="70"
+        height="56"
+        rx="6"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="55"
+        y="93"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        塩
+      </text>
+      <path
+        d="M100 88 H160 M152 81 L161 88 L152 95"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text x="130" y="76" textAnchor="middle" fontSize="10" {...T}>
+        水にとかす
+      </text>
+      <rect
+        x="180"
+        y="28"
+        width="160"
+        height="130"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {ions.map(([x, y, c], i) => (
+        <g key={i}>
+          <circle
+            cx={x}
+            cy={y}
+            r="13"
+            fill={c === "+" ? "#FBD9CF" : "#D6E0FF"}
+            stroke={c === "+" ? RED : BLUE}
+            strokeWidth="1.5"
+          />
+          <text
+            x={x}
+            y={y + 5}
+            textAnchor="middle"
+            fontSize="15"
+            fontWeight="900"
+            fill={c === "+" ? RED : BLUE}
+          >
+            {c}
+          </text>
+        </g>
+      ))}
+      <text x="260" y="174" textAnchor="middle" fontSize="10.5" {...T}>
+        ＋と－のイオンに分かれる（電離）
+      </text>
+    </svg>
+  );
+}
+
+// アレニウスの年表
+function ArrheniusTimeline() {
+  const ev: [string, string][] = [
+    ["1884年", "博士論文で電離を結論（はじめは認められず）"],
+    ["1886年", "オストワルトらのもとで研究"],
+    ["1895年", "ストックホルムで物理学の教授に"],
+    ["1903年", "ノーベル化学賞"],
+    ["1905年", "ノーベル物理化学研究所の所長に"],
+  ];
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>アレニウスの年表</title>
+      <line x1="30" y1="20" x2="30" y2="184" stroke={GRAY} strokeWidth="2" />
+      {ev.map(([y, t], i) => (
+        <g key={y} transform={`translate(0 ${26 + i * 38})`}>
+          <circle
+            cx="30"
+            cy="0"
+            r="6"
+            fill={i === 0 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="44" y="4" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <text x="104" y="4" fontSize="10.5" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -9566,6 +9746,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "rayleigh-weigh": RayleighWeigh,
   "rayleigh-mix": RayleighMix,
   "rayleigh-timeline": RayleighTimeline,
+  "arrhenius-question": ArrheniusQuestion,
+  "arrhenius-ions": ArrheniusIons,
+  "arrhenius-timeline": ArrheniusTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

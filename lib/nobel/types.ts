@@ -168,7 +168,10 @@ export type NobelFigKey =
   | "ostwald-catalyst"
   | "rayleigh-weigh"
   | "rayleigh-mix"
-  | "rayleigh-timeline";
+  | "rayleigh-timeline"
+  | "arrhenius-question"
+  | "arrhenius-ions"
+  | "arrhenius-timeline";
 
 export interface NobelLaureate {
   id: string;

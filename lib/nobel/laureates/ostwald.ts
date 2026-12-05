@@ -110,7 +110,7 @@ export const OSTWALD: NobelLaureate = {
   related: [
     { label: "中学理科（化学変化）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・反応の速さと平衡）", href: "/learn/ko-rika" },
-    { label: "ラムゼー（貴ガスの発見）", href: "/learn/nobel/ramsay" },
+    { label: "アレニウス（電離説）", href: "/learn/nobel/arrhenius" },
     { label: "野依良治（触媒の研究）", href: "/learn/nobel/noyori" },
   ],
   sources: [
