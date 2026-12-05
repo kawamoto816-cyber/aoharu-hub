@@ -225,7 +225,10 @@ export type NobelFigKey =
   | "laue-pattern"
   | "bragg-question"
   | "bragg-layers"
-  | "bragg-structure";
+  | "bragg-structure"
+  | "richards-scale"
+  | "richards-water"
+  | "richards-elements";
 
 export interface NobelLaureate {
   id: string;

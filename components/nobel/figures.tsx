@@ -13017,6 +13017,162 @@ function BraggStructure() {
   );
 }
 
+function RichardsScale() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子量は化学のものさし。ずれていると計算がすべてずれる</title>
+      <line x1="180" y1="40" x2="180" y2="110" stroke={INK} strokeWidth="3" />
+      <line x1="90" y1="50" x2="270" y2="50" stroke={INK} strokeWidth="3" />
+      <path
+        d="M70 80 L110 80 L90 50 Z"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M250 80 L290 80 L270 50 Z"
+        fill="#FFF4D6"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <rect x="150" y="110" width="60" height="12" rx="3" fill={GRAY} />
+      <text x="90" y="100" textAnchor="middle" fontSize="10" {...T}>
+        元素A
+      </text>
+      <text x="270" y="100" textAnchor="middle" fontSize="10" {...T}>
+        元素B
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10.5" {...T}>
+        原子量＝原子の重さをくらべる、化学のものさし
+      </text>
+    </svg>
+  );
+}
+
+function RichardsWater() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>試料にふくまれる水分が、はかった重さをくるわせる</title>
+      <rect
+        x="40"
+        y="40"
+        width="110"
+        height="70"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="95"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        試料
+      </text>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={70 + i * 25}
+          cy="90"
+          r="6"
+          fill="#D8E6F3"
+          stroke={BLUE}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="95" y="128" textAnchor="middle" fontSize="9.5" fill={BLUE}>
+        とじこめられた水分
+      </text>
+      <text x="200" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="230"
+        y="40"
+        width="110"
+        height="70"
+        rx="10"
+        fill="#FFF0EC"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="285"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        重さがくるう
+      </text>
+      <text x="285" y="92" textAnchor="middle" fontSize="10" {...T}>
+        まちがいのもと
+      </text>
+      <text
+        x="180"
+        y="152"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        まちがいのもとを1つずつへらした
+      </text>
+    </svg>
+  );
+}
+
+function RichardsElements() {
+  const els = ["O", "Cu", "Ag", "Cl", "Na", "K", "Br", "N", "Ca", "S"];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>1912年までに、30をこえる大切な元素の原子量をはかり直した</title>
+      {els.map((e, i) => (
+        <g key={e}>
+          <rect
+            x={20 + (i % 5) * 66}
+            y={20 + Math.floor(i / 5) * 54}
+            width="56"
+            height="44"
+            rx="8"
+            fill="#EAF0FF"
+            stroke={BLUE}
+            strokeWidth="1.2"
+          />
+          <text
+            x={48 + (i % 5) * 66}
+            y={48 + Math.floor(i / 5) * 54}
+            textAnchor="middle"
+            fontSize="13"
+            fontWeight="900"
+            fill={BLUE}
+          >
+            {e}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        …など30をこえる元素（1912年まで）
+      </text>
+      <text x="180" y="166" textAnchor="middle" fontSize="9" fill={GRAY}>
+        元素記号はイメージ（はかった元素の一覧ではありません）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -13209,6 +13365,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bragg-question": BraggQuestion,
   "bragg-layers": BraggLayers,
   "bragg-structure": BraggStructure,
+  "richards-scale": RichardsScale,
+  "richards-water": RichardsWater,
+  "richards-elements": RichardsElements,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
