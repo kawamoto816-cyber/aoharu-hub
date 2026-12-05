@@ -291,7 +291,10 @@ export type NobelFigKey =
   | "ctrwilson-track"
   | "windaus-sterol"
   | "windaus-family"
-  | "windaus-uv";
+  | "windaus-uv"
+  | "richardson-glow"
+  | "richardson-out"
+  | "richardson-law";
 
 export interface NobelLaureate {
   id: string;

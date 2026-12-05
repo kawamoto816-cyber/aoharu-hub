@@ -16470,6 +16470,107 @@ function WindausUv() {
   );
 }
 
+function RichardsonGlow() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>熱くて光る金属線のまわりの空気は、電気をおびる</title>
+      <line x1="80" y1="80" x2="280" y2="80" stroke={RED} strokeWidth="5" />
+      <line x1="80" y1="80" x2="280" y2="80" stroke={YEL} strokeWidth="2" />
+      <text x="180" y="60" textAnchor="middle" fontSize="10" {...T}>
+        熱くなって光る金属の線
+      </text>
+      <text x="180" y="115" textAnchor="middle" fontSize="14" fill={RED}>
+        まわりが電気をおびるのは、なぜ？
+      </text>
+    </svg>
+  );
+}
+
+function RichardsonOut() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>熱で元気になった電子が、金属の外へ飛び出す</title>
+      <rect
+        x="40"
+        y="95"
+        width="280"
+        height="30"
+        rx="4"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="115" textAnchor="middle" fontSize="10" {...T}>
+        熱い金属
+      </text>
+      {[80, 140, 200, 260].map((x, i) => (
+        <g key={x}>
+          <line
+            x1={x}
+            y1="92"
+            x2={x + 10}
+            y2={50 - (i % 2) * 15}
+            stroke={BLUE}
+            strokeWidth="1.5"
+          />
+          <circle
+            cx={x + 10}
+            cy={44 - (i % 2) * 15}
+            r="6"
+            fill="#DCE6FB"
+            stroke={BLUE}
+            strokeWidth="1.5"
+          />
+          <text
+            x={x + 10}
+            y={47 - (i % 2) * 15}
+            textAnchor="middle"
+            fontSize="8"
+            {...T}
+          >
+            e
+          </text>
+        </g>
+      ))}
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fill={GRAY}>
+        電子が飛び出して、空気が電気をおびる
+      </text>
+    </svg>
+  );
+}
+
+function RichardsonLaw() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>温度が高いほど、飛び出す電子はぐんとふえる</title>
+      <line x1="50" y1="130" x2="320" y2="130" stroke={INK} strokeWidth="1.5" />
+      <line x1="50" y1="130" x2="50" y2="20" stroke={INK} strokeWidth="1.5" />
+      <path
+        d="M50 128 C180 126 250 110 310 25"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text x="300" y="148" textAnchor="end" fontSize="10" {...T}>
+        温度 →
+      </text>
+      <text x="58" y="22" fontSize="10" {...T}>
+        飛び出す電子の量
+      </text>
+      <text
+        x="200"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        リチャードソンの法則
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -16728,6 +16829,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "windaus-sterol": WindausSterol,
   "windaus-family": WindausFamily,
   "windaus-uv": WindausUv,
+  "richardson-glow": RichardsonGlow,
+  "richardson-out": RichardsonOut,
+  "richardson-law": RichardsonLaw,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

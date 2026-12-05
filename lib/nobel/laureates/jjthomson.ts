@@ -115,6 +115,7 @@ export const JJTHOMSON: NobelLaureate = {
     { label: "高校理科（物理・電子と原子）", href: "/learn/ko-rika" },
     { label: "ラザフォード（原子核の発見）", href: "/learn/nobel/rutherford" },
     { label: "ボーア（原子のモデル）", href: "/learn/nobel/bohr" },
+    { label: "リチャードソン（熱電子）", href: "/learn/nobel/richardson" },
   ],
   sources: [
     {
