@@ -189,7 +189,10 @@ export type NobelFigKey =
   | "laveran-mosquito"
   | "buchner-before"
   | "buchner-juice"
-  | "buchner-enzyme";
+  | "buchner-enzyme"
+  | "moissan-hard"
+  | "moissan-electrolysis"
+  | "moissan-gas";
 
 export interface NobelLaureate {
   id: string;

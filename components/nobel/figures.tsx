@@ -10833,6 +10833,202 @@ function BuchnerEnzyme() {
   );
 }
 
+function MoissanHard() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        フッ素は激しく反応し、水のないフッ化水素は電気を通さないので、取り出せなかった
+      </title>
+      <circle
+        cx="80"
+        cy="70"
+        r="34"
+        fill="#FFF4D6"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="80"
+        y="76"
+        textAnchor="middle"
+        fontSize="15"
+        fontWeight="900"
+        fill={RED}
+      >
+        F
+      </text>
+      <text x="80" y="124" textAnchor="middle" fontSize="10.5" {...T}>
+        すぐに激しく反応
+      </text>
+      <text x="80" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        冷たい水とも反応する
+      </text>
+      <rect
+        x="200"
+        y="36"
+        width="130"
+        height="64"
+        rx="10"
+        fill="#F1F2F7"
+        stroke={GRAY}
+        strokeWidth="1.3"
+      />
+      <text
+        x="265"
+        y="62"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        水のないフッ化水素
+      </text>
+      <text x="265" y="84" textAnchor="middle" fontSize="11" fill={RED}>
+        電気を通さない
+      </text>
+      <text x="265" y="124" textAnchor="middle" fontSize="10.5" {...T}>
+        電気分解ができない
+      </text>
+    </svg>
+  );
+}
+
+function MoissanElectrolysis() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        フッ化カリウムをとかしたフッ化水素を、0度より低い温度で電気分解する
+      </title>
+      <path
+        d="M110 50 L110 150 Q110 160 120 160 L240 160 Q250 160 250 150 L250 50"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <line x1="145" y1="30" x2="145" y2="140" stroke={INK} strokeWidth="4" />
+      <line x1="215" y1="30" x2="215" y2="140" stroke={INK} strokeWidth="4" />
+      <text
+        x="145"
+        y="24"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ＋
+      </text>
+      <text
+        x="215"
+        y="24"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        －
+      </text>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={152 + (i % 2) * 6}
+          cy={110 - i * 22}
+          r="4"
+          fill="#FFF4D6"
+          stroke={RED}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="300" y="70" textAnchor="middle" fontSize="10.5" {...T}>
+        フッ化水素
+      </text>
+      <text x="300" y="86" textAnchor="middle" fontSize="10.5" {...T}>
+        ＋フッ化カリウム
+      </text>
+      <text x="55" y="70" textAnchor="middle" fontSize="10.5" fill={RED}>
+        ＋極に
+      </text>
+      <text x="55" y="86" textAnchor="middle" fontSize="10.5" fill={RED}>
+        フッ素の気体
+      </text>
+      <text x="180" y="182" textAnchor="middle" fontSize="10.5" {...T}>
+        0度より低い温度でも液体のまま電気分解できた（1885年）
+      </text>
+    </svg>
+  );
+}
+
+function MoissanGas() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        1886年、フッ素を初めて取り出し、何時間もつづけて気体を得られるようになった
+      </title>
+      <rect
+        x="130"
+        y="20"
+        width="100"
+        height="44"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={RED}
+        strokeWidth="1.8"
+      />
+      <text
+        x="180"
+        y="40"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        1886年
+      </text>
+      <text x="180" y="56" textAnchor="middle" fontSize="10.5" {...T}>
+        フッ素を取り出す
+      </text>
+      {[
+        ["炭素", 70],
+        ["ケイ素", 180],
+        ["水素", 290],
+      ].map(([t, x]) => (
+        <g key={t as string}>
+          <line
+            x1="180"
+            y1="64"
+            x2={x as number}
+            y2="100"
+            stroke={GRAY}
+            strokeWidth="1.3"
+          />
+          <rect
+            x={(x as number) - 40}
+            y="100"
+            width="80"
+            height="32"
+            rx="8"
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text
+            x={x as number}
+            y="121"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="158" textAnchor="middle" fontSize="10" fill={GRAY}>
+        炭素・ケイ素とはふつうの温度で、水素とは約－230度でも反応する
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -10989,6 +11185,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "buchner-before": BuchnerBefore,
   "buchner-juice": BuchnerJuice,
   "buchner-enzyme": BuchnerEnzyme,
+  "moissan-hard": MoissanHard,
+  "moissan-electrolysis": MoissanElectrolysis,
+  "moissan-gas": MoissanGas,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
