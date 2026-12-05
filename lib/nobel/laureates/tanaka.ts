@@ -99,6 +99,7 @@ export const TANAKA: NobelLaureate = {
   related: [
     { label: "中学理科（原子・分子）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・生体の物質）", href: "/learn/ko-rika" },
+    { label: "アストン（質量分析器をつくった）", href: "/learn/nobel/aston" },
   ],
   sources: [
     {

@@ -14439,6 +14439,156 @@ function SoddyIsotope() {
   );
 }
 
+function AstonQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>放射能を出さないふつうの元素にも、同位体はあるのか</title>
+      <rect
+        x="20"
+        y="40"
+        width="140"
+        height="70"
+        rx="10"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="68"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        放射能を出す元素
+      </text>
+      <text x="90" y="90" textAnchor="middle" fontSize="10" {...T}>
+        同位体がある
+      </text>
+      <rect
+        x="200"
+        y="40"
+        width="140"
+        height="70"
+        rx="10"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="68"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        ふつうの元素
+      </text>
+      <text x="270" y="92" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function AstonSpectrograph() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        原子のビームを電気と磁石の力で曲げると、軽いものほど大きく曲がる
+      </title>
+      <line x1="20" y1="85" x2="130" y2="85" stroke={INK} strokeWidth="3" />
+      <text x="70" y="75" textAnchor="middle" fontSize="10" {...T}>
+        原子のビーム
+      </text>
+      <rect
+        x="130"
+        y="45"
+        width="70"
+        height="80"
+        rx="8"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="165" y="140" textAnchor="middle" fontSize="9" {...T}>
+        電気と磁石の力
+      </text>
+      <path
+        d="M200 85 Q260 85 320 30"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <path
+        d="M200 85 Q270 85 330 65"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <text x="300" y="22" fontSize="10" fontWeight="900" fill={RED}>
+        軽い
+      </text>
+      <text x="300" y="85" fontSize="10" fontWeight="900" fill={BLUE}>
+        重い
+      </text>
+    </svg>
+  );
+}
+
+function AstonWhole() {
+  const marks = [1, 2, 3, 4, 5, 6];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>同位体の重さは、ほとんど整数になる（整数則）</title>
+      <line x1="30" y1="90" x2="330" y2="90" stroke={INK} strokeWidth="1.5" />
+      {marks.map((m) => (
+        <g key={m}>
+          <line
+            x1={30 + m * 45}
+            y1="84"
+            x2={30 + m * 45}
+            y2="96"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x={30 + m * 45}
+            y="112"
+            textAnchor="middle"
+            fontSize="10"
+            {...T}
+          >
+            {m}
+          </text>
+          <circle
+            cx={30 + m * 45}
+            cy="70"
+            r="7"
+            fill={m % 2 ? BLUE : RED}
+            opacity="0.8"
+          />
+        </g>
+      ))}
+      <text
+        x="180"
+        y="40"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        重さは、ほとんど整数の目もりにのる
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="9" {...T}>
+        （図はイメージ）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -14655,6 +14805,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "soddy-puzzle": SoddyPuzzle,
   "soddy-shift": SoddyShift,
   "soddy-isotope": SoddyIsotope,
+  "aston-question": AstonQuestion,
+  "aston-spectrograph": AstonSpectrograph,
+  "aston-whole": AstonWhole,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

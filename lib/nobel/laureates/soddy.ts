@@ -106,6 +106,10 @@ export const SODDY: NobelLaureate = {
     { label: "高校理科（化学・原子の構造）", href: "/learn/ko-rika" },
     { label: "ラザフォード（放射能と原子）", href: "/learn/nobel/rutherford" },
     { label: "ラムゼー（新しい元素を見つけた）", href: "/learn/nobel/ramsay" },
+    {
+      label: "アストン（質量分析器で同位体を見つけた）",
+      href: "/learn/nobel/aston",
+    },
   ],
   sources: [
     {
