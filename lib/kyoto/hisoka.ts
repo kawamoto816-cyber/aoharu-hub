@@ -183,6 +183,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "水をくむ場面",
     level: "multi",
     sources: [1, 5],
+    spot: "nashinoki",
   },
   {
     name: "銅駝会館（銅駝の水）",
