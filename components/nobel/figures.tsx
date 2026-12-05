@@ -16181,6 +16181,117 @@ function ComptonWave() {
   );
 }
 
+function CtrwilsonQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電気をもった小さなつぶの通り道は、目に見えない</title>
+      <rect
+        x="40"
+        y="30"
+        width="280"
+        height="90"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <line
+        x1="60"
+        y1="100"
+        x2="300"
+        y2="50"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="4 6"
+      />
+      <text x="180" y="82" textAnchor="middle" fontSize="18" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" {...T}>
+        つぶが通っても、何も見えない
+      </text>
+    </svg>
+  );
+}
+
+function CtrwilsonDrop() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>空気をふくらませると、イオンのまわりに水のつぶができる</title>
+      <circle
+        cx="90"
+        cy="70"
+        r="6"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="90" y="73" textAnchor="middle" fontSize="8" {...T}>
+        +
+      </text>
+      <text x="90" y="105" textAnchor="middle" fontSize="10" {...T}>
+        イオン
+      </text>
+      <text x="180" y="75" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <circle
+        cx="270"
+        cy="70"
+        r="18"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="270"
+        cy="70"
+        r="6"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="110" textAnchor="middle" fontSize="10" fill={BLUE}>
+        水のつぶがつく
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fill={GRAY}>
+        空気と水蒸気をふくらませる（体積をふやす）
+      </text>
+    </svg>
+  );
+}
+
+function CtrwilsonTrack() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水のつぶがならんで、通り道が雲のすじとして見える</title>
+      <rect
+        x="40"
+        y="30"
+        width="280"
+        height="90"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
+        <circle key={i} cx={60 + i * 20} cy={100 - i * 4.2} r="3" fill={BLUE} />
+      ))}
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        通り道が「雲のすじ」になって、写真にとれる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -16433,6 +16544,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "compton-question": ComptonQuestion,
   "compton-hit": ComptonHit,
   "compton-wave": ComptonWave,
+  "ctrwilson-question": CtrwilsonQuestion,
+  "ctrwilson-drop": CtrwilsonDrop,
+  "ctrwilson-track": CtrwilsonTrack,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

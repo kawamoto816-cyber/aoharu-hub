@@ -107,6 +107,7 @@ export const COMPTON: NobelLaureate = {
       href: "/learn/nobel/einstein",
     },
     { label: "バークラ（X線のちらばり）", href: "/learn/nobel/barkla" },
+    { label: "C・T・R・ウィルソン（霧箱）", href: "/learn/nobel/ctrwilson" },
   ],
   sources: [
     {

@@ -132,6 +132,7 @@ export const RUTHERFORD: NobelLaureate = {
       href: "/learn/nobel/jjthomson",
     },
     { label: "ソディ（同位体）", href: "/learn/nobel/soddy" },
+    { label: "C・T・R・ウィルソン（霧箱）", href: "/learn/nobel/ctrwilson" },
   ],
   sources: [
     {

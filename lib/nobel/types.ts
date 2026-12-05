@@ -285,7 +285,10 @@ export type NobelFigKey =
   | "wieland-steroid"
   | "compton-question"
   | "compton-hit"
-  | "compton-wave";
+  | "compton-wave"
+  | "ctrwilson-question"
+  | "ctrwilson-drop"
+  | "ctrwilson-track";
 
 export interface NobelLaureate {
   id: string;
