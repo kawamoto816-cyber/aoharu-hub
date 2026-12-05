@@ -114,6 +114,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "桜の下の別れと再会",
     level: "multi",
     sources: [1, 4, 5, 6],
+    spot: "honpoji",
   },
   {
     name: "本満寺",
