@@ -110,6 +110,7 @@ export const ERLANGER: NobelLaureate = {
     { label: "中学理科（刺激と反応）", href: "/learn/chu-rika" },
     { label: "エイドリアン（神経の信号）", href: "/learn/nobel/adrian" },
     { label: "シェリントン（反射のしくみ）", href: "/learn/nobel/sherrington" },
+    { label: "ガッサー（教え子・同じ年の受賞）", href: "/learn/nobel/gasser" },
   ],
   sources: [
     {

@@ -22197,6 +22197,115 @@ function ErlangerSpeed() {
   );
 }
 
+function GasserQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>神経の電気の記録は、なぜ複雑な形になる？</title>
+      <rect
+        x="30"
+        y="30"
+        width="170"
+        height="90"
+        rx="8"
+        fill="#111827"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <polyline
+        points="40,95 60,95 70,50 80,80 95,60 110,85 125,70 140,90 160,80 190,95"
+        fill="none"
+        stroke="#34D399"
+        strokeWidth="2"
+      />
+      <text x="115" y="140" textAnchor="middle" fontSize="11" {...T}>
+        神経の電気の記録
+      </text>
+      <text
+        x="280"
+        y="80"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        なぜ複雑？
+      </text>
+    </svg>
+  );
+}
+
+function GasserGroups() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>太さのちがう線維のグループ</title>
+      {[
+        [25, 10],
+        [55, 6],
+        [85, 3],
+      ].map(([y, w]) => (
+        <line
+          key={y}
+          x1="30"
+          y1={y + 10}
+          x2="330"
+          y2={y + 10}
+          stroke="#D97706"
+          strokeWidth={w}
+        />
+      ))}
+      <text x="30" y="135" fontSize="11" {...T}>
+        太い・中くらい・細い線維が、いっしょにたばになっている
+      </text>
+    </svg>
+  );
+}
+
+function GasserArrive() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>グループごとに信号のとどく時間がずれる</title>
+      <line
+        x1="30"
+        y1="110"
+        x2="330"
+        y2="110"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="330" y="128" textAnchor="end" fontSize="10" {...T}>
+        時間 →
+      </text>
+      <path
+        d="M50 110 Q70 40 90 110"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="70" y="35" textAnchor="middle" fontSize="10" {...T}>
+        太い（速い）
+      </text>
+      <path
+        d="M130 110 Q155 60 180 110"
+        fill="none"
+        stroke="#D97706"
+        strokeWidth="2"
+      />
+      <text x="155" y="55" textAnchor="middle" fontSize="10" {...T}>
+        中くらい
+      </text>
+      <path
+        d="M230 110 Q265 80 300 110"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="265" y="75" textAnchor="middle" fontSize="10" {...T}>
+        細い（おそい）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -22578,6 +22687,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "erlanger-question": ErlangerQuestion,
   "erlanger-scope": ErlangerScope,
   "erlanger-speed": ErlangerSpeed,
+  "gasser-question": GasserQuestion,
+  "gasser-groups": GasserGroups,
+  "gasser-arrive": GasserArrive,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

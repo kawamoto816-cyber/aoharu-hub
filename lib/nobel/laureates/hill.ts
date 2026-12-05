@@ -112,6 +112,7 @@ export const HILL: NobelLaureate = {
     { label: "クローグ（運動と毛細血管）", href: "/learn/nobel/krogh" },
     { label: "マイヤーホフ（筋肉の乳酸）", href: "/learn/nobel/meyerhof" },
     { label: "ホプキンズ（ビタミン）", href: "/learn/nobel/hopkins" },
+    { label: "ガッサー（ヒルのもとで学んだ）", href: "/learn/nobel/gasser" },
   ],
   sources: [
     {

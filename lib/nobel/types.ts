@@ -414,7 +414,10 @@ export type NobelFigKey =
   | "hevesy-trace"
   | "erlanger-question"
   | "erlanger-scope"
-  | "erlanger-speed";
+  | "erlanger-speed"
+  | "gasser-question"
+  | "gasser-groups"
+  | "gasser-arrive";
 
 export interface NobelLaureate {
   id: string;
