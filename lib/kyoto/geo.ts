@@ -90,6 +90,7 @@ export const KYOTO_GEO: Record<string, KyotoGeo> = {
   hoshunin: { lat: 35.04528, lng: 135.74508, src: "cat" },
   tenjuan: { lat: 35.01064, lng: 135.79225, src: "cat" },
   nanzenin: { lat: 35.0103, lng: 135.79387, src: "cat" },
+  fundain: { lat: 34.9763, lng: 135.77208, src: "cat" },
   jonangu: { lat: 34.95056, lng: 135.74674, src: "cat" },
   kajuji: { lat: 34.96121, lng: 135.80756, src: "cat" },
   kamigamo: { lat: 35.06051, lng: 135.75275, src: "cat" },

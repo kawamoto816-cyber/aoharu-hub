@@ -138,6 +138,10 @@ export const REIUNIN: KyotoSpot = {
       id: "tofukuji",
       text: "霊雲院は東福寺の塔頭です。東福寺の本坊の庭も重森三玲の作です。2つの庭を比べましょう。",
     },
+    {
+      id: "fundain",
+      text: "芬陀院も東福寺の塔頭で、雪舟の作と伝わる鶴亀の庭があります。2つの庭を比べましょう。",
+    },
   ],
   missions: [
     {
