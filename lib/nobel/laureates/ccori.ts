@@ -107,6 +107,10 @@ export const CCORI: NobelLaureate = {
     { label: "中学理科（消化と吸収）", href: "/learn/chu-rika" },
     { label: "マイヤーホフ（筋肉と乳酸）", href: "/learn/nobel/meyerhof" },
     { label: "高校理科（生物・代謝とエネルギー）", href: "/learn/ko-rika" },
+    {
+      label: "ゲルティー・コリ（妻・いっしょに受賞）",
+      href: "/learn/nobel/gcori",
+    },
   ],
   sources: [
     {
