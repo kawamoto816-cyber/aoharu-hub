@@ -363,7 +363,10 @@ export type NobelFigKey =
   | "hess-cosmic"
   | "canderson-question"
   | "canderson-chamber"
-  | "canderson-positron";
+  | "canderson-positron"
+  | "dale-question"
+  | "dale-ach"
+  | "dale-messenger";
 
 export interface NobelLaureate {
   id: string;

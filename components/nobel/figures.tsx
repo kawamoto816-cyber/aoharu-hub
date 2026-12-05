@@ -19916,6 +19916,170 @@ function CandersonPositron() {
   );
 }
 
+function DaleQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>神経の信号は電気で伝わる。化学物質でも伝わる？</title>
+      <line x1="30" y1="60" x2="170" y2="60" stroke={GRAY} strokeWidth="4" />
+      <path
+        d="M60 60 l10 -14 l6 14 l10 -14"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="100" y="95" textAnchor="middle" fontSize="11" {...T}>
+        電気の信号
+      </text>
+      <line x1="190" y1="60" x2="330" y2="60" stroke={GRAY} strokeWidth="4" />
+      <text
+        x="260"
+        y="52"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="260" y="95" textAnchor="middle" fontSize="11" {...T}>
+        化学物質でも？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        20世紀のはじめの問い
+      </text>
+    </svg>
+  );
+}
+
+function DaleAch() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        アセチルコリンが副交感神経ではたらき、心臓のはたらきなどをおさえる
+      </title>
+      <rect
+        x="30"
+        y="45"
+        width="120"
+        height="44"
+        rx="10"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="72"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        副交感神経
+      </text>
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={175 + i * 14} cy={67} r="5" fill={RED} />
+      ))}
+      <text x="195" y="100" textAnchor="middle" fontSize="10" {...T}>
+        アセチルコリン
+      </text>
+      <rect
+        x="240"
+        y="45"
+        width="90"
+        height="44"
+        rx="10"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="285"
+        y="72"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        心臓など
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1914年 はたらきをおさえる刺激を生み出す
+      </text>
+    </svg>
+  );
+}
+
+function DaleMessenger() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>神経と器官のあいだで、化学物質が「伝令」としてはたらく</title>
+      <rect
+        x="30"
+        y="50"
+        width="110"
+        height="36"
+        rx="18"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="85"
+        y="73"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        神経
+      </text>
+      <rect
+        x="220"
+        y="45"
+        width="110"
+        height="46"
+        rx="10"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="275"
+        y="73"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        器官
+      </text>
+      {[0, 1, 2, 3].map((i) => (
+        <circle
+          key={i}
+          cx={155 + i * 16}
+          cy={60 + (i % 2) * 14}
+          r="5"
+          fill={RED}
+        />
+      ))}
+      <text x="180" y="120" textAnchor="middle" fontSize="11" {...T}>
+        化学物質（アセチルコリン）が伝令
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fill={GRAY}>
+        レーヴィが示し、デールたちがくわしく調べた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -20246,6 +20410,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "canderson-question": CandersonQuestion,
   "canderson-chamber": CandersonChamber,
   "canderson-positron": CandersonPositron,
+  "dale-question": DaleQuestion,
+  "dale-ach": DaleAch,
+  "dale-messenger": DaleMessenger,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

@@ -108,6 +108,7 @@ export const ADRIAN: NobelLaureate = {
     { label: "中学理科（刺激と反応）", href: "/learn/chu-rika" },
     { label: "シェリントン（反射のしくみ）", href: "/learn/nobel/sherrington" },
     { label: "カハール（神経のつくり）", href: "/learn/nobel/cajal" },
+    { label: "デール（神経の化学伝達）", href: "/learn/nobel/dale" },
   ],
   sources: [
     {

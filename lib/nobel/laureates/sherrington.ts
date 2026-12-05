@@ -106,6 +106,7 @@ export const SHERRINGTON: NobelLaureate = {
     { label: "パブロフ（条件反射）", href: "/learn/nobel/pavlov" },
     { label: "カハール（神経のつくり）", href: "/learn/nobel/cajal" },
     { label: "エイドリアン（神経の信号）", href: "/learn/nobel/adrian" },
+    { label: "デール（神経の化学伝達）", href: "/learn/nobel/dale" },
   ],
   sources: [
     {
