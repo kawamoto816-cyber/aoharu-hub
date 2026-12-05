@@ -261,7 +261,10 @@ export type NobelFigKey =
   | "hill-phases"
   | "meyerhof-question"
   | "meyerhof-measure"
-  | "meyerhof-cycle";
+  | "meyerhof-cycle"
+  | "pregl-little"
+  | "pregl-balance"
+  | "pregl-mg";
 
 export interface NobelLaureate {
   id: string;

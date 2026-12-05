@@ -15057,6 +15057,150 @@ function MeyerhofCycle() {
   );
 }
 
+function PreglLittle() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>調べたい物質が、ほんの少ししか手に入らない</title>
+      <rect
+        x="40"
+        y="40"
+        width="80"
+        height="90"
+        rx="6"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect x="42" y="118" width="76" height="10" fill={YEL} />
+      <text x="80" y="150" textAnchor="middle" fontSize="10" {...T}>
+        ほんの少し
+      </text>
+      <text x="200" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="240"
+        y="45"
+        width="100"
+        height="60"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="290" y="72" textAnchor="middle" fontSize="10" {...T}>
+        分析には
+      </text>
+      <text
+        x="290"
+        y="90"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        足りない
+      </text>
+    </svg>
+  );
+}
+
+function PreglBalance() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても感度のよいてんびん（微量てんびん）などの器具を考えた</title>
+      <line x1="180" y1="30" x2="180" y2="120" stroke={INK} strokeWidth="2" />
+      <line x1="100" y1="50" x2="260" y2="50" stroke={INK} strokeWidth="2" />
+      <line x1="110" y1="50" x2="110" y2="85" stroke={GRAY} strokeWidth="1" />
+      <line x1="250" y1="50" x2="250" y2="85" stroke={GRAY} strokeWidth="1" />
+      <path
+        d="M85 85 L135 85 L125 95 L95 95 Z"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M225 85 L275 85 L265 95 L235 95 Z"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <circle cx="110" cy="82" r="3" fill={RED} />
+      <rect x="140" y="120" width="80" height="10" fill={GRAY} />
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        微量てんびん
+      </text>
+    </svg>
+  );
+}
+
+function PreglMg() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1912年までに5〜13mg、のちには3〜5mgで分析できるようになった</title>
+      <rect
+        x="30"
+        y="40"
+        width="130"
+        height="70"
+        rx="10"
+        fill="#FFF6DB"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="95" y="68" textAnchor="middle" fontSize="10" {...T}>
+        1912年まで
+      </text>
+      <text
+        x="95"
+        y="92"
+        textAnchor="middle"
+        fontSize="14"
+        fontWeight="900"
+        {...T}
+      >
+        5〜13mg
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="200"
+        y="40"
+        width="130"
+        height="70"
+        rx="10"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="265" y="68" textAnchor="middle" fontSize="10" {...T}>
+        のちには
+      </text>
+      <text
+        x="265"
+        y="92"
+        textAnchor="middle"
+        fontSize="14"
+        fontWeight="900"
+        fill={RED}
+      >
+        3〜5mg
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="9" {...T}>
+        炭素・水素・窒素・硫黄などの量をはかる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -15285,6 +15429,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "meyerhof-question": MeyerhofQuestion,
   "meyerhof-measure": MeyerhofMeasure,
   "meyerhof-cycle": MeyerhofCycle,
+  "pregl-little": PreglLittle,
+  "pregl-balance": PreglBalance,
+  "pregl-mg": PreglMg,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
