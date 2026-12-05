@@ -169,6 +169,7 @@ export const FLEMING: NobelLaureate = {
       label: "フローリー（ペニシリンをくすりにした）",
       href: "/learn/nobel/florey",
     },
+    { label: "ワクスマン（結核にきく抗生物質）", href: "/learn/nobel/waksman" },
   ],
   sources: [
     {

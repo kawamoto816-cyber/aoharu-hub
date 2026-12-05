@@ -25648,6 +25648,123 @@ function AmartinGas() {
   );
 }
 
+function WaksmanQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>土の中の微生物に、結核菌をおさえるものはいる？</title>
+      <rect
+        x="20"
+        y="90"
+        width="320"
+        height="55"
+        fill="#FDE68A"
+        opacity="0.5"
+      />
+      {[50, 90, 140, 200, 250, 300].map((x, i) => (
+        <circle
+          key={x}
+          cx={x}
+          cy={110 + (i % 2) * 15}
+          r="5"
+          fill={i % 3 ? GREEN : BLUE}
+        />
+      ))}
+      <text x="180" y="80" textAnchor="middle" fontSize="11" {...T}>
+        土の中の微生物
+      </text>
+      <text
+        x="180"
+        y="35"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        結核菌をおさえるものは？
+      </text>
+    </svg>
+  );
+}
+
+function WaksmanSoil() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ストレプトマイセスが、結核菌がふえるのをおさえた</title>
+      <ellipse
+        cx="95"
+        cy="80"
+        rx="58"
+        ry="30"
+        fill="#ECFDF5"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <text
+        x="95"
+        y="84"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        fill={INK}
+      >
+        ストレプトマイセス
+      </text>
+      <line x1="135" y1="80" x2="205" y2="80" stroke={GRAY} strokeWidth="2" />
+      <circle
+        cx="250"
+        cy="80"
+        r="30"
+        fill="#FEF2F2"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="250"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={INK}
+      >
+        結核菌
+      </text>
+      <line x1="228" y1="58" x2="272" y2="102" stroke={RED} strokeWidth="3" />
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        1939年から、土の微生物を順に調べた
+      </text>
+    </svg>
+  );
+}
+
+function WaksmanMedicine() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ストレプトマイシンが結核のくすりに</title>
+      <rect x="110" y="50" width="140" height="45" rx="22" fill={YEL} />
+      <text
+        x="180"
+        y="78"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={INK}
+      >
+        ストレプトマイシン
+      </text>
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        1943年、結核にきく最初の抗生物質
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -26107,6 +26224,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "amartin-question": AmartinQuestion,
   "amartin-separate": AmartinSeparate,
   "amartin-gas": AmartinGas,
+  "waksman-question": WaksmanQuestion,
+  "waksman-soil": WaksmanSoil,
+  "waksman-medicine": WaksmanMedicine,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

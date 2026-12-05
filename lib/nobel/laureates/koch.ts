@@ -114,6 +114,10 @@ export const KOCH: NobelLaureate = {
     { label: "フレミング（ペニシリンの発見）", href: "/learn/nobel/fleming" },
     { label: "大村智（感染症の薬）", href: "/learn/nobel/omura" },
     { label: "エイクマン（脚気とビタミン）", href: "/learn/nobel/eijkman" },
+    {
+      label: "ワクスマン（結核にきくストレプトマイシン）",
+      href: "/learn/nobel/waksman",
+    },
   ],
   sources: [
     {

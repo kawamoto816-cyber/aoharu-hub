@@ -492,7 +492,10 @@ export type NobelFigKey =
   | "bloch-measure"
   | "amartin-question"
   | "amartin-separate"
-  | "amartin-gas";
+  | "amartin-gas"
+  | "waksman-question"
+  | "waksman-soil"
+  | "waksman-medicine";
 
 export interface NobelLaureate {
   id: string;
