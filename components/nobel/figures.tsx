@@ -11029,6 +11029,195 @@ function MoissanGas() {
   );
 }
 
+function LippmannWave() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        ふつうは色素で色をのこす。リップマンは光の波そのもので色をのこそうとした
+      </title>
+      <rect
+        x="20"
+        y="30"
+        width="140"
+        height="80"
+        rx="10"
+        fill="#F1F2F7"
+        stroke={GRAY}
+        strokeWidth="1.3"
+      />
+      <text
+        x="90"
+        y="56"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GRAY}
+      >
+        色素で色をつける
+      </text>
+      {["#E4572E", "#3A9D5D", "#1533B8"].map((c, i) => (
+        <circle key={c} cx={60 + i * 30} cy="84" r="10" fill={c} />
+      ))}
+      <rect
+        x="200"
+        y="30"
+        width="140"
+        height="80"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="56"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        光の波で色をのこす
+      </text>
+      <path
+        d="M215 84 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0 t10 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        色の材料を使わずに、写真に色をのこせないか？
+      </text>
+    </svg>
+  );
+}
+
+function LippmannPlate() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        感光膜のうしろの水銀の鏡で光がはね返り、入ってきた光と重なって定在波ができる
+      </title>
+      <rect
+        x="110"
+        y="30"
+        width="14"
+        height="120"
+        fill="#D8E6F3"
+        stroke={INK}
+        strokeWidth="1"
+      />
+      <rect
+        x="124"
+        y="30"
+        width="60"
+        height="120"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1"
+      />
+      <rect x="184" y="30" width="16" height="120" fill={GRAY} />
+      <text x="117" y="168" textAnchor="middle" fontSize="9.5" {...T}>
+        ガラス
+      </text>
+      <text x="154" y="168" textAnchor="middle" fontSize="9.5" {...T}>
+        感光膜
+      </text>
+      <text x="200" y="168" textAnchor="middle" fontSize="9.5" {...T}>
+        水銀の鏡
+      </text>
+      <line x1="20" y1="70" x2="182" y2="70" stroke={RED} strokeWidth="2" />
+      <text x="60" y="62" textAnchor="middle" fontSize="10" fill={RED}>
+        入る光 →
+      </text>
+      <line
+        x1="182"
+        y1="100"
+        x2="124"
+        y2="100"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="5 3"
+      />
+      <text x="248" y="104" fontSize="10" fill={BLUE}>
+        ← はね返る光
+      </text>
+      <text
+        x="280"
+        y="60"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        重なって
+      </text>
+      <text
+        x="280"
+        y="78"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        定在波ができる
+      </text>
+      <text x="180" y="186" textAnchor="middle" fontSize="10" fill={GRAY}>
+        山と谷の間かくは、光の波長の半分
+      </text>
+    </svg>
+  );
+}
+
+function LippmannColor() {
+  const rows = [
+    { c: "#E4572E", gap: 14, label: "赤い光" },
+    { c: "#3A9D5D", gap: 11, label: "緑の光" },
+    { c: "#1533B8", gap: 8, label: "青い光" },
+  ];
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        膜の中に、光の色に合わせた間かくで銀のうすい面がならび、もとの色が見える
+      </title>
+      {rows.map((r, k) => (
+        <g key={r.label}>
+          <text
+            x="20"
+            y={44 + k * 44}
+            fontSize="10.5"
+            fontWeight="900"
+            fill={r.c}
+          >
+            {r.label}
+          </text>
+          {Array.from({ length: Math.floor(140 / r.gap) }).map((_, i) => (
+            <line
+              key={i}
+              x1={100 + i * r.gap}
+              y1={30 + k * 44}
+              x2={100 + i * r.gap}
+              y2={52 + k * 44}
+              stroke={GRAY}
+              strokeWidth="2"
+            />
+          ))}
+          <rect
+            x="270"
+            y={30 + k * 44}
+            width="40"
+            height="22"
+            rx="5"
+            fill={r.c}
+          />
+        </g>
+      ))}
+      <text x="170" y="172" textAnchor="middle" fontSize="10.5" {...T}>
+        銀の面の間かくが、光の色をおぼえている（1891年に発表）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -11188,6 +11377,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "moissan-hard": MoissanHard,
   "moissan-electrolysis": MoissanElectrolysis,
   "moissan-gas": MoissanGas,
+  "lippmann-wave": LippmannWave,
+  "lippmann-plate": LippmannPlate,
+  "lippmann-color": LippmannColor,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

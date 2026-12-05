@@ -121,6 +121,10 @@ export const MICHELSON: NobelLaureate = {
       label: "レイリー（気体の密度の精密な測定）",
       href: "/learn/nobel/rayleigh",
     },
+    {
+      label: "リップマン（干渉で色をのこす写真）",
+      href: "/learn/nobel/lippmann",
+    },
   ],
   sources: [
     {

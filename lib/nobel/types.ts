@@ -192,7 +192,10 @@ export type NobelFigKey =
   | "buchner-enzyme"
   | "moissan-hard"
   | "moissan-electrolysis"
-  | "moissan-gas";
+  | "moissan-gas"
+  | "lippmann-wave"
+  | "lippmann-plate"
+  | "lippmann-color";
 
 export interface NobelLaureate {
   id: string;
