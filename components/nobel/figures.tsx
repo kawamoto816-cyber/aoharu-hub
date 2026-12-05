@@ -17918,6 +17918,139 @@ function HeisenbergUncertainty() {
   );
 }
 
+function LangmuirQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>化学反応は、なぜ物の表面でおこりやすいのか</title>
+      <rect
+        x="40"
+        y="90"
+        width="280"
+        height="30"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="110" textAnchor="middle" fontSize="10" {...T}>
+        固体の表面
+      </text>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle
+          key={i}
+          cx={80 + i * 50}
+          cy={50 + (i % 2) * 15}
+          r="7"
+          fill="#DCE6FB"
+          stroke={BLUE}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="300" y="40" fontSize="10" fill={BLUE}>
+        気体
+      </text>
+      <text
+        x="180"
+        y="148"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        表面では反応がおこりやすい。なぜ？
+      </text>
+    </svg>
+  );
+}
+
+function LangmuirLayer() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>表面に、原子1つ分の厚さの層ができる</title>
+      <rect
+        x="40"
+        y="90"
+        width="280"
+        height="30"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {Array.from({ length: 14 }).map((_, i) => (
+        <circle
+          key={i}
+          cx={50 + i * 20}
+          cy="82"
+          r="7"
+          fill="#FBE3DA"
+          stroke={RED}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text
+        x="180"
+        y="50"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        原子1つ分の厚さの層
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fill={GRAY}>
+        電球の中や、水の上の油の膜で調べた
+      </text>
+    </svg>
+  );
+}
+
+function LangmuirChess() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>表面はチェス盤のよう。1マスに1つだけ入る</title>
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2, 3, 4, 5].map((c) => (
+          <rect
+            key={`${r}-${c}`}
+            x={110 + c * 24}
+            y={25 + r * 24}
+            width="24"
+            height="24"
+            fill={(r + c) % 2 === 0 ? "#F4F5FA" : "#E3E6F0"}
+            stroke={GRAY}
+            strokeWidth="0.5"
+          />
+        )),
+      )}
+      {[
+        [0, 0],
+        [1, 2],
+        [2, 1],
+        [3, 4],
+        [0, 5],
+        [2, 3],
+      ].map(([r, c]) => (
+        <circle
+          key={`a${r}-${c}`}
+          cx={122 + c * 24}
+          cy={37 + r * 24}
+          r="7"
+          fill={BLUE}
+        />
+      ))}
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1917年、表面は「チェス盤」のようだと考えた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -18209,6 +18342,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "heisenberg-question": HeisenbergQuestion,
   "heisenberg-matrix": HeisenbergMatrix,
   "heisenberg-uncertainty": HeisenbergUncertainty,
+  "langmuir-question": LangmuirQuestion,
+  "langmuir-layer": LangmuirLayer,
+  "langmuir-chess": LangmuirChess,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
