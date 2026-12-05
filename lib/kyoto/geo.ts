@@ -104,6 +104,7 @@ export const KYOTO_GEO: Record<string, KyotoGeo> = {
   hiraoka: { lat: 35.041, lng: 135.687694, src: "cat" },
   ryuhonji: { lat: 35.02483333, lng: 135.73852778, src: "cat" },
   kodo: { lat: 35.0163, lng: 135.767761, src: "cat" },
+  himukai: { lat: 35.006252, lng: 135.795118, src: "cat" },
   jonangu: { lat: 34.95056, lng: 135.74674, src: "cat" },
   kajuji: { lat: 34.96121, lng: 135.80756, src: "cat" },
   kamigamo: { lat: 35.06051, lng: 135.75275, src: "cat" },
