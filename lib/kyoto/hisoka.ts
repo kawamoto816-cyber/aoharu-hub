@@ -417,6 +417,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "燃える秋の床もみじ",
     level: "multi",
     sources: [2, 3],
+    spot: "jissoin",
   },
   {
     name: "白龍園",
