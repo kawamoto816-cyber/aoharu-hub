@@ -16934,6 +16934,142 @@ function EijkmanHusk() {
   );
 }
 
+function HopkinsQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>炭水化物・たんぱく質・脂肪だけで、体はそだつのか</title>
+      {["炭水化物", "たんぱく質", "脂肪"].map((t, i) => (
+        <g key={t}>
+          <rect
+            x={30 + i * 90}
+            y="50"
+            width="80"
+            height="36"
+            rx="8"
+            fill="#F4F5FA"
+            stroke={GRAY}
+            strokeWidth="1.5"
+          />
+          <text x={70 + i * 90} y="73" textAnchor="middle" fontSize="10" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="315" y="75" textAnchor="middle" fontSize="20" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="10" fill={GRAY}>
+        ほかにも必要な物質があるのでは？
+      </text>
+    </svg>
+  );
+}
+
+function HopkinsRats() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>純粋な栄養素だけをあたえた若いネズミは、そだたなくなった</title>
+      <rect
+        x="30"
+        y="50"
+        width="110"
+        height="40"
+        rx="8"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="85" y="74" textAnchor="middle" fontSize="10" {...T}>
+        純粋な栄養素だけ
+      </text>
+      <text x="175" y="76" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <ellipse
+        cx="260"
+        cy="70"
+        rx="34"
+        ry="20"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="260" y="74" textAnchor="middle" fontSize="10" {...T}>
+        若いネズミ
+      </text>
+      <text
+        x="260"
+        y="115"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        成長が止まる
+      </text>
+    </svg>
+  );
+}
+
+function HopkinsMilk() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>少しの牛乳をくわえると、また成長した</title>
+      <rect
+        x="30"
+        y="50"
+        width="110"
+        height="40"
+        rx="8"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="85" y="68" textAnchor="middle" fontSize="10" {...T}>
+        純粋な栄養素
+      </text>
+      <text
+        x="85"
+        y="83"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        ＋ 少しの牛乳
+      </text>
+      <text x="175" y="76" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <ellipse
+        cx="260"
+        cy="70"
+        rx="40"
+        ry="24"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text x="260" y="74" textAnchor="middle" fontSize="10" {...T}>
+        若いネズミ
+      </text>
+      <text
+        x="260"
+        y="118"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        また成長する
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fill={GRAY}>
+        少しで足りる、ふしぎな物質 ＝ ビタミン
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -17204,6 +17340,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "eijkman-question": EijkmanQuestion,
   "eijkman-hen": EijkmanHen,
   "eijkman-husk": EijkmanHusk,
+  "hopkins-question": HopkinsQuestion,
+  "hopkins-rats": HopkinsRats,
+  "hopkins-milk": HopkinsMilk,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

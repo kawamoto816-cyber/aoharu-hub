@@ -103,6 +103,7 @@ export const EIJKMAN: NobelLaureate = {
   related: [
     { label: "中学理科（消化と栄養）", href: "/learn/chu-rika" },
     { label: "コッホ（細菌学）", href: "/learn/nobel/koch" },
+    { label: "ホプキンズ（ビタミン）", href: "/learn/nobel/hopkins" },
   ],
   sources: [
     {

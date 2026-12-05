@@ -111,6 +111,7 @@ export const HILL: NobelLaureate = {
     { label: "高校理科（生物・筋肉とエネルギー）", href: "/learn/ko-rika" },
     { label: "クローグ（運動と毛細血管）", href: "/learn/nobel/krogh" },
     { label: "マイヤーホフ（筋肉の乳酸）", href: "/learn/nobel/meyerhof" },
+    { label: "ホプキンズ（ビタミン）", href: "/learn/nobel/hopkins" },
   ],
   sources: [
     {

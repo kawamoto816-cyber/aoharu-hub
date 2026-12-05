@@ -111,6 +111,7 @@ export const MEYERHOF: NobelLaureate = {
     { label: "中学理科（からだのしくみ）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・呼吸と発酵）", href: "/learn/ko-rika" },
     { label: "ヒル（筋肉の熱）", href: "/learn/nobel/hill" },
+    { label: "ホプキンズ（ビタミン）", href: "/learn/nobel/hopkins" },
   ],
   sources: [
     {
