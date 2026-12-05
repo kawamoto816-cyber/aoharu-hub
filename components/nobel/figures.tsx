@@ -24548,6 +24548,133 @@ function PmullerEffect() {
   );
 }
 
+function GiauqueQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>絶対温度0度で、完全な結晶のエントロピーは0になる？</title>
+      <rect x="40" y="40" width="80" height="80" fill="#F3F4F6" stroke={GRAY} />
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2, 3].map((c) => (
+          <circle
+            key={`${r}-${c}`}
+            cx={55 + c * 17}
+            cy={55 + r * 17}
+            r="5"
+            fill={BLUE}
+          />
+        )),
+      )}
+      <text x="80" y="140" textAnchor="middle" fontSize="11" {...T}>
+        完全な結晶
+      </text>
+      <line x1="140" y1="80" x2="200" y2="80" stroke={GRAY} strokeWidth="2" />
+      <text
+        x="275"
+        y="70"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        0度で
+      </text>
+      <text
+        x="275"
+        y="95"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        ばらばらさ＝0？
+      </text>
+    </svg>
+  );
+}
+
+function GiauqueMagnet() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>磁場をかけてから外すと、温度が下がる</title>
+      <rect x="30" y="50" width="20" height="60" fill={RED} />
+      <rect x="130" y="50" width="20" height="60" fill={BLUE} />
+      {[0, 1, 2].map((i) => (
+        <line
+          key={i}
+          x1="65"
+          y1={62 + i * 18}
+          x2="115"
+          y2={62 + i * 18}
+          stroke={INK}
+          strokeWidth="2"
+        />
+      ))}
+      <text x="90" y="135" textAnchor="middle" fontSize="11" {...T}>
+        磁場で向きをそろえる
+      </text>
+      <line x1="165" y1="80" x2="205" y2="80" stroke={GRAY} strokeWidth="2" />
+      {[0, 1, 2].map((i) => (
+        <line
+          key={i}
+          x1={235 + i * 10}
+          y1={55 + i * 20}
+          x2={265 - i * 5}
+          y2={75 + i * 15}
+          stroke={INK}
+          strokeWidth="2"
+        />
+      ))}
+      <text x="270" y="135" textAnchor="middle" fontSize="11" {...T}>
+        磁場を外すと温度が下がる
+      </text>
+    </svg>
+  );
+}
+
+function GiauqueCold() {
+  const marks = [
+    { t: "氷がとける（約273度）", y: 30 },
+    { t: "1度", y: 105 },
+    { t: "1度よりかなり低い", y: 135 },
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>絶対温度1度よりかなり低い温度をつくれた</title>
+      <rect
+        x="60"
+        y="20"
+        width="16"
+        height="125"
+        rx="8"
+        fill="#F3F4F6"
+        stroke={GRAY}
+      />
+      <rect x="62" y="128" width="12" height="15" rx="6" fill={BLUE} />
+      {marks.map((m) => (
+        <g key={m.t}>
+          <line x1="80" y1={m.y} x2="110" y2={m.y} stroke={GRAY} />
+          <text x="118" y={m.y + 4} fontSize="11" {...T}>
+            {m.t}
+          </text>
+        </g>
+      ))}
+      <text
+        x="300"
+        y="60"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        絶対温度
+      </text>
+      <text x="300" y="80" textAnchor="middle" fontSize="10" {...T}>
+        （目もりは目安）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -24980,6 +25107,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "pmuller-question": PmullerQuestion,
   "pmuller-search": PmullerSearch,
   "pmuller-effect": PmullerEffect,
+  "giauque-question": GiauqueQuestion,
+  "giauque-magnet": GiauqueMagnet,
+  "giauque-cold": GiauqueCold,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

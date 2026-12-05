@@ -465,7 +465,10 @@ export type NobelFigKey =
   | "blackett-pair"
   | "pmuller-question"
   | "pmuller-search"
-  | "pmuller-effect";
+  | "pmuller-effect"
+  | "giauque-question"
+  | "giauque-magnet"
+  | "giauque-cold";
 
 export interface NobelLaureate {
   id: string;

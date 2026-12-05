@@ -113,6 +113,10 @@ export const NERNST: NobelLaureate = {
     { label: "アレニウス（電離の理論）", href: "/learn/nobel/arrhenius" },
     { label: "ベルギウス（石炭から油）", href: "/learn/nobel/bergius" },
     { label: "ラングミュア（表面の化学）", href: "/learn/nobel/langmuir" },
+    {
+      label: "ジオーク（第三法則を実験でたしかめた）",
+      href: "/learn/nobel/giauque",
+    },
   ],
   sources: [
     {

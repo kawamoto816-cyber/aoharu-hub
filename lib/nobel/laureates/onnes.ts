@@ -117,6 +117,10 @@ export const ONNES: NobelLaureate = {
       label: "ブリッジマン（とても高い圧力の研究）",
       href: "/learn/nobel/bridgman",
     },
+    {
+      label: "ジオーク（磁場でとても低い温度へ）",
+      href: "/learn/nobel/giauque",
+    },
   ],
   sources: [
     {
