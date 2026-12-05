@@ -112,6 +112,7 @@ export const EHRLICH: NobelLaureate = {
     { label: "高校理科（生物・免疫）", href: "/learn/ko-rika" },
     { label: "コッホ（結核菌の発見）", href: "/learn/nobel/koch" },
     { label: "フレミング（ペニシリンの発見）", href: "/learn/nobel/fleming" },
+    { label: "ボルデ（抗体と補体）", href: "/learn/nobel/bordet" },
   ],
   sources: [
     {

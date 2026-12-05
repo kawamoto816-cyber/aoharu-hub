@@ -13534,6 +13534,195 @@ function BarklaElements() {
   );
 }
 
+function BordetBlood() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>血液は細菌をこわす。でも、血液の中の何がこわしているのか</title>
+      <rect
+        x="20"
+        y="30"
+        width="150"
+        height="100"
+        rx="12"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="95" y="22" textAnchor="middle" fontSize="10" {...T}>
+        血液
+      </text>
+      <circle cx="60" cy="70" r="10" fill={RED} opacity="0.5" />
+      <circle cx="120" cy="95" r="10" fill={RED} opacity="0.5" />
+      <circle cx="95" cy="60" r="10" fill={RED} opacity="0.5" />
+      <rect
+        x="230"
+        y="62"
+        width="60"
+        height="22"
+        rx="11"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text x="260" y="100" textAnchor="middle" fontSize="10" {...T}>
+        細菌
+      </text>
+      <text x="200" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <text x="95" y="150" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function BordetTwo() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>細菌をこわすには、抗体と補体の2つの協力がいる</title>
+      <rect
+        x="20"
+        y="20"
+        width="110"
+        height="44"
+        rx="8"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="75"
+        y="40"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        抗体
+      </text>
+      <text x="75" y="56" textAnchor="middle" fontSize="9" {...T}>
+        その細菌用につくられる
+      </text>
+      <rect
+        x="20"
+        y="106"
+        width="110"
+        height="44"
+        rx="8"
+        fill="#FFF6DB"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text
+        x="75"
+        y="126"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={INK}
+      >
+        補体
+      </text>
+      <text x="75" y="142" textAnchor="middle" fontSize="9" {...T}>
+        もともと血液にある
+      </text>
+      <line x1="135" y1="42" x2="215" y2="80" stroke={GRAY} strokeWidth="1.5" />
+      <line
+        x1="135"
+        y1="128"
+        x2="215"
+        y2="90"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="220"
+        y="70"
+        width="60"
+        height="22"
+        rx="11"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+        strokeDasharray="4 3"
+      />
+      <text x="250" y="110" textAnchor="middle" fontSize="10" {...T}>
+        細菌がこわれる
+      </text>
+      <text
+        x="320"
+        y="86"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        2つで
+      </text>
+    </svg>
+  );
+}
+
+function BordetTest() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>抗体と補体がむすびつくことを、病気を見つける検査に使う</title>
+      <circle
+        cx="70"
+        cy="70"
+        r="16"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fill={BLUE}>
+        抗体
+      </text>
+      <circle
+        cx="100"
+        cy="70"
+        r="16"
+        fill="#FFF6DB"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="100" y="74" textAnchor="middle" fontSize="9" {...T}>
+        補体
+      </text>
+      <text x="85" y="110" textAnchor="middle" fontSize="10" {...T}>
+        むすびつく
+      </text>
+      <text x="170" y="75" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="210"
+        y="40"
+        width="130"
+        height="60"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="275"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        病気を見つける検査
+      </text>
+      <text x="275" y="84" textAnchor="middle" fontSize="9" {...T}>
+        （梅毒など）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -13735,6 +13924,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "barkla-secondary": BarklaSecondary,
   "barkla-two": BarklaTwo,
   "barkla-elements": BarklaElements,
+  "bordet-blood": BordetBlood,
+  "bordet-two": BordetTwo,
+  "bordet-test": BordetTest,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
