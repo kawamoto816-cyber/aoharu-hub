@@ -22071,6 +22071,132 @@ function HevesyTrace() {
   );
 }
 
+function ErlangerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>神経は細い線維のたば。1本1本は同じ？</title>
+      <ellipse
+        cx="100"
+        cy="75"
+        rx="60"
+        ry="45"
+        fill="#FEF3C7"
+        stroke="#D97706"
+        strokeWidth="1.5"
+      />
+      {[
+        [80, 60, 8],
+        [110, 55, 5],
+        [95, 85, 10],
+        [125, 85, 4],
+        [70, 90, 3],
+        [120, 70, 6],
+      ].map(([x, y, r], i) => (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r={r}
+          fill="#FDE68A"
+          stroke="#D97706"
+          strokeWidth="1"
+        />
+      ))}
+      <text x="100" y="140" textAnchor="middle" fontSize="11" {...T}>
+        神経の線維のたば（断面）
+      </text>
+      <text
+        x="260"
+        y="80"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        みな同じ？
+      </text>
+    </svg>
+  );
+}
+
+function ErlangerScope() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>オシログラフで神経の電気の信号を見る</title>
+      <rect
+        x="180"
+        y="25"
+        width="150"
+        height="100"
+        rx="8"
+        fill="#111827"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <polyline
+        points="190,85 220,85 230,45 240,105 250,85 320,85"
+        fill="none"
+        stroke="#34D399"
+        strokeWidth="2"
+      />
+      <text x="255" y="145" textAnchor="middle" fontSize="11" {...T}>
+        オシログラフの画面
+      </text>
+      <line x1="30" y1="75" x2="150" y2="75" stroke="#D97706" strokeWidth="4" />
+      <text x="90" y="105" textAnchor="middle" fontSize="11" {...T}>
+        神経
+      </text>
+      <line
+        x1="150"
+        y1="75"
+        x2="180"
+        y2="75"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="4 3"
+      />
+    </svg>
+  );
+}
+
+function ErlangerSpeed() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>太い線維ほど信号を速く伝える</title>
+      <line
+        x1="30"
+        y1="50"
+        x2="300"
+        y2="50"
+        stroke="#D97706"
+        strokeWidth="10"
+      />
+      <circle cx="260" cy="50" r="8" fill={RED} />
+      <text x="320" y="55" fontSize="11" {...T}>
+        速い
+      </text>
+      <line
+        x1="30"
+        y1="105"
+        x2="300"
+        y2="105"
+        stroke="#D97706"
+        strokeWidth="3"
+      />
+      <circle cx="120" cy="105" r="8" fill={RED} />
+      <text x="320" y="110" fontSize="11" {...T}>
+        おそい
+      </text>
+      <text x="30" y="35" fontSize="11" {...T}>
+        太い線維
+      </text>
+      <text x="30" y="90" fontSize="11" {...T}>
+        細い線維
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -22449,6 +22575,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hevesy-question": HevesyQuestion,
   "hevesy-mark": HevesyMark,
   "hevesy-trace": HevesyTrace,
+  "erlanger-question": ErlangerQuestion,
+  "erlanger-scope": ErlangerScope,
+  "erlanger-speed": ErlangerSpeed,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

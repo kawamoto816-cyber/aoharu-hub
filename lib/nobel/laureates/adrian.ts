@@ -109,6 +109,7 @@ export const ADRIAN: NobelLaureate = {
     { label: "シェリントン（反射のしくみ）", href: "/learn/nobel/sherrington" },
     { label: "カハール（神経のつくり）", href: "/learn/nobel/cajal" },
     { label: "デール（神経の化学伝達）", href: "/learn/nobel/dale" },
+    { label: "アーランガー（神経線維）", href: "/learn/nobel/erlanger" },
   ],
   sources: [
     {
