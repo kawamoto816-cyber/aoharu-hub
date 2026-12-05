@@ -108,6 +108,10 @@ export const ROSS: NobelLaureate = {
     { label: "高校理科（生物・病気とからだ）", href: "/learn/ko-rika" },
     { label: "大村智（寄生虫の病気の薬）", href: "/learn/nobel/omura" },
     { label: "コッホ（結核菌の発見）", href: "/learn/nobel/koch" },
+    {
+      label: "ラヴラン（マラリアの原虫を見つけた）",
+      href: "/learn/nobel/laveran",
+    },
   ],
   sources: [
     {

@@ -10430,6 +10430,181 @@ function MichelsonMeter() {
   );
 }
 
+function LaveranBlood() {
+  const cells = [
+    [60, 60],
+    [130, 90],
+    [70, 130],
+    [150, 40],
+    [200, 120],
+  ];
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        マラリアの患者の血液には黒い色素のつぶが見られたが、原因はわかっていなかった
+      </title>
+      <circle
+        cx="130"
+        cy="90"
+        r="80"
+        fill="#FFF7F5"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      {cells.map(([x, y], i) => (
+        <g key={i}>
+          <circle
+            cx={x}
+            cy={y}
+            r="20"
+            fill="#F7C7BC"
+            stroke={RED}
+            strokeWidth="1.2"
+          />
+          {i % 2 === 0 && <circle cx={x + 4} cy={y - 3} r="3" fill={INK} />}
+        </g>
+      ))}
+      <text x="290" y="70" textAnchor="middle" fontSize="11" {...T}>
+        黒い色素のつぶ
+      </text>
+      <text
+        x="290"
+        y="100"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="290" y="128" textAnchor="middle" fontSize="11" {...T}>
+        原因は何？
+      </text>
+    </svg>
+  );
+}
+
+function LaveranProtozoa() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        染めずに新鮮な血液を顕微鏡で見て、細菌ではなく原虫を見つけた
+      </title>
+      <rect x="30" y="120" width="70" height="14" fill={GRAY} />
+      <rect x="55" y="40" width="20" height="80" fill={INK} />
+      <rect x="50" y="26" width="30" height="16" rx="3" fill={INK} />
+      <text x="65" y="160" textAnchor="middle" fontSize="10.5" {...T}>
+        顕微鏡
+      </text>
+      <text x="65" y="176" textAnchor="middle" fontSize="10" fill={GRAY}>
+        とったばかりの血液
+      </text>
+      <line x1="110" y1="80" x2="150" y2="80" stroke={GRAY} strokeWidth="1.5" />
+      <rect
+        x="160"
+        y="20"
+        width="85"
+        height="120"
+        rx="10"
+        fill="#F1F2F7"
+        stroke={GRAY}
+        strokeWidth="1.2"
+      />
+      <text
+        x="202"
+        y="44"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GRAY}
+      >
+        細菌
+      </text>
+      <text x="202" y="92" textAnchor="middle" fontSize="26" fill={GRAY}>
+        ×
+      </text>
+      <rect
+        x="260"
+        y="20"
+        width="85"
+        height="120"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="302"
+        y="44"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        原虫
+      </text>
+      <circle
+        cx="302"
+        cy="88"
+        r="22"
+        fill="#F7C7BC"
+        stroke={RED}
+        strokeWidth="1.2"
+      />
+      <ellipse cx="300" cy="88" rx="9" ry="6" fill={BLUE} />
+      <text x="302" y="128" textAnchor="middle" fontSize="9.5" {...T}>
+        赤血球をおそう
+      </text>
+      <text x="252" y="170" textAnchor="middle" fontSize="10.5" {...T}>
+        単細胞の生き物だった
+      </text>
+    </svg>
+  );
+}
+
+function LaveranMosquito() {
+  const box = (x: number, t1: string, t2: string, c: string) => (
+    <g>
+      <rect
+        x={x}
+        y="50"
+        width="96"
+        height="64"
+        rx="10"
+        fill="#fff"
+        stroke={c}
+        strokeWidth="1.5"
+      />
+      <text
+        x={x + 48}
+        y="78"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={c}
+      >
+        {t1}
+      </text>
+      <text x={x + 48} y="98" textAnchor="middle" fontSize="10" {...T}>
+        {t2}
+      </text>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>ラヴランは蚊が原虫を運ぶと考え、のちにロスが確かめた</title>
+      {box(10, "1882年", "イタリアでも発見", BLUE)}
+      {box(132, "考え", "蚊の体で育つ？", INK)}
+      {box(254, "1898年", "ロスが確かめる", RED)}
+      <line x1="106" y1="82" x2="132" y2="82" stroke={GRAY} strokeWidth="1.5" />
+      <line x1="228" y1="82" x2="254" y2="82" stroke={GRAY} strokeWidth="1.5" />
+      <text x="180" y="146" textAnchor="middle" fontSize="10.5" {...T}>
+        1884年の本：患者480人をもとに書いた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -10580,6 +10755,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "michelson-interfere": MichelsonInterfere,
   "michelson-device": MichelsonDevice,
   "michelson-meter": MichelsonMeter,
+  "laveran-blood": LaveranBlood,
+  "laveran-protozoa": LaveranProtozoa,
+  "laveran-mosquito": LaveranMosquito,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

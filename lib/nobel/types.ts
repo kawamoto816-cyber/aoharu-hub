@@ -183,7 +183,10 @@ export type NobelFigKey =
   | "efischer-purine"
   | "michelson-interfere"
   | "michelson-device"
-  | "michelson-meter";
+  | "michelson-meter"
+  | "laveran-blood"
+  | "laveran-protozoa"
+  | "laveran-mosquito";
 
 export interface NobelLaureate {
   id: string;
