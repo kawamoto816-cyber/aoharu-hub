@@ -159,7 +159,10 @@ export type NobelFigKey =
   | "ross-timeline"
   | "zeeman-question"
   | "zeeman-split"
-  | "zeeman-pair";
+  | "zeeman-pair"
+  | "ramsay-question"
+  | "ramsay-gases"
+  | "ramsay-table";
 
 export interface NobelLaureate {
   id: string;

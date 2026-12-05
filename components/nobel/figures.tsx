@@ -8871,6 +8871,181 @@ function ZeemanPair() {
   );
 }
 
+// ラムゼー：空気の窒素と、化合物の窒素の重さがちがう
+function RamsayQuestion() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        空気からとった窒素は、化合物からとった窒素より、ほんの少し重い
+      </title>
+      <line x1="180" y1="40" x2="180" y2="120" stroke={INK} strokeWidth="2" />
+      <line x1="70" y1="44" x2="290" y2="60" stroke={INK} strokeWidth="2.5" />
+      <rect
+        x="40"
+        y="46"
+        width="70"
+        height="40"
+        rx="6"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="75" y="64" textAnchor="middle" fontSize="10" {...T}>
+        化合物から
+      </text>
+      <text x="75" y="79" textAnchor="middle" fontSize="10" {...T}>
+        とった窒素
+      </text>
+      <rect
+        x="250"
+        y="62"
+        width="70"
+        height="40"
+        rx="6"
+        fill="#FFF7D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="285" y="80" textAnchor="middle" fontSize="10" {...T}>
+        空気から
+      </text>
+      <text x="285" y="95" textAnchor="middle" fontSize="10" {...T}>
+        とった窒素
+      </text>
+      <polygon points="170,120 190,120 180,104" fill={INK} />
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ほんの少しちがう。空気に何かまじっている？
+      </text>
+      <text x="180" y="166" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        図はイメージです（てんびんのかたむきは、ちがいを大きく見せています）
+      </text>
+    </svg>
+  );
+}
+
+// ラムゼー：見つけた5つの気体
+function RamsayGases() {
+  const g: [string, string, string][] = [
+    ["Ar", "アルゴン", "1894年"],
+    ["He", "ヘリウム", "1895年"],
+    ["Ne", "ネオン", "1898年"],
+    ["Kr", "クリプトン", "1898年"],
+    ["Xe", "キセノン", "1898年"],
+  ];
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>ラムゼーが見つけた5つの気体と、その年</title>
+      {g.map(([s, n, y], i) => (
+        <g key={s} transform={`translate(${8 + i * 70} 20)`}>
+          <rect
+            x="0"
+            y="0"
+            width="64"
+            height="64"
+            rx="8"
+            fill={i === 0 ? "#EAF0FF" : "#fff"}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x="32"
+            y="40"
+            textAnchor="middle"
+            fontSize="20"
+            fontWeight="900"
+            fill={BLUE}
+          >
+            {s}
+          </text>
+          <text x="32" y="82" textAnchor="middle" fontSize="10" {...T}>
+            {n}
+          </text>
+          <text
+            x="32"
+            y="98"
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="900"
+            fill={RED}
+          >
+            {y}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="140" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        アルゴンはレイリーとともに発表
+      </text>
+    </svg>
+  );
+}
+
+// ラムゼー：周期表に新しい族
+function RamsayTable() {
+  const cols: [string, string[], boolean][] = [
+    ["ハロゲン", ["F", "Cl", "Br", "I"], false],
+    ["新しい族", ["He", "Ne", "Ar", "Kr", "Xe"], true],
+    ["アルカリ金属", ["Li", "Na", "K", "Rb", "Cs"], false],
+  ];
+  return (
+    <svg viewBox="0 0 360 230" role="img" className="block h-auto w-full">
+      <title>
+        5つの気体は、ハロゲンとアルカリ金属のあいだをうめる新しい族になった
+      </title>
+      {cols.map(([name, els, hi], c) => (
+        <g key={name} transform={`translate(${40 + c * 100} 14)`}>
+          <text
+            x="40"
+            y="12"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            fill={hi ? RED : INK}
+          >
+            {name}
+          </text>
+          {els.map((e, r) => (
+            <g
+              key={e}
+              transform={`translate(10 ${22 + (hi || c === 2 ? r : r + 1) * 36})`}
+            >
+              <rect
+                x="0"
+                y="0"
+                width="60"
+                height="30"
+                rx="5"
+                fill={hi ? "#FFF7D6" : "#fff"}
+                stroke={hi ? RED : INK}
+                strokeWidth={hi ? 2 : 1.2}
+              />
+              <text
+                x="30"
+                y="20"
+                textAnchor="middle"
+                fontSize="13"
+                fontWeight="900"
+                fill={hi ? RED : INK}
+              >
+                {e}
+              </text>
+            </g>
+          ))}
+        </g>
+      ))}
+      <text x="180" y="224" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        図はイメージです（列のならびは、スピーチの説明をもとに簡単にしています）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -8997,6 +9172,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "zeeman-question": ZeemanQuestion,
   "zeeman-split": ZeemanSplit,
   "zeeman-pair": ZeemanPair,
+  "ramsay-question": RamsayQuestion,
+  "ramsay-gases": RamsayGases,
+  "ramsay-table": RamsayTable,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
