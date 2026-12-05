@@ -24264,6 +24264,139 @@ function TiseliusSerum() {
   );
 }
 
+function BlackettQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>宇宙線はいつ霧箱を通るかわからない</title>
+      <rect
+        x="110"
+        y="50"
+        width="140"
+        height="90"
+        rx="6"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        霧箱
+      </text>
+      <line
+        x1="150"
+        y1="10"
+        x2="200"
+        y2="120"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <text x="80" y="30" textAnchor="middle" fontSize="11" {...T}>
+        宇宙線
+      </text>
+      <text
+        x="300"
+        y="95"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={RED}
+      >
+        いつ？
+      </text>
+    </svg>
+  );
+}
+
+function BlackettCounter() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2本の計数管が同時に反応したときだけ写真をとる</title>
+      <rect x="120" y="20" width="120" height="14" rx="4" fill={YEL} />
+      <rect x="120" y="126" width="120" height="14" rx="4" fill={YEL} />
+      <rect
+        x="120"
+        y="45"
+        width="120"
+        height="70"
+        rx="6"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <line x1="170" y1="5" x2="195" y2="155" stroke={BLUE} strokeWidth="2" />
+      <text x="60" y="31" textAnchor="middle" fontSize="11" {...T}>
+        計数管
+      </text>
+      <text x="60" y="137" textAnchor="middle" fontSize="11" {...T}>
+        計数管
+      </text>
+      <text x="60" y="84" textAnchor="middle" fontSize="11" {...T}>
+        霧箱
+      </text>
+      <text
+        x="300"
+        y="84"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        パシャ！
+      </text>
+    </svg>
+  );
+}
+
+function BlackettPair() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光から電子と陽電子のペアが生まれる</title>
+      <path
+        d="M30 80 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={YEL}
+        strokeWidth="3"
+      />
+      <text x="80" y="60" textAnchor="middle" fontSize="11" {...T}>
+        ガンマ線（光）
+      </text>
+      <circle cx="140" cy="80" r="4" fill={INK} />
+      <path
+        d="M140 80 Q230 70 320 30"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <path
+        d="M140 80 Q230 90 320 130"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <text
+        x="320"
+        y="22"
+        textAnchor="end"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        陽電子（＋）
+      </text>
+      <text
+        x="320"
+        y="150"
+        textAnchor="end"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        電子（−）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -24690,6 +24823,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "tiselius-question": TiseliusQuestion,
   "tiselius-move": TiseliusMove,
   "tiselius-serum": TiseliusSerum,
+  "blackett-question": BlackettQuestion,
+  "blackett-counter": BlackettCounter,
+  "blackett-pair": BlackettPair,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

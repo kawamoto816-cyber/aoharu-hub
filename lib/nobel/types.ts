@@ -459,7 +459,10 @@ export type NobelFigKey =
   | "houssay-balance"
   | "tiselius-question"
   | "tiselius-move"
-  | "tiselius-serum";
+  | "tiselius-serum"
+  | "blackett-question"
+  | "blackett-counter"
+  | "blackett-pair";
 
 export interface NobelLaureate {
   id: string;

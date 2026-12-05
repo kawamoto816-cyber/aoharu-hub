@@ -104,6 +104,7 @@ export const CANDERSON: NobelLaureate = {
     { label: "ディラック（陽電子の予言）", href: "/learn/nobel/dirac" },
     { label: "ヘス（宇宙線）", href: "/learn/nobel/hess" },
     { label: "C・T・R・ウィルソン（霧箱）", href: "/learn/nobel/ctrwilson" },
+    { label: "ブラケット（陽電子を確かめた）", href: "/learn/nobel/blackett" },
   ],
   sources: [
     {

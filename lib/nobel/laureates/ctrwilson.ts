@@ -112,6 +112,10 @@ export const CTRWILSON: NobelLaureate = {
     { label: "中学理科（放射線）", href: "/learn/chu-rika" },
     { label: "コンプトン（コンプトン効果）", href: "/learn/nobel/compton" },
     { label: "ラザフォード（原子核）", href: "/learn/nobel/rutherford" },
+    {
+      label: "ブラケット（霧箱で宇宙線や対生成を写した）",
+      href: "/learn/nobel/blackett",
+    },
   ],
   sources: [
     {
