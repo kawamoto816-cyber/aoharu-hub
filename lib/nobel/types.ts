@@ -462,7 +462,10 @@ export type NobelFigKey =
   | "tiselius-serum"
   | "blackett-question"
   | "blackett-counter"
-  | "blackett-pair";
+  | "blackett-pair"
+  | "pmuller-question"
+  | "pmuller-search"
+  | "pmuller-effect";
 
 export interface NobelLaureate {
   id: string;

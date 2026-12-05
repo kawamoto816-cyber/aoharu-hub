@@ -24397,6 +24397,157 @@ function BlackettPair() {
   );
 }
 
+function PmullerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>虫が病気を広める</title>
+      <rect
+        x="20"
+        y="40"
+        width="110"
+        height="34"
+        rx="6"
+        fill="#F3F4F6"
+        stroke={GRAY}
+      />
+      <text x="75" y="62" textAnchor="middle" fontSize="12" {...T}>
+        蚊
+      </text>
+      <rect
+        x="20"
+        y="95"
+        width="110"
+        height="34"
+        rx="6"
+        fill="#F3F4F6"
+        stroke={GRAY}
+      />
+      <text x="75" y="117" textAnchor="middle" fontSize="12" {...T}>
+        シラミ
+      </text>
+      <line x1="135" y1="57" x2="215" y2="57" stroke={RED} strokeWidth="2" />
+      <line x1="135" y1="112" x2="215" y2="112" stroke={RED} strokeWidth="2" />
+      <text
+        x="275"
+        y="62"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        マラリア
+      </text>
+      <text
+        x="275"
+        y="117"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        発疹チフス
+      </text>
+      <text x="180" y="22" textAnchor="middle" fontSize="11" {...T}>
+        虫がうつす病気
+      </text>
+    </svg>
+  );
+}
+
+function PmullerSearch() {
+  const ys = [0, 1, 2, 3];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>4年間ためして DDT にたどりついた</title>
+      {ys.map((i) => (
+        <g key={i}>
+          <rect
+            x={30 + i * 55}
+            y="60"
+            width="36"
+            height="50"
+            rx="5"
+            fill={i === 3 ? YEL : "#F3F4F6"}
+            stroke={GRAY}
+          />
+        </g>
+      ))}
+      <line x1="250" y1="85" x2="280" y2="85" stroke={BLUE} strokeWidth="2" />
+      <text
+        x="315"
+        y="90"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        DDT
+      </text>
+      <text x="180" y="35" textAnchor="middle" fontSize="11" {...T}>
+        虫にふれるだけできく薬をさがす
+      </text>
+      <text x="125" y="135" textAnchor="middle" fontSize="11" {...T}>
+        4年間の研究（1935年〜）
+      </text>
+    </svg>
+  );
+}
+
+function PmullerEffect() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>虫によくきいたが、のちに食物連鎖で濃くなる問題もわかった</title>
+      <text
+        x="90"
+        y="30"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        よくきいた
+      </text>
+      <text x="90" y="60" textAnchor="middle" fontSize="11" {...T}>
+        ハエ・シラミ・蚊
+      </text>
+      <text x="90" y="85" textAnchor="middle" fontSize="11" {...T}>
+        マラリアをおさえる
+      </text>
+      <line
+        x1="180"
+        y1="20"
+        x2="180"
+        y2="140"
+        stroke={GRAY}
+        strokeDasharray="4 3"
+      />
+      <text
+        x="270"
+        y="30"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        のちの問題
+      </text>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={225 + i * 45}
+          cy="85"
+          r={6 + i * 5}
+          fill={RED}
+          opacity={0.3 + i * 0.25}
+        />
+      ))}
+      <text x="270" y="135" textAnchor="middle" fontSize="11" {...T}>
+        食物連鎖で濃くなる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -24826,6 +24977,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "blackett-question": BlackettQuestion,
   "blackett-counter": BlackettCounter,
   "blackett-pair": BlackettPair,
+  "pmuller-question": PmullerQuestion,
+  "pmuller-search": PmullerSearch,
+  "pmuller-effect": PmullerEffect,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

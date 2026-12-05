@@ -113,6 +113,7 @@ export const ROSS: NobelLaureate = {
       href: "/learn/nobel/laveran",
     },
     { label: "ニコル（シラミと発疹チフス）", href: "/learn/nobel/nicolle" },
+    { label: "パウル・ミュラー（DDT と蚊）", href: "/learn/nobel/pmuller" },
   ],
   sources: [
     {
