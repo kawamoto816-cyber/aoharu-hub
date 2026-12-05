@@ -348,7 +348,10 @@ export type NobelFigKey =
   | "whipple-liver"
   | "chadwick-question"
   | "chadwick-idea"
-  | "chadwick-neutron";
+  | "chadwick-neutron"
+  | "joliotcurie-question"
+  | "joliotcurie-alpha"
+  | "joliotcurie-phosphorus";
 
 export interface NobelLaureate {
   id: string;

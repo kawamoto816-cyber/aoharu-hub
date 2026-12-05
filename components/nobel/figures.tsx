@@ -19127,6 +19127,191 @@ function ChadwickNeutron() {
   );
 }
 
+function JoliotcurieQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>放射性元素を、人の手で作れるか</title>
+      <rect
+        x="30"
+        y="45"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="75"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        自然の放射性元素
+      </text>
+      <rect
+        x="210"
+        y="45"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+      />
+      <text
+        x="270"
+        y="75"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        人が作る？
+      </text>
+      <text x="180" y="76" textAnchor="middle" fontSize="16" {...T}>
+        →
+      </text>
+      <text
+        x="180"
+        y="135"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        人の手で作ることはできるか
+      </text>
+    </svg>
+  );
+}
+
+function JoliotcurieAlpha() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>アルミニウムのうすい板にアルファ粒子をあてる</title>
+      <circle cx="50" cy="70" r="10" fill={RED} />
+      <text x="50" y="105" textAnchor="middle" fontSize="10" {...T}>
+        アルファ粒子
+      </text>
+      <line x1="65" y1="70" x2="150" y2="70" stroke={RED} strokeWidth="2" />
+      <rect
+        x="155"
+        y="30"
+        width="14"
+        height="80"
+        fill="#E5E7EB"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text
+        x="162"
+        y="128"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        アルミニウム
+      </text>
+      <path
+        d="M180 70 q20 -20 40 -10 t40 -5 t40 5"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <text x="260" y="105" textAnchor="middle" fontSize="10" {...T}>
+        新しい放射線のあと
+      </text>
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1934年 霧箱の中に見えた
+      </text>
+    </svg>
+  );
+}
+
+function JoliotcuriePhosphorus() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>アルミニウムが、放射線を出すリンに変わった</title>
+      <rect
+        x="40"
+        y="45"
+        width="110"
+        height="50"
+        rx="10"
+        fill="#E5E7EB"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text
+        x="95"
+        y="75"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        アルミニウム
+      </text>
+      <text x="180" y="76" textAnchor="middle" fontSize="16" {...T}>
+        →
+      </text>
+      <rect
+        x="210"
+        y="45"
+        width="110"
+        height="50"
+        rx="10"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="265"
+        y="68"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        放射線を出す
+      </text>
+      <text
+        x="265"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        リン
+      </text>
+      <text
+        x="180"
+        y="135"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        はじめて人工的に作られた放射性元素
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -19442,6 +19627,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "chadwick-question": ChadwickQuestion,
   "chadwick-idea": ChadwickIdea,
   "chadwick-neutron": ChadwickNeutron,
+  "joliotcurie-question": JoliotcurieQuestion,
+  "joliotcurie-alpha": JoliotcurieAlpha,
+  "joliotcurie-phosphorus": JoliotcuriePhosphorus,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

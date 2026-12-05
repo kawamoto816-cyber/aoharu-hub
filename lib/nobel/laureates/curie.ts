@@ -156,6 +156,10 @@ export const CURIE: NobelLaureate = {
       href: "/learn/nobel/rutherford",
     },
     { label: "ベクレル（放射能の発見）", href: "/learn/nobel/becquerel" },
+    {
+      label: "イレーヌ・ジョリオ＝キュリー（娘）",
+      href: "/learn/nobel/joliotcurie",
+    },
   ],
   sources: [
     {

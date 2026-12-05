@@ -103,6 +103,10 @@ export const CHADWICK: NobelLaureate = {
     { label: "中学理科（原子のつくり）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子核）", href: "/learn/ko-rika" },
     { label: "ラザフォード（原子核）", href: "/learn/nobel/rutherford" },
+    {
+      label: "イレーヌ・ジョリオ＝キュリー（人工放射能）",
+      href: "/learn/nobel/joliotcurie",
+    },
   ],
   sources: [
     {
