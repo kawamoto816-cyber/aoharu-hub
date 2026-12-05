@@ -105,6 +105,10 @@ export const HOPKINS: NobelLaureate = {
     { label: "エイクマン（脚気とビタミン）", href: "/learn/nobel/eijkman" },
     { label: "ヒル（筋肉の熱）", href: "/learn/nobel/hill" },
     { label: "ハーデン（発酵と補酵素）", href: "/learn/nobel/harden" },
+    {
+      label: "セント＝ジェルジ（ビタミンC）",
+      href: "/learn/nobel/szentgyorgyi",
+    },
   ],
   sources: [
     {

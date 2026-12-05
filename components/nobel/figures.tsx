@@ -20243,6 +20243,177 @@ function DavissonPattern() {
   );
 }
 
+function SzentgyorgyiQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体の中で食べ物を少しずつ「燃やして」エネルギーをとり出す</title>
+      <rect
+        x="30"
+        y="50"
+        width="90"
+        height="40"
+        rx="10"
+        fill="#FFF5E6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text
+        x="75"
+        y="75"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        食べ物
+      </text>
+      {[0, 1, 2].map((i) => (
+        <text
+          key={i}
+          x={150 + i * 35}
+          y="76"
+          textAnchor="middle"
+          fontSize="14"
+          fill={RED}
+        >
+          →
+        </text>
+      ))}
+      <rect
+        x="250"
+        y="50"
+        width="90"
+        height="40"
+        rx="10"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="295"
+        y="75"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        エネルギー
+      </text>
+      <text x="185" y="125" textAnchor="middle" fontSize="11" {...T}>
+        少しずつ酸化する。そのしくみは？
+      </text>
+    </svg>
+  );
+}
+
+function SzentgyorgyiCatalyst() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>自分は変わらずに反応を助ける「触媒」</title>
+      {[0, 1, 2, 3].map((i) => (
+        <circle
+          key={i}
+          cx={50 + i * 85}
+          cy="60"
+          r="16"
+          fill="#DCE6FB"
+          stroke={BLUE}
+          strokeWidth="1.5"
+        />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <text
+          key={i}
+          x={92 + i * 85}
+          y="65"
+          textAnchor="middle"
+          fontSize="14"
+          {...T}
+        >
+          →
+        </text>
+      ))}
+      <circle
+        cx="180"
+        cy="110"
+        r="14"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="114"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        {...T}
+      >
+        触媒
+      </text>
+      <text
+        x="180"
+        y="148"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        反応の順番を助ける（フマル酸など）
+      </text>
+    </svg>
+  );
+}
+
+function SzentgyorgyiPaprika() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ビタミンCをとり出し、パプリカに多いことを見つけた</title>
+      <ellipse cx="110" cy="75" rx="34" ry="40" fill="#E4572E" />
+      <rect x="104" y="28" width="12" height="12" rx="3" fill={GREEN} />
+      <text
+        x="110"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        パプリカ
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="16" {...T}>
+        →
+      </text>
+      <rect
+        x="215"
+        y="50"
+        width="110"
+        height="50"
+        rx="12"
+        fill="#FFF5E6"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="270"
+        y="73"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        ビタミンC
+      </text>
+      <text x="270" y="90" textAnchor="middle" fontSize="9" {...T}>
+        （アスコルビン酸）
+      </text>
+      <text x="270" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        壊血病をふせぐ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -20579,6 +20750,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "davisson-question": DavissonQuestion,
   "davisson-beam": DavissonBeam,
   "davisson-pattern": DavissonPattern,
+  "szentgyorgyi-question": SzentgyorgyiQuestion,
+  "szentgyorgyi-catalyst": SzentgyorgyiCatalyst,
+  "szentgyorgyi-paprika": SzentgyorgyiPaprika,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
