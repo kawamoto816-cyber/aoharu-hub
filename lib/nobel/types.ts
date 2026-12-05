@@ -219,7 +219,10 @@ export type NobelFigKey =
   | "richet-allergy"
   | "werner-puzzle"
   | "werner-octahedron"
-  | "werner-mirror";
+  | "werner-mirror"
+  | "laue-unknown"
+  | "laue-grating"
+  | "laue-pattern";
 
 export interface NobelLaureate {
   id: string;

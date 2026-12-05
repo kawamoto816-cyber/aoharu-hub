@@ -12641,6 +12641,193 @@ function WernerMirror() {
   );
 }
 
+function LaueUnknown() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        X線の正体と、結晶の中の原子のならび方は、まだ確かめられていなかった
+      </title>
+      <rect
+        x="20"
+        y="40"
+        width="140"
+        height="60"
+        rx="10"
+        fill="#F1F2F7"
+        stroke={GRAY}
+        strokeWidth="1.3"
+      />
+      <text
+        x="90"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        X線の正体
+      </text>
+      <text x="90" y="86" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+      <rect
+        x="200"
+        y="40"
+        width="140"
+        height="60"
+        rx="10"
+        fill="#F1F2F7"
+        stroke={GRAY}
+        strokeWidth="1.3"
+      />
+      <text
+        x="270"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        結晶の原子のならび
+      </text>
+      <text x="270" y="86" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10.5" {...T}>
+        どちらも、直接は確かめられていなかった
+      </text>
+    </svg>
+  );
+}
+
+function LaueGrating() {
+  const dots: [number, number][] = [];
+  for (let r = 0; r < 5; r++)
+    for (let c = 0; c < 4; c++) dots.push([170 + c * 18, 40 + r * 18]);
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        結晶の原子のならびを格子と考え、X線を当てれば回折するはずだと思いついた（1912年）
+      </title>
+      <rect
+        x="20"
+        y="88"
+        width="60"
+        height="24"
+        rx="5"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.2"
+      />
+      <text
+        x="50"
+        y="104"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        X線
+      </text>
+      <path
+        d="M80 100 q10 -8 20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="1.8"
+      />
+      {dots.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="4" fill={INK} />
+      ))}
+      <text x="197" y="150" textAnchor="middle" fontSize="10" {...T}>
+        結晶の原子（格子）
+      </text>
+      {[-30, -15, 0, 15, 30].map((d) => (
+        <line
+          key={d}
+          x1="240"
+          y1="100"
+          x2="330"
+          y2={100 + d * 1.6}
+          stroke={RED}
+          strokeWidth="1.2"
+          strokeDasharray="4 3"
+        />
+      ))}
+      <text x="300" y="168" textAnchor="middle" fontSize="10" fill={RED}>
+        回折するはず
+      </text>
+    </svg>
+  );
+}
+
+function LauePattern() {
+  const spots: [number, number][] = [
+    [0, 0],
+    [0, -40],
+    [0, 40],
+    [-40, 0],
+    [40, 0],
+    [-28, -28],
+    [28, 28],
+    [-28, 28],
+    [28, -28],
+    [0, -70],
+    [0, 70],
+    [-70, 0],
+    [70, 0],
+  ];
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>
+        X線は波（電磁波）で、結晶の原子は規則正しくならんでいるとわかった
+      </title>
+      <circle cx="110" cy="95" r="80" fill="#1A1C2E" />
+      {spots.map(([x, y], i) => (
+        <circle
+          key={i}
+          cx={110 + x}
+          cy={95 + y}
+          r={i === 0 ? 7 : 4}
+          fill="#fff"
+        />
+      ))}
+      <text x="110" y="192" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        回折の模様（イメージ）
+      </text>
+      <text
+        x="270"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        X線は波（電磁波）
+      </text>
+      <text
+        x="270"
+        y="100"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ＋
+      </text>
+      <text
+        x="270"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        原子は規則正しくならぶ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -12827,6 +13014,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "werner-puzzle": WernerPuzzle,
   "werner-octahedron": WernerOctahedron,
   "werner-mirror": WernerMirror,
+  "laue-unknown": LaueUnknown,
+  "laue-grating": LaueGrating,
+  "laue-pattern": LauePattern,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
