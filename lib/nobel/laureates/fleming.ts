@@ -160,6 +160,7 @@ export const FLEMING: NobelLaureate = {
       label: "バンティングとマクラウド（インスリンの発見）",
       href: "/learn/nobel/insulin",
     },
+    { label: "ドーマク（サルファ剤）", href: "/learn/nobel/domagk" },
   ],
   sources: [
     {

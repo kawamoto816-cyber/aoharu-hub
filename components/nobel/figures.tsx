@@ -21453,6 +21453,150 @@ function HeymansReflex() {
   );
 }
 
+function DomagkQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体の中の細菌をおさえる薬は作れる？</title>
+      {[
+        [60, 50],
+        [90, 80],
+        [120, 55],
+        [75, 105],
+        [110, 100],
+      ].map(([x, y], i) => (
+        <ellipse
+          key={i}
+          cx={x}
+          cy={y}
+          rx="10"
+          ry="6"
+          fill="#BBF7D0"
+          stroke="#16A34A"
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="90" y="140" textAnchor="middle" fontSize="11" {...T}>
+        病気を起こす細菌
+      </text>
+      <text
+        x="260"
+        y="75"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        おさえる薬は？
+      </text>
+    </svg>
+  );
+}
+
+function DomagkDye() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>赤い染料プロントジルが細菌をおさえた</title>
+      <rect
+        x="40"
+        y="35"
+        width="40"
+        height="70"
+        rx="6"
+        fill="#FECACA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <rect x="40" y="65" width="40" height="40" rx="0" fill="#EF4444" />
+      <text x="60" y="130" textAnchor="middle" fontSize="11" {...T}>
+        赤い染料
+      </text>
+      <text x="60" y="146" textAnchor="middle" fontSize="11" {...T}>
+        プロントジル
+      </text>
+      <line x1="95" y1="70" x2="170" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="170,64 182,70 170,76" fill={GRAY} />
+      {[
+        [220, 55],
+        [250, 80],
+        [280, 60],
+        [240, 105],
+      ].map(([x, y], i) => (
+        <g key={i}>
+          <ellipse
+            cx={x}
+            cy={y}
+            rx="10"
+            ry="6"
+            fill="#E5E7EB"
+            stroke={GRAY}
+            strokeWidth="1.5"
+          />
+          <line
+            x1={x - 10}
+            y1={y - 8}
+            x2={x + 10}
+            y2={y + 8}
+            stroke={RED}
+            strokeWidth="2"
+          />
+        </g>
+      ))}
+      <text x="250" y="140" textAnchor="middle" fontSize="11" {...T}>
+        細菌をおさえる（1932年）
+      </text>
+    </svg>
+  );
+}
+
+function DomagkSulfa() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>プロントジルからサルファ剤のなかまへ</title>
+      <rect
+        x="130"
+        y="20"
+        width="100"
+        height="36"
+        rx="8"
+        fill="#FECACA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="43" textAnchor="middle" fontSize="11" {...T}>
+        プロントジル
+      </text>
+      {[60, 180, 300].map((x) => (
+        <g key={x}>
+          <line
+            x1="180"
+            y1="56"
+            x2={x}
+            y2="95"
+            stroke={GRAY}
+            strokeWidth="1.5"
+          />
+          <rect
+            x={x - 40}
+            y="95"
+            width="80"
+            height="32"
+            rx="8"
+            fill="#DCE6FB"
+            stroke={BLUE}
+            strokeWidth="1.5"
+          />
+          <text x={x} y="116" textAnchor="middle" fontSize="11" {...T}>
+            サルファ剤
+          </text>
+        </g>
+      ))}
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        多くのサルファ剤の土台になった
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -21816,6 +21960,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "heymans-question": HeymansQuestion,
   "heymans-sensor": HeymansSensor,
   "heymans-reflex": HeymansReflex,
+  "domagk-question": DomagkQuestion,
+  "domagk-dye": DomagkDye,
+  "domagk-sulfa": DomagkSulfa,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

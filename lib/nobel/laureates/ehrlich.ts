@@ -114,6 +114,7 @@ export const EHRLICH: NobelLaureate = {
     { label: "フレミング（ペニシリンの発見）", href: "/learn/nobel/fleming" },
     { label: "ボルデ（抗体と補体）", href: "/learn/nobel/bordet" },
     { label: "カラー（フランクフルトで）", href: "/learn/nobel/karrer" },
+    { label: "ドーマク（サルファ剤）", href: "/learn/nobel/domagk" },
   ],
   sources: [
     {

@@ -396,7 +396,10 @@ export type NobelFigKey =
   | "butenandt-hormones"
   | "heymans-question"
   | "heymans-sensor"
-  | "heymans-reflex";
+  | "heymans-reflex"
+  | "domagk-question"
+  | "domagk-dye"
+  | "domagk-sulfa";
 
 export interface NobelLaureate {
   id: string;
