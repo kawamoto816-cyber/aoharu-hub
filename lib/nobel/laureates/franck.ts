@@ -108,6 +108,10 @@ export const FRANCK: NobelLaureate = {
   related: [
     { label: "高校理科（物理・原子）", href: "/learn/ko-rika" },
     { label: "ボーア（原子のモデル）", href: "/learn/nobel/bohr" },
+    {
+      label: "グスタフ・ヘルツ（いっしょに実験した）",
+      href: "/learn/nobel/ghertz",
+    },
   ],
   sources: [
     {
