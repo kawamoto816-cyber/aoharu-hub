@@ -130,6 +130,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "各編の冒頭、京都を見わたす場面",
     level: "multi",
     sources: [1, 5],
+    spot: "shogunzuka",
   },
   {
     name: "青蓮院門跡",
