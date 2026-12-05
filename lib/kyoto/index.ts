@@ -94,6 +94,7 @@ import { HIRAOKA } from "./spots/hiraoka";
 import { RYUHONJI } from "./spots/ryuhonji";
 import { EBISU } from "./spots/ebisu";
 import { KODO } from "./spots/kodo";
+import { INABADO } from "./spots/inabado";
 import { GENKOAN } from "./spots/genkoan";
 import { GINKAKUJI } from "./spots/ginkakuji";
 import { GIOJI } from "./spots/gioji";
@@ -339,6 +340,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   RYUHONJI,
   EBISU,
   KODO,
+  INABADO,
 ];
 
 export function kyotoSpotHref(id: string): string {
