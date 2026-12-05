@@ -276,7 +276,10 @@ export type NobelFigKey =
   | "franck-drop"
   | "perrin-question"
   | "perrin-brown"
-  | "perrin-sediment";
+  | "perrin-sediment"
+  | "svedberg-question"
+  | "svedberg-spin"
+  | "svedberg-sediment";
 
 export interface NobelLaureate {
   id: string;

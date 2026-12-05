@@ -104,6 +104,7 @@ export const PERRIN: NobelLaureate = {
       href: "/learn/nobel/einstein",
     },
     { label: "ジグモンディ（コロイドのつぶ）", href: "/learn/nobel/zsigmondy" },
+    { label: "スヴェドベリ（超遠心機）", href: "/learn/nobel/svedberg" },
   ],
   sources: [
     {

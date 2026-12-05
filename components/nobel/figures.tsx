@@ -15753,6 +15753,166 @@ function PerrinSediment() {
   );
 }
 
+function SvedbergQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>大きな分子の重さや大きさは、どうはかるのか</title>
+      <circle
+        cx="90"
+        cy="80"
+        r="40"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="77"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        たんぱく質など
+      </text>
+      <text x="90" y="93" textAnchor="middle" fontSize="10" {...T}>
+        大きな分子
+      </text>
+      <text x="180" y="85" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="220"
+        y="50"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="280" y="75" textAnchor="middle" fontSize="10" {...T}>
+        重さ・大きさは
+      </text>
+      <text x="280" y="96" textAnchor="middle" fontSize="14" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function SvedbergSpin() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>超遠心機でものすごい速さで回すと、重い分子ほど外がわへ</title>
+      <circle
+        cx="120"
+        cy="85"
+        r="60"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+      />
+      <circle cx="120" cy="85" r="6" fill={INK} />
+      <line x1="120" y1="85" x2="175" y2="65" stroke={INK} strokeWidth="3" />
+      <rect
+        x="168"
+        y="55"
+        width="26"
+        height="16"
+        rx="3"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+        transform="rotate(-20 181 63)"
+      />
+      <path
+        d="M60 40 A70 70 0 0 1 180 30"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <polygon points="180,30 170,26 172,37" fill={RED} />
+      <text x="120" y="160" textAnchor="middle" fontSize="10" {...T}>
+        ものすごい速さで回す
+      </text>
+      <text
+        x="280"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        重い分子ほど
+      </text>
+      <text
+        x="280"
+        y="90"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        外がわへ
+      </text>
+    </svg>
+  );
+}
+
+function SvedbergSediment() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>しずみ方から、分子の重さ・大きさ・形がわかる</title>
+      <rect
+        x="40"
+        y="30"
+        width="60"
+        height="110"
+        rx="6"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect x="42" y="100" width="56" height="38" fill="#FDEDE8" />
+      <rect x="42" y="65" width="56" height="35" fill="#EEF1FB" />
+      <text x="115" y="125" fontSize="9" {...T}>
+        重い
+      </text>
+      <text x="115" y="85" fontSize="9" {...T}>
+        軽い
+      </text>
+      <text x="170" y="85" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="200"
+        y="45"
+        width="140"
+        height="70"
+        rx="10"
+        fill="#FFF6DB"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="72"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        分子の重さ・大きさ・形
+      </text>
+      <text x="270" y="94" textAnchor="middle" fontSize="9" {...T}>
+        まじりものもわかる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -15996,6 +16156,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "perrin-question": PerrinQuestion,
   "perrin-brown": PerrinBrown,
   "perrin-sediment": PerrinSediment,
+  "svedberg-question": SvedbergQuestion,
+  "svedberg-spin": SvedbergSpin,
+  "svedberg-sediment": SvedbergSediment,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
