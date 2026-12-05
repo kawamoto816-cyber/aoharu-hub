@@ -19312,6 +19312,169 @@ function JoliotcuriePhosphorus() {
   );
 }
 
+function SpemannQuestion() {
+  const steps = [1, 2, 4, 8];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1つの細胞が分裂して胚になる。体の部分の場所はどう決まる？</title>
+      {steps.map((n, i) => (
+        <g key={n}>
+          <circle
+            cx={45 + i * 75}
+            cy="65"
+            r="26"
+            fill="#FFF5E6"
+            stroke={GRAY}
+            strokeWidth="1.5"
+          />
+          {Array.from({ length: n }).map((_, j) => (
+            <circle
+              key={j}
+              cx={45 + i * 75 + (n === 1 ? 0 : ((j % 4) - 1.5) * 11)}
+              cy={65 + (n === 1 ? 0 : n <= 4 ? 0 : j < 4 ? -8 : 8)}
+              r={n === 1 ? 12 : 5}
+              fill={GREEN}
+            />
+          ))}
+        </g>
+      ))}
+      <text x="180" y="118" textAnchor="middle" fontSize="11" {...T}>
+        1つの細胞 → 分裂 → 胚
+      </text>
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        脳や口や骨は、どこにできる？
+      </text>
+    </svg>
+  );
+}
+
+function SpemannTools() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細いガラス管や髪の毛の輪で、胚の部分を動かして調べた</title>
+      <circle
+        cx="180"
+        cy="75"
+        r="40"
+        fill="#FFF5E6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        胚
+      </text>
+      <line x1="40" y1="40" x2="140" y2="65" stroke={BLUE} strokeWidth="3" />
+      <text x="60" y="30" fontSize="10" {...T}>
+        細いガラス管
+      </text>
+      <path
+        d="M320 40 Q260 50 232 70"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="228"
+        cy="72"
+        r="6"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="300" y="30" textAnchor="middle" fontSize="10" {...T}>
+        髪の毛の輪
+      </text>
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1920年ごろ 胚の部分を動かして調べた
+      </text>
+    </svg>
+  );
+}
+
+function SpemannOrganizer() {
+  const around = [0, 1, 2, 3, 4, 5];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>まわりの細胞をまとめる場所「形成体」</title>
+      {around.map((i) => {
+        const a = (i / 6) * Math.PI * 2;
+        const x = 180 + Math.cos(a) * 55;
+        const y = 70 + Math.sin(a) * 40;
+        return (
+          <g key={i}>
+            <line
+              x1="180"
+              y1="70"
+              x2={x}
+              y2={y}
+              stroke={RED}
+              strokeWidth="1.5"
+              strokeDasharray="3 3"
+            />
+            <circle
+              cx={x}
+              cy={y}
+              r="10"
+              fill="#E9F5EC"
+              stroke={GREEN}
+              strokeWidth="1.5"
+            />
+          </g>
+        );
+      })}
+      <circle
+        cx="180"
+        cy="70"
+        r="18"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="74"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        {...T}
+      >
+        形成体
+      </text>
+      <text
+        x="180"
+        y="148"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1924年 まわりをまとめる場所を発見
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -19630,6 +19793,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "joliotcurie-question": JoliotcurieQuestion,
   "joliotcurie-alpha": JoliotcurieAlpha,
   "joliotcurie-phosphorus": JoliotcuriePhosphorus,
+  "spemann-question": SpemannQuestion,
+  "spemann-tools": SpemannTools,
+  "spemann-organizer": SpemannOrganizer,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

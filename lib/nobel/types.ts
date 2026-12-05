@@ -351,7 +351,10 @@ export type NobelFigKey =
   | "chadwick-neutron"
   | "joliotcurie-question"
   | "joliotcurie-alpha"
-  | "joliotcurie-phosphorus";
+  | "joliotcurie-phosphorus"
+  | "spemann-question"
+  | "spemann-tools"
+  | "spemann-organizer";
 
 export interface NobelLaureate {
   id: string;
