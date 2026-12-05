@@ -444,7 +444,10 @@ export type NobelFigKey =
   | "stanley-crystal"
   | "muller-question"
   | "muller-xray"
-  | "muller-dose";
+  | "muller-dose"
+  | "appleton-question"
+  | "appleton-reflect"
+  | "appleton-layers";
 
 export interface NobelLaureate {
   id: string;

@@ -23579,6 +23579,106 @@ function MullerDose() {
   );
 }
 
+function AppletonQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電波が、地球の丸みにそって遠くまで届く？</title>
+      <path
+        d="M20 150 Q180 90 340 150"
+        fill="#ECFDF5"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <rect x="40" y="110" width="8" height="25" fill={GRAY} />
+      <rect x="312" y="110" width="8" height="25" fill={GRAY} />
+      <path
+        d="M44 110 Q180 20 316 110"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="6 4"
+      />
+      <text
+        x="180"
+        y="40"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        なぜ届く？
+      </text>
+      <text x="44" y="100" textAnchor="middle" fontSize="10" {...T}>
+        送る
+      </text>
+      <text x="316" y="100" textAnchor="middle" fontSize="10" {...T}>
+        受ける
+      </text>
+    </svg>
+  );
+}
+
+function AppletonReflect() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>空の高いところの層で、電波がはね返る</title>
+      <rect x="20" y="25" width="320" height="22" fill="#FEF3C7" />
+      <text x="180" y="41" textAnchor="middle" fontSize="11" {...T}>
+        電子がはなれた層（電離層）
+      </text>
+      <line x1="20" y1="140" x2="340" y2="140" stroke={GREEN} strokeWidth="3" />
+      <polyline
+        points="60,140 180,47 300,140"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <line
+        x1="60"
+        y1="140"
+        x2="300"
+        y2="140"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <text x="180" y="132" textAnchor="middle" fontSize="10" fill={RED}>
+        地面ぞいの電波
+      </text>
+      <text x="180" y="100" textAnchor="middle" fontSize="10" fill={BLUE}>
+        空ではね返る電波
+      </text>
+    </svg>
+  );
+}
+
+function AppletonLayers() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2つの層の高さ（60マイルと150マイル）</title>
+      <line x1="60" y1="145" x2="300" y2="145" stroke={GREEN} strokeWidth="3" />
+      <text x="320" y="149" fontSize="10" {...T}>
+        地上
+      </text>
+      <rect x="60" y="95" width="240" height="12" fill="#FEF3C7" />
+      <text x="180" y="91" textAnchor="middle" fontSize="11" {...T}>
+        電離層 約97km（1924年）
+      </text>
+      <rect x="60" y="30" width="240" height="12" fill="#DBEAFE" />
+      <text
+        x="180"
+        y="26"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        アップルトン層 約241km
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -23990,6 +24090,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "muller-question": MullerQuestion,
   "muller-xray": MullerXray,
   "muller-dose": MullerDose,
+  "appleton-question": AppletonQuestion,
+  "appleton-reflect": AppletonReflect,
+  "appleton-layers": AppletonLayers,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

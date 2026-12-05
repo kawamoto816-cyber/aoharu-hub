@@ -113,6 +113,10 @@ export const MARCONI: NobelLaureate = {
     { label: "中学理科（電流と磁界）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・電磁波）", href: "/learn/ko-rika" },
     { label: "J.J.トムソン（電子の発見）", href: "/learn/nobel/jjthomson" },
+    {
+      label: "アップルトン（電波をはね返す電離層）",
+      href: "/learn/nobel/appleton",
+    },
   ],
   sources: [
     {
