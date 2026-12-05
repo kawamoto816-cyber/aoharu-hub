@@ -456,7 +456,10 @@ export type NobelFigKey =
   | "ccori-testtube"
   | "houssay-question"
   | "houssay-pituitary"
-  | "houssay-balance";
+  | "houssay-balance"
+  | "tiselius-question"
+  | "tiselius-move"
+  | "tiselius-serum";
 
 export interface NobelLaureate {
   id: string;

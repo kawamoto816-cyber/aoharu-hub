@@ -24141,6 +24141,129 @@ function HoussayBalance() {
   );
 }
 
+function TiseliusQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電気をかけると、電気をおびた粒が動きだす</title>
+      <rect
+        x="40"
+        y="60"
+        width="280"
+        height="50"
+        rx="6"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="25"
+        y="90"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={RED}
+      >
+        −
+      </text>
+      <text
+        x="335"
+        y="90"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        ＋
+      </text>
+      {[
+        [90, 80],
+        [110, 95],
+        [130, 78],
+        [100, 70],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="6" fill={i % 2 ? YEL : RED} />
+      ))}
+      <line x1="150" y1="85" x2="220" y2="85" stroke={GRAY} strokeWidth="2" />
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        分けられる？
+      </text>
+    </svg>
+  );
+}
+
+function TiseliusMove() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電気の強さによって、動く速さがちがう</title>
+      <line x1="40" y1="50" x2="320" y2="50" stroke={GRAY} strokeWidth="1" />
+      <line x1="40" y1="100" x2="320" y2="100" stroke={GRAY} strokeWidth="1" />
+      <circle cx="280" cy="50" r="9" fill={RED} />
+      <circle cx="160" cy="100" r="9" fill={YEL} />
+      <text x="280" y="30" textAnchor="middle" fontSize="11" {...T}>
+        速い
+      </text>
+      <text x="160" y="130" textAnchor="middle" fontSize="11" {...T}>
+        おそい
+      </text>
+      <text x="45" y="148" fontSize="11" fontWeight="900" fill={BLUE}>
+        電気泳動（1930年代）
+      </text>
+    </svg>
+  );
+}
+
+function TiseliusSerum() {
+  const names = ["A", "B", "C", "D"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>血清のタンパク質は、いくつもの種類に分かれた</title>
+      <rect
+        x="30"
+        y="60"
+        width="300"
+        height="40"
+        rx="6"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      {names.map((n, i) => (
+        <g key={n}>
+          <rect
+            x={60 + i * 70}
+            y="64"
+            width="22"
+            height="32"
+            rx="3"
+            fill={[RED, YEL, BLUE, GREEN][i]}
+            opacity="0.8"
+          />
+        </g>
+      ))}
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        血清のタンパク質はいくつもの種類
+      </text>
+      <text x="180" y="40" textAnchor="middle" fontSize="10" {...T}>
+        （色の帯は種類のちがいの目安）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -24564,6 +24687,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "houssay-question": HoussayQuestion,
   "houssay-pituitary": HoussayPituitary,
   "houssay-balance": HoussayBalance,
+  "tiselius-question": TiseliusQuestion,
+  "tiselius-move": TiseliusMove,
+  "tiselius-serum": TiseliusSerum,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
