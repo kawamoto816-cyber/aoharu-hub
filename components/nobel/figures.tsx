@@ -17563,6 +17563,117 @@ function BoschFactory() {
   );
 }
 
+function BergiusQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>かたい石炭から、液体の油をつくれるか</title>
+      <polygon
+        points="50,100 80,55 120,60 140,100"
+        fill="#3A3A3A"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="95" y="125" textAnchor="middle" fontSize="10" {...T}>
+        褐炭（石炭）
+      </text>
+      <text x="180" y="85" textAnchor="middle" fontSize="18" fill={RED}>
+        → ？
+      </text>
+      <path
+        d="M250 50 q20 30 0 55 q-20 -25 0 -55 Z"
+        fill="#F2B705"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="255" y="125" textAnchor="middle" fontSize="10" {...T}>
+        液体の油
+      </text>
+    </svg>
+  );
+}
+
+function BergiusHydrogen() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>石炭に、高い圧力で水素をくわえる</title>
+      <rect
+        x="130"
+        y="25"
+        width="100"
+        height="100"
+        rx="12"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="3"
+      />
+      <text x="180" y="70" textAnchor="middle" fontSize="10" {...T}>
+        石炭 ＋ 水素
+      </text>
+      <text x="180" y="90" textAnchor="middle" fontSize="9" fill={RED}>
+        高い圧力
+      </text>
+      <text x="70" y="78" textAnchor="middle" fontSize="11" fill={BLUE}>
+        水素 →
+      </text>
+      <text x="290" y="78" textAnchor="middle" fontSize="11" {...T}>
+        → 炭化水素
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fill={GRAY}>
+        1913年、褐炭を液体の油にかえる方法を開発
+      </text>
+    </svg>
+  );
+}
+
+function BergiusFuel() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>できた油は、おもに車の燃料に使われた</title>
+      <rect
+        x="60"
+        y="70"
+        width="150"
+        height="40"
+        rx="12"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <circle cx="95" cy="115" r="12" fill={INK} />
+      <circle cx="175" cy="115" r="12" fill={INK} />
+      <rect
+        x="90"
+        y="50"
+        width="80"
+        height="25"
+        rx="6"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M270 55 q16 25 0 45 q-16 -20 0 -45 Z"
+        fill="#F2B705"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="125" textAnchor="middle" fontSize="10" {...T}>
+        燃料
+      </text>
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        おもに車の燃料をつくるのに使われた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -17845,6 +17956,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bosch-question": BoschQuestion,
   "bosch-pressure": BoschPressure,
   "bosch-factory": BoschFactory,
+  "bergius-question": BergiusQuestion,
+  "bergius-hydrogen": BergiusHydrogen,
+  "bergius-fuel": BergiusFuel,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

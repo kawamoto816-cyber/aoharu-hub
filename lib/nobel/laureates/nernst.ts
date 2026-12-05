@@ -111,6 +111,7 @@ export const NERNST: NobelLaureate = {
       href: "/learn/nobel/ostwald",
     },
     { label: "アレニウス（電離の理論）", href: "/learn/nobel/arrhenius" },
+    { label: "ベルギウス（石炭から油）", href: "/learn/nobel/bergius" },
   ],
   sources: [
     {

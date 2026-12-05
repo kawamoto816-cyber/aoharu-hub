@@ -107,6 +107,7 @@ export const BOSCH: NobelLaureate = {
   related: [
     { label: "中学理科（化学変化）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・化学平衡）", href: "/learn/ko-rika" },
+    { label: "ベルギウス（石炭から油）", href: "/learn/nobel/bergius" },
   ],
   sources: [
     {

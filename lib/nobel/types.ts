@@ -315,7 +315,10 @@ export type NobelFigKey =
   | "hfischer-synth"
   | "bosch-question"
   | "bosch-pressure"
-  | "bosch-factory";
+  | "bosch-factory"
+  | "bergius-question"
+  | "bergius-hydrogen"
+  | "bergius-fuel";
 
 export interface NobelLaureate {
   id: string;
