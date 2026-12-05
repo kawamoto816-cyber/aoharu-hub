@@ -11792,6 +11792,201 @@ function WienPlanck() {
   );
 }
 
+function GrignardCarbon() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        かんたんな有機化合物から複雑なものをつくるには、炭素と炭素をつなぐ方法が必要
+      </title>
+      {[0, 1].map((i) => (
+        <circle
+          key={i}
+          cx={50 + i * 34}
+          cy="70"
+          r="15"
+          fill="#F1F2F7"
+          stroke={INK}
+          strokeWidth="1.5"
+        />
+      ))}
+      {[0, 1].map((i) => (
+        <text
+          key={i}
+          x={50 + i * 34}
+          y="75"
+          textAnchor="middle"
+          fontSize="12"
+          fontWeight="900"
+          {...T}
+        >
+          C
+        </text>
+      ))}
+      <text x="160" y="75" textAnchor="middle" fontSize="22" fill={RED}>
+        →
+      </text>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle
+          key={i}
+          cx={210 + i * 30}
+          cy={70 + (i % 2) * 14}
+          r="13"
+          fill="#EAF0FF"
+          stroke={BLUE}
+          strokeWidth="1.5"
+        />
+      ))}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <text
+          key={i}
+          x={210 + i * 30}
+          y={75 + (i % 2) * 14}
+          textAnchor="middle"
+          fontSize="11"
+          fontWeight="900"
+          fill={BLUE}
+        >
+          C
+        </text>
+      ))}
+      <text x="67" y="112" textAnchor="middle" fontSize="10" {...T}>
+        かんたん
+      </text>
+      <text x="270" y="122" textAnchor="middle" fontSize="10" {...T}>
+        複雑
+      </text>
+      <text x="180" y="155" textAnchor="middle" fontSize="10.5" {...T}>
+        炭素と炭素を、どうつなぐ？
+      </text>
+    </svg>
+  );
+}
+
+function GrignardReagent() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        エーテルの中で、マグネシウムとハロゲンをふくむ有機化合物を反応させる
+      </title>
+      <path
+        d="M110 30 L110 140 Q110 150 120 150 L240 150 Q250 150 250 140 L250 30"
+        fill="#EAF7EE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="48" textAnchor="middle" fontSize="10.5" fill={GREEN}>
+        エーテルの中
+      </text>
+      <rect x="130" y="100" width="40" height="30" rx="4" fill={GRAY} />
+      <text
+        x="150"
+        y="120"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill="#fff"
+      >
+        Mg
+      </text>
+      <rect
+        x="185"
+        y="70"
+        width="52"
+        height="30"
+        rx="6"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x="211"
+        y="90"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        R−X
+      </text>
+      <text x="300" y="70" textAnchor="middle" fontSize="10" {...T}>
+        X は塩素・臭素・
+      </text>
+      <text x="300" y="86" textAnchor="middle" fontSize="10" {...T}>
+        ヨウ素
+      </text>
+      <text
+        x="180"
+        y="172"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        エーテルにとけるマグネシウムの有機化合物ができる
+      </text>
+    </svg>
+  );
+}
+
+function GrignardJoin() {
+  const good = [
+    "手順がかんたん",
+    "材料が安い",
+    "たくさんとれる",
+    "使い道が広い",
+  ];
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        グリニャール試薬で炭素と炭素をつなげる。スピーチがあげた4つのよいところ
+      </title>
+      <rect
+        x="20"
+        y="20"
+        width="320"
+        height="40"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="45"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        炭素と炭素がつながる（1900年に発表）
+      </text>
+      {good.map((t, i) => (
+        <g key={t}>
+          <rect
+            x={20 + (i % 2) * 165}
+            y={76 + Math.floor(i / 2) * 44}
+            width="155"
+            height="34"
+            rx="8"
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text
+            x={97 + (i % 2) * 165}
+            y={98 + Math.floor(i / 2) * 44}
+            textAnchor="middle"
+            fontSize="11"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -11963,6 +12158,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "wien-glow": WienGlow,
   "wien-shift": WienShift,
   "wien-planck": WienPlanck,
+  "grignard-carbon": GrignardCarbon,
+  "grignard-reagent": GrignardReagent,
+  "grignard-join": GrignardJoin,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

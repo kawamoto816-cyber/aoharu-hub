@@ -111,6 +111,10 @@ export const MOISSAN: NobelLaureate = {
     { label: "中学理科（化学変化と電気分解）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・ハロゲン）", href: "/learn/ko-rika" },
     { label: "ラムゼー（新しい元素を見つけた）", href: "/learn/nobel/ramsay" },
+    {
+      label: "グリニャール（モアッサンが発表した発見）",
+      href: "/learn/nobel/grignard",
+    },
   ],
   sources: [
     {
