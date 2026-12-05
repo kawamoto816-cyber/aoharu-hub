@@ -270,7 +270,10 @@ export type NobelFigKey =
   | "siegbahn-levels"
   | "zsigmondy-colloid"
   | "zsigmondy-ultra"
-  | "zsigmondy-particles";
+  | "zsigmondy-particles"
+  | "franck-bohr"
+  | "franck-tube"
+  | "franck-drop";
 
 export interface NobelLaureate {
   id: string;

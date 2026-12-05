@@ -15490,6 +15490,131 @@ function ZsigmondyParticles() {
   );
 }
 
+function FranckBohr() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子の中の電子は、決まったエネルギーしかもてないのか</title>
+      <circle cx="90" cy="80" r="12" fill={RED} />
+      <circle
+        cx="90"
+        cy="80"
+        r="35"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="1.2"
+      />
+      <circle
+        cx="90"
+        cy="80"
+        r="58"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="1.2"
+      />
+      <circle cx="125" cy="80" r="5" fill={BLUE} />
+      <text x="90" y="155" textAnchor="middle" fontSize="9" {...T}>
+        ボーアの原子のモデル
+      </text>
+      <rect
+        x="200"
+        y="50"
+        width="140"
+        height="60"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="75" textAnchor="middle" fontSize="10" {...T}>
+        実験で
+      </text>
+      <text x="270" y="95" textAnchor="middle" fontSize="10" {...T}>
+        たしかめられる？
+      </text>
+    </svg>
+  );
+}
+
+function FranckTube() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>うすい気体の入った管で、電子を原子にぶつける</title>
+      <rect
+        x="30"
+        y="45"
+        width="300"
+        height="70"
+        rx="35"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {[90, 150, 210, 270].map((x) => (
+        <circle
+          key={x}
+          cx={x}
+          cy={x % 120 === 30 ? 65 : 95}
+          r="9"
+          fill="#FDEDE8"
+          stroke={RED}
+          strokeWidth="1.2"
+        />
+      ))}
+      <line
+        x1="50"
+        y1="80"
+        x2="300"
+        y2="80"
+        stroke={BLUE}
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+      />
+      <polygon points="300,80 292,75 292,85" fill={BLUE} />
+      <text x="70" y="140" fontSize="10" fontWeight="900" fill={BLUE}>
+        電子
+      </text>
+      <text x="250" y="140" fontSize="10" fontWeight="900" fill={RED}>
+        気体の原子
+      </text>
+    </svg>
+  );
+}
+
+function FranckDrop() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>電流はある電圧までふえ、そこで急にへった</title>
+      <line x1="40" y1="140" x2="330" y2="140" stroke={INK} strokeWidth="1.5" />
+      <line x1="40" y1="140" x2="40" y2="20" stroke={INK} strokeWidth="1.5" />
+      <text x="320" y="158" textAnchor="end" fontSize="9" {...T}>
+        電圧 →
+      </text>
+      <text x="45" y="18" fontSize="9" {...T}>
+        電流
+      </text>
+      <path
+        d="M40 135 Q110 120 140 60 L160 115 Q210 100 240 40 L260 105 Q300 90 325 30"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.2"
+      />
+      <text
+        x="150"
+        y="50"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        急にへる
+      </text>
+      <text x="185" y="165" textAnchor="middle" fontSize="9" {...T}>
+        （図はイメージ）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -15727,6 +15852,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "zsigmondy-colloid": ZsigmondyColloid,
   "zsigmondy-ultra": ZsigmondyUltra,
   "zsigmondy-particles": ZsigmondyParticles,
+  "franck-bohr": FranckBohr,
+  "franck-tube": FranckTube,
+  "franck-drop": FranckDrop,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

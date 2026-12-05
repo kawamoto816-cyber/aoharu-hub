@@ -146,6 +146,10 @@ export const BOHR: NobelLaureate = {
     { label: "湯川秀樹（原子核の中の力）", href: "/learn/nobel/yukawa" },
     { label: "福井謙一（電子の軌道と化学反応）", href: "/learn/nobel/fukui" },
     { label: "ラザフォード（原子核の考え）", href: "/learn/nobel/rutherford" },
+    {
+      label: "フランク（電子と原子の衝突の実験）",
+      href: "/learn/nobel/franck",
+    },
   ],
   sources: [
     {
