@@ -90,6 +90,7 @@ import { DANNOHORINJI } from "./spots/dannohorinji";
 import { HOKYOJI } from "./spots/hokyoji";
 import { MYORENJI } from "./spots/myorenji";
 import { DAISHOGUN } from "./spots/daishogun";
+import { HIRAOKA } from "./spots/hiraoka";
 import { GENKOAN } from "./spots/genkoan";
 import { GINKAKUJI } from "./spots/ginkakuji";
 import { GIOJI } from "./spots/gioji";
@@ -331,6 +332,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   HOKYOJI,
   MYORENJI,
   DAISHOGUN,
+  HIRAOKA,
 ];
 
 export function kyotoSpotHref(id: string): string {
