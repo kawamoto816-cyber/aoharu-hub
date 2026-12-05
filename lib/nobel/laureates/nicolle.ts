@@ -107,6 +107,7 @@ export const NICOLLE: NobelLaureate = {
     { label: "ラヴラン（マラリアの原虫）", href: "/learn/nobel/laveran" },
     { label: "ロス（蚊とマラリア）", href: "/learn/nobel/ross" },
     { label: "パウル・ミュラー（DDT とシラミ）", href: "/learn/nobel/pmuller" },
+    { label: "タイラー（黄熱のワクチン）", href: "/learn/nobel/theiler" },
   ],
   sources: [
     {

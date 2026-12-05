@@ -114,6 +114,7 @@ export const ROSS: NobelLaureate = {
     },
     { label: "ニコル（シラミと発疹チフス）", href: "/learn/nobel/nicolle" },
     { label: "パウル・ミュラー（DDT と蚊）", href: "/learn/nobel/pmuller" },
+    { label: "タイラー（黄熱のワクチン）", href: "/learn/nobel/theiler" },
   ],
   sources: [
     {

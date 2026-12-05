@@ -25317,6 +25317,133 @@ function CockcroftSplit() {
   );
 }
 
+function TheilerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>黄熱の原因は何？</title>
+      <circle
+        cx="90"
+        cy="75"
+        r="40"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="90"
+        y="80"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={INK}
+      >
+        黄熱
+      </text>
+      <text
+        x="230"
+        y="60"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        原因は何？
+      </text>
+      <text x="230" y="90" textAnchor="middle" fontSize="11" {...T}>
+        どう防ぐ？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" {...T}>
+        熱帯で多くの命をうばってきた
+      </text>
+    </svg>
+  );
+}
+
+function TheilerVirus() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原因は細菌ではなく、とても小さなウイルス</title>
+      <rect
+        x="30"
+        y="50"
+        width="120"
+        height="50"
+        rx="8"
+        fill="#F3F4F6"
+        stroke={GRAY}
+      />
+      <text x="90" y="80" textAnchor="middle" fontSize="12" {...T}>
+        細菌？
+      </text>
+      <line x1="40" y1="55" x2="140" y2="95" stroke={RED} strokeWidth="2" />
+      <rect
+        x="200"
+        y="50"
+        width="130"
+        height="50"
+        rx="8"
+        fill="#EFF6FF"
+        stroke={BLUE}
+      />
+      <text
+        x="265"
+        y="80"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        ウイルス
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        1927年までにわかった
+      </text>
+    </svg>
+  );
+}
+
+function TheilerVaccine() {
+  const steps = ["ウイルス", "弱いウイルス", "17D（もっと弱い）"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ウイルスを弱くして、ワクチン17Dに</title>
+      {steps.map((s, i) => (
+        <g key={s}>
+          <rect
+            x={15 + i * 115}
+            y="55"
+            width="100"
+            height="40"
+            rx="8"
+            fill={i === 2 ? "#ECFDF5" : "#F3F4F6"}
+            stroke={i === 2 ? GREEN : GRAY}
+          />
+          <text
+            x={65 + i * 115}
+            y="80"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight={i === 2 ? 900 : 400}
+            fill={INK}
+          >
+            {s}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="135"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        1937年、人のワクチンへ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -25767,6 +25894,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "cockcroft-question": CockcroftQuestion,
   "cockcroft-accel": CockcroftAccel,
   "cockcroft-split": CockcroftSplit,
+  "theiler-question": TheilerQuestion,
+  "theiler-virus": TheilerVirus,
+  "theiler-vaccine": TheilerVaccine,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
