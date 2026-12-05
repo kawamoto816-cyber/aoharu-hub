@@ -354,7 +354,10 @@ export type NobelFigKey =
   | "joliotcurie-phosphorus"
   | "spemann-question"
   | "spemann-tools"
-  | "spemann-organizer";
+  | "spemann-organizer"
+  | "debye-question"
+  | "debye-dipole"
+  | "debye-diffraction";
 
 export interface NobelLaureate {
   id: string;

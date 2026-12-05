@@ -19475,6 +19475,160 @@ function SpemannOrganizer() {
   );
 }
 
+function DebyeQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>目に見えない分子の形を、どう調べる？</title>
+      <circle
+        cx="150"
+        cy="70"
+        r="20"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="195"
+        cy="55"
+        r="13"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="195"
+        cy="90"
+        r="13"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <line x1="168" y1="62" x2="183" y2="57" stroke={GRAY} strokeWidth="2" />
+      <line x1="168" y1="78" x2="183" y2="86" stroke={GRAY} strokeWidth="2" />
+      <text
+        x="260"
+        y="78"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        分子の形は、どうなっている？
+      </text>
+    </svg>
+  );
+}
+
+function DebyeDipole() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子の中の電気のかたより（双極子モーメント）</title>
+      <ellipse
+        cx="180"
+        cy="70"
+        rx="90"
+        ry="34"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text
+        x="125"
+        y="78"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={RED}
+      >
+        ＋
+      </text>
+      <text
+        x="235"
+        y="78"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        −
+      </text>
+      <line x1="145" y1="70" x2="210" y2="70" stroke={GRAY} strokeWidth="1.5" />
+      <path d="M210 70 l-8 -5 v10 z" fill={GRAY} />
+      <text
+        x="180"
+        y="135"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        電気のかたより＝双極子モーメント（1912年）
+      </text>
+    </svg>
+  );
+}
+
+function DebyeDiffraction() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>X線や電子線を気体の分子にあて、広がり方から形を調べる</title>
+      <line x1="20" y1="70" x2="130" y2="70" stroke={RED} strokeWidth="2.5" />
+      <text x="70" y="58" textAnchor="middle" fontSize="10" {...T}>
+        X線・電子線
+      </text>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={145 + i * 12}
+          cy={62 + (i % 2) * 14}
+          r="6"
+          fill="#DCE6FB"
+          stroke={BLUE}
+          strokeWidth="1.5"
+        />
+      ))}
+      {[-30, -15, 0, 15, 30].map((d) => (
+        <line
+          key={d}
+          x1="180"
+          y1="70"
+          x2="300"
+          y2={70 + d * 1.6}
+          stroke={GRAY}
+          strokeWidth="1.2"
+          strokeDasharray="4 3"
+        />
+      ))}
+      <text x="160" y="105" textAnchor="middle" fontSize="10" {...T}>
+        気体の分子
+      </text>
+      <text x="310" y="20" textAnchor="end" fontSize="10" {...T}>
+        広がり方（回折）
+      </text>
+      <text
+        x="180"
+        y="148"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        広がり方から、分子の形がわかる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -19796,6 +19950,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "spemann-question": SpemannQuestion,
   "spemann-tools": SpemannTools,
   "spemann-organizer": SpemannOrganizer,
+  "debye-question": DebyeQuestion,
+  "debye-dipole": DebyeDipole,
+  "debye-diffraction": DebyeDiffraction,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
