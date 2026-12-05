@@ -474,7 +474,10 @@ export type NobelFigKey =
   | "whess-map"
   | "powell-question"
   | "powell-emulsion"
-  | "powell-pion";
+  | "powell-pion"
+  | "kendall-question"
+  | "kendall-isolate"
+  | "kendall-cortisone";
 
 export interface NobelLaureate {
   id: string;

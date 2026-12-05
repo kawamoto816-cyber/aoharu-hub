@@ -24937,6 +24937,132 @@ function PowellPion() {
   );
 }
 
+function KendallQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>腎臓の上にある副腎</title>
+      {[110, 250].map((x) => (
+        <g key={x}>
+          <ellipse
+            cx={x}
+            cy="100"
+            rx="30"
+            ry="42"
+            fill="#FEE2E2"
+            stroke={RED}
+          />
+          <path
+            d={`M${x - 22} 62 Q${x} 35 ${x + 22} 62 Z`}
+            fill={YEL}
+            stroke={INK}
+            strokeWidth="1"
+          />
+        </g>
+      ))}
+      <text
+        x="180"
+        y="50"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={INK}
+      >
+        副腎
+      </text>
+      <text x="180" y="110" textAnchor="middle" fontSize="11" {...T}>
+        腎臓
+      </text>
+      <text
+        x="180"
+        y="152"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        何を出している？
+      </text>
+    </svg>
+  );
+}
+
+function KendallIsolate() {
+  const places = [
+    { x: 90, t: "ロチェスター", n: "ケンダル" },
+    { x: 270, t: "チューリッヒ", n: "ライヒシュタイン" },
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2つの場所で、別々に同じ研究</title>
+      {places.map((p) => (
+        <g key={p.t}>
+          <rect
+            x={p.x - 65}
+            y="45"
+            width="130"
+            height="60"
+            rx="8"
+            fill="#EFF6FF"
+            stroke={BLUE}
+          />
+          <text
+            x={p.x}
+            y="70"
+            textAnchor="middle"
+            fontSize="12"
+            fontWeight="900"
+            fill={BLUE}
+          >
+            {p.n}
+          </text>
+          <text x={p.x} y="92" textAnchor="middle" fontSize="10" {...T}>
+            {p.t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        副腎皮質のホルモンをとり出す（1930年代の半ば）
+      </text>
+    </svg>
+  );
+}
+
+function KendallCortisone() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>コルチゾンが炎症の治療に使われた</title>
+      <rect x="30" y="55" width="100" height="40" rx="20" fill={YEL} />
+      <text
+        x="80"
+        y="80"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={INK}
+      >
+        コルチゾン
+      </text>
+      <line x1="140" y1="75" x2="200" y2="75" stroke={GRAY} strokeWidth="2" />
+      <text
+        x="275"
+        y="70"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        炎症をおさえる
+      </text>
+      <text x="275" y="92" textAnchor="middle" fontSize="10" {...T}>
+        関節リウマチなど
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        1940年代の終わり（ヘンチとともに）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -25378,6 +25504,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "powell-question": PowellQuestion,
   "powell-emulsion": PowellEmulsion,
   "powell-pion": PowellPion,
+  "kendall-question": KendallQuestion,
+  "kendall-isolate": KendallIsolate,
+  "kendall-cortisone": KendallCortisone,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

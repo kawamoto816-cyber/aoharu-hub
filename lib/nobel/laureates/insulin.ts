@@ -123,6 +123,7 @@ export const INSULIN: NobelLaureate = {
       label: "ウサイ（下垂体のホルモンとインスリン）",
       href: "/learn/nobel/houssay",
     },
+    { label: "ケンダル（副腎皮質のホルモン）", href: "/learn/nobel/kendall" },
   ],
   sources: [
     {

@@ -115,6 +115,10 @@ export const KOCHER: NobelLaureate = {
       label: "インスリンの発見（ホルモンの病気）",
       href: "/learn/nobel/insulin",
     },
+    {
+      label: "ケンダル（甲状腺の物質チロキシンをとり出した）",
+      href: "/learn/nobel/kendall",
+    },
   ],
   sources: [
     {
