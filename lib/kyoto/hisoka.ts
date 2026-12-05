@@ -123,6 +123,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "オープニングの枝垂れ桜",
     level: "single",
     sources: [4],
+    spot: "honmanji",
   },
   {
     name: "将軍塚 青龍殿",
