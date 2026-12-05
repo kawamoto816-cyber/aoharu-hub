@@ -399,6 +399,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "燃える秋",
     level: "multi",
     sources: [2, 3],
+    spot: "jizoin",
   },
   {
     name: "東福寺 光明院",
