@@ -121,6 +121,10 @@ export const EFISCHER: NobelLaureate = {
     },
     { label: "ワールブルク（呼吸酵素）", href: "/learn/nobel/warburg" },
     { label: "ハース（糖の形）", href: "/learn/nobel/haworth" },
+    {
+      label: "ディールス（ベルリン大学での教え子・ジエン合成）",
+      href: "/learn/nobel/diels",
+    },
   ],
   sources: [
     {

@@ -114,6 +114,10 @@ export const WINDAUS: NobelLaureate = {
     },
     { label: "ルジチカ（テルペンとホルモン）", href: "/learn/nobel/ruzicka" },
     { label: "ブーテナント（教え子）", href: "/learn/nobel/butenandt" },
+    {
+      label: "ディールス（セレンでコレステロールを調べた）",
+      href: "/learn/nobel/diels",
+    },
   ],
   sources: [
     {

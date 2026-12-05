@@ -25063,6 +25063,145 @@ function KendallCortisone() {
   );
 }
 
+function DielsQuestion() {
+  const xs = [40, 90, 140, 190];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>二重結合を2つもつジエン</title>
+      {xs.map((x, i) => (
+        <circle key={x} cx={x} cy={i % 2 ? 95 : 65} r="9" fill={INK} />
+      ))}
+      <line x1="40" y1="65" x2="90" y2="95" stroke={INK} strokeWidth="2" />
+      <line x1="46" y1="60" x2="96" y2="90" stroke={INK} strokeWidth="2" />
+      <line x1="90" y1="95" x2="140" y2="65" stroke={INK} strokeWidth="2" />
+      <line x1="140" y1="65" x2="190" y2="95" stroke={INK} strokeWidth="2" />
+      <line x1="146" y1="60" x2="196" y2="90" stroke={INK} strokeWidth="2" />
+      <text x="115" y="135" textAnchor="middle" fontSize="11" {...T}>
+        ジエン（二重結合が2つ）
+      </text>
+      <text
+        x="285"
+        y="85"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        輪にできる？
+      </text>
+    </svg>
+  );
+}
+
+function DielsRing() {
+  const pts = Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i - Math.PI / 2;
+    return [250 + 40 * Math.cos(a), 80 + 40 * Math.sin(a)];
+  });
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ジエンともう1つの物質から、炭素6つの輪ができる</title>
+      <rect
+        x="30"
+        y="50"
+        width="70"
+        height="30"
+        rx="6"
+        fill="#EFF6FF"
+        stroke={BLUE}
+      />
+      <text x="65" y="70" textAnchor="middle" fontSize="11" {...T}>
+        ジエン
+      </text>
+      <text
+        x="65"
+        y="100"
+        textAnchor="middle"
+        fontSize="14"
+        fontWeight="900"
+        fill={INK}
+      >
+        ＋
+      </text>
+      <rect
+        x="30"
+        y="110"
+        width="70"
+        height="30"
+        rx="6"
+        fill="#FEF9C3"
+        stroke={YEL}
+      />
+      <text x="65" y="130" textAnchor="middle" fontSize="10" {...T}>
+        もう1つの物質
+      </text>
+      <line x1="115" y1="95" x2="185" y2="85" stroke={GRAY} strokeWidth="2" />
+      <polygon
+        points={pts.map((p) => p.join(",")).join(" ")}
+        fill="none"
+        stroke={RED}
+        strokeWidth="3"
+      />
+      {pts.map((p, i) => (
+        <circle key={i} cx={p[0]} cy={p[1]} r="6" fill={INK} />
+      ))}
+      <text
+        x="250"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        炭素6つの輪（1928年）
+      </text>
+    </svg>
+  );
+}
+
+function DielsIndustry() {
+  const items = ["プラスチック", "合成ゴム", "自然の複雑な物質"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ジエン合成が使われたもの</title>
+      <rect x="20" y="60" width="100" height="40" rx="20" fill={YEL} />
+      <text
+        x="70"
+        y="85"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={INK}
+      >
+        ジエン合成
+      </text>
+      {items.map((t, i) => (
+        <g key={t}>
+          <line x1="125" y1="80" x2="190" y2={35 + i * 45} stroke={GRAY} />
+          <rect
+            x="195"
+            y={20 + i * 45}
+            width="140"
+            height="30"
+            rx="6"
+            fill="#ECFDF5"
+            stroke={GREEN}
+          />
+          <text
+            x="265"
+            y={40 + i * 45}
+            textAnchor="middle"
+            fontSize="11"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -25507,6 +25646,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "kendall-question": KendallQuestion,
   "kendall-isolate": KendallIsolate,
   "kendall-cortisone": KendallCortisone,
+  "diels-question": DielsQuestion,
+  "diels-ring": DielsRing,
+  "diels-industry": DielsIndustry,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
