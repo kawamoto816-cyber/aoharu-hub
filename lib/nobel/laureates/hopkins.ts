@@ -104,6 +104,7 @@ export const HOPKINS: NobelLaureate = {
     { label: "中学理科（消化と栄養）", href: "/learn/chu-rika" },
     { label: "エイクマン（脚気とビタミン）", href: "/learn/nobel/eijkman" },
     { label: "ヒル（筋肉の熱）", href: "/learn/nobel/hill" },
+    { label: "ハーデン（発酵と補酵素）", href: "/learn/nobel/harden" },
   ],
   sources: [
     {

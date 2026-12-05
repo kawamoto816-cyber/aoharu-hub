@@ -114,6 +114,7 @@ export const BUCHNER: NobelLaureate = {
       label: "エミール・フィッシャー（糖の化学）",
       href: "/learn/nobel/efischer",
     },
+    { label: "ハーデン（発酵と補酵素）", href: "/learn/nobel/harden" },
   ],
   sources: [
     {

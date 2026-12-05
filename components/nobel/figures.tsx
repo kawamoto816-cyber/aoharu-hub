@@ -17070,6 +17070,188 @@ function HopkinsMilk() {
   );
 }
 
+function HardenQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酵母は、どうやって砂糖をアルコールにかえるのか</title>
+      <rect
+        x="30"
+        y="55"
+        width="80"
+        height="36"
+        rx="8"
+        fill="#FFFFFF"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="70" y="78" textAnchor="middle" fontSize="11" {...T}>
+        砂糖
+      </text>
+      <circle
+        cx="180"
+        cy="73"
+        r="22"
+        fill="#FDF3D8"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="77" textAnchor="middle" fontSize="10" {...T}>
+        酵母
+      </text>
+      <text x="180" y="40" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+      <rect
+        x="250"
+        y="55"
+        width="90"
+        height="36"
+        rx="8"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text x="295" y="78" textAnchor="middle" fontSize="11" {...T}>
+        アルコール
+      </text>
+      <line x1="112" y1="73" x2="156" y2="73" stroke={GRAY} strokeWidth="1.5" />
+      <line x1="204" y1="73" x2="248" y2="73" stroke={GRAY} strokeWidth="1.5" />
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        パンやビール、ワインのもとになるしくみ
+      </text>
+    </svg>
+  );
+}
+
+function HardenFilter() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酵母のしぼり汁をこすと、2つの物質に分かれた</title>
+      <rect
+        x="30"
+        y="40"
+        width="90"
+        height="50"
+        rx="8"
+        fill="#FDF3D8"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="75" y="70" textAnchor="middle" fontSize="10" {...T}>
+        酵母のしぼり汁
+      </text>
+      <path
+        d="M140 45 L180 45 L165 85 L155 85 Z"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="160" y="105" textAnchor="middle" fontSize="9" {...T}>
+        こまかいフィルター
+      </text>
+      <rect
+        x="215"
+        y="25"
+        width="120"
+        height="36"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="275" y="48" textAnchor="middle" fontSize="10" {...T}>
+        本当の酵素
+      </text>
+      <rect
+        x="215"
+        y="75"
+        width="120"
+        height="36"
+        rx="8"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="275" y="98" textAnchor="middle" fontSize="10" {...T}>
+        補酵素
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fill={GRAY}>
+        どちらも発酵に欠かせない
+      </text>
+    </svg>
+  );
+}
+
+function HardenPhosphate() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>発酵には、リン酸も大切なはたらきをしていた</title>
+      <rect
+        x="20"
+        y="55"
+        width="90"
+        height="36"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="65" y="78" textAnchor="middle" fontSize="10" {...T}>
+        酵素
+      </text>
+      <text x="125" y="78" textAnchor="middle" fontSize="14" {...T}>
+        ＋
+      </text>
+      <rect
+        x="140"
+        y="55"
+        width="80"
+        height="36"
+        rx="8"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="78" textAnchor="middle" fontSize="10" {...T}>
+        補酵素
+      </text>
+      <text x="235" y="78" textAnchor="middle" fontSize="14" {...T}>
+        ＋
+      </text>
+      <rect
+        x="250"
+        y="55"
+        width="90"
+        height="36"
+        rx="8"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="295"
+        y="78"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        リン酸
+      </text>
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        いくつもの物質がはたらいて、発酵が進む
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -17343,6 +17525,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hopkins-question": HopkinsQuestion,
   "hopkins-rats": HopkinsRats,
   "hopkins-milk": HopkinsMilk,
+  "harden-question": HardenQuestion,
+  "harden-filter": HardenFilter,
+  "harden-phosphate": HardenPhosphate,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
