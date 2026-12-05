@@ -18461,6 +18461,166 @@ function SchrodingerLevels() {
   );
 }
 
+function DiracQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>量子論の式を、相対性理論に合うように作りかえたい</title>
+      <rect
+        x="30"
+        y="50"
+        width="120"
+        height="44"
+        rx="10"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="77"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        量子論の式
+      </text>
+      <rect
+        x="210"
+        y="50"
+        width="120"
+        height="44"
+        rx="10"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="77"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        相対性理論
+      </text>
+      <text
+        x="180"
+        y="78"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        2つは、まだ合っていなかった
+      </text>
+    </svg>
+  );
+}
+
+function DiracMerge() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1928年、2つを1つにまとめた式をつくった</title>
+      <text x="80" y="40" textAnchor="middle" fontSize="11" {...T}>
+        量子論
+      </text>
+      <text x="280" y="40" textAnchor="middle" fontSize="11" {...T}>
+        相対性理論
+      </text>
+      <line x1="80" y1="48" x2="170" y2="88" stroke={BLUE} strokeWidth="2" />
+      <line x1="280" y1="48" x2="190" y2="88" stroke={RED} strokeWidth="2" />
+      <rect
+        x="110"
+        y="90"
+        width="140"
+        height="40"
+        rx="10"
+        fill="#F3E9FB"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="115"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ディラックの式（1928年）
+      </text>
+    </svg>
+  );
+}
+
+function DiracPositron() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子と同じで電気がプラスのつぶ「陽電子」</title>
+      <circle
+        cx="100"
+        cy="70"
+        r="26"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="100"
+        y="76"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        −
+      </text>
+      <text x="100" y="118" textAnchor="middle" fontSize="11" {...T}>
+        電子
+      </text>
+      <circle
+        cx="260"
+        cy="70"
+        r="26"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="260"
+        y="77"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={RED}
+      >
+        ＋
+      </text>
+      <text x="260" y="118" textAnchor="middle" fontSize="11" {...T}>
+        陽電子
+      </text>
+      <text x="180" y="75" textAnchor="middle" fontSize="11" fill={GRAY}>
+        電気だけ反対
+      </text>
+      <text
+        x="180"
+        y="148"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1932年 アンダーソンが実験で見つけた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -18764,6 +18924,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "schrodinger-question": SchrodingerQuestion,
   "schrodinger-wave": SchrodingerWave,
   "schrodinger-levels": SchrodingerLevels,
+  "dirac-question": DiracQuestion,
+  "dirac-merge": DiracMerge,
+  "dirac-positron": DiracPositron,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

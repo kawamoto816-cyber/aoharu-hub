@@ -336,7 +336,10 @@ export type NobelFigKey =
   | "adrian-count"
   | "schrodinger-question"
   | "schrodinger-wave"
-  | "schrodinger-levels";
+  | "schrodinger-levels"
+  | "dirac-question"
+  | "dirac-merge"
+  | "dirac-positron";
 
 export interface NobelLaureate {
   id: string;
