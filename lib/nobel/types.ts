@@ -207,7 +207,10 @@ export type NobelFigKey =
   | "wien-planck"
   | "grignard-carbon"
   | "grignard-reagent"
-  | "grignard-join";
+  | "grignard-join"
+  | "onnes-cold"
+  | "onnes-helium"
+  | "onnes-super";
 
 export interface NobelLaureate {
   id: string;

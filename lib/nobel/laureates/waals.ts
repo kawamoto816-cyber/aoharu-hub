@@ -111,6 +111,10 @@ export const WAALS: NobelLaureate = {
       label: "ファント・ホッフ（アムステルダム大学の同僚）",
       href: "/learn/nobel/vanthoff",
     },
+    {
+      label: "カメルリング・オネス（ヘリウムの液化）",
+      href: "/learn/nobel/onnes",
+    },
   ],
   sources: [
     {

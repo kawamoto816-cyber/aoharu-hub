@@ -11987,6 +11987,146 @@ function GrignardJoin() {
   );
 }
 
+function OnnesCold() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>絶対零度の近くまで冷やすと、物質はどうなるのか</title>
+      <rect
+        x="160"
+        y="20"
+        width="40"
+        height="130"
+        rx="20"
+        fill="#F1F2F7"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect x="168" y="110" width="24" height="34" rx="10" fill={BLUE} />
+      <text x="214" y="40" fontSize="10" {...T}>
+        ふつうの温度
+      </text>
+      <text x="214" y="132" fontSize="10" fontWeight="900" fill={BLUE}>
+        絶対零度の近く
+      </text>
+      <text x="80" y="90" textAnchor="middle" fontSize="20" fill={RED}>
+        ？
+      </text>
+      <text x="80" y="115" textAnchor="middle" fontSize="10.5" {...T}>
+        物質はどうなる？
+      </text>
+      <text x="180" y="172" textAnchor="middle" fontSize="10" fill={GRAY}>
+        まず、とても低い温度をつくる必要があった
+      </text>
+    </svg>
+  );
+}
+
+function OnnesHelium() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        1908年、ヘリウムを初めて液体にした。のちに約0.9Kまで冷やした
+      </title>
+      <rect
+        x="20"
+        y="40"
+        width="110"
+        height="60"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="75"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        ヘリウム
+      </text>
+      <text x="75" y="84" textAnchor="middle" fontSize="10" {...T}>
+        （気体）
+      </text>
+      <line x1="130" y1="70" x2="220" y2="70" stroke={GRAY} strokeWidth="1.5" />
+      <text
+        x="175"
+        y="60"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1908年
+      </text>
+      <path
+        d="M230 40 L230 100 Q230 110 240 110 L320 110 Q330 110 330 100 L330 40"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect x="232" y="72" width="96" height="36" fill="#D8E6F3" />
+      <text
+        x="280"
+        y="94"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        液体
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10.5" {...T}>
+        のちに約0.9K（絶対零度のすぐ近く）まで冷やした
+      </text>
+    </svg>
+  );
+}
+
+function OnnesSuper() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        1911年、水銀の電気抵抗が、絶対零度の数度上で完全になくなった（超伝導）
+      </title>
+      <line x1="50" y1="150" x2="330" y2="150" stroke={INK} strokeWidth="1.3" />
+      <line x1="50" y1="150" x2="50" y2="20" stroke={INK} strokeWidth="1.3" />
+      <path
+        d="M330 40 L170 90 L150 96"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <line x1="150" y1="96" x2="150" y2="150" stroke={RED} strokeWidth="2.5" />
+      <line x1="150" y1="150" x2="60" y2="150" stroke={RED} strokeWidth="3" />
+      <text x="40" y="30" textAnchor="end" fontSize="9.5" {...T}>
+        電気
+      </text>
+      <text x="40" y="43" textAnchor="end" fontSize="9.5" {...T}>
+        抵抗
+      </text>
+      <text x="190" y="168" textAnchor="middle" fontSize="10" {...T}>
+        温度（右ほど高い）
+      </text>
+      <text x="160" y="125" fontSize="10.5" fontWeight="900" fill={RED}>
+        ここで0に
+      </text>
+      <text
+        x="180"
+        y="186"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        水銀（1911年）→「超伝導」とよばれる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -12161,6 +12301,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "grignard-carbon": GrignardCarbon,
   "grignard-reagent": GrignardReagent,
   "grignard-join": GrignardJoin,
+  "onnes-cold": OnnesCold,
+  "onnes-helium": OnnesHelium,
+  "onnes-super": OnnesSuper,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
