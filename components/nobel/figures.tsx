@@ -22602,6 +22602,156 @@ function VirtanenMilk() {
   );
 }
 
+function ChainQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ペニシリンはこわれやすく、純粋にとり出せなかった</title>
+      <path
+        d="M150 40 L210 40 L210 70 L235 120 L125 120 L150 70 Z"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      {[
+        [160, 105],
+        [185, 95],
+        [200, 110],
+        [172, 85],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="5" fill={i % 2 ? GRAY : YEL} />
+      ))}
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        ほかの物質とまざったまま
+      </text>
+      <text
+        x="180"
+        y="25"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        こわれやすい
+      </text>
+    </svg>
+  );
+}
+
+function ChainPurify() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>まざった液から、ペニシリンだけをとり出す</title>
+      <path
+        d="M40 50 L80 50 L80 70 L95 110 L25 110 L40 70 Z"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      {[
+        [50, 100],
+        [65, 95],
+        [72, 103],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="4" fill={i ? GRAY : YEL} />
+      ))}
+      <line
+        x1="105"
+        y1="80"
+        x2="245"
+        y2="80"
+        stroke={GRAY}
+        strokeWidth="2"
+        markerEnd="url(#carr)"
+      />
+      <defs>
+        <marker
+          id="carr"
+          markerWidth="8"
+          markerHeight="8"
+          refX="6"
+          refY="4"
+          orient="auto"
+        >
+          <path d="M0 0 L8 4 L0 8 z" fill={GRAY} />
+        </marker>
+      </defs>
+      <text x="175" y="70" textAnchor="middle" fontSize="11" {...T}>
+        調べなおす（1939年〜）
+      </text>
+      <path
+        d="M270 50 L310 50 L310 70 L325 110 L255 110 L270 70 Z"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <circle cx="290" cy="100" r="5" fill={BLUE} />
+      <text
+        x="290"
+        y="135"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        純粋なペニシリン
+      </text>
+    </svg>
+  );
+}
+
+function ChainMedicine() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>くすりとして、多くの量をつくれるように</title>
+      <circle
+        cx="70"
+        cy="80"
+        r="22"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="70"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        少し
+      </text>
+      <line x1="105" y1="80" x2="165" y2="80" stroke={GRAY} strokeWidth="2" />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <rect
+          key={i}
+          x={190 + (i % 3) * 45}
+          y={50 + Math.floor(i / 3) * 40}
+          width="32"
+          height="30"
+          rx="5"
+          fill="#EFF6FF"
+          stroke={BLUE}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="250" y="145" textAnchor="middle" fontSize="11" {...T}>
+        多くの量をつくれるように
+      </text>
+      <text
+        x="180"
+        y="30"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        感染症をなおすはたらき
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -22992,6 +23142,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "virtanen-question": VirtanenQuestion,
   "virtanen-acid": VirtanenAcid,
   "virtanen-milk": VirtanenMilk,
+  "chain-question": ChainQuestion,
+  "chain-purify": ChainPurify,
+  "chain-medicine": ChainMedicine,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

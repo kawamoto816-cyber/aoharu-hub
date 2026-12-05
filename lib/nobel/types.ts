@@ -423,7 +423,10 @@ export type NobelFigKey =
   | "pauli-nucleus"
   | "virtanen-question"
   | "virtanen-acid"
-  | "virtanen-milk";
+  | "virtanen-milk"
+  | "chain-question"
+  | "chain-purify"
+  | "chain-medicine";
 
 export interface NobelLaureate {
   id: string;

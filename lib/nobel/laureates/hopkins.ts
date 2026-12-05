@@ -109,6 +109,7 @@ export const HOPKINS: NobelLaureate = {
       label: "セント＝ジェルジ（ビタミンC）",
       href: "/learn/nobel/szentgyorgyi",
     },
+    { label: "チェイン（ケンブリッジで学んだ）", href: "/learn/nobel/chain" },
   ],
   sources: [
     {

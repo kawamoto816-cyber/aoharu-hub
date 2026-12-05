@@ -161,6 +161,10 @@ export const FLEMING: NobelLaureate = {
       href: "/learn/nobel/insulin",
     },
     { label: "ドーマク（サルファ剤）", href: "/learn/nobel/domagk" },
+    {
+      label: "チェイン（ペニシリンを純粋にとり出した）",
+      href: "/learn/nobel/chain",
+    },
   ],
   sources: [
     {
