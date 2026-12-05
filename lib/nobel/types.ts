@@ -405,7 +405,10 @@ export type NobelFigKey =
   | "stern-split"
   | "dam-question"
   | "dam-seed"
-  | "dam-clot";
+  | "dam-clot"
+  | "doisy-question"
+  | "doisy-k1k2"
+  | "doisy-synthesis";
 
 export interface NobelLaureate {
   id: string;

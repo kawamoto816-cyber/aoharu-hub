@@ -21833,6 +21833,122 @@ function DamClot() {
   );
 }
 
+function DoisyQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ビタミンKは、どんな化学物質？</title>
+      <rect
+        x="40"
+        y="45"
+        width="120"
+        height="50"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="100" y="75" textAnchor="middle" fontSize="12" {...T}>
+        ビタミンK
+      </text>
+      <text
+        x="260"
+        y="75"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        どんな形？
+      </text>
+    </svg>
+  );
+}
+
+function DoisyK1k2() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>アルファルファのK1と、魚粉のK2</title>
+      <rect
+        x="30"
+        y="40"
+        width="130"
+        height="60"
+        rx="8"
+        fill="#DCFCE7"
+        stroke="#16A34A"
+        strokeWidth="1.5"
+      />
+      <text x="95" y="65" textAnchor="middle" fontSize="12" {...T}>
+        K1
+      </text>
+      <text x="95" y="85" textAnchor="middle" fontSize="10" {...T}>
+        アルファルファから
+      </text>
+      <rect
+        x="200"
+        y="40"
+        width="130"
+        height="60"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="265" y="65" textAnchor="middle" fontSize="12" {...T}>
+        K2
+      </text>
+      <text x="265" y="85" textAnchor="middle" fontSize="10" {...T}>
+        魚粉から
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        同じようにはたらくが、構造が少しちがう
+      </text>
+    </svg>
+  );
+}
+
+function DoisySynthesis() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>構造がわかり、人の手で作れるように</title>
+      <rect
+        x="30"
+        y="45"
+        width="120"
+        height="50"
+        rx="8"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="90" y="66" textAnchor="middle" fontSize="11" {...T}>
+        純粋にとり出して
+      </text>
+      <text x="90" y="82" textAnchor="middle" fontSize="11" {...T}>
+        構造を決める
+      </text>
+      <line x1="155" y1="70" x2="200" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="200,64 212,70 200,76" fill={GRAY} />
+      <rect
+        x="217"
+        y="45"
+        width="120"
+        height="50"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="277" y="66" textAnchor="middle" fontSize="11" {...T}>
+        人の手で
+      </text>
+      <text x="277" y="82" textAnchor="middle" fontSize="11" {...T}>
+        作れるように
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -22205,6 +22321,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "dam-question": DamQuestion,
   "dam-seed": DamSeed,
   "dam-clot": DamClot,
+  "doisy-question": DoisyQuestion,
+  "doisy-k1k2": DoisyK1k2,
+  "doisy-synthesis": DoisySynthesis,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

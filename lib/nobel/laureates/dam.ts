@@ -113,6 +113,7 @@ export const DAM: NobelLaureate = {
     { label: "カラー（ともに研究）", href: "/learn/nobel/karrer" },
     { label: "プレーグル（微量化学の先生）", href: "/learn/nobel/pregl" },
     { label: "エイクマン（ビタミンB1）", href: "/learn/nobel/eijkman" },
+    { label: "ドイジー（同じ年の受賞）", href: "/learn/nobel/doisy" },
   ],
   sources: [
     {

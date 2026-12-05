@@ -114,6 +114,7 @@ export const BUTENANDT: NobelLaureate = {
     },
     { label: "ヴィンダウス（先生）", href: "/learn/nobel/windaus" },
     { label: "ルジチカ（同じ年の受賞）", href: "/learn/nobel/ruzicka" },
+    { label: "ドイジー（エストロン）", href: "/learn/nobel/doisy" },
   ],
   sources: [
     {
