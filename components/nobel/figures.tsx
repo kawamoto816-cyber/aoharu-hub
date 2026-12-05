@@ -24675,6 +24675,148 @@ function GiauqueCold() {
   );
 }
 
+function WhessQuestion() {
+  const organs = ["心臓", "胃", "肺"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>内臓のはたらきは、脳のどこで調整されている？</title>
+      <ellipse
+        cx="80"
+        cy="80"
+        rx="55"
+        ry="45"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="80" y="85" textAnchor="middle" fontSize="12" {...T}>
+        脳
+      </text>
+      {organs.map((o, i) => (
+        <g key={o}>
+          <line
+            x1="140"
+            y1="80"
+            x2="230"
+            y2={40 + i * 40}
+            stroke={GRAY}
+            strokeDasharray="4 3"
+          />
+          <rect
+            x="235"
+            y={27 + i * 40}
+            width="70"
+            height="26"
+            rx="5"
+            fill="#FEF2F2"
+            stroke={RED}
+          />
+          <text
+            x="270"
+            y={45 + i * 40}
+            textAnchor="middle"
+            fontSize="11"
+            {...T}
+          >
+            {o}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        どこでまとめている？
+      </text>
+    </svg>
+  );
+}
+
+function WhessBrain() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>脳の奥にある間脳</title>
+      <ellipse
+        cx="180"
+        cy="75"
+        rx="120"
+        ry="60"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <ellipse cx="185" cy="95" rx="32" ry="20" fill={YEL} />
+      <text
+        x="185"
+        y="100"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={INK}
+      >
+        間脳
+      </text>
+      <text x="180" y="45" textAnchor="middle" fontSize="11" {...T}>
+        脳の奥
+      </text>
+      <text x="180" y="152" textAnchor="middle" fontSize="11" {...T}>
+        （位置は目安）
+      </text>
+    </svg>
+  );
+}
+
+function WhessMap() {
+  const rows = [
+    { p: "場所A", r: "身を守る動き" },
+    { p: "場所B", r: "丸くなって眠る" },
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>刺激する場所によって、起きる行動がちがう</title>
+      {rows.map((x, i) => (
+        <g key={x.p}>
+          <rect
+            x="40"
+            y={35 + i * 55}
+            width="80"
+            height="32"
+            rx="6"
+            fill={YEL}
+          />
+          <text x="80" y={56 + i * 55} textAnchor="middle" fontSize="11" {...T}>
+            {x.p}
+          </text>
+          <line
+            x1="125"
+            y1={51 + i * 55}
+            x2="185"
+            y2={51 + i * 55}
+            stroke={BLUE}
+            strokeWidth="2"
+          />
+          <text
+            x="195"
+            y={56 + i * 55}
+            fontSize="12"
+            fontWeight="900"
+            fill={BLUE}
+          >
+            {x.r}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        間脳の場所ごとにちがう行動
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -25110,6 +25252,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "giauque-question": GiauqueQuestion,
   "giauque-magnet": GiauqueMagnet,
   "giauque-cold": GiauqueCold,
+  "whess-question": WhessQuestion,
+  "whess-brain": WhessBrain,
+  "whess-map": WhessMap,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

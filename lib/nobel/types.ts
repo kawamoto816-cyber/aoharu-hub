@@ -468,7 +468,10 @@ export type NobelFigKey =
   | "pmuller-effect"
   | "giauque-question"
   | "giauque-magnet"
-  | "giauque-cold";
+  | "giauque-cold"
+  | "whess-question"
+  | "whess-brain"
+  | "whess-map";
 
 export interface NobelLaureate {
   id: string;

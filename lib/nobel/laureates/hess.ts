@@ -104,6 +104,10 @@ export const HESS: NobelLaureate = {
     { label: "C・T・R・ウィルソン（霧箱）", href: "/learn/nobel/ctrwilson" },
     { label: "ベクレル（放射線の発見）", href: "/learn/nobel/becquerel" },
     { label: "アンダーソン（同じ年の受賞）", href: "/learn/nobel/canderson" },
+    {
+      label: "ヴァルター・ヘス（同じ名字の別の受賞者・間脳）",
+      href: "/learn/nobel/whess",
+    },
   ],
   sources: [
     {
