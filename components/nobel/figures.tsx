@@ -17387,6 +17387,182 @@ function HfischerSynth() {
   );
 }
 
+function BoschQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>実験室の方法を、大きな工場でつかえるか</title>
+      <rect
+        x="40"
+        y="60"
+        width="60"
+        height="40"
+        rx="6"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="70" y="84" textAnchor="middle" fontSize="9" {...T}>
+        実験室
+      </text>
+      <text x="70" y="125" textAnchor="middle" fontSize="9" {...T}>
+        ハーバーの方法
+      </text>
+      <text x="160" y="85" textAnchor="middle" fontSize="18" fill={RED}>
+        → ？
+      </text>
+      <rect
+        x="220"
+        y="30"
+        width="110"
+        height="80"
+        rx="6"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="275"
+        y="75"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        大きな工場
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fill={GRAY}>
+        窒素と水素からアンモニア（肥料のもと）をつくる
+      </text>
+    </svg>
+  );
+}
+
+function BoschPressure() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>高い圧力と高い温度にたえる装置をつくる</title>
+      <rect
+        x="140"
+        y="20"
+        width="80"
+        height="110"
+        rx="12"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="3"
+      />
+      <text x="180" y="70" textAnchor="middle" fontSize="10" {...T}>
+        窒素 ＋ 水素
+      </text>
+      <text x="180" y="88" textAnchor="middle" fontSize="9" {...T}>
+        （鉄の触媒）
+      </text>
+      {[0, 1, 2].map((i) => (
+        <line
+          key={`l${i}`}
+          x1="100"
+          y1={40 + i * 35}
+          x2="135"
+          y2={40 + i * 35}
+          stroke={GRAY}
+          strokeWidth="2"
+        />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <line
+          key={`r${i}`}
+          x1="225"
+          y1={40 + i * 35}
+          x2="260"
+          y2={40 + i * 35}
+          stroke={GRAY}
+          strokeWidth="2"
+        />
+      ))}
+      <text x="60" y="80" textAnchor="middle" fontSize="10" fill={RED}>
+        高い圧力
+      </text>
+      <text x="300" y="80" textAnchor="middle" fontSize="10" fill={RED}>
+        高い温度
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fill={GRAY}>
+        性質のちがう何種類もの鋼をつかい分けた
+      </text>
+    </svg>
+  );
+}
+
+function BoschFactory() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1913年、アンモニアの工場が動き出した</title>
+      <rect
+        x="40"
+        y="70"
+        width="140"
+        height="50"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="60"
+        y="35"
+        width="20"
+        height="35"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="110"
+        y="45"
+        width="20"
+        height="25"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="110" y="100" textAnchor="middle" fontSize="10" {...T}>
+        オッパウの工場
+      </text>
+      <text x="215" y="100" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      <rect
+        x="250"
+        y="75"
+        width="80"
+        height="40"
+        rx="8"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      <text
+        x="290"
+        y="99"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        肥料
+      </text>
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1913年、大きな工場でアンモニアをつくり始めた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -17666,6 +17842,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hfischer-question": HfischerQuestion,
   "hfischer-map": HfischerMap,
   "hfischer-synth": HfischerSynth,
+  "bosch-question": BoschQuestion,
+  "bosch-pressure": BoschPressure,
+  "bosch-factory": BoschFactory,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
