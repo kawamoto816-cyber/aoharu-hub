@@ -293,6 +293,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "代替わり編",
     level: "single",
     sources: [5],
+    spot: "rokuoin",
   },
   {
     name: "上御霊神社",
