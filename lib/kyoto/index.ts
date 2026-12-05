@@ -40,6 +40,7 @@ import { KONKAIKOMYOJI } from "./spots/konkaikomyoji";
 import { SHIRAMINEJINGU } from "./spots/shiraminejingu";
 import { CHORAKUJI } from "./spots/chorakuji";
 import { FUJINOMORI } from "./spots/fujinomori";
+import { AWATAJINJA } from "./spots/awatajinja";
 import { GENKOAN } from "./spots/genkoan";
 import { GINKAKUJI } from "./spots/ginkakuji";
 import { GIOJI } from "./spots/gioji";
@@ -231,6 +232,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   SHIRAMINEJINGU,
   CHORAKUJI,
   FUJINOMORI,
+  AWATAJINJA,
 ];
 
 export function kyotoSpotHref(id: string): string {
