@@ -8710,6 +8710,167 @@ function RossTimeline() {
   );
 }
 
+// ゼーマン：ファラデー・マクスウェルから続く問い
+function ZeemanQuestion() {
+  const ev: [string, string][] = [
+    ["ファラデー", "磁気が光の偏光の向きを回す"],
+    ["マクスウェル", "光は電磁波と考えた"],
+    ["ゼーマン", "光を出すもとに磁気は効く？"],
+  ];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>ファラデー、マクスウェルから、ゼーマンの問いへ</title>
+      {ev.map(([n, t], i) => (
+        <g key={n} transform={`translate(0 ${16 + i * 50})`}>
+          <rect
+            x="14"
+            y="0"
+            width="108"
+            height="36"
+            rx="8"
+            fill={i === 2 ? "#FFF7D6" : "#fff"}
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x="68"
+            y="23"
+            textAnchor="middle"
+            fontSize="11.5"
+            fontWeight="900"
+            {...T}
+          >
+            {n}
+          </text>
+          <text x="134" y="23" fontSize="11" fill={i === 2 ? RED : INK}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// ゼーマン効果：磁場の中で、スペクトルの線が分かれる
+function ZeemanSplit() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>磁場がないと1本の線。磁場の中では、何本かの線に分かれる</title>
+      <rect x="20" y="30" width="130" height="80" rx="6" fill="#15172B" />
+      <line x1="85" y1="34" x2="85" y2="106" stroke={YEL} strokeWidth="4" />
+      <text x="85" y="132" textAnchor="middle" fontSize="11" {...T}>
+        磁場なし：1本
+      </text>
+      <path
+        d="M160 70 H196 M188 63 L197 70 L188 77"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <rect x="210" y="30" width="130" height="80" rx="6" fill="#15172B" />
+      {[255, 275, 295].map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1="34"
+          x2={x}
+          y2="106"
+          stroke={YEL}
+          strokeWidth="3"
+        />
+      ))}
+      <text x="275" y="132" textAnchor="middle" fontSize="11" {...T}>
+        磁場の中：何本かに分かれる
+      </text>
+      <text x="180" y="160" textAnchor="middle" fontSize="10" fill={GRAY}>
+        図はイメージです（分かれる本数や間かくは、条件でかわります）
+      </text>
+    </svg>
+  );
+}
+
+// ローレンツとゼーマン：理論と実験
+function ZeemanPair() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        ローレンツの電子論（理論）が、ゼーマンの発見（実験）を説明し、細かい点まで予想した
+      </title>
+      <rect
+        x="10"
+        y="14"
+        width="160"
+        height="110"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="36"
+        textAnchor="middle"
+        fontSize="12.5"
+        fontWeight="900"
+        {...T}
+      >
+        ローレンツ（理論）
+      </text>
+      <text x="90" y="64" textAnchor="middle" fontSize="10.5" {...T}>
+        1892年 電子論
+      </text>
+      <text x="90" y="84" textAnchor="middle" fontSize="10.5" {...T}>
+        分かれ方を説明し
+      </text>
+      <text x="90" y="102" textAnchor="middle" fontSize="10.5" {...T}>
+        細かい点まで予想
+      </text>
+      <rect
+        x="190"
+        y="14"
+        width="160"
+        height="110"
+        rx="10"
+        fill="#FFF7D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="36"
+        textAnchor="middle"
+        fontSize="12.5"
+        fontWeight="900"
+        {...T}
+      >
+        ゼーマン（実験）
+      </text>
+      <text x="270" y="64" textAnchor="middle" fontSize="10.5" {...T}>
+        1896年 線が分かれる
+      </text>
+      <text x="270" y="84" textAnchor="middle" fontSize="10.5" {...T}>
+        予想された点も
+      </text>
+      <text x="270" y="102" textAnchor="middle" fontSize="10.5" {...T}>
+        あとで確かめた
+      </text>
+      <text
+        x="180"
+        y="150"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        1902年 先生と教え子が2人で受賞
+      </text>
+      <text x="180" y="170" textAnchor="middle" fontSize="10" fill={GRAY}>
+        授賞式のスピーチの説明をもとにした図
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -8833,6 +8994,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ross-question": RossQuestion,
   "ross-cycle": RossCycle,
   "ross-timeline": RossTimeline,
+  "zeeman-question": ZeemanQuestion,
+  "zeeman-split": ZeemanSplit,
+  "zeeman-pair": ZeemanPair,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
