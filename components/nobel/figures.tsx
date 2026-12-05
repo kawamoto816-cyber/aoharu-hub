@@ -21083,6 +21083,111 @@ function LawrenceIsotopes() {
   );
 }
 
+function RuzickaQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        ゴム、テレビン油、コレステロール。テルペンのなかまは何でできている？
+      </title>
+      {[
+        ["ゴム", 70],
+        ["テレビン油", 180],
+        ["コレステロール", 290],
+      ].map(([t, x]) => (
+        <g key={t as string}>
+          <rect
+            x={(x as number) - 48}
+            y="40"
+            width="96"
+            height="40"
+            rx="8"
+            fill="#F3F4F6"
+            stroke={GRAY}
+            strokeWidth="1.5"
+          />
+          <text x={x as number} y="65" textAnchor="middle" fontSize="11" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="120"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        どんな部品でできている？
+      </text>
+    </svg>
+  );
+}
+
+function RuzickaIsoprene() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>同じ部品「イソプレン」がつながってできている</title>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          <rect
+            x={40 + i * 58}
+            y="50"
+            width="44"
+            height="34"
+            rx="6"
+            fill="#DCE6FB"
+            stroke={BLUE}
+            strokeWidth="1.5"
+          />
+          {i < 4 && (
+            <line
+              x1={84 + i * 58}
+              y1="67"
+              x2={98 + i * 58}
+              y2="67"
+              stroke={BLUE}
+              strokeWidth="2"
+            />
+          )}
+        </g>
+      ))}
+      <text x="180" y="115" textAnchor="middle" fontSize="11" {...T}>
+        部品「イソプレン」がつながる
+      </text>
+    </svg>
+  );
+}
+
+function RuzickaRing() {
+  const ring = (cx: number, n: number, r: number) =>
+    Array.from({ length: n }, (_, i) => {
+      const a = (2 * Math.PI * i) / n;
+      return (
+        <circle
+          key={i}
+          cx={cx + r * Math.cos(a)}
+          cy={70 + r * Math.sin(a)}
+          r="4"
+          fill={GRAY}
+        />
+      );
+    });
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>炭素が9個から30個以上つながった大きな環</title>
+      {ring(90, 9, 26)}
+      <text x="90" y="125" textAnchor="middle" fontSize="11" {...T}>
+        炭素9個の環
+      </text>
+      {ring(250, 30, 48)}
+      <text x="250" y="140" textAnchor="middle" fontSize="11" {...T}>
+        30個以上の大きな環も
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -21437,6 +21542,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "lawrence-question": LawrenceQuestion,
   "lawrence-spiral": LawrenceSpiral,
   "lawrence-isotopes": LawrenceIsotopes,
+  "ruzicka-question": RuzickaQuestion,
+  "ruzicka-isoprene": RuzickaIsoprene,
+  "ruzicka-ring": RuzickaRing,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

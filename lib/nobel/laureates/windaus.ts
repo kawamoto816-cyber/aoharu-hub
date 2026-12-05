@@ -112,6 +112,7 @@ export const WINDAUS: NobelLaureate = {
       label: "ハンス・フィッシャー（ヘミンと葉緑素）",
       href: "/learn/nobel/hfischer",
     },
+    { label: "ルジチカ（テルペンとホルモン）", href: "/learn/nobel/ruzicka" },
   ],
   sources: [
     {

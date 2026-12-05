@@ -387,7 +387,10 @@ export type NobelFigKey =
   | "kuhn-carotenes"
   | "lawrence-question"
   | "lawrence-spiral"
-  | "lawrence-isotopes";
+  | "lawrence-isotopes"
+  | "ruzicka-question"
+  | "ruzicka-isoprene"
+  | "ruzicka-ring";
 
 export interface NobelLaureate {
   id: string;

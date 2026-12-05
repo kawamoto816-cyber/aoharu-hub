@@ -112,6 +112,7 @@ export const KUHN: NobelLaureate = {
     { label: "ヴィルシュテッター（先生）", href: "/learn/nobel/willstatter" },
     { label: "カラー（カロテノイドとビタミン）", href: "/learn/nobel/karrer" },
     { label: "高校理科（化学・物質の分離）", href: "/learn/ko-rika" },
+    { label: "ルジチカ（次の年の化学賞）", href: "/learn/nobel/ruzicka" },
   ],
   sources: [
     {
