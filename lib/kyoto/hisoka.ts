@@ -486,6 +486,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "除夜の鐘（まとめの筆者は「位置からの推定」と書いている）",
     level: "single",
     sources: [4],
+    spot: "hoonji",
   },
   {
     name: "満願寺（左京区）",
