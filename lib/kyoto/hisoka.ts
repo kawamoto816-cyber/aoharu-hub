@@ -425,6 +425,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "苔の手入れの場面",
     level: "single",
     sources: [2],
+    spot: "rurikoin",
   },
   {
     name: "岩倉実相院",
