@@ -103,6 +103,7 @@ export const HESS: NobelLaureate = {
     { label: "高校理科（物理・原子と放射線）", href: "/learn/ko-rika" },
     { label: "C・T・R・ウィルソン（霧箱）", href: "/learn/nobel/ctrwilson" },
     { label: "ベクレル（放射線の発見）", href: "/learn/nobel/becquerel" },
+    { label: "アンダーソン（同じ年の受賞）", href: "/learn/nobel/canderson" },
   ],
   sources: [
     {

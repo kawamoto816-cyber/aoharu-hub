@@ -19761,6 +19761,161 @@ function HessCosmic() {
   );
 }
 
+function CandersonQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>すべての物質には、鏡にうつしたような相手がある？</title>
+      <line
+        x1="180"
+        y1="20"
+        x2="180"
+        y2="120"
+        stroke={GRAY}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fill={GRAY}>
+        かがみ
+      </text>
+      <circle
+        cx="100"
+        cy="70"
+        r="24"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="100"
+        y="77"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        −
+      </text>
+      <text x="100" y="112" textAnchor="middle" fontSize="11" {...T}>
+        電子
+      </text>
+      <circle
+        cx="260"
+        cy="70"
+        r="24"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <text
+        x="260"
+        y="78"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="260" y="112" textAnchor="middle" fontSize="11" {...T}>
+        鏡の相手は？
+      </text>
+      <text x="180" y="156" textAnchor="middle" fontSize="10" fill={GRAY}>
+        ディラックの予言
+      </text>
+    </svg>
+  );
+}
+
+function CandersonChamber() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>霧箱で、宇宙線のつぶが通ったあとが「すじ」になって見える</title>
+      <rect
+        x="80"
+        y="20"
+        width="200"
+        height="110"
+        rx="8"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M110 25 Q150 80 140 125"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <path
+        d="M200 25 Q230 70 260 120"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <path
+        d="M240 25 Q200 80 210 125"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="148"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        霧箱の中のすじ（1930年から研究）
+      </text>
+    </svg>
+  );
+}
+
+function CandersonPositron() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子と同じ重さで、電気がプラスのつぶ「陽電子」</title>
+      <path
+        d="M60 20 Q110 70 90 130"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <text x="60" y="150" textAnchor="middle" fontSize="11" {...T}>
+        電子（−）
+      </text>
+      <path
+        d="M300 20 Q250 70 270 130"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text
+        x="300"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        陽電子（＋）
+      </text>
+      <text
+        x="180"
+        y="95"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1932年 実験で見つかった、はじめての反粒子
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -20088,6 +20243,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hess-question": HessQuestion,
   "hess-balloon": HessBalloon,
   "hess-cosmic": HessCosmic,
+  "canderson-question": CandersonQuestion,
+  "canderson-chamber": CandersonChamber,
+  "canderson-positron": CandersonPositron,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

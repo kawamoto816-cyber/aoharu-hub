@@ -111,6 +111,7 @@ export const DIRAC: NobelLaureate = {
     },
     { label: "ハイゼンベルク（量子力学）", href: "/learn/nobel/heisenberg" },
     { label: "アインシュタイン（相対性理論）", href: "/learn/nobel/einstein" },
+    { label: "アンダーソン（陽電子の発見）", href: "/learn/nobel/canderson" },
   ],
   sources: [
     {

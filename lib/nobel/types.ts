@@ -360,7 +360,10 @@ export type NobelFigKey =
   | "debye-diffraction"
   | "hess-question"
   | "hess-balloon"
-  | "hess-cosmic";
+  | "hess-cosmic"
+  | "canderson-question"
+  | "canderson-chamber"
+  | "canderson-positron";
 
 export interface NobelLaureate {
   id: string;
