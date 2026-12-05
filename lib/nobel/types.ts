@@ -252,7 +252,10 @@ export type NobelFigKey =
   | "soddy-isotope"
   | "aston-question"
   | "aston-spectrograph"
-  | "aston-whole";
+  | "aston-whole"
+  | "einthoven-weak"
+  | "einthoven-string"
+  | "einthoven-ecg";
 
 export interface NobelLaureate {
   id: string;

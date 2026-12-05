@@ -14589,6 +14589,136 @@ function AstonWhole() {
   );
 }
 
+function EinthovenWeak() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>心臓が動くと、体の表面にとても弱い電気が流れる</title>
+      <path
+        d="M80 60 C60 30 20 50 40 85 L80 125 L120 85 C140 50 100 30 80 60 Z"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="80" y="145" textAnchor="middle" fontSize="10" {...T}>
+        心臓
+      </text>
+      <path
+        d="M150 80 q10 -10 20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text x="190" y="60" textAnchor="middle" fontSize="10" {...T}>
+        とても弱い電気
+      </text>
+      <rect
+        x="250"
+        y="55"
+        width="90"
+        height="50"
+        rx="8"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="295" y="85" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+      <text x="295" y="125" textAnchor="middle" fontSize="9" {...T}>
+        正確にはかれない
+      </text>
+    </svg>
+  );
+}
+
+function EinthovenString() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても弱い電気を正確にはかる「弦線検流計」（1903年）</title>
+      <path
+        d="M30 80 q10 -10 20 0 t20 0 t20 0"
+        fill="none"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text x="60" y="60" textAnchor="middle" fontSize="10" {...T}>
+        弱い電気
+      </text>
+      <line x1="95" y1="80" x2="125" y2="80" stroke={GRAY} strokeWidth="2" />
+      <polygon points="125,80 117,75 117,85" fill={GRAY} />
+      <rect
+        x="135"
+        y="40"
+        width="110"
+        height="80"
+        rx="10"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="190"
+        y="75"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        弦線検流計
+      </text>
+      <text x="190" y="95" textAnchor="middle" fontSize="9" {...T}>
+        1903年
+      </text>
+      <line x1="250" y1="80" x2="280" y2="80" stroke={GRAY} strokeWidth="2" />
+      <polygon points="280,80 272,75 272,85" fill={GRAY} />
+      <text
+        x="315"
+        y="85"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        正確に記録
+      </text>
+    </svg>
+  );
+}
+
+function EinthovenEcg() {
+  return (
+    <svg viewBox="0 0 360 150" role="img" className="block h-auto w-full">
+      <title>心臓の電気の変化を記録したものが心電図</title>
+      <rect
+        x="15"
+        y="20"
+        width="330"
+        height="90"
+        rx="8"
+        fill="#FDF7F5"
+        stroke={RED}
+        strokeWidth="1"
+      />
+      <path
+        d="M25 75 L70 75 L80 68 L90 75 L105 75 L112 82 L120 35 L128 90 L135 75 L160 75 L172 62 L184 75 L230 75 L240 68 L250 75 L265 75 L272 82 L280 35 L288 90 L295 75 L320 75 L332 62 L340 75"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="135"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        心電図（図はイメージ）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -14808,6 +14938,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "aston-question": AstonQuestion,
   "aston-spectrograph": AstonSpectrograph,
   "aston-whole": AstonWhole,
+  "einthoven-weak": EinthovenWeak,
+  "einthoven-string": EinthovenString,
+  "einthoven-ecg": EinthovenEcg,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

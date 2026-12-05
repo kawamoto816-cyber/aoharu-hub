@@ -110,6 +110,7 @@ export const KROGH: NobelLaureate = {
       label: "アレニウス（温度と反応の速さの式）",
       href: "/learn/nobel/arrhenius",
     },
+    { label: "アイントホーフェン（心電図）", href: "/learn/nobel/einthoven" },
   ],
   sources: [
     {
