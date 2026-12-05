@@ -14879,6 +14879,184 @@ function HillPhases() {
   );
 }
 
+function MeyerhofQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>筋肉が動くとき、糖・乳酸・酸素はどうかかわるのか</title>
+      <rect
+        x="20"
+        y="55"
+        width="120"
+        height="44"
+        rx="22"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="80"
+        y="82"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        筋肉
+      </text>
+      {["糖", "乳酸", "酸素"].map((w, i) => (
+        <g key={w}>
+          <circle
+            cx={200 + i * 55}
+            cy="77"
+            r="22"
+            fill="#F4F5FA"
+            stroke={GRAY}
+            strokeWidth="1.5"
+          />
+          <text
+            x={200 + i * 55}
+            y="81"
+            textAnchor="middle"
+            fontSize="10"
+            {...T}
+          >
+            {w}
+          </text>
+        </g>
+      ))}
+      <text x="255" y="135" textAnchor="middle" fontSize="14" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function MeyerhofMeasure() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>カエルの筋肉で、出る熱とつかわれる酸素の量をはかった</title>
+      <rect
+        x="20"
+        y="55"
+        width="120"
+        height="44"
+        rx="22"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="80"
+        y="82"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        カエルの筋肉
+      </text>
+      <line x1="145" y1="70" x2="205" y2="45" stroke={GRAY} strokeWidth="1.5" />
+      <line
+        x1="145"
+        y1="84"
+        x2="205"
+        y2="110"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="210"
+        y="25"
+        width="130"
+        height="40"
+        rx="8"
+        fill="#FFF6DB"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="275" y="50" textAnchor="middle" fontSize="10" {...T}>
+        出る熱
+      </text>
+      <rect
+        x="210"
+        y="90"
+        width="130"
+        height="40"
+        rx="8"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="275" y="115" textAnchor="middle" fontSize="10" {...T}>
+        つかわれる酸素の量
+      </text>
+    </svg>
+  );
+}
+
+function MeyerhofCycle() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        はたらくと糖から乳酸ができ、回復するときに一部が燃やされ、残りは糖にもどる
+      </title>
+      <rect
+        x="20"
+        y="60"
+        width="80"
+        height="44"
+        rx="10"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="60"
+        y="87"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        糖
+      </text>
+      <rect
+        x="250"
+        y="60"
+        width="90"
+        height="44"
+        rx="10"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="295"
+        y="87"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        乳酸
+      </text>
+      <path d="M105 70 L245 70" stroke={INK} strokeWidth="1.5" />
+      <polygon points="245,70 236,65 236,75" fill={INK} />
+      <text x="175" y="60" textAnchor="middle" fontSize="10" {...T}>
+        はたらく
+      </text>
+      <path d="M245 95 L105 95" stroke={GREEN} strokeWidth="1.5" />
+      <polygon points="105,95 114,90 114,100" fill={GREEN} />
+      <text x="175" y="115" textAnchor="middle" fontSize="10" {...T}>
+        回復（酸素をつかう）
+      </text>
+      <text x="175" y="160" textAnchor="middle" fontSize="9" {...T}>
+        乳酸の一部は燃やされ、残りは糖にもどる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -15104,6 +15282,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hill-question": HillQuestion,
   "hill-heat": HillHeat,
   "hill-phases": HillPhases,
+  "meyerhof-question": MeyerhofQuestion,
+  "meyerhof-measure": MeyerhofMeasure,
+  "meyerhof-cycle": MeyerhofCycle,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

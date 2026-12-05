@@ -258,7 +258,10 @@ export type NobelFigKey =
   | "einthoven-ecg"
   | "hill-question"
   | "hill-heat"
-  | "hill-phases";
+  | "hill-phases"
+  | "meyerhof-question"
+  | "meyerhof-measure"
+  | "meyerhof-cycle";
 
 export interface NobelLaureate {
   id: string;
