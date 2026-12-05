@@ -177,7 +177,13 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     sources: [1, 3],
     spot: "reikanji",
   },
-  { name: "下御霊神社", works: "Rouge 継承", level: "single", sources: [1] },
+  {
+    name: "下御霊神社",
+    works: "Rouge 継承",
+    level: "single",
+    sources: [1],
+    spot: "shimogoryo",
+  },
   { name: "旧邸御室", works: "Rouge 継承", level: "single", sources: [1] },
   {
     name: "梨木神社（染井の水）",
