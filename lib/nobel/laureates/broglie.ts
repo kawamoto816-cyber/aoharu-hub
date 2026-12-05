@@ -109,6 +109,7 @@ export const BROGLIE: NobelLaureate = {
       href: "/learn/nobel/schrodinger",
     },
     { label: "デヴィッソン（電子の回折）", href: "/learn/nobel/davisson" },
+    { label: "シュテルン（原子の波）", href: "/learn/nobel/stern" },
   ],
   sources: [
     {

@@ -132,6 +132,7 @@ export const EINSTEIN: NobelLaureate = {
     },
     { label: "コンプトン（コンプトン効果）", href: "/learn/nobel/compton" },
     { label: "ド・ブロイ（電子の波）", href: "/learn/nobel/broglie" },
+    { label: "シュテルン（ともに研究）", href: "/learn/nobel/stern" },
   ],
   sources: [
     {

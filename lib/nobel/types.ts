@@ -399,7 +399,10 @@ export type NobelFigKey =
   | "heymans-reflex"
   | "domagk-question"
   | "domagk-dye"
-  | "domagk-sulfa";
+  | "domagk-sulfa"
+  | "stern-question"
+  | "stern-beam"
+  | "stern-split";
 
 export interface NobelLaureate {
   id: string;

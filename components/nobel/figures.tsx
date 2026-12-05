@@ -21597,6 +21597,137 @@ function DomagkSulfa() {
   );
 }
 
+function SternQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子はとびとびの状態しかとれない？</title>
+      {[40, 70, 100, 130].map((y) => (
+        <line
+          key={y}
+          x1="60"
+          y1={y}
+          x2="160"
+          y2={y}
+          stroke={BLUE}
+          strokeWidth="2"
+        />
+      ))}
+      <text x="110" y="150" textAnchor="middle" fontSize="11" {...T}>
+        とびとびの状態
+      </text>
+      <text
+        x="270"
+        y="80"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        実験で確かめられる？
+      </text>
+    </svg>
+  );
+}
+
+function SternBeam() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子を細い流れ（分子線）にして飛ばす</title>
+      <rect
+        x="20"
+        y="50"
+        width="60"
+        height="40"
+        rx="6"
+        fill="#E5E7EB"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="50" y="75" textAnchor="middle" fontSize="10" {...T}>
+        原子を出す
+      </text>
+      <rect x="110" y="40" width="6" height="25" fill={GRAY} />
+      <rect x="110" y="75" width="6" height="25" fill={GRAY} />
+      <text x="113" y="120" textAnchor="middle" fontSize="10" {...T}>
+        細いすき間
+      </text>
+      {[130, 160, 190, 220, 250, 280].map((x) => (
+        <circle key={x} cx={x} cy="70" r="4" fill={BLUE} />
+      ))}
+      <text x="230" y="50" textAnchor="middle" fontSize="11" {...T}>
+        細い流れ（分子線）
+      </text>
+    </svg>
+  );
+}
+
+function SternSplit() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>銀の原子の流れが、磁場の中で2本に分かれた</title>
+      <line
+        x1="20"
+        y1="80"
+        x2="120"
+        y2="80"
+        stroke={BLUE}
+        strokeWidth="2.5"
+        strokeDasharray="6 4"
+      />
+      <polygon
+        points="130,40 190,40 175,70 145,70"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="135"
+        y="95"
+        width="50"
+        height="25"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="160" y="140" textAnchor="middle" fontSize="10" {...T}>
+        磁石
+      </text>
+      <line
+        x1="120"
+        y1="80"
+        x2="300"
+        y2="50"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="6 4"
+      />
+      <line
+        x1="120"
+        y1="80"
+        x2="300"
+        y2="110"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="6 4"
+      />
+      <rect
+        x="300"
+        y="30"
+        width="12"
+        height="100"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1"
+      />
+      <rect x="300" y="45" width="12" height="10" fill={RED} />
+      <rect x="300" y="105" width="12" height="10" fill={RED} />
+      <text x="240" y="150" textAnchor="middle" fontSize="11" {...T}>
+        2本に分かれた（1922年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -21963,6 +22094,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "domagk-question": DomagkQuestion,
   "domagk-dye": DomagkDye,
   "domagk-sulfa": DomagkSulfa,
+  "stern-question": SternQuestion,
+  "stern-beam": SternBeam,
+  "stern-split": SternSplit,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
