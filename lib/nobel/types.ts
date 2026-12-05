@@ -342,7 +342,10 @@ export type NobelFigKey =
   | "dirac-positron"
   | "urey-question"
   | "urey-distill"
-  | "urey-deuterium";
+  | "urey-deuterium"
+  | "whipple-question"
+  | "whipple-food"
+  | "whipple-liver";
 
 export interface NobelLaureate {
   id: string;

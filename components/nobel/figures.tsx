@@ -18775,6 +18775,174 @@ function UreyDeuterium() {
   );
 }
 
+function WhippleQuestion() {
+  const normal = [0, 1, 2, 3, 4, 5, 6, 7];
+  const low = [0, 1, 2];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>貧血は、血液の中の赤血球が少なすぎること</title>
+      <rect
+        x="20"
+        y="30"
+        width="140"
+        height="80"
+        rx="10"
+        fill="#FFF5F2"
+        stroke={GRAY}
+        strokeWidth="1"
+      />
+      {normal.map((i) => (
+        <circle
+          key={`n${i}`}
+          cx={40 + (i % 4) * 32}
+          cy={i < 4 ? 55 : 85}
+          r="10"
+          fill={RED}
+        />
+      ))}
+      <text x="90" y="130" textAnchor="middle" fontSize="11" {...T}>
+        ふつう
+      </text>
+      <rect
+        x="200"
+        y="30"
+        width="140"
+        height="80"
+        rx="10"
+        fill="#FFF5F2"
+        stroke={GRAY}
+        strokeWidth="1"
+      />
+      {low.map((i) => (
+        <circle key={`l${i}`} cx={230 + i * 40} cy="70" r="10" fill={RED} />
+      ))}
+      <text
+        x="270"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        貧血（赤血球が少ない）
+      </text>
+      <text x="180" y="152" textAnchor="middle" fontSize="10" fill={GRAY}>
+        赤い丸＝赤血球
+      </text>
+    </svg>
+  );
+}
+
+function WhippleFood() {
+  const foods = ["肝臓", "腎臓", "肉", "杏"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>肝臓、腎臓、肉、杏の多い食事で赤血球がよく作られた</title>
+      {foods.map((f, i) => (
+        <g key={f}>
+          <rect
+            x={20 + i * 85}
+            y="40"
+            width="70"
+            height="40"
+            rx="10"
+            fill="#FBE3DA"
+            stroke={RED}
+            strokeWidth="1.5"
+          />
+          <text
+            x={55 + i * 85}
+            y="65"
+            textAnchor="middle"
+            fontSize="12"
+            fontWeight="900"
+            {...T}
+          >
+            {f}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="115" textAnchor="middle" fontSize="14" {...T}>
+        ↓
+      </text>
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        赤血球がよく作られた（1920年代のはじめ）
+      </text>
+    </svg>
+  );
+}
+
+function WhippleLiver() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>生の肝臓がいちばん効いた。重い貧血の治療へ</title>
+      <rect
+        x="40"
+        y="45"
+        width="110"
+        height="50"
+        rx="12"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="95"
+        y="75"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        生の肝臓
+      </text>
+      <text x="180" y="76" textAnchor="middle" fontSize="16" {...T}>
+        →
+      </text>
+      <rect
+        x="210"
+        y="45"
+        width="120"
+        height="50"
+        rx="12"
+        fill="#E9F5EC"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <text
+        x="270"
+        y="68"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        重い貧血の
+      </text>
+      <text
+        x="270"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        治療へ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fill={GRAY}>
+        毎日たくさんの肝臓を食べてもらう治療
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -19084,6 +19252,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "urey-question": UreyQuestion,
   "urey-distill": UreyDistill,
   "urey-deuterium": UreyDeuterium,
+  "whipple-question": WhippleQuestion,
+  "whipple-food": WhippleFood,
+  "whipple-liver": WhippleLiver,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
