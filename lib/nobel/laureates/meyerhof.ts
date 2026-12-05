@@ -112,6 +112,7 @@ export const MEYERHOF: NobelLaureate = {
     { label: "高校理科（生物・呼吸と発酵）", href: "/learn/ko-rika" },
     { label: "ヒル（筋肉の熱）", href: "/learn/nobel/hill" },
     { label: "ホプキンズ（ビタミン）", href: "/learn/nobel/hopkins" },
+    { label: "カール・コリ（コリ回路）", href: "/learn/nobel/ccori" },
   ],
   sources: [
     {

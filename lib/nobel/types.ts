@@ -450,7 +450,10 @@ export type NobelFigKey =
   | "appleton-layers"
   | "robinson-question"
   | "robinson-amino"
-  | "robinson-synthesis";
+  | "robinson-synthesis"
+  | "ccori-question"
+  | "ccori-cycle"
+  | "ccori-testtube";
 
 export interface NobelLaureate {
   id: string;

@@ -23815,6 +23815,180 @@ function RobinsonSynthesis() {
   );
 }
 
+function CcoriQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>糖を使う？たくわえる？</title>
+      <circle
+        cx="180"
+        cy="80"
+        r="26"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="180" y="85" textAnchor="middle" fontSize="12" {...T}>
+        糖
+      </text>
+      <line x1="150" y1="75" x2="90" y2="50" stroke={GRAY} strokeWidth="2" />
+      <line x1="210" y1="75" x2="270" y2="50" stroke={GRAY} strokeWidth="2" />
+      <text
+        x="70"
+        y="45"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        使う
+      </text>
+      <text
+        x="290"
+        y="45"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        たくわえる
+      </text>
+      <text x="290" y="62" textAnchor="middle" fontSize="10" {...T}>
+        （グリコーゲン）
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        どんな道すじ？
+      </text>
+    </svg>
+  );
+}
+
+function CcoriCycle() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>コリ回路：筋肉と肝臓のあいだを糖がめぐる</title>
+      <rect
+        x="20"
+        y="50"
+        width="90"
+        height="60"
+        rx="10"
+        fill="#FEE2E2"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="65" y="85" textAnchor="middle" fontSize="12" {...T}>
+        筋肉
+      </text>
+      <rect
+        x="250"
+        y="50"
+        width="90"
+        height="60"
+        rx="10"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="295" y="78" textAnchor="middle" fontSize="12" {...T}>
+        肝臓
+      </text>
+      <text x="295" y="95" textAnchor="middle" fontSize="9" {...T}>
+        （グリコーゲン）
+      </text>
+      <path
+        d="M110 65 Q180 20 250 65"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="2"
+        markerEnd="url(#cori-a)"
+      />
+      <path
+        d="M250 95 Q180 140 110 95"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+        markerEnd="url(#cori-a)"
+      />
+      <defs>
+        <marker
+          id="cori-a"
+          markerWidth="8"
+          markerHeight="8"
+          refX="6"
+          refY="4"
+          orient="auto"
+        >
+          <path d="M0 0 L8 4 L0 8 z" fill={GRAY} />
+        </marker>
+      </defs>
+      <text x="180" y="30" textAnchor="middle" fontSize="11" {...T}>
+        乳酸
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        ブドウ糖
+      </text>
+    </svg>
+  );
+}
+
+function CcoriTesttube() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>試験管の中でグリコーゲンをつくる（1938〜1939年）</title>
+      <rect
+        x="160"
+        y="20"
+        width="40"
+        height="110"
+        rx="20"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      {[0, 1, 2, 3].map((i) => (
+        <circle
+          key={i}
+          cx={172 + (i % 2) * 16}
+          cy={85 + Math.floor(i / 2) * 18}
+          r="6"
+          fill={YEL}
+        />
+      ))}
+      <text x="90" y="80" textAnchor="middle" fontSize="11" {...T}>
+        酵素
+      </text>
+      <line x1="110" y1="76" x2="155" y2="76" stroke={GRAY} strokeWidth="2" />
+      <text
+        x="275"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        グリコーゲン
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        1938〜1939年
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -24232,6 +24406,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "robinson-question": RobinsonQuestion,
   "robinson-amino": RobinsonAmino,
   "robinson-synthesis": RobinsonSynthesis,
+  "ccori-question": CcoriQuestion,
+  "ccori-cycle": CcoriCycle,
+  "ccori-testtube": CcoriTesttube,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
