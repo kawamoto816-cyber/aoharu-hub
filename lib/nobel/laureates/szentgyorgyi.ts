@@ -107,6 +107,7 @@ export const SZENTGYORGYI: NobelLaureate = {
     { label: "ホプキンス（ビタミン）", href: "/learn/nobel/hopkins" },
     { label: "エイクマン（ビタミンB1）", href: "/learn/nobel/eijkman" },
     { label: "ワールブルク（呼吸の酵素）", href: "/learn/nobel/warburg" },
+    { label: "ハース（ビタミンCの形）", href: "/learn/nobel/haworth" },
   ],
   sources: [
     {

@@ -20577,6 +20577,129 @@ function GpthomsonRings() {
   );
 }
 
+function HaworthQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>炭水化物やビタミンCは、どんな分子の形？</title>
+      {[
+        ["砂糖", 60],
+        ["でんぷん", 140],
+        ["セルロース", 220],
+        ["ビタミンC", 300],
+      ].map(([t, x]) => (
+        <g key={t as string}>
+          <rect
+            x={(x as number) - 34}
+            y="45"
+            width="68"
+            height="40"
+            rx="8"
+            fill="#F3F4F6"
+            stroke={GRAY}
+            strokeWidth="1.5"
+          />
+          <text x={x as number} y="70" textAnchor="middle" fontSize="11" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="120"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        分子の形は？
+      </text>
+    </svg>
+  );
+}
+
+function HaworthRing() {
+  const hex = (cx: number) =>
+    [0, 1, 2, 3, 4, 5]
+      .map((i) => {
+        const a = (Math.PI / 3) * i - Math.PI / 6;
+        return `${(cx + 26 * Math.cos(a)).toFixed(1)},${(70 + 26 * Math.sin(a)).toFixed(1)}`;
+      })
+      .join(" ");
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>糖は、環（わ）の形の分子がつながってできている</title>
+      {[90, 160, 230].map((cx, i) => (
+        <g key={cx}>
+          <polygon
+            points={hex(cx)}
+            fill="#DCE6FB"
+            stroke={BLUE}
+            strokeWidth="2"
+          />
+          {i < 2 && (
+            <line
+              x1={cx + 23}
+              y1="70"
+              x2={cx + 47}
+              y2="70"
+              stroke={BLUE}
+              strokeWidth="2"
+            />
+          )}
+        </g>
+      ))}
+      <text x="290" y="75" fontSize="16" fontWeight="900" fill={GRAY}>
+        …
+      </text>
+      <text x="170" y="130" textAnchor="middle" fontSize="11" {...T}>
+        糖の環がつながって、でんぷんやセルロースに
+      </text>
+    </svg>
+  );
+}
+
+function HaworthVitaminc() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ビタミンCの形がわかり、人の手で作れるように</title>
+      <rect
+        x="30"
+        y="45"
+        width="110"
+        height="50"
+        rx="8"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="85" y="66" textAnchor="middle" fontSize="11" {...T}>
+        ビタミンCの
+      </text>
+      <text x="85" y="82" textAnchor="middle" fontSize="11" {...T}>
+        形がわかる（1933年）
+      </text>
+      <line x1="145" y1="70" x2="205" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="205,64 217,70 205,76" fill={GRAY} />
+      <rect
+        x="220"
+        y="45"
+        width="110"
+        height="50"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="275" y="66" textAnchor="middle" fontSize="11" {...T}>
+        人の手で
+      </text>
+      <text x="275" y="82" textAnchor="middle" fontSize="11" {...T}>
+        作れるように
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -20919,6 +21042,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "gpthomson-question": GpthomsonQuestion,
   "gpthomson-film": GpthomsonFilm,
   "gpthomson-rings": GpthomsonRings,
+  "haworth-question": HaworthQuestion,
+  "haworth-ring": HaworthRing,
+  "haworth-vitaminc": HaworthVitaminc,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

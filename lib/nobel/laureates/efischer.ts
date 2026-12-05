@@ -120,6 +120,7 @@ export const EFISCHER: NobelLaureate = {
       href: "/learn/nobel/windaus",
     },
     { label: "ワールブルク（呼吸酵素）", href: "/learn/nobel/warburg" },
+    { label: "ハース（糖の形）", href: "/learn/nobel/haworth" },
   ],
   sources: [
     {
