@@ -42,6 +42,7 @@ export const KYOTO_GEO: Record<string, KyotoGeo> = {
   uhoin: { lat: 35.03225, lng: 135.74642, src: "cat" },
   entsuji: { lat: 35.0645, lng: 135.76894, src: "cat" },
   nashinoki: { lat: 35.025, lng: 135.76736, src: "cat" },
+  reikanji: { lat: 35.0206, lng: 135.79656, src: "cat" },
   jonangu: { lat: 34.95056, lng: 135.74674, src: "cat" },
   kajuji: { lat: 34.96121, lng: 135.80756, src: "cat" },
   kamigamo: { lat: 35.06051, lng: 135.75275, src: "cat" },

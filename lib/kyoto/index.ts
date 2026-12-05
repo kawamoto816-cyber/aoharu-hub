@@ -25,6 +25,7 @@ import { HONPOJI } from "./spots/honpoji";
 import { UHOIN } from "./spots/uhoin";
 import { ENTSUJI } from "./spots/entsuji";
 import { NASHINOKI } from "./spots/nashinoki";
+import { REIKANJI } from "./spots/reikanji";
 import { GENKOAN } from "./spots/genkoan";
 import { GINKAKUJI } from "./spots/ginkakuji";
 import { GIOJI } from "./spots/gioji";
@@ -201,6 +202,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   UHOIN,
   ENTSUJI,
   NASHINOKI,
+  REIKANJI,
 ];
 
 export function kyotoSpotHref(id: string): string {

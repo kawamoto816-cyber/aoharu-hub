@@ -174,6 +174,7 @@ export const HISOKA_PLACES: HisokaPlace[] = [
     scene: "まことの花編",
     level: "multi",
     sources: [1, 3],
+    spot: "reikanji",
   },
   { name: "下御霊神社", works: "Rouge 継承", level: "single", sources: [1] },
   { name: "旧邸御室", works: "Rouge 継承", level: "single", sources: [1] },
