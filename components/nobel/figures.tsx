@@ -11410,6 +11410,234 @@ function KocherKeep() {
   );
 }
 
+function WaalsGap() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        強くおすと気体は法則からずれる。臨界温度より上では液体と気体がつながる
+      </title>
+      <rect
+        x="20"
+        y="30"
+        width="140"
+        height="80"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="56"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        気体
+      </text>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle
+          key={i}
+          cx={40 + i * 25}
+          cy={84 + (i % 2) * 10}
+          r="5"
+          fill={BLUE}
+        />
+      ))}
+      <rect
+        x="200"
+        y="30"
+        width="140"
+        height="80"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="56"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        液体
+      </text>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <circle
+          key={i}
+          cx={222 + (i % 4) * 30}
+          cy={78 + Math.floor(i / 4) * 14}
+          r="6"
+          fill={INK}
+        />
+      ))}
+      <text x="180" y="76" textAnchor="middle" fontSize="18" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10.5" {...T}>
+        気体と液体は、どんな関係なのか
+      </text>
+    </svg>
+  );
+}
+
+function WaalsMolecule() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>分子には大きさがあり、分子どうしは引き合う</title>
+      <circle
+        cx="100"
+        cy="80"
+        r="26"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <circle
+        cx="200"
+        cy="80"
+        r="26"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <line
+        x1="128"
+        y1="80"
+        x2="172"
+        y2="80"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <text x="150" y="72" textAnchor="middle" fontSize="10" fill={RED}>
+        引き合う
+      </text>
+      <line
+        x1="74"
+        y1="118"
+        x2="126"
+        y2="118"
+        stroke={GRAY}
+        strokeWidth="1.3"
+      />
+      <text x="100" y="134" textAnchor="middle" fontSize="10" {...T}>
+        大きさがある
+      </text>
+      <text
+        x="290"
+        y="72"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        この2つを
+      </text>
+      <text
+        x="290"
+        y="90"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        式に入れた
+      </text>
+      <text x="180" y="166" textAnchor="middle" fontSize="10" fill={GRAY}>
+        引き合う力は、いま「ファン・デル・ワールス力」とよばれる
+      </text>
+    </svg>
+  );
+}
+
+function WaalsCritical() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        1873年：気体と液体は1つの式でつながる。1880年：対応状態の法則
+      </title>
+      <rect
+        x="20"
+        y="30"
+        width="90"
+        height="44"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="65"
+        y="57"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        液体
+      </text>
+      <rect
+        x="250"
+        y="30"
+        width="90"
+        height="44"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={BLUE}
+        strokeWidth="1.3"
+      />
+      <text
+        x="295"
+        y="57"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        気体
+      </text>
+      <line x1="110" y1="52" x2="250" y2="52" stroke={RED} strokeWidth="2.5" />
+      <text
+        x="180"
+        y="44"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        fill={RED}
+      >
+        1つの式（1873年）
+      </text>
+      <rect
+        x="70"
+        y="100"
+        width="220"
+        height="40"
+        rx="10"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x="180"
+        y="118"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        対応状態の法則（1880年）
+      </text>
+      <text x="180" y="133" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        臨界点の値から、ほかの物質も計算できる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -11575,6 +11803,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "kocher-neck": KocherNeck,
   "kocher-total": KocherTotal,
   "kocher-keep": KocherKeep,
+  "waals-gap": WaalsGap,
+  "waals-molecule": WaalsMolecule,
+  "waals-critical": WaalsCritical,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

@@ -198,7 +198,10 @@ export type NobelFigKey =
   | "lippmann-color"
   | "kocher-neck"
   | "kocher-total"
-  | "kocher-keep";
+  | "kocher-keep"
+  | "waals-gap"
+  | "waals-molecule"
+  | "waals-critical";
 
 export interface NobelLaureate {
   id: string;
