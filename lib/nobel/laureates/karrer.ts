@@ -111,6 +111,10 @@ export const KARRER: NobelLaureate = {
     { label: "エールリッヒ（フランクフルトで）", href: "/learn/nobel/ehrlich" },
     { label: "クーン（カロテノイドとビタミン）", href: "/learn/nobel/kuhn" },
     { label: "ダム（ビタミンK）", href: "/learn/nobel/dam" },
+    {
+      label: "ヴィルタネン（牛乳のビタミンを守る）",
+      href: "/learn/nobel/virtanen",
+    },
   ],
   sources: [
     {

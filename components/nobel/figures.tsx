@@ -22408,6 +22408,200 @@ function PauliNucleus() {
   );
 }
 
+function VirtanenQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>夏の牧草の栄養を、冬までどう守る？</title>
+      <rect
+        x="30"
+        y="40"
+        width="110"
+        height="80"
+        rx="8"
+        fill="#ECFDF5"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      {[50, 70, 90, 110, 130].map((x) => (
+        <path
+          key={x}
+          d={`M${x - 10} 110 Q${x - 6} 80 ${x - 12} 60`}
+          fill="none"
+          stroke={GREEN}
+          strokeWidth="3"
+        />
+      ))}
+      <text x="85" y="140" textAnchor="middle" fontSize="12" {...T}>
+        夏の牧草
+      </text>
+      <rect
+        x="220"
+        y="40"
+        width="110"
+        height="80"
+        rx="8"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      {[
+        [245, 60],
+        [290, 55],
+        [265, 90],
+        [310, 95],
+      ].map(([x, y], i) => (
+        <text key={i} x={x} y={y} fontSize="16" fill={BLUE}>
+          ＊
+        </text>
+      ))}
+      <text x="275" y="140" textAnchor="middle" fontSize="12" {...T}>
+        冬
+      </text>
+      <line
+        x1="150"
+        y1="80"
+        x2="208"
+        y2="80"
+        stroke={GRAY}
+        strokeWidth="2"
+        markerEnd="url(#varr)"
+      />
+      <defs>
+        <marker
+          id="varr"
+          markerWidth="8"
+          markerHeight="8"
+          refX="6"
+          refY="4"
+          orient="auto"
+        >
+          <path d="M0 0 L8 4 L0 8 z" fill={GRAY} />
+        </marker>
+      </defs>
+      <text
+        x="180"
+        y="30"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        栄養は守れる？
+      </text>
+    </svg>
+  );
+}
+
+function VirtanenAcid() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酸を加えて、牧草の中の変化をおさえる</title>
+      <rect
+        x="120"
+        y="45"
+        width="120"
+        height="85"
+        rx="6"
+        fill="#ECFDF5"
+        stroke={GREEN}
+        strokeWidth="1.5"
+      />
+      {[145, 170, 195, 220].map((x) => (
+        <path
+          key={x}
+          d={`M${x - 8} 122 Q${x - 4} 95 ${x - 10} 70`}
+          fill="none"
+          stroke={GREEN}
+          strokeWidth="3"
+        />
+      ))}
+      <path
+        d="M60 40 L80 40 L80 70 L95 95 L45 95 L60 70 Z"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="70" y="115" textAnchor="middle" fontSize="11" {...T}>
+        塩酸・硫酸
+      </text>
+      <line x1="98" y1="80" x2="115" y2="80" stroke={GRAY} strokeWidth="2" />
+      <text x="300" y="75" textAnchor="middle" fontSize="11" {...T}>
+        タンパク質
+      </text>
+      <text x="300" y="95" textAnchor="middle" fontSize="11" {...T}>
+        ビタミン
+      </text>
+      <text
+        x="300"
+        y="115"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        のこる
+      </text>
+      <text
+        x="180"
+        y="25"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        AIV法（1932年）
+      </text>
+    </svg>
+  );
+}
+
+function VirtanenMilk() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>保存した牧草で、一年じゅう栄養のある牛乳</title>
+      {["春", "夏", "秋", "冬"].map((m, i) => (
+        <g key={m}>
+          <rect
+            x={30 + i * 80}
+            y="50"
+            width="60"
+            height="60"
+            rx="8"
+            fill="#F3F4F6"
+            stroke={GRAY}
+            strokeWidth="1.2"
+          />
+          <path
+            d={`M${50 + i * 80} 62 L${70 + i * 80} 62 L${72 + i * 80} 100 L${48 + i * 80} 100 Z`}
+            fill="#FFFFFF"
+            stroke={BLUE}
+            strokeWidth="1.5"
+          />
+          <text
+            x={60 + i * 80}
+            y="130"
+            textAnchor="middle"
+            fontSize="12"
+            {...T}
+          >
+            {m}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="30"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        冬でも栄養のある牛乳
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -22795,6 +22989,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "pauli-question": PauliQuestion,
   "pauli-seats": PauliSeats,
   "pauli-nucleus": PauliNucleus,
+  "virtanen-question": VirtanenQuestion,
+  "virtanen-acid": VirtanenAcid,
+  "virtanen-milk": VirtanenMilk,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

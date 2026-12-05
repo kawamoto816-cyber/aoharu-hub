@@ -420,7 +420,10 @@ export type NobelFigKey =
   | "gasser-arrive"
   | "pauli-question"
   | "pauli-seats"
-  | "pauli-nucleus";
+  | "pauli-nucleus"
+  | "virtanen-question"
+  | "virtanen-acid"
+  | "virtanen-milk";
 
 export interface NobelLaureate {
   id: string;

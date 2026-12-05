@@ -107,6 +107,10 @@ export const HARDEN: NobelLaureate = {
     { label: "高校理科（生物・代謝と酵素）", href: "/learn/ko-rika" },
     { label: "ブフナー（酵母のない発酵）", href: "/learn/nobel/buchner" },
     { label: "ホプキンズ（ビタミン）", href: "/learn/nobel/hopkins" },
+    {
+      label: "ヴィルタネン（補酵素の発酵の研究）",
+      href: "/learn/nobel/virtanen",
+    },
   ],
   sources: [
     {
