@@ -107,7 +107,10 @@ export const ARRHENIUS: NobelLaureate = {
     { label: "中学理科（水溶液とイオン）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・電解質と電離）", href: "/learn/ko-rika" },
     { label: "オストワルト（触媒）", href: "/learn/nobel/ostwald" },
-    { label: "ラムゼー（貴ガスの発見）", href: "/learn/nobel/ramsay" },
+    {
+      label: "ファント・ホッフ（立体化学と浸透圧）",
+      href: "/learn/nobel/vanthoff",
+    },
   ],
   sources: [
     {

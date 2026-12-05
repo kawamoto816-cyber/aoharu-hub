@@ -174,7 +174,10 @@ export type NobelFigKey =
   | "arrhenius-timeline"
   | "cajal-question"
   | "cajal-stain"
-  | "cajal-two";
+  | "cajal-two"
+  | "vanthoff-flat"
+  | "vanthoff-3d"
+  | "vanthoff-osmotic";
 
 export interface NobelLaureate {
   id: string;

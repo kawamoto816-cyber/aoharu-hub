@@ -9810,6 +9810,254 @@ function CajalTwo() {
   );
 }
 
+// ファント・ホッフ：平らな構造式では説明しきれない
+function VanthoffFlat() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        紙の上の平らな構造式では、同じ原子でできているのに性質がちがう物質を説明しきれなかった
+      </title>
+      {[0, 1].map((k) => (
+        <g key={k} transform={`translate(${40 + k * 170} 20)`}>
+          <circle
+            cx="50"
+            cy="50"
+            r="14"
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x="50"
+            y="55"
+            textAnchor="middle"
+            fontSize="12"
+            fontWeight="900"
+            {...T}
+          >
+            C
+          </text>
+          {[
+            [50, 8],
+            [92, 50],
+            [50, 92],
+            [8, 50],
+          ].map(([x, y], i) => (
+            <g key={i}>
+              <line
+                x1="50"
+                y1="50"
+                x2={x}
+                y2={y}
+                stroke={INK}
+                strokeWidth="1.5"
+              />
+              <circle
+                cx={x}
+                cy={y}
+                r="9"
+                fill={[RED, BLUE, YEL, GRAY][(i + k * 1) % 4]}
+                stroke={INK}
+                strokeWidth="1"
+              />
+            </g>
+          ))}
+          <circle
+            cx="50"
+            cy="50"
+            r="14"
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          <text
+            x="50"
+            y="55"
+            textAnchor="middle"
+            fontSize="12"
+            fontWeight="900"
+            {...T}
+          >
+            C
+          </text>
+        </g>
+      ))}
+      <text x="180" y="150" textAnchor="middle" fontSize="10.5" {...T}>
+        紙の上だと、つながり方は同じに見える。なのに性質がちがう？
+      </text>
+    </svg>
+  );
+}
+
+// ファント・ホッフ：炭素の手は空間の決まった向きにのびる（立体）
+function Vanthoff3d() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        炭素原子の手は空間の決まった向きにのびる。立体で考えると、平らな図では同じに見えた2つがちがう形だとわかる
+      </title>
+      {[0, 1].map((k) => {
+        const s = k === 0 ? 1 : -1;
+        const cx = k === 0 ? 100 : 260;
+        return (
+          <g key={k}>
+            <line
+              x1={cx}
+              y1="80"
+              x2={cx}
+              y2="30"
+              stroke={INK}
+              strokeWidth="2"
+            />
+            <line
+              x1={cx}
+              y1="80"
+              x2={cx - 40 * s}
+              y2="115"
+              stroke={INK}
+              strokeWidth="2"
+            />
+            <line
+              x1={cx}
+              y1="80"
+              x2={cx + 44 * s}
+              y2="105"
+              stroke={INK}
+              strokeWidth="4"
+            />
+            <line
+              x1={cx}
+              y1="80"
+              x2={cx + 14 * s}
+              y2="125"
+              stroke={INK}
+              strokeWidth="1.2"
+              strokeDasharray="4 3"
+            />
+            <circle cx={cx} cy="30" r="9" fill={RED} stroke={INK} />
+            <circle cx={cx - 40 * s} cy="115" r="9" fill={BLUE} stroke={INK} />
+            <circle cx={cx + 44 * s} cy="105" r="9" fill={YEL} stroke={INK} />
+            <circle cx={cx + 14 * s} cy="125" r="9" fill={GRAY} stroke={INK} />
+            <circle
+              cx={cx}
+              cy="80"
+              r="12"
+              fill="#fff"
+              stroke={INK}
+              strokeWidth="1.5"
+            />
+            <text
+              x={cx}
+              y="84"
+              textAnchor="middle"
+              fontSize="11"
+              fontWeight="900"
+              {...T}
+            >
+              C
+            </text>
+          </g>
+        );
+      })}
+      <line
+        x1="180"
+        y1="20"
+        x2="180"
+        y2="130"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+      />
+      <text x="180" y="150" textAnchor="middle" fontSize="10.5" {...T}>
+        立体で考えると、平らな図では同じに見えた2つが、ちがう形だとわかる
+      </text>
+      <text x="180" y="166" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        図はイメージです（太い線は手前、点線はおく）
+      </text>
+    </svg>
+  );
+}
+
+// ファント・ホッフ：うすい溶液の浸透圧は、気体の圧力と同じ形の式
+function VanthoffOsmotic() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        うすい溶液の浸透圧は、濃さと温度に比例し、気体の圧力と同じ形の式で表せる
+      </title>
+      <rect
+        x="20"
+        y="20"
+        width="140"
+        height="90"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="46"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        気体の圧力
+      </text>
+      <text x="90" y="80" textAnchor="middle" fontSize="11" {...T}>
+        量と温度に比例
+      </text>
+      <text
+        x="180"
+        y="70"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ＝
+      </text>
+      <rect
+        x="200"
+        y="20"
+        width="140"
+        height="90"
+        rx="10"
+        fill="#FFF7D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="46"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        うすい溶液の浸透圧
+      </text>
+      <text x="270" y="80" textAnchor="middle" fontSize="11" {...T}>
+        濃さと温度に比例
+      </text>
+      <text
+        x="180"
+        y="138"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        同じ形の式で表せる（1885年）
+      </text>
+      <text x="180" y="158" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        アボガドロの法則が溶液にもあてはまる（授賞式のスピーチ）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -9951,6 +10199,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "cajal-question": CajalQuestion,
   "cajal-stain": CajalStain,
   "cajal-two": CajalTwo,
+  "vanthoff-flat": VanthoffFlat,
+  "vanthoff-3d": Vanthoff3d,
+  "vanthoff-osmotic": VanthoffOsmotic,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
