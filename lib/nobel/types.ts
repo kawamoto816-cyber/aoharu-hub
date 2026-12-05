@@ -153,7 +153,10 @@ export type NobelFigKey =
   | "ehrlich-two"
   | "behring-toxin"
   | "behring-serum"
-  | "behring-timeline";
+  | "behring-timeline"
+  | "ross-question"
+  | "ross-cycle"
+  | "ross-timeline";
 
 export interface NobelLaureate {
   id: string;

@@ -8507,6 +8507,209 @@ function BehringTimeline() {
   );
 }
 
+// ロス：わかっていたこと（ラヴラン）と、まだわからなかったこと
+function RossQuestion() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        マラリアの原虫は血の中にいるとわかっていた。どうやって体に入るのかがわからなかった
+      </title>
+      <rect
+        x="10"
+        y="20"
+        width="150"
+        height="100"
+        rx="10"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="85"
+        y="42"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        わかっていた
+      </text>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={55 + i * 30}
+          cy="72"
+          r="10"
+          fill="#F6C7C0"
+          stroke={RED}
+          strokeWidth="1.2"
+        />
+      ))}
+      <text x="85" y="108" textAnchor="middle" fontSize="10" {...T}>
+        血の中に原虫（ラヴラン）
+      </text>
+      <rect
+        x="200"
+        y="20"
+        width="150"
+        height="100"
+        rx="10"
+        fill="#FFF7D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="275"
+        y="42"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        {...T}
+      >
+        わからなかった
+      </text>
+      <text
+        x="275"
+        y="80"
+        textAnchor="middle"
+        fontSize="28"
+        fontWeight="900"
+        fill={RED}
+      >
+        ?
+      </text>
+      <text x="275" y="108" textAnchor="middle" fontSize="10" {...T}>
+        どうやって体に入る？
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10.5" fill={BLUE}>
+        マンソンの考え：蚊が運ぶのでは？
+      </text>
+    </svg>
+  );
+}
+
+// ロス：原虫は蚊の体の中で育つ（スピーチの説明をもとにした図）
+function RossCycle() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>
+        蚊が血をすう。原虫は蚊の体の中で育つ。その蚊がまたさすと、原虫がうつる
+      </title>
+      <rect
+        x="20"
+        y="60"
+        width="80"
+        height="50"
+        rx="10"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="60"
+        y="90"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        鳥・人
+      </text>
+      <rect
+        x="260"
+        y="60"
+        width="80"
+        height="50"
+        rx="10"
+        fill="#FFF7D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="300"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        蚊
+      </text>
+      <text x="300" y="100" textAnchor="middle" fontSize="9.5" {...T}>
+        原虫が育つ
+      </text>
+      <path
+        d="M104 72 Q180 30 256 72"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <path
+        d="M248 66 L257 72 L247 76"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="180" y="40" textAnchor="middle" fontSize="10.5" fill={RED}>
+        血をすうと原虫が蚊へ
+      </text>
+      <path
+        d="M256 100 Q180 142 104 100"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <path
+        d="M112 95 L103 100 L113 105"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="180" y="148" textAnchor="middle" fontSize="10.5" fill={BLUE}>
+        その蚊がさすと、原虫がうつる
+      </text>
+      <text x="180" y="172" textAnchor="middle" fontSize="9.5" fill={GRAY}>
+        ロスは鳥のマラリアで確かめた。人ではグラッシらが確かめた
+      </text>
+    </svg>
+  );
+}
+
+// ロスの年表
+function RossTimeline() {
+  const ev: [string, string][] = [
+    ["1881年", "インド医務局に入る"],
+    ["1894年", "インドで実験を始める"],
+    ["1897年", "蚊の胃のかべに原虫を見つける（8月）"],
+    ["1899年", "リバプール熱帯医学校へ"],
+    ["1902年", "ノーベル生理学・医学賞"],
+  ];
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>ロスの年表</title>
+      <line x1="30" y1="20" x2="30" y2="184" stroke={GRAY} strokeWidth="2" />
+      {ev.map(([y, t], i) => (
+        <g key={y} transform={`translate(0 ${26 + i * 38})`}>
+          <circle
+            cx="30"
+            cy="0"
+            r="6"
+            fill={i === 2 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1.2"
+          />
+          <text x="44" y="4" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <text x="104" y="4" fontSize="10.5" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -8627,6 +8830,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "behring-toxin": BehringToxin,
   "behring-serum": BehringSerum,
   "behring-timeline": BehringTimeline,
+  "ross-question": RossQuestion,
+  "ross-cycle": RossCycle,
+  "ross-timeline": RossTimeline,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
