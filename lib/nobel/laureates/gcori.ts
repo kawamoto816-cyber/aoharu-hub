@@ -111,6 +111,7 @@ export const GCORI: NobelLaureate = {
     { label: "中学理科（消化と吸収）", href: "/learn/chu-rika" },
     { label: "キュリー（女性の受賞者）", href: "/learn/nobel/curie" },
     { label: "高校理科（生物・代謝とエネルギー）", href: "/learn/ko-rika" },
+    { label: "ウサイ（同じ年の受賞）", href: "/learn/nobel/houssay" },
   ],
   sources: [
     {

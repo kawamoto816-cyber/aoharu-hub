@@ -111,6 +111,7 @@ export const CCORI: NobelLaureate = {
       label: "ゲルティー・コリ（妻・いっしょに受賞）",
       href: "/learn/nobel/gcori",
     },
+    { label: "ウサイ（同じ年の受賞）", href: "/learn/nobel/houssay" },
   ],
   sources: [
     {

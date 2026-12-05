@@ -453,7 +453,10 @@ export type NobelFigKey =
   | "robinson-synthesis"
   | "ccori-question"
   | "ccori-cycle"
-  | "ccori-testtube";
+  | "ccori-testtube"
+  | "houssay-question"
+  | "houssay-pituitary"
+  | "houssay-balance";
 
 export interface NobelLaureate {
   id: string;

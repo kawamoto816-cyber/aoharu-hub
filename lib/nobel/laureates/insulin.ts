@@ -119,6 +119,10 @@ export const INSULIN: NobelLaureate = {
     { label: "高校理科（生物・ホルモンと血糖）", href: "/learn/ko-rika" },
     { label: "フレミング（ペニシリンの発見）", href: "/learn/nobel/fleming" },
     { label: "パブロフ（消化のしくみ）", href: "/learn/nobel/pavlov" },
+    {
+      label: "ウサイ（下垂体のホルモンとインスリン）",
+      href: "/learn/nobel/houssay",
+    },
   ],
   sources: [
     {

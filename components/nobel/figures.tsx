@@ -23989,6 +23989,158 @@ function CcoriTesttube() {
   );
 }
 
+function HoussayQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>下垂体も、糖の使われ方にかかわる？</title>
+      <ellipse
+        cx="90"
+        cy="70"
+        rx="60"
+        ry="45"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="90" y="60" textAnchor="middle" fontSize="11" {...T}>
+        脳
+      </text>
+      <circle cx="95" cy="118" r="9" fill={RED} />
+      <text
+        x="95"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        下垂体
+      </text>
+      <rect
+        x="230"
+        y="60"
+        width="100"
+        height="40"
+        rx="8"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="280" y="85" textAnchor="middle" fontSize="12" {...T}>
+        糖を使う
+      </text>
+      <text
+        x="170"
+        y="95"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function HoussayPituitary() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>下垂体の前の部分（前葉）からホルモンが出る</title>
+      <ellipse
+        cx="180"
+        cy="70"
+        rx="45"
+        ry="30"
+        fill="#FEE2E2"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <line
+        x1="180"
+        y1="40"
+        x2="180"
+        y2="100"
+        stroke={RED}
+        strokeWidth="1.5"
+        strokeDasharray="4 3"
+      />
+      <text
+        x="155"
+        y="75"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        前葉
+      </text>
+      <text x="205" y="75" textAnchor="middle" fontSize="11" {...T}>
+        後葉
+      </text>
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={120 - i * 25} cy={110 + i * 10} r="5" fill={BLUE} />
+      ))}
+      <text
+        x="70"
+        y="150"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        ホルモン
+      </text>
+    </svg>
+  );
+}
+
+function HoussayBalance() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>下垂体のホルモンとインスリンが、つりあいをとる</title>
+      <line x1="80" y1="70" x2="280" y2="70" stroke={INK} strokeWidth="3" />
+      <polygon points="180,70 165,110 195,110" fill={GRAY} />
+      <rect
+        x="60"
+        y="35"
+        width="80"
+        height="30"
+        rx="6"
+        fill="#DBEAFE"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="100" y="55" textAnchor="middle" fontSize="11" {...T}>
+        インスリン
+      </text>
+      <rect
+        x="220"
+        y="35"
+        width="100"
+        height="30"
+        rx="6"
+        fill="#FEE2E2"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="270" y="55" textAnchor="middle" fontSize="11" {...T}>
+        前葉のホルモン
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        つりあいで糖を調節
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -24409,6 +24561,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ccori-question": CcoriQuestion,
   "ccori-cycle": CcoriCycle,
   "ccori-testtube": CcoriTesttube,
+  "houssay-question": HoussayQuestion,
+  "houssay-pituitary": HoussayPituitary,
+  "houssay-balance": HoussayBalance,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
