@@ -116,6 +116,7 @@ export const BARKLA: NobelLaureate = {
       label: "シーグバーン（X線の波長を正確にはかる）",
       href: "/learn/nobel/siegbahn",
     },
+    { label: "コンプトン（コンプトン効果）", href: "/learn/nobel/compton" },
   ],
   sources: [
     {

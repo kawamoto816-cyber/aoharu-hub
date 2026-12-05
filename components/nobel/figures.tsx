@@ -16072,6 +16072,115 @@ function WielandSteroid() {
   );
 }
 
+function ComptonQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光は波なのか、つぶなのか</title>
+      <path
+        d="M30 60 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="90" y="100" textAnchor="middle" fontSize="11" {...T}>
+        波？
+      </text>
+      <circle cx="250" cy="60" r="7" fill={YEL} />
+      <circle cx="280" cy="60" r="7" fill={YEL} />
+      <circle cx="310" cy="60" r="7" fill={YEL} />
+      <text x="280" y="100" textAnchor="middle" fontSize="11" {...T}>
+        つぶ？
+      </text>
+      <text x="180" y="65" textAnchor="middle" fontSize="18" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fill={GRAY}>
+        X線（目に見えない光のなかま）
+      </text>
+    </svg>
+  );
+}
+
+function ComptonHit() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>X線を電子にあてる</title>
+      <path
+        d="M20 80 q6 -10 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="70" y="60" textAnchor="middle" fontSize="10" {...T}>
+        X線
+      </text>
+      <circle
+        cx="160"
+        cy="80"
+        r="12"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text x="160" y="84" textAnchor="middle" fontSize="10" {...T}>
+        e
+      </text>
+      <text x="160" y="115" textAnchor="middle" fontSize="10" {...T}>
+        電子
+      </text>
+      <path
+        d="M175 70 q10 -18 20 -10 t20 -10 t20 -10 t20 -10 t20 -10"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="300" y="30" textAnchor="middle" fontSize="10" fill={RED}>
+        はねかえったX線
+      </text>
+      <line x1="172" y1="90" x2="250" y2="130" stroke={INK} strokeWidth="1.5" />
+      <text x="290" y="135" textAnchor="middle" fontSize="10" {...T}>
+        電子もとび出す
+      </text>
+    </svg>
+  );
+}
+
+function ComptonWave() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>はねかえったX線は、波長が長くなる</title>
+      <text x="20" y="45" fontSize="10" {...T}>
+        あてる前
+      </text>
+      <path
+        d="M90 40 q5 -10 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="20" y="105" fontSize="10" {...T}>
+        はねかえり
+      </text>
+      <path
+        d="M90 100 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        波長がのびた ＝ エネルギーの一部が電子にわたった
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -16321,6 +16430,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "wieland-bile": WielandBile,
   "wieland-study": WielandStudy,
   "wieland-steroid": WielandSteroid,
+  "compton-question": ComptonQuestion,
+  "compton-hit": ComptonHit,
+  "compton-wave": ComptonWave,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

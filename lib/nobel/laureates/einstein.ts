@@ -130,6 +130,7 @@ export const EINSTEIN: NobelLaureate = {
       label: "ペラン（ブラウン運動を実験でたしかめた）",
       href: "/learn/nobel/perrin",
     },
+    { label: "コンプトン（コンプトン効果）", href: "/learn/nobel/compton" },
   ],
   sources: [
     {

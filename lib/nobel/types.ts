@@ -282,7 +282,10 @@ export type NobelFigKey =
   | "svedberg-sediment"
   | "wieland-bile"
   | "wieland-study"
-  | "wieland-steroid";
+  | "wieland-steroid"
+  | "compton-question"
+  | "compton-hit"
+  | "compton-wave";
 
 export interface NobelLaureate {
   id: string;
