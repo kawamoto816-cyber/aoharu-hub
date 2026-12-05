@@ -112,6 +112,10 @@ export const BARKLA: NobelLaureate = {
     { label: "高校理科（物理・原子）", href: "/learn/ko-rika" },
     { label: "レントゲン（X線の発見）", href: "/learn/nobel/rontgen" },
     { label: "ラウエ（結晶によるX線の回折）", href: "/learn/nobel/laue" },
+    {
+      label: "シーグバーン（X線の波長を正確にはかる）",
+      href: "/learn/nobel/siegbahn",
+    },
   ],
   sources: [
     {

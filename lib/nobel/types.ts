@@ -264,7 +264,10 @@ export type NobelFigKey =
   | "meyerhof-cycle"
   | "pregl-little"
   | "pregl-balance"
-  | "pregl-mg";
+  | "pregl-mg"
+  | "siegbahn-question"
+  | "siegbahn-spectrograph"
+  | "siegbahn-levels";
 
 export interface NobelLaureate {
   id: string;

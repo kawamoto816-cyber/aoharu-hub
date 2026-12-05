@@ -15201,6 +15201,159 @@ function PreglMg() {
   );
 }
 
+function SiegbahnQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>元素ごとの特性X線の波長は、正確にはどれくらいか</title>
+      <circle
+        cx="70"
+        cy="80"
+        r="30"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="70"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        元素
+      </text>
+      <path
+        d="M110 80 q8 -12 16 0 t16 0 t16 0 t16 0 t16 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="150" y="55" textAnchor="middle" fontSize="10" {...T}>
+        特性X線
+      </text>
+      <rect
+        x="220"
+        y="50"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text x="280" y="75" textAnchor="middle" fontSize="10" {...T}>
+        波長は
+      </text>
+      <text x="280" y="96" textAnchor="middle" fontSize="14" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function SiegbahnSpectrograph() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>分光器でX線を分け、角度をとても細かく読みとる</title>
+      <line x1="20" y1="85" x2="160" y2="85" stroke={RED} strokeWidth="2.5" />
+      <text x="80" y="75" textAnchor="middle" fontSize="10" {...T}>
+        X線
+      </text>
+      <rect
+        x="160"
+        y="55"
+        width="16"
+        height="60"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="168" y="135" textAnchor="middle" fontSize="9" {...T}>
+        結晶
+      </text>
+      <line x1="176" y1="85" x2="320" y2="40" stroke={RED} strokeWidth="2" />
+      <line x1="176" y1="85" x2="320" y2="70" stroke={YEL} strokeWidth="2" />
+      <line x1="176" y1="85" x2="320" y2="100" stroke={BLUE} strokeWidth="2" />
+      <path
+        d="M220 85 A44 44 0 0 0 216 66"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1"
+      />
+      <text
+        x="300"
+        y="150"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        角度を細かく読む
+      </text>
+    </svg>
+  );
+}
+
+function SiegbahnLevels() {
+  const ys = [40, 70, 95, 115, 130];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>原子の中の電子のエネルギーのようすがわかった</title>
+      {ys.map((y, i) => (
+        <line
+          key={i}
+          x1="60"
+          y1={y}
+          x2="220"
+          y2={y}
+          stroke={i === 0 ? RED : BLUE}
+          strokeWidth="2"
+        />
+      ))}
+      <text x="40" y="45" textAnchor="end" fontSize="9" {...T}>
+        高い
+      </text>
+      <text x="40" y="135" textAnchor="end" fontSize="9" {...T}>
+        低い
+      </text>
+      <text x="140" y="160" textAnchor="middle" fontSize="10" {...T}>
+        電子のエネルギーの段（図はイメージ）
+      </text>
+      <rect
+        x="240"
+        y="60"
+        width="105"
+        height="50"
+        rx="8"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.2"
+      />
+      <text
+        x="292"
+        y="82"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        新しい系列を
+      </text>
+      <text
+        x="292"
+        y="98"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        たくさん発見
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -15432,6 +15585,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "pregl-little": PreglLittle,
   "pregl-balance": PreglBalance,
   "pregl-mg": PreglMg,
+  "siegbahn-question": SiegbahnQuestion,
+  "siegbahn-spectrograph": SiegbahnSpectrograph,
+  "siegbahn-levels": SiegbahnLevels,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
