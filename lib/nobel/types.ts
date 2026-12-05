@@ -144,7 +144,10 @@ export type NobelFigKey =
   | "becquerel-timeline"
   | "jjthomson-tube"
   | "jjthomson-mass"
-  | "jjthomson-timeline";
+  | "jjthomson-timeline"
+  | "marconi-wire"
+  | "marconi-distance"
+  | "marconi-braun";
 
 export interface NobelLaureate {
   id: string;

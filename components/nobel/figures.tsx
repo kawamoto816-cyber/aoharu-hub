@@ -7911,6 +7911,217 @@ function JjthomsonTimeline() {
   );
 }
 
+// マルコーニ：電線をはる有線の電信と、電波で送る無線電信のちがい
+function MarconiWire() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        有線の電信は電線で結ぶ。無線電信は電波で、電線なしに海もこえる
+      </title>
+      <text x="12" y="22" fontSize="12" fontWeight="900" {...T}>
+        有線の電信
+      </text>
+      <rect
+        x="20"
+        y="36"
+        width="34"
+        height="26"
+        rx="4"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="306"
+        y="36"
+        width="34"
+        height="26"
+        rx="4"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <line x1="54" y1="49" x2="306" y2="49" stroke={INK} strokeWidth="2" />
+      <text x="180" y="42" textAnchor="middle" fontSize="10.5" fill={GRAY}>
+        電線をはらないと、とどかない
+      </text>
+      <text x="12" y="98" fontSize="12" fontWeight="900" {...T}>
+        無線電信
+      </text>
+      <rect
+        x="20"
+        y="130"
+        width="34"
+        height="26"
+        rx="4"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <line x1="37" y1="130" x2="37" y2="108" stroke={INK} strokeWidth="1.5" />
+      <rect
+        x="306"
+        y="130"
+        width="34"
+        height="26"
+        rx="4"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <line
+        x1="323"
+        y1="130"
+        x2="323"
+        y2="108"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {[0, 1, 2].map((i) => (
+        <path
+          key={i}
+          d={`M${60 + i * 14} ${104 - i * 6} q${10 + i * 6} ${8 + i * 4} 0 ${18 + i * 10}`}
+          fill="none"
+          stroke={BLUE}
+          strokeWidth="1.8"
+        />
+      ))}
+      <path
+        d="M120 150 q30 -8 60 0 t60 0 t60 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="1.2"
+        opacity="0.5"
+      />
+      <text x="180" y="176" textAnchor="middle" fontSize="10.5" fill={BLUE}>
+        電波で送る。海の上の船にもとどく
+      </text>
+    </svg>
+  );
+}
+
+// マルコーニ：とどいた距離の記録（棒の長さは実際の比ではない）
+function MarconiDistance() {
+  const ev: [string, string, number][] = [
+    ["1895年", "父の家の実験　約2.4km", 40],
+    ["1897年", "スペツィア　約19km", 80],
+    ["1899年", "イギリス海峡をこえる", 140],
+    ["1901年", "大西洋をこえる　約3400km", 240],
+  ];
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>
+        マルコーニの無線がとどいた距離の記録。1895年の約2.4kmから、1901年の大西洋横断へ
+      </title>
+      {ev.map(([y, t, w], i) => (
+        <g key={y} transform={`translate(0 ${18 + i * 42})`}>
+          <text x="8" y="16" fontSize="11" fontWeight="900" fill={BLUE}>
+            {y}
+          </text>
+          <rect
+            x="60"
+            y="4"
+            width={w}
+            height="16"
+            rx="3"
+            fill={i === 3 ? RED : YEL}
+            stroke={INK}
+            strokeWidth="1"
+          />
+          <text x="62" y="36" fontSize="10.5" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="194" textAnchor="middle" fontSize="10" fill={GRAY}>
+        棒の長さは順番を示すだけで、実際の距離の比ではありません
+      </text>
+    </svg>
+  );
+}
+
+// マルコーニとブラウン：2人の仕事の分担（授賞式のスピーチの説明）
+function MarconiBraun() {
+  return (
+    <svg viewBox="0 0 360 190" role="img" className="block h-auto w-full">
+      <title>
+        マルコーニは無線電信を使えるしくみに仕上げ、ブラウンは送信機の回路を改良した
+      </title>
+      <rect
+        x="10"
+        y="14"
+        width="160"
+        height="120"
+        rx="10"
+        fill="#FFF7D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="36"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        マルコーニ
+      </text>
+      <text x="90" y="62" textAnchor="middle" fontSize="10.5" {...T}>
+        無線電信を
+      </text>
+      <text x="90" y="78" textAnchor="middle" fontSize="10.5" {...T}>
+        使えるしくみに仕上げた
+      </text>
+      <text x="90" y="104" textAnchor="middle" fontSize="10" fill={GRAY}>
+        最初の実験・特許・会社
+      </text>
+      <rect
+        x="190"
+        y="14"
+        width="160"
+        height="120"
+        rx="10"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="36"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        ブラウン
+      </text>
+      <text x="270" y="62" textAnchor="middle" fontSize="10.5" {...T}>
+        送信機の回路を改良
+      </text>
+      <text x="270" y="78" textAnchor="middle" fontSize="10.5" {...T}>
+        弱まる・まざるを減らした
+      </text>
+      <text x="270" y="104" textAnchor="middle" fontSize="10" fill={GRAY}>
+        ドイツ・シュトラスブルク大学
+      </text>
+      <text
+        x="180"
+        y="162"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        1909年 2人で ノーベル物理学賞
+      </text>
+      <text x="180" y="182" textAnchor="middle" fontSize="10" fill={GRAY}>
+        授賞式のスピーチの説明をもとにした図
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -8022,6 +8233,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "jjthomson-tube": JjthomsonTube,
   "jjthomson-mass": JjthomsonMass,
   "jjthomson-timeline": JjthomsonTimeline,
+  "marconi-wire": MarconiWire,
+  "marconi-distance": MarconiDistance,
+  "marconi-braun": MarconiBraun,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
