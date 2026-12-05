@@ -23459,6 +23459,126 @@ function StanleyCrystal() {
   );
 }
 
+function MullerFly({ x, y, c }: { x: number; y: number; c: string }) {
+  return (
+    <g>
+      <ellipse cx={x} cy={y} rx="12" ry="7" fill={c} />
+      <ellipse cx={x - 4} cy={y - 8} rx="7" ry="4" fill="#E5E7EB" />
+      <ellipse cx={x + 4} cy={y - 8} rx="7" ry="4" fill="#E5E7EB" />
+      <circle cx={x + 12} cy={y} r="4" fill={RED} />
+    </g>
+  );
+}
+
+function MullerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>突然変異は、何によって起こる？</title>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <MullerFly
+          key={i}
+          x={50 + (i % 3) * 60}
+          y={60 + Math.floor(i / 3) * 50}
+          c={i === 4 ? YEL : GRAY}
+        />
+      ))}
+      <text x="110" y="150" textAnchor="middle" fontSize="11" {...T}>
+        黄色が突然変異
+      </text>
+      <text
+        x="280"
+        y="85"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        何で起こる？
+      </text>
+    </svg>
+  );
+}
+
+function MullerXray() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ショウジョウバエにX線をあてる</title>
+      <rect
+        x="30"
+        y="55"
+        width="70"
+        height="50"
+        rx="6"
+        fill="#EFF6FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="65"
+        y="85"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        X線
+      </text>
+      {[65, 80, 95].map((y) => (
+        <line
+          key={y}
+          x1="105"
+          y1={y}
+          x2="215"
+          y2={y}
+          stroke={BLUE}
+          strokeWidth="1.5"
+          strokeDasharray="6 4"
+        />
+      ))}
+      <MullerFly x={260} y={80} c={GRAY} />
+      <text x="260" y="125" textAnchor="middle" fontSize="11" {...T}>
+        ショウジョウバエ
+      </text>
+    </svg>
+  );
+}
+
+function MullerDose() {
+  const bars = [
+    { label: "少ない", h: 25 },
+    { label: "中くらい", h: 55 },
+    { label: "多い", h: 95 },
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>X線の量が多いほど、突然変異も多い</title>
+      {bars.map((b, i) => (
+        <g key={b.label}>
+          <rect
+            x={70 + i * 80}
+            y={125 - b.h}
+            width="45"
+            height={b.h}
+            fill={YEL}
+          />
+          <text
+            x={92 + i * 80}
+            y="143"
+            textAnchor="middle"
+            fontSize="11"
+            {...T}
+          >
+            {b.label}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="20" textAnchor="middle" fontSize="11" {...T}>
+        X線の量と、突然変異の数（棒の長さは目安）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -23867,6 +23987,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "stanley-question": StanleyQuestion,
   "stanley-leaves": StanleyLeaves,
   "stanley-crystal": StanleyCrystal,
+  "muller-question": MullerQuestion,
+  "muller-xray": MullerXray,
+  "muller-dose": MullerDose,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

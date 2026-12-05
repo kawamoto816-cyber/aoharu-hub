@@ -166,6 +166,7 @@ export const RONTGEN: NobelLaureate = {
     { label: "マリー・キュリー（放射能の研究）", href: "/learn/nobel/curie" },
     { label: "アインシュタイン（光のつぶ）", href: "/learn/nobel/einstein" },
     { label: "バークラ（元素ごとの特性X線）", href: "/learn/nobel/barkla" },
+    { label: "マラー（X線で突然変異を起こした）", href: "/learn/nobel/muller" },
   ],
   sources: [
     {

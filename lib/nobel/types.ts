@@ -441,7 +441,10 @@ export type NobelFigKey =
   | "northrop-enzymes"
   | "stanley-question"
   | "stanley-leaves"
-  | "stanley-crystal";
+  | "stanley-crystal"
+  | "muller-question"
+  | "muller-xray"
+  | "muller-dose";
 
 export interface NobelLaureate {
   id: string;
