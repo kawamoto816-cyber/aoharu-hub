@@ -113,6 +113,7 @@ export const EHRLICH: NobelLaureate = {
     { label: "コッホ（結核菌の発見）", href: "/learn/nobel/koch" },
     { label: "フレミング（ペニシリンの発見）", href: "/learn/nobel/fleming" },
     { label: "ボルデ（抗体と補体）", href: "/learn/nobel/bordet" },
+    { label: "カラー（フランクフルトで）", href: "/learn/nobel/karrer" },
   ],
   sources: [
     {

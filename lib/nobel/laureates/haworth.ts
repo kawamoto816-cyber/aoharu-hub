@@ -115,6 +115,7 @@ export const HAWORTH: NobelLaureate = {
       label: "エミール・フィッシャー（糖の研究）",
       href: "/learn/nobel/efischer",
     },
+    { label: "カラー（同じ年の受賞）", href: "/learn/nobel/karrer" },
   ],
   sources: [
     {

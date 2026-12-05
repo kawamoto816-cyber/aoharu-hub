@@ -378,7 +378,10 @@ export type NobelFigKey =
   | "gpthomson-rings"
   | "haworth-question"
   | "haworth-ring"
-  | "haworth-vitaminc";
+  | "haworth-vitaminc"
+  | "karrer-question"
+  | "karrer-carotene"
+  | "karrer-vitamins";
 
 export interface NobelLaureate {
   id: string;

@@ -20700,6 +20700,135 @@ function HaworthVitaminc() {
   );
 }
 
+function KarrerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ビタミンは、どんな分子の形？</title>
+      {[
+        ["A", 90],
+        ["B2", 180],
+        ["C", 270],
+      ].map(([t, x]) => (
+        <g key={t as string}>
+          <circle
+            cx={x as number}
+            cy="65"
+            r="30"
+            fill="#FEF3C7"
+            stroke={GRAY}
+            strokeWidth="1.5"
+          />
+          <text
+            x={x as number}
+            y="71"
+            textAnchor="middle"
+            fontSize="16"
+            fontWeight="900"
+            fill={GRAY}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        ビタミンの形は、まだ一つもわからない
+      </text>
+    </svg>
+  );
+}
+
+function KarrerCarotene() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>植物の黄色い色素カロテノイドが、体の中でビタミンAに変わる</title>
+      <rect
+        x="25"
+        y="45"
+        width="120"
+        height="50"
+        rx="8"
+        fill="#FDE68A"
+        stroke="#D97706"
+        strokeWidth="1.5"
+      />
+      <text x="85" y="66" textAnchor="middle" fontSize="11" {...T}>
+        植物の黄色い色素
+      </text>
+      <text x="85" y="82" textAnchor="middle" fontSize="11" {...T}>
+        （カロテノイド）
+      </text>
+      <line x1="150" y1="70" x2="205" y2="70" stroke={GRAY} strokeWidth="2" />
+      <polygon points="205,64 217,70 205,76" fill={GRAY} />
+      <text x="182" y="58" textAnchor="middle" fontSize="10" {...T}>
+        体の中で
+      </text>
+      <rect
+        x="222"
+        y="45"
+        width="110"
+        height="50"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="277" y="75" textAnchor="middle" fontSize="12" {...T}>
+        ビタミンA
+      </text>
+    </svg>
+  );
+}
+
+function KarrerVitamins() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ビタミンAとB2の構造を決めた</title>
+      <rect
+        x="30"
+        y="35"
+        width="130"
+        height="70"
+        rx="8"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="95" y="62" textAnchor="middle" fontSize="12" {...T}>
+        ビタミンA
+      </text>
+      <text x="95" y="82" textAnchor="middle" fontSize="10" {...T}>
+        1931年・タラの肝油から
+      </text>
+      <rect
+        x="200"
+        y="35"
+        width="130"
+        height="70"
+        rx="8"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="265" y="62" textAnchor="middle" fontSize="12" {...T}>
+        ビタミンB2
+      </text>
+      <text x="265" y="82" textAnchor="middle" fontSize="10" {...T}>
+        1933年・構造を決める
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="11" {...T}>
+        構造がわかり、人の手で作る道が開けた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -21045,6 +21174,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "haworth-question": HaworthQuestion,
   "haworth-ring": HaworthRing,
   "haworth-vitaminc": HaworthVitaminc,
+  "karrer-question": KarrerQuestion,
+  "karrer-carotene": KarrerCarotene,
+  "karrer-vitamins": KarrerVitamins,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

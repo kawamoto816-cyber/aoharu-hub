@@ -106,6 +106,7 @@ export const WERNER: NobelLaureate = {
       label: "ファント・ホッフ（炭素の立体化学）",
       href: "/learn/nobel/vanthoff",
     },
+    { label: "カラー（教え子）", href: "/learn/nobel/karrer" },
   ],
   sources: [
     {
