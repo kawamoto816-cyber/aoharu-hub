@@ -237,7 +237,10 @@ export type NobelFigKey =
   | "barkla-elements"
   | "bordet-blood"
   | "bordet-two"
-  | "bordet-test";
+  | "bordet-test"
+  | "krogh-muscle"
+  | "krogh-capillary"
+  | "krogh-open";
 
 export interface NobelLaureate {
   id: string;

@@ -13723,6 +13723,221 @@ function BordetTest() {
   );
 }
 
+function KroghMuscle() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        運動すると、筋肉にたくさんの酸素がいる。どうやってとどくのか
+      </title>
+      <rect
+        x="30"
+        y="40"
+        width="140"
+        height="70"
+        rx="30"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="100"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        筋肉
+      </text>
+      <text x="100" y="130" textAnchor="middle" fontSize="10" {...T}>
+        運動すると酸素がたくさんいる
+      </text>
+      <text x="215" y="80" textAnchor="middle" fontSize="18" fill={GRAY}>
+        ←
+      </text>
+      <circle
+        cx="275"
+        cy="76"
+        r="22"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="275"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        O₂
+      </text>
+      <text x="275" y="125" textAnchor="middle" fontSize="16" fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function KroghCapillary() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        考えられていたこと：流れが速くなる。クローグの考え：毛細血管が開いたり閉じたりする
+      </title>
+      <rect
+        x="15"
+        y="20"
+        width="155"
+        height="130"
+        rx="10"
+        fill="#F4F5FA"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text
+        x="92"
+        y="42"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        それまでの考え
+      </text>
+      <line x1="35" y1="85" x2="150" y2="85" stroke={GRAY} strokeWidth="4" />
+      <polygon points="150,85 140,79 140,91" fill={GRAY} />
+      <text x="92" y="120" textAnchor="middle" fontSize="9" {...T}>
+        血液の流れが速くなる
+      </text>
+      <rect
+        x="190"
+        y="20"
+        width="155"
+        height="130"
+        rx="10"
+        fill="#FDEDE8"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="267"
+        y="42"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        クローグの考え
+      </text>
+      <line x1="210" y1="65" x2="325" y2="65" stroke={RED} strokeWidth="3" />
+      <line
+        x1="210"
+        y1="85"
+        x2="325"
+        y2="85"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="3 4"
+      />
+      <line x1="210" y1="105" x2="325" y2="105" stroke={RED} strokeWidth="3" />
+      <text x="267" y="132" textAnchor="middle" fontSize="9" {...T}>
+        毛細血管が開いたり閉じたり
+      </text>
+    </svg>
+  );
+}
+
+function KroghOpen() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        休んでいるときは開いている毛細血管が少なく、運動すると多くが開く
+      </title>
+      <text
+        x="90"
+        y="22"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        休んでいるとき
+      </text>
+      <text
+        x="270"
+        y="22"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        運動しているとき
+      </text>
+      <g transform="translate(-90,0)">
+        <line
+          x1="120"
+          y1="40"
+          x2="240"
+          y2="40"
+          stroke={GRAY}
+          strokeWidth="1.5"
+          strokeDasharray="3 4"
+        />
+        <line
+          x1="120"
+          y1="58"
+          x2="240"
+          y2="58"
+          stroke={GRAY}
+          strokeWidth="1.5"
+          strokeDasharray="3 4"
+        />
+        <line x1="120" y1="76" x2="240" y2="76" stroke={RED} strokeWidth="4" />
+        <line
+          x1="120"
+          y1="94"
+          x2="240"
+          y2="94"
+          stroke={GRAY}
+          strokeWidth="1.5"
+          strokeDasharray="3 4"
+        />
+        <line
+          x1="120"
+          y1="112"
+          x2="240"
+          y2="112"
+          stroke={GRAY}
+          strokeWidth="1.5"
+          strokeDasharray="3 4"
+        />
+      </g>
+      <g transform="translate(90,0)">
+        <line x1="120" y1="40" x2="240" y2="40" stroke={RED} strokeWidth="4" />
+        <line x1="120" y1="58" x2="240" y2="58" stroke={RED} strokeWidth="4" />
+        <line x1="120" y1="76" x2="240" y2="76" stroke={RED} strokeWidth="4" />
+        <line x1="120" y1="94" x2="240" y2="94" stroke={RED} strokeWidth="4" />
+        <line
+          x1="120"
+          y1="112"
+          x2="240"
+          y2="112"
+          stroke={RED}
+          strokeWidth="4"
+        />
+      </g>
+      <text x="90" y="150" textAnchor="middle" fontSize="9" {...T}>
+        開いているのは少し
+      </text>
+      <text x="270" y="150" textAnchor="middle" fontSize="9" {...T}>
+        閉じていたものも開く
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -13927,6 +14142,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bordet-blood": BordetBlood,
   "bordet-two": BordetTwo,
   "bordet-test": BordetTest,
+  "krogh-muscle": KroghMuscle,
+  "krogh-capillary": KroghCapillary,
+  "krogh-open": KroghOpen,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
