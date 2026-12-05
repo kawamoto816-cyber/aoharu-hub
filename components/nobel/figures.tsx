@@ -10236,6 +10236,200 @@ function EfischerPurine() {
   );
 }
 
+function MichelsonInterfere() {
+  const wave = (y: number, ph: number, a: number) => {
+    let d = "";
+    for (let x = 0; x <= 140; x += 4) {
+      const yy = y + a * Math.sin((x / 140) * 4 * Math.PI + ph);
+      d += (x === 0 ? "M" : "L") + (20 + x) + " " + yy.toFixed(1) + " ";
+    }
+    return d;
+  };
+  const wave2 = (ox: number, y: number, ph: number, a: number) => {
+    let d = "";
+    for (let x = 0; x <= 140; x += 4) {
+      const yy = y + a * Math.sin((x / 140) * 4 * Math.PI + ph);
+      d += (x === 0 ? "M" : "L") + (ox + x) + " " + yy.toFixed(1) + " ";
+    }
+    return d;
+  };
+  return (
+    <svg viewBox="0 0 360 200" role="img" className="block h-auto w-full">
+      <title>
+        光の波は、山と山が重なると強め合い、山と谷が重なると弱め合う
+      </title>
+      <text
+        x="90"
+        y="20"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        山と山 → 強め合う
+      </text>
+      <path d={wave(50, 0, 12)} fill="none" stroke={BLUE} strokeWidth="1.5" />
+      <path d={wave(80, 0, 12)} fill="none" stroke={BLUE} strokeWidth="1.5" />
+      <path d={wave(140, 0, 24)} fill="none" stroke={BLUE} strokeWidth="2.5" />
+      <text x="90" y="186" textAnchor="middle" fontSize="11" {...T}>
+        明るくなる
+      </text>
+      <text
+        x="270"
+        y="20"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        山と谷 → 弱め合う
+      </text>
+      <path
+        d={wave2(200, 50, 0, 12)}
+        fill="none"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <path
+        d={wave2(200, 80, Math.PI, 12)}
+        fill="none"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <line
+        x1="200"
+        y1="140"
+        x2="340"
+        y2="140"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text x="270" y="186" textAnchor="middle" fontSize="11" {...T}>
+        暗くなる
+      </text>
+      <text x="180" y="112" textAnchor="middle" fontSize="16" fill={GRAY}>
+        ＋
+      </text>
+    </svg>
+  );
+}
+
+function MichelsonDevice() {
+  return (
+    <svg viewBox="0 0 360 220" role="img" className="block h-auto w-full">
+      <title>
+        干渉計：半分だけ光を通す鏡で光を2つに分け、鏡ではね返して、また重ねる
+      </title>
+      <rect
+        x="10"
+        y="92"
+        width="44"
+        height="28"
+        rx="6"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.3"
+      />
+      <text
+        x="32"
+        y="110"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="900"
+        {...T}
+      >
+        光
+      </text>
+      <line x1="54" y1="106" x2="150" y2="106" stroke={RED} strokeWidth="2" />
+      <line x1="150" y1="106" x2="290" y2="106" stroke={RED} strokeWidth="2" />
+      <line x1="150" y1="106" x2="150" y2="24" stroke={BLUE} strokeWidth="2" />
+      <line
+        x1="150"
+        y1="106"
+        x2="150"
+        y2="186"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <line x1="134" y1="122" x2="166" y2="90" stroke={INK} strokeWidth="3" />
+      <text x="176" y="136" fontSize="10" {...T}>
+        半分だけ通す鏡
+      </text>
+      <rect x="290" y="86" width="8" height="40" fill={GRAY} />
+      <text x="294" y="80" textAnchor="middle" fontSize="10" {...T}>
+        鏡A
+      </text>
+      <rect x="130" y="16" width="40" height="8" fill={GRAY} />
+      <text x="190" y="24" fontSize="10" {...T}>
+        鏡B
+      </text>
+      <rect
+        x="120"
+        y="186"
+        width="60"
+        height="22"
+        rx="5"
+        fill="#EAF0FF"
+        stroke={INK}
+        strokeWidth="1.2"
+      />
+      <text
+        x="150"
+        y="201"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        しま模様
+      </text>
+      <text x="200" y="44" fontSize="10" {...T}>
+        2つの道の長さが
+      </text>
+      <text x="200" y="58" fontSize="10" {...T}>
+        少しちがうと…
+      </text>
+    </svg>
+  );
+}
+
+function MichelsonMeter() {
+  return (
+    <svg viewBox="0 0 360 180" role="img" className="block h-auto w-full">
+      <title>1メートルは、カドミウムの光の波長の1,553,164.03個分</title>
+      <line x1="20" y1="60" x2="340" y2="60" stroke={INK} strokeWidth="3" />
+      <line x1="20" y1="50" x2="20" y2="70" stroke={INK} strokeWidth="2" />
+      <line x1="340" y1="50" x2="340" y2="70" stroke={INK} strokeWidth="2" />
+      <text
+        x="180"
+        y="40"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        1メートル
+      </text>
+      <text x="180" y="96" textAnchor="middle" fontSize="11" {...T}>
+        ＝ カドミウムの光の波長
+      </text>
+      <text
+        x="180"
+        y="124"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        1,553,164.03 個分
+      </text>
+      <text x="180" y="158" textAnchor="middle" fontSize="10" fill={GRAY}>
+        別の方法の値との差は 0.1波長（0.00006mm）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -10383,6 +10577,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "efischer-sugars": EfischerSugars,
   "efischer-make": EfischerMake,
   "efischer-purine": EfischerPurine,
+  "michelson-interfere": MichelsonInterfere,
+  "michelson-device": MichelsonDevice,
+  "michelson-meter": MichelsonMeter,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

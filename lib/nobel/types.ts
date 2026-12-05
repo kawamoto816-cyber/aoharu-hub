@@ -180,7 +180,10 @@ export type NobelFigKey =
   | "vanthoff-osmotic"
   | "efischer-sugars"
   | "efischer-make"
-  | "efischer-purine";
+  | "efischer-purine"
+  | "michelson-interfere"
+  | "michelson-device"
+  | "michelson-meter";
 
 export interface NobelLaureate {
   id: string;
