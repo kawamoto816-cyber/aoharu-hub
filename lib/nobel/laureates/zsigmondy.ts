@@ -105,6 +105,10 @@ export const ZSIGMONDY: NobelLaureate = {
   related: [
     { label: "中学理科（水溶液）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・コロイド）", href: "/learn/ko-rika" },
+    {
+      label: "ペラン（つぶの実験で原子の実在を示した）",
+      href: "/learn/nobel/perrin",
+    },
   ],
   sources: [
     {

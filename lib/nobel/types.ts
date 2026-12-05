@@ -273,7 +273,10 @@ export type NobelFigKey =
   | "zsigmondy-particles"
   | "franck-bohr"
   | "franck-tube"
-  | "franck-drop";
+  | "franck-drop"
+  | "perrin-question"
+  | "perrin-brown"
+  | "perrin-sediment";
 
 export interface NobelLaureate {
   id: string;

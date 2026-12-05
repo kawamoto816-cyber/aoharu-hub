@@ -15615,6 +15615,144 @@ function FranckDrop() {
   );
 }
 
+function PerrinQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>物質は、目に見えない小さなつぶでできているのか</title>
+      <rect
+        x="30"
+        y="40"
+        width="100"
+        height="80"
+        rx="8"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text x="80" y="140" textAnchor="middle" fontSize="10" {...T}>
+        水
+      </text>
+      <text x="180" y="85" textAnchor="middle" fontSize="18" fill={GRAY}>
+        →
+      </text>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+        <circle
+          key={i}
+          cx={235 + (i % 3) * 30}
+          cy={50 + Math.floor(i / 3) * 30}
+          r="9"
+          fill="#F4F5FA"
+          stroke={GRAY}
+          strokeWidth="1.2"
+          strokeDasharray="3 2"
+        />
+      ))}
+      <text
+        x="265"
+        y="150"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        本当にある？
+      </text>
+    </svg>
+  );
+}
+
+function PerrinBrown() {
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        水の中のつぶは、水の分子がぶつかってふらふらゆれる（ブラウン運動）
+      </title>
+      <rect
+        x="20"
+        y="20"
+        width="320"
+        height="120"
+        rx="10"
+        fill="#EEF1FB"
+        stroke={BLUE}
+        strokeWidth="1.2"
+      />
+      <path
+        d="M120 80 L140 60 L160 90 L150 110 L180 95 L200 70 L215 95 L240 85"
+        fill="none"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <circle cx="240" cy="85" r="10" fill={RED} />
+      {[
+        [60, 40],
+        [90, 120],
+        [270, 40],
+        [300, 110],
+        [200, 40],
+        [110, 50],
+        [260, 125],
+        [50, 100],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="3" fill={BLUE} />
+      ))}
+      <text x="180" y="160" textAnchor="middle" fontSize="10" {...T}>
+        つぶ（赤）が、水の分子（青）にぶつかってゆれる
+      </text>
+    </svg>
+  );
+}
+
+function PerrinSediment() {
+  const rows = [6, 4, 3, 2, 1];
+  return (
+    <svg viewBox="0 0 360 170" role="img" className="block h-auto w-full">
+      <title>
+        つぶは全部しずまず、高さによって決まったわりあいで分かれる（沈降平衡）
+      </title>
+      <rect
+        x="40"
+        y="15"
+        width="130"
+        height="140"
+        rx="6"
+        fill="#F4F5FA"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      {rows.map((n, r) =>
+        Array.from({ length: n }).map((_, k) => (
+          <circle
+            key={r + "-" + k}
+            cx={55 + k * 20}
+            cy={140 - r * 27}
+            r="5"
+            fill={YEL}
+            stroke={INK}
+            strokeWidth="0.8"
+          />
+        )),
+      )}
+      <text x="200" y="40" fontSize="10" {...T}>
+        上ほど少ない
+      </text>
+      <text x="200" y="145" fontSize="10" {...T}>
+        下ほど多い
+      </text>
+      <text
+        x="270"
+        y="95"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        沈降平衡
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -15855,6 +15993,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "franck-bohr": FranckBohr,
   "franck-tube": FranckTube,
   "franck-drop": FranckDrop,
+  "perrin-question": PerrinQuestion,
+  "perrin-brown": PerrinBrown,
+  "perrin-sediment": PerrinSediment,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

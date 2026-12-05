@@ -126,6 +126,10 @@ export const EINSTEIN: NobelLaureate = {
     { label: "マリー・キュリー（世界の受賞者）", href: "/learn/nobel/curie" },
     { label: "江崎玲於奈（量子のトンネル効果）", href: "/learn/nobel/esaki" },
     { label: "ボーア（光の粒と原子のモデル）", href: "/learn/nobel/bohr" },
+    {
+      label: "ペラン（ブラウン運動を実験でたしかめた）",
+      href: "/learn/nobel/perrin",
+    },
   ],
   sources: [
     {
