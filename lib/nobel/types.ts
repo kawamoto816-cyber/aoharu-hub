@@ -345,7 +345,10 @@ export type NobelFigKey =
   | "urey-deuterium"
   | "whipple-question"
   | "whipple-food"
-  | "whipple-liver";
+  | "whipple-liver"
+  | "chadwick-question"
+  | "chadwick-idea"
+  | "chadwick-neutron";
 
 export interface NobelLaureate {
   id: string;

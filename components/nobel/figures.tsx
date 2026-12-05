@@ -18943,6 +18943,190 @@ function WhippleLiver() {
   );
 }
 
+function ChadwickQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        ベリリウムにアルファ粒子をあてると、正体のわからない放射線が出た
+      </title>
+      <circle cx="40" cy="70" r="10" fill={RED} />
+      <text x="40" y="105" textAnchor="middle" fontSize="10" {...T}>
+        アルファ粒子
+      </text>
+      <line x1="55" y1="70" x2="120" y2="70" stroke={RED} strokeWidth="2" />
+      <rect
+        x="125"
+        y="40"
+        width="60"
+        height="60"
+        rx="6"
+        fill="#E5E7EB"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <text
+        x="155"
+        y="75"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ベリリウム
+      </text>
+      <line
+        x1="190"
+        y1="70"
+        x2="270"
+        y2="70"
+        stroke={GRAY}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <text
+        x="305"
+        y="78"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        物を通りぬける力の強い放射線（1930年）
+      </text>
+    </svg>
+  );
+}
+
+function ChadwickIdea() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電磁波か、電気をもたないつぶか</title>
+      <rect
+        x="20"
+        y="40"
+        width="140"
+        height="60"
+        rx="10"
+        fill="#DCE6FB"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <text
+        x="90"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        考え1
+      </text>
+      <text x="90" y="85" textAnchor="middle" fontSize="10" {...T}>
+        エネルギーの大きい電磁波
+      </text>
+      <rect
+        x="200"
+        y="40"
+        width="140"
+        height="60"
+        rx="10"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text
+        x="270"
+        y="66"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        考え2（ラザフォード）
+      </text>
+      <text x="270" y="85" textAnchor="middle" fontSize="10" {...T}>
+        電気をもたないつぶ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="11" {...T}>
+        どちらだろう？
+      </text>
+    </svg>
+  );
+}
+
+function ChadwickNeutron() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>陽子とほぼ同じ重さで、電気をもたない「中性子」</title>
+      <circle
+        cx="110"
+        cy="70"
+        r="26"
+        fill="#FBE3DA"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="110"
+        y="77"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={RED}
+      >
+        ＋
+      </text>
+      <text x="110" y="118" textAnchor="middle" fontSize="11" {...T}>
+        陽子
+      </text>
+      <circle
+        cx="250"
+        cy="70"
+        r="26"
+        fill="#E5E7EB"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <text
+        x="250"
+        y="76"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        0
+      </text>
+      <text
+        x="250"
+        y="118"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        中性子
+      </text>
+      <text x="180" y="74" textAnchor="middle" fontSize="10" fill={GRAY}>
+        重さはほぼ同じ
+      </text>
+      <text
+        x="180"
+        y="148"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        1932年 電気をもたないつぶを証明
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -19255,6 +19439,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "whipple-question": WhippleQuestion,
   "whipple-food": WhippleFood,
   "whipple-liver": WhippleLiver,
+  "chadwick-question": ChadwickQuestion,
+  "chadwick-idea": ChadwickIdea,
+  "chadwick-neutron": ChadwickNeutron,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

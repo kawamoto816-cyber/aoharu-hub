@@ -133,6 +133,7 @@ export const RUTHERFORD: NobelLaureate = {
     },
     { label: "ソディ（同位体）", href: "/learn/nobel/soddy" },
     { label: "C・T・R・ウィルソン（霧箱）", href: "/learn/nobel/ctrwilson" },
+    { label: "チャドウィック（中性子）", href: "/learn/nobel/chadwick" },
   ],
   sources: [
     {
