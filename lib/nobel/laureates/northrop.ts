@@ -111,6 +111,10 @@ export const NORTHROP: NobelLaureate = {
     },
     { label: "ブフナー（細胞なしの発酵・酵素）", href: "/learn/nobel/buchner" },
     { label: "高校理科（生物・酵素）", href: "/learn/ko-rika" },
+    {
+      label: "スタンリー（ウイルスの結晶・同じ年の受賞）",
+      href: "/learn/nobel/stanley",
+    },
   ],
   sources: [
     {

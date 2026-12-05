@@ -23318,6 +23318,147 @@ function NorthropEnzymes() {
   );
 }
 
+function StanleyQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ウイルスは、けんび鏡でも見えないほど小さい</title>
+      <circle
+        cx="110"
+        cy="80"
+        r="50"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <text x="110" y="85" textAnchor="middle" fontSize="11" {...T}>
+        見えない…
+      </text>
+      <line x1="145" y1="115" x2="175" y2="145" stroke={GRAY} strokeWidth="6" />
+      <text
+        x="260"
+        y="75"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        ウイルスは
+      </text>
+      <text
+        x="260"
+        y="95"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={RED}
+      >
+        何でできている？
+      </text>
+    </svg>
+  );
+}
+
+function StanleyLeaves() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>病気になったタバコの葉をたくさん集める</title>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          <ellipse
+            cx={60 + i * 60}
+            cy="80"
+            rx="24"
+            ry="40"
+            fill="#ECFDF5"
+            stroke={GREEN}
+            strokeWidth="1.5"
+          />
+          {[
+            [-8, -15],
+            [6, 0],
+            [-4, 18],
+          ].map(([dx, dy], j) => (
+            <circle
+              key={j}
+              cx={60 + i * 60 + dx}
+              cy={80 + dy}
+              r="5"
+              fill={YEL}
+              opacity="0.8"
+            />
+          ))}
+        </g>
+      ))}
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        病気になったタバコの葉
+      </text>
+    </svg>
+  );
+}
+
+function StanleyCrystal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ウイルスを結晶にした。中身はタンパク質とRNA</title>
+      {[
+        [80, 60],
+        [110, 90],
+        [60, 100],
+      ].map(([x, y], i) => (
+        <rect
+          key={i}
+          x={x - 6}
+          y={y - 22}
+          width="12"
+          height="44"
+          rx="2"
+          fill="#EFF6FF"
+          stroke={BLUE}
+          strokeWidth="1.5"
+          transform={`rotate(${i * 25 - 20} ${x} ${y})`}
+        />
+      ))}
+      <text
+        x="85"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        結晶（1935年）
+      </text>
+      <line x1="150" y1="80" x2="200" y2="80" stroke={GRAY} strokeWidth="2" />
+      <rect
+        x="215"
+        y="45"
+        width="120"
+        height="30"
+        rx="6"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="1.5"
+      />
+      <text x="275" y="65" textAnchor="middle" fontSize="12" {...T}>
+        タンパク質
+      </text>
+      <rect
+        x="215"
+        y="88"
+        width="120"
+        height="30"
+        rx="6"
+        fill="#FEE2E2"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <text x="275" y="108" textAnchor="middle" fontSize="12" {...T}>
+        RNA
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -23723,6 +23864,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "northrop-question": NorthropQuestion,
   "northrop-pepsin": NorthropPepsin,
   "northrop-enzymes": NorthropEnzymes,
+  "stanley-question": StanleyQuestion,
+  "stanley-leaves": StanleyLeaves,
+  "stanley-crystal": StanleyCrystal,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

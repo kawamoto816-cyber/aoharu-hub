@@ -114,6 +114,7 @@ export const WIELAND: NobelLaureate = {
       label: "ハンス・フィッシャー（ヘミンと葉緑素）",
       href: "/learn/nobel/hfischer",
     },
+    { label: "スタンリー（ミュンヘンで学んだ）", href: "/learn/nobel/stanley" },
   ],
   sources: [
     {
