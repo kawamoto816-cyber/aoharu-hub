@@ -31405,6 +31405,71 @@ function KastlerPrecise() {
   );
 }
 
+function MullikenShells() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ボーアのモデルでは、電子は原子核のまわりの殻を回る</title>
+      <circle cx="180" cy="80" r="10" fill={RED} />
+      {[30, 55].map((r) => (
+        <circle key={r} cx="180" cy="80" r={r} fill="none" stroke={GRAY} />
+      ))}
+      {[
+        [210, 80],
+        [150, 80],
+        [180, 25],
+        [235, 80],
+        [180, 135],
+        [125, 80],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="5" fill={BLUE} />
+      ))}
+      <text x="300" y="84" textAnchor="middle" fontSize="10" {...T}>
+        決まった数が入る殻
+      </text>
+    </svg>
+  );
+}
+
+function MullikenShare() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子どうしが電子を分け合って結びつく</title>
+      <circle cx="140" cy="80" r="40" fill="none" stroke={GRAY} />
+      <circle cx="220" cy="80" r="40" fill="none" stroke={GRAY} />
+      <circle cx="140" cy="80" r="8" fill={RED} />
+      <circle cx="220" cy="80" r="8" fill={RED} />
+      <circle cx="180" cy="72" r="5" fill={BLUE} />
+      <circle cx="180" cy="88" r="5" fill={BLUE} />
+      <text x="180" y="148" textAnchor="middle" fontSize="10" {...T}>
+        まん中の電子を分け合う
+      </text>
+    </svg>
+  );
+}
+
+function MullikenOrbital() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>量子力学で、分子の中の電子の動きを表す分子軌道</title>
+      <ellipse cx="180" cy="76" rx="110" ry="44" fill="#DBEAFE" />
+      <circle cx="140" cy="76" r="8" fill={RED} />
+      <circle cx="220" cy="76" r="8" fill={RED} />
+      <circle cx="110" cy="60" r="4" fill={BLUE} />
+      <circle cx="250" cy="92" r="4" fill={BLUE} />
+      <text
+        x="180"
+        y="148"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        分子の中の電子の動きを表す「分子軌道」
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -32006,6 +32071,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "kastler-levels": KastlerLevels,
   "kastler-pump": KastlerPump,
   "kastler-precise": KastlerPrecise,
+  "mulliken-shells": MullikenShells,
+  "mulliken-share": MullikenShare,
+  "mulliken-orbital": MullikenOrbital,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

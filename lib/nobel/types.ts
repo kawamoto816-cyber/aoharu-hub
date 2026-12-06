@@ -634,7 +634,10 @@ export type NobelFigKey =
   | "lwoff-uv"
   | "kastler-levels"
   | "kastler-pump"
-  | "kastler-precise";
+  | "kastler-precise"
+  | "mulliken-shells"
+  | "mulliken-share"
+  | "mulliken-orbital";
 
 export interface NobelLaureate {
   id: string;
