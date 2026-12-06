@@ -80,6 +80,7 @@ const KIND_LABEL: Record<KyotoSpot["kind"], string> = {
   jinja: "神社",
   shiro: "城",
   rikyu: "離宮",
+  iseki: "遺跡",
 };
 
 export function Photo({ im, sizes }: { im: KyotoImage; sizes: string }) {

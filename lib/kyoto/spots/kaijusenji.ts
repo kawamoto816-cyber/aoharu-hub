@@ -66,6 +66,10 @@ export const KAIJUSENJI: KyotoSpot = {
       id: "joruriji",
       text: "浄瑠璃寺も、同じ木津川市の加茂町にある寺で、国宝の塔（三重塔）があります。五重塔と三重塔をくらべてみましょう。",
     },
+    {
+      id: "kunikyu",
+      text: "寺から見わたせる恭仁京のあとにも行ってみましょう。礎石が見えます。",
+    },
   ],
   missions: [
     {
