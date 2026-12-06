@@ -27910,6 +27910,86 @@ function CherenkovWave() {
   );
 }
 
+function SangerChain({
+  y,
+  n,
+  x0 = 40,
+  c = BLUE,
+}: {
+  y: number;
+  n: number;
+  x0?: number;
+  c?: string;
+}) {
+  return (
+    <g>
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i}>
+          {i > 0 && (
+            <line
+              x1={x0 + (i - 1) * 26 + 9}
+              y1={y}
+              x2={x0 + i * 26 - 9}
+              y2={y}
+              stroke={GRAY}
+              strokeWidth="2"
+            />
+          )}
+          <circle
+            cx={x0 + i * 26}
+            cy={y}
+            r="9"
+            fill="#E8ECFB"
+            stroke={c}
+            strokeWidth="2"
+          />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function SangerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>タンパク質はアミノ酸のくさり。どんな順番でならんでいる？</title>
+      <SangerChain y={70} n={11} x0={50} />
+      <text x="180" y="125" textAnchor="middle" fontSize="11" {...T}>
+        アミノ酸がどんな順番でならんでいる？
+      </text>
+    </svg>
+  );
+}
+
+function SangerCut() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酸で小さな部分に切り、より分けて調べる</title>
+      <SangerChain y={60} n={3} x0={50} />
+      <SangerChain y={60} n={3} x0={150} />
+      <SangerChain y={60} n={3} x0={250} />
+      <text x="180" y="115" textAnchor="middle" fontSize="11" {...T}>
+        酸で切って、電気泳動・クロマトグラフィーでより分ける
+      </text>
+    </svg>
+  );
+}
+
+function SangerChains() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>インスリンの2本のくさりのならび方と、つながり方がわかった</title>
+      <SangerChain y={50} n={9} x0={60} c={BLUE} />
+      <SangerChain y={100} n={11} x0={40} c={RED} />
+      <line x1="112" y1="59" x2="118" y2="91" stroke={YEL} strokeWidth="3" />
+      <line x1="216" y1="59" x2="222" y2="91" stroke={YEL} strokeWidth="3" />
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        2本のくさりと、そのつながり（1955年）・イメージ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -28425,6 +28505,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "cherenkov-question": CherenkovQuestion,
   "cherenkov-blue": CherenkovBlue,
   "cherenkov-wave": CherenkovWave,
+  "sanger-question": SangerQuestion,
+  "sanger-cut": SangerCut,
+  "sanger-chains": SangerChains,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

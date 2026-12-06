@@ -101,6 +101,10 @@ export const TODD: NobelLaureate = {
       href: "/learn/nobel/robinson",
     },
     { label: "デール（妻の父）", href: "/learn/nobel/dale" },
+    {
+      label: "サンガー（タンパク質とDNAのならび方）",
+      href: "/learn/nobel/sanger",
+    },
   ],
   sources: [
     {

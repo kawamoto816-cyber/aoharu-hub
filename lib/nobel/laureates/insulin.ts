@@ -124,6 +124,10 @@ export const INSULIN: NobelLaureate = {
       href: "/learn/nobel/houssay",
     },
     { label: "ケンダル（副腎皮質のホルモン）", href: "/learn/nobel/kendall" },
+    {
+      label: "サンガー（インスリンの構造を明らかにした）",
+      href: "/learn/nobel/sanger",
+    },
   ],
   sources: [
     {
