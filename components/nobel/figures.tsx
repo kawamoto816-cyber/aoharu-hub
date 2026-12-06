@@ -29005,6 +29005,161 @@ function MossbauerCrystal() {
   );
 }
 
+function CalvinQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>植物は光のエネルギーで、水と二酸化炭素から炭水化物をつくる</title>
+      <circle
+        cx="60"
+        cy="40"
+        r="18"
+        fill="#FDE68A"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text x="60" y="75" textAnchor="middle" fontSize="10" {...T}>
+        光
+      </text>
+      <text
+        x="60"
+        y="110"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        水 ＋ 二酸化炭素
+      </text>
+      <line x1="120" y1="106" x2="215" y2="106" stroke={GRAY} strokeWidth="2" />
+      <path d="M215 100 L225 106 L215 112 Z" fill={GRAY} />
+      <text
+        x="170"
+        y="96"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text
+        x="285"
+        y="110"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill="#16A34A"
+      >
+        炭水化物
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" {...T}>
+        炭素は、どんな道すじを通る？
+      </text>
+    </svg>
+  );
+}
+
+function CalvinTracer() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>放射性の炭素を目じるしにして、緑の藻の中を追いかける</title>
+      {[
+        [80, 70],
+        [115, 95],
+        [70, 110],
+      ].map(([x, y], i) => (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r="14"
+          fill="#BBF7D0"
+          stroke="#16A34A"
+          strokeWidth="2"
+        />
+      ))}
+      <circle cx="115" cy="95" r="4" fill={RED} />
+      <text x="90" y="145" textAnchor="middle" fontSize="10" {...T}>
+        1つの細胞の緑の藻
+      </text>
+      <line x1="150" y1="90" x2="195" y2="90" stroke={GRAY} strokeWidth="2" />
+      <path d="M195 84 L205 90 L195 96 Z" fill={GRAY} />
+      <rect
+        x="215"
+        y="40"
+        width="110"
+        height="90"
+        rx="6"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      {[60, 80, 100, 115].map((y, i) => (
+        <rect
+          key={i}
+          x="245"
+          y={y}
+          width="50"
+          height="8"
+          rx="4"
+          fill={i === 1 ? RED : "#93C5FD"}
+        />
+      ))}
+      <text x="270" y="145" textAnchor="middle" fontSize="10" {...T}>
+        クロマトグラフィーで分ける
+      </text>
+      <text x="130" y="30" textAnchor="middle" fontSize="10" fill={RED}>
+        ● 放射性の炭素（目じるし）
+      </text>
+    </svg>
+  );
+}
+
+function CalvinPhosphorus() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        炭水化物ができるとちゅうで、リンをふくむ物質が大切なはたらきをする
+      </title>
+      {["二酸化炭素", "リンをふくむ物質", "炭水化物"].map((t, i) => (
+        <g key={i}>
+          <rect
+            x={20 + i * 115}
+            y="55"
+            width="95"
+            height="40"
+            rx="10"
+            fill={i === 1 ? "#FEF9C3" : "#E8ECFB"}
+            stroke={i === 1 ? YEL : BLUE}
+            strokeWidth="2"
+          />
+          <text
+            x={67 + i * 115}
+            y="80"
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="900"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      {[0, 1].map((i) => (
+        <path
+          key={i}
+          d={`M${118 + i * 115} 75 L${132 + i * 115} 75`}
+          stroke={GRAY}
+          strokeWidth="2"
+        />
+      ))}
+      <text x="180" y="130" textAnchor="middle" fontSize="10" {...T}>
+        とちゅうの道すじがわかった
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -29547,6 +29702,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "mossbauer-levels": MossbauerLevels,
   "mossbauer-recoil": MossbauerRecoil,
   "mossbauer-crystal": MossbauerCrystal,
+  "calvin-question": CalvinQuestion,
+  "calvin-tracer": CalvinTracer,
+  "calvin-phosphorus": CalvinPhosphorus,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

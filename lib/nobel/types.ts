@@ -575,7 +575,10 @@ export type NobelFigKey =
   | "hofstadter-inside"
   | "mossbauer-levels"
   | "mossbauer-recoil"
-  | "mossbauer-crystal";
+  | "mossbauer-crystal"
+  | "calvin-question"
+  | "calvin-tracer"
+  | "calvin-phosphorus";
 
 export interface NobelLaureate {
   id: string;

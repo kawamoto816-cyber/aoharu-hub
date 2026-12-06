@@ -125,6 +125,10 @@ export const WILLSTATTER: NobelLaureate = {
       label: "ロビンソン（植物の色素とアルカロイド）",
       href: "/learn/nobel/robinson",
     },
+    {
+      label: "カルヴィン（光合成の炭素の道すじ）",
+      href: "/learn/nobel/calvin",
+    },
   ],
   sources: [
     {

@@ -109,6 +109,10 @@ export const HEVESY: NobelLaureate = {
     { label: "ラザフォード（先生）", href: "/learn/nobel/rutherford" },
     { label: "ボーア（コペンハーゲンの研究所）", href: "/learn/nobel/bohr" },
     { label: "ソディ（同位体）", href: "/learn/nobel/soddy" },
+    {
+      label: "カルヴィン（放射性の炭素で光合成を追う）",
+      href: "/learn/nobel/calvin",
+    },
   ],
   sources: [
     {
