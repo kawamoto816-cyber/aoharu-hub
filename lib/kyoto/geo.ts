@@ -135,6 +135,7 @@ export const KYOTO_GEO: Record<string, KyotoGeo> = {
   shojokein: { lat: 35.025154, lng: 135.768707, src: "photo" },
   kadode: { lat: 35.03042, lng: 135.746799, src: "photo" },
   suika: { lat: 35.03625, lng: 135.751917, src: "cat" },
+  shinsenen: { lat: 35.011508, lng: 135.748259, src: "photo" },
   jonangu: { lat: 34.95056, lng: 135.74674, src: "cat" },
   kajuji: { lat: 34.96121, lng: 135.80756, src: "cat" },
   kamigamo: { lat: 35.06051, lng: 135.75275, src: "cat" },
