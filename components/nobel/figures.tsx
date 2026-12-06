@@ -29912,6 +29912,135 @@ function DHodgkinResults() {
   );
 }
 
+function TownesStimulated() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        光のつぶが原子に当たると、同じエネルギーのつぶがもう1つ出る（誘導放出）
+      </title>
+      <line x1="150" y1="40" x2="230" y2="40" stroke={GRAY} strokeWidth="3" />
+      <line x1="150" y1="110" x2="230" y2="110" stroke={GRAY} strokeWidth="3" />
+      <circle cx="190" cy="40" r="7" fill={BLUE} />
+      <path
+        d="M190 50 L190 100"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <path
+        d="M20 75 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <path
+        d="M240 65 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <path
+        d="M240 90 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="60" y="105" textAnchor="middle" fontSize="10" fill={RED}>
+        光のつぶ1つ
+      </text>
+      <text x="290" y="125" textAnchor="middle" fontSize="10" fill={RED}>
+        同じつぶが2つに
+      </text>
+      <text x="190" y="140" textAnchor="middle" fontSize="10" {...T}>
+        原子のエネルギーの段
+      </text>
+    </svg>
+  );
+}
+
+function TownesMaser() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>アンモニアの気体でマイクロ波を強める「メーザー」（1954年）</title>
+      <rect
+        x="80"
+        y="45"
+        width="200"
+        height="60"
+        rx="30"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="72"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        アンモニアの気体
+      </text>
+      <text x="180" y="92" textAnchor="middle" fontSize="10" {...T}>
+        マイクロ波が強くなる
+      </text>
+      <text
+        x="180"
+        y="135"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        メーザー（1954年）
+      </text>
+    </svg>
+  );
+}
+
+function TownesLaser() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>同じしくみで、光でも強められると示した（レーザー、1958年）</title>
+      <rect
+        x="40"
+        y="55"
+        width="120"
+        height="40"
+        rx="8"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <line x1="165" y1="75" x2="330" y2="75" stroke={RED} strokeWidth="5" />
+      <text
+        x="100"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        光で同じことを
+      </text>
+      <text
+        x="245"
+        y="60"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        そろった強い光
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        レーザー（1958年に理論で示す）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -30475,6 +30604,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "dhodgkin-question": DHodgkinQuestion,
   "dhodgkin-xray": DHodgkinXray,
   "dhodgkin-results": DHodgkinResults,
+  "townes-stimulated": TownesStimulated,
+  "townes-maser": TownesMaser,
+  "townes-laser": TownesLaser,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
