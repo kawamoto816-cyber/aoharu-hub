@@ -501,7 +501,10 @@ export type NobelFigKey =
   | "zernike-cell"
   | "staudinger-question"
   | "staudinger-chain"
-  | "staudinger-plastic";
+  | "staudinger-plastic"
+  | "krebs-question"
+  | "krebs-cycle"
+  | "krebs-atp";
 
 export interface NobelLaureate {
   id: string;

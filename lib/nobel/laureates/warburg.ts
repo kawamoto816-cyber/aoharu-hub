@@ -110,6 +110,10 @@ export const WARBURG: NobelLaureate = {
       href: "/learn/nobel/efischer",
     },
     { label: "ハンス・フィッシャー（ヘミン）", href: "/learn/nobel/hfischer" },
+    {
+      label: "クレブス（ベルリンでの助手・クエン酸回路）",
+      href: "/learn/nobel/krebs",
+    },
   ],
   sources: [
     {

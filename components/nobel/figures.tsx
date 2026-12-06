@@ -25981,6 +25981,126 @@ function StaudingerPlastic() {
   );
 }
 
+function KrebsQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>栄養は細胞の中で、どうやってエネルギーになる？</title>
+      <rect
+        x="30"
+        y="55"
+        width="80"
+        height="40"
+        rx="8"
+        fill="#FEF9C3"
+        stroke={YEL}
+      />
+      <text x="70" y="80" textAnchor="middle" fontSize="12" {...T}>
+        栄養
+      </text>
+      <line x1="115" y1="75" x2="155" y2="75" stroke={GRAY} strokeWidth="2" />
+      <rect
+        x="160"
+        y="45"
+        width="60"
+        height="60"
+        rx="30"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeDasharray="4 3"
+      />
+      <text
+        x="190"
+        y="82"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <line x1="225" y1="75" x2="265" y2="75" stroke={GRAY} strokeWidth="2" />
+      <text
+        x="305"
+        y="80"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={GREEN}
+      >
+        エネルギー
+      </text>
+    </svg>
+  );
+}
+
+function KrebsCycle() {
+  const n = 8;
+  const pts = Array.from({ length: n }, (_, i) => {
+    const a = (2 * Math.PI * i) / n - Math.PI / 2;
+    return [180 + 55 * Math.cos(a), 80 + 55 * Math.sin(a)];
+  });
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>いくつもの段階をへて、ぐるっと回る回路</title>
+      <circle
+        cx="180"
+        cy="80"
+        r="55"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      {pts.map((p, i) => (
+        <circle key={i} cx={p[0]} cy={p[1]} r="7" fill={i === 0 ? YEL : BLUE} />
+      ))}
+      <text
+        x="180"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        クエン酸回路
+      </text>
+    </svg>
+  );
+}
+
+function KrebsAtp() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>回路でできた物質は、最後にATPになる</title>
+      <circle
+        cx="80"
+        cy="75"
+        r="35"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <text x="80" y="80" textAnchor="middle" fontSize="10" {...T}>
+        回路
+      </text>
+      <line x1="120" y1="75" x2="200" y2="75" stroke={GRAY} strokeWidth="2" />
+      <rect x="210" y="50" width="110" height="50" rx="25" fill={YEL} />
+      <text
+        x="265"
+        y="81"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={INK}
+      >
+        ATP
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="11" {...T}>
+        細胞の中のエネルギーのもと（1937年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -26449,6 +26569,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "staudinger-question": StaudingerQuestion,
   "staudinger-chain": StaudingerChain,
   "staudinger-plastic": StaudingerPlastic,
+  "krebs-question": KrebsQuestion,
+  "krebs-cycle": KrebsCycle,
+  "krebs-atp": KrebsAtp,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
