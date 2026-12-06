@@ -631,7 +631,10 @@ export type NobelFigKey =
   | "woodward-list"
   | "lwoff-phage"
   | "lwoff-latent"
-  | "lwoff-uv";
+  | "lwoff-uv"
+  | "kastler-levels"
+  | "kastler-pump"
+  | "kastler-precise";
 
 export interface NobelLaureate {
   id: string;

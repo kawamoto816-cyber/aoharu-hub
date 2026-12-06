@@ -31285,6 +31285,126 @@ function LwoffUv() {
   );
 }
 
+function KastlerLevels() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        電子は決まったエネルギーの段にいて、段をうつるとき光を出したりすいこんだりする
+      </title>
+      {[40, 80, 120].map((y) => (
+        <line
+          key={y}
+          x1="100"
+          y1={y}
+          x2="220"
+          y2={y}
+          stroke={GRAY}
+          strokeWidth="3"
+        />
+      ))}
+      <circle cx="160" cy="80" r="7" fill={BLUE} />
+      <line
+        x1="160"
+        y1="88"
+        x2="160"
+        y2="112"
+        stroke={BLUE}
+        strokeDasharray="3 3"
+      />
+      <path
+        d="M232 100 q8 -8 16 0 t16 0 t16 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="300" y="104" fontSize="10" {...T}>
+        光
+      </text>
+      <text x="60" y="84" textAnchor="middle" fontSize="10" {...T}>
+        決まった段
+      </text>
+    </svg>
+  );
+}
+
+function KastlerPump() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光で電子を高い段へくみ上げる（光ポンピング）</title>
+      {[30, 120].map((y) => (
+        <line
+          key={y}
+          x1="140"
+          y1={y}
+          x2="260"
+          y2={y}
+          stroke={GRAY}
+          strokeWidth="3"
+        />
+      ))}
+      <circle cx="200" cy="30" r="7" fill={BLUE} />
+      <line x1="200" y1="112" x2="200" y2="42" stroke={BLUE} strokeWidth="2" />
+      <polygon points="194,46 200,36 206,46" fill={BLUE} />
+      <path
+        d="M40 80 q8 -8 16 0 t16 0 t16 0 t16 0 t16 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="80"
+        y="66"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        光を当てる
+      </text>
+      <text x="300" y="34" fontSize="10" {...T}>
+        高い段
+      </text>
+      <text x="300" y="124" fontSize="10" {...T}>
+        低い段
+      </text>
+    </svg>
+  );
+}
+
+function KastlerPrecise() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        エネルギーの段を正確にはかれるようになり、レーザーの発展にも大切になった
+      </title>
+      <rect x="30" y="50" width="130" height="50" rx="8" fill="#DBEAFE" />
+      <text
+        x="95"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        段を正確にはかる
+      </text>
+      <line x1="170" y1="75" x2="214" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="214,69 224,75 214,81" fill={INK} />
+      <rect x="230" y="50" width="110" height="50" rx="8" fill="#FEF3C7" />
+      <text
+        x="285"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        レーザーの発展
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -31883,6 +32003,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "lwoff-phage": LwoffPhage,
   "lwoff-latent": LwoffLatent,
   "lwoff-uv": LwoffUv,
+  "kastler-levels": KastlerLevels,
+  "kastler-pump": KastlerPump,
+  "kastler-precise": KastlerPrecise,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
