@@ -536,7 +536,10 @@ export type NobelFigKey =
   | "hinshelwood-h2o"
   | "cournand-question"
   | "cournand-catheter"
-  | "cournand-measure";
+  | "cournand-measure"
+  | "yang-mirror"
+  | "yang-weak"
+  | "yang-cobalt";
 
 export interface NobelLaureate {
   id: string;

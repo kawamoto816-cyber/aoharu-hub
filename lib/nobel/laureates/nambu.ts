@@ -119,6 +119,7 @@ export const NAMBU: NobelLaureate = {
   related: [
     { label: "中学理科（電流・原子のつくり）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子と素粒子）", href: "/learn/ko-rika" },
+    { label: "楊振寧（パリティの対称性のやぶれ）", href: "/learn/nobel/yang" },
   ],
   sources: [
     {

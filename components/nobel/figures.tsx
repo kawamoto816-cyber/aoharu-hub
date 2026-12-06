@@ -27418,6 +27418,159 @@ function CournandMeasure() {
   );
 }
 
+function YangSpin({ x, y, flip }: { x: number; y: number; flip?: boolean }) {
+  const d = flip ? -1 : 1;
+  return (
+    <g>
+      <ellipse
+        cx={x}
+        cy={y}
+        rx="28"
+        ry="10"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <path
+        d={`M${x + 22 * d} ${y - 8} l${8 * d} 4 l${-8 * d} 4`}
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <line x1={x} y1={y} x2={x} y2={y - 40} stroke={RED} strokeWidth="2.5" />
+      <path
+        d={`M${x - 6} ${y - 32} l6 -10 l6 10`}
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+    </g>
+  );
+}
+
+function YangMirror() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>右と左を入れかえた「鏡の世界」でも、同じ法則が成り立つ？</title>
+      <YangSpin x={100} y={95} />
+      <line x1="180" y1="20" x2="180" y2="140" stroke={GRAY} strokeWidth="3" />
+      <text x="180" y="155" textAnchor="middle" fontSize="10" fill={GRAY}>
+        鏡
+      </text>
+      <YangSpin x={260} y={95} flip />
+      <text x="100" y="140" textAnchor="middle" fontSize="11" {...T}>
+        ほんとうの世界
+      </text>
+      <text x="260" y="140" textAnchor="middle" fontSize="11" {...T}>
+        鏡の世界
+      </text>
+    </svg>
+  );
+}
+
+function YangWeak() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>弱い力（弱い相互作用）では、右と左の対称性がやぶられている</title>
+      <rect
+        x="40"
+        y="45"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="100" y="75" textAnchor="middle" fontSize="11" {...T}>
+        これまでの考え：同じ
+      </text>
+      <rect
+        x="200"
+        y="45"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#FDE2E2"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="260"
+        y="75"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        弱い力：ちがう
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        1956年・楊振寧と李政道の理論
+      </text>
+    </svg>
+  );
+}
+
+function YangCobalt() {
+  const rays = [
+    [-1, -1],
+    [-0.6, -1.2],
+    [0.2, -1.3],
+    [-1.2, -0.4],
+    [0.9, -0.9],
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>コバルトのベータ崩壊で、電子の飛ぶ向きを測って確かめた</title>
+      {rays.map((v, i) => (
+        <line
+          key={i}
+          x1="120"
+          y1="90"
+          x2={120 + v[0] * 55}
+          y2={90 + v[1] * 50}
+          stroke={BLUE}
+          strokeWidth="2"
+        />
+      ))}
+      <line
+        x1="120"
+        y1="90"
+        x2="150"
+        y2="130"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="3 3"
+      />
+      <circle
+        cx="120"
+        cy="90"
+        r="20"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="120"
+        y="95"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        Co
+      </text>
+      <text x="200" y="70" fontSize="11" {...T}>
+        電子は、ある向きに
+      </text>
+      <text x="200" y="88" fontSize="11" {...T}>
+        多く飛んだ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -27921,6 +28074,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "cournand-question": CournandQuestion,
   "cournand-catheter": CournandCatheter,
   "cournand-measure": CournandMeasure,
+  "yang-mirror": YangMirror,
+  "yang-weak": YangWeak,
+  "yang-cobalt": YangCobalt,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
