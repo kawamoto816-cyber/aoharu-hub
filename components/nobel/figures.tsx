@@ -31583,6 +31583,87 @@ function RousGene() {
   );
 }
 
+function HugginsHormone() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>病気の進み方が、ホルモンによって変わる</title>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={60 + i * 26}
+          cy={60 + (i % 2) * 20}
+          r="8"
+          fill={YEL}
+        />
+      ))}
+      <text x="86" y="120" textAnchor="middle" fontSize="10" {...T}>
+        ホルモン
+      </text>
+      <line x1="140" y1="74" x2="196" y2="74" stroke={INK} strokeWidth="2" />
+      <polygon points="196,68 206,74 196,80" fill={INK} />
+      <circle cx="260" cy="74" r="34" fill="#FECACA" stroke={RED} />
+      <text
+        x="260"
+        y="78"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        進み方が変わる
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" {...T}>
+        1940年ごろ
+      </text>
+    </svg>
+  );
+}
+
+function HugginsBalance() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        男性ホルモンをおさえたり、女性ホルモンを加えたりすると、がんの進み方をおさえられた
+      </title>
+      <rect x="20" y="30" width="140" height="40" rx="8" fill="#DBEAFE" />
+      <text
+        x="90"
+        y="55"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        男性ホルモンをおさえる
+      </text>
+      <rect x="20" y="90" width="140" height="40" rx="8" fill="#FCE7F3" />
+      <text
+        x="90"
+        y="115"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        女性ホルモンを加える
+      </text>
+      <line x1="170" y1="80" x2="214" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="214,74 224,80 214,86" fill={INK} />
+      <rect x="230" y="58" width="110" height="44" rx="8" fill="#FEF3C7" />
+      <text
+        x="285"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        進み方をおさえる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -32190,6 +32271,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "rous-cell": RousCell,
   "rous-virus": RousVirus,
   "rous-gene": RousGene,
+  "huggins-hormone": HugginsHormone,
+  "huggins-balance": HugginsBalance,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

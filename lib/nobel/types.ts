@@ -640,7 +640,9 @@ export type NobelFigKey =
   | "mulliken-orbital"
   | "rous-cell"
   | "rous-virus"
-  | "rous-gene";
+  | "rous-gene"
+  | "huggins-hormone"
+  | "huggins-balance";
 
 export interface NobelLaureate {
   id: string;

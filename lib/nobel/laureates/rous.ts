@@ -96,6 +96,7 @@ export const ROUS: NobelLaureate = {
     { label: "高校理科（生物・遺伝子とウイルス）", href: "/learn/ko-rika" },
     { label: "ルヴォフ（ウイルスと遺伝子）", href: "/learn/nobel/lwoff" },
     { label: "本庶佑（がんと体のしくみ）", href: "/learn/nobel/honjo" },
+    { label: "ハギンズ（同じ年に受賞）", href: "/learn/nobel/huggins" },
   ],
   sources: [
     {
