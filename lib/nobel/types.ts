@@ -657,7 +657,10 @@ export type NobelFigKey =
   | "hartline-network"
   | "hartline-contrast"
   | "wald-vitamin"
-  | "wald-change";
+  | "wald-change"
+  | "nirenberg-flow"
+  | "nirenberg-triplet"
+  | "nirenberg-single";
 
 export interface NobelLaureate {
   id: string;

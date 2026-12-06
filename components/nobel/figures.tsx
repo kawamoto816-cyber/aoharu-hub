@@ -32291,6 +32291,123 @@ function WaldChange() {
   );
 }
 
+function NirenbergFlow() {
+  const boxes = [
+    ["DNA", "#DBEAFE"],
+    ["RNA", "#FEF3C7"],
+    ["タンパク質", "#DCFCE7"],
+  ] as const;
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>遺伝の情報は DNA から RNA、タンパク質へと伝わる</title>
+      {boxes.map(([t, c], i) => (
+        <g key={t}>
+          <rect
+            x={20 + i * 120}
+            y="54"
+            width="90"
+            height="44"
+            rx="8"
+            fill={c}
+          />
+          <text
+            x={65 + i * 120}
+            y="81"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            {t}
+          </text>
+          {i < 2 && (
+            <polygon
+              points={`${116 + i * 120},70 ${132 + i * 120},76 ${116 + i * 120},82`}
+              fill={INK}
+            />
+          )}
+        </g>
+      ))}
+      <text x="180" y="130" textAnchor="middle" fontSize="10" {...T}>
+        1950年代にわかった、情報の流れ
+      </text>
+    </svg>
+  );
+}
+
+function NirenbergTriplet() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>3つのヌクレオチドのならびが、1つのアミノ酸に対応する</title>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <rect
+          key={i}
+          x={40 + i * 30}
+          y="40"
+          width="26"
+          height="26"
+          rx="4"
+          fill={i < 3 ? "#93C5FD" : "#FCD34D"}
+        />
+      ))}
+      <path d="M40 74 L126 74" stroke={BLUE} strokeWidth="2" />
+      <path d="M130 74 L216 74" stroke="#D97706" strokeWidth="2" />
+      <circle cx="83" cy="110" r="14" fill="#93C5FD" />
+      <circle cx="173" cy="110" r="14" fill="#FCD34D" />
+      <line x1="83" y1="78" x2="83" y2="94" stroke={GRAY} />
+      <line x1="173" y1="78" x2="173" y2="94" stroke={GRAY} />
+      <text x="290" y="58" textAnchor="middle" fontSize="10" {...T}>
+        3つのヌクレオチド
+      </text>
+      <text x="290" y="114" textAnchor="middle" fontSize="10" {...T}>
+        → 1つのアミノ酸
+      </text>
+    </svg>
+  );
+}
+
+function NirenbergSingle() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        1種類のヌクレオチドの RNA から、1種類のアミノ酸のくさりができた
+      </title>
+      {Array.from({ length: 9 }, (_, i) => (
+        <rect
+          key={i}
+          x={30 + i * 20}
+          y="40"
+          width="16"
+          height="20"
+          rx="3"
+          fill="#93C5FD"
+        />
+      ))}
+      <text x="120" y="80" textAnchor="middle" fontSize="10" {...T}>
+        1種類だけの RNA
+      </text>
+      <line x1="220" y1="50" x2="250" y2="50" stroke={INK} strokeWidth="2" />
+      <polygon points="250,44 260,50 250,56" fill={INK} />
+      {Array.from({ length: 4 }, (_, i) => (
+        <circle key={i} cx={278 + i * 20} cy="50" r="8" fill="#F97316" />
+      ))}
+      <text x="306" y="80" textAnchor="middle" fontSize="10" {...T}>
+        1種類だけのくさり
+      </text>
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        遺伝暗号の最初のピース
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -32915,6 +33032,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hartline-contrast": HartlineContrast,
   "wald-vitamin": WaldVitamin,
   "wald-change": WaldChange,
+  "nirenberg-flow": NirenbergFlow,
+  "nirenberg-triplet": NirenbergTriplet,
+  "nirenberg-single": NirenbergSingle,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
