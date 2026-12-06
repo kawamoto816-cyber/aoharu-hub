@@ -104,6 +104,10 @@ export const LYNEN: NobelLaureate = {
     { label: "ヴィーラント（先生）", href: "/learn/nobel/wieland" },
     { label: "クレブス（体の中の化学反応）", href: "/learn/nobel/krebs" },
     { label: "リップマン（補酵素A）", href: "/learn/nobel/lipmann" },
+    {
+      label: "コンラート・ブロッホ（いっしょに受賞）",
+      href: "/learn/nobel/kbloch",
+    },
   ],
   sources: [
     {
