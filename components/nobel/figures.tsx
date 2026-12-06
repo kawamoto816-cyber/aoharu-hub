@@ -25884,6 +25884,103 @@ function ZernikeCell() {
   );
 }
 
+function StaudingerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子はどこまで大きくなれる？</title>
+      <circle cx="70" cy="80" r="10" fill={BLUE} />
+      <circle cx="140" cy="80" r="18" fill={BLUE} opacity="0.8" />
+      <circle cx="230" cy="80" r="30" fill={BLUE} opacity="0.6" />
+      <text
+        x="310"
+        y="88"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        分子はどこまで大きくなれる？
+      </text>
+    </svg>
+  );
+}
+
+function StaudingerChain() {
+  const xs = Array.from({ length: 12 }, (_, i) => 30 + i * 27);
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>小さな分子が長い鎖のようにつながる</title>
+      {xs.map((x, i) => (
+        <g key={x}>
+          {i > 0 ? (
+            <line
+              x1={x - 27}
+              y1={80 + (i % 2 ? -8 : 8)}
+              x2={x}
+              y2={80 + (i % 2 ? 8 : -8)}
+              stroke={GRAY}
+              strokeWidth="3"
+            />
+          ) : null}
+          <circle
+            cx={x}
+            cy={80 + (i % 2 ? 8 : -8)}
+            r="9"
+            fill={i % 3 ? BLUE : GREEN}
+          />
+        </g>
+      ))}
+      <text
+        x="180"
+        y="135"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        長い鎖＝高分子（ポリマー）
+      </text>
+    </svg>
+  );
+}
+
+function StaudingerPlastic() {
+  const items = ["プラスチック", "ゴム", "セルロース"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>高分子の考えが、合成素材の土台になった</title>
+      {items.map((t, i) => (
+        <g key={t}>
+          <rect
+            x={25 + i * 110}
+            y="55"
+            width="95"
+            height="45"
+            rx="8"
+            fill={i === 0 ? "#FEF9C3" : "#F3F4F6"}
+            stroke={i === 0 ? YEL : GRAY}
+          />
+          <text
+            x={72 + i * 110}
+            y="82"
+            textAnchor="middle"
+            fontSize="11"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="135" textAnchor="middle" fontSize="11" {...T}>
+        どれも高分子の研究につながる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -26349,6 +26446,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "zernike-question": ZernikeQuestion,
   "zernike-phase": ZernikePhase,
   "zernike-cell": ZernikeCell,
+  "staudinger-question": StaudingerQuestion,
+  "staudinger-chain": StaudingerChain,
+  "staudinger-plastic": StaudingerPlastic,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

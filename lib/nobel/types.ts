@@ -498,7 +498,10 @@ export type NobelFigKey =
   | "waksman-medicine"
   | "zernike-question"
   | "zernike-phase"
-  | "zernike-cell";
+  | "zernike-cell"
+  | "staudinger-question"
+  | "staudinger-chain"
+  | "staudinger-plastic";
 
 export interface NobelLaureate {
   id: string;
