@@ -139,6 +139,10 @@ export const RUTHERFORD: NobelLaureate = {
       label: "コッククロフト（加速器で原子核を変えた）",
       href: "/learn/nobel/cockcroft",
     },
+    {
+      label: "ホフスタッター（電子で原子核の中を調べる）",
+      href: "/learn/nobel/hofstadter",
+    },
   ],
   sources: [
     {

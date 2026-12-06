@@ -28767,6 +28767,148 @@ function BurnetTransplant() {
   );
 }
 
+function HofstadterQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子核の中は、どうなっている？</title>
+      <circle
+        cx="180"
+        cy="75"
+        r="55"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="4 4"
+      />
+      <circle cx="235" cy="75" r="6" fill="#93C5FD" />
+      <circle cx="125" cy="75" r="6" fill="#93C5FD" />
+      <circle
+        cx="180"
+        cy="75"
+        r="18"
+        fill="#FDE68A"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="81"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        まんなかの原子核の中のようすは？
+      </text>
+    </svg>
+  );
+}
+
+function HofstadterBeam() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>加速器から電子をぶつけ、はね返り方を調べる</title>
+      <rect
+        x="20"
+        y="62"
+        width="90"
+        height="26"
+        rx="6"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="65"
+        y="80"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        加速器
+      </text>
+      <line
+        x1="112"
+        y1="75"
+        x2="215"
+        y2="75"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="6 3"
+      />
+      <circle
+        cx="230"
+        cy="75"
+        r="14"
+        fill="#FDE68A"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      {[
+        [300, 30],
+        [320, 80],
+        [295, 125],
+      ].map(([x, y], i) => (
+        <line
+          key={i}
+          x1="244"
+          y1="75"
+          x2={x}
+          y2={y}
+          stroke={RED}
+          strokeWidth="2"
+          strokeDasharray="5 3"
+        />
+      ))}
+      <text x="165" y="65" textAnchor="middle" fontSize="10" {...T}>
+        電子
+      </text>
+      <text x="230" y="112" textAnchor="middle" fontSize="10" {...T}>
+        原子核
+      </text>
+      <text x="330" y="150" textAnchor="end" fontSize="10" fill={RED}>
+        はね返り方を調べる
+      </text>
+    </svg>
+  );
+}
+
+function HofstadterInside() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子核や陽子・中性子の中にも、つくりがあった</title>
+      <circle
+        cx="110"
+        cy="75"
+        r="40"
+        fill="#FDE68A"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text x="110" y="140" textAnchor="middle" fontSize="10" {...T}>
+        どこも同じ？
+      </text>
+      <circle
+        cx="250"
+        cy="75"
+        r="40"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <circle cx="250" cy="75" r="26" fill="#FCD34D" />
+      <circle cx="250" cy="75" r="12" fill="#F59E0B" />
+      <text x="250" y="140" textAnchor="middle" fontSize="10" {...T}>
+        中につくりがある
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -29303,6 +29445,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "burnet-question": BurnetQuestion,
   "burnet-fetus": BurnetFetus,
   "burnet-transplant": BurnetTransplant,
+  "hofstadter-question": HofstadterQuestion,
+  "hofstadter-beam": HofstadterBeam,
+  "hofstadter-inside": HofstadterInside,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
