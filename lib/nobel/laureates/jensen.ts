@@ -95,6 +95,10 @@ export const JENSEN: NobelLaureate = {
       label: "ホフスタッター（原子核の中のつくり）",
       href: "/learn/nobel/hofstadter",
     },
+    {
+      label: "ゲッパート＝メイヤー（いっしょに受賞）",
+      href: "/learn/nobel/goeppertmayer",
+    },
   ],
   sources: [
     {
