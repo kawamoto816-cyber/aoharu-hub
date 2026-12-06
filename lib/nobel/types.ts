@@ -515,7 +515,10 @@ export type NobelFigKey =
   | "bothe-cosmic"
   | "pauling-question"
   | "pauling-bond"
-  | "pauling-helix";
+  | "pauling-helix"
+  | "enders-question"
+  | "enders-culture"
+  | "enders-vaccine";
 
 export interface NobelLaureate {
   id: string;

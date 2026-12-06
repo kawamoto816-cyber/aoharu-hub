@@ -115,6 +115,10 @@ export const THEILER: NobelLaureate = {
     { label: "高校理科（生物・免疫）", href: "/learn/ko-rika" },
     { label: "ロス（マラリアと蚊）", href: "/learn/nobel/ross" },
     { label: "ニコル（シラミと発疹チフス）", href: "/learn/nobel/nicolle" },
+    {
+      label: "エンダース（ポリオのウイルスを培養でふやした）",
+      href: "/learn/nobel/enders",
+    },
   ],
   sources: [
     {

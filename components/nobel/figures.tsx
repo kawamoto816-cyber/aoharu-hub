@@ -26581,6 +26581,139 @@ function PaulingHelix() {
   );
 }
 
+function EndersVirus({ x, y, r = 7 }: { x: number; y: number; r?: number }) {
+  return (
+    <circle cx={x} cy={y} r={r} fill={RED} stroke="#fff" strokeWidth="1.5" />
+  );
+}
+
+function EndersQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ウイルスは生きた細胞の中でしかふえない。実験室でふやせる？</title>
+      <EndersVirus x={70} y={80} r={10} />
+      <text x="70" y="120" textAnchor="middle" fontSize="11" {...T}>
+        ウイルス
+      </text>
+      <line x1="90" y1="80" x2="140" y2="80" stroke={GRAY} strokeWidth="2" />
+      <rect
+        x="150"
+        y="45"
+        width="90"
+        height="70"
+        rx="10"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeDasharray="4 3"
+      />
+      <text x="195" y="85" textAnchor="middle" fontSize="11" {...T}>
+        実験室
+      </text>
+      <text
+        x="290"
+        y="88"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="11" {...T}>
+        ふやせないと考えられていた
+      </text>
+    </svg>
+  );
+}
+
+function EndersCulture() {
+  const cells = [
+    [130, 85],
+    [160, 78],
+    [190, 86],
+    [220, 80],
+    [145, 100],
+    [175, 102],
+    [205, 100],
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>人の組織を育てた培養の中で、ウイルスをふやす</title>
+      <ellipse
+        cx="180"
+        cy="95"
+        rx="120"
+        ry="38"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      {cells.map((c, i) => (
+        <circle
+          key={i}
+          cx={c[0]}
+          cy={c[1]}
+          r="13"
+          fill="#FEF9C3"
+          stroke={YEL}
+        />
+      ))}
+      <EndersVirus x={160} y={78} r={4} />
+      <EndersVirus x={190} y={86} r={4} />
+      <EndersVirus x={175} y={102} r={4} />
+      <text x="180" y="30" textAnchor="middle" fontSize="11" {...T}>
+        組織の培養（細胞）の中でふえる
+      </text>
+    </svg>
+  );
+}
+
+function EndersVaccine() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1949年の成功が、ポリオのワクチンへの一歩になった</title>
+      <rect x="30" y="55" width="110" height="44" rx="10" fill={BLUE} />
+      <text
+        x="85"
+        y="82"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill="#fff"
+      >
+        1949年 培養に成功
+      </text>
+      <line x1="145" y1="77" x2="205" y2="77" stroke={GRAY} strokeWidth="2.5" />
+      <path
+        d="M200 70 l10 7 l-10 7"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="2.5"
+      />
+      <rect
+        x="215"
+        y="55"
+        width="115"
+        height="44"
+        rx="10"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="272"
+        y="82"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ポリオのワクチンへ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -27063,6 +27196,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "pauling-question": PaulingQuestion,
   "pauling-bond": PaulingBond,
   "pauling-helix": PaulingHelix,
+  "enders-question": EndersQuestion,
+  "enders-culture": EndersCulture,
+  "enders-vaccine": EndersVaccine,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
