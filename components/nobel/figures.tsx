@@ -29257,6 +29257,139 @@ function BekesyCochlea() {
   );
 }
 
+function LandauCold() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても冷やすと、ヘリウムはまさつなく流れる「超流動」になる</title>
+      <rect
+        x="40"
+        y="30"
+        width="16"
+        height="90"
+        rx="8"
+        fill="#FFFFFF"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <rect x="43" y="100" width="10" height="17" rx="5" fill={BLUE} />
+      <text x="14" y="140" fontSize="10" {...T}>
+        絶対零度の少し上
+      </text>
+      <path
+        d="M120 60 Q180 40 240 60 T340 60"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+      />
+      <path
+        d="M120 85 Q180 65 240 85 T340 85"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+      />
+      <text
+        x="230"
+        y="120"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        まさつなく流れる（超流動）
+      </text>
+    </svg>
+  );
+}
+
+function LandauQuasi() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>音の振動やうずを「準粒子」として考える</title>
+      <path
+        d="M40 70 q12 -18 24 0 t24 0 t24 0 t24 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text x="88" y="110" textAnchor="middle" fontSize="10" {...T}>
+        音の振動
+      </text>
+      <path
+        d="M260 70 m0 -6 a6 6 0 1 1 -6 6 a14 14 0 1 1 14 14 a24 24 0 1 1 -24 -24"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text x="255" y="120" textAnchor="middle" fontSize="10" {...T}>
+        うず
+      </text>
+      <text
+        x="180"
+        y="30"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        どちらも「準粒子」と考える
+      </text>
+    </svg>
+  );
+}
+
+function LandauLiquids() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2種類の量子液体の理論をつくった</title>
+      {[
+        ["ボース型", "ヘリウム4", "1941〜1947年"],
+        ["フェルミ型", "ヘリウム3", "1956〜1958年"],
+      ].map(([a, b, c], i) => (
+        <g key={i}>
+          <rect
+            x={30 + i * 160}
+            y="35"
+            width="140"
+            height="80"
+            rx="12"
+            fill={i ? "#FEF9C3" : "#DBEAFE"}
+            stroke={i ? YEL : BLUE}
+            strokeWidth="2"
+          />
+          <text
+            x={100 + i * 160}
+            y="62"
+            textAnchor="middle"
+            fontSize="12"
+            fontWeight="900"
+            {...T}
+          >
+            {a}の量子液体
+          </text>
+          <text
+            x={100 + i * 160}
+            y="84"
+            textAnchor="middle"
+            fontSize="10"
+            {...T}
+          >
+            {b}
+          </text>
+          <text
+            x={100 + i * 160}
+            y="104"
+            textAnchor="middle"
+            fontSize="10"
+            {...T}
+          >
+            {c}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -29805,6 +29938,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bekesy-ear": BekesyEar,
   "bekesy-microscope": BekesyMicroscope,
   "bekesy-cochlea": BekesyCochlea,
+  "landau-cold": LandauCold,
+  "landau-quasi": LandauQuasi,
+  "landau-liquids": LandauLiquids,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

@@ -121,6 +121,7 @@ export const ONNES: NobelLaureate = {
       label: "ジオーク（磁場でとても低い温度へ）",
       href: "/learn/nobel/giauque",
     },
+    { label: "ランダウ（液体ヘリウムの理論）", href: "/learn/nobel/landau" },
   ],
   sources: [
     {

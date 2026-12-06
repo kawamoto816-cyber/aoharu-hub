@@ -152,6 +152,10 @@ export const BOHR: NobelLaureate = {
     },
     { label: "ハイゼンベルク（量子力学）", href: "/learn/nobel/heisenberg" },
     { label: "パウリ（排他原理）", href: "/learn/nobel/pauli" },
+    {
+      label: "ランダウ（コペンハーゲンで学んだ）",
+      href: "/learn/nobel/landau",
+    },
   ],
   sources: [
     {
