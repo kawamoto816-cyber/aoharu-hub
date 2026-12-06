@@ -93,6 +93,7 @@ export const BARTON: NobelLaureate = {
   related: [
     { label: "中学理科（原子と分子）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・有機化合物）", href: "/learn/ko-rika" },
+    { label: "ハッセル（同じ年に受賞）", href: "/learn/nobel/hassel" },
   ],
   sources: [
     {

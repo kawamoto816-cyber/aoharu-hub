@@ -33139,6 +33139,113 @@ function BartonSteroid() {
   );
 }
 
+function HasselRing() {
+  const pts = Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i - Math.PI / 2;
+    return [180 + 55 * Math.cos(a), 75 + 55 * Math.sin(a)];
+  });
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>6つの炭素が輪になった分子（シクロヘキサン）</title>
+      <polygon
+        points={pts.map((p) => p.join(",")).join(" ")}
+        fill="none"
+        stroke={INK}
+        strokeWidth="3"
+      />
+      {pts.map(([x, y], i) => (
+        <g key={i}>
+          <circle
+            cx={x}
+            cy={y}
+            r="13"
+            fill="#E5E7EB"
+            stroke={INK}
+            strokeWidth="2"
+          />
+          <text
+            x={x}
+            y={y + 4}
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            C
+          </text>
+        </g>
+      ))}
+      <text x="180" y="155" textAnchor="middle" fontSize="10" {...T}>
+        6つの炭素の輪（シクロヘキサン）
+      </text>
+    </svg>
+  );
+}
+
+function HasselDiffraction() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>気体に電子線を当てて、分子のかたちを調べる（電子線回折）</title>
+      <rect
+        x="16"
+        y="62"
+        width="70"
+        height="36"
+        rx="6"
+        fill="#E5E7EB"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="51"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        電子線
+      </text>
+      <line x1="90" y1="80" x2="150" y2="80" stroke={BLUE} strokeWidth="3" />
+      <ellipse
+        cx="180"
+        cy="80"
+        rx="30"
+        ry="24"
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <text
+        x="180"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        気体
+      </text>
+      {[-30, -15, 0, 15, 30].map((d) => (
+        <line
+          key={d}
+          x1="210"
+          y1="80"
+          x2="300"
+          y2={80 + d * 1.4}
+          stroke={BLUE}
+          strokeWidth="1.5"
+        />
+      ))}
+      <rect x="300" y="30" width="10" height="100" fill={GRAY} />
+      <text x="290" y="150" textAnchor="middle" fontSize="10" {...T}>
+        電子線回折
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -33781,6 +33888,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "barton-flexible": BartonFlexible,
   "barton-shapes": BartonShapes,
   "barton-steroid": BartonSteroid,
+  "hassel-ring": HasselRing,
+  "hassel-diffraction": HasselDiffraction,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
