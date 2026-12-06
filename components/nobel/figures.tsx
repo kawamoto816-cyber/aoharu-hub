@@ -30966,6 +30966,81 @@ function FeynmanProbability() {
   );
 }
 
+function SchwingerMagnet() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子の磁気モーメントが、理論で考えたより少し大きかった</title>
+      <circle cx="80" cy="80" r="18" fill={BLUE} />
+      <text x="80" y="124" textAnchor="middle" fontSize="10" {...T}>
+        電子
+      </text>
+      <rect x="170" y="56" width="60" height="14" fill="#E5E7EB" />
+      <text x="160" y="67" textAnchor="end" fontSize="10" {...T}>
+        理論
+      </text>
+      <rect x="170" y="90" width="70" height="14" fill={RED} />
+      <text x="160" y="101" textAnchor="end" fontSize="10" {...T}>
+        実験
+      </text>
+      <text
+        x="300"
+        y="86"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        少し大きい
+      </text>
+    </svg>
+  );
+}
+
+function SchwingerRenorm() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1948年、くりこみという方法で問題を解いた</title>
+      <rect x="30" y="54" width="100" height="44" rx="8" fill="#E5E7EB" />
+      <text
+        x="80"
+        y="81"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        はじめの理論
+      </text>
+      <line x1="140" y1="76" x2="214" y2="76" stroke={INK} strokeWidth="2" />
+      <polygon points="214,70 224,76 214,82" fill={INK} />
+      <text
+        x="180"
+        y="62"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        くりこみ
+      </text>
+      <rect x="230" y="54" width="110" height="44" rx="8" fill="#DBEAFE" />
+      <text
+        x="285"
+        y="81"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        新しい量子電磁力学
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="10" {...T}>
+        1948年
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -31556,6 +31631,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "feynman-fields": FeynmanFields,
   "feynman-diagram": FeynmanDiagram,
   "feynman-probability": FeynmanProbability,
+  "schwinger-magnet": SchwingerMagnet,
+  "schwinger-renorm": SchwingerRenorm,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

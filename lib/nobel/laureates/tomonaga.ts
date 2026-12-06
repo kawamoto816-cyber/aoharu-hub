@@ -116,6 +116,7 @@ export const TOMONAGA: NobelLaureate = {
     { label: "中学理科（電流と電子）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子と光）", href: "/learn/ko-rika" },
     { label: "ファインマン（同じ年に受賞）", href: "/learn/nobel/feynman" },
+    { label: "シュウィンガー（同じ年に受賞）", href: "/learn/nobel/schwinger" },
   ],
   sources: [
     {

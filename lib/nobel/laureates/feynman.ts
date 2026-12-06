@@ -101,6 +101,7 @@ export const FEYNMAN: NobelLaureate = {
     { label: "朝永振一郎（同じ年に受賞）", href: "/learn/nobel/tomonaga" },
     { label: "ディラック（量子力学と相対性理論）", href: "/learn/nobel/dirac" },
     { label: "ラム（水素の原子のエネルギーの段）", href: "/learn/nobel/lamb" },
+    { label: "シュウィンガー（同じ年に受賞）", href: "/learn/nobel/schwinger" },
   ],
   sources: [
     {

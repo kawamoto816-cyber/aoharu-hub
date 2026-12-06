@@ -623,7 +623,9 @@ export type NobelFigKey =
   | "prokhorov-cavity"
   | "feynman-fields"
   | "feynman-diagram"
-  | "feynman-probability";
+  | "feynman-probability"
+  | "schwinger-magnet"
+  | "schwinger-renorm";
 
 export interface NobelLaureate {
   id: string;
