@@ -114,6 +114,10 @@ export const BRAGG: NobelLaureate = {
     { label: "高校理科（物理・波の干渉）", href: "/learn/ko-rika" },
     { label: "ラウエ（結晶によるX線の回折）", href: "/learn/nobel/laue" },
     { label: "DNAの二重らせん（X線で調べたつくり）", href: "/learn/nobel/dna" },
+    {
+      label: "ペルーツ（X 線でヘモグロビンの形を調べた）",
+      href: "/learn/nobel/perutz",
+    },
   ],
   sources: [
     {

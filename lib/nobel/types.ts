@@ -584,7 +584,10 @@ export type NobelFigKey =
   | "bekesy-cochlea"
   | "landau-cold"
   | "landau-quasi"
-  | "landau-liquids";
+  | "landau-liquids"
+  | "perutz-question"
+  | "perutz-xray"
+  | "perutz-map";
 
 export interface NobelLaureate {
   id: string;

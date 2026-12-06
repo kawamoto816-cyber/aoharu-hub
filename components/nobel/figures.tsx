@@ -29390,6 +29390,131 @@ function LandauLiquids() {
   );
 }
 
+function PerutzQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酸素を運ぶタンパク質、ヘモグロビンの形は？</title>
+      <circle
+        cx="110"
+        cy="75"
+        r="40"
+        fill="#FEE2E2"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="110"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ヘモグロビン
+      </text>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={180 + i * 22}
+          cy={60 + (i % 2) * 20}
+          r="7"
+          fill="#93C5FD"
+        />
+      ))}
+      <text x="202" y="115" textAnchor="middle" fontSize="10" fill={BLUE}>
+        酸素
+      </text>
+      <text
+        x="300"
+        y="82"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" {...T}>
+        どんな形をしている？
+      </text>
+    </svg>
+  );
+}
+
+function PerutzXray() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>結晶に X 線を当て、できた模様を写真にとる</title>
+      <line
+        x1="20"
+        y1="80"
+        x2="140"
+        y2="80"
+        stroke={RED}
+        strokeWidth="3"
+        strokeDasharray="6 3"
+      />
+      <text x="60" y="68" textAnchor="middle" fontSize="10" fill={RED}>
+        X 線
+      </text>
+      <polygon
+        points="150,55 185,55 200,80 185,105 150,105 135,80"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="168" y="125" textAnchor="middle" fontSize="10" {...T}>
+        結晶
+      </text>
+      {[-30, -15, 0, 15, 30].map((d, i) => (
+        <line
+          key={i}
+          x1="200"
+          y1="80"
+          x2="300"
+          y2={80 + d * 1.5}
+          stroke={RED}
+          strokeWidth="1"
+          opacity="0.6"
+        />
+      ))}
+      <rect
+        x="300"
+        y="25"
+        width="40"
+        height="110"
+        rx="4"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      {[35, 57, 80, 102, 125].map((y, i) => (
+        <circle key={i} cx="320" cy={y} r="3" fill={GRAY} />
+      ))}
+      <text x="320" y="150" textAnchor="middle" fontSize="10" {...T}>
+        写真の模様
+      </text>
+    </svg>
+  );
+}
+
+function PerutzMap() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>模様から、ヘモグロビンの形の地図をえがいた</title>
+      <path
+        d="M110 60 q30 -40 70 -10 q40 30 70 0 q20 30 -10 60 q-40 30 -70 10 q-40 20 -60 -20 q-20 -20 0 -40 Z"
+        fill="#FEE2E2"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        ヘモグロビンの形（1959年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -29941,6 +30066,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "landau-cold": LandauCold,
   "landau-quasi": LandauQuasi,
   "landau-liquids": LandauLiquids,
+  "perutz-question": PerutzQuestion,
+  "perutz-xray": PerutzXray,
+  "perutz-map": PerutzMap,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
