@@ -117,6 +117,10 @@ export const NERNST: NobelLaureate = {
       label: "ジオーク（第三法則を実験でたしかめた）",
       href: "/learn/nobel/giauque",
     },
+    {
+      label: "ヒンシェルウッド（化学反応のしくみ）",
+      href: "/learn/nobel/hinshelwood",
+    },
   ],
   sources: [
     {

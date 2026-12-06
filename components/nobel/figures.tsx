@@ -27207,6 +27207,130 @@ function ShockleyTransistor() {
   );
 }
 
+function HinshelwoodQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        化学反応では、原子や分子が組みかわって新しい組み合わせができる
+      </title>
+      <circle cx="60" cy="75" r="16" fill={BLUE} />
+      <circle cx="86" cy="75" r="16" fill={BLUE} />
+      <circle cx="130" cy="75" r="16" fill={RED} />
+      <circle cx="156" cy="75" r="16" fill={RED} />
+      <line x1="185" y1="75" x2="225" y2="75" stroke={GRAY} strokeWidth="2.5" />
+      <path
+        d="M220 68 l10 7 l-10 7"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="2.5"
+      />
+      <circle cx="255" cy="60" r="16" fill={BLUE} />
+      <circle cx="281" cy="60" r="16" fill={RED} />
+      <circle cx="255" cy="95" r="16" fill={BLUE} />
+      <circle cx="281" cy="95" r="16" fill={RED} />
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        組みかわって、新しい分子ができる
+      </text>
+    </svg>
+  );
+}
+
+function HinshelwoodChain() {
+  const xs = [40, 110, 180, 250, 320];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        反応でできた分子が次の反応を起こし、つぎつぎにつながる（連鎖反応）
+      </title>
+      {xs.map((x, i) => (
+        <g key={x}>
+          <circle
+            cx={x}
+            cy="70"
+            r="18"
+            fill={i === 0 ? RED : "#FEF9C3"}
+            stroke={YEL}
+            strokeWidth="2"
+          />
+          {i < xs.length - 1 && (
+            <>
+              <line
+                x1={x + 20}
+                y1="70"
+                x2={xs[i + 1] - 24}
+                y2="70"
+                stroke={GRAY}
+                strokeWidth="2"
+              />
+              <path
+                d={`M${xs[i + 1] - 28} 64 l8 6 l-8 6`}
+                fill="none"
+                stroke={GRAY}
+                strokeWidth="2"
+              />
+            </>
+          )}
+        </g>
+      ))}
+      <text x="180" y="125" textAnchor="middle" fontSize="11" {...T}>
+        連鎖反応：反応がつぎつぎにつながる
+      </text>
+    </svg>
+  );
+}
+
+function HinshelwoodH2o() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>理論の結果が、水素と酸素の反応の観察と合っていた</title>
+      <rect x="30" y="45" width="120" height="50" rx="10" fill={BLUE} />
+      <text
+        x="90"
+        y="75"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill="#fff"
+      >
+        理論
+      </text>
+      <text
+        x="180"
+        y="78"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ＝
+      </text>
+      <rect
+        x="210"
+        y="45"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="270"
+        y="75"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        観察
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        水素と酸素の反応
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -27704,6 +27828,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "shockley-question": ShockleyQuestion,
   "shockley-semi": ShockleySemi,
   "shockley-transistor": ShockleyTransistor,
+  "hinshelwood-question": HinshelwoodQuestion,
+  "hinshelwood-chain": HinshelwoodChain,
+  "hinshelwood-h2o": HinshelwoodH2o,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

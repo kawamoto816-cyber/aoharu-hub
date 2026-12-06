@@ -530,7 +530,10 @@ export type NobelFigKey =
   | "theorell-iron"
   | "shockley-question"
   | "shockley-semi"
-  | "shockley-transistor";
+  | "shockley-transistor"
+  | "hinshelwood-question"
+  | "hinshelwood-chain"
+  | "hinshelwood-h2o";
 
 export interface NobelLaureate {
   id: string;
