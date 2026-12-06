@@ -642,7 +642,10 @@ export type NobelFigKey =
   | "rous-virus"
   | "rous-gene"
   | "huggins-hormone"
-  | "huggins-balance";
+  | "huggins-balance"
+  | "bethe-fusion"
+  | "bethe-star"
+  | "bethe-cycle";
 
 export interface NobelLaureate {
   id: string;

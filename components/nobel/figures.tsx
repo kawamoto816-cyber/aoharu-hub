@@ -31664,6 +31664,117 @@ function HugginsBalance() {
   );
 }
 
+function BetheFusion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>軽い原子核どうしがくっつく核融合でも、エネルギーが出る</title>
+      <circle cx="60" cy="80" r="14" fill={RED} />
+      <circle cx="120" cy="80" r="14" fill={RED} />
+      <text
+        x="90"
+        y="85"
+        textAnchor="middle"
+        fontSize="14"
+        fontWeight="900"
+        {...T}
+      >
+        ＋
+      </text>
+      <line x1="146" y1="80" x2="196" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="196,74 206,80 196,86" fill={INK} />
+      <circle cx="240" cy="80" r="22" fill={RED} />
+      {[0, 1, 2, 3].map((i) => (
+        <line
+          key={i}
+          x1={270}
+          y1={60 + i * 13}
+          x2={320}
+          y2={50 + i * 20}
+          stroke={YEL}
+          strokeWidth="3"
+        />
+      ))}
+      <text x="300" y="140" textAnchor="middle" fontSize="10" {...T}>
+        エネルギー
+      </text>
+      <text x="90" y="124" textAnchor="middle" fontSize="10" {...T}>
+        軽い原子核
+      </text>
+    </svg>
+  );
+}
+
+function BetheStar() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>星がかがやく大きなエネルギーは、どこから来るのか</title>
+      <circle cx="180" cy="80" r="40" fill={YEL} />
+      {Array.from({ length: 12 }, (_, i) => {
+        const a = (i * Math.PI) / 6;
+        return (
+          <line
+            key={i}
+            x1={180 + Math.cos(a) * 48}
+            y1={80 + Math.sin(a) * 48}
+            x2={180 + Math.cos(a) * 64}
+            y2={80 + Math.sin(a) * 64}
+            stroke={YEL}
+            strokeWidth="3"
+          />
+        );
+      })}
+      <text
+        x="180"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        中で核融合
+      </text>
+    </svg>
+  );
+}
+
+function BetheCycle() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        明るい星では炭素・窒素サイクル、太陽ではおもに陽子・陽子反応
+      </title>
+      <circle cx="90" cy="70" r="40" fill="#BFDBFE" />
+      <text
+        x="90"
+        y="74"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        明るい星
+      </text>
+      <text x="90" y="134" textAnchor="middle" fontSize="10" {...T}>
+        炭素・窒素サイクル
+      </text>
+      <circle cx="270" cy="70" r="28" fill={YEL} />
+      <text
+        x="270"
+        y="74"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        太陽
+      </text>
+      <text x="270" y="134" textAnchor="middle" fontSize="10" {...T}>
+        陽子・陽子反応
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -32273,6 +32384,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "rous-gene": RousGene,
   "huggins-hormone": HugginsHormone,
   "huggins-balance": HugginsBalance,
+  "bethe-fusion": BetheFusion,
+  "bethe-star": BetheStar,
+  "bethe-cycle": BetheCycle,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
