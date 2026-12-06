@@ -27734,6 +27734,93 @@ function ToddCompare() {
   );
 }
 
+function BovetReceptor({
+  x,
+  y,
+  blocked,
+}: {
+  x: number;
+  y: number;
+  blocked?: boolean;
+}) {
+  return (
+    <g>
+      <path
+        d={`M${x - 30} ${y} h20 v-14 h20 v14 h20`}
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+      />
+      {blocked && (
+        <rect
+          x={x - 9}
+          y={y - 13}
+          width="18"
+          height="13"
+          fill={YEL}
+          stroke={INK}
+        />
+      )}
+    </g>
+  );
+}
+
+function BovetQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ヒスタミンが受け手にとりつくと、アレルギーの反応が起こる</title>
+      <BovetReceptor x={180} y={100} />
+      <circle cx="180" cy="55" r="11" fill={RED} />
+      <text x="205" y="58" fontSize="11" fill={RED} fontWeight="900">
+        ヒスタミン
+      </text>
+      <line x1="180" y1="68" x2="180" y2="82" stroke={RED} strokeWidth="2" />
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        とりつくと、アレルギーの反応
+      </text>
+    </svg>
+  );
+}
+
+function BovetBlock() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>抗ヒスタミン薬が受け手をふさぎ、ヒスタミンがとりつけない</title>
+      <BovetReceptor x={180} y={100} blocked />
+      <circle cx="140" cy="50" r="11" fill={RED} />
+      <line
+        x1="150"
+        y1="58"
+        x2="166"
+        y2="76"
+        stroke={GRAY}
+        strokeWidth="2"
+        strokeDasharray="3 3"
+      />
+      <text x="200" y="60" fontSize="11" fontWeight="900" {...T}>
+        抗ヒスタミン薬がふさぐ
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        1937年・はじめての抗ヒスタミン薬
+      </text>
+    </svg>
+  );
+}
+
+function BovetMore() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ほかにも、信号を伝える物質のはたらきをふさぐ物質をつくった</title>
+      <BovetReceptor x={90} y={90} blocked />
+      <BovetReceptor x={180} y={90} blocked />
+      <BovetReceptor x={270} y={90} blocked />
+      <text x="180" y="135" textAnchor="middle" fontSize="11" {...T}>
+        いろいろな信号の物質をふさぐ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -28243,6 +28330,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "todd-question": ToddQuestion,
   "todd-split": ToddSplit,
   "todd-compare": ToddCompare,
+  "bovet-question": BovetQuestion,
+  "bovet-block": BovetBlock,
+  "bovet-more": BovetMore,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

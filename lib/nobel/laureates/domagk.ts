@@ -111,6 +111,7 @@ export const DOMAGK: NobelLaureate = {
     { label: "エールリッヒ（化学療法）", href: "/learn/nobel/ehrlich" },
     { label: "フレミング（ペニシリン）", href: "/learn/nobel/fleming" },
     { label: "コッホ（細菌の研究）", href: "/learn/nobel/koch" },
+    { label: "ボヴェ（抗ヒスタミン薬）", href: "/learn/nobel/bovet" },
   ],
   sources: [
     {

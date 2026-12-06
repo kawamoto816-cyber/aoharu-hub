@@ -542,7 +542,10 @@ export type NobelFigKey =
   | "yang-cobalt"
   | "todd-question"
   | "todd-split"
-  | "todd-compare";
+  | "todd-compare"
+  | "bovet-question"
+  | "bovet-block"
+  | "bovet-more";
 
 export interface NobelLaureate {
   id: string;
