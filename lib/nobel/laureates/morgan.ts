@@ -118,6 +118,7 @@ export const MORGAN: NobelLaureate = {
     { label: "DNAの二重らせん（遺伝子の正体）", href: "/learn/nobel/dna" },
     { label: "山中伸弥（細胞と遺伝子）", href: "/learn/nobel/yamanaka" },
     { label: "マラー（X線で突然変異）", href: "/learn/nobel/muller" },
+    { label: "ビードル（遺伝子と酵素）", href: "/learn/nobel/beadle" },
   ],
   sources: [
     {

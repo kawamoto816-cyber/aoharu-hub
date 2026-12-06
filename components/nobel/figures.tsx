@@ -27990,6 +27990,173 @@ function SangerChains() {
   );
 }
 
+function BeadleQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>遺伝子と酵素は、どうかかわっている？</title>
+      <rect
+        x="40"
+        y="55"
+        width="100"
+        height="44"
+        rx="10"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="90"
+        y="82"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        遺伝子
+      </text>
+      <text
+        x="180"
+        y="84"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <rect
+        x="220"
+        y="55"
+        width="100"
+        height="44"
+        rx="22"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="270"
+        y="82"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        酵素
+      </text>
+    </svg>
+  );
+}
+
+function BeadleXray() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>カビに X 線を当てて、遺伝子に変化を起こす</title>
+      {[0, 1, 2].map((i) => (
+        <line
+          key={i}
+          x1={40 + i * 20}
+          y1="30"
+          x2={150 + i * 10}
+          y2="80"
+          stroke={RED}
+          strokeWidth="2"
+          strokeDasharray="5 3"
+        />
+      ))}
+      <text x="40" y="22" fontSize="11" fontWeight="900" fill={RED}>
+        X 線
+      </text>
+      <ellipse
+        cx="220"
+        cy="90"
+        rx="70"
+        ry="30"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle
+          key={i}
+          cx={175 + i * 22}
+          cy={88 + (i % 2) * 6}
+          r="6"
+          fill="#F9A8D4"
+        />
+      ))}
+      <text x="220" y="140" textAnchor="middle" fontSize="11" {...T}>
+        カビ（ニューロスポラ）
+      </text>
+    </svg>
+  );
+}
+
+function BeadleEnzyme() {
+  const rows = [0, 1, 2];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>それぞれの酵素は、それぞれ決まった遺伝子に対応する</title>
+      {rows.map((i) => (
+        <g key={i}>
+          <rect
+            x="60"
+            y={25 + i * 40}
+            width="80"
+            height="26"
+            rx="6"
+            fill="#E8ECFB"
+            stroke={BLUE}
+            strokeWidth="2"
+          />
+          <text
+            x="100"
+            y={43 + i * 40}
+            textAnchor="middle"
+            fontSize="11"
+            fill={BLUE}
+          >
+            遺伝子{["A", "B", "C"][i]}
+          </text>
+          <line
+            x1="145"
+            y1={38 + i * 40}
+            x2="205"
+            y2={38 + i * 40}
+            stroke={GRAY}
+            strokeWidth="2"
+          />
+          <path
+            d={`M200 ${32 + i * 40} l8 6 l-8 6`}
+            fill="none"
+            stroke={GRAY}
+            strokeWidth="2"
+          />
+          <rect
+            x="215"
+            y={25 + i * 40}
+            width="80"
+            height="26"
+            rx="13"
+            fill="#FEF9C3"
+            stroke={YEL}
+            strokeWidth="2"
+          />
+          <text
+            x="255"
+            y={43 + i * 40}
+            textAnchor="middle"
+            fontSize="11"
+            {...T}
+          >
+            酵素{["A", "B", "C"][i]}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -28508,6 +28675,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "sanger-question": SangerQuestion,
   "sanger-cut": SangerCut,
   "sanger-chains": SangerChains,
+  "beadle-question": BeadleQuestion,
+  "beadle-xray": BeadleXray,
+  "beadle-enzyme": BeadleEnzyme,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

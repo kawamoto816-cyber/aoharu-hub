@@ -551,7 +551,10 @@ export type NobelFigKey =
   | "cherenkov-wave"
   | "sanger-question"
   | "sanger-cut"
-  | "sanger-chains";
+  | "sanger-chains"
+  | "beadle-question"
+  | "beadle-xray"
+  | "beadle-enzyme";
 
 export interface NobelLaureate {
   id: string;

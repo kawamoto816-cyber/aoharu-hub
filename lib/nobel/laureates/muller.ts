@@ -110,6 +110,10 @@ export const MULLER: NobelLaureate = {
     },
     { label: "レントゲン（X線を見つけた）", href: "/learn/nobel/rontgen" },
     { label: "高校理科（生物・遺伝子と突然変異）", href: "/learn/ko-rika" },
+    {
+      label: "ビードル（X 線でカビの遺伝子を変えた）",
+      href: "/learn/nobel/beadle",
+    },
   ],
   sources: [
     {
