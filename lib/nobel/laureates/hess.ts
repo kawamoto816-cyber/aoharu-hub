@@ -108,6 +108,10 @@ export const HESS: NobelLaureate = {
       label: "ヴァルター・ヘス（同じ名字の別の受賞者・間脳）",
       href: "/learn/nobel/whess",
     },
+    {
+      label: "チェレンコフ（宇宙線の研究にも使われた光）",
+      href: "/learn/nobel/cherenkov",
+    },
   ],
   sources: [
     {

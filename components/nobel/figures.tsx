@@ -27821,6 +27821,95 @@ function BovetMore() {
   );
 }
 
+function CherenkovQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水の中では、光は真空の中よりおそく進む</title>
+      <text x="30" y="50" fontSize="11" {...T}>
+        真空
+      </text>
+      <line x1="80" y1="45" x2="320" y2="45" stroke={YEL} strokeWidth="4" />
+      <path d="M315 38 l10 7 l-10 7" fill={YEL} />
+      <rect x="20" y="75" width="320" height="50" rx="6" fill="#E8ECFB" />
+      <text x="30" y="105" fontSize="11" {...T}>
+        水
+      </text>
+      <line x1="80" y1="100" x2="240" y2="100" stroke={YEL} strokeWidth="4" />
+      <path d="M235 93 l10 7 l-10 7" fill={YEL} />
+      <text x="180" y="148" textAnchor="middle" fontSize="11" {...T}>
+        水の中の光はおそい
+      </text>
+    </svg>
+  );
+}
+
+function CherenkovBlue() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水の中の放射線を出す物質のまわりに、青い光が見えた</title>
+      <rect
+        x="120"
+        y="30"
+        width="120"
+        height="110"
+        rx="8"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <circle cx="180" cy="90" r="30" fill="#60A5FA" opacity="0.5" />
+      <circle cx="180" cy="90" r="8" fill={INK} />
+      <text x="260" y="80" fontSize="11" {...T}>
+        青っぽい光
+      </text>
+      <text x="260" y="96" fontSize="11" {...T}>
+        （1934年）
+      </text>
+    </svg>
+  );
+}
+
+function CherenkovWave() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光より速い粒子のあとに、引き波のような光ができる</title>
+      <rect x="20" y="20" width="320" height="120" rx="6" fill="#E8ECFB" />
+      <line
+        x1="40"
+        y1="80"
+        x2="280"
+        y2="80"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <circle cx="280" cy="80" r="6" fill={RED} />
+      <line
+        x1="280"
+        y1="80"
+        x2="160"
+        y2="30"
+        stroke="#2563EB"
+        strokeWidth="3"
+      />
+      <line
+        x1="280"
+        y1="80"
+        x2="160"
+        y2="130"
+        stroke="#2563EB"
+        strokeWidth="3"
+      />
+      <text x="290" y="70" fontSize="11" fontWeight="900" fill={RED}>
+        粒子
+      </text>
+      <text x="60" y="60" fontSize="11" {...T}>
+        引き波のような光
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -28333,6 +28422,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bovet-question": BovetQuestion,
   "bovet-block": BovetBlock,
   "bovet-more": BovetMore,
+  "cherenkov-question": CherenkovQuestion,
+  "cherenkov-blue": CherenkovBlue,
+  "cherenkov-wave": CherenkovWave,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

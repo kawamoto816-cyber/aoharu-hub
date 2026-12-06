@@ -116,6 +116,10 @@ export const BOTHE: NobelLaureate = {
     { label: "コンプトン（コンプトン効果）", href: "/learn/nobel/compton" },
     { label: "プランク（ベルリン大学での先生）", href: "/learn/nobel/planck" },
     { label: "ヘス（宇宙線を発見）", href: "/learn/nobel/hess" },
+    {
+      label: "チェレンコフ（速い粒子を調べる検出器）",
+      href: "/learn/nobel/cherenkov",
+    },
   ],
   sources: [
     {
