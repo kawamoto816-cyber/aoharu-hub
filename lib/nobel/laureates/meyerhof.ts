@@ -113,6 +113,7 @@ export const MEYERHOF: NobelLaureate = {
     { label: "ヒル（筋肉の熱）", href: "/learn/nobel/hill" },
     { label: "ホプキンズ（ビタミン）", href: "/learn/nobel/hopkins" },
     { label: "カール・コリ（コリ回路）", href: "/learn/nobel/ccori" },
+    { label: "リップマン（研究室の助手だった）", href: "/learn/nobel/lipmann" },
   ],
   sources: [
     {

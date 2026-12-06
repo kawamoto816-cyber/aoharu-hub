@@ -26101,6 +26101,117 @@ function KrebsAtp() {
   );
 }
 
+function LipmannQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>回路の大切な一歩を進める物質が、まだ見つかっていない</title>
+      <circle
+        cx="180"
+        cy="80"
+        r="55"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <text
+        x="180"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        クエン酸回路
+      </text>
+      <circle
+        cx="180"
+        cy="25"
+        r="16"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeDasharray="4 3"
+      />
+      <text
+        x="180"
+        y="31"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="260" y="30" fontSize="11" {...T}>
+        足りない物質
+      </text>
+    </svg>
+  );
+}
+
+function LipmannCoa() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>補酵素Aとタンパク質がいっしょになって、酵素としてはたらく</title>
+      <rect
+        x="20"
+        y="55"
+        width="90"
+        height="44"
+        rx="10"
+        fill="#FEF9C3"
+        stroke={YEL}
+      />
+      <text
+        x="65"
+        y="82"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        補酵素A
+      </text>
+      <text
+        x="128"
+        y="84"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={GRAY}
+      >
+        ＋
+      </text>
+      <rect
+        x="146"
+        y="55"
+        width="90"
+        height="44"
+        rx="10"
+        fill="#F3F4F6"
+        stroke={GRAY}
+      />
+      <text x="191" y="82" textAnchor="middle" fontSize="12" {...T}>
+        タンパク質
+      </text>
+      <line x1="242" y1="77" x2="262" y2="77" stroke={GRAY} strokeWidth="2" />
+      <rect x="266" y="55" width="80" height="44" rx="22" fill={BLUE} />
+      <text
+        x="306"
+        y="82"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill="#fff"
+      >
+        酵素
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="11" {...T}>
+        反応の大切な一歩を進める
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -26572,6 +26683,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "krebs-question": KrebsQuestion,
   "krebs-cycle": KrebsCycle,
   "krebs-atp": KrebsAtp,
+  "lipmann-question": LipmannQuestion,
+  "lipmann-coa": LipmannCoa,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

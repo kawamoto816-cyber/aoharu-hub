@@ -504,7 +504,9 @@ export type NobelFigKey =
   | "staudinger-plastic"
   | "krebs-question"
   | "krebs-cycle"
-  | "krebs-atp";
+  | "krebs-atp"
+  | "lipmann-question"
+  | "lipmann-coa";
 
 export interface NobelLaureate {
   id: string;

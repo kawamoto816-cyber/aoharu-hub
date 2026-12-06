@@ -116,6 +116,10 @@ export const KREBS: NobelLaureate = {
       label: "ホプキンス（ケンブリッジにまねいた）",
       href: "/learn/nobel/hopkins",
     },
+    {
+      label: "リップマン（補酵素A。いっしょに受賞）",
+      href: "/learn/nobel/lipmann",
+    },
   ],
   sources: [
     {
