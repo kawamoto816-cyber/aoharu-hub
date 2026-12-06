@@ -32109,6 +32109,92 @@ function NorrishSpectrum() {
   );
 }
 
+function HartlineNetwork() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>目の細胞の信号は、神経細胞のあみの中で処理される</title>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          <rect
+            x={50 + i * 60}
+            y="30"
+            width="20"
+            height="40"
+            rx="10"
+            fill="#FECACA"
+          />
+          <line
+            x1={60 + i * 60}
+            y1="70"
+            x2={60 + i * 60}
+            y2="120"
+            stroke={BLUE}
+            strokeWidth="2"
+          />
+          {i < 4 && (
+            <line
+              x1={60 + i * 60}
+              y1="95"
+              x2={120 + i * 60}
+              y2="95"
+              stroke={GRAY}
+              strokeDasharray="3 3"
+            />
+          )}
+        </g>
+      ))}
+      <text x="180" y="146" textAnchor="middle" fontSize="10" {...T}>
+        細胞どうしが横でつながる「あみ」
+      </text>
+    </svg>
+  );
+}
+
+function HartlineContrast() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1つの細胞が強く反応すると、まわりの細胞の信号がおさえられる</title>
+      {[0, 1, 2, 3, 4].map((i) => {
+        const strong = i === 2;
+        return (
+          <g key={i}>
+            <rect
+              x={50 + i * 60}
+              y="40"
+              width="20"
+              height="40"
+              rx="10"
+              fill={strong ? RED : "#FECACA"}
+            />
+            <rect
+              x={52 + i * 60}
+              y={strong ? 92 : 112}
+              width="16"
+              height={strong ? 40 : 20}
+              fill={strong ? RED : GRAY}
+            />
+          </g>
+        );
+      })}
+      <line x1="190" y1="60" x2="130" y2="60" stroke={BLUE} strokeWidth="2" />
+      <line x1="190" y1="60" x2="250" y2="60" stroke={BLUE} strokeWidth="2" />
+      <text
+        x="180"
+        y="26"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        まん中が光で強く反応 → まわりの信号がおさえられる
+      </text>
+      <text x="180" y="152" textAnchor="middle" fontSize="10" {...T}>
+        明るさのちがいがはっきりする
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -32729,6 +32815,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "granit-cones": GranitCones,
   "norrish-flash": NorrishFlash,
   "norrish-spectrum": NorrishSpectrum,
+  "hartline-network": HartlineNetwork,
+  "hartline-contrast": HartlineContrast,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

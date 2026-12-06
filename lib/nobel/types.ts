@@ -653,7 +653,9 @@ export type NobelFigKey =
   | "granit-electrode"
   | "granit-cones"
   | "norrish-flash"
-  | "norrish-spectrum";
+  | "norrish-spectrum"
+  | "hartline-network"
+  | "hartline-contrast";
 
 export interface NobelLaureate {
   id: string;
