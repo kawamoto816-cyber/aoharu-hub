@@ -662,7 +662,10 @@ export type NobelFigKey =
   | "nirenberg-triplet"
   | "nirenberg-single"
   | "alvarez-hydrogen"
-  | "alvarez-analysis";
+  | "alvarez-analysis"
+  | "onsager-heat"
+  | "onsager-oneway"
+  | "onsager-relations";
 
 export interface NobelLaureate {
   id: string;

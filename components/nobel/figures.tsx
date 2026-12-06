@@ -32507,6 +32507,129 @@ function AlvarezAnalysis() {
   );
 }
 
+function OnsagerHeat() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        熱力学は、熱がほかのエネルギーに変わることを、原子や分子の動きで表す
+      </title>
+      <rect x="30" y="40" width="120" height="80" rx="8" fill="#FEE2E2" />
+      {[
+        [55, 60],
+        [90, 75],
+        [125, 58],
+        [70, 100],
+        [115, 100],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="6" fill={RED} />
+      ))}
+      <text x="90" y="140" textAnchor="middle" fontSize="10" {...T}>
+        熱（分子の動き）
+      </text>
+      <line x1="160" y1="80" x2="206" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="206,74 216,80 206,86" fill={INK} />
+      <rect x="226" y="50" width="104" height="60" rx="8" fill="#DBEAFE" />
+      <text
+        x="278"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ほかのエネルギー
+      </text>
+    </svg>
+  );
+}
+
+function OnsagerOneway() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>一方向にしか進まない変化（不可逆過程）</title>
+      <line x1="60" y1="70" x2="280" y2="70" stroke={INK} strokeWidth="3" />
+      <polygon points="280,62 296,70 280,78" fill={INK} />
+      <text
+        x="180"
+        y="56"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        進む
+      </text>
+      <line
+        x1="280"
+        y1="110"
+        x2="80"
+        y2="110"
+        stroke={GRAY}
+        strokeWidth="2"
+        strokeDasharray="5 5"
+      />
+      <text
+        x="180"
+        y="132"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ✕ もとにはもどらない
+      </text>
+    </svg>
+  );
+}
+
+function OnsagerRelations() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>不可逆過程の式のあいだのつながりを、相反定理としてまとめた</title>
+      {[0, 1, 2].map((i) => (
+        <rect
+          key={i}
+          x="30"
+          y={30 + i * 36}
+          width="110"
+          height="26"
+          rx="6"
+          fill="#F1F5F9"
+          stroke={GRAY}
+        />
+      ))}
+      <text x="85" y="22" textAnchor="middle" fontSize="10" {...T}>
+        いろいろな式
+      </text>
+      {[0, 1, 2].map((i) => (
+        <line
+          key={i}
+          x1="144"
+          y1={43 + i * 36}
+          x2="206"
+          y2="80"
+          stroke={INK}
+          strokeWidth="1.5"
+        />
+      ))}
+      <rect x="210" y="56" width="120" height="48" rx="8" fill="#FEF3C7" />
+      <text
+        x="270"
+        y="78"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        相反定理
+      </text>
+      <text x="270" y="96" textAnchor="middle" fontSize="9" {...T}>
+        （1931年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -33136,6 +33259,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "nirenberg-single": NirenbergSingle,
   "alvarez-hydrogen": AlvarezHydrogen,
   "alvarez-analysis": AlvarezAnalysis,
+  "onsager-heat": OnsagerHeat,
+  "onsager-oneway": OnsagerOneway,
+  "onsager-relations": OnsagerRelations,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
