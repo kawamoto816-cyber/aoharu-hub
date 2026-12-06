@@ -114,6 +114,10 @@ export const ROBINSON: NobelLaureate = {
       href: "/learn/nobel/willstatter",
     },
     { label: "中学理科（植物のつくりとはたらき）", href: "/learn/chu-rika" },
+    {
+      label: "トッド（オックスフォードでいっしょに研究）",
+      href: "/learn/nobel/todd",
+    },
   ],
   sources: [
     {

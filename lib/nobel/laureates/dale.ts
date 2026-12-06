@@ -113,6 +113,7 @@ export const DALE: NobelLaureate = {
     { label: "シェリントン（反射のしくみ）", href: "/learn/nobel/sherrington" },
     { label: "エイドリアン（神経の信号）", href: "/learn/nobel/adrian" },
     { label: "エールリッヒ（先生のひとり）", href: "/learn/nobel/ehrlich" },
+    { label: "トッド（むすめの夫・ヌクレオチド）", href: "/learn/nobel/todd" },
   ],
   sources: [
     {

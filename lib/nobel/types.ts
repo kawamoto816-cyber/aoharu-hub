@@ -539,7 +539,10 @@ export type NobelFigKey =
   | "cournand-measure"
   | "yang-mirror"
   | "yang-weak"
-  | "yang-cobalt";
+  | "yang-cobalt"
+  | "todd-question"
+  | "todd-split"
+  | "todd-compare";
 
 export interface NobelLaureate {
   id: string;

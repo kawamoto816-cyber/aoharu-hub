@@ -27571,6 +27571,169 @@ function YangCobalt() {
   );
 }
 
+function ToddNucleotide({
+  x,
+  y,
+  sep = 0,
+}: {
+  x: number;
+  y: number;
+  sep?: number;
+}) {
+  return (
+    <g>
+      <circle
+        cx={x - 22 - sep}
+        cy={y}
+        r="14"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x={x - 22 - sep}
+        y={y + 4}
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        {...T}
+      >
+        リン酸
+      </text>
+      <polygon
+        points={`${x + 22},${y - 14} ${x + 40},${y - 4} ${x + 34},${y + 14} ${x + 10},${y + 14} ${x + 4},${y - 4}`}
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x={x + 22}
+        y={y + 5}
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        糖
+      </text>
+      <rect
+        x={x + 48 + sep}
+        y={y - 14}
+        width="34"
+        height="28"
+        rx="4"
+        fill="#FDE2E2"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x={x + 65 + sep}
+        y={y + 4}
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        fill={RED}
+      >
+        塩基
+      </text>
+      {sep === 0 && (
+        <>
+          <line
+            x1={x - 8}
+            y1={y}
+            x2={x + 4}
+            y2={y}
+            stroke={INK}
+            strokeWidth="2"
+          />
+          <line
+            x1={x + 40}
+            y1={y}
+            x2={x + 48}
+            y2={y}
+            stroke={INK}
+            strokeWidth="2"
+          />
+        </>
+      )}
+    </g>
+  );
+}
+
+function ToddQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ヌクレオチドは、リン酸・糖・塩基からできている</title>
+      <ToddNucleotide x={130} y={70} />
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        DNA・RNA の部品（ヌクレオチド）
+      </text>
+    </svg>
+  );
+}
+
+function ToddSplit() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>化学の方法で、ヌクレオチドをばらばらに分けて調べる</title>
+      <ToddNucleotide x={140} y={70} sep={30} />
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        化学の方法で分ける（1940年ごろから）
+      </text>
+    </svg>
+  );
+}
+
+function ToddCompare() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分けた部分を、組み立て方がわかっている物質とくらべる</title>
+      <rect
+        x="30"
+        y="45"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="90" y="75" textAnchor="middle" fontSize="11" {...T}>
+        分けた部分
+      </text>
+      <text
+        x="180"
+        y="78"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={RED}
+      >
+        ⇔
+      </text>
+      <rect
+        x="210"
+        y="45"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text x="270" y="68" textAnchor="middle" fontSize="10" {...T}>
+        つくり方がわかって
+      </text>
+      <text x="270" y="83" textAnchor="middle" fontSize="10" {...T}>
+        いる物質
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        くらべて、つくりを明らかにする
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -28077,6 +28240,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yang-mirror": YangMirror,
   "yang-weak": YangWeak,
   "yang-cobalt": YangCobalt,
+  "todd-question": ToddQuestion,
+  "todd-split": ToddSplit,
+  "todd-compare": ToddCompare,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
