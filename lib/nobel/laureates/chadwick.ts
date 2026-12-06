@@ -112,6 +112,10 @@ export const CHADWICK: NobelLaureate = {
       label: "コッククロフト（加速器で原子核を変えた）",
       href: "/learn/nobel/cockcroft",
     },
+    {
+      label: "ボーテ（中性子の発見につながった実験）",
+      href: "/learn/nobel/bothe",
+    },
   ],
   sources: [
     {

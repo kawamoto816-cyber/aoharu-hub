@@ -509,7 +509,10 @@ export type NobelFigKey =
   | "lipmann-coa"
   | "born-question"
   | "born-matrix"
-  | "born-probability";
+  | "born-probability"
+  | "bothe-counter"
+  | "bothe-coincidence"
+  | "bothe-cosmic";
 
 export interface NobelLaureate {
   id: string;

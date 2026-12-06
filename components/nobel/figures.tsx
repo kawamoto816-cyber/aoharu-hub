@@ -26354,6 +26354,131 @@ function BornProbability() {
   );
 }
 
+function BotheTube({ x, y, on }: { x: number; y: number; on: boolean }) {
+  return (
+    <g>
+      <rect
+        x={x}
+        y={y}
+        width="90"
+        height="26"
+        rx="13"
+        fill={on ? "#FEF9C3" : "#F3F4F6"}
+        stroke={on ? YEL : GRAY}
+        strokeWidth="2"
+      />
+      <line x1={x + 10} y1={y + 13} x2={x + 80} y2={y + 13} stroke={GRAY} />
+    </g>
+  );
+}
+
+function BotheCounter() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>計数管は、粒子が通ると電気の信号を出す</title>
+      <BotheTube x={60} y={65} on />
+      <line
+        x1="105"
+        y1="15"
+        x2="105"
+        y2="145"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <circle cx="105" cy="30" r="5" fill={RED} />
+      <path
+        d="M200 90 h20 l8 -30 l8 50 l8 -20 h40"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <text x="248" y="135" textAnchor="middle" fontSize="11" {...T}>
+        パルス（信号）
+      </text>
+      <text x="115" y="140" fontSize="11" {...T}>
+        粒子
+      </text>
+    </svg>
+  );
+}
+
+function BotheCoincidence() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2本の計数管が同時に反応したときだけ記録する</title>
+      <BotheTube x={40} y={30} on />
+      <BotheTube x={40} y={100} on />
+      <line
+        x1="85"
+        y1="5"
+        x2="85"
+        y2="150"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <line x1="135" y1="43" x2="200" y2="75" stroke={GRAY} strokeWidth="2" />
+      <line x1="135" y1="113" x2="200" y2="85" stroke={GRAY} strokeWidth="2" />
+      <rect x="200" y="58" width="60" height="44" rx="8" fill={BLUE} />
+      <text
+        x="230"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill="#fff"
+      >
+        同時？
+      </text>
+      <line x1="262" y1="80" x2="285" y2="80" stroke={GRAY} strokeWidth="2" />
+      <text
+        x="320"
+        y="85"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        1つ記録
+      </text>
+    </svg>
+  );
+}
+
+function BotheCosmic() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>計数管をならべると、決まった向きに進む粒子だけを数えられる</title>
+      <BotheTube x={60} y={20} on />
+      <BotheTube x={60} y={67} on />
+      <BotheTube x={60} y={114} on />
+      <line x1="105" y1="0" x2="105" y2="160" stroke={RED} strokeWidth="2" />
+      <line
+        x1="120"
+        y1="5"
+        x2="190"
+        y2="95"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="4 4"
+      />
+      <text x="200" y="60" fontSize="11" fontWeight="900" fill={RED}>
+        まっすぐ通った粒子
+      </text>
+      <text x="200" y="76" fontSize="11" {...T}>
+        → 3本とも同時に反応
+      </text>
+      <text x="200" y="104" fontSize="11" fill={GRAY}>
+        ななめの粒子
+      </text>
+      <text x="200" y="120" fontSize="11" fill={GRAY}>
+        → 数えない
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -26830,6 +26955,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "born-question": BornQuestion,
   "born-matrix": BornMatrix,
   "born-probability": BornProbability,
+  "bothe-counter": BotheCounter,
+  "bothe-coincidence": BotheCoincidence,
+  "bothe-cosmic": BotheCosmic,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

@@ -130,6 +130,10 @@ export const BORN: NobelLaureate = {
       label: "ラマン（バンガロールでともにすごした）",
       href: "/learn/nobel/raman",
     },
+    {
+      label: "ボーテ（いっしょに受賞・同時計数法）",
+      href: "/learn/nobel/bothe",
+    },
   ],
   sources: [
     {
