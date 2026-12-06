@@ -114,6 +114,10 @@ export const MEYERHOF: NobelLaureate = {
     { label: "ホプキンズ（ビタミン）", href: "/learn/nobel/hopkins" },
     { label: "カール・コリ（コリ回路）", href: "/learn/nobel/ccori" },
     { label: "リップマン（研究室の助手だった）", href: "/learn/nobel/lipmann" },
+    {
+      label: "オチョア（ハイデルベルクでいっしょに研究）",
+      href: "/learn/nobel/ochoa",
+    },
   ],
   sources: [
     {

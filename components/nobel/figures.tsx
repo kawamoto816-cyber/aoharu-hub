@@ -28264,6 +28264,117 @@ function HeyrovskyCurve() {
   );
 }
 
+function OchoaQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>DNA と RNA は、どうやってつくられる？</title>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <circle
+          key={i}
+          cx={60 + i * 26}
+          cy="80"
+          r="10"
+          fill={i % 2 ? "#F9A8D4" : "#93C5FD"}
+        />
+      ))}
+      <text x="125" y="120" textAnchor="middle" fontSize="11" {...T}>
+        DNA・RNA
+      </text>
+      <text
+        x="270"
+        y="88"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="270" y="120" textAnchor="middle" fontSize="11" {...T}>
+        どの酵素がつくる？
+      </text>
+    </svg>
+  );
+}
+
+function OchoaBacteria() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細菌を調べる</title>
+      {[
+        [110, 70],
+        [180, 55],
+        [250, 75],
+        [150, 105],
+        [220, 110],
+      ].map(([x, y], i) => (
+        <rect
+          key={i}
+          x={x - 22}
+          y={y - 10}
+          width="44"
+          height="20"
+          rx="10"
+          fill="#BBF7D0"
+          stroke="#16A34A"
+          strokeWidth="2"
+        />
+      ))}
+      <text x="180" y="148" textAnchor="middle" fontSize="11" {...T}>
+        細菌を調べた
+      </text>
+    </svg>
+  );
+}
+
+function OchoaEnzyme() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>部品（ヌクレオチド）をつなげる酵素</title>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={40 + i * 30}
+          cy={50 + (i % 2) * 30}
+          r="10"
+          fill="#93C5FD"
+        />
+      ))}
+      <rect
+        x="140"
+        y="50"
+        width="80"
+        height="40"
+        rx="20"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="75"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        酵素
+      </text>
+      <line x1="225" y1="70" x2="240" y2="70" stroke={GRAY} strokeWidth="2" />
+      <line x1="255" y1="70" x2="325" y2="70" stroke={BLUE} strokeWidth="3" />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={255 + i * 35} cy="70" r="10" fill="#93C5FD" />
+      ))}
+      <text x="70" y="130" textAnchor="middle" fontSize="10" {...T}>
+        ばらばらの部品
+      </text>
+      <text x="290" y="130" textAnchor="middle" fontSize="10" {...T}>
+        つながった部品
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -28788,6 +28899,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "heyrovsky-question": HeyrovskyQuestion,
   "heyrovsky-mercury": HeyrovskyMercury,
   "heyrovsky-curve": HeyrovskyCurve,
+  "ochoa-question": OchoaQuestion,
+  "ochoa-bacteria": OchoaBacteria,
+  "ochoa-enzyme": OchoaEnzyme,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
