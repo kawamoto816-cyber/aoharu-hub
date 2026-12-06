@@ -29778,6 +29778,140 @@ function MonodSwitch() {
   );
 }
 
+function DHodgkinQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体に大切な物質の、原子のならびは？</title>
+      {["ペニシリン", "ビタミンB12"].map((t, i) => (
+        <g key={i}>
+          <rect
+            x={40 + i * 150}
+            y="45"
+            width="130"
+            height="50"
+            rx="12"
+            fill={i ? "#FEF9C3" : "#DCFCE7"}
+            stroke={i ? YEL : "#16A34A"}
+            strokeWidth="2"
+          />
+          <text
+            x={105 + i * 150}
+            y="76"
+            textAnchor="middle"
+            fontSize="12"
+            fontWeight="900"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="130" textAnchor="middle" fontSize="11" {...T}>
+        原子はどうならんでいる？
+      </text>
+    </svg>
+  );
+}
+
+function DHodgkinXray() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>たくさんの X 線写真と計算で、形をつきとめる</title>
+      {[0, 1, 2, 3].map((i) => (
+        <rect
+          key={i}
+          x={30 + i * 18}
+          y={40 + i * 10}
+          width="70"
+          height="70"
+          rx="4"
+          fill="#FFFFFF"
+          stroke={GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <circle
+          key={i}
+          cx={105 + (i % 3) * 14}
+          cy={95 + Math.floor(i / 3) * 14}
+          r="2.5"
+          fill={GRAY}
+        />
+      ))}
+      <text x="90" y="150" textAnchor="middle" fontSize="10" {...T}>
+        たくさんの X 線写真
+      </text>
+      <text
+        x="200"
+        y="85"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={GRAY}
+      >
+        ＋
+      </text>
+      <rect
+        x="230"
+        y="50"
+        width="100"
+        height="60"
+        rx="8"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="280"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        計算と分析
+      </text>
+    </svg>
+  );
+}
+
+function DHodgkinResults() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1946年にペニシリン、1956年にビタミンB12の構造を明らかにした</title>
+      <line x1="40" y1="90" x2="320" y2="90" stroke={GRAY} strokeWidth="2" />
+      {[
+        [90, "1946年", "ペニシリン"],
+        [260, "1956年", "ビタミンB12"],
+      ].map(([x, y, t], i) => (
+        <g key={i}>
+          <circle cx={x as number} cy="90" r="8" fill={i ? YEL : "#16A34A"} />
+          <text
+            x={x as number}
+            y="70"
+            textAnchor="middle"
+            fontSize="12"
+            fontWeight="900"
+            {...T}
+          >
+            {y}
+          </text>
+          <text
+            x={x as number}
+            y="118"
+            textAnchor="middle"
+            fontSize="11"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -30338,6 +30472,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "monod-question": MonodQuestion,
   "monod-messenger": MonodMessenger,
   "monod-switch": MonodSwitch,
+  "dhodgkin-question": DHodgkinQuestion,
+  "dhodgkin-xray": DHodgkinXray,
+  "dhodgkin-results": DHodgkinResults,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

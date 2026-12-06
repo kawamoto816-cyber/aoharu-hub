@@ -170,6 +170,10 @@ export const FLEMING: NobelLaureate = {
       href: "/learn/nobel/florey",
     },
     { label: "ワクスマン（結核にきく抗生物質）", href: "/learn/nobel/waksman" },
+    {
+      label: "ドロシー・ホジキン（ペニシリンの構造）",
+      href: "/learn/nobel/dhodgkin",
+    },
   ],
   sources: [
     {

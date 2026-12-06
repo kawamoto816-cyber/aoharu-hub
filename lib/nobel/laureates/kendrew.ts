@@ -101,6 +101,10 @@ export const KENDREW: NobelLaureate = {
       href: "/learn/nobel/perutz",
     },
     { label: "ポーリング（タンパク質の構造）", href: "/learn/nobel/pauling" },
+    {
+      label: "ドロシー・ホジキン（X 線で分子の形を調べた）",
+      href: "/learn/nobel/dhodgkin",
+    },
   ],
   sources: [
     {

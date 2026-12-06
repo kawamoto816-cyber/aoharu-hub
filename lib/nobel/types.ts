@@ -593,7 +593,10 @@ export type NobelFigKey =
   | "kendrew-first"
   | "monod-question"
   | "monod-messenger"
-  | "monod-switch";
+  | "monod-switch"
+  | "dhodgkin-question"
+  | "dhodgkin-xray"
+  | "dhodgkin-results";
 
 export interface NobelLaureate {
   id: string;
