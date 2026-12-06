@@ -183,6 +183,7 @@ import { BEKESY } from "./laureates/bekesy";
 import { LANDAU } from "./laureates/landau";
 import { PERUTZ } from "./laureates/perutz";
 import { KENDREW } from "./laureates/kendrew";
+import { MONOD } from "./laureates/monod";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -395,6 +396,7 @@ export const NOBEL: NobelLaureate[] = [
   LANDAU,
   PERUTZ,
   KENDREW,
+  MONOD,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

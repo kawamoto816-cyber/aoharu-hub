@@ -29629,6 +29629,155 @@ function KendrewFirst() {
   );
 }
 
+function MonodQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞の中の化学のはたらきは、DNA の遺伝子が決めている</title>
+      <rect
+        x="30"
+        y="50"
+        width="110"
+        height="50"
+        rx="10"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="85"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        DNA の遺伝子
+      </text>
+      <line x1="145" y1="75" x2="205" y2="75" stroke={GRAY} strokeWidth="2" />
+      <text
+        x="175"
+        y="66"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <rect
+        x="215"
+        y="50"
+        width="110"
+        height="50"
+        rx="25"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="270"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        タンパク質
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" {...T}>
+        情報は、どうやって伝わる？
+      </text>
+    </svg>
+  );
+}
+
+function MonodMessenger() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>情報は「使い（メッセンジャー）」が運ぶ。それが RNA だった</title>
+      {["DNA", "使い（RNA）", "タンパク質"].map((t, i) => (
+        <g key={i}>
+          <rect
+            x={20 + i * 115}
+            y="55"
+            width="95"
+            height="40"
+            rx="10"
+            fill={i === 1 ? "#FEE2E2" : "#E8ECFB"}
+            stroke={i === 1 ? RED : BLUE}
+            strokeWidth="2"
+          />
+          <text
+            x={67 + i * 115}
+            y="80"
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="900"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      {[0, 1].map((i) => (
+        <path
+          key={i}
+          d={`M${118 + i * 115} 75 L${132 + i * 115} 75`}
+          stroke={GRAY}
+          strokeWidth="2"
+        />
+      ))}
+    </svg>
+  );
+}
+
+function MonodSwitch() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>遺伝子がはたらくか止まるかも、遺伝子が自分で調節している</title>
+      {[
+        ["ON", "はたらく", "#DCFCE7", "#16A34A"],
+        ["OFF", "止まる", "#F3F4F6", GRAY],
+      ].map(([a, b, f, s], i) => (
+        <g key={i}>
+          <rect
+            x={60 + i * 140}
+            y="45"
+            width="100"
+            height="60"
+            rx="12"
+            fill={f}
+            stroke={s}
+            strokeWidth="2"
+          />
+          <text
+            x={110 + i * 140}
+            y="72"
+            textAnchor="middle"
+            fontSize="14"
+            fontWeight="900"
+            {...T}
+          >
+            {a}
+          </text>
+          <text
+            x={110 + i * 140}
+            y="93"
+            textAnchor="middle"
+            fontSize="10"
+            {...T}
+          >
+            {b}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="135" textAnchor="middle" fontSize="10" {...T}>
+        遺伝子のスイッチ（1960年代のはじめ）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -30186,6 +30335,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "kendrew-question": KendrewQuestion,
   "kendrew-steps": KendrewSteps,
   "kendrew-first": KendrewFirst,
+  "monod-question": MonodQuestion,
+  "monod-messenger": MonodMessenger,
+  "monod-switch": MonodSwitch,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

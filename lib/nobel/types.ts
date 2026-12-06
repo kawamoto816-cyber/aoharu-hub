@@ -590,7 +590,10 @@ export type NobelFigKey =
   | "perutz-map"
   | "kendrew-question"
   | "kendrew-steps"
-  | "kendrew-first";
+  | "kendrew-first"
+  | "monod-question"
+  | "monod-messenger"
+  | "monod-switch";
 
 export interface NobelLaureate {
   id: string;
