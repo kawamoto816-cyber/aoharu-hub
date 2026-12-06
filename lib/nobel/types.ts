@@ -645,7 +645,10 @@ export type NobelFigKey =
   | "huggins-balance"
   | "bethe-fusion"
   | "bethe-star"
-  | "bethe-cycle";
+  | "bethe-cycle"
+  | "eigen-fast"
+  | "eigen-sound"
+  | "eigen-scale";
 
 export interface NobelLaureate {
   id: string;

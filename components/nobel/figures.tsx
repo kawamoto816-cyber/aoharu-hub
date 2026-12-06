@@ -31775,6 +31775,126 @@ function BetheCycle() {
   );
 }
 
+function EigenFast() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        化学反応では、原子や分子が組みかわる。その動きはとても速いことがある
+      </title>
+      <circle cx="60" cy="70" r="12" fill={RED} />
+      <circle cx="84" cy="70" r="12" fill={BLUE} />
+      <circle cx="60" cy="104" r="12" fill={YEL} />
+      <circle cx="84" cy="104" r="12" fill={GRAY} />
+      <line x1="110" y1="87" x2="200" y2="87" stroke={INK} strokeWidth="2" />
+      <polygon points="200,81 210,87 200,93" fill={INK} />
+      <text
+        x="155"
+        y="76"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        とても速い
+      </text>
+      <circle cx="240" cy="70" r="12" fill={RED} />
+      <circle cx="240" cy="104" r="12" fill={YEL} />
+      <circle cx="270" cy="70" r="12" fill={BLUE} />
+      <circle cx="270" cy="104" r="12" fill={GRAY} />
+      <text x="180" y="148" textAnchor="middle" fontSize="10" {...T}>
+        組みかわる動きを、どうはかる？
+      </text>
+    </svg>
+  );
+}
+
+function EigenSound() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>高い振動数の音の波で、速い反応を起こしてはかる</title>
+      <path
+        d="M20 80 q6 -20 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="68"
+        y="40"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        音の波
+      </text>
+      <rect
+        x="150"
+        y="40"
+        width="110"
+        height="80"
+        rx="6"
+        fill="#E0F2FE"
+        stroke={GRAY}
+      />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle
+          key={i}
+          cx={170 + i * 18}
+          cy={70 + (i % 2) * 20}
+          r="5"
+          fill={RED}
+        />
+      ))}
+      <text x="205" y="138" textAnchor="middle" fontSize="10" {...T}>
+        水にとける塩
+      </text>
+      <text
+        x="310"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        速さを計算
+      </text>
+    </svg>
+  );
+}
+
+function EigenScale() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1秒から1ナノ秒（10億分の1秒）まで、とても速い反応をはかる</title>
+      <line x1="44" y1="80" x2="316" y2="80" stroke={INK} strokeWidth="2" />
+      {[
+        [44, "1秒"],
+        [130, "1000分の1秒"],
+        [230, "100万分の1秒"],
+        [316, "1ナノ秒"],
+      ].map(([x, t]) => (
+        <g key={String(t)}>
+          <line x1={x} y1="72" x2={x} y2="88" stroke={INK} strokeWidth="2" />
+          <text x={x} y="110" textAnchor="middle" fontSize="9" {...T}>
+            {t}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="50"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ここまではかれるようになった（1953〜1963年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -32387,6 +32507,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bethe-fusion": BetheFusion,
   "bethe-star": BetheStar,
   "bethe-cycle": BetheCycle,
+  "eigen-fast": EigenFast,
+  "eigen-sound": EigenSound,
+  "eigen-scale": EigenScale,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
