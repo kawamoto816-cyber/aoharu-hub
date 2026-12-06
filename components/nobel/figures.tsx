@@ -30706,6 +30706,93 @@ function LynenSteps() {
   );
 }
 
+function BasovAmmonia() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        アンモニアの分子の流れを使って、そろったマイクロ波を出す分子発振器
+      </title>
+      {Array.from({ length: 6 }, (_, i) => (
+        <circle key={i} cx={30 + i * 22} cy="70" r="6" fill={BLUE} />
+      ))}
+      <line
+        x1="20"
+        y1="70"
+        x2="170"
+        y2="70"
+        stroke={GRAY}
+        strokeDasharray="3 4"
+      />
+      <rect
+        x="180"
+        y="40"
+        width="80"
+        height="60"
+        rx="8"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="220"
+        y="74"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        発振器
+      </text>
+      <path
+        d="M268 70 q8 -12 16 0 t16 0 t16 0 t16 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="90" y="110" textAnchor="middle" fontSize="10" {...T}>
+        アンモニアの分子の流れ
+      </text>
+      <text x="300" y="110" textAnchor="middle" fontSize="10" {...T}>
+        そろったマイクロ波
+      </text>
+    </svg>
+  );
+}
+
+function BasovSemiconductor() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ガリウムヒ素の結晶に電流を流して、光を出す半導体のレーザー</title>
+      <rect
+        x="70"
+        y="56"
+        width="110"
+        height="36"
+        fill="#DBEAFE"
+        stroke={BLUE}
+      />
+      <text
+        x="125"
+        y="78"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ガリウムヒ素
+      </text>
+      <line x1="125" y1="20" x2="125" y2="56" stroke={YEL} strokeWidth="3" />
+      <text x="140" y="34" fontSize="10" {...T}>
+        電流
+      </text>
+      <line x1="180" y1="74" x2="320" y2="74" stroke={RED} strokeWidth="4" />
+      <text x="250" y="110" textAnchor="middle" fontSize="10" {...T}>
+        そろった光（レーザー）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -31289,6 +31376,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "lynen-cell": LynenCell,
   "lynen-acetic": LynenAcetic,
   "lynen-steps": LynenSteps,
+  "basov-ammonia": BasovAmmonia,
+  "basov-semiconductor": BasovSemiconductor,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
