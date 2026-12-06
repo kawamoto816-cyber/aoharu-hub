@@ -31798,8 +31798,8 @@ function EigenFast() {
         とても速い
       </text>
       <circle cx="240" cy="70" r="12" fill={RED} />
-      <circle cx="240" cy="104" r="12" fill={YEL} />
-      <circle cx="270" cy="70" r="12" fill={BLUE} />
+      <circle cx="240" cy="104" r="12" fill={BLUE} />
+      <circle cx="270" cy="70" r="12" fill={YEL} />
       <circle cx="270" cy="104" r="12" fill={GRAY} />
       <text x="180" y="148" textAnchor="middle" fontSize="10" {...T}>
         組みかわる動きを、どうはかる？
@@ -32020,6 +32020,90 @@ function GranitCones() {
         {...T}
       >
         3種類の錐体
+      </text>
+    </svg>
+  );
+}
+
+function NorrishFlash() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても短い光を出す強いランプで、分子の反応を起こす</title>
+      <rect x="30" y="56" width="70" height="40" rx="8" fill={YEL} />
+      <text
+        x="65"
+        y="80"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ランプ
+      </text>
+      {[0, 1, 2].map((i) => (
+        <line
+          key={i}
+          x1="104"
+          y1={64 + i * 12}
+          x2="170"
+          y2={64 + i * 12}
+          stroke={YEL}
+          strokeWidth="4"
+        />
+      ))}
+      <text
+        x="137"
+        y="54"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+      >
+        一瞬の光
+      </text>
+      <circle cx="210" cy="76" r="12" fill={BLUE} />
+      <circle cx="232" cy="76" r="12" fill={RED} />
+      <line x1="250" y1="76" x2="276" y2="76" stroke={INK} strokeWidth="2" />
+      <polygon points="276,70 286,76 276,82" fill={INK} />
+      <circle cx="304" cy="60" r="10" fill={BLUE} />
+      <circle cx="324" cy="96" r="10" fill={RED} />
+      <text x="270" y="136" textAnchor="middle" fontSize="10" {...T}>
+        分子が分かれて反応しやすくなる
+      </text>
+    </svg>
+  );
+}
+
+function NorrishSpectrum() {
+  const bands = [40, 70, 95, 140, 180, 230, 265];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        物質ごとに決まった光のスペクトルを記録して、反応の進み方を追う
+      </title>
+      <rect x="30" y="40" width="300" height="40" fill="#111827" />
+      {bands.map((x, i) => (
+        <rect
+          key={i}
+          x={30 + x}
+          y="40"
+          width="4"
+          height="40"
+          fill={["#3B82F6", "#22C55E", "#EAB308", "#EF4444"][i % 4]}
+        />
+      ))}
+      <text x="180" y="104" textAnchor="middle" fontSize="10" {...T}>
+        物質ごとに決まった光の線（スペクトル）
+      </text>
+      <text
+        x="180"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        → 反応の進み方を追う
       </text>
     </svg>
   );
@@ -32643,6 +32727,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "granit-eye": GranitEye,
   "granit-electrode": GranitElectrode,
   "granit-cones": GranitCones,
+  "norrish-flash": NorrishFlash,
+  "norrish-spectrum": NorrishSpectrum,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

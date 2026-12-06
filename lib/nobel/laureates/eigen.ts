@@ -97,6 +97,7 @@ export const EIGEN: NobelLaureate = {
       label: "ヒンシェルウッド（反応の速さ）",
       href: "/learn/nobel/hinshelwood",
     },
+    { label: "ノーリッシュ（同じ年に受賞）", href: "/learn/nobel/norrish" },
   ],
   sources: [
     {
