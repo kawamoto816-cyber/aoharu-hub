@@ -100,6 +100,7 @@ export const MONOD: NobelLaureate = {
       href: "/learn/nobel/dna",
     },
     { label: "オチョア（RNA・DNAのつくられ方）", href: "/learn/nobel/ochoa" },
+    { label: "ジャコブ（いっしょに研究）", href: "/learn/nobel/jacob" },
   ],
   sources: [
     {
