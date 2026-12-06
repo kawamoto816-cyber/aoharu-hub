@@ -599,7 +599,10 @@ export type NobelFigKey =
   | "dhodgkin-results"
   | "townes-stimulated"
   | "townes-maser"
-  | "townes-laser";
+  | "townes-laser"
+  | "jensen-electron"
+  | "jensen-stable"
+  | "jensen-shells";
 
 export interface NobelLaureate {
   id: string;

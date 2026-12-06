@@ -30041,6 +30041,105 @@ function TownesLaser() {
   );
 }
 
+function JensenElectron() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子は、決まった数の入る「殻」に分かれている</title>
+      {[25, 45, 65].map((r, i) => (
+        <circle
+          key={i}
+          cx="180"
+          cy="80"
+          r={r}
+          fill="none"
+          stroke={GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <circle
+        cx="180"
+        cy="80"
+        r="8"
+        fill="#FDE68A"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      {[
+        [205, 80],
+        [155, 80],
+        [180, 35],
+        [225, 80],
+        [135, 80],
+        [180, 145],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="4" fill={BLUE} />
+      ))}
+      <text x="300" y="85" textAnchor="middle" fontSize="10" {...T}>
+        電子の殻
+      </text>
+    </svg>
+  );
+}
+
+function JensenStable() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ある数の核子をもつ原子核は、とくに安定</title>
+      <circle
+        cx="180"
+        cy="75"
+        r="40"
+        fill="#FDE68A"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      {Array.from({ length: 10 }, (_, i) => (
+        <circle
+          key={i}
+          cx={180 + 22 * Math.cos((i * Math.PI) / 5)}
+          cy={75 + 22 * Math.sin((i * Math.PI) / 5)}
+          r="6"
+          fill={i % 2 ? "#93C5FD" : "#FCA5A5"}
+        />
+      ))}
+      <text x="180" y="140" textAnchor="middle" fontSize="10" {...T}>
+        核子（陽子と中性子）の数によって、とくに安定な原子核がある
+      </text>
+    </svg>
+  );
+}
+
+function JensenShells() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子核の中の核子も、エネルギーのちがう殻に分かれている</title>
+      {[30, 60, 90, 120].map((y, i) => (
+        <g key={i}>
+          <line x1="110" y1={y} x2="250" y2={y} stroke={GRAY} strokeWidth="2" />
+          {Array.from({ length: i + 1 }, (_, j) => (
+            <circle
+              key={j}
+              cx={130 + j * 25}
+              cy={y - 7}
+              r="5"
+              fill={j % 2 ? "#93C5FD" : "#FCA5A5"}
+            />
+          ))}
+        </g>
+      ))}
+      <text x="256" y="35" fontSize="10" {...T}>
+        エネルギー高い
+      </text>
+      <text x="256" y="125" fontSize="10" {...T}>
+        低い
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" {...T}>
+        原子核の殻のモデル（1949年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -30607,6 +30706,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "townes-stimulated": TownesStimulated,
   "townes-maser": TownesMaser,
   "townes-laser": TownesLaser,
+  "jensen-electron": JensenElectron,
+  "jensen-stable": JensenStable,
+  "jensen-shells": JensenShells,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
