@@ -116,6 +116,7 @@ export const CTRWILSON: NobelLaureate = {
       label: "ブラケット（霧箱で宇宙線や対生成を写した）",
       href: "/learn/nobel/blackett",
     },
+    { label: "グレーザー（泡箱を発明）", href: "/learn/nobel/glaser" },
   ],
   sources: [
     {

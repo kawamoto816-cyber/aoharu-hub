@@ -28509,6 +28509,99 @@ function KornbergCopy() {
   );
 }
 
+function GlaserCloud() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>霧箱では、粒子の通り道が見える</title>
+      <rect
+        x="60"
+        y="30"
+        width="240"
+        height="100"
+        rx="10"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <path
+        d="M70 110 Q150 90 290 50"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="3"
+        strokeDasharray="2 4"
+      />
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        ウィルソンの霧箱（粒子の通り道が見える）
+      </text>
+    </svg>
+  );
+}
+
+function GlaserLiquid() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ふっとう寸前の液体の中を、電気をもった粒子が通る</title>
+      <rect
+        x="60"
+        y="30"
+        width="240"
+        height="100"
+        rx="10"
+        fill="#DBEAFE"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <line
+        x1="40"
+        y1="110"
+        x2="320"
+        y2="50"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="6 4"
+      />
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        ふっとう寸前の液体
+      </text>
+      <text x="320" y="20" textAnchor="end" fontSize="10" fill={RED}>
+        電気をもった粒子
+      </text>
+    </svg>
+  );
+}
+
+function GlaserBubbles() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>圧力を下げると、通り道にそって泡ができる</title>
+      <rect
+        x="60"
+        y="30"
+        width="240"
+        height="100"
+        rx="10"
+        fill="#DBEAFE"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      {Array.from({ length: 12 }, (_, i) => (
+        <circle
+          key={i}
+          cx={72 + i * 20}
+          cy={108 - i * 4.4}
+          r="4"
+          fill="#FFFFFF"
+          stroke={BLUE}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        圧力を下げると泡ができ、写真にとる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -29039,6 +29132,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "kornberg-question": KornbergQuestion,
   "kornberg-bacteria": KornbergBacteria,
   "kornberg-copy": KornbergCopy,
+  "glaser-cloud": GlaserCloud,
+  "glaser-liquid": GlaserLiquid,
+  "glaser-bubbles": GlaserBubbles,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

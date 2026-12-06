@@ -563,7 +563,10 @@ export type NobelFigKey =
   | "ochoa-enzyme"
   | "kornberg-question"
   | "kornberg-bacteria"
-  | "kornberg-copy";
+  | "kornberg-copy"
+  | "glaser-cloud"
+  | "glaser-liquid"
+  | "glaser-bubbles";
 
 export interface NobelLaureate {
   id: string;
