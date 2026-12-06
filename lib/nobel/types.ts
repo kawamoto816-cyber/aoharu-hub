@@ -608,7 +608,10 @@ export type NobelFigKey =
   | "natta-order"
   | "wigner-nucleus"
   | "wigner-range"
-  | "wigner-same";
+  | "wigner-same"
+  | "eccles-cells"
+  | "eccles-electrode"
+  | "eccles-balance";
 
 export interface NobelLaureate {
   id: string;

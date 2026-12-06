@@ -112,6 +112,10 @@ export const SHERRINGTON: NobelLaureate = {
       label: "ヴァルター・ヘス（間脳と内臓のはたらき）",
       href: "/learn/nobel/whess",
     },
+    {
+      label: "エクルズ（オックスフォードでの教え子）",
+      href: "/learn/nobel/eccles",
+    },
   ],
   sources: [
     {

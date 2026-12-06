@@ -30368,6 +30368,143 @@ function WignerSame() {
   );
 }
 
+function EcclesCells() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>神経細胞から神経細胞へ、信号はどう伝わるのか</title>
+      <circle cx="70" cy="80" r="26" fill="#93C5FD" />
+      <line x1="96" y1="80" x2="170" y2="80" stroke={BLUE} strokeWidth="4" />
+      <circle cx="176" cy="80" r="6" fill={BLUE} />
+      <circle cx="270" cy="80" r="26" fill="#FCA5A5" />
+      <line x1="188" y1="80" x2="244" y2="80" stroke={RED} strokeWidth="4" />
+      <text
+        x="182"
+        y="58"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={YEL}
+      >
+        ？
+      </text>
+      <text x="70" y="130" textAnchor="middle" fontSize="10" {...T}>
+        神経細胞
+      </text>
+      <text x="270" y="130" textAnchor="middle" fontSize="10" {...T}>
+        つぎの神経細胞
+      </text>
+      <text
+        x="182"
+        y="130"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        つなぎ目（シナプス）
+      </text>
+    </svg>
+  );
+}
+
+function EcclesElectrode() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        とても細い電極を神経細胞に入れて、電気の小さな変化を記録する
+      </title>
+      <circle cx="120" cy="96" r="34" fill="#93C5FD" />
+      <line x1="200" y1="20" x2="128" y2="92" stroke={INK} strokeWidth="2" />
+      <rect
+        x="230"
+        y="24"
+        width="100"
+        height="56"
+        rx="6"
+        fill="none"
+        stroke={GRAY}
+      />
+      <polyline
+        points="236,60 256,60 262,44 268,70 274,60 324,60"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <line
+        x1="200"
+        y1="20"
+        x2="230"
+        y2="40"
+        stroke={GRAY}
+        strokeDasharray="3 3"
+      />
+      <text x="280" y="102" textAnchor="middle" fontSize="10" {...T}>
+        小さな電気の変化
+      </text>
+      <text x="120" y="148" textAnchor="middle" fontSize="10" {...T}>
+        神経細胞に細い電極
+      </text>
+    </svg>
+  );
+}
+
+function EcclesBalance() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        興奮させるシナプスとおさえるシナプスの、どちらが多いかで決まる
+      </title>
+      <circle cx="250" cy="80" r="30" fill="#E5E7EB" />
+      {[30, 60, 90].map((y) => (
+        <g key={y}>
+          <line
+            x1="70"
+            y1={y}
+            x2="222"
+            y2={80 + (y - 60) / 3}
+            stroke={RED}
+            strokeWidth="3"
+          />
+          <text
+            x="40"
+            y={y + 4}
+            textAnchor="middle"
+            fontSize="12"
+            fontWeight="900"
+            fill={RED}
+          >
+            ＋
+          </text>
+        </g>
+      ))}
+      <line x1="70" y1="125" x2="222" y2="92" stroke={BLUE} strokeWidth="3" />
+      <text
+        x="40"
+        y="129"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        −
+      </text>
+      <text
+        x="250"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ＋が多い
+      </text>
+      <text x="250" y="136" textAnchor="middle" fontSize="10" {...T}>
+        → 興奮する
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -30943,6 +31080,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "wigner-nucleus": WignerNucleus,
   "wigner-range": WignerRange,
   "wigner-same": WignerSame,
+  "eccles-cells": EcclesCells,
+  "eccles-electrode": EcclesElectrode,
+  "eccles-balance": EcclesBalance,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
