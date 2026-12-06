@@ -677,7 +677,10 @@ export type NobelFigKey =
   | "barton-shapes"
   | "barton-steroid"
   | "hassel-ring"
-  | "hassel-diffraction";
+  | "hassel-diffraction"
+  | "delbruck-phage"
+  | "delbruck-stats"
+  | "delbruck-mutation";
 
 export interface NobelLaureate {
   id: string;

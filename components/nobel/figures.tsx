@@ -33246,6 +33246,168 @@ function HasselDiffraction() {
   );
 }
 
+function DelbruckPhage() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        ファージが細菌にとりつき、遺伝物質を入れると、中で新しいファージがつくられる
+      </title>
+      <polygon
+        points="60,20 78,30 78,50 60,60 42,50 42,30"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <line x1="60" y1="60" x2="60" y2="88" stroke={INK} strokeWidth="3" />
+      <text
+        x="60"
+        y="14"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ファージ
+      </text>
+      <rect
+        x="20"
+        y="90"
+        width="150"
+        height="50"
+        rx="25"
+        fill="#BBF7D0"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <path
+        d="M 60 92 q 10 15 30 18"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="120" y="130" textAnchor="middle" fontSize="10" {...T}>
+        細菌
+      </text>
+      <line x1="185" y1="115" x2="215" y2="115" stroke={INK} strokeWidth="2" />
+      <polygon points="215,109 225,115 215,121" fill={INK} />
+      <rect
+        x="235"
+        y="90"
+        width="110"
+        height="50"
+        rx="25"
+        fill="#BBF7D0"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <polygon
+          key={i}
+          points={`${255 + i * 18},104 ${261 + i * 18},108 ${261 + i * 18},116 ${255 + i * 18},120 ${249 + i * 18},116 ${249 + i * 18},108`}
+          fill="#DDD6FE"
+          stroke={INK}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="265" y="155" textAnchor="middle" fontSize="10" {...T}>
+        中で新しいファージがつくられる
+      </text>
+    </svg>
+  );
+}
+
+function DelbruckStats() {
+  const h = [20, 45, 70, 40, 18, 8];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ファージの研究に、遺伝の考え方と統計の方法をもちこむ</title>
+      <text
+        x="90"
+        y="40"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        遺伝の考え方
+      </text>
+      <text
+        x="90"
+        y="80"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        {...T}
+      >
+        ＋
+      </text>
+      <text
+        x="90"
+        y="120"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        統計の方法
+      </text>
+      <line x1="190" y1="130" x2="340" y2="130" stroke={INK} strokeWidth="2" />
+      {h.map((v, i) => (
+        <rect
+          key={i}
+          x={200 + i * 23}
+          y={130 - v}
+          width="18"
+          height={v}
+          fill={BLUE}
+        />
+      ))}
+      <text x="265" y="150" textAnchor="middle" fontSize="10" {...T}>
+        統計で調べる
+      </text>
+    </svg>
+  );
+}
+
+function DelbruckMutation() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細菌も、突然変異によって変わっていく</title>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <rect
+          key={i}
+          x={30 + (i % 3) * 50}
+          y={40 + Math.floor(i / 3) * 40}
+          width="40"
+          height="20"
+          rx="10"
+          fill={i === 4 ? YEL : "#BBF7D0"}
+          stroke={INK}
+          strokeWidth="2"
+        />
+      ))}
+      <text x="125" y="135" textAnchor="middle" fontSize="10" {...T}>
+        細菌にも突然変異がおこる
+      </text>
+      <line x1="210" y1="70" x2="240" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="240,64 250,70 240,76" fill={INK} />
+      <text
+        x="300"
+        y="66"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        突然変異
+      </text>
+      <text x="300" y="84" textAnchor="middle" fontSize="10" {...T}>
+        （1943年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -33890,6 +34052,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "barton-steroid": BartonSteroid,
   "hassel-ring": HasselRing,
   "hassel-diffraction": HasselDiffraction,
+  "delbruck-phage": DelbruckPhage,
+  "delbruck-stats": DelbruckStats,
+  "delbruck-mutation": DelbruckMutation,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
