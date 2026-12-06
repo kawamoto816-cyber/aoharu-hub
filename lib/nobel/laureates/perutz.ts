@@ -99,6 +99,10 @@ export const PERUTZ: NobelLaureate = {
     { label: "高校理科（生物・タンパク質）", href: "/learn/ko-rika" },
     { label: "ブラッグ父子（X 線で結晶を調べる）", href: "/learn/nobel/bragg" },
     { label: "サンガー（インスリンの構造）", href: "/learn/nobel/sanger" },
+    {
+      label: "ケンドリュー（いっしょに受賞・ミオグロビン）",
+      href: "/learn/nobel/kendrew",
+    },
   ],
   sources: [
     {

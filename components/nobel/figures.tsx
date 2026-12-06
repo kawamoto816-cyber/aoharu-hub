@@ -29515,6 +29515,120 @@ function PerutzMap() {
   );
 }
 
+function KendrewQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>筋肉の細胞で酸素をたくわえるタンパク質、ミオグロビン</title>
+      <rect
+        x="30"
+        y="40"
+        width="160"
+        height="70"
+        rx="35"
+        fill="#FEE2E2"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="110" y="70" textAnchor="middle" fontSize="11" {...T}>
+        筋肉の細胞
+      </text>
+      <circle
+        cx="110"
+        cy="90"
+        r="10"
+        fill="#FCA5A5"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      {[0, 1].map((i) => (
+        <circle key={i} cx={95 + i * 30} cy="90" r="5" fill="#93C5FD" />
+      ))}
+      <text
+        x="270"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ミオグロビン
+      </text>
+      <text x="270" y="92" textAnchor="middle" fontSize="10" {...T}>
+        酸素をたくわえる
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" {...T}>
+        原子はどうならんでいる？
+      </text>
+    </svg>
+  );
+}
+
+function KendrewSteps() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1957年に立体の模型、1960年にほぼ全体の構造</title>
+      {[
+        ["1957年", "立体の模型"],
+        ["1960年", "ほぼ全体の構造"],
+      ].map(([y, t], i) => (
+        <g key={i}>
+          <rect
+            x={30 + i * 170}
+            y="45"
+            width="130"
+            height="60"
+            rx="12"
+            fill={i ? "#FEF9C3" : "#E8ECFB"}
+            stroke={i ? YEL : BLUE}
+            strokeWidth="2"
+          />
+          <text
+            x={95 + i * 170}
+            y="70"
+            textAnchor="middle"
+            fontSize="12"
+            fontWeight="900"
+            {...T}
+          >
+            {y}
+          </text>
+          <text
+            x={95 + i * 170}
+            y="92"
+            textAnchor="middle"
+            fontSize="10"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <path d="M165 75 L195 75" stroke={GRAY} strokeWidth="2" />
+      <path d="M193 69 L203 75 L193 81 Z" fill={GRAY} />
+    </svg>
+  );
+}
+
+function KendrewFirst() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>タンパク質の原子のならびを、はじめて明らかにした</title>
+      {Array.from({ length: 14 }, (_, i) => (
+        <circle
+          key={i}
+          cx={70 + (i % 7) * 36}
+          cy={60 + Math.floor(i / 7) * 36 + (i % 2) * 8}
+          r="8"
+          fill={i % 3 ? "#93C5FD" : "#FCA5A5"}
+        />
+      ))}
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        タンパク質の原子のならびが、はじめてわかった
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -30069,6 +30183,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "perutz-question": PerutzQuestion,
   "perutz-xray": PerutzXray,
   "perutz-map": PerutzMap,
+  "kendrew-question": KendrewQuestion,
+  "kendrew-steps": KendrewSteps,
+  "kendrew-first": KendrewFirst,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
