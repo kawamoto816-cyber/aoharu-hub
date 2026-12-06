@@ -602,7 +602,10 @@ export type NobelFigKey =
   | "townes-laser"
   | "jensen-electron"
   | "jensen-stable"
-  | "jensen-shells";
+  | "jensen-shells"
+  | "natta-chain"
+  | "natta-catalyst"
+  | "natta-order";
 
 export interface NobelLaureate {
   id: string;

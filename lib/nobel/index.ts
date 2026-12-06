@@ -187,6 +187,7 @@ import { MONOD } from "./laureates/monod";
 import { DHODGKIN } from "./laureates/dhodgkin";
 import { TOWNES } from "./laureates/townes";
 import { JENSEN } from "./laureates/jensen";
+import { NATTA } from "./laureates/natta";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -403,6 +404,7 @@ export const NOBEL: NobelLaureate[] = [
   DHODGKIN,
   TOWNES,
   JENSEN,
+  NATTA,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

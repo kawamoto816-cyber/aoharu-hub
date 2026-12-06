@@ -30140,6 +30140,109 @@ function JensenShells() {
   );
 }
 
+function NattaChain() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>プラスチックは、小さな分子が長くつながったもの</title>
+      <line x1="30" y1="80" x2="330" y2="80" stroke={GRAY} strokeWidth="2" />
+      {Array.from({ length: 11 }, (_, i) => (
+        <circle
+          key={i}
+          cx={30 + i * 30}
+          cy="80"
+          r="9"
+          fill="#93C5FD"
+          stroke={BLUE}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text x="180" y="125" textAnchor="middle" fontSize="11" {...T}>
+        小さな分子が長いくさりのようにつながる
+      </text>
+    </svg>
+  );
+}
+
+function NattaCatalyst() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>触媒を使って、くさりをつくる</title>
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={i}
+          cx={40 + i * 28}
+          cy={60 + (i % 2) * 30}
+          r="9"
+          fill="#93C5FD"
+        />
+      ))}
+      <rect
+        x="130"
+        y="55"
+        width="100"
+        height="40"
+        rx="20"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        触媒
+      </text>
+      <line x1="245" y1="75" x2="335" y2="75" stroke={BLUE} strokeWidth="2" />
+      {[0, 1, 2, 3].map((i) => (
+        <circle key={i} cx={250 + i * 27} cy="75" r="8" fill="#93C5FD" />
+      ))}
+      <text x="180" y="130" textAnchor="middle" fontSize="10" {...T}>
+        チーグラーの方法を、ナッタがさらに発展させた
+      </text>
+    </svg>
+  );
+}
+
+function NattaOrder() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>くさりの部品の向きがそろうと、ゴムや布のような材料ができる</title>
+      <line x1="40" y1="70" x2="320" y2="70" stroke={GRAY} strokeWidth="2" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <g key={i}>
+          <circle cx={50 + i * 38} cy="70" r="8" fill="#93C5FD" />
+          <line
+            x1={50 + i * 38}
+            y1="62"
+            x2={50 + i * 38}
+            y2="40"
+            stroke={RED}
+            strokeWidth="2"
+          />
+          <circle cx={50 + i * 38} cy="38" r="5" fill="#FCA5A5" />
+        </g>
+      ))}
+      <text
+        x="180"
+        y="110"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        部品の向きがそろったくさり
+      </text>
+      <text x="180" y="132" textAnchor="middle" fontSize="10" {...T}>
+        → ゴムや布のような材料に
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -30709,6 +30812,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "jensen-electron": JensenElectron,
   "jensen-stable": JensenStable,
   "jensen-shells": JensenShells,
+  "natta-chain": NattaChain,
+  "natta-catalyst": NattaCatalyst,
+  "natta-order": NattaOrder,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

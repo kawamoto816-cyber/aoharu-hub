@@ -106,6 +106,7 @@ export const STAUDINGER: NobelLaureate = {
       href: "/learn/chu-rika",
     },
     { label: "高校理科（化学・高分子化合物）", href: "/learn/ko-rika" },
+    { label: "ナッタ（向きのそろったポリマー）", href: "/learn/nobel/natta" },
   ],
   sources: [
     {
