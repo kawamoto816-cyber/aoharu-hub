@@ -109,6 +109,7 @@ export const ZSIGMONDY: NobelLaureate = {
       label: "ペラン（つぶの実験で原子の実在を示した）",
       href: "/learn/nobel/perrin",
     },
+    { label: "ゼルニケ（位相差顕微鏡）", href: "/learn/nobel/zernike" },
   ],
   sources: [
     {

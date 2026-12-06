@@ -129,6 +129,10 @@ export const MICHELSON: NobelLaureate = {
       label: "ギヨーム（温度でのびない合金インバー）",
       href: "/learn/nobel/guillaume",
     },
+    {
+      label: "ゼルニケ（光の波のずれを使う顕微鏡）",
+      href: "/learn/nobel/zernike",
+    },
   ],
   sources: [
     {

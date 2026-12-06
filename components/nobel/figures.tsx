@@ -25765,6 +25765,125 @@ function WaksmanMedicine() {
   );
 }
 
+function ZernikeQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>すき通ったものを通ると、光の波が少しずれる</title>
+      <path
+        d="M20 60 q15 -20 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <path
+        d="M20 110 q15 -20 30 0 t30 0 t30 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <ellipse
+        cx="160"
+        cy="110"
+        rx="30"
+        ry="22"
+        fill="#EFF6FF"
+        stroke={GRAY}
+        strokeDasharray="4 3"
+      />
+      <path
+        d="M190 104 q15 -20 30 0 t30 0 t30 0 t30 0 t30 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text x="160" y="148" textAnchor="middle" fontSize="11" {...T}>
+        すき通ったもの
+      </text>
+      <text
+        x="300"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        波がずれる
+      </text>
+    </svg>
+  );
+}
+
+function ZernikePhase() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2つの光を重ねると、強めあったり打ち消しあったりする</title>
+      <path
+        d="M30 50 q12 -16 24 0 t24 0 t24 0 t24 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <path
+        d="M30 100 q12 -16 24 0 t24 0 t24 0 t24 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text x="80" y="140" textAnchor="middle" fontSize="10" {...T}>
+        2つの光を重ねる
+      </text>
+      <line x1="140" y1="75" x2="190" y2="75" stroke={GRAY} strokeWidth="2" />
+      <rect x="205" y="45" width="60" height="60" rx="6" fill="#F3F4F6" />
+      <rect x="275" y="45" width="60" height="60" rx="6" fill={INK} />
+      <text x="235" y="125" textAnchor="middle" fontSize="10" {...T}>
+        明るく
+      </text>
+      <text x="305" y="125" textAnchor="middle" fontSize="10" {...T}>
+        暗く
+      </text>
+    </svg>
+  );
+}
+
+function ZernikeCell() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>すき通った細胞が、くっきり見える</title>
+      <circle
+        cx="90"
+        cy="75"
+        r="45"
+        fill="#FFFFFF"
+        stroke="#E5E7EB"
+        strokeWidth="2"
+      />
+      <text x="90" y="140" textAnchor="middle" fontSize="11" {...T}>
+        ふつうの顕微鏡
+      </text>
+      <line x1="150" y1="75" x2="200" y2="75" stroke={GRAY} strokeWidth="2" />
+      <circle
+        cx="270"
+        cy="75"
+        r="45"
+        fill="#F3F4F6"
+        stroke={INK}
+        strokeWidth="3"
+      />
+      <circle cx="270" cy="75" r="12" fill={INK} opacity="0.6" />
+      <text
+        x="270"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        位相差顕微鏡
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -26227,6 +26346,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "waksman-question": WaksmanQuestion,
   "waksman-soil": WaksmanSoil,
   "waksman-medicine": WaksmanMedicine,
+  "zernike-question": ZernikeQuestion,
+  "zernike-phase": ZernikePhase,
+  "zernike-cell": ZernikeCell,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

@@ -495,7 +495,10 @@ export type NobelFigKey =
   | "amartin-gas"
   | "waksman-question"
   | "waksman-soil"
-  | "waksman-medicine";
+  | "waksman-medicine"
+  | "zernike-question"
+  | "zernike-phase"
+  | "zernike-cell";
 
 export interface NobelLaureate {
   id: string;
