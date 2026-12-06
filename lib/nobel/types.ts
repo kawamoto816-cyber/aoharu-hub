@@ -667,7 +667,9 @@ export type NobelFigKey =
   | "onsager-oneway"
   | "onsager-relations"
   | "holley-trna"
-  | "holley-sequence";
+  | "holley-sequence"
+  | "khorana-enzyme"
+  | "khorana-protein";
 
 export interface NobelLaureate {
   id: string;

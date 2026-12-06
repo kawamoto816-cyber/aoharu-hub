@@ -32704,6 +32704,94 @@ function HolleySequence() {
   );
 }
 
+function KhoranaEnzyme() {
+  const cs = ["#93C5FD", "#FCD34D", "#86EFAC"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酵素の助けをかりて、いろいろな RNA のくさりをつくる</title>
+      <ellipse cx="70" cy="80" rx="40" ry="28" fill="#DDD6FE" />
+      <text
+        x="70"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        酵素
+      </text>
+      <line x1="114" y1="80" x2="150" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="150,74 160,80 150,86" fill={INK} />
+      {[0, 1, 2].map((r) => (
+        <g key={r}>
+          {Array.from({ length: 8 }, (_, i) => (
+            <rect
+              key={i}
+              x={172 + i * 20}
+              y={40 + r * 30}
+              width="16"
+              height="20"
+              rx="3"
+              fill={cs[(i + r) % 3]}
+            />
+          ))}
+        </g>
+      ))}
+      <text x="250" y="148" textAnchor="middle" fontSize="10" {...T}>
+        いろいろな RNA のくさり
+      </text>
+    </svg>
+  );
+}
+
+function KhoranaProtein() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        つくったタンパク質のアミノ酸のならびから、のこりの暗号を解く
+      </title>
+      {Array.from({ length: 6 }, (_, i) => (
+        <rect
+          key={i}
+          x={20 + i * 20}
+          y="60"
+          width="16"
+          height="20"
+          rx="3"
+          fill={i % 2 ? "#FCD34D" : "#93C5FD"}
+        />
+      ))}
+      <line x1="146" y1="70" x2="176" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="176,64 186,70 176,76" fill={INK} />
+      {Array.from({ length: 4 }, (_, i) => (
+        <circle
+          key={i}
+          cx={204 + i * 22}
+          cy="70"
+          r="9"
+          fill={i % 2 ? "#F97316" : "#10B981"}
+        />
+      ))}
+      <text x="80" y="104" textAnchor="middle" fontSize="10" {...T}>
+        つくった RNA
+      </text>
+      <text x="237" y="104" textAnchor="middle" fontSize="10" {...T}>
+        アミノ酸のならび
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        → 暗号ののこりのなぞが解ける
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -33338,6 +33426,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "onsager-relations": OnsagerRelations,
   "holley-trna": HolleyTrna,
   "holley-sequence": HolleySequence,
+  "khorana-enzyme": KhoranaEnzyme,
+  "khorana-protein": KhoranaProtein,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

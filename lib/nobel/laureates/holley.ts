@@ -97,6 +97,7 @@ export const HOLLEY: NobelLaureate = {
       label: "デュ・ヴィニョー（大学院のころの先生）",
       href: "/learn/nobel/vigneaud",
     },
+    { label: "コラナ（同じ年に受賞）", href: "/learn/nobel/khorana" },
   ],
   sources: [
     {
