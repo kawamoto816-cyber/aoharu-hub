@@ -560,7 +560,10 @@ export type NobelFigKey =
   | "heyrovsky-curve"
   | "ochoa-question"
   | "ochoa-bacteria"
-  | "ochoa-enzyme";
+  | "ochoa-enzyme"
+  | "kornberg-question"
+  | "kornberg-bacteria"
+  | "kornberg-copy";
 
 export interface NobelLaureate {
   id: string;

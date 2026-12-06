@@ -121,6 +121,7 @@ export const OCHOA: NobelLaureate = {
     },
     { label: "クレブス（クエン酸回路）", href: "/learn/nobel/krebs" },
     { label: "トッド（DNA・RNAの部品）", href: "/learn/nobel/todd" },
+    { label: "コーンバーグ（いっしょに受賞）", href: "/learn/nobel/kornberg" },
   ],
   sources: [
     {

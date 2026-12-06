@@ -28375,6 +28375,140 @@ function OchoaEnzyme() {
   );
 }
 
+function KornbergQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>DNA は、どの酵素がつくる？</title>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g key={i}>
+          <circle cx={50 + i * 28} cy="65" r="10" fill="#93C5FD" />
+          <circle cx={50 + i * 28} cy="95" r="10" fill="#F9A8D4" />
+        </g>
+      ))}
+      <text x="120" y="130" textAnchor="middle" fontSize="11" {...T}>
+        DNA
+      </text>
+      <text
+        x="290"
+        y="88"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="290" y="120" textAnchor="middle" fontSize="11" {...T}>
+        どの酵素がつくる？
+      </text>
+    </svg>
+  );
+}
+
+function KornbergBacteria() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細菌を調べて、酵素を取り出す</title>
+      {[
+        [80, 60],
+        [130, 90],
+        [70, 110],
+      ].map(([x, y], i) => (
+        <rect
+          key={i}
+          x={x - 22}
+          y={y - 10}
+          width="44"
+          height="20"
+          rx="10"
+          fill="#BBF7D0"
+          stroke="#16A34A"
+          strokeWidth="2"
+        />
+      ))}
+      <line x1="170" y1="85" x2="215" y2="85" stroke={GRAY} strokeWidth="2" />
+      <path d="M215 79 L225 85 L215 91 Z" fill={GRAY} />
+      <rect
+        x="228"
+        y="65"
+        width="118"
+        height="40"
+        rx="20"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="287"
+        y="89"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        DNAポリメラーゼ
+      </text>
+      <text x="100" y="148" textAnchor="middle" fontSize="11" {...T}>
+        細菌
+      </text>
+    </svg>
+  );
+}
+
+function KornbergCopy() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>もとの DNA を手本に、部品から写しをつくる</title>
+      <line x1="40" y1="55" x2="320" y2="55" stroke={BLUE} strokeWidth="3" />
+      <line x1="50" y1="95" x2="158" y2="95" stroke={RED} strokeWidth="3" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <circle key={i} cx={50 + i * 36} cy="55" r="10" fill="#93C5FD" />
+      ))}
+      {[0, 1, 2, 3].map((i) => (
+        <circle key={i} cx={50 + i * 36} cy="95" r="10" fill="#F9A8D4" />
+      ))}
+      {[0, 1].map((i) => (
+        <circle
+          key={i}
+          cx={250 + i * 40}
+          cy={120 + i * 8}
+          r="10"
+          fill="#F9A8D4"
+        />
+      ))}
+      <rect
+        x="168"
+        y="80"
+        width="56"
+        height="30"
+        rx="15"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="196"
+        y="99"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        酵素
+      </text>
+      <text x="40" y="30" fontSize="10" {...T}>
+        手本の DNA
+      </text>
+      <text x="40" y="140" fontSize="10" {...T}>
+        できていく写し
+      </text>
+      <text x="270" y="152" textAnchor="middle" fontSize="10" {...T}>
+        部品（ヌクレオチド）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -28902,6 +29036,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ochoa-question": OchoaQuestion,
   "ochoa-bacteria": OchoaBacteria,
   "ochoa-enzyme": OchoaEnzyme,
+  "kornberg-question": KornbergQuestion,
+  "kornberg-bacteria": KornbergBacteria,
+  "kornberg-copy": KornbergCopy,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

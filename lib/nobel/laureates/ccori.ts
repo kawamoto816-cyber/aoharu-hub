@@ -112,6 +112,10 @@ export const CCORI: NobelLaureate = {
       href: "/learn/nobel/gcori",
     },
     { label: "ウサイ（同じ年の受賞）", href: "/learn/nobel/houssay" },
+    {
+      label: "コーンバーグ（セントルイスで学んだ）",
+      href: "/learn/nobel/kornberg",
+    },
   ],
   sources: [
     {
