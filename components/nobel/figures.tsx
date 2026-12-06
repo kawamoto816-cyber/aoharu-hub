@@ -30579,6 +30579,133 @@ function ZieglerStep() {
   );
 }
 
+function LynenCell() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>コレステロールは、体の細胞の大事な材料</title>
+      <ellipse
+        cx="150"
+        cy="80"
+        rx="90"
+        ry="56"
+        fill="#FEF3C7"
+        stroke={YEL}
+        strokeWidth="6"
+      />
+      <circle cx="150" cy="80" r="18" fill="#FCA5A5" />
+      <text
+        x="290"
+        y="60"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        細胞の膜
+      </text>
+      <line x1="262" y1="64" x2="236" y2="72" stroke={GRAY} />
+      <text x="290" y="110" textAnchor="middle" fontSize="10" {...T}>
+        コレステロールは
+      </text>
+      <text x="290" y="126" textAnchor="middle" fontSize="10" {...T}>
+        細胞の材料の1つ
+      </text>
+    </svg>
+  );
+}
+
+function LynenAcetic() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酢酸が、コレステロールや脂肪酸の材料になる</title>
+      <circle cx="60" cy="80" r="20" fill={RED} />
+      <text
+        x="60"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill="#fff"
+      >
+        酢酸
+      </text>
+      <line x1="84" y1="70" x2="220" y2="44" stroke={INK} strokeWidth="2" />
+      <line x1="84" y1="90" x2="220" y2="116" stroke={INK} strokeWidth="2" />
+      <rect x="224" y="28" width="110" height="32" rx="8" fill="#FEF3C7" />
+      <text
+        x="279"
+        y="48"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        コレステロール
+      </text>
+      <rect x="224" y="100" width="110" height="32" rx="8" fill="#DBEAFE" />
+      <text
+        x="279"
+        y="120"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        脂肪酸
+      </text>
+    </svg>
+  );
+}
+
+function LynenSteps() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>コレステロールは、たくさんの段階の反応をへてつくられる</title>
+      <circle cx="36" cy="80" r="14" fill={RED} />
+      {Array.from({ length: 6 }, (_, i) => (
+        <g key={i}>
+          <line
+            x1={52 + i * 42}
+            y1="80"
+            x2={80 + i * 42}
+            y2="80"
+            stroke={INK}
+            strokeWidth="2"
+          />
+          <polygon
+            points={`${80 + i * 42},75 ${88 + i * 42},80 ${80 + i * 42},85`}
+            fill={INK}
+          />
+        </g>
+      ))}
+      <rect x="298" y="64" width="60" height="32" rx="8" fill="#FEF3C7" />
+      <text
+        x="328"
+        y="84"
+        textAnchor="middle"
+        fontSize="8"
+        fontWeight="900"
+        {...T}
+      >
+        コレステロール
+      </text>
+      <text x="36" y="118" textAnchor="middle" fontSize="10" {...T}>
+        酢酸
+      </text>
+      <text
+        x="170"
+        y="130"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        たくさんの段階の反応
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -31159,6 +31286,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "eccles-balance": EcclesBalance,
   "ziegler-catalyst": ZieglerCatalyst,
   "ziegler-step": ZieglerStep,
+  "lynen-cell": LynenCell,
+  "lynen-acetic": LynenAcetic,
+  "lynen-steps": LynenSteps,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

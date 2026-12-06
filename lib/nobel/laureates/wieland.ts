@@ -115,6 +115,7 @@ export const WIELAND: NobelLaureate = {
       href: "/learn/nobel/hfischer",
     },
     { label: "スタンリー（ミュンヘンで学んだ）", href: "/learn/nobel/stanley" },
+    { label: "リネン（教え子）", href: "/learn/nobel/lynen" },
   ],
   sources: [
     {

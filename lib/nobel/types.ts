@@ -613,7 +613,10 @@ export type NobelFigKey =
   | "eccles-electrode"
   | "eccles-balance"
   | "ziegler-catalyst"
-  | "ziegler-step";
+  | "ziegler-step"
+  | "lynen-cell"
+  | "lynen-acetic"
+  | "lynen-steps";
 
 export interface NobelLaureate {
   id: string;
