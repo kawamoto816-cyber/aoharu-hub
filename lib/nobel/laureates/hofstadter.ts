@@ -114,6 +114,7 @@ export const HOFSTADTER: NobelLaureate = {
       label: "チェレンコフ（速い粒子を調べる検出器）",
       href: "/learn/nobel/cherenkov",
     },
+    { label: "メスバウアー（いっしょに受賞）", href: "/learn/nobel/mossbauer" },
   ],
   sources: [
     {

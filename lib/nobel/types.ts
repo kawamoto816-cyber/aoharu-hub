@@ -572,7 +572,10 @@ export type NobelFigKey =
   | "burnet-transplant"
   | "hofstadter-question"
   | "hofstadter-beam"
-  | "hofstadter-inside";
+  | "hofstadter-inside"
+  | "mossbauer-levels"
+  | "mossbauer-recoil"
+  | "mossbauer-crystal";
 
 export interface NobelLaureate {
   id: string;

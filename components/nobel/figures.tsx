@@ -28909,6 +28909,102 @@ function HofstadterInside() {
   );
 }
 
+function MossbauerLevels() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        原子核のエネルギーは決まった段にしかなく、段を移るときにガンマ線が出入りする
+      </title>
+      {[40, 75, 110].map((y, i) => (
+        <line
+          key={i}
+          x1="60"
+          y1={y}
+          x2="160"
+          y2={y}
+          stroke={GRAY}
+          strokeWidth="3"
+        />
+      ))}
+      <line x1="110" y1="45" x2="110" y2="105" stroke={BLUE} strokeWidth="2" />
+      <path d="M104 98 L110 108 L116 98 Z" fill={BLUE} />
+      <path
+        d="M120 75 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="110" y="140" textAnchor="middle" fontSize="10" {...T}>
+        原子核のエネルギーの段
+      </text>
+      <text x="290" y="65" textAnchor="end" fontSize="10" fill={RED}>
+        ガンマ線
+      </text>
+    </svg>
+  );
+}
+
+function MossbauerRecoil() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>気体では、ガンマ線を出すと原子が反動ではね返る</title>
+      <circle
+        cx="160"
+        cy="75"
+        r="16"
+        fill="#FDE68A"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <path
+        d="M180 75 q8 -8 16 0 t16 0 t16 0 t16 0 t16 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <line x1="140" y1="75" x2="90" y2="75" stroke={BLUE} strokeWidth="2" />
+      <path d="M96 69 L86 75 L96 81 Z" fill={BLUE} />
+      <text x="110" y="100" textAnchor="middle" fontSize="10" fill={BLUE}>
+        反動
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        気体の中の原子
+      </text>
+    </svg>
+  );
+}
+
+function MossbauerCrystal() {
+  const pts = [];
+  for (let r = 0; r < 3; r++)
+    for (let c = 0; c < 5; c++) pts.push([90 + c * 30, 45 + r * 30]);
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>結晶の中にうめこむと、反動がなくなる</title>
+      {pts.map(([x, y], i) => (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r="8"
+          fill={i === 7 ? "#FDE68A" : "#E5E7EB"}
+          stroke={i === 7 ? YEL : GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <path
+        d="M158 75 q8 -8 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="150" y="145" textAnchor="middle" fontSize="11" {...T}>
+        結晶の中の原子（反動なし）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -29448,6 +29544,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hofstadter-question": HofstadterQuestion,
   "hofstadter-beam": HofstadterBeam,
   "hofstadter-inside": HofstadterInside,
+  "mossbauer-levels": MossbauerLevels,
+  "mossbauer-recoil": MossbauerRecoil,
+  "mossbauer-crystal": MossbauerCrystal,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
