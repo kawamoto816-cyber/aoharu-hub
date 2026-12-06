@@ -119,6 +119,7 @@ export const HEISENBERG: NobelLaureate = {
       label: "ブロッホ（ライプツィヒでの教え子・核磁気）",
       href: "/learn/nobel/bloch",
     },
+    { label: "ボルン（いっしょに行列力学を発表）", href: "/learn/nobel/born" },
   ],
   sources: [
     {

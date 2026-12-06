@@ -506,7 +506,10 @@ export type NobelFigKey =
   | "krebs-cycle"
   | "krebs-atp"
   | "lipmann-question"
-  | "lipmann-coa";
+  | "lipmann-coa"
+  | "born-question"
+  | "born-matrix"
+  | "born-probability";
 
 export interface NobelLaureate {
   id: string;

@@ -26212,6 +26212,148 @@ function LipmannCoa() {
   );
 }
 
+function BornQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水素の原子は説明できたが、複雑な原子はまだ説明できない</title>
+      <circle
+        cx="90"
+        cy="75"
+        r="40"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <circle cx="90" cy="75" r="7" fill={RED} />
+      <circle cx="130" cy="75" r="5" fill={BLUE} />
+      <text x="90" y="140" textAnchor="middle" fontSize="11" {...T}>
+        水素：説明できた
+      </text>
+      <circle
+        cx="270"
+        cy="75"
+        r="22"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="270"
+        cy="75"
+        r="38"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="270"
+        cy="75"
+        r="52"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="1.5"
+        strokeDasharray="4 3"
+      />
+      <circle cx="270" cy="75" r="9" fill={RED} />
+      <text
+        x="270"
+        y="80"
+        textAnchor="middle"
+        fontSize="14"
+        fontWeight="900"
+        fill="#fff"
+      >
+        ？
+      </text>
+      <text x="270" y="145" textAnchor="middle" fontSize="11" {...T}>
+        複雑な原子：まだ
+      </text>
+    </svg>
+  );
+}
+
+function BornMatrix() {
+  const cells = [0, 1, 2];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>数をたてと横にならべた「行列」で、原子の中のようすを表す</title>
+      <path
+        d="M110 30 h-10 v100 h10"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <path
+        d="M250 30 h10 v100 h-10"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      {cells.map((r) =>
+        cells.map((c) => (
+          <rect
+            key={`${r}-${c}`}
+            x={120 + c * 42}
+            y={38 + r * 30}
+            width="32"
+            height="22"
+            rx="4"
+            fill={r === c ? YEL : "#E8ECFB"}
+          />
+        )),
+      )}
+      <text x="180" y="152" textAnchor="middle" fontSize="11" {...T}>
+        行列力学（ハイゼンベルク・ボルン・ヨルダン）
+      </text>
+    </svg>
+  );
+}
+
+const BORN_DOTS = (() => {
+  let seed = 7;
+  const rnd = () => {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+  return Array.from({ length: 90 }, () => {
+    const a = rnd() * 2 * Math.PI;
+    const r = 52 * Math.pow(rnd(), 1.8);
+    return [110 + r * Math.cos(a), 75 + r * Math.sin(a) * 0.9];
+  });
+})();
+
+function BornProbability() {
+  const dots = BORN_DOTS;
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子がどこにいるかは、確率（見こみ）で予測する</title>
+      {dots.map((d, i) => (
+        <circle
+          key={i}
+          cx={d[0]}
+          cy={d[1]}
+          r="2.2"
+          fill={BLUE}
+          opacity="0.55"
+        />
+      ))}
+      <circle cx="110" cy="75" r="6" fill={RED} />
+      <text x="190" y="62" fontSize="12" fontWeight="900" fill={BLUE}>
+        点が多いところ
+      </text>
+      <text x="190" y="80" fontSize="11" {...T}>
+        ＝見つかる確率が高い
+      </text>
+      <text x="190" y="104" fontSize="11" {...T}>
+        「確実に」ではなく
+      </text>
+      <text x="190" y="120" fontSize="11" {...T}>
+        「確率で」予測する
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -26685,6 +26827,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "krebs-atp": KrebsAtp,
   "lipmann-question": LipmannQuestion,
   "lipmann-coa": LipmannCoa,
+  "born-question": BornQuestion,
+  "born-matrix": BornMatrix,
+  "born-probability": BornProbability,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

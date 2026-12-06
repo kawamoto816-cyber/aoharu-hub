@@ -109,6 +109,10 @@ export const SCHRODINGER: NobelLaureate = {
     { label: "ハイゼンベルク（量子力学）", href: "/learn/nobel/heisenberg" },
     { label: "プランク（量子）", href: "/learn/nobel/planck" },
     { label: "ディラック（同じ年の受賞）", href: "/learn/nobel/dirac" },
+    {
+      label: "ボルン（波の方程式を確率で読みといた）",
+      href: "/learn/nobel/born",
+    },
   ],
   sources: [
     {
