@@ -32953,6 +32953,192 @@ function GellmannQuark() {
   );
 }
 
+function BartonFlexible() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>炭素の化合物のつくりは、ある程度やわらかい</title>
+      {[0, 1, 2, 3].map((i) => (
+        <circle
+          key={i}
+          cx={60 + i * 50}
+          cy="80"
+          r="14"
+          fill="#E5E7EB"
+          stroke={INK}
+          strokeWidth="2"
+        />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <line
+          key={i}
+          x1={74 + i * 50}
+          y1="80"
+          x2={96 + i * 50}
+          y2="80"
+          stroke={INK}
+          strokeWidth="3"
+        />
+      ))}
+      {[0, 1, 2, 3].map((i) => (
+        <text
+          key={i}
+          x={60 + i * 50}
+          y="84"
+          textAnchor="middle"
+          fontSize="11"
+          fontWeight="900"
+          {...T}
+        >
+          C
+        </text>
+      ))}
+      <path
+        d="M 210 50 q 12 -14 24 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <polygon points="234,50 230,42 240,44" fill={RED} />
+      <text x="290" y="60" textAnchor="middle" fontSize="10" fill={RED} {...T}>
+        少し回る・まがる
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" {...T}>
+        結びつきは、完全にかたくはない
+      </text>
+    </svg>
+  );
+}
+
+function BartonShapes() {
+  const shape = (pts: number[][]) => pts.map((p) => p.join(",")).join(" ");
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>同じ分子が、ちがうかたちをとることがある</title>
+      <polyline
+        points={shape([
+          [30, 90],
+          [60, 60],
+          [100, 70],
+          [130, 50],
+        ])}
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <text
+        x="80"
+        y="120"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        かたち 1
+      </text>
+      <text
+        x="180"
+        y="78"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        ⇄
+      </text>
+      <polyline
+        points={shape([
+          [230, 60],
+          [260, 90],
+          [300, 80],
+          [330, 110],
+        ])}
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <text
+        x="280"
+        y="135"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        かたち 2
+      </text>
+      <text x="180" y="155" textAnchor="middle" fontSize="10" {...T}>
+        かたちによって、反応のしかたが変わる
+      </text>
+    </svg>
+  );
+}
+
+function BartonSteroid() {
+  const hex = (cx: number, cy: number) =>
+    Array.from({ length: 6 }, (_, i) => {
+      const a = (Math.PI / 3) * i + Math.PI / 6;
+      return `${cx + 22 * Math.cos(a)},${cy + 22 * Math.sin(a)}`;
+    }).join(" ");
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        ステロイドのような、環がつながった分子には、とりやすいかたちがある
+      </title>
+      <polygon
+        points={hex(80, 90)}
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <polygon
+        points={hex(118, 68)}
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <polygon
+        points={hex(156, 90)}
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <polygon
+        points={hex(194, 68)}
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <line x1="230" y1="80" x2="262" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="262,74 272,80 262,86" fill={INK} />
+      <text
+        x="310"
+        y="76"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        反応を
+      </text>
+      <text
+        x="310"
+        y="92"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        予想
+      </text>
+      <text x="140" y="145" textAnchor="middle" fontSize="10" {...T}>
+        環がつながった分子（ステロイドなど）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -33592,6 +33778,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "gellmann-many": GellmannMany,
   "gellmann-sort": GellmannSort,
   "gellmann-quark": GellmannQuark,
+  "barton-flexible": BartonFlexible,
+  "barton-shapes": BartonShapes,
+  "barton-steroid": BartonSteroid,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

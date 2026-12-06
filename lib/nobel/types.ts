@@ -672,7 +672,10 @@ export type NobelFigKey =
   | "khorana-protein"
   | "gellmann-many"
   | "gellmann-sort"
-  | "gellmann-quark";
+  | "gellmann-quark"
+  | "barton-flexible"
+  | "barton-shapes"
+  | "barton-steroid";
 
 export interface NobelLaureate {
   id: string;
