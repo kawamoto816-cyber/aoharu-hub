@@ -518,7 +518,10 @@ export type NobelFigKey =
   | "pauling-helix"
   | "enders-question"
   | "enders-culture"
-  | "enders-vaccine";
+  | "enders-vaccine"
+  | "lamb-question"
+  | "lamb-levels"
+  | "lamb-shift";
 
 export interface NobelLaureate {
   id: string;

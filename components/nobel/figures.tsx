@@ -26714,6 +26714,90 @@ function EndersVaccine() {
   );
 }
 
+function LambQuestion() {
+  const xs = [60, 130, 200, 270];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>スペクトルの線をよく見ると、何本かに分かれていた</title>
+      <rect x="30" y="30" width="300" height="60" rx="6" fill="#15172B" />
+      {xs.map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1="34"
+          x2={x}
+          y2="86"
+          stroke={YEL}
+          strokeWidth="2"
+        />
+      ))}
+      <line x1="200" y1="34" x2="200" y2="86" stroke={YEL} strokeWidth="2" />
+      <line x1="205" y1="34" x2="205" y2="86" stroke={YEL} strokeWidth="2" />
+      <circle
+        cx="203"
+        cy="60"
+        r="18"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="180" y="125" textAnchor="middle" fontSize="11" {...T}>
+        1本に見える線が、近くの何本かに分かれている
+      </text>
+    </svg>
+  );
+}
+
+function LambLevels() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ディラックの理論では、2つの段はぴったり同じ高さ</title>
+      <line x1="60" y1="130" x2="300" y2="130" stroke={GRAY} strokeWidth="2" />
+      <line x1="60" y1="60" x2="300" y2="60" stroke={BLUE} strokeWidth="4" />
+      <text
+        x="180"
+        y="50"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        2つの段が同じ高さ（1つに見える）
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fill={GRAY}>
+        ディラックの理論
+      </text>
+    </svg>
+  );
+}
+
+function LambShift() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>測ってみると、2つの段はほんの少しずれていた（ラムシフト）</title>
+      <line x1="60" y1="62" x2="170" y2="62" stroke={BLUE} strokeWidth="4" />
+      <line x1="190" y1="72" x2="300" y2="72" stroke={RED} strokeWidth="4" />
+      <line x1="315" y1="62" x2="315" y2="72" stroke={INK} strokeWidth="1.5" />
+      <text x="322" y="71" fontSize="10" {...T}>
+        ずれ
+      </text>
+      <text
+        x="180"
+        y="115"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={RED}
+      >
+        ラムシフト（1947年）
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="11" {...T}>
+        1つのはずの段が、ほんの少しちがう2つだった
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -27199,6 +27283,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "enders-question": EndersQuestion,
   "enders-culture": EndersCulture,
   "enders-vaccine": EndersVaccine,
+  "lamb-question": LambQuestion,
+  "lamb-levels": LambLevels,
+  "lamb-shift": LambShift,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
