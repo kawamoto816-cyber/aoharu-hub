@@ -578,7 +578,10 @@ export type NobelFigKey =
   | "mossbauer-crystal"
   | "calvin-question"
   | "calvin-tracer"
-  | "calvin-phosphorus";
+  | "calvin-phosphorus"
+  | "bekesy-ear"
+  | "bekesy-microscope"
+  | "bekesy-cochlea";
 
 export interface NobelLaureate {
   id: string;

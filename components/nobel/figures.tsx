@@ -29160,6 +29160,103 @@ function CalvinPhosphorus() {
   );
 }
 
+function BekesyEar() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>音は耳の中で振動になり、電気の信号になって脳へ伝わる</title>
+      {["音の波", "膜と骨の振動", "電気の信号", "脳"].map((t, i) => (
+        <g key={i}>
+          <rect
+            x={10 + i * 88}
+            y="55"
+            width="78"
+            height="40"
+            rx="10"
+            fill={i === 1 ? "#FEF9C3" : "#E8ECFB"}
+            stroke={i === 1 ? YEL : BLUE}
+            strokeWidth="2"
+          />
+          <text
+            x={49 + i * 88}
+            y="80"
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="900"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="130" textAnchor="middle" fontSize="10" {...T}>
+        まんなかの「振動」のしくみは？
+      </text>
+    </svg>
+  );
+}
+
+function BekesyMicroscope() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>けんび鏡と、続けてとった写真で、膜の振動を調べる</title>
+      <rect
+        x="60"
+        y="30"
+        width="20"
+        height="70"
+        rx="4"
+        fill="#E5E7EB"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <rect x="45" y="100" width="50" height="10" rx="3" fill={GRAY} />
+      <text x="70" y="135" textAnchor="middle" fontSize="10" {...T}>
+        けんび鏡
+      </text>
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i}>
+          <rect
+            x={140 + i * 50}
+            y="45"
+            width="42"
+            height="50"
+            rx="4"
+            fill="#FFFFFF"
+            stroke={GRAY}
+            strokeWidth="1.5"
+          />
+          <path
+            d={`M${144 + i * 50} 70 q10 ${-12 + i * 8} 17 0 t17 0`}
+            fill="none"
+            stroke={RED}
+            strokeWidth="2"
+          />
+        </g>
+      ))}
+      <text x="240" y="125" textAnchor="middle" fontSize="10" {...T}>
+        続けてとった写真
+      </text>
+    </svg>
+  );
+}
+
+function BekesyCochlea() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>うずまき管の中のはたらきを明らかにした</title>
+      <path
+        d="M180 80 m0 -8 a8 8 0 1 1 -8 8 a16 16 0 1 1 16 16 a26 26 0 1 1 -26 -26 a38 38 0 1 1 38 38"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+      />
+      <text x="180" y="150" textAnchor="middle" fontSize="11" {...T}>
+        耳のおくの「うずまき管」
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -29705,6 +29802,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "calvin-question": CalvinQuestion,
   "calvin-tracer": CalvinTracer,
   "calvin-phosphorus": CalvinPhosphorus,
+  "bekesy-ear": BekesyEar,
+  "bekesy-microscope": BekesyMicroscope,
+  "bekesy-cochlea": BekesyCochlea,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
