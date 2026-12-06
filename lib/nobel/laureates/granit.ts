@@ -101,6 +101,7 @@ export const GRANIT: NobelLaureate = {
     },
     { label: "エードリアン（神経の信号）", href: "/learn/nobel/adrian" },
     { label: "ハートライン（同じ年に受賞）", href: "/learn/nobel/hartline" },
+    { label: "ウォールド（同じ年に受賞）", href: "/learn/nobel/wald" },
   ],
   sources: [
     {

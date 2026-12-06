@@ -655,7 +655,9 @@ export type NobelFigKey =
   | "norrish-flash"
   | "norrish-spectrum"
   | "hartline-network"
-  | "hartline-contrast";
+  | "hartline-contrast"
+  | "wald-vitamin"
+  | "wald-change";
 
 export interface NobelLaureate {
   id: string;

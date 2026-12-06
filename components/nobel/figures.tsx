@@ -32195,6 +32195,102 @@ function HartlineContrast() {
   );
 }
 
+function WaldVitamin() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>網膜で光を感じる物質ロドプシンには、ビタミンAが入っている</title>
+      <rect
+        x="40"
+        y="50"
+        width="200"
+        height="60"
+        rx="30"
+        fill="#FBCFE8"
+        stroke="#DB2777"
+      />
+      <text
+        x="110"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ロドプシン
+      </text>
+      <circle cx="200" cy="80" r="20" fill={YEL} />
+      <text
+        x="200"
+        y="84"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        {...T}
+      >
+        ビタミンA
+      </text>
+      <text x="300" y="84" textAnchor="middle" fontSize="10" {...T}>
+        大切な材料
+      </text>
+    </svg>
+  );
+}
+
+function WaldChange() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光がロドプシンの形を変え、それが神経の信号のもとになる</title>
+      <path
+        d="M20 40 q8 -8 16 0 t16 0 t16 0"
+        fill="none"
+        stroke={YEL}
+        strokeWidth="3"
+      />
+      <text
+        x="44"
+        y="26"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={YEL}
+      >
+        光
+      </text>
+      <polyline
+        points="80,90 100,70 120,90 140,70"
+        fill="none"
+        stroke="#DB2777"
+        strokeWidth="4"
+      />
+      <line x1="160" y1="80" x2="196" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="196,74 206,80 196,86" fill={INK} />
+      <line
+        x1="220"
+        y1="80"
+        x2="280"
+        y2="80"
+        stroke="#DB2777"
+        strokeWidth="4"
+      />
+      <line
+        x1="290"
+        y1="80"
+        x2="340"
+        y2="80"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <text x="110" y="124" textAnchor="middle" fontSize="10" {...T}>
+        光で形が変わる
+      </text>
+      <text x="300" y="124" textAnchor="middle" fontSize="10" {...T}>
+        → 神経の信号へ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -32817,6 +32913,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "norrish-spectrum": NorrishSpectrum,
   "hartline-network": HartlineNetwork,
   "hartline-contrast": HartlineContrast,
+  "wald-vitamin": WaldVitamin,
+  "wald-change": WaldChange,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

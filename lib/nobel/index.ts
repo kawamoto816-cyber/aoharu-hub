@@ -211,6 +211,7 @@ import { GRANIT } from "./laureates/granit";
 import { NORRISH } from "./laureates/norrish";
 import { PORTER } from "./laureates/porter";
 import { HARTLINE } from "./laureates/hartline";
+import { WALD } from "./laureates/wald";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -451,6 +452,7 @@ export const NOBEL: NobelLaureate[] = [
   NORRISH,
   PORTER,
   HARTLINE,
+  WALD,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

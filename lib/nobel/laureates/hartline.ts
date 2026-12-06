@@ -101,6 +101,7 @@ export const HARTLINE: NobelLaureate = {
       label: "ハイゼンベルク（ライプツィヒのゼミ）",
       href: "/learn/nobel/heisenberg",
     },
+    { label: "ウォールド（同じ年に受賞）", href: "/learn/nobel/wald" },
   ],
   sources: [
     {
