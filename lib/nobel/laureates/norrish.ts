@@ -94,6 +94,10 @@ export const NORRISH: NobelLaureate = {
       label: "ヒンシェルウッド（反応の速さ）",
       href: "/learn/nobel/hinshelwood",
     },
+    {
+      label: "ポーター（教え子・いっしょに研究）",
+      href: "/learn/nobel/porter",
+    },
   ],
   sources: [
     {

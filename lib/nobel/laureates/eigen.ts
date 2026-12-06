@@ -98,6 +98,7 @@ export const EIGEN: NobelLaureate = {
       href: "/learn/nobel/hinshelwood",
     },
     { label: "ノーリッシュ（同じ年に受賞）", href: "/learn/nobel/norrish" },
+    { label: "ポーター（同じ年に受賞）", href: "/learn/nobel/porter" },
   ],
   sources: [
     {
