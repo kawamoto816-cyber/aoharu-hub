@@ -611,7 +611,9 @@ export type NobelFigKey =
   | "wigner-same"
   | "eccles-cells"
   | "eccles-electrode"
-  | "eccles-balance";
+  | "eccles-balance"
+  | "ziegler-catalyst"
+  | "ziegler-step";
 
 export interface NobelLaureate {
   id: string;

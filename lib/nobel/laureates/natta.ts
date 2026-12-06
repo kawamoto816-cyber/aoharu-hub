@@ -96,6 +96,7 @@ export const NATTA: NobelLaureate = {
       label: "シュタウディンガー（高分子の考え）",
       href: "/learn/nobel/staudinger",
     },
+    { label: "チーグラー（いっしょに受賞）", href: "/learn/nobel/ziegler" },
   ],
   sources: [
     {

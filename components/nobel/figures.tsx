@@ -30505,6 +30505,80 @@ function EcclesBalance() {
   );
 }
 
+function ZieglerCatalyst() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>触媒は反応をはやめるが、できあがったものの一部にはならない</title>
+      <circle cx="60" cy="70" r="22" fill={GRAY} />
+      <text
+        x="60"
+        y="74"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill="#fff"
+      >
+        Al
+      </text>
+      <text x="60" y="114" textAnchor="middle" fontSize="10" {...T}>
+        アルミニウムの触媒
+      </text>
+      <line x1="96" y1="70" x2="150" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="150,64 160,70 150,76" fill={INK} />
+      {Array.from({ length: 6 }, (_, i) => (
+        <circle key={i} cx={180 + i * 24} cy="70" r="9" fill="#93C5FD" />
+      ))}
+      <line x1="180" y1="70" x2="300" y2="70" stroke={BLUE} strokeWidth="2" />
+      <text x="240" y="114" textAnchor="middle" fontSize="10" {...T}>
+        できたくさり（触媒は入らない）
+      </text>
+    </svg>
+  );
+}
+
+function ZieglerStep() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        分子がくさりとアルミニウムのあいだに入りこみ、くさりが1つずつのびる
+      </title>
+      <circle cx="300" cy="70" r="20" fill={GRAY} />
+      <text
+        x="300"
+        y="74"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill="#fff"
+      >
+        Al
+      </text>
+      {Array.from({ length: 5 }, (_, i) => (
+        <circle key={i} cx={60 + i * 34} cy="70" r="10" fill="#93C5FD" />
+      ))}
+      <line x1="60" y1="70" x2="196" y2="70" stroke={BLUE} strokeWidth="2" />
+      <circle cx="240" cy="30" r="10" fill={RED} />
+      <path
+        d="M240 42 Q240 64 232 70"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="3 3"
+      />
+      <text
+        x="180"
+        y="124"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        あたらしい分子が入りこむ → くさりが1つのびる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -31083,6 +31157,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "eccles-cells": EcclesCells,
   "eccles-electrode": EcclesElectrode,
   "eccles-balance": EcclesBalance,
+  "ziegler-catalyst": ZieglerCatalyst,
+  "ziegler-step": ZieglerStep,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
