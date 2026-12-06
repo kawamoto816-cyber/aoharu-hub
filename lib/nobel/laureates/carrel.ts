@@ -111,6 +111,10 @@ export const CARREL: NobelLaureate = {
     { label: "中学理科（血液の循環）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・からだのしくみ）", href: "/learn/ko-rika" },
     { label: "コッハー（甲状腺の手術）", href: "/learn/nobel/kocher" },
+    {
+      label: "バーネット（免疫寛容・移植の研究）",
+      href: "/learn/nobel/burnet",
+    },
   ],
   sources: [
     {

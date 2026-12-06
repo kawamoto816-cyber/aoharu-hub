@@ -566,7 +566,10 @@ export type NobelFigKey =
   | "kornberg-copy"
   | "glaser-cloud"
   | "glaser-liquid"
-  | "glaser-bubbles";
+  | "glaser-bubbles"
+  | "burnet-question"
+  | "burnet-fetus"
+  | "burnet-transplant";
 
 export interface NobelLaureate {
   id: string;

@@ -28602,6 +28602,171 @@ function GlaserBubbles() {
   );
 }
 
+function BurnetQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体は「自分」と「自分でないもの」をどう見分ける？</title>
+      <circle
+        cx="110"
+        cy="75"
+        r="40"
+        fill="#DBEAFE"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="110"
+        y="80"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        自分
+      </text>
+      <rect
+        x="210"
+        y="40"
+        width="80"
+        height="70"
+        rx="8"
+        fill="#FEE2E2"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="250"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        自分でない
+      </text>
+      <text
+        x="180"
+        y="82"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        生まれつき？ それとも、あとから身につける？
+      </text>
+    </svg>
+  );
+}
+
+function BurnetFetus() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>見分ける力は、おなかの中にいるあいだに身につく</title>
+      <line x1="40" y1="90" x2="320" y2="90" stroke={GRAY} strokeWidth="2" />
+      <rect
+        x="40"
+        y="70"
+        width="140"
+        height="40"
+        rx="6"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="110"
+        y="95"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        おなかの中（胎児）
+      </text>
+      <line
+        x1="180"
+        y1="55"
+        x2="180"
+        y2="125"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <text x="180" y="45" textAnchor="middle" fontSize="10" fill={RED}>
+        生まれる
+      </text>
+      <text x="250" y="78" textAnchor="middle" fontSize="11" {...T}>
+        生まれたあと
+      </text>
+      <text x="110" y="140" textAnchor="middle" fontSize="10" {...T}>
+        ここで「自分」を覚える
+      </text>
+    </svg>
+  );
+}
+
+function BurnetTransplant() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>考えはメダワーの実験で確かめられ、移植の研究につながった</title>
+      <rect
+        x="30"
+        y="50"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="90"
+        y="72"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        バーネットの考え
+      </text>
+      <text x="90" y="90" textAnchor="middle" fontSize="10" {...T}>
+        （1949年）
+      </text>
+      <line x1="155" y1="75" x2="200" y2="75" stroke={GRAY} strokeWidth="2" />
+      <path d="M200 69 L210 75 L200 81 Z" fill={GRAY} />
+      <rect
+        x="215"
+        y="50"
+        width="120"
+        height="50"
+        rx="10"
+        fill="#DCFCE7"
+        stroke="#16A34A"
+        strokeWidth="2"
+      />
+      <text
+        x="275"
+        y="72"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        メダワーが確かめる
+      </text>
+      <text x="275" y="90" textAnchor="middle" fontSize="10" {...T}>
+        胎児どうしの移植
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="11" {...T}>
+        → 臓器移植にとって大切な結果
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -29135,6 +29300,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "glaser-cloud": GlaserCloud,
   "glaser-liquid": GlaserLiquid,
   "glaser-bubbles": GlaserBubbles,
+  "burnet-question": BurnetQuestion,
+  "burnet-fetus": BurnetFetus,
+  "burnet-transplant": BurnetTransplant,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
