@@ -512,7 +512,10 @@ export type NobelFigKey =
   | "born-probability"
   | "bothe-counter"
   | "bothe-coincidence"
-  | "bothe-cosmic";
+  | "bothe-cosmic"
+  | "pauling-question"
+  | "pauling-bond"
+  | "pauling-helix";
 
 export interface NobelLaureate {
   id: string;

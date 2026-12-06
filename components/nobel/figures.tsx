@@ -26479,6 +26479,108 @@ function BotheCosmic() {
   );
 }
 
+function PaulingQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子どうしは、どうやって結びついて分子になる？</title>
+      <circle
+        cx="90"
+        cy="80"
+        r="30"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="90" y="85" textAnchor="middle" fontSize="12" {...T}>
+        原子
+      </text>
+      <circle
+        cx="270"
+        cy="80"
+        r="30"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text x="270" y="85" textAnchor="middle" fontSize="12" {...T}>
+        原子
+      </text>
+      <line
+        x1="125"
+        y1="80"
+        x2="235"
+        y2="80"
+        stroke={GRAY}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <text
+        x="180"
+        y="72"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        どうやって結びつく？
+      </text>
+    </svg>
+  );
+}
+
+function PaulingBond() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2つの原子が電子を2個分けあって結びつく</title>
+      <circle
+        cx="140"
+        cy="75"
+        r="45"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+        opacity="0.9"
+      />
+      <circle
+        cx="220"
+        cy="75"
+        r="45"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+        opacity="0.9"
+      />
+      <circle cx="140" cy="75" r="8" fill={BLUE} />
+      <circle cx="220" cy="75" r="8" fill={BLUE} />
+      <circle cx="180" cy="62" r="6" fill={YEL} stroke={INK} />
+      <circle cx="180" cy="88" r="6" fill={YEL} stroke={INK} />
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        電子2個を分けあう（化学結合）
+      </text>
+    </svg>
+  );
+}
+
+function PaulingHelix() {
+  const pts = Array.from({ length: 41 }, (_, i) => {
+    const x = 40 + i * 7;
+    const y = 75 + 35 * Math.sin(i * 0.6);
+    return `${x},${y}`;
+  }).join(" ");
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>タンパク質の基本の部品「αヘリックス（らせん）」</title>
+      <polyline points={pts} fill="none" stroke={RED} strokeWidth="3" />
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        αヘリックス（らせん）・1951年に発表
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -26958,6 +27060,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bothe-counter": BotheCounter,
   "bothe-coincidence": BotheCoincidence,
   "bothe-cosmic": BotheCosmic,
+  "pauling-question": PaulingQuestion,
+  "pauling-bond": PaulingBond,
+  "pauling-helix": PaulingHelix,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

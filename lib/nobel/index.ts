@@ -157,6 +157,7 @@ import { KREBS } from "./laureates/krebs";
 import { LIPMANN } from "./laureates/lipmann";
 import { BORN } from "./laureates/born";
 import { BOTHE } from "./laureates/bothe";
+import { PAULING } from "./laureates/pauling";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -343,6 +344,7 @@ export const NOBEL: NobelLaureate[] = [
   LIPMANN,
   BORN,
   BOTHE,
+  PAULING,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

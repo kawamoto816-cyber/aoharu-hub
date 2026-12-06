@@ -105,6 +105,10 @@ export const LANGMUIR: NobelLaureate = {
   related: [
     { label: "高校理科（化学・化学結合）", href: "/learn/ko-rika" },
     { label: "ネルンスト（ラングミュアの先生）", href: "/learn/nobel/nernst" },
+    {
+      label: "ポーリング（化学結合を量子力学で説明）",
+      href: "/learn/nobel/pauling",
+    },
   ],
   sources: [
     {
