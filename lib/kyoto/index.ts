@@ -173,6 +173,7 @@ import { SHORYUJI } from "./spots/shoryuji";
 import { TANDENAN } from "./spots/tandenan";
 import { AITSUCHIJINJA } from "./spots/aitsuchijinja";
 import { OTAGINENBUTSUJI } from "./spots/otaginenbutsuji";
+import { KASAGIDERA } from "./spots/kasagidera";
 import { GENKOAN } from "./spots/genkoan";
 import { GINKAKUJI } from "./spots/ginkakuji";
 import { GIOJI } from "./spots/gioji";
@@ -497,6 +498,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   TANDENAN,
   AITSUCHIJINJA,
   OTAGINENBUTSUJI,
+  KASAGIDERA,
 ];
 
 export function kyotoSpotHref(id: string): string {
