@@ -196,6 +196,7 @@ import { LYNEN } from "./laureates/lynen";
 import { KBLOCH } from "./laureates/kbloch";
 import { BASOV } from "./laureates/basov";
 import { PROKHOROV } from "./laureates/prokhorov";
+import { FEYNMAN } from "./laureates/feynman";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -421,6 +422,7 @@ export const NOBEL: NobelLaureate[] = [
   KBLOCH,
   BASOV,
   PROKHOROV,
+  FEYNMAN,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

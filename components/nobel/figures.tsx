@@ -30850,6 +30850,122 @@ function ProkhorovCavity() {
   );
 }
 
+function FeynmanFields() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電気をもつ粒子と電磁場のやりとり</title>
+      <circle cx="110" cy="80" r="14" fill={RED} />
+      <text
+        x="110"
+        y="85"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill="#fff"
+      >
+        ＋
+      </text>
+      {[26, 40, 54].map((r) => (
+        <circle
+          key={r}
+          cx="110"
+          cy="80"
+          r={r}
+          fill="none"
+          stroke={BLUE}
+          strokeDasharray="4 4"
+        />
+      ))}
+      <text x="110" y="150" textAnchor="middle" fontSize="10" {...T}>
+        電気をもつ粒子と電磁場
+      </text>
+      <text
+        x="270"
+        y="74"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        はじめの理論
+      </text>
+      <text
+        x="270"
+        y="94"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        → つくりなおしが必要
+      </text>
+    </svg>
+  );
+}
+
+function FeynmanDiagram() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>粒子どうしのやりとりを絵で表すファインマン図</title>
+      <line x1="60" y1="20" x2="130" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="130" y1="60" x2="60" y2="100" stroke={INK} strokeWidth="2" />
+      <line x1="300" y1="20" x2="230" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="230" y1="60" x2="300" y2="100" stroke={INK} strokeWidth="2" />
+      <path
+        d="M130 60 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        線と波線で、粒子のやりとりを絵にする
+      </text>
+    </svg>
+  );
+}
+
+function FeynmanProbability() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>図を使うと、やりとりが起こる確率を計算しやすくなる</title>
+      <rect x="40" y="50" width="90" height="56" rx="8" fill="#DBEAFE" />
+      <text
+        x="85"
+        y="82"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ファインマン図
+      </text>
+      <line x1="140" y1="78" x2="214" y2="78" stroke={INK} strokeWidth="2" />
+      <polygon points="214,72 224,78 214,84" fill={INK} />
+      <rect x="230" y="50" width="100" height="56" rx="8" fill="#FEF3C7" />
+      <text
+        x="280"
+        y="76"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        確率の計算
+      </text>
+      <text x="280" y="94" textAnchor="middle" fontSize="10" {...T}>
+        がしやすく
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -31437,6 +31553,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "basov-semiconductor": BasovSemiconductor,
   "prokhorov-ruby": ProkhorovRuby,
   "prokhorov-cavity": ProkhorovCavity,
+  "feynman-fields": FeynmanFields,
+  "feynman-diagram": FeynmanDiagram,
+  "feynman-probability": FeynmanProbability,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

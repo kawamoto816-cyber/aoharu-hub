@@ -620,7 +620,10 @@ export type NobelFigKey =
   | "basov-ammonia"
   | "basov-semiconductor"
   | "prokhorov-ruby"
-  | "prokhorov-cavity";
+  | "prokhorov-cavity"
+  | "feynman-fields"
+  | "feynman-diagram"
+  | "feynman-probability";
 
 export interface NobelLaureate {
   id: string;
