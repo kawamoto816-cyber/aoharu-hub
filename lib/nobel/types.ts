@@ -521,7 +521,10 @@ export type NobelFigKey =
   | "enders-vaccine"
   | "lamb-question"
   | "lamb-levels"
-  | "lamb-shift";
+  | "lamb-shift"
+  | "vigneaud-question"
+  | "vigneaud-chain"
+  | "vigneaud-synth";
 
 export interface NobelLaureate {
   id: string;

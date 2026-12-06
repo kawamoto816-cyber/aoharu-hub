@@ -114,6 +114,10 @@ export const KENDALL: NobelLaureate = {
       label: "バンティングとマクラウド（インスリン）",
       href: "/learn/nobel/insulin",
     },
+    {
+      label: "デュ・ヴィニョー（ホルモンをはじめて人工でつくった）",
+      href: "/learn/nobel/vigneaud",
+    },
   ],
   sources: [
     {

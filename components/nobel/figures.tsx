@@ -26798,6 +26798,123 @@ function LambShift() {
   );
 }
 
+function VigneaudQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>硫黄（S）は、生き物の体の物質の中で大切な役わりをしている</title>
+      <circle
+        cx="180"
+        cy="70"
+        r="34"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="3"
+      />
+      <text
+        x="180"
+        y="80"
+        textAnchor="middle"
+        fontSize="28"
+        fontWeight="900"
+        {...T}
+      >
+        S
+      </text>
+      <text x="180" y="132" textAnchor="middle" fontSize="11" {...T}>
+        硫黄：体をつくる物質や、体の中の変化に大切
+      </text>
+    </svg>
+  );
+}
+
+function VigneaudChain() {
+  const xs = [50, 85, 120, 155, 190, 225, 260, 295];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        ホルモンは、アミノ酸がつながった鎖。どんな順にならんでいる？
+      </title>
+      {xs.slice(0, -1).map((x, i) => (
+        <line
+          key={i}
+          x1={x}
+          y1="70"
+          x2={xs[i + 1]}
+          y2="70"
+          stroke={GRAY}
+          strokeWidth="2"
+        />
+      ))}
+      {xs.map((x, i) => (
+        <circle
+          key={x}
+          cx={x}
+          cy="70"
+          r="13"
+          fill={i === 0 || i === 5 ? "#FEF9C3" : "#E8ECFB"}
+          stroke={i === 0 || i === 5 ? YEL : BLUE}
+          strokeWidth="2"
+        />
+      ))}
+      <text x="180" y="120" textAnchor="middle" fontSize="11" {...T}>
+        アミノ酸の鎖（黄色は硫黄をふくむもの・イメージ）
+      </text>
+    </svg>
+  );
+}
+
+function VigneaudSynth() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ならび方を明らかにして、人工でつくることに成功した</title>
+      <rect x="25" y="50" width="130" height="50" rx="10" fill={BLUE} />
+      <text
+        x="90"
+        y="72"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill="#fff"
+      >
+        1953年
+      </text>
+      <text x="90" y="88" textAnchor="middle" fontSize="11" fill="#fff">
+        ならび方がわかる
+      </text>
+      <line x1="160" y1="75" x2="195" y2="75" stroke={GRAY} strokeWidth="2.5" />
+      <path
+        d="M190 68 l10 7 l-10 7"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="2.5"
+      />
+      <rect
+        x="205"
+        y="50"
+        width="130"
+        height="50"
+        rx="10"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="270"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        人工でつくる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="11" {...T}>
+        オキシトシン
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -27286,6 +27403,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "lamb-question": LambQuestion,
   "lamb-levels": LambLevels,
   "lamb-shift": LambShift,
+  "vigneaud-question": VigneaudQuestion,
+  "vigneaud-chain": VigneaudChain,
+  "vigneaud-synth": VigneaudSynth,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
