@@ -28157,6 +28157,113 @@ function BeadleEnzyme() {
   );
 }
 
+function HeyrovskyQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>液の中に、どんな物質がどれだけとけている？</title>
+      <path
+        d="M110 30 L110 135 Q110 145 120 145 L240 145 Q250 145 250 135 L250 30"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <rect x="112" y="60" width="136" height="83" fill="#DBEAFE" />
+      {[
+        [135, 85, BLUE],
+        [170, 110, RED],
+        [205, 80, YEL],
+        [225, 120, BLUE],
+        [150, 125, YEL],
+      ].map(([x, y, c], i) => (
+        <circle key={i} cx={x} cy={y} r="7" fill={c as string} />
+      ))}
+      <text
+        x="300"
+        y="95"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="22" textAnchor="middle" fontSize="11" {...T}>
+        何が、どれだけ入っている？
+      </text>
+    </svg>
+  );
+}
+
+function HeyrovskyMercury() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2つの電極の1つに、水銀がしたたる電極を使う</title>
+      <path
+        d="M90 50 L90 140 Q90 150 100 150 L260 150 Q270 150 270 140 L270 50"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <rect x="92" y="75" width="176" height="73" fill="#DBEAFE" />
+      <rect
+        x="140"
+        y="10"
+        width="10"
+        height="80"
+        fill="#E5E7EB"
+        stroke={GRAY}
+      />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx="145" cy={98 + i * 16} r="5" fill="#9CA3AF" />
+      ))}
+      <rect x="215" y="20" width="10" height="110" fill={GRAY} />
+      <text x="135" y="25" textAnchor="end" fontSize="10" {...T}>
+        水銀がしたたる電極
+      </text>
+      <text x="232" y="35" fontSize="10" {...T}>
+        もう1つの電極
+      </text>
+    </svg>
+  );
+}
+
+function HeyrovskyCurve() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>決まった電圧で電流が急にふえ、ふえる高さが量を示す</title>
+      <line x1="50" y1="135" x2="330" y2="135" stroke={GRAY} strokeWidth="2" />
+      <line x1="50" y1="135" x2="50" y2="20" stroke={GRAY} strokeWidth="2" />
+      <path
+        d="M50 125 L140 122 Q160 120 170 90 Q180 62 200 60 L320 57"
+        fill="none"
+        stroke={RED}
+        strokeWidth="3"
+      />
+      <line
+        x1="170"
+        y1="135"
+        x2="170"
+        y2="90"
+        stroke={BLUE}
+        strokeDasharray="4 3"
+      />
+      <line x1="300" y1="122" x2="300" y2="58" stroke={BLUE} strokeWidth="2" />
+      <text x="170" y="150" textAnchor="middle" fontSize="10" fill={BLUE}>
+        物質ごとに決まった電圧
+      </text>
+      <text x="296" y="95" textAnchor="end" fontSize="10" fill={BLUE}>
+        高さ＝量
+      </text>
+      <text x="330" y="150" textAnchor="end" fontSize="10" {...T}>
+        電圧
+      </text>
+      <text x="56" y="28" fontSize="10" {...T}>
+        電流
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -28678,6 +28785,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "beadle-question": BeadleQuestion,
   "beadle-xray": BeadleXray,
   "beadle-enzyme": BeadleEnzyme,
+  "heyrovsky-question": HeyrovskyQuestion,
+  "heyrovsky-mercury": HeyrovskyMercury,
+  "heyrovsky-curve": HeyrovskyCurve,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

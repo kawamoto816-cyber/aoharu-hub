@@ -171,6 +171,7 @@ import { BOVET } from "./laureates/bovet";
 import { CHERENKOV } from "./laureates/cherenkov";
 import { SANGER } from "./laureates/sanger";
 import { BEADLE } from "./laureates/beadle";
+import { HEYROVSKY } from "./laureates/heyrovsky";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -371,6 +372,7 @@ export const NOBEL: NobelLaureate[] = [
   CHERENKOV,
   SANGER,
   BEADLE,
+  HEYROVSKY,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

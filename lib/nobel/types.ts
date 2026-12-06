@@ -554,7 +554,10 @@ export type NobelFigKey =
   | "sanger-chains"
   | "beadle-question"
   | "beadle-xray"
-  | "beadle-enzyme";
+  | "beadle-enzyme"
+  | "heyrovsky-question"
+  | "heyrovsky-mercury"
+  | "heyrovsky-curve";
 
 export interface NobelLaureate {
   id: string;

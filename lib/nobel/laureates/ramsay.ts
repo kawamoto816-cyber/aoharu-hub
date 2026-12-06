@@ -115,6 +115,10 @@ export const RAMSAY: NobelLaureate = {
       label: "ソディ（ラジウムからヘリウム・同位体）",
       href: "/learn/nobel/soddy",
     },
+    {
+      label: "ヘイロフスキー（ロンドンで教えた学生）",
+      href: "/learn/nobel/heyrovsky",
+    },
   ],
   sources: [
     {
