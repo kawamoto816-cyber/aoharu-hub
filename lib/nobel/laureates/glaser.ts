@@ -98,6 +98,7 @@ export const GLASER: NobelLaureate = {
       label: "C・T・R・ウィルソン（霧箱を発明）",
       href: "/learn/nobel/ctrwilson",
     },
+    { label: "アルバレ（液体水素の泡箱）", href: "/learn/nobel/alvarez" },
   ],
   sources: [
     {

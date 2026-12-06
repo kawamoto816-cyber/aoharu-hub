@@ -32408,6 +32408,105 @@ function NirenbergSingle() {
   );
 }
 
+function AlvarezHydrogen() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>液体の水素を使った大きな泡箱から、たくさんの写真がとられた</title>
+      <rect
+        x="30"
+        y="40"
+        width="160"
+        height="80"
+        rx="10"
+        fill="#E0F2FE"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="110"
+        y="34"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        液体の水素
+      </text>
+      <path
+        d="M40 100 Q90 60 180 70"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="2 4"
+      />
+      <path
+        d="M40 60 Q100 90 180 110"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="2 4"
+      />
+      {[0, 1, 2].map((i) => (
+        <rect
+          key={i}
+          x={230 + i * 10}
+          y={50 + i * 10}
+          width="70"
+          height="50"
+          rx="4"
+          fill="#fff"
+          stroke={GRAY}
+        />
+      ))}
+      <text x="285" y="138" textAnchor="middle" fontSize="10" {...T}>
+        何百万枚もの写真
+      </text>
+    </svg>
+  );
+}
+
+function AlvarezAnalysis() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>写真をコンピューターで調べ、新しい粒子を見つけた</title>
+      <rect
+        x="30"
+        y="50"
+        width="90"
+        height="60"
+        rx="6"
+        fill="#fff"
+        stroke={GRAY}
+      />
+      <text x="75" y="84" textAnchor="middle" fontSize="10" {...T}>
+        写真
+      </text>
+      <line x1="126" y1="80" x2="160" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="160,74 170,80 160,86" fill={INK} />
+      <rect x="176" y="50" width="80" height="60" rx="6" fill="#1F2937" />
+      <text x="216" y="84" textAnchor="middle" fontSize="10" fill="#fff">
+        コンピューター
+      </text>
+      <line x1="262" y1="80" x2="286" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="286,74 296,80 286,86" fill={INK} />
+      <circle cx="320" cy="80" r="16" fill={YEL} />
+      <text
+        x="320"
+        y="84"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        {...T}
+      >
+        ?
+      </text>
+      <text x="290" y="130" textAnchor="middle" fontSize="10" {...T}>
+        新しい粒子（共鳴状態）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -33035,6 +33134,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "nirenberg-flow": NirenbergFlow,
   "nirenberg-triplet": NirenbergTriplet,
   "nirenberg-single": NirenbergSingle,
+  "alvarez-hydrogen": AlvarezHydrogen,
+  "alvarez-analysis": AlvarezAnalysis,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

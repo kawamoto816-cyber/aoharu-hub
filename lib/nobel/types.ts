@@ -660,7 +660,9 @@ export type NobelFigKey =
   | "wald-change"
   | "nirenberg-flow"
   | "nirenberg-triplet"
-  | "nirenberg-single";
+  | "nirenberg-single"
+  | "alvarez-hydrogen"
+  | "alvarez-analysis";
 
 export interface NobelLaureate {
   id: string;
