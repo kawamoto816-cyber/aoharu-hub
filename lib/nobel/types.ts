@@ -637,7 +637,10 @@ export type NobelFigKey =
   | "kastler-precise"
   | "mulliken-shells"
   | "mulliken-share"
-  | "mulliken-orbital";
+  | "mulliken-orbital"
+  | "rous-cell"
+  | "rous-virus"
+  | "rous-gene";
 
 export interface NobelLaureate {
   id: string;

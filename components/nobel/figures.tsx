@@ -31470,6 +31470,119 @@ function MullikenOrbital() {
   );
 }
 
+function RousCell() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>がんでは、細胞がふつうの決まりをこえてふえていく</title>
+      {[0, 1].map((i) => (
+        <circle
+          key={i}
+          cx={60 + i * 34}
+          cy="80"
+          r="14"
+          fill="#DBEAFE"
+          stroke={BLUE}
+        />
+      ))}
+      <text x="77" y="124" textAnchor="middle" fontSize="10" {...T}>
+        ふつうの細胞
+      </text>
+      {Array.from({ length: 9 }, (_, i) => (
+        <circle
+          key={i}
+          cx={220 + (i % 3) * 30}
+          cy={50 + Math.floor(i / 3) * 30}
+          r="13"
+          fill="#FECACA"
+          stroke={RED}
+        />
+      ))}
+      <text x="250" y="148" textAnchor="middle" fontSize="10" {...T}>
+        決まりをこえてふえる
+      </text>
+    </svg>
+  );
+}
+
+function RousVirus() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>しゅようの細胞の中に、がんをうつすウイルスがあると考えた</title>
+      <circle cx="120" cy="80" r="44" fill="#FECACA" stroke={RED} />
+      {[
+        [104, 66],
+        [136, 72],
+        [116, 98],
+      ].map(([x, y], i) => (
+        <polygon
+          key={i}
+          points={`${x},${y - 7} ${x + 6},${y - 3} ${x + 6},${y + 3} ${x},${y + 7} ${x - 6},${y + 3} ${x - 6},${y - 3}`}
+          fill="#DDD6FE"
+          stroke={INK}
+        />
+      ))}
+      <text x="120" y="146" textAnchor="middle" fontSize="10" {...T}>
+        しゅようの細胞
+      </text>
+      <text
+        x="270"
+        y="76"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        中にウイルス
+      </text>
+      <text x="270" y="96" textAnchor="middle" fontSize="10" {...T}>
+        （1910年）
+      </text>
+    </svg>
+  );
+}
+
+function RousGene() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        ウイルスが細胞の遺伝子にはたらきかけるとわかり、発見がふたたび注目された
+      </title>
+      <polygon
+        points="70,60 82,67 82,81 70,88 58,81 58,67"
+        fill="#DDD6FE"
+        stroke={INK}
+      />
+      <line x1="90" y1="74" x2="150" y2="74" stroke={INK} strokeWidth="2" />
+      <polygon points="150,68 160,74 150,80" fill={INK} />
+      <path
+        d="M180 50 q10 12 0 24 t0 24"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+      />
+      <path
+        d="M200 50 q-10 12 0 24 t0 24"
+        fill="none"
+        stroke={RED}
+        strokeWidth="3"
+      />
+      <text x="190" y="130" textAnchor="middle" fontSize="10" {...T}>
+        細胞の遺伝子
+      </text>
+      <text
+        x="300"
+        y="78"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        ふたたび注目
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -32074,6 +32187,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "mulliken-shells": MullikenShells,
   "mulliken-share": MullikenShare,
   "mulliken-orbital": MullikenOrbital,
+  "rous-cell": RousCell,
+  "rous-virus": RousVirus,
+  "rous-gene": RousGene,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
