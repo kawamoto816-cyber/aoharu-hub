@@ -97,6 +97,7 @@ export const BASOV: NobelLaureate = {
     { label: "高校理科（物理・原子と光）", href: "/learn/ko-rika" },
     { label: "タウンズ（同じ年に受賞）", href: "/learn/nobel/townes" },
     { label: "アインシュタイン（光のつぶ）", href: "/learn/nobel/einstein" },
+    { label: "プロホロフ（いっしょに研究）", href: "/learn/nobel/prokhorov" },
   ],
   sources: [
     {

@@ -618,7 +618,9 @@ export type NobelFigKey =
   | "lynen-acetic"
   | "lynen-steps"
   | "basov-ammonia"
-  | "basov-semiconductor";
+  | "basov-semiconductor"
+  | "prokhorov-ruby"
+  | "prokhorov-cavity";
 
 export interface NobelLaureate {
   id: string;

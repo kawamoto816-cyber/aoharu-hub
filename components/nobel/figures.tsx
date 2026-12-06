@@ -30793,6 +30793,63 @@ function BasovSemiconductor() {
   );
 }
 
+function ProkhorovRuby() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ルビーの性質を調べ、レーザーの材料にすることを考えた</title>
+      <polygon
+        points="120,40 160,40 180,80 140,120 100,80"
+        fill="#FCA5A5"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="140" y="140" textAnchor="middle" fontSize="10" {...T}>
+        ルビー
+      </text>
+      <line x1="190" y1="80" x2="320" y2="80" stroke={RED} strokeWidth="4" />
+      <text
+        x="255"
+        y="66"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        レーザーの材料に（1957年）
+      </text>
+    </svg>
+  );
+}
+
+function ProkhorovCavity() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1958年に考えた、開いた形の空洞</title>
+      <rect x="70" y="40" width="8" height="80" fill={BLUE} />
+      <rect x="282" y="40" width="8" height="80" fill={BLUE} />
+      <path
+        d="M80 80 q12 -12 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        まわりが閉じていない「開いた形の空洞」
+      </text>
+      <text x="180" y="28" textAnchor="middle" fontSize="10" {...T}>
+        遠赤外線のレーザーのために（1958年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -31378,6 +31435,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "lynen-steps": LynenSteps,
   "basov-ammonia": BasovAmmonia,
   "basov-semiconductor": BasovSemiconductor,
+  "prokhorov-ruby": ProkhorovRuby,
+  "prokhorov-cavity": ProkhorovCavity,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
