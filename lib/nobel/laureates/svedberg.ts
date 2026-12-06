@@ -110,6 +110,10 @@ export const SVEDBERG: NobelLaureate = {
       label: "ティセリウス（電気泳動・研究室の助手だった）",
       href: "/learn/nobel/tiselius",
     },
+    {
+      label: "テオレル（超遠心分離機でミオグロビンを調べた）",
+      href: "/learn/nobel/theorell",
+    },
   ],
   sources: [
     {

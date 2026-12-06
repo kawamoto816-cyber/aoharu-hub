@@ -26915,6 +26915,171 @@ function VigneaudSynth() {
   );
 }
 
+function TheorellQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酵素は反応を速める。酸化を助ける酵素のつくりは？</title>
+      <rect
+        x="40"
+        y="55"
+        width="70"
+        height="40"
+        rx="8"
+        fill="#E8ECFB"
+        stroke={BLUE}
+      />
+      <text x="75" y="80" textAnchor="middle" fontSize="11" {...T}>
+        物質
+      </text>
+      <line x1="115" y1="75" x2="245" y2="75" stroke={GRAY} strokeWidth="2" />
+      <path
+        d="M240 68 l10 7 l-10 7"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <circle
+        cx="180"
+        cy="75"
+        r="22"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="82"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="120" textAnchor="middle" fontSize="11" {...T}>
+        酵素（反応を速める）
+      </text>
+      <rect
+        x="255"
+        y="55"
+        width="70"
+        height="40"
+        rx="8"
+        fill="#E8ECFB"
+        stroke={BLUE}
+      />
+      <text x="290" y="80" textAnchor="middle" fontSize="11" {...T}>
+        酸化
+      </text>
+    </svg>
+  );
+}
+
+function TheorellSplit() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        黄色い酵素を、補酵素とタンパク質の2つに分け、また元にもどせた
+      </title>
+      <circle
+        cx="70"
+        cy="75"
+        r="32"
+        fill="#FDE68A"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text
+        x="70"
+        y="80"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        黄色い酵素
+      </text>
+      <text x="150" y="70" textAnchor="middle" fontSize="16" fill={GRAY}>
+        ⇄
+      </text>
+      <circle
+        cx="225"
+        cy="75"
+        r="18"
+        fill="#FDE68A"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <text x="225" y="120" textAnchor="middle" fontSize="10" {...T}>
+        補酵素
+      </text>
+      <rect
+        x="260"
+        y="50"
+        width="70"
+        height="50"
+        rx="14"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <text x="295" y="120" textAnchor="middle" fontSize="10" {...T}>
+        色のないタンパク質
+      </text>
+    </svg>
+  );
+}
+
+function TheorellIron() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酵素の中の鉄の原子が、電子を運ぶ</title>
+      <circle
+        cx="180"
+        cy="75"
+        r="45"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <circle cx="180" cy="75" r="14" fill={RED} />
+      <text
+        x="180"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill="#fff"
+      >
+        Fe
+      </text>
+      <circle cx="80" cy="75" r="6" fill={YEL} stroke={INK} />
+      <line
+        x1="90"
+        y1="75"
+        x2="160"
+        y2="75"
+        stroke={GRAY}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <line
+        x1="200"
+        y1="75"
+        x2="270"
+        y2="75"
+        stroke={GRAY}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <circle cx="280" cy="75" r="6" fill={YEL} stroke={INK} />
+      <text x="180" y="145" textAnchor="middle" fontSize="11" {...T}>
+        鉄（Fe）が電子を受けわたす
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -27406,6 +27571,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "vigneaud-question": VigneaudQuestion,
   "vigneaud-chain": VigneaudChain,
   "vigneaud-synth": VigneaudSynth,
+  "theorell-question": TheorellQuestion,
+  "theorell-split": TheorellSplit,
+  "theorell-iron": TheorellIron,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

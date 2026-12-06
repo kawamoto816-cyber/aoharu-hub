@@ -114,6 +114,10 @@ export const WARBURG: NobelLaureate = {
       label: "クレブス（ベルリンでの助手・クエン酸回路）",
       href: "/learn/nobel/krebs",
     },
+    {
+      label: "テオレル（ベルリンで学んだ。酸化酵素）",
+      href: "/learn/nobel/theorell",
+    },
   ],
   sources: [
     {
