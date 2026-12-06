@@ -625,7 +625,10 @@ export type NobelFigKey =
   | "feynman-diagram"
   | "feynman-probability"
   | "schwinger-magnet"
-  | "schwinger-renorm";
+  | "schwinger-renorm"
+  | "woodward-carbon"
+  | "woodward-steps"
+  | "woodward-list";
 
 export interface NobelLaureate {
   id: string;

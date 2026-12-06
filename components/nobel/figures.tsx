@@ -31041,6 +31041,128 @@ function SchwingerRenorm() {
   );
 }
 
+function WoodwardCarbon() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>自然の中には、炭素をふくむ有機物がたくさんある</title>
+      <polygon
+        points="180,30 220,53 220,99 180,122 140,99 140,53"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      {[
+        [180, 30],
+        [220, 53],
+        [220, 99],
+        [180, 122],
+        [140, 99],
+        [140, 53],
+      ].map(([x, y], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r="9" fill={GRAY} />
+          <text
+            x={x}
+            y={y + 4}
+            textAnchor="middle"
+            fontSize="9"
+            fontWeight="900"
+            fill="#fff"
+          >
+            C
+          </text>
+        </g>
+      ))}
+      <text x="180" y="150" textAnchor="middle" fontSize="10" {...T}>
+        炭素（C）をふくむ有機物
+      </text>
+    </svg>
+  );
+}
+
+function WoodwardSteps() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>合成には、こみいったいくつもの段階が必要</title>
+      {Array.from({ length: 5 }, (_, i) => (
+        <g key={i}>
+          <rect
+            x={20 + i * 68}
+            y={110 - i * 18}
+            width="52"
+            height="22"
+            rx="4"
+            fill="#DBEAFE"
+          />
+          <text
+            x={46 + i * 68}
+            y={125 - i * 18}
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="900"
+            {...T}
+          >
+            {i + 1}
+          </text>
+        </g>
+      ))}
+      <text
+        x="300"
+        y="30"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        めざす物質
+      </text>
+      <text x="100" y="150" textAnchor="middle" fontSize="10" {...T}>
+        いくつもの段階
+      </text>
+    </svg>
+  );
+}
+
+function WoodwardList() {
+  const items = [
+    "キニーネ",
+    "コレステロール",
+    "コルチゾン",
+    "抗生物質",
+    "クロロフィル",
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1950〜1960年代に合成した物質</title>
+      {items.map((t, i) => (
+        <g key={t}>
+          <rect
+            x={20 + (i % 3) * 110}
+            y={30 + Math.floor(i / 3) * 50}
+            width="100"
+            height="34"
+            rx="8"
+            fill={t === "クロロフィル" ? "#BBF7D0" : "#FEF3C7"}
+          />
+          <text
+            x={70 + (i % 3) * 110}
+            y={52 + Math.floor(i / 3) * 50}
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="148" textAnchor="middle" fontSize="10" {...T}>
+        1950〜1960年代に合成した物質の例
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -31633,6 +31755,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "feynman-probability": FeynmanProbability,
   "schwinger-magnet": SchwingerMagnet,
   "schwinger-renorm": SchwingerRenorm,
+  "woodward-carbon": WoodwardCarbon,
+  "woodward-steps": WoodwardSteps,
+  "woodward-list": WoodwardList,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
