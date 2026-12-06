@@ -27331,6 +27331,93 @@ function HinshelwoodH2o() {
   );
 }
 
+function CournandHeart({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <path
+        d={`M${x} ${y + 40} C ${x - 45} ${y + 10}, ${x - 35} ${y - 30}, ${x} ${y - 8} C ${x + 35} ${y - 30}, ${x + 45} ${y + 10}, ${x} ${y + 40} Z`}
+        fill="#FDE2E2"
+        stroke={RED}
+        strokeWidth="2"
+      />
+    </g>
+  );
+}
+
+function CournandQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>心臓の中を、体の外から直接測ることはできなかった</title>
+      <CournandHeart x={180} y={65} />
+      <text
+        x="180"
+        y="72"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="900"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="11" {...T}>
+        心臓の中の圧力や酸素の量は？
+      </text>
+    </svg>
+  );
+}
+
+function CournandCatheter() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細い管（カテーテル）を血管から心臓まで入れる</title>
+      <CournandHeart x={260} y={65} />
+      <path
+        d="M30 120 C 100 120, 150 100, 200 85 S 245 70, 255 70"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+      />
+      <circle cx="255" cy="70" r="4" fill={BLUE} />
+      <text x="90" y="145" textAnchor="middle" fontSize="11" {...T}>
+        カテーテル（細い管）
+      </text>
+    </svg>
+  );
+}
+
+function CournandMeasure() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>心臓から肺へ向かう血の、圧力と酸素の量を測る</title>
+      <CournandHeart x={90} y={65} />
+      <line x1="135" y1="70" x2="225" y2="70" stroke={RED} strokeWidth="3" />
+      <path d="M220 63 l10 7 l-10 7" fill="none" stroke={RED} strokeWidth="3" />
+      <ellipse
+        cx="285"
+        cy="70"
+        rx="45"
+        ry="35"
+        fill="#E8ECFB"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="285"
+        y="75"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+      >
+        肺
+      </text>
+      <text x="180" y="125" textAnchor="middle" fontSize="11" {...T}>
+        とちゅうで、血の圧力・酸素の量を測る
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -27831,6 +27918,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hinshelwood-question": HinshelwoodQuestion,
   "hinshelwood-chain": HinshelwoodChain,
   "hinshelwood-h2o": HinshelwoodH2o,
+  "cournand-question": CournandQuestion,
+  "cournand-catheter": CournandCatheter,
+  "cournand-measure": CournandMeasure,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

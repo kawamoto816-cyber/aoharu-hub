@@ -102,6 +102,7 @@ export const EINTHOVEN: NobelLaureate = {
   related: [
     { label: "中学理科（心臓と血液のじゅんかん）", href: "/learn/chu-rika" },
     { label: "クローグ（毛細血管と血液の流れ）", href: "/learn/nobel/krogh" },
+    { label: "クルナン（心臓カテーテル法）", href: "/learn/nobel/cournand" },
   ],
   sources: [
     {
