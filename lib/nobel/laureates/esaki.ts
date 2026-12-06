@@ -113,6 +113,10 @@ export const ESAKI: NobelLaureate = {
   related: [
     { label: "中学理科（電流と電子）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・電子と原子）", href: "/learn/ko-rika" },
+    {
+      label: "ショックレー（半導体とトランジスタ）",
+      href: "/learn/nobel/shockley",
+    },
   ],
   sources: [
     {

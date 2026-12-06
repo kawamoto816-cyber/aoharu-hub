@@ -527,7 +527,10 @@ export type NobelFigKey =
   | "vigneaud-synth"
   | "theorell-question"
   | "theorell-split"
-  | "theorell-iron";
+  | "theorell-iron"
+  | "shockley-question"
+  | "shockley-semi"
+  | "shockley-transistor";
 
 export interface NobelLaureate {
   id: string;

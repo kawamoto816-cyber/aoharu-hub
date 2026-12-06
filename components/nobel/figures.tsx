@@ -27080,6 +27080,133 @@ function TheorellIron() {
   );
 }
 
+function ShockleyQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        小さな信号を大きくする（増幅）。真空管のかわりに半導体は使える？
+      </title>
+      <path
+        d="M30 80 q10 -10 20 0 t20 0 t20 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <rect
+        x="120"
+        y="50"
+        width="120"
+        height="60"
+        rx="10"
+        fill="#F3F4F6"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <text x="180" y="76" textAnchor="middle" fontSize="11" {...T}>
+        増幅する部品
+      </text>
+      <text
+        x="180"
+        y="96"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        真空管 → 半導体？
+      </text>
+      <path
+        d="M255 80 q12 -35 24 0 t24 0 t24 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2.5"
+      />
+      <text x="60" y="125" textAnchor="middle" fontSize="10" {...T}>
+        小さな信号
+      </text>
+      <text x="295" y="135" textAnchor="middle" fontSize="10" {...T}>
+        大きな信号
+      </text>
+    </svg>
+  );
+}
+
+function ShockleySemi() {
+  const rows = [
+    { y: 40, label: "電気を通す（導体）", w: 230, c: BLUE },
+    { y: 75, label: "中間（半導体）", w: 130, c: YEL },
+    { y: 110, label: "通さない（絶縁体）", w: 30, c: GRAY },
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>半導体は、電気を通す物質と通さない物質の中間の性質をもつ</title>
+      {rows.map((r) => (
+        <g key={r.y}>
+          <text x="20" y={r.y + 14} fontSize="11" {...T}>
+            {r.label}
+          </text>
+          <rect x="130" y={r.y} width={r.w} height="20" rx="4" fill={r.c} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function ShockleyTransistor() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1947年、半導体の増幅器ができ、トランジスタと名づけられた</title>
+      <rect
+        x="140"
+        y="45"
+        width="80"
+        height="60"
+        rx="6"
+        fill="#FEF9C3"
+        stroke={YEL}
+        strokeWidth="2"
+      />
+      <line
+        x1="160"
+        y1="105"
+        x2="160"
+        y2="135"
+        stroke={INK}
+        strokeWidth="2.5"
+      />
+      <line
+        x1="180"
+        y1="105"
+        x2="180"
+        y2="135"
+        stroke={INK}
+        strokeWidth="2.5"
+      />
+      <line
+        x1="200"
+        y1="105"
+        x2="200"
+        y2="135"
+        stroke={INK}
+        strokeWidth="2.5"
+      />
+      <text
+        x="180"
+        y="80"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        トランジスタ
+      </text>
+      <text x="180" y="30" textAnchor="middle" fontSize="11" {...T}>
+        1947年・半導体の増幅器
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -27574,6 +27701,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "theorell-question": TheorellQuestion,
   "theorell-split": TheorellSplit,
   "theorell-iron": TheorellIron,
+  "shockley-question": ShockleyQuestion,
+  "shockley-semi": ShockleySemi,
+  "shockley-transistor": ShockleyTransistor,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
