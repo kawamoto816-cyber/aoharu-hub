@@ -97,6 +97,7 @@ export const GOEPPERTMAYER: NobelLaureate = {
     { label: "イェンゼン（いっしょに受賞）", href: "/learn/nobel/jensen" },
     { label: "ボルン（ゲッティンゲンでの先生）", href: "/learn/nobel/born" },
     { label: "キュリー（放射能の研究）", href: "/learn/nobel/curie" },
+    { label: "ウィグナー（同じ年に受賞）", href: "/learn/nobel/wigner" },
   ],
   sources: [
     {

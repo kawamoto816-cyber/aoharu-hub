@@ -99,6 +99,7 @@ export const JENSEN: NobelLaureate = {
       label: "ゲッパート＝メイヤー（いっしょに受賞）",
       href: "/learn/nobel/goeppertmayer",
     },
+    { label: "ウィグナー（同じ年に受賞）", href: "/learn/nobel/wigner" },
   ],
   sources: [
     {

@@ -605,7 +605,10 @@ export type NobelFigKey =
   | "jensen-shells"
   | "natta-chain"
   | "natta-catalyst"
-  | "natta-order";
+  | "natta-order"
+  | "wigner-nucleus"
+  | "wigner-range"
+  | "wigner-same";
 
 export interface NobelLaureate {
   id: string;

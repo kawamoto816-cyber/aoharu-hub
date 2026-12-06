@@ -30243,6 +30243,131 @@ function NattaOrder() {
   );
 }
 
+function WignerNucleus() {
+  const pts = [
+    [160, 70, "p"],
+    [180, 62, "n"],
+    [198, 74, "p"],
+    [170, 88, "n"],
+    [190, 92, "p"],
+    [208, 90, "n"],
+  ] as const;
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子核は陽子と中性子（核子）でできている</title>
+      <circle
+        cx="184"
+        cy="78"
+        r="44"
+        fill="none"
+        stroke={GRAY}
+        strokeDasharray="4 4"
+      />
+      {pts.map(([x, y, k], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r="10" fill={k === "p" ? RED : BLUE} />
+          <text
+            x={x}
+            y={y + 4}
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="900"
+            fill="#fff"
+          >
+            {k === "p" ? "＋" : ""}
+          </text>
+        </g>
+      ))}
+      <circle cx="40" cy="136" r="7" fill={RED} />
+      <text x="52" y="140" fontSize="10" {...T}>
+        陽子
+      </text>
+      <circle cx="100" cy="136" r="7" fill={BLUE} />
+      <text x="112" y="140" fontSize="10" {...T}>
+        中性子
+      </text>
+      <text
+        x="300"
+        y="82"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        まとめる力？
+      </text>
+    </svg>
+  );
+}
+
+function WignerRange() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>核子をまとめる力は、近いととても強く、はなれるととても弱い</title>
+      <circle cx="40" cy="50" r="10" fill={RED} />
+      <circle cx="62" cy="50" r="10" fill={BLUE} />
+      <line x1="40" y1="50" x2="62" y2="50" stroke={INK} strokeWidth="6" />
+      <text x="140" y="54" fontSize="11" fontWeight="900" {...T}>
+        近い → とても強い
+      </text>
+      <circle cx="40" cy="112" r="10" fill={RED} />
+      <circle cx="110" cy="112" r="10" fill={BLUE} />
+      <line
+        x1="50"
+        y1="112"
+        x2="100"
+        y2="112"
+        stroke={GRAY}
+        strokeWidth="1"
+        strokeDasharray="3 4"
+      />
+      <text x="140" y="116" fontSize="11" fontWeight="900" {...T}>
+        はなれる → とても弱い
+      </text>
+    </svg>
+  );
+}
+
+function WignerSame() {
+  const rows = [
+    [RED, RED, "陽子と陽子"],
+    [BLUE, BLUE, "中性子と中性子"],
+    [RED, BLUE, "陽子と中性子"],
+  ] as const;
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>核子どうしの力は、陽子でも中性子でも同じ</title>
+      {rows.map(([a, b, l], i) => (
+        <g key={i}>
+          <circle cx="40" cy={34 + i * 42} r="10" fill={a} />
+          <circle cx="62" cy={34 + i * 42} r="10" fill={b} />
+          <line
+            x1="40"
+            y1={34 + i * 42}
+            x2="62"
+            y2={34 + i * 42}
+            stroke={INK}
+            strokeWidth="5"
+          />
+          <text x="90" y={38 + i * 42} fontSize="11" {...T}>
+            {l}
+          </text>
+        </g>
+      ))}
+      <text
+        x="290"
+        y="82"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        fill={YEL}
+      >
+        ＝ 同じ力
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -30815,6 +30940,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "natta-chain": NattaChain,
   "natta-catalyst": NattaCatalyst,
   "natta-order": NattaOrder,
+  "wigner-nucleus": WignerNucleus,
+  "wigner-range": WignerRange,
+  "wigner-same": WignerSame,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
