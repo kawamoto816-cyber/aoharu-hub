@@ -31163,6 +31163,128 @@ function WoodwardList() {
   );
 }
 
+function LwoffPhage() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>バクテリオファージは細菌にとりつき、遺伝子を中に入れる</title>
+      <rect
+        x="150"
+        y="70"
+        width="180"
+        height="70"
+        rx="35"
+        fill="#BBF7D0"
+        stroke={GRAY}
+      />
+      <text x="240" y="112" textAnchor="middle" fontSize="10" {...T}>
+        細菌
+      </text>
+      <polygon
+        points="80,20 100,32 100,54 80,66 60,54 60,32"
+        fill="#DDD6FE"
+        stroke={INK}
+      />
+      <line x1="80" y1="66" x2="140" y2="96" stroke={INK} strokeWidth="2" />
+      <path
+        d="M150 96 q10 -8 20 0 t20 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="3"
+      />
+      <text x="80" y="86" textAnchor="middle" fontSize="10" {...T}>
+        ファージ
+      </text>
+      <text
+        x="200"
+        y="60"
+        textAnchor="middle"
+        fontSize="10"
+        fill={RED}
+        fontWeight="900"
+      >
+        遺伝子
+      </text>
+    </svg>
+  );
+}
+
+function LwoffLatent() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        ファージの遺伝子が細菌の遺伝子に入りこみ、ねむったままになる
+      </title>
+      <rect
+        x="40"
+        y="40"
+        width="280"
+        height="80"
+        rx="40"
+        fill="#BBF7D0"
+        stroke={GRAY}
+      />
+      <line x1="80" y1="80" x2="150" y2="80" stroke={BLUE} strokeWidth="4" />
+      <line x1="150" y1="80" x2="200" y2="80" stroke={RED} strokeWidth="4" />
+      <line x1="200" y1="80" x2="280" y2="80" stroke={BLUE} strokeWidth="4" />
+      <text
+        x="175"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        zzz
+      </text>
+      <text x="180" y="146" textAnchor="middle" fontSize="10" {...T}>
+        細菌の遺伝子（青）の中で、ファージの遺伝子（赤）がねむる
+      </text>
+    </svg>
+  );
+}
+
+function LwoffUv() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>紫外線がきっかけになって、新しいファージがつくられる</title>
+      {[0, 1, 2].map((i) => (
+        <line
+          key={i}
+          x1={40 + i * 20}
+          y1="20"
+          x2={100 + i * 20}
+          y2="70"
+          stroke="#A855F7"
+          strokeWidth="2"
+        />
+      ))}
+      <text x="60" y="16" fontSize="10" fontWeight="900" fill="#A855F7">
+        紫外線
+      </text>
+      <rect
+        x="110"
+        y="70"
+        width="140"
+        height="64"
+        rx="32"
+        fill="#BBF7D0"
+        stroke={GRAY}
+      />
+      {[0, 1, 2].map((i) => (
+        <polygon
+          key={i}
+          points={`${280 + i * 24},${60 + i * 20} ${290 + i * 24},${66 + i * 20} ${290 + i * 24},${78 + i * 20} ${280 + i * 24},${84 + i * 20} ${270 + i * 24},${78 + i * 20} ${270 + i * 24},${66 + i * 20}`}
+          fill="#DDD6FE"
+          stroke={INK}
+        />
+      ))}
+      <text x="180" y="150" textAnchor="middle" fontSize="10" {...T}>
+        目をさまし、新しいファージがつくられる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -31758,6 +31880,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "woodward-carbon": WoodwardCarbon,
   "woodward-steps": WoodwardSteps,
   "woodward-list": WoodwardList,
+  "lwoff-phage": LwoffPhage,
+  "lwoff-latent": LwoffLatent,
+  "lwoff-uv": LwoffUv,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

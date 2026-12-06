@@ -97,6 +97,7 @@ export const JACOB: NobelLaureate = {
     { label: "高校理科（生物・遺伝子の発現）", href: "/learn/ko-rika" },
     { label: "モノー（いっしょに研究）", href: "/learn/nobel/monod" },
     { label: "DNA の構造の発見", href: "/learn/nobel/dna" },
+    { label: "ルヴォフ（パスツール研究所の先生）", href: "/learn/nobel/lwoff" },
   ],
   sources: [
     {

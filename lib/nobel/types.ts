@@ -628,7 +628,10 @@ export type NobelFigKey =
   | "schwinger-renorm"
   | "woodward-carbon"
   | "woodward-steps"
-  | "woodward-list";
+  | "woodward-list"
+  | "lwoff-phage"
+  | "lwoff-latent"
+  | "lwoff-uv";
 
 export interface NobelLaureate {
   id: string;
