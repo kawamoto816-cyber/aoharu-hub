@@ -91,6 +91,7 @@ export const NIRENBERG: NobelLaureate = {
     { label: "高校理科（生物・遺伝情報とタンパク質）", href: "/learn/ko-rika" },
     { label: "DNA の構造の発見", href: "/learn/nobel/dna" },
     { label: "ジャコブ（メッセンジャー RNA）", href: "/learn/nobel/jacob" },
+    { label: "ホリー（同じ年に受賞）", href: "/learn/nobel/holley" },
   ],
   sources: [
     {

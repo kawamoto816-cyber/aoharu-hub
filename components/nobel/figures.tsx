@@ -32630,6 +32630,80 @@ function OnsagerRelations() {
   );
 }
 
+function HolleyTrna() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>tRNA がアミノ酸をリボソームへ運ぶ</title>
+      <path
+        d="M60 110 L60 60 L80 40 L100 60 L100 110"
+        fill="none"
+        stroke="#7C3AED"
+        strokeWidth="4"
+      />
+      <circle cx="80" cy="30" r="10" fill="#F97316" />
+      <text x="80" y="134" textAnchor="middle" fontSize="10" {...T}>
+        tRNA と アミノ酸
+      </text>
+      <line x1="120" y1="70" x2="200" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="200,64 210,70 200,76" fill={INK} />
+      <ellipse cx="270" cy="70" rx="60" ry="34" fill="#E5E7EB" />
+      <text
+        x="270"
+        y="74"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        リボソーム
+      </text>
+      <text x="270" y="124" textAnchor="middle" fontSize="10" {...T}>
+        タンパク質をつくる場所
+      </text>
+    </svg>
+  );
+}
+
+function HolleySequence() {
+  const cs = ["#93C5FD", "#FCD34D", "#86EFAC", "#FCA5A5"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>10年かけて、tRNA のヌクレオチドのならびをすべて決めた</title>
+      {Array.from({ length: 16 }, (_, i) => (
+        <rect
+          key={i}
+          x={20 + i * 20}
+          y="56"
+          width="16"
+          height="24"
+          rx="3"
+          fill={cs[(i * 7) % 4]}
+        />
+      ))}
+      <text
+        x="180"
+        y="40"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ヌクレオチドのならびをすべて決めた
+      </text>
+      <text
+        x="180"
+        y="112"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+      >
+        10年かけて、1964年の終わりに完成
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -33262,6 +33336,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "onsager-heat": OnsagerHeat,
   "onsager-oneway": OnsagerOneway,
   "onsager-relations": OnsagerRelations,
+  "holley-trna": HolleyTrna,
+  "holley-sequence": HolleySequence,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
