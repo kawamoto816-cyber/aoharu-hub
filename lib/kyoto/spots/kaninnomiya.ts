@@ -61,6 +61,10 @@ export const KANINNOMIYA: KyotoSpot = {
       id: "nashinoki",
       text: "梨木神社は京都御苑のとなりにあります。御苑のまわりの場所を地図でたしかめてみましょう。",
     },
+    {
+      id: "konoetei",
+      text: "近衛邸跡も、京都御苑の中のやしきのあとです。糸桜がさく早春に行ってみましょう。",
+    },
   ],
   missions: [
     {

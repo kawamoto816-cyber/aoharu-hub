@@ -179,6 +179,7 @@ import { NAGAMINE } from "./spots/nagamine";
 import { SHORYUJIJO } from "./spots/shoryujijo";
 import { KUNIKYU } from "./spots/kunikyu";
 import { KANINNOMIYA } from "./spots/kaninnomiya";
+import { KONOETEI } from "./spots/konoetei";
 import { GENKOAN } from "./spots/genkoan";
 import { GINKAKUJI } from "./spots/ginkakuji";
 import { GIOJI } from "./spots/gioji";
@@ -509,6 +510,7 @@ export const KYOTO_SPOTS: KyotoSpot[] = [
   SHORYUJIJO,
   KUNIKYU,
   KANINNOMIYA,
+  KONOETEI,
 ];
 
 export function kyotoSpotHref(id: string): string {
