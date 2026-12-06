@@ -669,7 +669,10 @@ export type NobelFigKey =
   | "holley-trna"
   | "holley-sequence"
   | "khorana-enzyme"
-  | "khorana-protein";
+  | "khorana-protein"
+  | "gellmann-many"
+  | "gellmann-sort"
+  | "gellmann-quark";
 
 export interface NobelLaureate {
   id: string;

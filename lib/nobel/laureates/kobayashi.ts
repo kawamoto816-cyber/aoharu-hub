@@ -105,6 +105,7 @@ export const KOBAYASHI: NobelLaureate = {
     { label: "高校理科（物理・原子と素粒子）", href: "/learn/ko-rika" },
     { label: "益川敏英（共同研究の相手）", href: "/learn/nobel/maskawa" },
     { label: "南部陽一郎（同じ年の物理学賞）", href: "/learn/nobel/nambu" },
+    { label: "ゲルマン（クォークを考えた）", href: "/learn/nobel/gellmann" },
   ],
   sources: [
     {

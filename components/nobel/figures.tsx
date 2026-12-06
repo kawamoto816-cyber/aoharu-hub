@@ -32792,6 +32792,167 @@ function KhoranaProtein() {
   );
 }
 
+function GellmannMany() {
+  const pts = [
+    [190, 40],
+    [240, 60],
+    [290, 35],
+    [320, 90],
+    [270, 120],
+    [215, 122],
+    [180, 95],
+    [235, 95],
+    [330, 125],
+    [330, 50],
+    [200, 70],
+    [260, 30],
+  ];
+  const cs = ["#93C5FD", "#FCD34D", "#86EFAC", "#FCA5A5", "#DDD6FE"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>新しい加速器で、新しい素粒子がつぎつぎに見つかった</title>
+      <rect
+        x="16"
+        y="60"
+        width="110"
+        height="40"
+        rx="20"
+        fill="#E5E7EB"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="71"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        加速器
+      </text>
+      <line x1="130" y1="80" x2="160" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="160,74 170,80 160,86" fill={INK} />
+      {pts.map(([x, y], i) => (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r={8 + (i % 3) * 2}
+          fill={cs[i % 5]}
+          stroke={INK}
+          strokeWidth="1"
+        />
+      ))}
+      <text x="255" y="156" textAnchor="middle" fontSize="10" {...T}>
+        新しい粒子がたくさん。どう整理する？
+      </text>
+    </svg>
+  );
+}
+
+function GellmannSort() {
+  const groups = [
+    { label: "なかまA", c: "#93C5FD", x: 20 },
+    { label: "なかまB", c: "#FCD34D", x: 135 },
+    { label: "なかまC", c: "#86EFAC", x: 250 },
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>粒子と、粒子どうしのはたらき合いを、なかま分けする</title>
+      {groups.map((g) => (
+        <g key={g.label}>
+          <rect
+            x={g.x}
+            y="20"
+            width="90"
+            height="100"
+            rx="10"
+            fill="none"
+            stroke={INK}
+            strokeWidth="2"
+            strokeDasharray="4 3"
+          />
+          {[0, 1, 2, 3].map((i) => (
+            <circle
+              key={i}
+              cx={g.x + 25 + (i % 2) * 40}
+              cy={50 + Math.floor(i / 2) * 40}
+              r="12"
+              fill={g.c}
+              stroke={INK}
+              strokeWidth="1"
+            />
+          ))}
+          <text
+            x={g.x + 45}
+            y="140"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            {g.label}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="157" textAnchor="middle" fontSize="10" {...T}>
+        なかま分け（分類）
+      </text>
+    </svg>
+  );
+}
+
+function GellmannQuark() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>粒子は、クォークという小さな部品が集まってできている</title>
+      <circle
+        cx="90"
+        cy="75"
+        r="45"
+        fill="#FCD34D"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="90"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        見つかっている粒子
+      </text>
+      <line x1="145" y1="75" x2="185" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="185,69 195,75 185,81" fill={INK} />
+      <circle
+        cx="270"
+        cy="75"
+        r="45"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <circle cx="270" cy="55" r="13" fill={RED} />
+      <circle cx="252" cy="88" r="13" fill={BLUE} />
+      <circle cx="288" cy="88" r="13" fill="#86EFAC" />
+      <text
+        x="270"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        中は小さな部品「クォーク」
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -33428,6 +33589,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "holley-sequence": HolleySequence,
   "khorana-enzyme": KhoranaEnzyme,
   "khorana-protein": KhoranaProtein,
+  "gellmann-many": GellmannMany,
+  "gellmann-sort": GellmannSort,
+  "gellmann-quark": GellmannQuark,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
