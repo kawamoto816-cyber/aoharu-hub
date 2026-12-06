@@ -116,6 +116,10 @@ export const SHERRINGTON: NobelLaureate = {
       label: "エクルズ（オックスフォードでの教え子）",
       href: "/learn/nobel/eccles",
     },
+    {
+      label: "グラニト（オックスフォードで研究）",
+      href: "/learn/nobel/granit",
+    },
   ],
   sources: [
     {

@@ -31895,6 +31895,136 @@ function EigenScale() {
   );
 }
 
+function GranitEye() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光は網膜の細胞でとらえられ、信号に変わって、ものが見える</title>
+      <circle
+        cx="150"
+        cy="80"
+        r="56"
+        fill="#F8FAFC"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      <path
+        d="M190 40 A56 56 0 0 1 190 120"
+        fill="none"
+        stroke={RED}
+        strokeWidth="6"
+      />
+      <ellipse cx="96" cy="80" rx="8" ry="22" fill="#BFDBFE" />
+      {[60, 80, 100].map((y) => (
+        <line
+          key={y}
+          x1="20"
+          y1={y}
+          x2="96"
+          y2={80}
+          stroke={YEL}
+          strokeWidth="2"
+        />
+      ))}
+      <line
+        x1="206"
+        y1="80"
+        x2="300"
+        y2="80"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <text x="214" y="36" fontSize="10" fontWeight="900" fill={RED}>
+        網膜
+      </text>
+      <text x="300" y="104" textAnchor="middle" fontSize="10" {...T}>
+        信号 → 見える
+      </text>
+    </svg>
+  );
+}
+
+function GranitElectrode() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細かい電極で、網膜の細胞から出る電気の信号を調べる</title>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect
+          key={i}
+          x={60 + i * 22}
+          y="70"
+          width="14"
+          height="50"
+          rx="7"
+          fill="#FECACA"
+        />
+      ))}
+      <line x1="200" y1="20" x2="112" y2="70" stroke={INK} strokeWidth="2" />
+      <rect
+        x="220"
+        y="30"
+        width="110"
+        height="56"
+        rx="6"
+        fill="none"
+        stroke={GRAY}
+      />
+      <polyline
+        points="226,64 246,64 252,44 258,74 264,64 324,64"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text x="110" y="140" textAnchor="middle" fontSize="10" {...T}>
+        網膜の細胞
+      </text>
+      <text x="275" y="104" textAnchor="middle" fontSize="10" {...T}>
+        電気の信号
+      </text>
+    </svg>
+  );
+}
+
+function GranitCones() {
+  const cones = [
+    ["#3B82F6", "短い波長"],
+    ["#22C55E", "中くらい"],
+    ["#EF4444", "長い波長"],
+  ] as const;
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>色を感じる細胞（錐体）は、3つのちがう波長の光に反応する</title>
+      {cones.map(([c, t], i) => (
+        <g key={t}>
+          <polygon
+            points={`${70 + i * 100},40 ${90 + i * 100},110 ${50 + i * 100},110`}
+            fill={c}
+          />
+          <text
+            x={70 + i * 100}
+            y="134"
+            textAnchor="middle"
+            fontSize="10"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text
+        x="170"
+        y="24"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        3種類の錐体
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -32510,6 +32640,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "eigen-fast": EigenFast,
   "eigen-sound": EigenSound,
   "eigen-scale": EigenScale,
+  "granit-eye": GranitEye,
+  "granit-electrode": GranitElectrode,
+  "granit-cones": GranitCones,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

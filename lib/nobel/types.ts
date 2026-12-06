@@ -648,7 +648,10 @@ export type NobelFigKey =
   | "bethe-cycle"
   | "eigen-fast"
   | "eigen-sound"
-  | "eigen-scale";
+  | "eigen-scale"
+  | "granit-eye"
+  | "granit-electrode"
+  | "granit-cones";
 
 export interface NobelLaureate {
   id: string;
