@@ -98,6 +98,7 @@ export const DELBRUCK: NobelLaureate = {
       label: "シュレーディンガー（『生命とは何か』）",
       href: "/learn/nobel/schrodinger",
     },
+    { label: "ハーシー（同じ年に受賞）", href: "/learn/nobel/hershey" },
   ],
   sources: [
     {

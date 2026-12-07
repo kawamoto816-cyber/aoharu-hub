@@ -33408,6 +33408,74 @@ function DelbruckMutation() {
   );
 }
 
+function HersheyDna() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ファージから細菌へ、DNA がわたる</title>
+      <polygon
+        points="90,20 108,30 108,50 90,60 72,50 72,30"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <line x1="90" y1="60" x2="90" y2="92" stroke={INK} strokeWidth="3" />
+      <text
+        x="90"
+        y="14"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ファージ
+      </text>
+      <rect
+        x="30"
+        y="94"
+        width="300"
+        height="52"
+        rx="26"
+        fill="#BBF7D0"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <path
+        d="M 90 96 q 20 30 50 20 q 30 -10 60 10"
+        fill="none"
+        stroke={RED}
+        strokeWidth="3"
+      />
+      <text x="230" y="112" fontSize="11" fontWeight="900" fill={RED} {...T}>
+        DNA が中へ
+      </text>
+      <text x="290" y="138" textAnchor="middle" fontSize="10" {...T}>
+        細菌
+      </text>
+      <text
+        x="250"
+        y="50"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        遺伝の情報をになうのは
+      </text>
+      <text
+        x="250"
+        y="68"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="900"
+        fill={BLUE}
+        {...T}
+      >
+        DNA（1952年）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -34055,6 +34123,7 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "delbruck-phage": DelbruckPhage,
   "delbruck-stats": DelbruckStats,
   "delbruck-mutation": DelbruckMutation,
+  "hershey-dna": HersheyDna,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

@@ -680,7 +680,8 @@ export type NobelFigKey =
   | "hassel-diffraction"
   | "delbruck-phage"
   | "delbruck-stats"
-  | "delbruck-mutation";
+  | "delbruck-mutation"
+  | "hershey-dna";
 
 export interface NobelLaureate {
   id: string;
