@@ -61,6 +61,10 @@ export const KONOETEI: KyotoSpot = {
       id: "kaninnomiya",
       text: "閑院宮邸跡も、京都御苑の中のやしきのあとです。宮家と摂家のちがいを調べてみましょう。",
     },
+    {
+      id: "sarugatsuji",
+      text: "猿ヶ辻も京都御苑の中にあります。御所の北東の角の、木の猿を見に行ってみましょう。",
+    },
   ],
   missions: [
     {
