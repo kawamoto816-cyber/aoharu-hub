@@ -1852,4 +1852,59 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "血管の一部を取りかえたり、臓器を移植したりする研究へ":
         "Towards research on replacing parts of vessels and transplanting organs",
     },
+    "grignard-carbon": {
+      "かんたんな有機化合物から複雑なものをつくるには、炭素と炭素をつなぐ方法が必要":
+        "To make complex organic compounds from simple ones, a way of joining carbon to carbon is needed",
+      かんたん: "Simple",
+      複雑: "Complex",
+      "炭素と炭素を、どうつなぐ？": "How to join carbon to carbon?",
+    },
+    "grignard-reagent": {
+      "エーテルの中で、マグネシウムとハロゲンをふくむ有機化合物を反応させる":
+        "In ether, magnesium is made to react with an organic compound containing a halogen",
+      エーテルの中: "In ether",
+      "X は塩素・臭素・": "X is chlorine, bromine",
+      ヨウ素: "or iodine",
+      エーテルにとけるマグネシウムの有機化合物ができる:
+        "An organic magnesium compound that dissolves in ether is formed",
+    },
+    "grignard-join": {
+      "グリニャール試薬で炭素と炭素をつなげる。スピーチがあげた4つのよいところ":
+        "Carbon is joined to carbon with the Grignard reagent. The four good points named in the speech",
+      "炭素と炭素がつながる（1900年に発表）":
+        "Carbon joins to carbon (presented in 1900)",
+      手順がかんたん: "Simple procedure",
+      材料が安い: "Cheap materials",
+      たくさんとれる: "High yields",
+      使い道が広い: "Wide uses",
+    },
+    "onnes-cold": {
+      "絶対零度の近くまで冷やすと、物質はどうなるのか":
+        "What happens to matter when it is cooled to near absolute zero?",
+      ふつうの温度: "Ordinary temperature",
+      絶対零度の近く: "Near absolute zero",
+      "物質はどうなる？": "What happens to matter?",
+      "まず、とても低い温度をつくる必要があった":
+        "First, very low temperatures had to be produced",
+    },
+    "onnes-helium": {
+      "1908年、ヘリウムを初めて液体にした。のちに約0.9Kまで冷やした":
+        "In 1908 helium was turned into a liquid for the first time. Later it was cooled to about 0.9 K",
+      ヘリウム: "Helium",
+      "（気体）": "(gas)",
+      "1908年": "1908",
+      液体: "Liquid",
+      "のちに約0.9K（絶対零度のすぐ近く）まで冷やした":
+        "Later cooled to about 0.9 K (very near absolute zero)",
+    },
+    "onnes-super": {
+      "1911年、水銀の電気抵抗が、絶対零度の数度上で完全になくなった（超伝導）":
+        "In 1911 the electrical resistance of mercury disappeared completely a few degrees above absolute zero (superconductivity)",
+      電気: "Electrical",
+      抵抗: "resistance",
+      "温度（右ほど高い）": "Temperature (higher to the right)",
+      ここで0に: "Falls to 0 here",
+      "水銀（1911年）→「超伝導」とよばれる":
+        "Mercury (1911) → called “superconductivity”",
+    },
   };

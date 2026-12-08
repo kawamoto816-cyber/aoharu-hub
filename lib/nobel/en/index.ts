@@ -8,6 +8,8 @@ import { COOPER_EN } from "./cooper";
 import { BARDEEN_EN } from "./bardeen";
 import { SCHRIEFFER_EN } from "./schrieffer";
 import { TOMONAGA_EN } from "./tomonaga";
+import { GRIGNARD_EN } from "./grignard";
+import { ONNES_EN } from "./onnes";
 import { WIEN_EN } from "./wien";
 import { CARREL_EN } from "./carrel";
 import { OSTWALD_EN } from "./ostwald";
@@ -81,6 +83,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   fukui: FUKUI_EN,
   esaki: ESAKI_EN,
   tomonaga: TOMONAGA_EN,
+  grignard: GRIGNARD_EN,
+  onnes: ONNES_EN,
   wien: WIEN_EN,
   carrel: CARREL_EN,
   ostwald: OSTWALD_EN,
@@ -155,6 +159,7 @@ export function enLabel(s: string): string {
     .replace(/パブリックドメイン/g, "Public domain")
     .replace(/修復：/g, "restoration: ")
     .replace(/（ベルリン）/g, " (Berlin)")
+    .replace(/（ストックホルム）/g, " (Stockholm)")
     .replace(
       /クラーク大学が1899年に公表/g,
       "published by Clark University in 1899",
