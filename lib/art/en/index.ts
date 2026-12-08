@@ -1,13 +1,19 @@
 import type { ArtGroup, ValueKey, ViewKata } from "../types";
 import { ASHURA_EN } from "./ashura";
+import { CHOJUGIGA_EN } from "./chojugiga";
 import { FUJIN_EN } from "./fujin";
+import { KAKITSUBATA_EN } from "./kakitsubata";
 import type { ArtEn } from "./types";
+import { YOHEN_EN } from "./yohen";
 
 // アート鑑賞の技法の英語版。英語の文がある作品だけ、/en/learn/art/works/<id> ができる。
 
 export const ART_EN: Record<string, ArtEn> = {
   ashura: ASHURA_EN,
+  chojugiga: CHOJUGIGA_EN,
   fujin: FUJIN_EN,
+  kakitsubata: KAKITSUBATA_EN,
+  yohen: YOHEN_EN,
 };
 
 export const ART_EN_HOME = "/en/learn/art";
