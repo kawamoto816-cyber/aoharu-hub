@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { CAMPAIGN, CAMPAIGN_BODY, CAMPAIGN_FORM_BODY, FORM_BATCH, FORM_OPEN_AGAIN, OPEN_FIRST, AUTO_MAX, AUTO_START, AUTO_STEP, campaignFormStatus, campaignStatus, getCampaignAuto } from "@/lib/sales/campaign";
+import { GAKUDO, GAKUDO_BODY, GAKUDO_DAILY, gakudoStatus, getGakudoAuto } from "@/lib/sales/campaign-gakudo";
 import { getSalesControls } from "@/lib/sales/outreach";
-import { enqueueCampaignFormsAction, runCampaignAction, sendCampaignTestAction, setCampaignAutoAction, skipCampaignAction } from "./actions";
+import { enqueueCampaignFormsAction, runCampaignAction, sendCampaignTestAction, setCampaignAutoAction, skipCampaignAction, runGakudoAction, sendGakudoTestAction, setGakudoAutoAction } from "./actions";
 
 // /admin/sales/campaign: 塾向けのご案内を、過去に営業メールを送った学習塾へ、1通ずつ送る（@bluespring.co.jp でログインした人だけ）。
 // 送るのはボタンを押したときだけ。1回に送る数は、ふだんの営業送信と同じ上限 (sales_controls.max_per_run)。
@@ -26,6 +27,8 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
   const [st, controls] = await Promise.all([campaignStatus().catch((e) => (e instanceof Error ? e.message : String(e))), getSalesControls()]);
   const auto = await getCampaignAuto();
   const fs = await campaignFormStatus().catch((e) => (e instanceof Error ? e.message : String(e)));
+  const gs = await gakudoStatus().catch((e) => (e instanceof Error ? e.message : String(e)));
+  const gauto = await getGakudoAuto();
   const btn = "min-h-[44px] rounded-lg px-4 text-sm font-bold";
 
   return (
@@ -259,6 +262,57 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
           {CAMPAIGN.slides}
         </a>
       </p>
+      <h2 className="mt-12 border-t border-slate-200 pt-8 text-lg font-bold">{GAKUDO.name}</h2>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        民間の学童・放課後の教室へ、メールで1通ずつ送ります（フォームには送りません）。文面は12月9日に確認していただいたものです。公立らしい学童、送信停止・不達・返信のあった宛先、ほかの営業メールをもう送った宛先には送りません。1日 {GAKUDO_DAILY} 通までで、塾むけと合わせて全体の天井（{AUTO_MAX} 通）もこえません。
+      </p>
+      {typeof gs === "string" ? (
+        <p className="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-800">宛先を読めませんでした：{gs}</p>
+      ) : (
+        <>
+          <p className="mt-3 text-sm">
+            メールのある見込み先 <b>{gs.base}</b> 件 ／ 送った <b>{gs.sent}</b> 件 ／ これから送れる <b>{gs.eligible.length}</b> 件
+          </p>
+          <p className="mt-1 text-xs text-slate-500">
+            外した宛先：公立らしい {gs.excluded.publicLike}・送信停止 {gs.excluded.suppressed}・不達や苦情 {gs.excluded.bounced}・返信あり {gs.excluded.replied}・ほかの営業メールを送信ずみ {gs.excluded.contactedOther}・使えないアドレス {gs.excluded.unusable}
+          </p>
+          {gs.base === 0 ? (
+            <p className="mt-2 rounded-lg bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+              学童の見込み先は、まだ拾っていません。拾いはじめるには、docs/sales-leads-gakudo.sql を実行し、環境変数 SALES_HARVEST_GAKUDO=1 を入れます。
+            </p>
+          ) : null}
+        </>
+      )}
+      <section className={`mt-4 rounded-xl border p-4 ${gauto.on ? "border-emerald-300 bg-emerald-50" : "border-slate-200 bg-white"}`}>
+        <h3 className="text-sm font-bold">学童むけの自動送信：{gauto.on ? "オン" : "オフ"}</h3>
+        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+          オンにすると、平日の送信ジョブが、塾むけのきょうの分が終わったあとに送ります（日本時間9〜17時台だけ）。直近7日に苦情が1件でもあるか、届かなかった割合が2%をこえると、その日は送りません。
+        </p>
+        {gauto.note ? <p className="mt-2 text-xs font-bold text-slate-800">さいごの回：{gauto.note}</p> : null}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <form action={setGakudoAutoAction}>
+            <input type="hidden" name="on" value={gauto.on ? "0" : "1"} />
+            <button type="submit" className={`${btn} ${gauto.on ? "border border-slate-300 bg-white text-slate-800" : "bg-emerald-600 text-white"}`}>
+              {gauto.on ? "自動送信をオフにする" : "自動送信をオンにする"}
+            </button>
+          </form>
+          <form action={sendGakudoTestAction}>
+            <button type="submit" className={`${btn} border border-slate-300 bg-white text-slate-800`}>
+              自分あてに確認用を1通送る
+            </button>
+          </form>
+          <form action={runGakudoAction}>
+            <button type="submit" className={`${btn} bg-indigo-600 text-white`}>
+              10通まで送る
+            </button>
+          </form>
+        </div>
+      </section>
+      <p className="mt-4 text-sm">
+        <b>件名：</b>
+        {GAKUDO.subject}
+      </p>
+      <pre className="mt-2 whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-4 text-[13px] leading-relaxed">{GAKUDO_BODY}</pre>
     </main>
   );
 }

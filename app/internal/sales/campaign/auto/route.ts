@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminToken } from "@/lib/metrics/admin-auth";
 import { runCampaignAuto } from "@/lib/sales/campaign";
+import { runGakudoAuto } from "@/lib/sales/campaign-gakudo";
 
 // 塾向けご案内の自動送信を1回ぶん進める（lib/sales/campaign.ts の runCampaignAuto）。
 //   GET /internal/sales/campaign/auto   Authorization: Bearer CRON_SECRET（GitHub Actions）または管理トークン
@@ -19,7 +20,18 @@ export async function GET(req: Request) {
   try {
     const r = await runCampaignAuto();
     console.log(`[sales] campaign auto: on=${r.on} sent=${r.sent} failed=${r.failed} today=${r.sentToday}/${r.cap} left=${r.left}`);
-    return NextResponse.json({ ok: true, ...r }, { headers: { "Cache-Control": "no-store" } });
+    // 学童むけのご案内（別のスイッチ。はじめはオフ）。塾むけのきょうの分が終わってから、のこりの枠で送る。
+    let gakudo: unknown = null;
+    if (!r.more) {
+      try {
+        const g = await runGakudoAuto();
+        console.log(`[sales] gakudo auto: on=${g.on} sent=${g.sent} failed=${g.failed} today=${g.sentToday} left=${g.left}`);
+        gakudo = g;
+      } catch (e) {
+        gakudo = { error: e instanceof Error ? e.message : String(e) };
+      }
+    }
+    return NextResponse.json({ ok: true, ...r, gakudo }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 502, headers: { "Cache-Control": "no-store" } });
   }

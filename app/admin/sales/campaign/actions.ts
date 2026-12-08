@@ -2,6 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
+import { GAKUDO_DAILY, runGakudo, sendGakudoTest, setGakudoAutoOn, getGakudoAuto, gakudoRoom } from "@/lib/sales/campaign-gakudo";
+import { jstNow } from "@/lib/social/queue";
 import { enqueueCampaignForms, runCampaign, sendCampaignTest, setCampaignAutoOn, setCampaignSkip } from "@/lib/sales/campaign";
 
 // /admin/sales/campaign のボタン。社内アカウント (@bluespring.co.jp) だけが実行できる。
@@ -74,6 +76,57 @@ export async function setCampaignAutoAction(formData: FormData): Promise<void> {
     await setCampaignAutoOn(on);
     console.log(`[sales] campaign auto switched ${on ? "on" : "off"} by ${admin.email}`);
     msg = on ? "自動送信をオンにしました。次の平日の朝から、上限の範囲で自動で送ります" : "自動送信をオフにしました";
+  } catch (e) {
+    msg = `変えられませんでした：${e instanceof Error ? e.message : String(e)}`;
+  }
+  redirect(`/admin/sales/campaign?msg=${encodeURIComponent(msg)}`);
+}
+
+// ---- 学童むけご案内（lib/sales/campaign-gakudo.ts）----
+
+export async function sendGakudoTestAction(): Promise<void> {
+  const admin = await isAdminUser();
+  if (!admin.ok || !admin.email) throw new Error("権限がありません");
+  let msg: string;
+  try {
+    await sendGakudoTest(admin.email);
+    msg = `学童むけの確認用の1通を ${admin.email} に送りました`;
+  } catch (e) {
+    msg = `確認用のメールを送れませんでした：${e instanceof Error ? e.message : String(e)}`;
+  }
+  redirect(`/admin/sales/campaign?msg=${encodeURIComponent(msg)}`);
+}
+
+/** ボタンで送る（1回に10通まで。きょうの上限の中で）。 */
+export async function runGakudoAction(): Promise<void> {
+  const admin = await isAdminUser();
+  if (!admin.ok) throw new Error("権限がありません");
+  let msg: string;
+  try {
+    const { date } = jstNow();
+    const st = await getGakudoAuto();
+    const room = await gakudoRoom(date, st.date === date ? st.sentToday : 0);
+    if (room <= 0) msg = `きょうの上限（学童むけ${GAKUDO_DAILY}通、または全体の天井）まで送っています`;
+    else {
+      const r = await runGakudo(Math.min(10, room));
+      console.log(`[sales] gakudo run by ${admin.email}: sent=${r.sent} failed=${r.failed} left=${r.left}`);
+      msg = r.note ?? `学童むけ ${r.sent}通を送りました（失敗 ${r.failed}通・残り ${r.left}件）`;
+    }
+  } catch (e) {
+    msg = `送れませんでした：${e instanceof Error ? e.message : String(e)}`;
+  }
+  redirect(`/admin/sales/campaign?msg=${encodeURIComponent(msg)}`);
+}
+
+export async function setGakudoAutoAction(formData: FormData): Promise<void> {
+  const admin = await isAdminUser();
+  if (!admin.ok) throw new Error("権限がありません");
+  const on = formData.get("on") === "1";
+  let msg: string;
+  try {
+    await setGakudoAutoOn(on);
+    console.log(`[sales] gakudo auto switched ${on ? "on" : "off"} by ${admin.email}`);
+    msg = on ? "学童むけの自動送信をオンにしました" : "学童むけの自動送信をオフにしました";
   } catch (e) {
     msg = `変えられませんでした：${e instanceof Error ? e.message : String(e)}`;
   }
