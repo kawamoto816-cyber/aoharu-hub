@@ -1,12 +1,18 @@
 import type { KyotoKata, KyotoSpot, KyotoValueKey } from "../types";
+import { FUSHIMIINARI_EN } from "./fushimiinari";
 import { KINKAKUJI_EN } from "./kinkakuji";
+import { KIYOMIZUDERA_EN } from "./kiyomizudera";
+import { NIJOJO_EN } from "./nijojo";
 import { RYOANJI_EN } from "./ryoanji";
 import type { KyotoEn } from "./types";
 
 // 京都観光の技法の英語版。英語の文がある寺社だけ、/en/learn/kyoto/spots/<id> ができる。
 
 export const KYOTO_EN: Record<string, KyotoEn> = {
+  fushimiinari: FUSHIMIINARI_EN,
   kinkakuji: KINKAKUJI_EN,
+  kiyomizudera: KIYOMIZUDERA_EN,
+  nijojo: NIJOJO_EN,
   ryoanji: RYOANJI_EN,
 };
 

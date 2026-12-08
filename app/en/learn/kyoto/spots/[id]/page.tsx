@@ -114,7 +114,9 @@ function Photo({
 function sourceLabel(url: string) {
   try {
     const u = new URL(url);
-    return `${u.hostname}${decodeURIComponent(u.pathname)}`;
+    // 日本語の入ったアドレスは、読める形にもどさずにサイト名だけ出す
+    const path = decodeURIComponent(u.pathname);
+    return hasJa(path) ? u.hostname : `${u.hostname}${path}`;
   } catch {
     return url;
   }
