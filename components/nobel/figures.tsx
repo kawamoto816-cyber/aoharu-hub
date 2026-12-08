@@ -33476,6 +33476,220 @@ function HersheyDna() {
   );
 }
 
+function AlfvenAurora() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        太陽から飛んでくる電気をおびた粒が、地球の磁場にぶつかってオーロラができる
+      </title>
+      <circle cx="40" cy="80" r="30" fill={YEL} />
+      <text
+        x="40"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        太陽
+      </text>
+      {[60, 75, 90, 105].map((y) => (
+        <g key={y}>
+          <circle cx="110" cy={y} r="3" fill={RED} />
+          <circle cx="140" cy={y + 4} r="3" fill={RED} />
+          <circle cx="170" cy={y} r="3" fill={RED} />
+        </g>
+      ))}
+      <text x="140" y="135" textAnchor="middle" fontSize="10" {...T}>
+        電気をおびた粒
+      </text>
+      <ellipse
+        cx="290"
+        cy="80"
+        rx="60"
+        ry="55"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <circle
+        cx="290"
+        cy="80"
+        r="26"
+        fill="#93C5FD"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="290"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        地球
+      </text>
+      <path
+        d="M 272 52 q 18 -14 36 0"
+        fill="none"
+        stroke="#22C55E"
+        strokeWidth="4"
+      />
+      <text
+        x="290"
+        y="20"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        オーロラ
+      </text>
+      <text
+        x="290"
+        y="152"
+        textAnchor="middle"
+        fontSize="10"
+        fill={BLUE}
+        {...T}
+      >
+        地球の磁場
+      </text>
+    </svg>
+  );
+}
+
+function AlfvenPlasma() {
+  const pts = [
+    [60, 50],
+    [110, 40],
+    [160, 70],
+    [210, 45],
+    [260, 75],
+    [300, 50],
+    [80, 100],
+    [140, 115],
+    [200, 100],
+    [250, 120],
+    [310, 105],
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>プラズマは、電子とイオンでできた気体</title>
+      <rect
+        x="30"
+        y="20"
+        width="300"
+        height="115"
+        rx="14"
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      {pts.map(([x, y], i) =>
+        i % 2 === 0 ? (
+          <g key={i}>
+            <circle
+              cx={x}
+              cy={y}
+              r="10"
+              fill="#FCA5A5"
+              stroke={INK}
+              strokeWidth="1"
+            />
+            <text
+              x={x}
+              y={y + 4}
+              textAnchor="middle"
+              fontSize="11"
+              fontWeight="900"
+              {...T}
+            >
+              ＋
+            </text>
+          </g>
+        ) : (
+          <g key={i}>
+            <circle
+              cx={x}
+              cy={y}
+              r="5"
+              fill="#93C5FD"
+              stroke={INK}
+              strokeWidth="1"
+            />
+            <text x={x} y={y - 8} textAnchor="middle" fontSize="9" {...T}>
+              −
+            </text>
+          </g>
+        ),
+      )}
+      <text x="180" y="153" textAnchor="middle" fontSize="10" {...T}>
+        ＋はイオン、−は電子（高い温度でできる）
+      </text>
+    </svg>
+  );
+}
+
+function AlfvenMhd() {
+  const nodes = [
+    { x: 180, y: 30, t: "プラズマの動き" },
+    { x: 70, y: 125, t: "電流と電場" },
+    { x: 290, y: 125, t: "磁場" },
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        電磁流体力学は、プラズマの動き・電流と電場・磁場の関係をあつかう
+      </title>
+      <polygon
+        points="180,48 88,112 272,112"
+        fill="none"
+        stroke={GRAY}
+        strokeWidth="2"
+      />
+      {nodes.map((n) => (
+        <g key={n.t}>
+          <rect
+            x={n.x - 55}
+            y={n.y - 16}
+            width="110"
+            height="30"
+            rx="8"
+            fill="#DDD6FE"
+            stroke={INK}
+            strokeWidth="2"
+          />
+          <text
+            x={n.x}
+            y={n.y + 4}
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            {n.t}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="95"
+        textAnchor="middle"
+        fontSize="10"
+        fill={RED}
+        fontWeight="900"
+        {...T}
+      >
+        電磁流体力学
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -34124,6 +34338,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "delbruck-stats": DelbruckStats,
   "delbruck-mutation": DelbruckMutation,
   "hershey-dna": HersheyDna,
+  "alfven-aurora": AlfvenAurora,
+  "alfven-plasma": AlfvenPlasma,
+  "alfven-mhd": AlfvenMhd,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
