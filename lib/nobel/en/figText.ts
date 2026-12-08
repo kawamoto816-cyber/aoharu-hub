@@ -1501,4 +1501,64 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "炭素・ケイ素とはふつうの温度で、水素とは約－230度でも反応する":
         "Reacts with carbon and silicon at ordinary temperature, and with hydrogen even at about −230 °C",
     },
+    "buchner-before": {
+      "それまでの考え：糖からアルコールをつくるには、生きた酵母が必要":
+        "The view until then: living yeast is needed to make alcohol from sugar.",
+      糖: "Sugar",
+      生きた: "Living",
+      酵母: "yeast",
+      アルコール: "Alcohol",
+      "発酵は「生きていることのあらわれ」と考えられていた":
+        "Fermentation was thought to be “an expression of life”",
+    },
+    "buchner-juice": {
+      "酵母の細胞をすりつぶして、生きた酵母のいない汁をしぼり出す":
+        "Yeast cells are ground up and a juice with no living yeast is pressed out.",
+      酵母の細胞: "Yeast cells",
+      "すりつぶす・しぼる": "Grind and press",
+      汁: "Juice",
+      生きた酵母はいない: "No living yeast",
+      "1893年に最初の実験 → 中断 → 1896年に再開":
+        "First experiment 1893 → broken off → resumed 1896",
+    },
+    "buchner-enzyme": {
+      "1897年：汁だけでもアルコールができた。発酵を起こすのは酵素":
+        "1897: alcohol formed with the juice alone. What causes fermentation is an enzyme.",
+      糖: "Sugar",
+      酵母の汁: "Yeast juice",
+      "（酵素）": "(enzyme)",
+      アルコール: "Alcohol",
+      "生きた細胞がなくても、発酵は起こる":
+        "Fermentation happens even without living cells",
+      "起こしているのは、細胞がつくる物質（酵素）":
+        "It is caused by a substance the cell makes (an enzyme)",
+    },
+    "laveran-blood": {
+      "マラリアの患者の血液には黒い色素のつぶが見られたが、原因はわかっていなかった":
+        "Grains of black pigment were seen in the blood of malaria patients, but the cause was not known.",
+      黒い色素のつぶ: "Grains of black pigment",
+      "原因は何？": "What is the cause?",
+    },
+    "laveran-protozoa": {
+      "染めずに新鮮な血液を顕微鏡で見て、細菌ではなく原虫を見つけた":
+        "Looking at fresh, unstained blood under the microscope, he found not a bacterium but a protozoan.",
+      顕微鏡: "Microscope",
+      とったばかりの血液: "Freshly drawn blood",
+      細菌: "Bacterium",
+      原虫: "Protozoan",
+      赤血球をおそう: "Attacks red blood cells",
+      単細胞の生き物だった: "It was a single-celled living thing",
+    },
+    "laveran-mosquito": {
+      "ラヴランは蚊が原虫を運ぶと考え、のちにロスが確かめた":
+        "Laveran supposed that mosquitoes carry the protozoan, and Ross later confirmed it.",
+      "1882年": "1882",
+      イタリアでも発見: "Found in Italy too",
+      考え: "Idea",
+      "蚊の体で育つ？": "Develops in the mosquito?",
+      "1898年": "1898",
+      ロスが確かめる: "Ross confirms it",
+      "1884年の本：患者480人をもとに書いた":
+        "The book of 1884: based on 480 patients",
+    },
   };
