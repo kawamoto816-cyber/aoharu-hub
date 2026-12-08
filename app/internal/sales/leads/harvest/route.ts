@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminToken } from "@/lib/metrics/admin-auth";
-import { harvestNext } from "@/lib/sales/leads";
+import { harvestNext, reinspectNoContact } from "@/lib/sales/leads";
 import { isPlacesConfigured } from "@/lib/sales/places";
 
 // Google Places API で見込み先候補を少しずつ拾い、sales_leads に積む (冪等・続き実行)。
@@ -20,8 +20,10 @@ export async function GET(req: Request) {
     return NextResponse.json({ ok: false, error: "GOOGLE_PLACES_API_KEY が未設定です" }, { status: 503 });
   }
   try {
-    const result = await harvestNext({});
-    return NextResponse.json({ ok: true, ...result }, { headers: { "Cache-Control": "no-store" } });
+    // 新しく拾うのに60秒、そのあと「連絡先なし」で除外になった先のサイトを見直すのに35秒（2026-12-08）。
+    const result = await harvestNext({ budgetMs: 60_000 });
+    const reinspect = await reinspectNoContact({ limit: 15, budgetMs: 35_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
+    return NextResponse.json({ ok: true, ...result, reinspect }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 502 });
   }

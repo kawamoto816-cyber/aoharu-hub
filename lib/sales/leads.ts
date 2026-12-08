@@ -92,19 +92,71 @@ export async function nameSuppressionPatterns(): Promise<string[]> {
   }
 }
 
-/** 公式サイトのトップページだけを軽く見て、連絡先と「営業お断り」表示を拾う (深追いしない) */
-async function inspectWebsite(url: string): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean }> {
+// 連絡先がのっていそうな下のページ（お問い合わせ・会社概要・特定商取引法など）へのリンク
+const SUBPAGE_LINK_PATTERN =
+  /href="([^"#]+)"[^>]*>(?:\s|<[^>]+>)*[^<]{0,20}(お問い合わせ|お問合せ|問い合わせ|会社概要|運営会社|運営者|特定商取引|教室案内|アクセス|contact|about|company)/gi;
+const SUBPAGE_MAX = 2;
+
+/** 「info＠example.jp」「info[at]example.jp」「info&#64;example.jp」のような、ぼかした書き方をふつうの形にもどす */
+function unmaskEmails(html: string): string {
+  return html
+    .replace(/&#0*64;|&#x0*40;|&commat;/gi, "@")
+    .replace(/＠/g, "@")
+    .replace(/\s*[\[(（]\s*(?:at|アット)\s*[\])）]\s*/gi, "@")
+    .replace(/\s*[\[(（]\s*(?:dot|ドット)\s*[\])）]\s*/gi, ".");
+}
+
+function pickEmail(html: string): string | null {
+  const h = unmaskEmails(html);
+  const mailtos = [...h.matchAll(/mailto:([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)].map((m) => m[1]);
+  const plain = [...h.matchAll(new RegExp(EMAIL_PATTERN.source, "g"))].map((m) => m[0]);
+  // 最初に見つかったものではなく、「送れる」最初のアドレスを採る (記入例や画像名が先に出てくることがあるため)
+  return [...mailtos, ...plain].find((e) => isUsableEmail(e)) ?? null;
+}
+
+async function fetchHtml(url: string, ms: number): Promise<string | null> {
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
+    const timeout = setTimeout(() => controller.abort(), ms);
     const res = await fetch(url, { signal: controller.signal, redirect: "follow" });
     clearTimeout(timeout);
-    if (!res.ok) return { email: null, formUrl: null, optedOut: false };
-    const html = (await res.text()).slice(0, 200_000);
-    // 最初に見つかったものではなく、「送れる」最初のアドレスを採る (記入例や画像名が先に出てくることがあるため)
-    const mailtos = [...html.matchAll(/mailto:([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)].map((m) => m[1]);
-    const plain = [...html.matchAll(new RegExp(EMAIL_PATTERN.source, "g"))].map((m) => m[0]);
-    const emailMatch = [...mailtos, ...plain].find((e) => isUsableEmail(e)) ?? null;
+    if (!res.ok) return null;
+    return (await res.text()).slice(0, 200_000);
+  } catch {
+    return null;
+  }
+}
+
+/** robots.txt の「User-agent: *」の Disallow を読む（読めなければ、止められていないものとして扱う） */
+async function robotsDisallow(origin: string): Promise<string[]> {
+  const txt = await fetchHtml(`${origin}/robots.txt`, 3000);
+  if (!txt || /<html/i.test(txt)) return [];
+  const out: string[] = [];
+  let mine = false;
+  for (const raw of txt.split(/\r?\n/)) {
+    const line = raw.replace(/#.*$/, "").trim();
+    const ua = line.match(/^user-agent:\s*(.+)$/i);
+    if (ua) {
+      mine = ua[1].trim() === "*";
+      continue;
+    }
+    const dis = line.match(/^disallow:\s*(\S+)$/i);
+    if (mine && dis) out.push(dis[1]);
+  }
+  return out;
+}
+
+/**
+ * 公式サイトから、連絡先と「営業お断り」表示を拾う。
+ * トップページにメールアドレスがないときは、同じサイトの「お問い合わせ・会社概要・特定商取引法」などのページを
+ * 2ページまで見る（2026-12-08：連絡先なしで除外になる見込み先が多いため）。robots.txt で止められているページは見ない。
+ * 「営業お断り」は、見たどのページにあっても optedOut にする。
+ */
+async function inspectWebsite(url: string): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean }> {
+  try {
+    const html = await fetchHtml(url, 6000);
+    if (!html) return { email: null, formUrl: null, optedOut: false };
+    let email = pickEmail(html);
     let formUrl: string | null = null;
     for (const m of html.matchAll(new RegExp(CONTACT_LINK_PATTERN.source, "gi"))) {
       try {
@@ -117,11 +169,90 @@ async function inspectWebsite(url: string): Promise<{ email: string | null; form
         // 壊れたリンクは飛ばす
       }
     }
-    const optedOut = OPT_OUT_PATTERNS.test(html.replace(/<[^>]+>/g, ""));
-    return { email: emailMatch, formUrl, optedOut };
+    let optedOut = OPT_OUT_PATTERNS.test(html.replace(/<[^>]+>/g, ""));
+
+    if (!email && !optedOut) {
+      const origin = new URL(url).origin;
+      const subpages: string[] = [];
+      for (const m of html.matchAll(SUBPAGE_LINK_PATTERN)) {
+        try {
+          const u = new URL(m[1], url);
+          if (u.origin !== origin || !/^https?:$/.test(u.protocol)) continue;
+          if (/\.(pdf|jpe?g|png|gif|zip|docx?|xlsx?)$/i.test(u.pathname)) continue;
+          u.hash = "";
+          const s = u.toString();
+          if (s !== url && !subpages.includes(s)) subpages.push(s);
+        } catch {
+          // 壊れたリンクは飛ばす
+        }
+        if (subpages.length >= SUBPAGE_MAX) break;
+      }
+      if (subpages.length) {
+        const disallow = await robotsDisallow(origin);
+        for (const sp of subpages) {
+          const path = new URL(sp).pathname;
+          if (disallow.some((d) => d !== "" && path.startsWith(d))) continue;
+          const sub = await fetchHtml(sp, 5000);
+          if (!sub) continue;
+          if (OPT_OUT_PATTERNS.test(sub.replace(/<[^>]+>/g, ""))) {
+            optedOut = true;
+            break;
+          }
+          email = pickEmail(sub);
+          if (email) break;
+        }
+      }
+    }
+    return { email, formUrl, optedOut };
   } catch {
     return { email: null, formUrl: null, optedOut: false };
   }
+}
+
+/**
+ * 「連絡先なし」で除外になっている見込み先のサイトを、もう一度見に行く（下のページも見る）。
+ * 連絡先が見つかったら「新規（未着手）」にもどす。営業お断りの表示があれば、その理由で除外のままにする。
+ * 見たものは updated_at を今にするので、古い順に少しずつ一巡する。送信はしない（提案・承認の流れは今までどおり）。
+ */
+export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number }> {
+  const limit = opts.limit ?? 15;
+  const budgetMs = opts.budgetMs ?? 35_000;
+  const started = Date.now();
+  const supabase = getSupabaseAdmin();
+  const { data, error } = await supabase
+    .from("sales_leads")
+    .select("id,name,website")
+    .eq("status", "excluded")
+    .eq("exclude_reason", "no_contact")
+    .not("website", "is", null)
+    .order("updated_at", { ascending: true, nullsFirst: true })
+    .limit(limit);
+  if (error) throw new Error(`sales_leads select (reinspect): ${error.message}`);
+  const ngPatterns = await nameSuppressionPatterns();
+  let checked = 0;
+  let revived = 0;
+  let optedOutCount = 0;
+  for (const row of (data ?? []) as { id: number; name: string; website: string }[]) {
+    if (Date.now() - started > budgetMs) break;
+    const inspected = await inspectWebsite(row.website);
+    const email = isUsableEmail(inspected.email) ? inspected.email : null;
+    const formUrl = isUsableFormUrl(inspected.formUrl) ? inspected.formUrl : null;
+    const now = new Date().toISOString();
+    checked += 1;
+    if (inspected.optedOut) {
+      optedOutCount += 1;
+      await supabase.from("sales_leads").update({ opted_out_notice: true, exclude_reason: "opt_out_notice", updated_at: now }).eq("id", row.id);
+    } else if ((email || formUrl) && !nameMatchesSuppression(row.name, ngPatterns)) {
+      revived += 1;
+      await supabase
+        .from("sales_leads")
+        .update({ contact_email: email, contact_form_url: formUrl, status: "new", exclude_reason: null, updated_at: now })
+        .eq("id", row.id);
+    } else {
+      await supabase.from("sales_leads").update({ updated_at: now }).eq("id", row.id);
+    }
+  }
+  return { checked, revived, optedOut: optedOutCount };
 }
 
 export interface HarvestResult {
