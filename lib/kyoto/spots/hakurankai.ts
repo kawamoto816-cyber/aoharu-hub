@@ -57,6 +57,10 @@ export const HAKURANKAI: KyotoSpot = {
   ],
   compare: [
     {
+      id: "sentogosho",
+      text: "仙洞御所は、第2回から第9回の博覧会の会場になった御所です。",
+    },
+    {
       id: "nishihonganji",
       text: "西本願寺は、1871年に博覧会を開くことが決まった場所です。あわせて読んでみましょう。",
     },

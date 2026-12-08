@@ -56,6 +56,10 @@ export const KYOTOGOSHO: KyotoSpot = {
   ],
   compare: [
     {
+      id: "sentogosho",
+      text: "仙洞御所は、1630年に、位をゆずった天皇の住まいとして建てられた御所です。",
+    },
+    {
       id: "gakushuin",
       text: "学習院発祥の地は、江戸時代の終わりに御所の中に学校ができたことを伝える場所です。",
     },
