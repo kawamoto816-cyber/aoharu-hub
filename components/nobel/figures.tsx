@@ -33690,6 +33690,162 @@ function AlfvenMhd() {
   );
 }
 
+function NeelFerro() {
+  const s = [40, 40, 40, 40, 40, 40, 40, 40];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>強磁性：小さな磁石がみな同じ向き</title>
+      {s.map((v, i) => {
+        const x = 40 + i * 40;
+        const up = v > 0;
+        const len = Math.abs(v);
+        return (
+          <g key={i}>
+            <circle
+              cx={x}
+              cy="80"
+              r="16"
+              fill="#E5E7EB"
+              stroke={INK}
+              strokeWidth="1.5"
+            />
+            <line
+              x1={x}
+              y1={up ? 80 + len / 2 : 80 - len / 2}
+              x2={x}
+              y2={up ? 80 - len / 2 : 80 + len / 2}
+              stroke={up ? RED : BLUE}
+              strokeWidth="3"
+            />
+            <polygon
+              points={
+                up
+                  ? `${x - 5},${80 - len / 2 + 6} ${x + 5},${80 - len / 2 + 6} ${x},${80 - len / 2 - 2}`
+                  : `${x - 5},${80 + len / 2 - 6} ${x + 5},${80 + len / 2 - 6} ${x},${80 + len / 2 + 2}`
+              }
+              fill={up ? RED : BLUE}
+            />
+          </g>
+        );
+      })}
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        強磁性：みな同じ向き
+      </text>
+    </svg>
+  );
+}
+
+function NeelAnti() {
+  const s = [40, -40, 40, -40, 40, -40, 40, -40];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>反強磁性：となりあう小さな磁石が反対の向き</title>
+      {s.map((v, i) => {
+        const x = 40 + i * 40;
+        const up = v > 0;
+        const len = Math.abs(v);
+        return (
+          <g key={i}>
+            <circle
+              cx={x}
+              cy="80"
+              r="16"
+              fill="#E5E7EB"
+              stroke={INK}
+              strokeWidth="1.5"
+            />
+            <line
+              x1={x}
+              y1={up ? 80 + len / 2 : 80 - len / 2}
+              x2={x}
+              y2={up ? 80 - len / 2 : 80 + len / 2}
+              stroke={up ? RED : BLUE}
+              strokeWidth="3"
+            />
+            <polygon
+              points={
+                up
+                  ? `${x - 5},${80 - len / 2 + 6} ${x + 5},${80 - len / 2 + 6} ${x},${80 - len / 2 - 2}`
+                  : `${x - 5},${80 + len / 2 - 6} ${x + 5},${80 + len / 2 - 6} ${x},${80 + len / 2 + 2}`
+              }
+              fill={up ? RED : BLUE}
+            />
+          </g>
+        );
+      })}
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        反強磁性：となりどうしが反対の向き
+      </text>
+    </svg>
+  );
+}
+
+function NeelFerri() {
+  const s = [44, -24, 44, -24, 44, -24, 44, -24];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>フェリ磁性：反対の向きで、大きさがちがう</title>
+      {s.map((v, i) => {
+        const x = 40 + i * 40;
+        const up = v > 0;
+        const len = Math.abs(v);
+        return (
+          <g key={i}>
+            <circle
+              cx={x}
+              cy="80"
+              r="16"
+              fill="#E5E7EB"
+              stroke={INK}
+              strokeWidth="1.5"
+            />
+            <line
+              x1={x}
+              y1={up ? 80 + len / 2 : 80 - len / 2}
+              x2={x}
+              y2={up ? 80 - len / 2 : 80 + len / 2}
+              stroke={up ? RED : BLUE}
+              strokeWidth="3"
+            />
+            <polygon
+              points={
+                up
+                  ? `${x - 5},${80 - len / 2 + 6} ${x + 5},${80 - len / 2 + 6} ${x},${80 - len / 2 - 2}`
+                  : `${x - 5},${80 + len / 2 - 6} ${x + 5},${80 + len / 2 - 6} ${x},${80 + len / 2 + 2}`
+              }
+              fill={up ? RED : BLUE}
+            />
+          </g>
+        );
+      })}
+      <text
+        x="180"
+        y="145"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        フェリ磁性：反対の向きで、大きさがちがう
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -34341,6 +34497,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "alfven-aurora": AlfvenAurora,
   "alfven-plasma": AlfvenPlasma,
   "alfven-mhd": AlfvenMhd,
+  "neel-ferro": NeelFerro,
+  "neel-anti": NeelAnti,
+  "neel-ferri": NeelFerri,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

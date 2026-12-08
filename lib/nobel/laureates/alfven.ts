@@ -92,6 +92,7 @@ export const ALFVEN: NobelLaureate = {
   related: [
     { label: "中学理科（電流と磁界）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・電磁気）", href: "/learn/ko-rika" },
+    { label: "ネール（同じ年に受賞）", href: "/learn/nobel/neel" },
   ],
   sources: [
     {

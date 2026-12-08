@@ -684,7 +684,10 @@ export type NobelFigKey =
   | "hershey-dna"
   | "alfven-aurora"
   | "alfven-plasma"
-  | "alfven-mhd";
+  | "alfven-mhd"
+  | "neel-ferro"
+  | "neel-anti"
+  | "neel-ferri";
 
 export interface NobelLaureate {
   id: string;
