@@ -2,7 +2,7 @@ import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { jstNow } from "@/lib/social/queue";
 import { upsertDriveDoc, SALES_FOLDER_ID } from "./outreach";
 import { placeDetails, textSearch } from "./places";
-import { ACTIVE_PATTERNS, buildProposal, type LeadForProposal, type PatternKey } from "./patterns";
+import { ACTIVE_PATTERNS, CAMPAIGN_ONLY_PATTERNS, buildProposal, type LeadForProposal, type PatternKey, type ProposalPattern } from "./patterns";
 import { isUsableEmail, isUsableFormUrl } from "./contact";
 
 // 法人営業の見込み先を、Google Places API で機械的に大量発見するパイプライン。
@@ -47,12 +47,27 @@ const CATEGORY_QUERIES: CategoryQuery[] = [
   { pattern: "school_support", keyword: "通信制高校 サポート校", activityLabel: null },
   { pattern: "school_support", keyword: "フリースクール", activityLabel: null },
   { pattern: "high_school", keyword: "私立高等学校", activityLabel: null },
+  { pattern: "gakudo", keyword: "民間学童", activityLabel: null },
+  { pattern: "gakudo", keyword: "アフタースクール 小学生", activityLabel: null },
 ];
+
+// 民間の学童を拾うのは、環境変数 SALES_HARVEST_GAKUDO=1 のときだけ。
+// 先に docs/sales-leads-gakudo.sql を実行して、sales_leads.pattern_key に 'gakudo' を入れられるようにしておく（まだだと、行を足すところで失敗して何も入らない）。
+const harvestGakudo = () => process.env.SALES_HARVEST_GAKUDO === "1";
+
+// 公立（自治体が運営）の学童には営業のメールを送らない。名前・住所・メールから公立らしいものは、拾った時点で除外する。
+// 民間の教室を取りこぼすより、公立へ送ってしまうほうをさける（まよったら除外）。
+const PUBLIC_GAKUDO_NAME = /市立|町立|村立|区立|県立|公立|市営|児童館|児童センター|児童クラブ|学童クラブ|学童保育所|学童保育クラブ|育成室|育成クラブ|留守家庭|子どもクラブ|こどもクラブ|小学校|公民館|社会福祉協議会/;
+const PUBLIC_MAIL = /\.lg\.jp$|\.ed\.jp$|(^|[.@])(city|town|vill|pref)\./;
+export function looksPublicGakudo(name: string, email: string | null): boolean {
+  if (PUBLIC_GAKUDO_NAME.test(name.normalize("NFKC"))) return true;
+  return !!email && PUBLIC_MAIL.test(email.trim().toLowerCase());
+}
 
 function allCombos(): { pref: string; query: CategoryQuery }[] {
   const out: { pref: string; query: CategoryQuery }[] = [];
   // 止めているパターン (習い事教室) は、もう探さない
-  const active = CATEGORY_QUERIES.filter((q) => ACTIVE_PATTERNS.includes(q.pattern));
+  const active = CATEGORY_QUERIES.filter((q) => ACTIVE_PATTERNS.includes(q.pattern) || (q.pattern === "gakudo" && harvestGakudo()));
   for (const pref of PREFECTURES) for (const query of active) out.push({ pref, query });
   return out;
 }
@@ -322,6 +337,7 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
       if (!isUsableFormUrl(formUrl)) formUrl = null;
       const hasContact = Boolean(email || formUrl);
       const nameSuppressed = nameMatchesSuppression(place.name, ngPatterns);
+      const publicGakudo = query.pattern === "gakudo" && looksPublicGakudo(place.name, email);
       const { error } = await supabase.from("sales_leads").insert({
         place_id: place.id,
         name: place.name,
@@ -333,8 +349,8 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
         contact_email: email,
         contact_form_url: formUrl,
         opted_out_notice: optedOut,
-        status: nameSuppressed ? "excluded" : !hasContact ? "excluded" : optedOut ? "excluded" : "new",
-        exclude_reason: nameSuppressed ? "name_suppressed" : !hasContact ? "no_contact" : optedOut ? "opt_out_notice" : null,
+        status: nameSuppressed || publicGakudo ? "excluded" : !hasContact ? "excluded" : optedOut ? "excluded" : "new",
+        exclude_reason: nameSuppressed ? "name_suppressed" : publicGakudo ? "public_gakudo" : !hasContact ? "no_contact" : optedOut ? "opt_out_notice" : null,
       });
       if (!error) leadsAdded += 1;
     }
@@ -405,6 +421,7 @@ export async function generateCandidateDoc(limit = 150): Promise<{ count: number
     .from("sales_leads")
     .select("id,name,pattern_key,activity_label,pref,address,contact_email,contact_form_url")
     .eq("status", "new")
+    .not("pattern_key", "in", `(${CAMPAIGN_ONLY_PATTERNS.join(",")})`) // ご案内だけで送るパターン（民間の学童）は、ふだんの提案文を作らない
     .order("discovered_at", { ascending: true })
     .limit(limit);
   if (error) throw new Error(`sales_leads select: ${error.message}`);
@@ -456,7 +473,7 @@ export async function generateCandidateDoc(limit = 150): Promise<{ count: number
       name: lead.name,
       pref: lead.pref,
       activityLabel: lead.activity_label,
-      patternKey: lead.pattern_key,
+      patternKey: lead.pattern_key as ProposalPattern, // ご案内だけのパターンは上の検索で外してある
     } satisfies LeadForProposal);
     const method = lead.contact_email ? "email" : "form";
     const to = lead.contact_email ?? lead.contact_form_url!;
@@ -558,8 +575,8 @@ export interface LeadsBreakdown {
   excludedByReason: { reason: string; count: number }[];
 }
 
-const BREAKDOWN_PATTERNS: PatternKey[] = ["juku", "school_support", "high_school", "club"];
-const EXCLUDE_REASONS = ["no_contact", "opt_out_notice", "name_suppressed", "pattern_paused", "bad_contact"] as const;
+const BREAKDOWN_PATTERNS: PatternKey[] = ["juku", "school_support", "high_school", "gakudo", "club"];
+const EXCLUDE_REASONS = ["no_contact", "opt_out_notice", "name_suppressed", "pattern_paused", "bad_contact", "public_gakudo"] as const;
 
 export async function leadsBreakdown(): Promise<LeadsBreakdown> {
   const supabase = getSupabaseAdmin();

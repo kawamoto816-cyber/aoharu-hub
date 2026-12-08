@@ -10,7 +10,13 @@
 //   - 「専門塾の100分の1」等は使わない (この文面では使っていない)。個人情報・体験談は載せない。
 //   - 署名ブロックに送信者情報と受信拒否方法を必ず入れる (特定電子メール法対応)。
 
-export type PatternKey = "club" | "juku" | "school_support" | "high_school";
+export type PatternKey = "club" | "juku" | "school_support" | "high_school" | "gakudo";
+
+// 「ご案内（キャンペーン）だけ」で送るパターン。ふだんの提案文（下の BODIES など）は作らないし、送らない。
+// gakudo＝民間の学童・放課後の教室（2026-12-09 じゅんさんが文面をOK。文面は lib/sales/campaign.ts）。
+export const CAMPAIGN_ONLY_PATTERNS: readonly PatternKey[] = ["gakudo"];
+/** ふだんの提案文があるパターン */
+export type ProposalPattern = Exclude<PatternKey, "gakudo">;
 
 // 送る相手のパターン。習い事教室 (club) は 2026-11-15 から止めた (返信はすべて「不要」で、商品と合っていなかった)。
 // 見込み先の発見・提案文づくり・送信のすべてで、ここにないパターンは扱わない。
@@ -36,13 +42,14 @@ export const PATTERN_LABEL: Record<PatternKey, string> = {
   juku: "個別指導塾・小規模塾",
   school_support: "通信制高校サポート校・フリースクール",
   high_school: "私立高校 進路指導部",
+  gakudo: "民間の学童・放課後の教室",
 };
 
 export interface LeadForProposal {
   name: string;
   pref: string | null;
   activityLabel: string | null;
-  patternKey: PatternKey;
+  patternKey: ProposalPattern;
 }
 
 export interface Proposal {
@@ -72,7 +79,7 @@ export function isSport(activity: string | null): boolean {
   return SPORT_WORDS.some((w) => activity.includes(w));
 }
 
-const BODIES: Record<PatternKey, (lead: LeadForProposal) => string> = {
+const BODIES: Record<ProposalPattern, (lead: LeadForProposal) => string> = {
   club: (lead) => {
     const activity = lead.activityLabel ?? "習い事";
     const sport = isSport(lead.activityLabel);
@@ -140,7 +147,7 @@ ${TRY_URL}
   },
 };
 
-const SUBJECTS: Record<PatternKey, string> = {
+const SUBJECTS: Record<ProposalPattern, string> = {
   club: "生徒の大学進学まで見据えた指導支援のご案内",
   juku: "小規模塾向け、AI推薦入試対策のご案内",
   school_support: "進学実績づくりにAIの推薦入試対策を",
@@ -151,7 +158,7 @@ const SUBJECTS: Record<PatternKey, string> = {
 // 主張型・超短文型 (塾・通信制サポート校・私立高校だけ。習い事教室は送らない)
 // 守ること: 実際にできることだけを言う (先生用の画面はまだ試作なので「試作」と書く)。価格と無料の月数は書かない。
 // ------------------------------------------------------------------
-type Active = Exclude<PatternKey, "club">;
+type Active = Exclude<ProposalPattern, "club">;
 
 const SHUCHO: Record<Active, { subject: string; body: (lead: LeadForProposal) => string }> = {
   juku: {

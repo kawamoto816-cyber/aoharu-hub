@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getGoogleAccessToken, getServiceAccount } from "@/lib/metrics/google-auth";
 import { jstNow } from "@/lib/social/queue";
-import { ACTIVE_PATTERNS, buildProposal, variantOfSubject, VARIANTS, type PatternKey, type Variant } from "./patterns";
+import { ACTIVE_PATTERNS, buildProposal, variantOfSubject, VARIANTS, type PatternKey, type ProposalPattern, type Variant } from "./patterns";
 import { pausedContacts } from "./paused";
 import { isUsableEmail } from "./contact";
 
@@ -228,7 +228,7 @@ export async function loadApprovedLeadItems(limit = 300): Promise<OutreachItem[]
   return rows
     .filter((r) => isUsableEmail(r.contact_email) && ACTIVE_PATTERNS.includes(r.pattern_key))
     .map((r) => {
-      const p = buildProposal({ name: r.name, pref: r.pref, activityLabel: r.activity_label, patternKey: r.pattern_key });
+      const p = buildProposal({ name: r.name, pref: r.pref, activityLabel: r.activity_label, patternKey: r.pattern_key as ProposalPattern }); // 上で ACTIVE_PATTERNS だけにしぼってある
       return { method: "email" as const, to: r.contact_email.trim(), company: r.name, subject: p.subject, body: p.body };
     });
 }
