@@ -1,3 +1,5 @@
+import { cloneElement, Fragment, isValidElement } from "react";
+import { FIG_TEXT_EN } from "@/lib/nobel/en/figText";
 import type { NobelFigKey } from "@/lib/nobel/types";
 
 // ノーベル賞ページの図解（自作の SVG）。本文に書いた事実だけを絵にする。数字を足さない。
@@ -35963,7 +35965,118 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "manabe-share": ManabeShare,
 };
 
-export function NobelFig({ k }: { k: NobelFigKey }) {
+// 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
+// 表にない日本語が1つでもある図は、英語版には出さない（日本語がまざらないように）。
+// 図の部品はどれもフックを使わないただの関数なので、その場で呼んで中身をたどれる。
+const JA_RE = /[\u3040-\u30ff\u4e00-\u9fff]/;
+
+function textWidth(s: string, size: number): number {
+  let w = 0;
+  for (const ch of s) w += ch.charCodeAt(0) > 0x2e7f ? 1 : 0.5;
+  return w * size;
+}
+
+function toEn(
+  node: React.ReactNode,
+  dict: Record<string, string>,
+  miss: string[],
+  vbW: number,
+): React.ReactNode {
+  if (typeof node === "string") {
+    if (!JA_RE.test(node)) return node;
+    const en = dict[node.trim()];
+    if (en === undefined) {
+      miss.push(node.trim());
+      return node;
+    }
+    return en;
+  }
+  if (Array.isArray(node)) {
+    return node.map((n, i) => {
+      const out = toEn(n, dict, miss, vbW);
+      return isValidElement(out) && out.key == null ? (
+        <Fragment key={i}>{out}</Fragment>
+      ) : (
+        out
+      );
+    });
+  }
+  if (!isValidElement(node)) return node;
+  const el = node as React.ReactElement<Record<string, unknown>>;
+  if (typeof el.type === "function") {
+    const inner = (el.type as (p: unknown) => React.ReactNode)(el.props);
+    const out = toEn(inner, dict, miss, vbW);
+    return el.key != null ? <Fragment key={el.key}>{out}</Fragment> : out;
+  }
+  const props = el.props;
+  let w = vbW;
+  if (el.type === "svg" && typeof props.viewBox === "string") {
+    w = Number(props.viewBox.split(/\s+/)[2]) || vbW;
+  }
+  const kids = props.children as React.ReactNode;
+  if (kids === undefined || kids === null) return el;
+  const next = toEn(kids, dict, miss, w);
+  // 英語が日本語よりずっと長いときは、はみ出さないように字を小さくする。
+  if (
+    el.type === "text" &&
+    typeof kids === "string" &&
+    typeof next === "string" &&
+    next !== kids
+  ) {
+    const size = Number(props.fontSize) || 12;
+    const x = Number(props.x) || 0;
+    const anchor = props.textAnchor;
+    const edge =
+      anchor === "middle"
+        ? 2 * Math.min(x, w - x) - 6
+        : anchor === "end"
+          ? x - 3
+          : w - x - 3;
+    const enW = textWidth(next, size);
+    const room = Math.min(
+      edge,
+      Math.max(textWidth(kids.trim(), size) * 1.15, 36),
+    );
+    if (enW > room && room > 0) {
+      // 字を小さくしておさめる（引きのばしはしない）。小さくしすぎない。
+      const scaled = Math.max(size * (room / enW), size * 0.72);
+      return cloneElement(
+        el,
+        { fontSize: String(Math.round(scaled * 10) / 10) },
+        next,
+      );
+    }
+  }
+  return cloneElement(el, undefined, next);
+}
+
+// 英語の図をつくる。表にない日本語があれば null（＝出さない）。
+export function renderFigEn(k: NobelFigKey): {
+  node: React.ReactNode;
+  miss: string[];
+} {
+  const miss: string[] = [];
+  const node = toEn(FIGS[k](), FIG_TEXT_EN[k] ?? {}, miss, 360);
+  return { node, miss };
+}
+
+export function hasFigEn(k: NobelFigKey): boolean {
+  return FIG_TEXT_EN[k] !== undefined && renderFigEn(k).miss.length === 0;
+}
+
+export function NobelFig({ k, lang }: { k: NobelFigKey; lang?: "en" }) {
+  if (lang === "en") {
+    const { node, miss } = renderFigEn(k);
+    if (FIG_TEXT_EN[k] === undefined || miss.length > 0) return null;
+    return (
+      <figure className="m-0 mt-2.5 overflow-hidden rounded-[10px] border border-[#D9D6C8] bg-white p-2">
+        {node}
+        <figcaption className="px-1 pt-1 text-[11px] text-[#5A5D73]">
+          Figure: made by Aoharu Learn (a picture of what the text says)
+        </figcaption>
+      </figure>
+    );
+  }
   const F = FIGS[k];
   return (
     <figure className="m-0 mt-2.5 overflow-hidden rounded-[10px] border border-[#D9D6C8] bg-white p-2">

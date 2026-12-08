@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnShell } from "@/components/en/EnShell";
+import { NobelFig } from "@/components/nobel/figures";
 import { NOBEL, getNobel, nobelHref } from "@/lib/nobel";
 import {
   FIELD_LABEL_EN,
@@ -23,7 +24,7 @@ import type { NobelImage } from "@/lib/nobel/types";
 // /en/learn/nobel/[id]: ノーベル賞の受賞者1人のページの英語版。
 // 英語の文がある人（lib/nobel/en）だけページができる。事実・写真・出典は日本語のデータと同じもの。
 // 世界の検索にのせる（12/8 じゅんさん「世界市場向けのSEO対策も」）。日本語のページへは hreflang でつなぐ。
-// 図解（components/nobel/figures.tsx）は中の文字が日本語なので、英語版にはまだ出さない。
+// 図解は、英語の文字の表（lib/nobel/en/figText.ts）がそろっている図だけ出す。
 
 const SITE = "https://app.bluespring.co.jp";
 
@@ -230,6 +231,9 @@ export default async function Page({
                 {i + 1}. {s.title}
               </b>
               <span className="block">{s.body}</span>
+              {l.steps[i]?.fig ? (
+                <NobelFig k={l.steps[i].fig} lang="en" />
+              ) : null}
             </li>
           ))}
         </ol>
