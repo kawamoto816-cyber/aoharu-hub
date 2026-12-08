@@ -223,4 +223,154 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "並び方が変わっている（組みかえ）": "Arrangement changed (recombination)",
       "1976年の研究": "The 1976 study",
     },
+    "shirakawa-common": {
+      "電線は、電気を通す銅線のまわりを、電気を通さないプラスチックでおおっている。プラスチックは電気を通さないと教えられてきた、という図":
+        "An electric wire is a copper wire, which conducts electricity, covered in plastic, which does not. People were taught that plastics do not conduct electricity.",
+      銅線: "Copper wire",
+      "まわりはプラスチック（電気を通さない）":
+        "Plastic around it (does not conduct)",
+      銅は電気を通す: "Copper conducts electricity",
+      "「プラスチックは電気を通さない」":
+        "“Plastics do not conduct electricity”",
+      そう教えられてきた: "That is what people were taught",
+    },
+    "shirakawa-chain": {
+      "電気を通すポリマーの2つの条件。炭素のあいだの結合が、1本と2本で交互に並んでいること。そしてドーピングで電子を取りのぞくか、加えること、という図":
+        "The two conditions for a polymer to conduct electricity: the bonds between the carbons alternate single and double, and electrons are removed or added by doping.",
+      "条件1　結合が、1本・2本・1本・2本…と交互":
+        "Condition 1: bonds alternate single, double, single, double…",
+      "丸は炭素の原子。長い鎖の一部":
+        "Circles are carbon atoms. Part of a long chain",
+      "条件2　ドーピング（電子を取りのぞく、または加える）":
+        "Condition 2: doping (removing or adding electrons)",
+      "電子がぬけた「穴」ができる": "A “hole” is left where an electron was",
+    },
+    "shirakawa-move": {
+      "ドーピングでできた穴や余分な電子が、分子の鎖にそって動けるので、電気が流れる。帯電防止、電磁波のシールド、スマート窓、発光ダイオード、太陽電池、表示画面などに使われる、という図":
+        "The holes or extra electrons made by doping can move along the molecular chain, so electricity flows. Uses include antistatic coatings, shielding from electromagnetic radiation, smart windows, light-emitting diodes, solar cells and displays.",
+      "穴が鎖にそって動く ＝ 電気が流れる":
+        "The hole moves along the chain = current flows",
+      "使われているところ（ノーベル財団の発表より）":
+        "Where it is used (from the Nobel Foundation’s announcement)",
+      フィルムの帯電防止: "Antistatic film",
+      画面の電磁波シールド: "Screen shielding",
+      スマート窓: "Smart windows",
+      発光ダイオード: "LEDs",
+      太陽電池: "Solar cells",
+      表示画面: "Displays",
+    },
+    "noyori-mirror": {
+      "右手と左手のように、鏡にうつした形どうしで、重ねあわせることができない2つの分子がある、という図":
+        "Like a right and a left hand, some pairs of molecules are mirror images of each other and cannot be laid on top of each other.",
+      鏡: "Mirror",
+      左手の形: "Left-handed form",
+      右手の形: "Right-handed form",
+      "部品は同じでも、重ねあわせられない":
+        "Same parts, but they cannot be superimposed",
+    },
+    "noyori-catalyst": {
+      "ふつうに作ると2つの形がまざってできるが、片方の形をした触媒を使うと、ほしい形だけを作ることができる、という図":
+        "Made in the ordinary way, the two forms come out mixed; with a catalyst that itself has one of the forms, only the wanted form can be made.",
+      ふつうに: "Usual",
+      作ると: "method",
+      左手の形と右手の形が: "Left- and right-handed forms",
+      まざってできる: "come out mixed",
+      片方の形の: "With a",
+      触媒を: "one-form",
+      使うと: "catalyst",
+      ほしい形だけができる: "Only the wanted form",
+      "触媒1個で、数百万個": "One catalyst molecule: millions",
+    },
+    "noyori-share": {
+      "2001年のノーベル化学賞は、半分をノールズと野依が分け（4分の1ずつ）、のこり半分をシャープレスが受けた、という図":
+        "Half of the 2001 Nobel Prize in Chemistry was divided between Knowles and Noyori (one quarter each), and the other half went to Sharpless.",
+      ノールズ: "Knowles",
+      水素を足す反応: "Hydrogenation",
+      野依良治: "Ryoji Noyori",
+      シャープレス: "Sharpless",
+      酸化の反応: "Oxidation",
+      "4分の1": "1/4",
+      "2分の1": "1/2",
+      "2001年 ノーベル化学賞の分け方":
+        "How the 2001 Nobel Prize in Chemistry was shared",
+    },
+    "koshiba-neutrino": {
+      "太陽の核融合で生まれたニュートリノは、物質とほとんど反応せず、地球も人の体も通りぬけてしまうので、つかまえるのがむずかしい、という図":
+        "Neutrinos born in the Sun’s nuclear fusion hardly react with matter and pass straight through the Earth and our bodies, so they are hard to catch.",
+      太陽: "Sun",
+      核融合で生まれる: "Born in fusion",
+      地球: "Earth",
+      ニュートリノ: "Neutrinos",
+      "ほとんど何とも反応せず、通りぬける":
+        "React with almost nothing; pass through",
+      "毎秒、何兆個もが私たちの体を通りぬけている":
+        "Trillions pass through our bodies every second",
+    },
+    "koshiba-tank": {
+      "カミオカンデは鉱山の中の大きな水のタンクで、内がわは光電子増倍管でおおわれている。ニュートリノがまれに水の中で反応して出す光を、光電子増倍管がとらえる、という図":
+        "Kamiokande is a large water tank in a mine, lined with photomultiplier tubes. On rare occasions a neutrino reacts in the water and gives off light, which the photomultiplier tubes catch.",
+      "鉱山の中（地下）": "In a mine (underground)",
+      水のタンク: "Water tank",
+      ニュートリノ: "Neutrino",
+      光: "Light",
+      光電子: "Photo-",
+      増倍管が: "multipliers",
+      光を記録: "record light",
+      "光の向きから、どこから来たかがわかる":
+        "The direction of the light shows where it came from",
+    },
+    "koshiba-sn": {
+      "1987年2月23日、約17万光年はなれた超新星 SN 1987A からのニュートリノが地球に届き、検出器を通りぬけた約1京個のうち12個をカミオカンデがつかまえた、という図":
+        "On 23 February 1987, neutrinos from supernova SN 1987A, about 170,000 light-years away, reached the Earth; of the roughly 10 quadrillion that passed through the detector, Kamiokande caught 12.",
+      "超新星 SN 1987A": "Supernova SN 1987A",
+      約17万光年: "About 170,000 light-years",
+      地球: "Earth",
+      "1987年2月23日に届く": "Arrive 23 February 1987",
+      検出器を通りぬけた数: "Passed through the detector",
+      "約1京個（10の16乗）": "About 10 quadrillion (10^16)",
+      つかまえた数: "Caught",
+      "12個": "12",
+    },
+    "tanaka-problem": {
+      "質量分析は、分子をイオンにして飛ばし、届くまでの時間で重さを調べる。たんぱく質のような大きな分子は、イオンにしようとするとこわれてしまった、という図":
+        "Mass spectrometry turns molecules into ions, lets them fly, and finds their mass from the time they take to arrive. Large molecules such as proteins broke apart when people tried to turn them into ions.",
+      質量分析のしくみ: "How mass spectrometry works",
+      検: "D",
+      出: "",
+      軽いイオンは早く届く: "Light ions arrive sooner",
+      重いイオンはおそく届く: "Heavy ions arrive later",
+      たんぱく質: "Protein",
+      イオンに: "Ionize",
+      "✕ こわれてしまう": "✕ Breaks apart",
+      重さが測れなかった: "Its mass could not be measured",
+    },
+    "tanaka-matrix": {
+      "試料にコバルトの細かい粉とグリセリンを混ぜ、そこにレーザーを当てると、混ぜものがエネルギーを受け止めて、大きな分子がこわれずにイオンになる、という図":
+        "When fine cobalt powder and glycerol are mixed into the sample and a laser is fired at it, the additive takes up the energy and large molecules become ions without breaking.",
+      "試料＋混ぜもの": "Sample + additive",
+      "（コバルトの粉とグリセリン）": "(cobalt powder and glycerol)",
+      レーザー: "Laser",
+      こわれずに: "Flies off as an ion",
+      イオンになって飛ぶ: "without breaking",
+      "混ぜものが、レーザーの": "The additive takes up",
+      エネルギーを受け止める: "the laser’s energy",
+    },
+    "tanaka-timeline": {
+      "1984年10月に開発をはじめ、1985年2月に成功、1987年に学会で発表、1988年に論文と製品、2002年にノーベル化学賞、という年表の図":
+        "A timeline: development began in October 1984, success in February 1985, a conference presentation in 1987, a paper and a product in 1988, and the Nobel Prize in Chemistry in 2002.",
+      "1984年10月": "Oct 1984",
+      開発を: "Work",
+      はじめる: "begins",
+      "1985年2月": "Feb 1985",
+      こわさずに: "Ionized",
+      イオンに成功: "without breaking",
+      "1987〜88年": "1987–88",
+      学会で発表: "Conference talk,",
+      "論文・製品に": "paper, product",
+      "2002年": "2002",
+      ノーベル: "Nobel Prize",
+      化学賞: "in Chemistry",
+      "5人のチームの発見から、受賞まで17年":
+        "17 years from the five-person team’s discovery to the prize",
+    },
   };
