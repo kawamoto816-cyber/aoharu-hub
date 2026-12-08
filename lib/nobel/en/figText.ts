@@ -627,4 +627,150 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       使われる: "300 million",
       イベルメクチンのあゆみ: "The path of ivermectin",
     },
+    "ohsumi-recycle": {
+      "細胞は、自分の中のたんぱく質を分解してアミノ酸にもどし、それを材料に新しいたんぱく質をつくる。細胞の中のリサイクル、という図":
+        "A cell breaks down its own proteins back into amino acids and uses them as material to make new proteins: recycling inside the cell.",
+      細胞の中の: "Proteins in",
+      たんぱく質: "the cell",
+      分解する: "Break down",
+      アミノ酸: "Amino acids",
+      "（材料）": "(material)",
+      新しいたんぱく質をつくる: "Make new proteins",
+    },
+    "ohsumi-vacuole": {
+      "栄養がなくなった酵母の細胞では、細胞質の一部が膜に包まれて液胞に運ばれる。分解する酵素がない酵母では、液胞の中に粒がたまって動き回るのが見えた、という図":
+        "In a yeast cell that has run out of nutrients, part of the cytoplasm is wrapped in a membrane and carried to the vacuole. In yeast lacking the degrading enzymes, grains could be seen piling up and moving about inside the vacuole.",
+      ふつうのとき: "Normally",
+      液胞: "Vacuole",
+      酵母の細胞: "Yeast cell",
+      栄養がなくなると: "Without nutrients",
+      粒が液胞の中で動き回る: "Grains move about inside the vacuole",
+    },
+    "ohsumi-genes": {
+      "1993年からオートファジーにかかわる遺伝子をさがし、おもな14個を見つけた。のちに全部で18個とされ、同じなかまの遺伝子はヒトや植物にもある、という図":
+        "From 1993 he searched for the genes involved in autophagy and found the 14 main ones. The total was later put at 18, and related genes also exist in humans and plants.",
+      "1993年から": "From 1993",
+      遺伝子をさがす: "Searching for genes",
+      ATG遺伝子: "ATG genes",
+      おもな14個: "The 14 main ones",
+      のちに: "Later",
+      全部で18個: "18 in all",
+      "酵母だけでなく、ヒトや植物にもある":
+        "Not only in yeast: in humans and plants too",
+    },
+    "honjo-brake": {
+      "免疫の細胞（T細胞）の表面にはPD-1というブレーキがある。ブレーキがおされると、がん細胞への攻撃が止まってしまう、という図":
+        "On the surface of immune cells (T cells) there is a brake called PD-1. When the brake is pressed, the attack on cancer cells stops.",
+      免疫の細胞: "Immune cell",
+      "（T細胞）": "(T cell)",
+      がん細胞: "Cancer cell",
+      "ブレーキがおされる → 攻撃が止まる": "Brake pressed → attack stops",
+    },
+    "honjo-release": {
+      "PD-1に薬（抗体）がくっつくと、ブレーキがおされなくなり、免疫の細胞ががん細胞を攻撃できるようになる、という図":
+        "When a medicine (an antibody) sticks to PD-1, the brake can no longer be pressed, and the immune cell can attack the cancer cell.",
+      免疫の細胞: "Immune cell",
+      "（T細胞）": "(T cell)",
+      "薬（抗体）がふたをする": "Medicine (antibody) covers it",
+      がん細胞: "Cancer cell",
+      "ブレーキがはずれる → 攻撃できる": "Brake released → it can attack",
+    },
+    "honjo-timeline": {
+      "1992年にPD-1を発見、1998年にブレーキのはたらきがわかり、2002年にがんで証明、2012年に薬の臨床試験の結果が発表され、2018年にノーベル賞、という年表":
+        "A timeline: PD-1 discovered in 1992, its role as a brake understood in 1998, shown in cancer in 2002, results of clinical trials of the medicine published in 2012, and the Nobel Prize in 2018.",
+      "PD-1を": "PD-1",
+      発見: "found",
+      ブレーキと: "Known as",
+      わかる: "a brake",
+      がんで: "Shown",
+      証明: "in cancer",
+      薬の試験の: "Drug trial",
+      結果: "results",
+      ノーベル: "Nobel",
+      賞: "Prize",
+      "発見から薬になるまで、約20年":
+        "About 20 years from discovery to medicine",
+    },
+    "yoshino-relay": {
+      "1970年代にウィッティンガムが2ボルトあまりの電池を、1980年にグッドイナフが4ボルトを出せる正極を、1985年に吉野が世の中で使える電池をつくった、という図":
+        "In the 1970s Whittingham made a battery of just over 2 volts; in 1980 Goodenough made a cathode that can give 4 volts; in 1985 Yoshino made a battery that could be used in the real world.",
+      ウィッティンガム: "Whittingham",
+      "1970年代": "1970s",
+      "2ボルトあまり": "Just over 2 volts",
+      爆発しやすい: "Prone to explode",
+      グッドイナフ: "Goodenough",
+      "1980年": "1980",
+      "4ボルトを出せる": "A cathode that",
+      正極: "gives 4 volts",
+      吉野彰: "Akira Yoshino",
+      "1985年": "1985",
+      世の中で使える: "A battery for",
+      電池: "real-world use",
+      "1991年、リチウムイオン電池が発売される":
+        "1991: lithium-ion batteries go on sale",
+      "3人が3分の1ずつ受賞（2019年）":
+        "The three received one third each (2019)",
+    },
+    "yoshino-cell": {
+      "リチウムイオン電池は、コバルトの酸化物の正極と、石油コークス（炭素の材料）の負極のあいだを、リチウムイオンが行ったり来たりする、という図":
+        "In a lithium-ion battery, lithium ions go back and forth between a cathode of cobalt oxide and an anode of petroleum coke (a carbon material).",
+      負極: "Anode",
+      石油コークス: "Petroleum coke",
+      "（炭素の材料）": "(carbon material)",
+      正極: "Cathode",
+      コバルトの: "Cobalt",
+      酸化物: "oxide",
+      リチウムイオンが行ったり来たり: "Lithium ions go back and forth",
+      "はげしく反応する金属のリチウムを、負極に使わない":
+        "No highly reactive lithium metal in the anode",
+    },
+    "yoshino-use": {
+      "リチウムイオン電池は、けいたい電話、ノートパソコン、電気自動車に使われ、太陽光や風力でつくった電気をためることもできる、という図":
+        "Lithium-ion batteries are used in mobile phones, laptop computers and electric cars, and can also store electricity made from solar and wind power.",
+      けいたい: "Mobile",
+      電話: "phones",
+      ノート: "Laptop",
+      パソコン: "computers",
+      電気: "Electric",
+      自動車: "cars",
+      "太陽光・風力": "Storing solar",
+      の電気をためる: "and wind power",
+      "軽くて、じょうぶで、何百回も充電できる":
+        "Light, hard-wearing, rechargeable hundreds of times",
+      化石燃料にたよらない社会への道:
+        "A path to a society that does not rely on fossil fuels",
+    },
+    "manabe-co2": {
+      "大気の中の二酸化炭素がふえると、地球の表面の気温が上がる、という図":
+        "When carbon dioxide in the atmosphere increases, the temperature at the Earth’s surface rises.",
+      大気の中の: "More carbon dioxide",
+      二酸化炭素がふえる: "in the atmosphere",
+      地球の表面の: "Earth’s surface",
+      気温が上がる: "gets warmer",
+      "真鍋が、物理のモデルで示したこと":
+        "What Manabe showed with a physical model",
+    },
+    "manabe-column": {
+      "太陽から入るエネルギーと地球から出ていくエネルギーのつりあいと、空気が上下に動いて熱を運ぶこと。この2つのかかわりを、真鍋ははじめて調べた、という図":
+        "The balance between energy coming in from the Sun and energy leaving the Earth, and the up-and-down movement of air that carries heat: Manabe was the first to study how the two interact.",
+      地球の表面: "Earth’s surface",
+      入るエネルギー: "Energy in",
+      出ていくエネルギー: "Energy out",
+      空気の上下の動き: "Air moving up and down",
+      "エネルギーのつりあい × 空気の動き": "Energy balance × movement of air",
+    },
+    "manabe-share": {
+      "2021年のノーベル物理学賞は、半分を真鍋とハッセルマンが分け（4分の1ずつ）、のこり半分をパリージが受けた、という図":
+        "Half of the 2021 Nobel Prize in Physics was divided between Manabe and Hasselmann (one quarter each), and the other half went to Parisi.",
+      真鍋淑郎: "Syukuro Manabe",
+      気候のモデル: "Climate models",
+      ハッセルマン: "Hasselmann",
+      天気と気候をつなぐ: "Linking weather and climate",
+      パリージ: "Parisi",
+      乱れた物質の規則: "Rules in disordered matter",
+      "4分の1": "1/4",
+      "2分の1": "1/2",
+      "2021年 ノーベル物理学賞の分け方":
+        "How the 2021 Nobel Prize in Physics was shared",
+    },
   };
