@@ -964,4 +964,135 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "超伝導（BCS理論）": "Superconductivity (BCS theory)",
       物理学賞を2回: "Physics Prize twice",
     },
+    "behring-toxin": {
+      "細菌が毒を出す。抗毒素は、その毒を打ち消す":
+        "Bacteria release toxin. Antitoxin neutralizes that toxin.",
+      細菌: "Bacteria",
+      毒: "Toxin",
+      抗毒素が毒を打ち消す: "Antitoxin neutralizes the toxin",
+      "細菌を殺すのではなく、毒にはたらく、という考え":
+        "The idea: act on the toxin, not kill the bacteria",
+    },
+    "behring-serum": {
+      "弱めた毒を少しずつ動物にあたえると、血に抗毒素ができ、その血清をべつの動物にうつすと効く":
+        "When weakened toxin is given to an animal little by little, antitoxin forms in the blood, and the serum works when transferred to another animal.",
+      弱めた毒を: "Weakened toxin",
+      少しずつあたえる: "given little by little",
+      血の中に: "Antitoxin forms",
+      抗毒素ができる: "in the blood",
+      その血清を: "The serum goes",
+      べつの動物へ: "to another animal",
+      "1890年 ベーリングと北里柴三郎が発表":
+        "1890: announced by Behring and Kitasato Shibasaburō",
+    },
+    "behring-timeline": {
+      ベーリングの年表: "A timeline of Behring",
+      "1888年": "1888",
+      ベルリンでコッホの助手に: "Assistant to Koch in Berlin",
+      "1890年": "1890",
+      北里とともに抗毒素を発表: "Announces antitoxin with Kitasato",
+      "1900年": "1900",
+      馬の血清がジフテリアの治療と予防に:
+        "Horse serum used to treat and prevent diphtheria",
+      "1901年": "1901",
+      "ノーベル生理学・医学賞": "Nobel Prize in Physiology or Medicine",
+      "1913年": "1913",
+      毒と抗毒素をまぜたものを発表: "Announces the toxin–antitoxin mixture",
+    },
+    "rontgen-setup": {
+      "ガラスの管の中を流れる陰極線は、管のすぐ近くまでしかとどかない、と考えられていた、という図":
+        "The cathode rays flowing in the glass tube were thought to reach only a very short distance from the tube.",
+      陰極線: "Cathode rays",
+      空気をほとんどぬいたガラスの管:
+        "Glass tube with almost all the air removed",
+      陰極線は: "Cathode rays",
+      ここまでしか: "should reach",
+      とどかないはず: "only this far",
+      "陰極線の性質は、すでによく知られていた":
+        "The properties of cathode rays were already well known",
+    },
+    "rontgen-through": {
+      "黒い紙でおおった管から、2メートルはなれた蛍光の板が光った。光ももれず、陰極線もとどかないのに、未知の線がとどいている、という図":
+        "A fluorescent screen two metres from the tube covered in black paper glowed. No light was leaking and cathode rays could not reach it, yet unknown rays were arriving.",
+      厚い黒い紙でおおった管: "Tube covered in thick black paper",
+      "X線（正体不明の線）": "X-rays (rays of unknown nature)",
+      "2メートル": "2 metres",
+      板が光る: "Screen glows",
+      蛍光の: "Fluorescent",
+      板: "screen",
+    },
+    "rontgen-spread": {
+      "1895年11月8日に発見、12月28日に論文が受理、1896年1月1日に90通を発送、1月6日に新聞が報道、1896年の終わりまでに1,000点以上の本と論文、1901年にノーベル賞、という年表":
+        "A timeline: discovered on 8 November 1895; paper accepted on 28 December; ninety letters sent on 1 January 1896; newspapers report on 6 January; more than 1,000 books and papers by the end of 1896; Nobel Prize in 1901.",
+      発見: "Discovery",
+      論文が: "Paper",
+      受理: "accepted",
+      "90通を": "90 letters",
+      "発送(1896)": "sent (1896)",
+      新聞が: "Newspapers",
+      報道: "report",
+      "1896末": "End 1896",
+      "1,000点": "over 1,000",
+      以上: "works",
+      ノーベル: "Nobel",
+      賞: "Prize",
+      "発見から2か月で、世界じゅうに広まった":
+        "Within two months of the discovery, it had spread around the world",
+    },
+    "vanthoff-flat": {
+      "紙の上の平らな構造式では、同じ原子でできているのに性質がちがう物質を説明しきれなかった":
+        "Flat structural formulas on paper could not fully explain substances made of the same atoms with different properties.",
+      "紙の上だと、つながり方は同じに見える。なのに性質がちがう？":
+        "On paper the bonding looks the same. Yet the properties differ?",
+    },
+    "vanthoff-3d": {
+      "炭素原子の手は空間の決まった向きにのびる。立体で考えると、平らな図では同じに見えた2つがちがう形だとわかる":
+        "The bonds of a carbon atom reach out in fixed directions in space. Thinking in three dimensions shows that two things that looked the same in a flat diagram have different shapes.",
+      "立体で考えると、平らな図では同じに見えた2つが、ちがう形だとわかる":
+        "In 3D, two that looked the same when flat turn out to be different shapes",
+      "図はイメージです（太い線は手前、点線はおく）":
+        "Schematic (thick lines are in front, dotted lines behind)",
+    },
+    "vanthoff-osmotic": {
+      "うすい溶液の浸透圧は、濃さと温度に比例し、気体の圧力と同じ形の式で表せる":
+        "The osmotic pressure of a dilute solution is proportional to concentration and temperature, and can be expressed by an equation of the same form as the pressure of a gas.",
+      気体の圧力: "Pressure of a gas",
+      量と温度に比例: "∝ amount and temperature",
+      うすい溶液の浸透圧: "Osmotic pressure (dilute)",
+      濃さと温度に比例: "∝ concentration, temperature",
+      "同じ形の式で表せる（1885年）": "An equation of the same form (1885)",
+      "アボガドロの法則が溶液にもあてはまる（授賞式のスピーチ）":
+        "Avogadro’s law also applies to solutions (award ceremony speech)",
+    },
+    "efischer-sugars": {
+      "ブドウ糖、果糖、マンノースなど、よく似た糖がたくさんあった":
+        "There were many very similar sugars, such as glucose, fructose and mannose.",
+      ブドウ糖: "Glucose",
+      果糖: "Fructose",
+      マンノース: "Mannose",
+      "よく似ているけれど、つくりはどうちがう？":
+        "Very alike, but how do their structures differ?",
+    },
+    "efischer-make": {
+      "1890年、グリセロールからブドウ糖・果糖・マンノースを人工的につくった":
+        "In 1890 he made glucose, fructose and mannose artificially from glycerol.",
+      グリセロール: "Glycerol",
+      "1890年": "1890",
+      ブドウ糖: "Glucose",
+      果糖: "Fructose",
+      マンノース: "Mannose",
+      "図はイメージです（とちゅうの反応は省いています）":
+        "Schematic (the reactions in between are omitted)",
+    },
+    "efischer-purine": {
+      "尿酸やカフェインなどは、プリンという同じ骨組みをもつ":
+        "Uric acid, caffeine and others share the same skeleton, purine.",
+      プリン: "Purine",
+      尿酸: "Uric acid",
+      カフェイン: "Caffeine",
+      キサンチン: "Xanthine",
+      アデニン: "Adenine",
+      "同じ骨組みをもつなかま。プリンは1898年に合成":
+        "A family with the same skeleton. Purine was synthesized in 1898",
+    },
   };
