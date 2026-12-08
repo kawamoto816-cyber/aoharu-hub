@@ -1614,4 +1614,63 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1908年 2人で 免疫の研究に ノーベル賞":
         "1908: the two share the Nobel Prize for research on immunity",
     },
+    "lippmann-wave": {
+      "ふつうは色素で色をのこす。リップマンは光の波そのもので色をのこそうとした":
+        "Normally colour is kept with dyes. Lippmann set out to keep colour with the light waves themselves.",
+      色素で色をつける: "Colouring with dyes",
+      光の波で色をのこす: "Keeping colour with light waves",
+      "色の材料を使わずに、写真に色をのこせないか？":
+        "Can colour be kept in a photograph without colouring materials?",
+    },
+    "lippmann-plate": {
+      "感光膜のうしろの水銀の鏡で光がはね返り、入ってきた光と重なって定在波ができる":
+        "Light is reflected by the mercury mirror behind the light-sensitive film and overlaps with the incoming light, forming a standing wave.",
+      ガラス: "Glass",
+      感光膜: "Sensitive film",
+      水銀の鏡: "Mercury mirror",
+      "入る光 →": "Incoming light →",
+      "← はね返る光": "← Reflected light",
+      重なって: "They overlap:",
+      定在波ができる: "a standing wave",
+      "山と谷の間かくは、光の波長の半分":
+        "The crests and troughs are half a wavelength apart",
+    },
+    "lippmann-color": {
+      "膜の中に、光の色に合わせた間かくで銀のうすい面がならび、もとの色が見える":
+        "Thin layers of silver are lined up in the film at a spacing matching the colour of the light, and the original colour is seen.",
+      赤い光: "Red light",
+      緑の光: "Green light",
+      青い光: "Blue light",
+      "銀の面の間かくが、光の色をおぼえている（1891年に発表）":
+        "The spacing of the silver layers remembers the colour (presented 1891)",
+    },
+    "rutherford-rays": {
+      "ウランから出る線には、性質のちがうアルファ線とベータ線の2種類がある、という図":
+        "The rays from uranium are of two kinds with different properties: alpha rays and beta rays.",
+      ウラン: "Uranium",
+      アルファ線: "Alpha rays",
+      ベータ線: "Beta rays",
+      "性質のちがう2種類の線がある（1890年代の終わり）":
+        "Two kinds of ray with different properties (end of the 1890s)",
+    },
+    "rutherford-change": {
+      "放射性の元素は、線を出しながらこわれて、別の元素に変わっていく、という図":
+        "A radioactive element breaks down as it gives off rays and turns into another element.",
+      元素A: "Element A",
+      "（放射性）": "(radioactive)",
+      こわれる: "Breaks down",
+      線が出る: "Rays come out",
+      元素B: "Element B",
+      "ラザフォードとソディの「崩壊説」（1902年）":
+        "The “disintegration theory” of Rutherford and Soddy (1902)",
+    },
+    "rutherford-chain": {
+      "ラジウムは、少なくとも7つの段階をへて、つぎつぎと別の物質に変わっていく、という図":
+        "Radium turns into one substance after another by way of at least seven stages.",
+      "ラジウムは、少なくとも7つの段階をへて変わっていく":
+        "Radium changes by way of at least seven stages",
+      ラジウム: "Radium",
+      "それぞれの段階に、決まった「平均の寿命」がある":
+        "Each stage has a fixed “mean life”",
+    },
   };

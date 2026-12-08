@@ -8,6 +8,8 @@ import { COOPER_EN } from "./cooper";
 import { BARDEEN_EN } from "./bardeen";
 import { SCHRIEFFER_EN } from "./schrieffer";
 import { TOMONAGA_EN } from "./tomonaga";
+import { RUTHERFORD_EN } from "./rutherford";
+import { LIPPMANN_EN } from "./lippmann";
 import { EHRLICH_EN } from "./ehrlich";
 import { MICHELSON_EN } from "./michelson";
 import { LAVERAN_EN } from "./laveran";
@@ -73,6 +75,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   fukui: FUKUI_EN,
   esaki: ESAKI_EN,
   tomonaga: TOMONAGA_EN,
+  rutherford: RUTHERFORD_EN,
+  lippmann: LIPPMANN_EN,
   ehrlich: EHRLICH_EN,
   michelson: MICHELSON_EN,
   laveran: LAVERAN_EN,
@@ -143,6 +147,7 @@ export function enLabel(s: string): string {
       /クラーク大学が1899年に公表/g,
       "published by Clark University in 1899",
     )
+    .replace(/（アメリカ議会図書館）/g, " (Library of Congress)")
     .replace(/作者不明/g, "Unknown author")
     .replace(/ノーベル財団の資料/g, "Nobel Foundation materials")
     .replace(/ノーベル財団/g, "Nobel Foundation")
