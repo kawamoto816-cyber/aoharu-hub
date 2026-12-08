@@ -8,6 +8,8 @@ import { COOPER_EN } from "./cooper";
 import { BARDEEN_EN } from "./bardeen";
 import { SCHRIEFFER_EN } from "./schrieffer";
 import { TOMONAGA_EN } from "./tomonaga";
+import { KOCHER_EN } from "./kocher";
+import { MARCONI_EN } from "./marconi";
 import { RUTHERFORD_EN } from "./rutherford";
 import { LIPPMANN_EN } from "./lippmann";
 import { EHRLICH_EN } from "./ehrlich";
@@ -75,6 +77,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   fukui: FUKUI_EN,
   esaki: ESAKI_EN,
   tomonaga: TOMONAGA_EN,
+  kocher: KOCHER_EN,
+  marconi: MARCONI_EN,
   rutherford: RUTHERFORD_EN,
   lippmann: LIPPMANN_EN,
   ehrlich: EHRLICH_EN,

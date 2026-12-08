@@ -1673,4 +1673,73 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "それぞれの段階に、決まった「平均の寿命」がある":
         "Each stage has a fixed “mean life”",
     },
+    "kocher-neck": {
+      "甲状腺は首にあり、はれて大きくなると息がしにくくなることがある":
+        "The thyroid is in the neck; when it swells and grows large it can become hard to breathe",
+      甲状腺: "Thyroid",
+      気管: "Windpipe",
+      はれて大きくなると: "When it swells,",
+      息がしにくくなる: "breathing gets hard",
+      "手術でとるのは、危険だった": "Removing it by surgery was dangerous",
+    },
+    "kocher-total": {
+      "甲状腺を全部とると、しばらくして重い障害が出ることがあった":
+        "When the whole thyroid was removed, serious disorders could appear some time later",
+      甲状腺を: "Whole thyroid",
+      全部とる: "removed",
+      しばらくして: "Some time later",
+      筋力が弱くなる: "Weakened muscles",
+      手足や顔のむくみ: "Swollen limbs and face",
+      貧血: "Anaemia",
+      "甲状腺は、体に欠かせないはたらきをしている":
+        "The thyroid does work the body cannot do without",
+    },
+    "kocher-keep": {
+      "手術では、はたらける甲状腺の一部を必ずのこす":
+        "In surgery, always leave a part of the thyroid that can function",
+      とる: "Remove",
+      のこす: "Leave",
+      "1883年": "1883",
+      全部とらない: "Do not remove it all",
+      "この原則で、何千人もの人が健康をとりもどした":
+        "With this principle, thousands regained their health",
+    },
+    "marconi-wire": {
+      "有線の電信は電線で結ぶ。無線電信は電波で、電線なしに海もこえる":
+        "Wired telegraphy links places by wire. Wireless telegraphy uses radio waves and crosses the sea without wires",
+      有線の電信: "Wired telegraphy",
+      "電線をはらないと、とどかない": "Does not reach unless wires are strung",
+      無線電信: "Wireless telegraphy",
+      "電波で送る。海の上の船にもとどく":
+        "Sent by radio waves. Reaches ships at sea too",
+    },
+    "marconi-distance": {
+      "マルコーニの無線がとどいた距離の記録。1895年の約2.4kmから、1901年の大西洋横断へ":
+        "Record of the distances Marconi’s wireless reached: from about 2.4 km in 1895 to the Atlantic crossing in 1901",
+      "1895年": "1895",
+      "父の家の実験　約2.4km": "At his father’s house: about 2.4 km",
+      "1897年": "1897",
+      "スペツィア　約19km": "Spezia: about 19 km",
+      "1899年": "1899",
+      イギリス海峡をこえる: "Across the English Channel",
+      "1901年": "1901",
+      "大西洋をこえる　約3400km": "Across the Atlantic: about 3,400 km",
+      "棒の長さは順番を示すだけで、実際の距離の比ではありません":
+        "The bar lengths show only the order, not the ratio of the actual distances",
+    },
+    "marconi-braun": {
+      "マルコーニは無線電信を使えるしくみに仕上げ、ブラウンは送信機の回路を改良した":
+        "Marconi made wireless telegraphy into a usable system; Braun improved the transmitter circuit",
+      マルコーニ: "Marconi",
+      無線電信を: "Made wireless",
+      使えるしくみに仕上げた: "telegraphy usable",
+      "最初の実験・特許・会社": "First experiments, patent, company",
+      ブラウン: "Braun",
+      送信機の回路を改良: "Improved the transmitter circuit",
+      "弱まる・まざるを減らした": "Less weakening and mixing",
+      "ドイツ・シュトラスブルク大学": "University of Strasbourg, Germany",
+      "1909年 2人で ノーベル物理学賞": "1909: shared Nobel Prize in Physics",
+      授賞式のスピーチの説明をもとにした図:
+        "Based on the award ceremony speech",
+    },
   };
