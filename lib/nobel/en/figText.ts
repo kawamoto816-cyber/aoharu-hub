@@ -421,7 +421,7 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "（BCS理論）": "(BCS theory)",
       手がかり: "A clue",
       "1960〜1961年 南部": "1960–1961: Nambu",
-      素粒子の世界に: "applies it to elementary",
+      素粒子の世界に: "applies it to",
       あてはめる: "particles",
       "金属の中の電子の話から、素粒子の話へ":
         "From electrons in a metal to elementary particles",
@@ -493,5 +493,138 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       守る薬: "from fungi",
       光る材料: "Glowing materials",
       "（うすい画面）": "(thin screens)",
+    },
+    "yamanaka-clock": {
+      "受精卵の細胞は、成長とともにいろいろな細胞に分かれていく。いちど分かれた細胞は、もとにはもどらないと考えられていた、という図":
+        "The cells of a fertilized egg divide into many kinds of cell as it grows. It was thought that a cell, once specialized, could not go back.",
+      受精卵: "Fertilized egg",
+      皮ふの細胞: "Skin cell",
+      神経の細胞: "Nerve cell",
+      筋肉の細胞: "Muscle cell",
+      "もどれない？": "No way back?",
+    },
+    "yamanaka-four": {
+      "マウスの皮ふの細胞に4つの遺伝子を入れると、いろいろな細胞になれる iPS細胞ができた、という図":
+        "Putting four genes into a mouse skin cell produced an iPS cell, which can become many kinds of cell.",
+      皮ふの細胞: "Skin cell",
+      "（マウス）": "(mouse)",
+      "4つの遺伝子": "Four genes",
+      iPS細胞: "iPS cell",
+      いろいろな細胞に: "Can become many",
+      なれる: "kinds of cell",
+      "2006年に発表（翌年、ヒトの細胞でも成功）":
+        "Published in 2006 (human cells the next year)",
+    },
+    "yamanaka-use": {
+      "患者の細胞からiPS細胞をつくり、病気の原因をさぐったり、薬をさがしたり、再生医療に使ったりする、という図":
+        "iPS cells are made from a patient’s cells and used to look for the causes of disease, to search for medicines, and for regenerative medicine.",
+      患者の: "Patient’s",
+      細胞: "cells",
+      iPS細胞: "iPS cells",
+      病気の原因をさぐる: "Finding causes of disease",
+      薬をさがす: "Searching for medicines",
+      再生医療: "Regenerative medicine",
+    },
+    "led-rgb": {
+      "赤・緑・青の3色の光がそろうと白い光になる。赤と緑のLEDは早くからあったが、青だけが30年ものあいだ作れなかった、という図":
+        "Red, green and blue light together make white light. Red and green LEDs existed early on, but blue alone could not be made for 30 years.",
+      "赤＋緑＋青＝白": "Red + green + blue = white",
+      "赤・緑のLED：早くからあった": "Red and green LEDs: existed early",
+      青のLED: "Blue LED",
+      "30年ものあいだ作れなかった": "Could not be made for 30 years",
+      "青がないと、白い光が作れない": "Without blue, no white light",
+    },
+    "led-layers": {
+      "LEDは、電子が多いn型の層と、電子が足りない（穴が多い）p型の層を重ねたもの。電子と穴がまん中で出会うと光が出る、という図":
+        "An LED is an n-type layer, with many electrons, stacked with a p-type layer, short of electrons (many holes). Light comes out when electrons and holes meet in the middle.",
+      "p型の層（電子が足りない＝穴が多い）":
+        "p-type layer (short of electrons = many holes)",
+      ここで出会って光が出る: "They meet here and give off light",
+      "n型の層（電子が多い）": "n-type layer (many electrons)",
+      "青い光には「窒化ガリウム」が必要。": "Blue light needs gallium nitride.",
+      "きれいな結晶も、p型の層も、作るのがむずかしかった":
+        "Both clean crystals and p-type layers were hard to make",
+    },
+    "led-compare": {
+      "明るさの効率は、白熱電球が16、蛍光灯が70近く、LEDの最高記録が300あまり（ルーメン毎ワット）。寿命は白熱電球が1000時間、蛍光灯が約1万時間、LEDが10万時間、というグラフ":
+        "A chart: efficiency is 16 for an incandescent bulb, nearly 70 for a fluorescent lamp and just over 300 for the LED record (lumens per watt). Lifetime is 1,000 hours for an incandescent bulb, about 10,000 hours for a fluorescent lamp and 100,000 hours for an LED.",
+      "同じ電気でどれだけ明るいか（ルーメン／ワット）":
+        "Brightness from the same electricity (lumens per watt)",
+      白熱電球: "Incandescent",
+      蛍光灯: "Fluorescent",
+      "70近く": "nearly 70",
+      "LED（記録）": "LED (record)",
+      "300あまり": "over 300",
+      "どれだけ長く使えるか（時間）": "How long it lasts (hours)",
+      "約10,000": "about 10,000",
+    },
+    "kajita-three": {
+      "ニュートリノには電子型・ミュー型・タウ型の3種類があり、飛んでいるあいだに別の型に変わることがある、という図":
+        "There are three types of neutrino — electron, muon and tau — and a neutrino can change into another type while it is flying.",
+      電子型: "Electron",
+      ミュー型: "Muon",
+      タウ型: "Tau",
+      "飛んでいるあいだに、別の型に変わる（ニュートリノ振動）":
+        "Changes type in flight (neutrino oscillation)",
+    },
+    "kajita-earth": {
+      "上の空から来るニュートリノは短い距離で届き、地球の裏側から来るニュートリノは1万キロ以上を飛んでくる。裏側から来たミュー型の半分近くが別の型に変わっていた、という図":
+        "Neutrinos from the sky above arrive after a short distance; those from the other side of the Earth fly more than 10,000 km. Nearly half of the muon type coming from the other side had changed into another type.",
+      地球: "Earth",
+      検出器: "Detector",
+      "上の空から（短い距離）": "From the sky above (short distance)",
+      地球の裏側から: "From the other side",
+      "（1万キロ以上）": "(over 10,000 km)",
+      半分近くが別の型に: "Nearly half changed type",
+    },
+    "kajita-mass": {
+      "ニュートリノの型が変わるということは、ニュートリノに質量があるということで、質量ゼロと考えていた理論の見直しが必要になった、という図":
+        "If neutrinos change type, they have mass, so the theory that had assumed zero mass needed to be revised.",
+      型が変わる: "Type changes",
+      質量がある: "Has mass",
+      理論の: "Theory must",
+      見直しへ: "be revised",
+    },
+    "omura-worm": {
+      "イベルメクチンは、目が見えなくなるオンコセルカ症と、手足がはれるリンパ系フィラリア症という、寄生虫による2つの病気にきく、という図":
+        "Ivermectin works against two diseases caused by parasites: onchocerciasis, which can cause blindness, and lymphatic filariasis, which makes limbs swell.",
+      イベルメクチン: "Ivermectin",
+      "オンコセルカ症（河川盲目症）": "Onchocerciasis (river blindness)",
+      目が見えなくなることがある: "Can cause loss of sight",
+      "リンパ系フィラリア症（象皮病）": "Lymphatic filariasis (elephantiasis)",
+      手足などがはれる: "Limbs and other parts swell",
+    },
+    "omura-soil": {
+      "土の中から見つけた新しい菌がつくる物質エバーメクチンをもとに、製薬会社との共同研究で薬イベルメクチンができた、という図":
+        "From avermectin, a substance made by a new microbe found in soil, the medicine ivermectin was created through joint research with a pharmaceutical company.",
+      土: "Soil",
+      新種の菌: "New microbe",
+      "（放線菌）": "(actinomycete)",
+      エバー: "Aver-",
+      メクチン: "mectin",
+      イベル: "Iver-",
+      "静岡県・川奈": "Kawana, Shizuoka",
+      大村が発見: "Found by Omura",
+      菌がつくる物質: "Made by the microbe",
+      薬: "Medicine",
+      アメリカのメルク社との共同研究で薬になった:
+        "Became a medicine through joint research with Merck (USA)",
+    },
+    "omura-timeline": {
+      "1981年に動物の薬として発売、1987年に人の薬として承認、1988年から無償でくばりはじめ、2012年には世界で3億人以上に使われた、という年表":
+        "A timeline: sold as a medicine for animals in 1981, approved as a medicine for people in 1987, given free of charge from 1988, and used by more than 300 million people worldwide in 2012.",
+      "1981年": "1981",
+      動物の薬: "Sold for",
+      として発売: "animals",
+      "1987年": "1987",
+      人の薬: "Approved",
+      として承認: "for people",
+      "1988年": "1988",
+      無償で: "Free supply",
+      くばりはじめる: "begins",
+      "2012年": "2012",
+      "3億人以上に": "Used by over",
+      使われる: "300 million",
+      イベルメクチンのあゆみ: "The path of ivermectin",
     },
   };
