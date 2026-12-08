@@ -58,6 +58,10 @@ export const TSUCHIMIKADOTEI: KyotoSpot = {
       id: "konoetei",
       text: "近衛邸跡も、天皇の仮のすまい（御所）として使われたやしきのあとです。2つをくらべてみましょう。",
     },
+    {
+      id: "biwadono",
+      text: "枇杷殿跡も、道長にゆかりのある平安時代のやしきのあとで、一条天皇がすみました。",
+    },
   ],
   missions: [
     {
