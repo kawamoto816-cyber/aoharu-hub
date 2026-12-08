@@ -53,6 +53,10 @@ export const AGATAI: KyotoSpot = {
       id: "konoetei",
       text: "近衛邸跡にも、孝明天皇の和歌が伝わっています。和歌にでてくる花をくらべてみましょう。",
     },
+    {
+      id: "demizunoogawa",
+      text: "出水の小川も、京都御苑の中の水の流れで、和歌によまれています。",
+    },
   ],
   missions: [
     {
