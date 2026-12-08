@@ -1439,4 +1439,66 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
         "After a long debate, Cajal’s view was accepted",
       図はイメージです: "Schematic",
     },
+    "jjthomson-tube": {
+      "空気をぬいたガラス管に電気を流すと出る「陰極線」の正体は何か、という問いの図":
+        "The question: what are the “cathode rays” that appear when electricity is passed through a glass tube with the air removed?",
+      "陰極（−）": "Cathode (−)",
+      空気をぬいたガラス管: "Glass tube with the air removed",
+      "この「陰極線」の正体は？": "What are these “cathode rays”?",
+    },
+    "jjthomson-mass": {
+      "陰極線のつぶ（電子）は、いちばん軽い水素の原子より、およそ1000分の1しか重さがない、という図":
+        "The particles of the cathode rays (electrons) have only about one thousandth of the mass of the atom of hydrogen, the lightest atom.",
+      水素の原子: "Hydrogen atom",
+      いちばん軽い原子: "The lightest atom",
+      "電子（−）": "Electron (−)",
+      "重さは、水素の原子のおよそ1000分の1（授賞式のスピーチ）":
+        "Mass about 1/1000 of the hydrogen atom (award ceremony speech)",
+    },
+    "jjthomson-timeline": {
+      "J.J.トムソンの年表": "A timeline of J.J. Thomson",
+      "1884年": "1884",
+      ケンブリッジのキャベンディッシュ教授に:
+        "Cavendish Professor at Cambridge",
+      "1897年": "1897",
+      "王立研究所の講演で発表（4月30日）":
+        "Announced at the Royal Institution (30 April)",
+      "1906年": "1906",
+      ノーベル物理学賞: "Nobel Prize in Physics",
+      "1908年": "1908",
+      ナイトの称号: "Knighted",
+      "1937年": "1937",
+      息子のジョージもノーベル物理学賞:
+        "His son George also wins the Physics Prize",
+    },
+    "moissan-hard": {
+      "フッ素は激しく反応し、水のないフッ化水素は電気を通さないので、取り出せなかった":
+        "Fluorine reacts violently, and hydrogen fluoride without water does not conduct electricity, so it could not be isolated.",
+      すぐに激しく反応: "Reacts at once, violently",
+      冷たい水とも反応する: "Reacts even with cold water",
+      水のないフッ化水素: "Water-free hydrogen fluoride",
+      電気を通さない: "Does not conduct electricity",
+      電気分解ができない: "Electrolysis impossible",
+    },
+    "moissan-electrolysis": {
+      "フッ化カリウムをとかしたフッ化水素を、0度より低い温度で電気分解する":
+        "Hydrogen fluoride with potassium fluoride dissolved in it is electrolysed below 0 °C.",
+      フッ化水素: "Hydrogen fluoride",
+      "＋フッ化カリウム": "+ potassium fluoride",
+      "＋極に": "At the + pole:",
+      フッ素の気体: "fluorine gas",
+      "0度より低い温度でも液体のまま電気分解できた（1885年）":
+        "It stayed liquid below 0 °C and could be electrolysed (1885)",
+    },
+    "moissan-gas": {
+      "1886年、フッ素を初めて取り出し、何時間もつづけて気体を得られるようになった":
+        "In 1886 he isolated fluorine for the first time and became able to obtain the gas continuously for hours.",
+      "1886年": "1886",
+      フッ素を取り出す: "Fluorine isolated",
+      炭素: "Carbon",
+      ケイ素: "Silicon",
+      水素: "Hydrogen",
+      "炭素・ケイ素とはふつうの温度で、水素とは約－230度でも反応する":
+        "Reacts with carbon and silicon at ordinary temperature, and with hydrogen even at about −230 °C",
+    },
   };
