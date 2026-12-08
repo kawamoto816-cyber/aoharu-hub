@@ -1095,4 +1095,139 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "同じ骨組みをもつなかま。プリンは1898年に合成":
         "A family with the same skeleton. Purine was synthesized in 1898",
     },
+    "ross-question": {
+      "マラリアの原虫は血の中にいるとわかっていた。どうやって体に入るのかがわからなかった":
+        "It was known that the malaria parasite is in the blood. How it gets into the body was not known.",
+      わかっていた: "Known",
+      "血の中に原虫（ラヴラン）": "Parasites in the blood (Laveran)",
+      わからなかった: "Not known",
+      "どうやって体に入る？": "How does it get into the body?",
+      "マンソンの考え：蚊が運ぶのでは？":
+        "Manson’s idea: might mosquitoes carry it?",
+    },
+    "ross-cycle": {
+      "蚊が血をすう。原虫は蚊の体の中で育つ。その蚊がまたさすと、原虫がうつる":
+        "A mosquito sucks blood. The parasite develops inside the mosquito. When that mosquito bites again, the parasite is passed on.",
+      "鳥・人": "Bird / human",
+      蚊: "Mosquito",
+      原虫が育つ: "Parasite develops",
+      血をすうと原虫が蚊へ:
+        "Sucking blood takes the parasite into the mosquito",
+      "その蚊がさすと、原虫がうつる":
+        "When that mosquito bites, the parasite is passed on",
+      "ロスは鳥のマラリアで確かめた。人ではグラッシらが確かめた":
+        "Ross confirmed it with bird malaria; Grassi and others confirmed it in humans",
+    },
+    "ross-timeline": {
+      ロスの年表: "A timeline of Ross",
+      "1881年": "1881",
+      インド医務局に入る: "Joins the Indian Medical Service",
+      "1894年": "1894",
+      インドで実験を始める: "Begins experiments in India",
+      "1897年": "1897",
+      "蚊の胃のかべに原虫を見つける（8月）":
+        "Finds the parasite in a mosquito’s stomach wall (August)",
+      "1899年": "1899",
+      リバプール熱帯医学校へ: "To the Liverpool School of Tropical Medicine",
+      "1902年": "1902",
+      "ノーベル生理学・医学賞": "Nobel Prize in Physiology or Medicine",
+    },
+    "zeeman-question": {
+      "ファラデー、マクスウェルから、ゼーマンの問いへ":
+        "From Faraday and Maxwell to Zeeman’s question.",
+      ファラデー: "Faraday",
+      磁気が光の偏光の向きを回す: "Magnetism rotates the polarization of light",
+      マクスウェル: "Maxwell",
+      光は電磁波と考えた: "Regarded light as an electromagnetic wave",
+      ゼーマン: "Zeeman",
+      "光を出すもとに磁気は効く？":
+        "Does magnetism affect the source of light?",
+    },
+    "zeeman-split": {
+      "磁場がないと1本の線。磁場の中では、何本かの線に分かれる":
+        "With no magnetic field, one line. In a magnetic field, it splits into several lines.",
+      "磁場なし：1本": "No field: one line",
+      "磁場の中：何本かに分かれる": "In a field: splits into several",
+      "図はイメージです（分かれる本数や間かくは、条件でかわります）":
+        "Schematic (the number and spacing of the lines vary with conditions)",
+    },
+    "zeeman-pair": {
+      "ローレンツの電子論（理論）が、ゼーマンの発見（実験）を説明し、細かい点まで予想した":
+        "Lorentz’s electron theory (theory) explained Zeeman’s discovery (experiment) and predicted even the fine points.",
+      "ローレンツ（理論）": "Lorentz (theory)",
+      "1892年 電子論": "1892: electron theory",
+      分かれ方を説明し: "Explains the splitting,",
+      細かい点まで予想: "predicts fine points",
+      "ゼーマン（実験）": "Zeeman (experiment)",
+      "1896年 線が分かれる": "1896: lines split",
+      予想された点も: "Later confirms",
+      あとで確かめた: "the predictions",
+      "1902年 先生と教え子が2人で受賞":
+        "1902: teacher and pupil share the prize",
+      授賞式のスピーチの説明をもとにした図:
+        "Based on the account in the award ceremony speech",
+    },
+    "arrhenius-question": {
+      "真水にはほとんど電気が流れないが、塩をとかした水には流れる。なぜか":
+        "Hardly any electricity flows through pure water, but it flows through water with salt dissolved in it. Why?",
+      真水: "Pure water",
+      ほとんど流れない: "Hardly flows",
+      塩をとかした水: "Water with salt",
+      電気が流れる: "Electricity flows",
+    },
+    "arrhenius-ions": {
+      "塩は水にとけると、プラスのイオンとマイナスのイオンに分かれる":
+        "When salt dissolves in water, it splits into positive ions and negative ions.",
+      塩: "Salt",
+      水にとかす: "Dissolve in water",
+      "＋と－のイオンに分かれる（電離）":
+        "Splits into + and − ions (dissociation)",
+    },
+    "arrhenius-timeline": {
+      アレニウスの年表: "A timeline of Arrhenius",
+      "1884年": "1884",
+      "博士論文で電離を結論（はじめは認められず）":
+        "Concludes dissociation in his thesis (not accepted at first)",
+      "1886年": "1886",
+      オストワルトらのもとで研究: "Works with Ostwald and others",
+      "1895年": "1895",
+      ストックホルムで物理学の教授に: "Professor of physics in Stockholm",
+      "1903年": "1903",
+      ノーベル化学賞: "Nobel Prize in Chemistry",
+      "1905年": "1905",
+      ノーベル物理化学研究所の所長に:
+        "Director, Nobel Institute for Physical Chemistry",
+    },
+    "becquerel-question": {
+      "X線が出るとき管が光っていたので、光る物（りん光を出す物）もX線を出すのではないか、と考えた、という図":
+        "Because the tube glowed when X-rays were given off, he wondered whether things that glow (phosphorescent substances) might also give off X-rays.",
+      X線の管: "X-ray tube",
+      ぼんやり光っていた: "It glowed faintly",
+      "光る物（ウランの塩など）も": "Do glowing things (uranium salts",
+      "X線を出すのでは？": "etc.) also give off X-rays?",
+      "ポアンカレとX線の話をしたあと、確かめることにした":
+        "After talking about X-rays with Poincaré, he decided to test it",
+    },
+    "becquerel-plate": {
+      "黒い紙でつつんだ写真の板の上にウランの塩をおくと、光を当てなくても、板が黒くなった、という図":
+        "When uranium salts were placed on a photographic plate wrapped in black paper, the plate darkened even without light shining on them.",
+      黒い紙でつつんだ写真の板: "Photographic plate wrapped in black paper",
+      ウランの塩: "Uranium salts",
+      "光を当てなくても…": "Even without light…",
+      板が黒くなった: "The plate darkened",
+      "1896年、ウランは自分で、見えない放射線を出していた":
+        "1896: uranium was giving off invisible radiation by itself",
+    },
+    "becquerel-timeline": {
+      放射能の発見からノーベル賞までの年表:
+        "A timeline from the discovery of radioactivity to the Nobel Prize.",
+      "1896年": "1896",
+      "ベクレルが、ウランの出す放射線を見つける":
+        "Becquerel finds the radiation given off by uranium",
+      その後: "After that",
+      "キュリー夫妻が、ほかの元素を調べる": "The Curies examine other elements",
+      "ポロニウム・ラジウムを見つける": "and find polonium and radium",
+      "1903年": "1903",
+      "3人でノーベル物理学賞": "Nobel Prize in Physics for the three",
+    },
   };

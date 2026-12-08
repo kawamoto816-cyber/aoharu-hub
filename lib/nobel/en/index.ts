@@ -8,6 +8,10 @@ import { COOPER_EN } from "./cooper";
 import { BARDEEN_EN } from "./bardeen";
 import { SCHRIEFFER_EN } from "./schrieffer";
 import { TOMONAGA_EN } from "./tomonaga";
+import { BECQUEREL_EN } from "./becquerel";
+import { ARRHENIUS_EN } from "./arrhenius";
+import { ZEEMAN_EN } from "./zeeman";
+import { ROSS_EN } from "./ross";
 import { EFISCHER_EN } from "./efischer";
 import { VANTHOFF_EN } from "./vanthoff";
 import { RONTGEN_EN } from "./rontgen";
@@ -57,6 +61,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   fukui: FUKUI_EN,
   esaki: ESAKI_EN,
   tomonaga: TOMONAGA_EN,
+  becquerel: BECQUEREL_EN,
+  arrhenius: ARRHENIUS_EN,
+  zeeman: ZEEMAN_EN,
+  ross: ROSS_EN,
   efischer: EFISCHER_EN,
   vanthoff: VANTHOFF_EN,
   rontgen: RONTGEN_EN,
@@ -107,6 +115,10 @@ export function enLabel(s: string): string {
     .replace(/パブリックドメイン/g, "Public domain")
     .replace(/修復：/g, "restoration: ")
     .replace(/（ベルリン）/g, " (Berlin)")
+    .replace(/作者不明/g, "Unknown author")
+    .replace(/ノーベル財団の資料/g, "Nobel Foundation materials")
+    .replace(/ノーベル財団/g, "Nobel Foundation")
+    .replace(/既知の著作権の制限なし/g, "No known copyright restrictions")
     .replace(/（(\d{4})年 物理学賞）/g, " (Physics $1)")
     .replace(/（(\d{4})年 化学賞）/g, " (Chemistry $1)")
     .replace(/（(\d{4})年 生理学・医学賞）/g, " (Physiology or Medicine $1)")
