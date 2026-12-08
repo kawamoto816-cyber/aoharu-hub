@@ -708,7 +708,10 @@ export type NobelFigKey =
   | "sutherland-camp"
   | "cooper-zero"
   | "cooper-pair"
-  | "cooper-bcs";
+  | "cooper-bcs"
+  | "bardeen-tube"
+  | "bardeen-semi"
+  | "bardeen-twice";
 
 export interface NobelLaureate {
   id: string;

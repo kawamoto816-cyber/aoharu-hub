@@ -35119,6 +35119,161 @@ function CooperBcs() {
   );
 }
 
+function BardeenTube() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>大きな電子管から、小さな半導体の増幅器へ</title>
+      <rect
+        x="50"
+        y="25"
+        width="70"
+        height="100"
+        rx="35"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <line x1="70" y1="125" x2="70" y2="145" stroke={INK} strokeWidth="2" />
+      <line x1="100" y1="125" x2="100" y2="145" stroke={INK} strokeWidth="2" />
+      <text
+        x="85"
+        y="80"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        電子管
+      </text>
+      <line x1="150" y1="80" x2="205" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="205,74 215,80 205,86" fill={INK} />
+      <rect
+        x="240"
+        y="65"
+        width="40"
+        height="30"
+        rx="4"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="260"
+        y="115"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        半導体で小さく？
+      </text>
+    </svg>
+  );
+}
+
+function BardeenSemi() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>小さな信号を、大きな信号にする増幅器</title>
+      <path
+        d="M20 80 q10 -10 20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+      />
+      <text x="60" y="120" textAnchor="middle" fontSize="10" {...T}>
+        小さな信号
+      </text>
+      <rect
+        x="130"
+        y="50"
+        width="90"
+        height="60"
+        rx="10"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="175"
+        y="85"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        半導体
+      </text>
+      <path
+        d="M240 80 q10 -40 20 0 t20 0 t20 0 t20 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="3"
+      />
+      <text x="290" y="135" textAnchor="middle" fontSize="10" {...T}>
+        大きな信号
+      </text>
+    </svg>
+  );
+}
+
+function BardeenTwice() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1956年はトランジスタ、1972年は超伝導で受賞</title>
+      <rect
+        x="25"
+        y="35"
+        width="145"
+        height="80"
+        rx="12"
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="97"
+        y="65"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        1956年
+      </text>
+      <text x="97" y="90" textAnchor="middle" fontSize="11" {...T}>
+        トランジスタ
+      </text>
+      <rect
+        x="190"
+        y="35"
+        width="145"
+        height="80"
+        rx="12"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="262"
+        y="65"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        1972年
+      </text>
+      <text x="262" y="90" textAnchor="middle" fontSize="11" {...T}>
+        超伝導（BCS理論）
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" {...T}>
+        物理学賞を2回
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -35794,6 +35949,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "cooper-zero": CooperZero,
   "cooper-pair": CooperPair,
   "cooper-bcs": CooperBcs,
+  "bardeen-tube": BardeenTube,
+  "bardeen-semi": BardeenSemi,
+  "bardeen-twice": BardeenTwice,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

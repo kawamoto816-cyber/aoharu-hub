@@ -74,6 +74,10 @@ export const COOPER: NobelLaureate = {
       "超伝導の理論の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    {
+      label: "ジョン・バーディーン（一緒に受賞。BCS の B）",
+      href: "/learn/nobel/bardeen",
+    },
     { label: "中学理科（電流と抵抗）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・電気抵抗）", href: "/learn/ko-rika" },
     {
