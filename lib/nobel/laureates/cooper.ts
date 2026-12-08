@@ -75,6 +75,10 @@ export const COOPER: NobelLaureate = {
   },
   related: [
     {
+      label: "ロバート・シュリーファー（一緒に受賞。BCS の S）",
+      href: "/learn/nobel/schrieffer",
+    },
+    {
       label: "ジョン・バーディーン（一緒に受賞。BCS の B）",
       href: "/learn/nobel/bardeen",
     },
