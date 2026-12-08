@@ -17,6 +17,7 @@ import { SHIMOGAMO_EN } from "./shimogamo";
 import { TENRYUJI_EN } from "./tenryuji";
 import { TOJI_EN } from "./toji";
 import type { KyotoEn } from "./types";
+import { UJIGAMI_EN } from "./ujigami";
 
 // 京都観光の技法の英語版。英語の文がある寺社だけ、/en/learn/kyoto/spots/<id> ができる。
 
@@ -38,6 +39,7 @@ export const KYOTO_EN: Record<string, KyotoEn> = {
   shimogamo: SHIMOGAMO_EN,
   tenryuji: TENRYUJI_EN,
   toji: TOJI_EN,
+  ujigami: UJIGAMI_EN,
 };
 
 export const KYOTO_EN_HOME = "/en/learn/kyoto";
