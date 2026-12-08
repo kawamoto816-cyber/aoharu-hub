@@ -1,0 +1,41 @@
+import type { KyotoKata, KyotoSpot, KyotoValueKey } from "../types";
+import { KINKAKUJI_EN } from "./kinkakuji";
+import { RYOANJI_EN } from "./ryoanji";
+import type { KyotoEn } from "./types";
+
+// 京都観光の技法の英語版。英語の文がある寺社だけ、/en/learn/kyoto/spots/<id> ができる。
+
+export const KYOTO_EN: Record<string, KyotoEn> = {
+  kinkakuji: KINKAKUJI_EN,
+  ryoanji: RYOANJI_EN,
+};
+
+export const KYOTO_EN_HOME = "/en/learn/kyoto";
+export const kyotoEnHref = (id: string) => `${KYOTO_EN_HOME}/spots/${id}`;
+export const getKyotoEn = (id: string): KyotoEn | undefined => KYOTO_EN[id];
+
+export const KIND_LABEL_EN: Record<KyotoSpot["kind"], string> = {
+  tera: "Temple",
+  jinja: "Shrine",
+  shiro: "Castle",
+  rikyu: "Imperial palace or villa",
+  iseki: "Historic site",
+};
+
+/** 6つの見方の型（英語版では lens とよぶ） */
+export const KATA_LABEL_EN: Record<KyotoKata, string> = {
+  ricchi: "Setting",
+  tatemono: "Buildings",
+  butsuzo: "Buddhas and deities",
+  niwa: "Gardens",
+  sakuhin: "Art",
+  kurashi: "Daily life",
+};
+
+export const VALUE_LABEL_EN: Record<KyotoValueKey, string> = {
+  古さ: "Age",
+  文化財: "Cultural properties",
+  歴史の舞台: "Stage of history",
+  技: "Craft",
+  影響: "Influence",
+};

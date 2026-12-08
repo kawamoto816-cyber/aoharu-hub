@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EnShell } from "@/components/en/EnShell";
+import { KYOTO_EN, KYOTO_EN_HOME } from "@/lib/kyoto/en";
 import { NOBEL_EN, NOBEL_EN_HOME } from "@/lib/nobel/en";
 
 // /en: 英語版の入口。いまはノーベル賞（理科）だけ。京都・美術は、英語の文ができたらここに足す。
@@ -45,6 +46,16 @@ export default function Page() {
             <span className="block text-[14px] text-[#3A3D55]">
               {Object.keys(NOBEL_EN).length} laureates so far. What was unknown,
               how they thought about it, how it was confirmed.
+            </span>
+          </Link>
+          <Link
+            href={KYOTO_EN_HOME}
+            className="block rounded-[12px] border border-[#E4E2D8] bg-white px-4 py-4 text-[#15172B] no-underline hover:border-[#B8892E]"
+          >
+            <b className="block text-[18px]">Kyoto, with a trained eye</b>
+            <span className="block text-[14px] text-[#3A3D55]">
+              {Object.keys(KYOTO_EN).length} places so far. What to look at, the
+              stories behind it, and why it is valued.
             </span>
           </Link>
         </div>
