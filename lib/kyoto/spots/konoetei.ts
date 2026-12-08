@@ -58,6 +58,10 @@ export const KONOETEI: KyotoSpot = {
   ],
   compare: [
     {
+      id: "kujotei",
+      text: "九條邸跡も、京都御苑の中にある五摂家の屋敷のあとです。のこっているものをくらべてみましょう。",
+    },
+    {
       id: "kaninnomiya",
       text: "閑院宮邸跡も、京都御苑の中のやしきのあとです。宮家と摂家のちがいを調べてみましょう。",
     },
