@@ -8,9 +8,12 @@ import { HINOKI_EN } from "./hinoki";
 import { KAEN_EN } from "./kaen";
 import { KAKITSUBATA_EN } from "./kakitsubata";
 import { KOHAKUBAI_EN } from "./kohakubai";
+import { NACHI_EN } from "./nachi";
 import { SHORIN_EN } from "./shorin";
 import type { ArtEn } from "./types";
+import { YATSUHASHI_EN } from "./yatsuhashi";
 import { YOHEN_EN } from "./yohen";
+import { YORITOMO_EN } from "./yoritomo";
 
 // アート鑑賞の技法の英語版。英語の文がある作品だけ、/en/learn/art/works/<id> ができる。
 
@@ -24,8 +27,11 @@ export const ART_EN: Record<string, ArtEn> = {
   kaen: KAEN_EN,
   kakitsubata: KAKITSUBATA_EN,
   kohakubai: KOHAKUBAI_EN,
+  nachi: NACHI_EN,
   shorin: SHORIN_EN,
+  yatsuhashi: YATSUHASHI_EN,
   yohen: YOHEN_EN,
+  yoritomo: YORITOMO_EN,
 };
 
 export const ART_EN_HOME = "/en/learn/art";
