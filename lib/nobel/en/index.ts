@@ -7,6 +7,10 @@ import { SUTHERLAND_EN } from "./sutherland";
 import { COOPER_EN } from "./cooper";
 import { BARDEEN_EN } from "./bardeen";
 import { SCHRIEFFER_EN } from "./schrieffer";
+import { TOMONAGA_EN } from "./tomonaga";
+import { TONEGAWA_EN } from "./tonegawa";
+import { FUKUI_EN } from "./fukui";
+import { ESAKI_EN } from "./esaki";
 
 // 英語版があるノーベル賞のページ。ここにある id だけ /en/learn/nobel/[id] ができ、サイトマップにのる。
 // 足すとき：lib/nobel/en/<id>.ts を作り、下の import と表に1行ずつ足す。
@@ -22,6 +26,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   cooper: COOPER_EN,
   bardeen: BARDEEN_EN,
   schrieffer: SCHRIEFFER_EN,
+  tonegawa: TONEGAWA_EN,
+  fukui: FUKUI_EN,
+  esaki: ESAKI_EN,
+  tomonaga: TOMONAGA_EN,
 };
 
 export const getNobelEn = (id: string): NobelEn | undefined => NOBEL_EN[id];
