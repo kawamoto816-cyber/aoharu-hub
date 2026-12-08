@@ -118,4 +118,109 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       図で計算する方法: "Diagram method",
       "1965年 3人で受賞": "1965: prize shared by three",
     },
+    "esaki-wall": {
+      "ボールはかべをこえられずにはね返るが、波としてふるまう電子は、うすいかべならすりぬけることがある、という図":
+        "A ball cannot get over a wall and bounces back, but an electron, which behaves as a wave, can sometimes pass through a thin wall.",
+      ふつうのボール: "An ordinary ball",
+      こえられない: "Cannot get over",
+      "（はね返る）": "(bounces back)",
+      "電子（波としてふるまう）": "Electron (acts as a wave)",
+      すりぬける: "Passes through",
+      うすいかべ: "Thin wall",
+    },
+    "esaki-diode": {
+      "江崎が半導体の中でトンネル効果を確かめ、それを使った部品「トンネルダイオード（エサキダイオード）」が生まれた、という図":
+        "Esaki confirmed the tunnel effect in a semiconductor, and a component using it, the “tunnel diode (Esaki diode),” was born.",
+      半導体で: "A very thin",
+      ごくうすい: "wall in a",
+      かべをつくる: "semiconductor",
+      電子が: "Electrons",
+      すりぬける: "pass through",
+      "（トンネル効果）": "(tunnel effect)",
+      トンネル: "Tunnel",
+      ダイオード: "diode",
+      回路図でのダイオードの記号: "The symbol for a diode in circuit diagrams",
+    },
+    "esaki-three": {
+      "1973年のノーベル物理学賞は、半分を江崎とジェーバーが分け（4分の1ずつ）、のこり半分をジョセフソンが受けた、という図":
+        "Half of the 1973 Nobel Prize in Physics was divided between Esaki and Giaever (one quarter each), and the other half went to Josephson.",
+      江崎玲於奈: "Leo Esaki",
+      半導体の: "Semiconductor",
+      トンネル効果: "tunnel effect",
+      ジェーバー: "Giaever",
+      超伝導体の: "Superconductor",
+      ジョセフソン: "Josephson",
+      超伝導体を流れる: "Theory of currents",
+      電流の理論: "in superconductors",
+      "4分の1": "1/4",
+      "2分の1": "1/2",
+      "1973年 ノーベル物理学賞の分け方":
+        "How the 1973 Nobel Prize in Physics was shared",
+    },
+    "fukui-question": {
+      "2つの分子が近づいたとき、分子のどの場所で反応が起きるのかを前もって知る物差しがなかった、という図":
+        "When two molecules approach, there was no yardstick for knowing in advance where on the molecules the reaction would happen.",
+      分子A: "Molecule A",
+      分子B: "Molecule B",
+      "どの場所で反応する？": "Where does it react?",
+      前もって見通す物差しがなかった: "There was no yardstick to predict it",
+    },
+    "fukui-frontier": {
+      "分子の電子の軌道のうち、電子が入っているいちばん外側の軌道と、いちばん入りやすい空いた軌道の2つ（フロンティア軌道）が反応を決める、という図":
+        "Of a molecule’s electron orbitals, two decide the reaction: the outermost orbital holding electrons and the empty orbital that is easiest to enter (the frontier orbitals).",
+      "↑ エネルギーが高い": "↑ Higher energy",
+      分子A: "Molecule A",
+      分子B: "Molecule B",
+      電子がうつる: "Electrons move",
+      いちばん外側の: "Outermost orbital",
+      電子がいる軌道: "with electrons",
+      いちばん入りやすい: "Empty orbital",
+      空いた軌道: "easiest to enter",
+      "この2つ（赤い線）＝フロンティア軌道":
+        "These two (red lines) = frontier orbitals",
+    },
+    "fukui-timeline": {
+      "1952年に最初の論文、1960年代の半ばに福井とホフマンが別々に軌道の対称性で反応の進み方を説明、1981年に2人で受賞、という年表の図":
+        "A timeline: the first paper in 1952; in the mid-1960s Fukui and Hoffmann separately explained how reactions proceed by the symmetry of orbitals; in 1981 the two shared the prize.",
+      "1952年": "1952",
+      最初の論文: "First paper",
+      "（あまり注目されず）": "(little noticed)",
+      "1960年代半ば": "Mid-1960s",
+      福井とホフマンが別々に: "Fukui and Hoffmann, separately,",
+      軌道の対称性で説明: "explain by orbital symmetry",
+      "1981年": "1981",
+      "2人で": "Two share the",
+      ノーベル化学賞: "Chemistry Prize",
+      最初の論文から受賞まで29年: "29 years from the first paper to the prize",
+    },
+    "tonegawa-question": {
+      "抗体は何億種類もあるのに、遺伝子の数はそれよりずっと少ない。少ない遺伝子からどうやって多くの抗体を作るのかがなぞだった、という図":
+        "There are hundreds of millions of kinds of antibody, yet far fewer genes. How so many antibodies are made from so few genes was a mystery.",
+      遺伝子の数: "Number of genes",
+      ずっと少ない: "Far fewer",
+      抗体は何億種類: "Hundreds of millions of antibodies",
+      "少ない遺伝子から、どうやって？": "From so few genes — how?",
+      "Y の形は抗体を表す": "The Y shapes stand for antibodies",
+    },
+    "tonegawa-parts": {
+      "抗体の遺伝子はいくつかの部品に分かれていて、細胞が育つあいだに部品を選んで組み合わせるので、少ない部品から多くの種類ができる、という図":
+        "Antibody genes are divided into several parts; as the cell develops, parts are chosen and combined, so many kinds arise from few parts.",
+      "遺伝子の部品（グループごとに、いくつかずつある）":
+        "Gene parts (several in each group)",
+      "1つずつ選んで、つなぐ": "Choose one of each and join",
+      抗体その1: "Antibody 1",
+      抗体その2: "Antibody 2",
+      "抗体その3 …": "Antibody 3 …",
+      "部品は少なくても、組み合わせで種類が増える":
+        "Few parts, but combinations multiply the kinds",
+    },
+    "tonegawa-compare": {
+      "1976年の研究で、ネズミの胎児の細胞と、抗体を作る細胞とで、抗体の遺伝子の並び方がちがうことを示した、という図":
+        "The 1976 study showed that the arrangement of the antibody genes differs between cells of a mouse embryo and cells that make antibodies.",
+      胎児の細胞: "Embryo cell",
+      もとの並び方: "Original arrangement",
+      抗体を作る細胞: "Antibody-making cell",
+      "並び方が変わっている（組みかえ）": "Arrangement changed (recombination)",
+      "1976年の研究": "The 1976 study",
+    },
   };
