@@ -7,6 +7,7 @@ import { approveAllQueuedEmailsAction } from "./actions";
 import { PATTERN_LABEL, VARIANTS, VARIANT_LABEL } from "@/lib/sales/patterns";
 import { getServiceAccount } from "@/lib/metrics/google-auth";
 import { formReasonBreakdown } from "@/lib/sales/forms";
+import { PLACES_DETAILS_CAP, PLACES_SEARCH_CAP, getPlacesUsage } from "@/lib/sales/places-usage";
 
 // /admin/sales: 法人営業の見込み先リスト（Places APIでの発見〜提案〜送信）と
 // 送信数・開封・返信・面談のアクション履歴を一覧する (@bluespring.co.jp でログインした人だけ)。
@@ -64,7 +65,7 @@ export default async function AdminSalesPage() {
     );
   }
 
-  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons] = await Promise.all([
+  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage] = await Promise.all([
     salesFunnelStats(),
     listRecentOutreach(50),
     leadsPipelineStats(),
@@ -74,6 +75,7 @@ export default async function AdminSalesPage() {
     salesVariantStats().catch(() => null),
     leadsBreakdown().catch(() => null),
     formReasonBreakdown().catch(() => null),
+    getPlacesUsage().catch(() => null),
   ]);
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "—");
   const openRate = stats.sent ? Math.round((stats.opened / stats.sent) * 100) : 0;
@@ -162,6 +164,12 @@ export default async function AdminSalesPage() {
                 .join("／")}
             </p>
           </div>
+        )}
+        {placesUsage && (
+          <p className="mt-3 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs leading-relaxed text-slate-600">
+            <b className="text-slate-800">見込み先を拾う回数（{placesUsage.month}・無料の回数の中におさめています）</b>
+            ：検索 {placesUsage.search}／{PLACES_SEARCH_CAP}回、くわしい情報 {placesUsage.details}／{PLACES_DETAILS_CAP}回。上限に届くと、その月はそこで止まり、翌月に続きから拾います。このアプリが数えた回数で、Google の請求の数字そのものではありません。
+          </p>
         )}
         {leadsStats.byStatus.queued > 0 && (
           <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-800">

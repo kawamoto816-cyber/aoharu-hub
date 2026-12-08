@@ -47,6 +47,28 @@ export async function textSearch(query: string, pageSize = 20): Promise<PlaceSum
     .map((p) => ({ id: p.id, name: p.displayName!.text!, address: p.formattedAddress ?? null }));
 }
 
+/** テキスト検索を1ページぶん（20件まで）。next があれば、それを渡すと続きのページ（全部で60件まで）。1ページごとに1回と数えられる */
+export async function textSearchPage(query: string, pageToken?: string): Promise<{ places: PlaceSummary[]; next: string | null }> {
+  const res = await fetch(`${BASE}/places:searchText`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Goog-Api-Key": apiKey(),
+      "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,nextPageToken",
+    },
+    body: JSON.stringify({ textQuery: query, languageCode: "ja", regionCode: "JP", pageSize: 20, ...(pageToken ? { pageToken } : {}) }),
+  });
+  if (!res.ok) throw new Error(`Places textSearch ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const json = (await res.json()) as {
+    places?: { id: string; displayName?: { text?: string }; formattedAddress?: string }[];
+    nextPageToken?: string;
+  };
+  const places = (json.places ?? [])
+    .filter((p) => p.id && p.displayName?.text)
+    .map((p) => ({ id: p.id, name: p.displayName!.text!, address: p.formattedAddress ?? null }));
+  return { places, next: json.nextPageToken ?? null };
+}
+
 /** 公式サイトURL・電話番号だけを取る (1件ずつ) */
 export async function placeDetails(placeId: string): Promise<PlaceDetail> {
   const res = await fetch(`${BASE}/places/${placeId}`, {

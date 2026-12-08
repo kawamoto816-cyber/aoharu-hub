@@ -1,7 +1,8 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { jstNow } from "@/lib/social/queue";
 import { upsertDriveDoc, SALES_FOLDER_ID } from "./outreach";
-import { placeDetails, textSearch } from "./places";
+import { placeDetails, textSearchPage } from "./places";
+import { PLACES_DETAILS_CAP, PLACES_SEARCH_CAP, getPlacesUsage, savePlacesUsage } from "./places-usage";
 import { ACTIVE_PATTERNS, CAMPAIGN_ONLY_PATTERNS, buildProposal, type LeadForProposal, type PatternKey, type ProposalPattern } from "./patterns";
 import { isUsableEmail, isUsableFormUrl } from "./contact";
 
@@ -275,6 +276,9 @@ export interface HarvestResult {
   placesFound: number;
   leadsAdded: number;
   nextIndex: number;
+  /** その月の無料の回数の上限で止まったとき、どちらの上限か */
+  capped: "search" | "details" | null;
+  usage: { month: string; search: number; details: number };
 }
 
 /**
@@ -295,6 +299,8 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
   let combosProcessed = 0;
   let placesFound = 0;
   let leadsAdded = 0;
+  const usage = await getPlacesUsage();
+  let capped: "search" | "details" | null = null;
 
   for (let i = 0; i < combosPerRun; i++) {
     if (Date.now() - started > budgetMs) break;
@@ -302,11 +308,22 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
     index = (index + 1) % combos.length;
     combosProcessed += 1;
 
+    // 1つの組み合わせで3ページ（60件）まで見る。その月の無料の回数（places-usage.ts）をこえそうなら、そこでやめる。
+    let pageToken: string | undefined;
+    for (let page = 0; page < 3; page++) {
+    if (Date.now() - started > budgetMs) break;
+    if (usage.search >= PLACES_SEARCH_CAP) {
+      capped = "search";
+      break;
+    }
     let places;
     try {
-      places = await textSearch(`${pref} ${query.keyword}`);
+      const r = await textSearchPage(`${pref} ${query.keyword}`, pageToken);
+      usage.search += 1;
+      places = r.places;
+      pageToken = r.next ?? undefined;
     } catch {
-      continue; // API未設定・一時エラーはスキップして次のコンボへ
+      break; // API未設定・一時エラーはスキップして次のコンボへ
     }
     placesFound += places.length;
 
@@ -315,8 +332,14 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
       const { data: existing } = await supabase.from("sales_leads").select("id").eq("place_id", place.id).limit(1);
       if (existing?.length) continue;
 
+      // くわしい情報（サイトのアドレス）は、その月の上限まで。こえたら、この先は来月に回す（行を足さないので、来月また拾える）
+      if (usage.details >= PLACES_DETAILS_CAP) {
+        capped = "details";
+        break;
+      }
       let website: string | null = null;
       try {
+        usage.details += 1;
         website = (await placeDetails(place.id)).website;
       } catch {
         website = null;
@@ -354,10 +377,17 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
       });
       if (!error) leadsAdded += 1;
     }
+    if (!pageToken || capped) break;
+    }
+    if (capped) {
+      index = (index - 1 + combos.length) % combos.length; // 上限で止まった組み合わせは、来月もう一度見る
+      break;
+    }
   }
+  await savePlacesUsage(usage).catch(() => undefined);
 
   await supabase.from("sales_harvest_state").upsert({ id: 1, next_index: index, updated_at: new Date().toISOString() }, { onConflict: "id" });
-  return { combosProcessed, placesFound, leadsAdded, nextIndex: index };
+  return { combosProcessed, placesFound, leadsAdded, nextIndex: index, capped, usage };
 }
 
 interface LeadRow {
