@@ -36035,7 +36035,7 @@ function toEn(
     const enW = textWidth(next, size);
     const room = Math.min(
       edge,
-      Math.max(textWidth(kids.trim(), size) * 1.15, 36),
+      Math.max(textWidth(kids.trim(), size) * 1.15, 46),
     );
     if (enW > room && room > 0) {
       // 字を小さくしておさめる（引きのばしはしない）。小さくしすぎない。

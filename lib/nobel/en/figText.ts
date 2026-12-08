@@ -373,4 +373,125 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "5人のチームの発見から、受賞まで17年":
         "17 years from the five-person team’s discovery to the prize",
     },
+    "maskawa-balance": {
+      "宇宙のはじまりに、反物質100億個につき物質が1個だけ多かった。そのわずかな差が、いまの世界をつくる物質としてのこった、という図":
+        "At the beginning of the universe there was just one more particle of matter for every ten billion of antimatter. That tiny difference remained as the matter that makes up today’s world.",
+      反物質: "Antimatter",
+      "100億個": "10 billion",
+      物質: "Matter",
+      "100億個 ＋ 1個": "10 billion + 1",
+      打ち消しあう: "Cancel out",
+      のこった: "Left over",
+      "このわずかな差が、いまの世界に":
+        "This tiny difference became today’s world",
+    },
+    "maskawa-six": {
+      "クォークが3つの家族（世代）、あわせて6種類あれば、対称性の破れを説明できる、という図":
+        "If quarks come in three families (generations), six kinds in all, the broken symmetry can be explained.",
+      "1つめの家族": "First family",
+      "2つめの家族": "Second family",
+      "3つめの家族": "Third family",
+      "クォークが6種類あれば、説明できる":
+        "With six kinds of quark, it can be explained",
+    },
+    "maskawa-check": {
+      "1972年の小林と益川の予言が、2001年にアメリカの BaBar と日本の Belle という2つの検出器で、べつべつに確かめられた、という図":
+        "The 1972 prediction by Kobayashi and Maskawa was confirmed separately in 2001 by two detectors: BaBar in the United States and Belle in Japan.",
+      "1972年": "1972",
+      "小林・益川の": "Kobayashi–Maskawa",
+      理論: "theory",
+      "2001年 BaBar": "2001: BaBar",
+      "（アメリカ・スタンフォード）": "(Stanford, USA)",
+      "2001年 Belle": "2001: Belle",
+      "（日本・つくば）": "(Tsukuba, Japan)",
+    },
+    "nambu-pencil": {
+      "たとえ：先を下にして立てたえんぴつは、どの向きにもたおれることができるが、たおれると1つの向きだけがえらばれる、という図":
+        "An analogy: a pencil stood on its point can fall in any direction, but once it falls, just one direction has been chosen.",
+      立っているとき: "While standing",
+      "どの向きも同じ（対称）": "All directions alike (symmetric)",
+      たおれたあと: "After it falls",
+      "1つの向きがえらばれる": "One direction is chosen",
+    },
+    "nambu-super": {
+      "1957年の超伝導の理論を手がかりに、南部が1960年から1961年に、対称性の自発的な破れの考えを素粒子の世界にあてはめた、という図":
+        "Taking the 1957 theory of superconductivity as a clue, Nambu applied the idea of spontaneous symmetry breaking to the world of elementary particles in 1960–1961.",
+      "1957年": "1957",
+      超伝導の理論: "Superconductivity",
+      "（BCS理論）": "(BCS theory)",
+      手がかり: "A clue",
+      "1960〜1961年 南部": "1960–1961: Nambu",
+      素粒子の世界に: "applies it to elementary",
+      あてはめる: "particles",
+      "金属の中の電子の話から、素粒子の話へ":
+        "From electrons in a metal to elementary particles",
+    },
+    "nambu-share": {
+      "2008年のノーベル物理学賞は、半分を南部が、のこり半分を小林と益川が4分の1ずつ受けた、という図":
+        "Half of the 2008 Nobel Prize in Physics went to Nambu, and the other half to Kobayashi and Maskawa, one quarter each.",
+      南部陽一郎: "Yoichiro Nambu",
+      対称性の自発的な破れ: "Spontaneous symmetry breaking",
+      "小林誠・益川敏英": "M. Kobayashi, T. Maskawa",
+      クォークは3世代以上と予言: "Predicted 3+ quark generations",
+      "2分の1": "1/2",
+      "4分の1": "1/4",
+      "2008年 ノーベル物理学賞の分け方":
+        "How the 2008 Nobel Prize in Physics was shared",
+    },
+    "shimomura-jelly": {
+      "オワンクラゲの光る器官から、青く光るたんぱく質と、紫外線をあてると緑に光るたんぱく質（GFP）の2つが見つかった、という図":
+        "Two proteins were found in the light organs of the jellyfish Aequorea victoria: one that glows blue, and one that glows green under ultraviolet light (GFP).",
+      オワンクラゲ: "Aequorea victoria",
+      光る器官をもつ: "Has light organs",
+      "1つめのたんぱく質": "First protein",
+      青く光る: "Glows blue",
+      "2つめのたんぱく質（GFP）": "Second protein (GFP)",
+      "自分では光らないが、": "Does not glow by itself, but",
+      紫外線をあてると緑に光る: "glows green under ultraviolet light",
+    },
+    "shimomura-tag": {
+      "調べたいたんぱく質に GFP を目印としてつなぐと、細胞の中でそのたんぱく質がある場所が緑に光って見える、という図":
+        "When GFP is attached as a tag to a protein you want to study, the place where that protein is in the cell shows up glowing green.",
+      調べたいもの: "Protein of interest",
+      "GFP（目印）": "GFP (tag)",
+      "細胞の中で、どこにあるかが緑に光って見える":
+        "Where it is in the cell shows up glowing green",
+    },
+    "coupling-meet": {
+      "ふだんは反応しにくい2つの炭素原子が、パラジウム原子の上で出会い、近づくことでつながる、という図":
+        "Two carbon atoms that do not normally react readily meet on a palladium atom, come close, and join.",
+      はなれたまま: "Apart",
+      反応しにくい: "Slow to react",
+      パラジウムの上で出会う: "Meet on palladium",
+      つながる: "Joined",
+      "パラジウム（Pd）は反応を助けるが、できあがったものには入らない":
+        "Palladium (Pd) helps the reaction but is not part of the product",
+    },
+    "coupling-three": {
+      "ヘックが1960年代の末にパラジウムの研究を始め、根岸が1977年に亜鉛を、鈴木が1979年にホウ素を使いはじめた。3人が3分の1ずつ受賞した、という図":
+        "Heck began research on palladium at the end of the 1960s; Negishi began using zinc in 1977 and Suzuki boron in 1979. The three received one third each.",
+      ヘック: "Heck",
+      "1960年代の末": "Late 1960s",
+      パラジウムの: "Begins work",
+      研究を始める: "on palladium",
+      根岸英一: "Ei-ichi Negishi",
+      "1977年": "1977",
+      亜鉛を使う: "Uses zinc",
+      鈴木章: "Akira Suzuki",
+      "1979年": "1979",
+      ホウ素を使う: "Uses boron",
+      "3分の1": "1/3",
+      "2010年 ノーベル化学賞の分け方":
+        "How the 2010 Nobel Prize in Chemistry was shared",
+    },
+    "coupling-use": {
+      "炭素をつなぐ反応が、薬、農作物を守る薬、うすいディスプレイの材料などに使われている、という図":
+        "Reactions that join carbons are used for medicines, chemicals that protect crops, materials for thin displays and more.",
+      炭素をつなぐ反応: "Carbon-joining reactions",
+      薬: "Medicines",
+      作物をカビから: "Protecting crops",
+      守る薬: "from fungi",
+      光る材料: "Glowing materials",
+      "（うすい画面）": "(thin screens)",
+    },
   };
