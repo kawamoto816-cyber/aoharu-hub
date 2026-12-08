@@ -1230,4 +1230,149 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1903年": "1903",
       "3人でノーベル物理学賞": "Nobel Prize in Physics for the three",
     },
+    "curie-rays": {
+      "ウランの塩を、光を当てずに写真の乾板の上に置いておくだけで、乾板に跡がつく。目に見えない線が出ている、という図":
+        "Uranium salts merely left on a photographic plate, without any light shining on them, leave a mark on the plate. Invisible rays are coming out.",
+      "写真の乾板（引き出しの中）": "Photographic plate (in a drawer)",
+      ウランの塩: "Uranium salts",
+      乾板に跡がつく: "A mark on the plate",
+      "光を当てていないのに、なぜ？": "No light was shone on it. Why?",
+    },
+    "curie-ore": {
+      "線の強さをくらべた図。ウランをふくむ鉱石ピッチブレンドは、ウランそのものよりずっと強い線を出す。鉱石の中に、まだ知られていない元素がかくれているはずだ、という考え":
+        "A comparison of the strength of the rays. Pitchblende, an ore containing uranium, gives off far stronger rays than uranium itself. The idea: an element not yet known must be hidden in the ore.",
+      "線の強さをくらべる（長さはイメージ）":
+        "Comparing the strength of the rays (lengths are schematic)",
+      ウラン: "Uranium",
+      ピッチブレンド: "Pitchblende",
+      "この分は、どこから？": "Where does this part come from?",
+      "まだ知られていない元素が、鉱石の中にかくれているはず":
+        "An unknown element must be hidden in the ore",
+    },
+    "curie-timeline": {
+      "1896年にベクレルが発見、1898年7月にポロニウム、1898年12月にラジウムを発表、1903年に物理学賞、1910年に金属のラジウム、1911年に化学賞、という年表":
+        "A timeline: Becquerel’s discovery in 1896; polonium announced in July 1898 and radium in December 1898; the Physics Prize in 1903; metallic radium in 1910; the Chemistry Prize in 1911.",
+      ベクレル: "Becquerel’s",
+      の発見: "discovery",
+      ポロ: "Polo-",
+      ニウム: "nium",
+      ラジ: "Radi-",
+      ウム: "um",
+      物理: "Physics",
+      学賞: "Prize",
+      金属の: "Metallic",
+      ラジウム: "radium",
+      化学: "Chemistry",
+      賞: "Prize",
+      "赤い丸がノーベル賞（2つの分野で受賞）":
+        "Red dots are Nobel Prizes (in two fields)",
+    },
+    "pavlov-question": {
+      "食べものが胃に入ると消化の液が出る。その液は、いつ、どれだけ、何の合図で出るのか、わかっていなかった、という図":
+        "When food enters the stomach, digestive juice is released. When, how much, and on what signal it is released was not understood.",
+      食べもの: "Food",
+      胃: "Stomach",
+      消化の液: "Digestive juice",
+      "液が出る合図は？": "What is the signal?",
+      "・神経は関係ない？": "· Nothing to do with nerves?",
+      "・何かがふれれば出る？": "· Released by any touch?",
+      "・食べものでちがう？": "· Differs with the food?",
+      "体の中は、外から見えない":
+        "The inside of the body cannot be seen from outside",
+    },
+    "pavlov-nerve": {
+      "食べものを口に入れると、合図が神経を通って胃にとどき、胃の液が出る。神経を切ると液は出ない、という図":
+        "When food is put in the mouth, a signal travels through the nerve to the stomach and gastric juice flows. When the nerve is cut, no juice flows.",
+      神経がつながっている: "Nerve intact",
+      口: "Mouth",
+      脳: "Brain",
+      神経: "Nerve",
+      胃: "Stomach",
+      液が出る: "Juice flows",
+      神経を切ると: "Nerve cut",
+      液が出ない: "No juice",
+      "合図は、神経を通っていた": "The signal was travelling through the nerve",
+    },
+    "pavlov-foods": {
+      "食べものの種類によって、出る胃の液の性質がちがう。パンは消化の成分がいちばん多く酸がいちばん少ない。肉は酸がいちばん多い。牛乳は消化の成分がいちばん少ない、という図":
+        "The character of the gastric juice differs with the kind of food. For bread the digestive component is highest and the acid lowest. For meat the acid is highest. For milk the digestive component is lowest.",
+      "食べものによって、出る液がちがう": "The juice differs with the food",
+      パン: "Bread",
+      消化の成分が: "Digestive part",
+      いちばん多い: "highest",
+      酸はいちばん少ない: "Acid lowest",
+      肉: "Meat",
+      酸が: "Acid",
+      牛乳: "Milk",
+      いちばん少ない: "lowest",
+      "胃は、食べものに合わせて液を出し分けている":
+        "The stomach matches its juice to the food",
+    },
+    "ramsay-question": {
+      "空気からとった窒素は、化合物からとった窒素より、ほんの少し重い":
+        "Nitrogen taken from the air is very slightly heavier than nitrogen taken from compounds.",
+      化合物から: "From compounds:",
+      とった窒素: "nitrogen",
+      空気から: "From the air:",
+      "ほんの少しちがう。空気に何かまじっている？":
+        "A very slight difference. Is something mixed into the air?",
+      "図はイメージです（てんびんのかたむきは、ちがいを大きく見せています）":
+        "Schematic (the tilt of the balance exaggerates the difference)",
+    },
+    "ramsay-gases": {
+      "ラムゼーが見つけた5つの気体と、その年":
+        "The five gases Ramsay found, and the years.",
+      アルゴン: "Argon",
+      "1894年": "1894",
+      ヘリウム: "Helium",
+      "1895年": "1895",
+      ネオン: "Neon",
+      "1898年": "1898",
+      クリプトン: "Krypton",
+      キセノン: "Xenon",
+      アルゴンはレイリーとともに発表:
+        "Argon was announced together with Rayleigh",
+    },
+    "ramsay-table": {
+      "5つの気体は、ハロゲンとアルカリ金属のあいだをうめる新しい族になった":
+        "The five gases became a new group filling the gap between the halogens and the alkali metals.",
+      ハロゲン: "Halogens",
+      新しい族: "New group",
+      アルカリ金属: "Alkali metals",
+      "図はイメージです（列のならびは、スピーチの説明をもとに簡単にしています）":
+        "Schematic (the columns are simplified from the account in the speech)",
+    },
+    "rayleigh-weigh": {
+      "空気からとった窒素は、化合物からつくった窒素より重かった":
+        "Nitrogen taken from the air was heavier than nitrogen made from compounds.",
+      空気からとった: "Nitrogen",
+      窒素: "from the air",
+      化合物から: "Nitrogen made",
+      つくった窒素: "from compounds",
+      "同じ体積で、いつも少しだけ重い":
+        "For the same volume, always slightly heavier",
+    },
+    "rayleigh-mix": {
+      "空気の窒素の中に、重い気体（アルゴン）がまじっていた":
+        "A heavy gas (argon) was mixed into the nitrogen of the air.",
+      "空気からとった「窒素」": "“Nitrogen” taken from the air",
+      窒素: "Nitrogen",
+      "重い気体（アルゴン）": "Heavy gas (argon)",
+      "図はイメージです（つぶの数や大きさは実際とちがいます）":
+        "Schematic (the number and size of particles are not to scale)",
+    },
+    "rayleigh-timeline": {
+      レイリーの年表: "A timeline of Rayleigh",
+      "1877年": "1877",
+      "『音の理論』を出しはじめる": "Begins publishing The Theory of Sound",
+      "1879年": "1879",
+      キャベンディッシュ研究所の所長に: "Head of the Cavendish Laboratory",
+      "1894年": "1894",
+      ラムゼーとアルゴンをとり出す: "Isolates argon with Ramsay",
+      "1904年": "1904",
+      "ノーベル物理学賞（ラムゼーは化学賞）":
+        "Nobel Prize in Physics (Ramsay: Chemistry)",
+      "1905年": "1905",
+      王立協会の会長に: "President of the Royal Society",
+    },
   };
