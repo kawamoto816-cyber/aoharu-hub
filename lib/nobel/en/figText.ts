@@ -1742,4 +1742,64 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       授賞式のスピーチの説明をもとにした図:
         "Based on the award ceremony speech",
     },
+    "ostwald-question": {
+      "1835年に触媒という言葉ができたが、しくみははっきりしなかった":
+        "The word catalysis was coined in 1835, but how it worked was not clear",
+      "1835年": "1835",
+      ベルツェリウスが: "Berzelius coins",
+      "「触媒」と名づける": "“catalysis”",
+      しくみがわからない: "How it works: unknown",
+      "少しの物質が、自分は変わらずに反応を進めるように見えた":
+        "A little of a substance seemed to drive a reaction while itself unchanged",
+    },
+    "ostwald-speed": {
+      "反応の速さをはかり、くらべる。速い反応ほど、決まった時間に多く進む":
+        "Measuring and comparing rates of reaction. A faster reaction goes further in a given time",
+      "時間 →": "Time →",
+      進んだ量: "Amount reacted",
+      速い反応: "Fast reaction",
+      おそい反応: "Slow reaction",
+      "図はイメージです（線の形は説明のためのもの）":
+        "Illustration only (the shapes of the lines are for explanation)",
+    },
+    "ostwald-catalyst": {
+      "触媒は、反応の速さを変えるが、最後にできるものの一部にはならない":
+        "A catalyst changes the rate of a reaction but does not become part of the final products",
+      もとの物質: "Reactants",
+      触媒: "Cat.",
+      速さを変える: "Changes the rate",
+      できたもの: "Products",
+      "触媒は、できたものの一部にならない":
+        "The catalyst does not become part of the products",
+      "速さを上げることも、下げることもある（授賞式のスピーチ）":
+        "It may raise the rate or lower it (award ceremony speech)",
+    },
+    "waals-gap": {
+      "強くおすと気体は法則からずれる。臨界温度より上では液体と気体がつながる":
+        "Strongly compressed, a gas departs from the laws. Above the critical temperature, liquid and gas are continuous",
+      気体: "Gas",
+      液体: "Liquid",
+      "気体と液体は、どんな関係なのか":
+        "What is the relation between gas and liquid?",
+    },
+    "waals-molecule": {
+      "分子には大きさがあり、分子どうしは引き合う":
+        "Molecules have size, and molecules attract one another",
+      引き合う: "Attract",
+      大きさがある: "Have size",
+      この2つを: "Put these two",
+      式に入れた: "into the equation",
+      "引き合う力は、いま「ファン・デル・ワールス力」とよばれる":
+        "The attracting force is now called the “van der Waals force”",
+    },
+    "waals-critical": {
+      "1873年：気体と液体は1つの式でつながる。1880年：対応状態の法則":
+        "1873: gas and liquid are joined by one equation. 1880: the law of corresponding states",
+      液体: "Liquid",
+      気体: "Gas",
+      "1つの式（1873年）": "One equation (1873)",
+      "対応状態の法則（1880年）": "Law of corresponding states (1880)",
+      "臨界点の値から、ほかの物質も計算できる":
+        "From critical-point values, other substances can be calculated",
+    },
   };
