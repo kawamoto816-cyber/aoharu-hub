@@ -57,6 +57,10 @@ export const SHIMIZUDANIMUKU: KyotoSpot = {
       id: "konoetei",
       text: "近衛邸跡も、京都御苑の中の公家のやしきのあとで、糸桜が植えられています。2つの場所の木をくらべてみましょう。",
     },
+    {
+      id: "saionjitei",
+      text: "清水谷家は、西園寺家から分かれた家です。西園寺邸跡もたずねてみましょう。",
+    },
   ],
   missions: [
     {
