@@ -1,0 +1,56 @@
+import type { NobelField } from "../types";
+import type { NobelEn } from "./types";
+import { EINSTEIN_EN } from "./einstein";
+import { YUKAWA_EN } from "./yukawa";
+import { HERZBERG_EN } from "./herzberg";
+import { SUTHERLAND_EN } from "./sutherland";
+import { COOPER_EN } from "./cooper";
+import { BARDEEN_EN } from "./bardeen";
+import { SCHRIEFFER_EN } from "./schrieffer";
+
+// 英語版があるノーベル賞のページ。ここにある id だけ /en/learn/nobel/[id] ができ、サイトマップにのる。
+// 足すとき：lib/nobel/en/<id>.ts を作り、下の import と表に1行ずつ足す。
+
+export const NOBEL_EN_HOME = "/en/learn/nobel";
+export const nobelEnHref = (id: string) => `${NOBEL_EN_HOME}/${id}`;
+
+export const NOBEL_EN: Record<string, NobelEn> = {
+  einstein: EINSTEIN_EN,
+  yukawa: YUKAWA_EN,
+  herzberg: HERZBERG_EN,
+  sutherland: SUTHERLAND_EN,
+  cooper: COOPER_EN,
+  bardeen: BARDEEN_EN,
+  schrieffer: SCHRIEFFER_EN,
+};
+
+export const getNobelEn = (id: string): NobelEn | undefined => NOBEL_EN[id];
+
+export const FIELD_LABEL_EN: Record<NobelField, string> = {
+  physics: "Physics",
+  chemistry: "Chemistry",
+  medicine: "Physiology or Medicine",
+};
+
+/** 写真のクレジットや出典のラベルにまじる日本語を、英語のページ用に直す */
+export function enLabel(s: string): string {
+  return s
+    .replace(/撮影者不明/g, "Unknown photographer")
+    .replace(/パブリックドメイン/g, "Public domain")
+    .replace(/修復：/g, "restoration: ")
+    .replace(/（(\d{4})年 物理学賞）/g, " (Physics $1)")
+    .replace(/（(\d{4})年 化学賞）/g, " (Chemistry $1)")
+    .replace(/（(\d{4})年 生理学・医学賞）/g, " (Physiology or Medicine $1)")
+    .replace(/（(\d{4})）/g, " ($1)")
+    .replace(/（(\d{4})年）/g, " ($1)")
+    .replace(/（超伝導の説明）/g, " (on superconductivity)")
+    .replace(/「/g, " “")
+    .replace(/」/g, "”")
+    .replace(/（/g, " (")
+    .replace(/）/g, ")")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** 日本語の文字がのこっているか */
+export const hasJa = (s: string) => /[぀-ヿ一-鿿]/.test(s);

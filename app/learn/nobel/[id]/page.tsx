@@ -14,6 +14,7 @@ import {
 } from "@/lib/nobel/money";
 import { NobelFig } from "@/components/nobel/figures";
 import { FIELD_LABEL, type NobelImage } from "@/lib/nobel/types";
+import { NOBEL_EN, nobelEnHref } from "@/lib/nobel/en";
 
 // /learn/nobel/[id]: ノーベル賞の受賞者1人のページ（試作のあいだは検索にのせない）。
 
@@ -297,6 +298,18 @@ export default async function Page({
         <p className="m-0 mt-2 text-[12.5px] text-[#5A5D73]">
           事実を確かめた日：{l.checkedAt}
         </p>
+        {NOBEL_EN[l.id] ? (
+          <p className="m-0 mt-2 text-[12.5px]">
+            <Link
+              href={nobelEnHref(l.id)}
+              hrefLang="en"
+              lang="en"
+              className="text-[#1533B8] underline"
+            >
+              Read this page in English
+            </Link>
+          </p>
+        ) : null}
       </article>
     </LearnShell>
   );
