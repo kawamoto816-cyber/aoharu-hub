@@ -714,7 +714,10 @@ export type NobelFigKey =
   | "bardeen-twice"
   | "anfinsen-chain"
   | "anfinsen-rnase"
-  | "anfinsen-fold";
+  | "anfinsen-fold"
+  | "giaever-wall"
+  | "giaever-layer"
+  | "giaever-super";
 
 export interface NobelLaureate {
   id: string;

@@ -35525,6 +35525,280 @@ function AnfinsenFold() {
   );
 }
 
+function GiaeverWall() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        古い物理学では通れないかべを、粒が通りぬけることがある（トンネル効果）
+      </title>
+      <rect
+        x="165"
+        y="20"
+        width="30"
+        height="90"
+        fill={GRAY}
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="180"
+        y="125"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        かべ
+      </text>
+      <circle cx="70" cy="65" r="10" fill={BLUE} />
+      <line x1="85" y1="65" x2="150" y2="65" stroke={INK} strokeWidth="2" />
+      <line
+        x1="150"
+        y1="65"
+        x2="210"
+        y2="65"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <line x1="210" y1="65" x2="270" y2="65" stroke={RED} strokeWidth="2" />
+      <polygon points="270,59 280,65 270,71" fill={RED} />
+      <circle cx="295" cy="65" r="10" fill={BLUE} opacity="0.5" />
+      <text
+        x="70"
+        y="95"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        {...T}
+      >
+        粒（波でもある）
+      </text>
+      <text
+        x="290"
+        y="95"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        通りぬける
+      </text>
+      <text
+        x="180"
+        y="148"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        これを「トンネル効果」という
+      </text>
+    </svg>
+  );
+}
+
+function GiaeverLayer() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>金属のあいだに、うすい酸化物の層をはさむ</title>
+      <rect
+        x="60"
+        y="40"
+        width="105"
+        height="60"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <rect
+        x="165"
+        y="40"
+        width="14"
+        height="60"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <rect
+        x="179"
+        y="40"
+        width="105"
+        height="60"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="112"
+        y="74"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        金属
+      </text>
+      <text
+        x="232"
+        y="74"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        金属
+      </text>
+      <line
+        x1="172"
+        y1="100"
+        x2="172"
+        y2="118"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="172"
+        y="132"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        うすい酸化物の層
+      </text>
+      <text
+        x="180"
+        y="22"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="700"
+        fontFamily="inherit"
+        fill={GRAY}
+      >
+        1958年から、うすい膜・トンネル効果・超伝導を研究
+      </text>
+      <text
+        x="180"
+        y="152"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        超伝導：低い温度で、電気抵抗がまったくなくなる
+      </text>
+    </svg>
+  );
+}
+
+function GiaeverSuper() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        1960年、金属がふつうの状態でも超伝導の状態でも、うすい層でトンネル効果を示した
+      </title>
+      <rect
+        x="20"
+        y="30"
+        width="150"
+        height="56"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="95"
+        y="54"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ふつうの状態の金属
+      </text>
+      <text
+        x="95"
+        y="72"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        トンネル効果 ○
+      </text>
+      <rect
+        x="190"
+        y="30"
+        width="150"
+        height="56"
+        rx="10"
+        fill="#E0F2FE"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="265"
+        y="54"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        超伝導の状態の金属
+      </text>
+      <text
+        x="265"
+        y="72"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        トンネル効果 ○
+      </text>
+      <text
+        x="180"
+        y="112"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        うすい酸化物の層で示した（1960年）
+      </text>
+      <text
+        x="180"
+        y="136"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        超伝導についての知識を広げた
+      </text>
+      <text
+        x="180"
+        y="153"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="700"
+        fontFamily="inherit"
+        fill={GRAY}
+      >
+        ノーベル財団の説明をもとにした図
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -36361,6 +36635,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "anfinsen-chain": AnfinsenChain,
   "anfinsen-rnase": AnfinsenRnase,
   "anfinsen-fold": AnfinsenFold,
+  "giaever-wall": GiaeverWall,
+  "giaever-layer": GiaeverLayer,
+  "giaever-super": GiaeverSuper,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
