@@ -3,6 +3,9 @@ import { ASHURA_EN } from "./ashura";
 import { CHOJUGIGA_EN } from "./chojugiga";
 import { FUJIN_EN } from "./fujin";
 import { GENJI_EN } from "./genji";
+import { HIKONE_EN } from "./hikone";
+import { HINOKI_EN } from "./hinoki";
+import { KAEN_EN } from "./kaen";
 import { KAKITSUBATA_EN } from "./kakitsubata";
 import { KOHAKUBAI_EN } from "./kohakubai";
 import { SHORIN_EN } from "./shorin";
@@ -16,6 +19,9 @@ export const ART_EN: Record<string, ArtEn> = {
   chojugiga: CHOJUGIGA_EN,
   fujin: FUJIN_EN,
   genji: GENJI_EN,
+  hikone: HIKONE_EN,
+  hinoki: HINOKI_EN,
+  kaen: KAEN_EN,
   kakitsubata: KAKITSUBATA_EN,
   kohakubai: KOHAKUBAI_EN,
   shorin: SHORIN_EN,

@@ -73,6 +73,12 @@ function Photo({
   sizes: string;
 }) {
   const c = im.credit;
+  // 出どころの注記（日本語）は、分かるものだけ英語にする。ほかは、そのまま出す（クレジットは消さない）
+  const viaEn = c.via.replace(
+    "（東京国立博物館の画像による）",
+    " (from an image by the Tokyo National Museum)",
+  );
+  const via = hasJa(viaEn) ? <span lang="ja">{viaEn}</span> : viaEn;
   return (
     <figure className="m-0 overflow-hidden rounded-[10px] border border-[#D9D6C8] bg-white">
       <Image
@@ -94,7 +100,7 @@ function Photo({
           rel="noopener noreferrer"
           className="text-[#5A5D73] underline"
         >
-          {c.via}
+          {via}
         </a>{" "}
         / <span lang={hasJa(c.author) ? "ja" : undefined}>{c.author}</span> /{" "}
         {c.licenseUrl ? (
