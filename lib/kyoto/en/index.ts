@@ -1,15 +1,18 @@
 import type { KyotoKata, KyotoSpot, KyotoValueKey } from "../types";
 import { BYODOIN_EN } from "./byodoin";
+import { DAIGOJI_EN } from "./daigoji";
 import { ENRYAKUJI_EN } from "./enryakuji";
 import { FUSHIMIINARI_EN } from "./fushimiinari";
 import { GINKAKUJI_EN } from "./ginkakuji";
 import { KAMIGAMO_EN } from "./kamigamo";
 import { KINKAKUJI_EN } from "./kinkakuji";
 import { KIYOMIZUDERA_EN } from "./kiyomizudera";
+import { KOZANJI_EN } from "./kozanji";
 import { NIJOJO_EN } from "./nijojo";
 import { NINNAJI_EN } from "./ninnaji";
 import { NISHIHONGANJI_EN } from "./nishihonganji";
 import { RYOANJI_EN } from "./ryoanji";
+import { SAIHOJI_EN } from "./saihoji";
 import { SHIMOGAMO_EN } from "./shimogamo";
 import { TENRYUJI_EN } from "./tenryuji";
 import { TOJI_EN } from "./toji";
@@ -19,16 +22,19 @@ import type { KyotoEn } from "./types";
 
 export const KYOTO_EN: Record<string, KyotoEn> = {
   byodoin: BYODOIN_EN,
+  daigoji: DAIGOJI_EN,
   enryakuji: ENRYAKUJI_EN,
   fushimiinari: FUSHIMIINARI_EN,
   ginkakuji: GINKAKUJI_EN,
   kamigamo: KAMIGAMO_EN,
   kinkakuji: KINKAKUJI_EN,
   kiyomizudera: KIYOMIZUDERA_EN,
+  kozanji: KOZANJI_EN,
   nijojo: NIJOJO_EN,
   ninnaji: NINNAJI_EN,
   nishihonganji: NISHIHONGANJI_EN,
   ryoanji: RYOANJI_EN,
+  saihoji: SAIHOJI_EN,
   shimogamo: SHIMOGAMO_EN,
   tenryuji: TENRYUJI_EN,
   toji: TOJI_EN,
