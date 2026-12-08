@@ -8,6 +8,10 @@ import { COOPER_EN } from "./cooper";
 import { BARDEEN_EN } from "./bardeen";
 import { SCHRIEFFER_EN } from "./schrieffer";
 import { TOMONAGA_EN } from "./tomonaga";
+import { EFISCHER_EN } from "./efischer";
+import { VANTHOFF_EN } from "./vanthoff";
+import { RONTGEN_EN } from "./rontgen";
+import { BEHRING_EN } from "./behring";
 import { SOAI_EN } from "./soai";
 import { SAKAGUCHI_EN } from "./sakaguchi";
 import { KITAGAWA_EN } from "./kitagawa";
@@ -53,6 +57,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   fukui: FUKUI_EN,
   esaki: ESAKI_EN,
   tomonaga: TOMONAGA_EN,
+  efischer: EFISCHER_EN,
+  vanthoff: VANTHOFF_EN,
+  rontgen: RONTGEN_EN,
+  behring: BEHRING_EN,
   soai: SOAI_EN,
   sakaguchi: SAKAGUCHI_EN,
   kitagawa: KITAGAWA_EN,
@@ -98,6 +106,7 @@ export function enLabel(s: string): string {
     .replace(/内閣官房内閣広報室/g, "Cabinet Public Affairs Office, Japan")
     .replace(/パブリックドメイン/g, "Public domain")
     .replace(/修復：/g, "restoration: ")
+    .replace(/（ベルリン）/g, " (Berlin)")
     .replace(/（(\d{4})年 物理学賞）/g, " (Physics $1)")
     .replace(/（(\d{4})年 化学賞）/g, " (Chemistry $1)")
     .replace(/（(\d{4})年 生理学・医学賞）/g, " (Physiology or Medicine $1)")
