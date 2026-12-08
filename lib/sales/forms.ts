@@ -111,3 +111,59 @@ export async function recordFormResult(id: number, status: FormResultStatus, not
   if (row && status === "sent") await markLeadContacted(row.recipient).catch(() => undefined);
   return { updated: Boolean(row) };
 }
+
+// ------------------------------------------------------------------
+// フォーム宛ての「見送り・失敗」の理由ごとの件数（法人営業ダッシュボード。2026-12-08）。
+//   理由の文（sales_outreach.error）を、大きな分類にまとめて数える。どの理由が多いかを見て、直す所を決めるためのもの。
+//   「直せるかも」は、送信の作り（scripts/sales-forms/submit.mjs）を直せば届く見こみがある分類。
+//   画像認証・営業お断り・問い合わせ以外のフォームは、直さない（送らないのが正しい）。
+// ------------------------------------------------------------------
+export interface FormReasonRow {
+  label: string;
+  count: number;
+  fixable: boolean;
+}
+
+const FORM_REASONS: { label: string; re: RegExp; fixable: boolean }[] = [
+  { label: "画像認証（CAPTCHA）", re: /CAPTCHA|画像認証/, fixable: false },
+  { label: "「営業お断り」の記載", re: /営業お断り/, fixable: false },
+  { label: "問い合わせ以外のフォーム・コメント欄", re: /問い合わせ以外が目的|コメント欄/, fixable: false },
+  { label: "フォームが見つからない（メール・電話・LINEだけ等）", re: /フォームが見つからない|LINEの友だち追加|フォームのURLではない/, fixable: true },
+  { label: "答えられない必須項目がある", re: /正しく答えられない必須項目/, fixable: true },
+  { label: "入力できない・本文欄がない・送信ボタンがない", re: /フォームに入力できない|本文欄が見つからない|送信ボタンが見つからない/, fixable: true },
+  { label: "ページを開けない", re: /ページを開けない/, fixable: true },
+  { label: "入力エラーで届かなかった", re: /入力エラー/, fixable: true },
+  { label: "サイト側で送信を拒否された", re: /サイト側で送信を拒否/, fixable: false },
+  { label: "完了の表示を確かめられなかった", re: /完了表示を確認できない/, fixable: true },
+  { label: "以前に見送り・失敗／90日以内に送信済み／重複", re: /以前に見送り・失敗|90日以内|重複して承認/, fixable: false },
+  { label: "送信停止・NG・止めているパターン", re: /送信停止リスト|送信NGリスト|止めているパターン/, fixable: false },
+  { label: "処理エラー", re: /処理エラー/, fixable: true },
+];
+
+export async function formReasonBreakdown(): Promise<{ skipped: FormReasonRow[]; failed: FormReasonRow[] }> {
+  const supabase = getSupabaseAdmin();
+  const tally = async (status: "skipped" | "failed"): Promise<FormReasonRow[]> => {
+    const counts = new Map<string, number>();
+    for (let from = 0; from < 10000; from += 1000) {
+      const { data, error } = await supabase
+        .from("sales_outreach")
+        .select("error")
+        .eq("method", "form")
+        .eq("status", status)
+        .order("id", { ascending: true })
+        .range(from, from + 999);
+      if (error) throw new Error(`sales_outreach select (form reasons): ${error.message}`);
+      for (const r of (data ?? []) as { error: string | null }[]) {
+        const hit = FORM_REASONS.find((x) => x.re.test(r.error ?? ""));
+        const label = hit?.label ?? "そのほか";
+        counts.set(label, (counts.get(label) ?? 0) + 1);
+      }
+      if ((data?.length ?? 0) < 1000) break;
+    }
+    return [...counts.entries()]
+      .map(([label, count]) => ({ label, count, fixable: FORM_REASONS.find((x) => x.label === label)?.fixable ?? false }))
+      .sort((a, b) => b.count - a.count);
+  };
+  const [skipped, failed] = await Promise.all([tally("skipped"), tally("failed")]);
+  return { skipped, failed };
+}

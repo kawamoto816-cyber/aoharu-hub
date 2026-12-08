@@ -6,6 +6,7 @@ import { countApprovedWaiting, countQueuedWithEmail, leadsBreakdown, leadsPipeli
 import { approveAllQueuedEmailsAction } from "./actions";
 import { PATTERN_LABEL, VARIANTS, VARIANT_LABEL } from "@/lib/sales/patterns";
 import { getServiceAccount } from "@/lib/metrics/google-auth";
+import { formReasonBreakdown } from "@/lib/sales/forms";
 
 // /admin/sales: 法人営業の見込み先リスト（Places APIでの発見〜提案〜送信）と
 // 送信数・開封・返信・面談のアクション履歴を一覧する (@bluespring.co.jp でログインした人だけ)。
@@ -63,7 +64,7 @@ export default async function AdminSalesPage() {
     );
   }
 
-  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown] = await Promise.all([
+  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons] = await Promise.all([
     salesFunnelStats(),
     listRecentOutreach(50),
     leadsPipelineStats(),
@@ -72,6 +73,7 @@ export default async function AdminSalesPage() {
     countQueuedWithEmail(),
     salesVariantStats().catch(() => null),
     leadsBreakdown().catch(() => null),
+    formReasonBreakdown().catch(() => null),
   ]);
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "—");
   const openRate = stats.sent ? Math.round((stats.opened / stats.sent) * 100) : 0;
@@ -286,6 +288,40 @@ export default async function AdminSalesPage() {
                 })}
               </tbody>
             </table>
+          </div>
+        </section>
+      )}
+
+      {formReasons && (formReasons.skipped.length > 0 || formReasons.failed.length > 0) && (
+        <section className="mt-10">
+          <h2 className="text-lg font-bold text-slate-900">フォーム宛て：見送り・失敗の理由</h2>
+          <p className="mt-2 text-xs leading-relaxed text-slate-500">
+            理由の文を、大きな分類にまとめて数えています。「直せるかも」は、送信の作りを直せば届く見こみがある分類です。画像認証・営業お断り・問い合わせ以外のフォームは、送らないのが正しいので直しません。
+          </p>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            {(
+              [
+                ["見送り", formReasons.skipped],
+                ["失敗", formReasons.failed],
+              ] as const
+            ).map(([title, rows]) => (
+              <div key={title} className="rounded-2xl border border-slate-200 bg-white p-5">
+                <h3 className="text-sm font-bold text-slate-900">
+                  {title}（{rows.reduce((a, r) => a + r.count, 0)}件）
+                </h3>
+                <ul className="mt-2 space-y-1 text-xs text-slate-700">
+                  {rows.map((r) => (
+                    <li key={r.label} className="flex items-baseline justify-between gap-3">
+                      <span>
+                        {r.label}
+                        {r.fixable && <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">直せるかも</span>}
+                      </span>
+                      <span className="font-bold tabular-nums">{r.count}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </section>
       )}
