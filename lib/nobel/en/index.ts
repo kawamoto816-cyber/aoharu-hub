@@ -8,6 +8,10 @@ import { COOPER_EN } from "./cooper";
 import { BARDEEN_EN } from "./bardeen";
 import { SCHRIEFFER_EN } from "./schrieffer";
 import { TOMONAGA_EN } from "./tomonaga";
+import { TANAKA_EN } from "./tanaka";
+import { KOSHIBA_EN } from "./koshiba";
+import { NOYORI_EN } from "./noyori";
+import { SHIRAKAWA_EN } from "./shirakawa";
 import { TONEGAWA_EN } from "./tonegawa";
 import { FUKUI_EN } from "./fukui";
 import { ESAKI_EN } from "./esaki";
@@ -30,6 +34,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   fukui: FUKUI_EN,
   esaki: ESAKI_EN,
   tomonaga: TOMONAGA_EN,
+  tanaka: TANAKA_EN,
+  koshiba: KOSHIBA_EN,
+  noyori: NOYORI_EN,
+  shirakawa: SHIRAKAWA_EN,
 };
 
 export const getNobelEn = (id: string): NobelEn | undefined => NOBEL_EN[id];
@@ -44,6 +52,8 @@ export const FIELD_LABEL_EN: Record<NobelField, string> = {
 export function enLabel(s: string): string {
   return s
     .replace(/撮影者不明/g, "Unknown photographer")
+    .replace(/日本学士院/g, "The Japan Academy")
+    .replace(/内閣官房内閣広報室/g, "Cabinet Public Affairs Office, Japan")
     .replace(/パブリックドメイン/g, "Public domain")
     .replace(/修復：/g, "restoration: ")
     .replace(/（(\d{4})年 物理学賞）/g, " (Physics $1)")
