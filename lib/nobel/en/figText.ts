@@ -1375,4 +1375,68 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1905年": "1905",
       王立協会の会長に: "President of the Royal Society",
     },
+    "koch-culture": {
+      "まざった細菌を、かためた栄養（寒天など）の上にうすくぬると、1つずつがはなれて育って「集落」になり、1種類だけを取り出せる、という図":
+        "When mixed bacteria are spread thinly on a solidified nutrient (such as agar), each one grows apart into a “colony,” and a single kind can be picked out.",
+      まざった細菌: "Mixed bacteria",
+      かためた栄養の上で: "On a solid nutrient they",
+      "はなれて育つ（集落）": "grow apart (colonies)",
+      "1種類だけ": "One kind only",
+      "（純粋培養）": "(pure culture)",
+    },
+    "koch-steps": {
+      "結核の菌を、見つける、染めて見る、1種類だけ育てる、動物で確かめる、の順に調べた、という図":
+        "He investigated the tuberculosis bacterium in this order: find it, stain it to see it, grow just the one kind, confirm it in animals.",
+      見つける: "Find",
+      病気の体から: "in the sick body",
+      染めて見る: "Stain",
+      顕微鏡で: "under a microscope",
+      育てる: "Grow",
+      "1種類だけ": "one kind only",
+      うつす: "Transfer",
+      動物で確かめる: "confirm in animals",
+      "1882年3月24日、ベルリンの学会で発表した内容":
+        "What he presented to a society in Berlin on 24 March 1882",
+    },
+    "koch-timeline": {
+      コッホの研究の年表: "A timeline of Koch’s research",
+      "1876年": "1876",
+      "炭疽（たんそ）の菌の研究": "Research on the anthrax bacterium",
+      "1880年": "1880",
+      ベルリンの帝国保健局へ: "To the Imperial Health Office, Berlin",
+      "1882年": "1882",
+      結核の菌を発表: "Announces the tuberculosis bacterium",
+      "1883年": "1883",
+      エジプトでコレラの菌: "The cholera bacterium, in Egypt",
+      "1890年": "1890",
+      ツベルクリンを発表: "Announces tuberculin",
+      "1905年": "1905",
+      ノーベル賞: "Nobel Prize",
+    },
+    "cajal-question": {
+      "脳の細胞はこまかく入りくんでいて、1つひとつの形を見分けにくかった":
+        "The cells of the brain are finely intertwined, and their individual shapes were hard to make out.",
+      "染めないと…": "Without staining…",
+      "1つひとつの形が": "Individual shapes",
+      見分けられない: "cannot be made out",
+    },
+    "cajal-stain": {
+      "硝酸銀で染めると、神経細胞の体と突起、細い枝まで黒く見える":
+        "Stained with silver nitrate, the body of the nerve cell, its processes and even its fine branches show black.",
+      "硝酸銀で染めると、突起や細い枝まで黒くたどれる":
+        "With silver nitrate, even processes and fine branches can be traced in black",
+      図はイメージ: "Schematic",
+    },
+    "cajal-two": {
+      "ゴルジは神経がつながった網と考え、カハールは1つひとつ独立した細胞がシナプスで信号を伝えると考えた":
+        "Golgi thought the nerves were a connected network; Cajal thought that independent cells pass signals at synapses.",
+      ゴルジの考え: "Golgi’s view",
+      切れ目なくつながった網: "A seamlessly connected network",
+      カハールの考え: "Cajal’s view",
+      "1つひとつ独立した細胞": "Independent cells",
+      "すきま（シナプス）で信号を伝える": "Signals pass at the gap (synapse)",
+      "長い議論のすえ、カハールの考えが認められた":
+        "After a long debate, Cajal’s view was accepted",
+      図はイメージです: "Schematic",
+    },
   };

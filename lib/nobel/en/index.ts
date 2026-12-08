@@ -8,6 +8,8 @@ import { COOPER_EN } from "./cooper";
 import { BARDEEN_EN } from "./bardeen";
 import { SCHRIEFFER_EN } from "./schrieffer";
 import { TOMONAGA_EN } from "./tomonaga";
+import { CAJAL_EN } from "./cajal";
+import { KOCH_EN } from "./koch";
 import { RAYLEIGH_EN } from "./rayleigh";
 import { RAMSAY_EN } from "./ramsay";
 import { PAVLOV_EN } from "./pavlov";
@@ -65,6 +67,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   fukui: FUKUI_EN,
   esaki: ESAKI_EN,
   tomonaga: TOMONAGA_EN,
+  cajal: CAJAL_EN,
+  koch: KOCH_EN,
   rayleigh: RAYLEIGH_EN,
   ramsay: RAMSAY_EN,
   pavlov: PAVLOV_EN,
@@ -123,6 +127,10 @@ export function enLabel(s: string): string {
     .replace(/パブリックドメイン/g, "Public domain")
     .replace(/修復：/g, "restoration: ")
     .replace(/（ベルリン）/g, " (Berlin)")
+    .replace(
+      /クラーク大学が1899年に公表/g,
+      "published by Clark University in 1899",
+    )
     .replace(/作者不明/g, "Unknown author")
     .replace(/ノーベル財団の資料/g, "Nobel Foundation materials")
     .replace(/ノーベル財団/g, "Nobel Foundation")
