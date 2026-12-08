@@ -699,7 +699,10 @@ export type NobelFigKey =
   | "voneuler-vesicle"
   | "gabor-photo"
   | "gabor-record"
-  | "gabor-replay";
+  | "gabor-replay"
+  | "herzberg-radical"
+  | "herzberg-spectrum"
+  | "herzberg-radicalmap";
 
 export interface NobelLaureate {
   id: string;

@@ -34630,6 +34630,168 @@ function GaborReplay() {
   );
 }
 
+function HerzbergRadical() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        分子がこわれて、すぐに結びつく小さな部分（フリーラジカル）ができる
+      </title>
+      <circle
+        cx="45"
+        cy="80"
+        r="16"
+        fill="#93C5FD"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <line x1="61" y1="80" x2="79" y2="80" stroke={INK} strokeWidth="3" />
+      <circle
+        cx="95"
+        cy="80"
+        r="16"
+        fill="#FCA5A5"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="70"
+        y="125"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        分子
+      </text>
+      <line x1="125" y1="80" x2="150" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="150,74 160,80 150,86" fill={INK} />
+      <circle
+        cx="185"
+        cy="65"
+        r="16"
+        fill="#93C5FD"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <circle
+        cx="225"
+        cy="95"
+        r="16"
+        fill="#FCA5A5"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <circle cx="200" cy="50" r="3" fill={RED} />
+      <circle cx="210" cy="110" r="3" fill={RED} />
+      <text
+        x="205"
+        y="140"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+        {...T}
+      >
+        フリーラジカル
+      </text>
+      <line x1="250" y1="80" x2="275" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="275,74 285,80 275,86" fill={INK} />
+      <text
+        x="320"
+        y="76"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        すぐに
+      </text>
+      <text
+        x="320"
+        y="92"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        新しい分子に
+      </text>
+    </svg>
+  );
+}
+
+function HerzbergSpectrum() {
+  const lines = [40, 62, 95, 140, 152, 190, 230, 262];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子は決まった波長の光を吸収する（スペクトル）</title>
+      <defs>
+        <linearGradient id="hz-spec" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#7C3AED" />
+          <stop offset="0.2" stopColor="#2563EB" />
+          <stop offset="0.4" stopColor="#10B981" />
+          <stop offset="0.6" stopColor="#FACC15" />
+          <stop offset="0.8" stopColor="#F97316" />
+          <stop offset="1" stopColor="#DC2626" />
+        </linearGradient>
+      </defs>
+      <rect x="30" y="45" width="300" height="50" fill="url(#hz-spec)" />
+      {lines.map((x) => (
+        <rect key={x} x={30 + x} y="45" width="4" height="50" fill={INK} />
+      ))}
+      <text
+        x="180"
+        y="120"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        黒い線＝分子が吸収した光
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" {...T}>
+        線のならびから、分子の形がわかる
+      </text>
+    </svg>
+  );
+}
+
+function HerzbergRadicalmap() {
+  const items = ["メチル", "メチレン", "ほか多数"];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1950〜1960年代に、多くのフリーラジカルの形を明らかにした</title>
+      {items.map((t, i) => (
+        <g key={t}>
+          <rect
+            x={30 + i * 105}
+            y="45"
+            width="90"
+            height="56"
+            rx="10"
+            fill="#FEF3C7"
+            stroke={INK}
+            strokeWidth="2"
+          />
+          <text
+            x={75 + i * 105}
+            y="78"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="900"
+            {...T}
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="130" textAnchor="middle" fontSize="10" {...T}>
+        フリーラジカルの形を地図のように明らかにした（1950〜1960年代）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -35296,6 +35458,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "gabor-photo": GaborPhoto,
   "gabor-record": GaborRecord,
   "gabor-replay": GaborReplay,
+  "herzberg-radical": HerzbergRadical,
+  "herzberg-spectrum": HerzbergSpectrum,
+  "herzberg-radicalmap": HerzbergRadicalmap,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
