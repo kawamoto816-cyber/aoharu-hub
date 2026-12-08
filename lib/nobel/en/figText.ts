@@ -1802,4 +1802,54 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "臨界点の値から、ほかの物質も計算できる":
         "From critical-point values, other substances can be calculated",
     },
+    "wien-glow": {
+      "熱い物は光を出す。温度で、どの波長がどれだけ強く出るのか":
+        "A hot body gives off light. With temperature, which wavelengths come out, and how strongly?",
+      低い温度: "Low temperature",
+      高い温度: "High temperature",
+      "温度で、どの波長の光がどれだけ強く出るのか？":
+        "With temperature, which wavelengths come out, and how strongly?",
+    },
+    "wien-shift": {
+      "温度が上がると、いちばん強い放射の波長は短いほうへうつる（変位則）":
+        "As the temperature rises, the wavelength of the strongest radiation shifts to the shorter side (displacement law)",
+      高い温度: "High temperature",
+      低い温度: "Low temperature",
+      "波長（左ほど短い）": "Wavelength (shorter to the left)",
+      "山のいちばん高い所が、短い波長のほうへうつる（1893年）":
+        "The peak shifts towards shorter wavelengths (1893)",
+    },
+    "wien-planck": {
+      "ヴィーンの式は短い波長で合い、長い波長では合わなかった。1900年にプランクの式":
+        "Wien’s formula agreed at short wavelengths but not at long ones. In 1900, Planck’s formula",
+      ヴィーンの式: "Wien’s formula",
+      "短い波長 ○ ／ 長い波長 ×": "Short: agrees / Long: does not",
+      "プランクの式（1900年）": "Planck’s formula (1900)",
+      長い波長でもよく合う: "Agrees at long wavelengths too",
+      "ここから、量子の物理が始まった": "From here, quantum physics began",
+    },
+    "carrel-vessel": {
+      "切れた血管の端と端を、どうぬい合わせるか":
+        "How to sew together the two ends of a cut blood vessel",
+      "細くてやわらかい血管を、どうつなぐ？":
+        "How to join a thin, soft blood vessel?",
+    },
+    "carrel-triangle": {
+      "3本の支えの糸で、丸い切り口を三角形に広げてぬう":
+        "With three stay threads, the round cut end is opened into a triangle and sewn",
+      丸い切り口: "Round cut end",
+      "3本の糸で三角形に": "Triangle with 3 threads",
+      "細い絹糸で、端と端をぬい合わせる":
+        "The ends are sewn together with fine silk thread",
+    },
+    "carrel-cold": {
+      "1910年、冷やして保存した血管を、長い時間のあとでも移植に使えると示した":
+        "In 1910 he showed that blood vessels preserved by cooling could be used for transplantation even after a long time",
+      冷やして保存: "Preserved cold",
+      長い時間: "A long time",
+      移植に使える: "Usable for transplant",
+      "（1910年）": "(1910)",
+      "血管の一部を取りかえたり、臓器を移植したりする研究へ":
+        "Towards research on replacing parts of vessels and transplanting organs",
+    },
   };
