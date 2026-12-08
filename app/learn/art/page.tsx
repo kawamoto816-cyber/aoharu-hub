@@ -48,7 +48,14 @@ const DESC =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
-  alternates: { canonical: URL },
+  alternates: {
+    canonical: URL,
+    languages: {
+      ja: ART_HOME,
+      en: "/en/learn/art",
+      "x-default": "/en/learn/art",
+    },
+  },
   openGraph: { title: TITLE, description: DESC, url: URL },
 };
 

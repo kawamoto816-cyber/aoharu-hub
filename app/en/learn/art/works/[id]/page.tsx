@@ -169,7 +169,9 @@ export default async function Page({
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <article className="text-[16px] leading-[1.75] text-[#15172B]">
         <p className="m-0 text-xs font-black tracking-wider text-[#8A2E4B]">

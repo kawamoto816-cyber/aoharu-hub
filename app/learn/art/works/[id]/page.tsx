@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArtWorkPage } from "@/components/art/ArtWorkPage";
 import { LearnShell } from "@/components/learn/LearnShell";
+import Link from "next/link";
 import { ART_HOME, ART_WORKS, artWorkHref, getArtWork } from "@/lib/art";
+import { ART_EN, artEnHref } from "@/lib/art/en";
 
 // /learn/art/works/<作品id>: アート鑑賞の技法の作品ページ（1点）。中身は lib/art/works。
 
@@ -27,7 +29,17 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: url },
+    // 英語版がある作品は、hreflang で英語のページとつなぐ
+    alternates: ART_EN[id]
+      ? {
+          canonical: url,
+          languages: {
+            ja: artWorkHref(id),
+            en: artEnHref(id),
+            "x-default": artEnHref(id),
+          },
+        }
+      : { canonical: url },
     openGraph: {
       title,
       description,
@@ -107,6 +119,18 @@ export default async function Page({
         }}
       />
       <ArtWorkPage w={w} />
+      {ART_EN[w.id] ? (
+        <p className="m-0 mt-6 text-[13px]">
+          <Link
+            href={artEnHref(w.id)}
+            hrefLang="en"
+            lang="en"
+            className="text-[#1533B8] underline"
+          >
+            Read this page in English
+          </Link>
+        </p>
+      ) : null}
     </LearnShell>
   );
 }
