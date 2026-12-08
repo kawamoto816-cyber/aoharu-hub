@@ -702,7 +702,10 @@ export type NobelFigKey =
   | "gabor-replay"
   | "herzberg-radical"
   | "herzberg-spectrum"
-  | "herzberg-radicalmap";
+  | "herzberg-radicalmap"
+  | "sutherland-signal"
+  | "sutherland-relay"
+  | "sutherland-camp";
 
 export interface NobelLaureate {
   id: string;

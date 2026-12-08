@@ -34792,6 +34792,205 @@ function HerzbergRadicalmap() {
   );
 }
 
+function SutherlandSignal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体の中の知らせは、電気の信号とホルモンで伝わる</title>
+      <rect
+        x="20"
+        y="40"
+        width="130"
+        height="80"
+        rx="14"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="85"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        電気の信号
+      </text>
+      <path
+        d="M40 95 l15 -12 l10 20 l15 -20 l10 20 l15 -20 l10 12"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+      />
+      <rect
+        x="210"
+        y="40"
+        width="130"
+        height="80"
+        rx="14"
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="275"
+        y="70"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ホルモン
+      </text>
+      {[0, 1, 2, 3].map((i) => (
+        <circle key={i} cx={240 + i * 20} cy={95} r="6" fill={RED} />
+      ))}
+      <text x="180" y="148" textAnchor="middle" fontSize="10" {...T}>
+        細胞にとどいたあとは？ ← ここがなぞだった
+      </text>
+    </svg>
+  );
+}
+
+function SutherlandRelay() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞から細胞へはホルモン、細胞の中では別の伝え役</title>
+      <circle cx="40" cy="80" r="10" fill={RED} />
+      <text
+        x="40"
+        y="115"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        アドレナリン
+      </text>
+      <line x1="55" y1="80" x2="110" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="110,74 120,80 110,86" fill={INK} />
+      <ellipse
+        cx="240"
+        cy="80"
+        rx="115"
+        ry="60"
+        fill="#F0FDF4"
+        stroke={INK}
+        strokeWidth="3"
+      />
+      <text
+        x="240"
+        y="40"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        細胞
+      </text>
+      <circle cx="160" cy="80" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <line
+        x1="172"
+        y1="80"
+        x2="225"
+        y2="80"
+        stroke={INK}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <polygon points="225,74 235,80 225,86" fill={INK} />
+      <text
+        x="290"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        中で伝える
+      </text>
+      <text x="180" y="152" textAnchor="middle" fontSize="10" {...T}>
+        1番目の伝え役＝ホルモン、2番目の伝え役＝？
+      </text>
+    </svg>
+  );
+}
+
+function SutherlandCamp() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>サイクリックAMP（cAMP）が細胞の中で2番目の伝え役になる</title>
+      <rect
+        x="20"
+        y="55"
+        width="80"
+        height="44"
+        rx="10"
+        fill="#FEE2E2"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="60"
+        y="82"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ホルモン
+      </text>
+      <line x1="100" y1="77" x2="135" y2="77" stroke={INK} strokeWidth="2" />
+      <polygon points="135,71 145,77 135,83" fill={INK} />
+      <rect
+        x="148"
+        y="50"
+        width="80"
+        height="54"
+        rx="10"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="3"
+      />
+      <text
+        x="188"
+        y="82"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="900"
+        {...T}
+      >
+        cAMP
+      </text>
+      <line x1="228" y1="77" x2="263" y2="77" stroke={INK} strokeWidth="2" />
+      <polygon points="263,71 273,77 263,83" fill={INK} />
+      <rect
+        x="276"
+        y="55"
+        width="70"
+        height="44"
+        rx="10"
+        fill="#DCFCE7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="311"
+        y="82"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        はたらき
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" {...T}>
+        1960年ごろ、cAMP が「2番目の伝え役」だと示した
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -35461,6 +35660,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "herzberg-radical": HerzbergRadical,
   "herzberg-spectrum": HerzbergSpectrum,
   "herzberg-radicalmap": HerzbergRadicalmap,
+  "sutherland-signal": SutherlandSignal,
+  "sutherland-relay": SutherlandRelay,
+  "sutherland-camp": SutherlandCamp,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
