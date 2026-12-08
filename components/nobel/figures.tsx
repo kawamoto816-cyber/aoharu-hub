@@ -34439,6 +34439,197 @@ function VoneulerVesicle() {
   );
 }
 
+function GaborPhoto() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>写真にうつるのは、平らな（2次元の）像</title>
+      <polygon
+        points="60,110 90,50 120,110"
+        fill="#93C5FD"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <polygon
+        points="90,50 140,70 120,110"
+        fill="#60A5FA"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="100"
+        y="135"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        奥行きのある物
+      </text>
+      <line x1="160" y1="80" x2="200" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="200,74 210,80 200,86" fill={INK} />
+      <rect
+        x="225"
+        y="40"
+        width="100"
+        height="80"
+        fill="#F3F4F6"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <polygon
+        points="250,105 275,55 300,105"
+        fill="#93C5FD"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="275"
+        y="140"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        写真は平ら（2次元）
+      </text>
+    </svg>
+  );
+}
+
+function GaborRecord() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>物にあたった光と、参照光をいっしょにフィルムに記録する</title>
+      <rect
+        x="10"
+        y="66"
+        width="44"
+        height="28"
+        rx="6"
+        fill={YEL}
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="32"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        光
+      </text>
+      <line x1="54" y1="74" x2="140" y2="40" stroke={RED} strokeWidth="2" />
+      <polygon
+        points="140,25 160,60 120,60"
+        fill="#93C5FD"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="140"
+        y="18"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        物
+      </text>
+      <line x1="160" y1="45" x2="290" y2="75" stroke={RED} strokeWidth="2" />
+      <line
+        x1="54"
+        y1="86"
+        x2="290"
+        y2="95"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="6 3"
+      />
+      <text
+        x="170"
+        y="112"
+        textAnchor="middle"
+        fontSize="10"
+        fill={BLUE}
+        fontWeight="900"
+        {...T}
+      >
+        参照光（物にあたらない光）
+      </text>
+      <rect x="292" y="40" width="12" height="90" fill={GRAY} />
+      <text
+        x="298"
+        y="148"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        フィルム
+      </text>
+    </svg>
+  );
+}
+
+function GaborReplay() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>フィルムに参照光だけをあてると、奥行きのある像があらわれる</title>
+      <line
+        x1="20"
+        y1="80"
+        x2="110"
+        y2="80"
+        stroke={BLUE}
+        strokeWidth="2"
+        strokeDasharray="6 3"
+      />
+      <text
+        x="65"
+        y="70"
+        textAnchor="middle"
+        fontSize="10"
+        fill={BLUE}
+        fontWeight="900"
+        {...T}
+      >
+        参照光だけ
+      </text>
+      <rect x="112" y="35" width="12" height="90" fill={GRAY} />
+      <line x1="124" y1="80" x2="220" y2="55" stroke={RED} strokeWidth="2" />
+      <line x1="124" y1="80" x2="220" y2="105" stroke={RED} strokeWidth="2" />
+      <polygon
+        points="260,110 290,50 320,110"
+        fill="#93C5FD"
+        fillOpacity="0.7"
+        stroke={INK}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <polygon
+        points="290,50 335,70 320,110"
+        fill="#60A5FA"
+        fillOpacity="0.7"
+        stroke={INK}
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <text
+        x="290"
+        y="140"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        奥行きのある像
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -35102,6 +35293,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "axelrod-nor": AxelrodNor,
   "axelrod-return": AxelrodReturn,
   "voneuler-vesicle": VoneulerVesicle,
+  "gabor-photo": GaborPhoto,
+  "gabor-record": GaborRecord,
+  "gabor-replay": GaborReplay,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

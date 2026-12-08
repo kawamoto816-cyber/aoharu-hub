@@ -696,7 +696,10 @@ export type NobelFigKey =
   | "katz-ach"
   | "axelrod-nor"
   | "axelrod-return"
-  | "voneuler-vesicle";
+  | "voneuler-vesicle"
+  | "gabor-photo"
+  | "gabor-record"
+  | "gabor-replay";
 
 export interface NobelLaureate {
   id: string;
