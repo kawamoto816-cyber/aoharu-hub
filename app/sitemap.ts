@@ -22,6 +22,7 @@ import { DRILL_SETS } from "@/lib/drill";
 import { KYOKA } from "@/lib/learn/kyoka";
 import { LECTURES } from "@/lib/lecture";
 import { ART_HOME, ART_RANKING, ART_WORKS, artWorkHref } from "@/lib/art";
+import { ART_EN, ART_EN_HOME, artEnHref } from "@/lib/art/en";
 import { KYOTO_EN, KYOTO_EN_HOME, kyotoEnHref } from "@/lib/kyoto/en";
 import { NOBEL_EN, NOBEL_EN_HOME, nobelEnHref } from "@/lib/nobel/en";
 import { UNIT_MOSHI_IDS } from "@/lib/moshi/unit";
@@ -331,7 +332,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     // 英語版（/en）。英語の文があるページだけ。日本語のページとは各ページの hreflang でつなぐ。
-    ...["/en", NOBEL_EN_HOME, KYOTO_EN_HOME].map((p) => ({
+    ...["/en", NOBEL_EN_HOME, KYOTO_EN_HOME, ART_EN_HOME].map((p) => ({
       url: `${base}${p}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
@@ -339,6 +340,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...Object.keys(NOBEL_EN).map((id) => ({
       url: `${base}${nobelEnHref(id)}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...Object.keys(ART_EN).map((id) => ({
+      url: `${base}${artEnHref(id)}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.6,

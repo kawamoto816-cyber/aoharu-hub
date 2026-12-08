@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EnShell } from "@/components/en/EnShell";
+import { ART_EN, ART_EN_HOME } from "@/lib/art/en";
 import { KYOTO_EN, KYOTO_EN_HOME } from "@/lib/kyoto/en";
 import { NOBEL_EN, NOBEL_EN_HOME } from "@/lib/nobel/en";
 
@@ -56,6 +57,16 @@ export default function Page() {
             <span className="block text-[14px] text-[#3A3D55]">
               {Object.keys(KYOTO_EN).length} places so far. What to look at, the
               stories behind it, and why it is valued.
+            </span>
+          </Link>
+          <Link
+            href={ART_EN_HOME}
+            className="block rounded-[12px] border border-[#E4E2D8] bg-white px-4 py-4 text-[#15172B] no-underline hover:border-[#8A2E4B]"
+          >
+            <b className="block text-[18px]">How to look at art</b>
+            <span className="block text-[14px] text-[#3A3D55]">
+              {Object.keys(ART_EN).length} works so far. Three things to look
+              at, the stories behind each work, and why it is valued.
             </span>
           </Link>
         </div>
