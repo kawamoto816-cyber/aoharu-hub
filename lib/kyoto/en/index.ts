@@ -6,6 +6,8 @@ import { KINKAKUJI_EN } from "./kinkakuji";
 import { KIYOMIZUDERA_EN } from "./kiyomizudera";
 import { NIJOJO_EN } from "./nijojo";
 import { RYOANJI_EN } from "./ryoanji";
+import { SHIMOGAMO_EN } from "./shimogamo";
+import { TENRYUJI_EN } from "./tenryuji";
 import { TOJI_EN } from "./toji";
 import type { KyotoEn } from "./types";
 
@@ -19,6 +21,8 @@ export const KYOTO_EN: Record<string, KyotoEn> = {
   kiyomizudera: KIYOMIZUDERA_EN,
   nijojo: NIJOJO_EN,
   ryoanji: RYOANJI_EN,
+  shimogamo: SHIMOGAMO_EN,
+  tenryuji: TENRYUJI_EN,
   toji: TOJI_EN,
 };
 
