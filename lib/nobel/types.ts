@@ -693,7 +693,9 @@ export type NobelFigKey =
   | "leloir-build"
   | "katz-nerve"
   | "katz-measure"
-  | "katz-ach";
+  | "katz-ach"
+  | "axelrod-nor"
+  | "axelrod-return";
 
 export interface NobelLaureate {
   id: string;

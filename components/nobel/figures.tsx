@@ -34213,6 +34213,165 @@ function KatzAch() {
   );
 }
 
+function AxelrodNor() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        ノルアドレナリンは、危険なときなどに体のはたらきを高める信号を送る
+      </title>
+      <path
+        d="M 20 40 L 130 40 Q 155 40 155 80 Q 155 120 130 120 L 20 120"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="80"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        神経の末端
+      </text>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle
+          key={i}
+          cx={170 + (i % 2) * 12}
+          cy={55 + i * 12}
+          r="4"
+          fill={RED}
+          stroke={INK}
+          strokeWidth="0.8"
+        />
+      ))}
+      <text
+        x="176"
+        y="140"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ノルアドレナリン
+      </text>
+      <line x1="200" y1="80" x2="240" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="240,74 250,80 240,86" fill={INK} />
+      <text
+        x="300"
+        y="76"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+        {...T}
+      >
+        はたらきを
+      </text>
+      <text
+        x="300"
+        y="94"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+        {...T}
+      >
+        高める
+      </text>
+    </svg>
+  );
+}
+
+function AxelrodReturn() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        ノルアドレナリンは、出されたあと、たくわえられていた場所へもどる
+      </title>
+      <path
+        d="M 20 40 L 150 40 Q 175 40 175 80 Q 175 120 150 120 L 20 120"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <circle
+        cx="90"
+        cy="80"
+        r="26"
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="90"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        たくわえ場所
+      </text>
+      <path
+        d="M 118 70 Q 190 30 240 70"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <polygon points="240,70 230,64 232,74" fill={RED} />
+      <text
+        x="185"
+        y="30"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        信号で出される
+      </text>
+      <path
+        d="M 240 92 Q 190 132 118 92"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <polygon points="118,92 128,92 124,100" fill={BLUE} />
+      <text
+        x="185"
+        y="148"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        もとの場所へもどる（1957年）
+      </text>
+      <rect
+        x="250"
+        y="40"
+        width="95"
+        height="80"
+        rx="12"
+        fill="#FCA5A5"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="297"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        となりの細胞
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -34873,6 +35032,8 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "katz-nerve": KatzNerve,
   "katz-measure": KatzMeasure,
   "katz-ach": KatzAch,
+  "axelrod-nor": AxelrodNor,
+  "axelrod-return": AxelrodReturn,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

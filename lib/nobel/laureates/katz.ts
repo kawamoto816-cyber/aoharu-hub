@@ -94,6 +94,7 @@ export const KATZ: NobelLaureate = {
     { label: "高校理科（生物・神経と筋肉）", href: "/learn/ko-rika" },
     { label: "ヒル（ロンドンでの先生）", href: "/learn/nobel/hill" },
     { label: "エクルズ（シドニーの研究室）", href: "/learn/nobel/eccles" },
+    { label: "アクセルロッド（同じ年に受賞）", href: "/learn/nobel/axelrod" },
   ],
   sources: [
     {
