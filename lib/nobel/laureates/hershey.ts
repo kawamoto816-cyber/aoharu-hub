@@ -96,6 +96,7 @@ export const HERSHEY: NobelLaureate = {
     { label: "中学理科（遺伝のしくみ・DNA）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・遺伝情報とウイルス）", href: "/learn/ko-rika" },
     { label: "デルブリュック（同じ年に受賞）", href: "/learn/nobel/delbruck" },
+    { label: "ルリア（同じ年に受賞）", href: "/learn/nobel/luria" },
   ],
   sources: [
     {

@@ -99,6 +99,7 @@ export const DELBRUCK: NobelLaureate = {
       href: "/learn/nobel/schrodinger",
     },
     { label: "ハーシー（同じ年に受賞）", href: "/learn/nobel/hershey" },
+    { label: "ルリア（同じ年に受賞）", href: "/learn/nobel/luria" },
   ],
   sources: [
     {
