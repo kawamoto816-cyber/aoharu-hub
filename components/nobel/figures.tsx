@@ -34056,6 +34056,163 @@ function LeloirBuild() {
   );
 }
 
+function KatzNerve() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>神経細胞から筋肉へ、つなぎ目（シナプス）で信号が伝わる</title>
+      <circle
+        cx="50"
+        cy="80"
+        r="22"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="50"
+        y="84"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        神経細胞
+      </text>
+      <line x1="72" y1="80" x2="200" y2="80" stroke={INK} strokeWidth="4" />
+      <text x="135" y="70" textAnchor="middle" fontSize="10" {...T}>
+        神経の線維
+      </text>
+      <circle
+        cx="210"
+        cy="80"
+        r="10"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <rect
+        x="232"
+        y="50"
+        width="110"
+        height="60"
+        rx="14"
+        fill="#FCA5A5"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="287"
+        y="84"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        筋肉
+      </text>
+      <text
+        x="222"
+        y="130"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fill={RED}
+        {...T}
+      >
+        シナプス
+      </text>
+    </svg>
+  );
+}
+
+function KatzMeasure() {
+  const pts =
+    "20,90 60,90 70,90 78,60 86,110 94,90 140,90 150,90 158,55 166,115 174,90 220,90 230,90 238,62 246,108 254,90 340,90";
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        電気のわずかな変化をはかって、信号が筋肉を動かすしくみを調べる
+      </title>
+      <rect
+        x="10"
+        y="30"
+        width="340"
+        height="100"
+        rx="10"
+        fill="#F3F4F6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <polyline points={pts} fill="none" stroke={BLUE} strokeWidth="2.5" />
+      <text x="180" y="150" textAnchor="middle" fontSize="10" {...T}>
+        電気のわずかな変化をはかる（1950年代）
+      </text>
+    </svg>
+  );
+}
+
+function KatzAch() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>シナプスで、アセチルコリンが決まった量ずつ出される</title>
+      <path
+        d="M 20 40 L 150 40 Q 175 40 175 80 Q 175 120 150 120 L 20 120"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <rect
+        x="215"
+        y="30"
+        width="125"
+        height="100"
+        rx="12"
+        fill="#FCA5A5"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      {[0, 1, 2].map((g) => (
+        <g key={g}>
+          {[0, 1, 2, 3].map((i) => (
+            <circle
+              key={i}
+              cx={188 + (i % 2) * 8}
+              cy={52 + g * 28 + Math.floor(i / 2) * 8}
+              r="3.5"
+              fill={YEL}
+              stroke={INK}
+              strokeWidth="0.8"
+            />
+          ))}
+        </g>
+      ))}
+      <text
+        x="90"
+        y="85"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        神経の末端
+      </text>
+      <text
+        x="277"
+        y="85"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        筋肉
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" {...T}>
+        アセチルコリンが決まった量ずつ出される
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -34713,6 +34870,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "leloir-carb": LeloirCarb,
   "leloir-sugarnuc": LeloirSugarnuc,
   "leloir-build": LeloirBuild,
+  "katz-nerve": KatzNerve,
+  "katz-measure": KatzMeasure,
+  "katz-ach": KatzAch,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

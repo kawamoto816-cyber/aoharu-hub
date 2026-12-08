@@ -690,7 +690,10 @@ export type NobelFigKey =
   | "neel-ferri"
   | "leloir-carb"
   | "leloir-sugarnuc"
-  | "leloir-build";
+  | "leloir-build"
+  | "katz-nerve"
+  | "katz-measure"
+  | "katz-ach";
 
 export interface NobelLaureate {
   id: string;
