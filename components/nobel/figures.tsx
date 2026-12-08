@@ -34372,6 +34372,73 @@ function AxelrodReturn() {
   );
 }
 
+function VoneulerVesicle() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        ノルアドレナリンは、小さなふくろ（小胞）の中にたくわえられている
+      </title>
+      <path
+        d="M 20 30 L 200 30 Q 240 30 240 80 Q 240 130 200 130 L 20 130"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      {[
+        [70, 60],
+        [120, 55],
+        [170, 65],
+        [95, 100],
+        [150, 105],
+        [205, 90],
+      ].map(([x, y], i) => (
+        <g key={i}>
+          <circle
+            cx={x}
+            cy={y}
+            r="16"
+            fill="#FEF3C7"
+            stroke={INK}
+            strokeWidth="1.5"
+          />
+          {[0, 1, 2].map((k) => (
+            <circle
+              key={k}
+              cx={x - 6 + k * 6}
+              cy={y + (k % 2) * 5 - 2}
+              r="2.5"
+              fill={RED}
+            />
+          ))}
+        </g>
+      ))}
+      <text
+        x="300"
+        y="76"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        小さなふくろ
+      </text>
+      <text
+        x="300"
+        y="94"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        （小胞）
+      </text>
+      <text x="130" y="150" textAnchor="middle" fontSize="10" {...T}>
+        神経の末端の中
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -35034,6 +35101,7 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "katz-ach": KatzAch,
   "axelrod-nor": AxelrodNor,
   "axelrod-return": AxelrodReturn,
+  "voneuler-vesicle": VoneulerVesicle,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

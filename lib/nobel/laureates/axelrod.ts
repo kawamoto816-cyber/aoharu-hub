@@ -96,6 +96,10 @@ export const AXELROD: NobelLaureate = {
     { label: "中学理科（刺激と反応・神経）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・神経とホルモン）", href: "/learn/ko-rika" },
     { label: "カッツ（同じ年に受賞）", href: "/learn/nobel/katz" },
+    {
+      label: "フォン・オイラー（同じ年に受賞）",
+      href: "/learn/nobel/voneuler",
+    },
   ],
   sources: [
     {
