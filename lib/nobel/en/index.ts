@@ -8,6 +8,10 @@ import { COOPER_EN } from "./cooper";
 import { BARDEEN_EN } from "./bardeen";
 import { SCHRIEFFER_EN } from "./schrieffer";
 import { TOMONAGA_EN } from "./tomonaga";
+import { SHIMOMURA_EN } from "./shimomura";
+import { NAMBU_EN } from "./nambu";
+import { MASKAWA_EN } from "./maskawa";
+import { KOBAYASHI_EN } from "./kobayashi";
 import { TANAKA_EN } from "./tanaka";
 import { KOSHIBA_EN } from "./koshiba";
 import { NOYORI_EN } from "./noyori";
@@ -34,6 +38,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   fukui: FUKUI_EN,
   esaki: ESAKI_EN,
   tomonaga: TOMONAGA_EN,
+  shimomura: SHIMOMURA_EN,
+  nambu: NAMBU_EN,
+  maskawa: MASKAWA_EN,
+  kobayashi: KOBAYASHI_EN,
   tanaka: TANAKA_EN,
   koshiba: KOSHIBA_EN,
   noyori: NOYORI_EN,
