@@ -405,3 +405,60 @@ export async function countQueuedWithEmail(): Promise<number> {
     .limit(2000);
   return ((data ?? []) as { contact_email: string }[]).filter((r) => isUsableEmail(r.contact_email)).length;
 }
+
+// ------------------------------------------------------------------
+// 見込み先の「流れ」の内訳 (法人営業ダッシュボード)。2026-12-08 じゅんさん「圧倒的に多くの営業先を」のための見える化。
+//   業種ごとに、発見 → サイトあり → メールあり → フォームだけ → 連絡先なし → 送信済み を数える。
+//   どこで件数が減っているか（サイトが取れていないのか、連絡先が拾えていないのか）を見るためのもの。
+//   除外の理由ごとの件数も返す。読めなかった数は 0 にする。
+// ------------------------------------------------------------------
+export interface LeadsBreakdownRow {
+  pattern: PatternKey;
+  total: number;
+  withWebsite: number;
+  withEmail: number;
+  formOnly: number;
+  noContact: number;
+  contacted: number;
+}
+
+export interface LeadsBreakdown {
+  rows: LeadsBreakdownRow[];
+  excludedByReason: { reason: string; count: number }[];
+}
+
+const BREAKDOWN_PATTERNS: PatternKey[] = ["juku", "school_support", "high_school", "club"];
+const EXCLUDE_REASONS = ["no_contact", "opt_out_notice", "name_suppressed", "pattern_paused", "bad_contact"] as const;
+
+export async function leadsBreakdown(): Promise<LeadsBreakdown> {
+  const supabase = getSupabaseAdmin();
+  const n = async (q: PromiseLike<{ count: number | null; error: unknown }>): Promise<number> => {
+    try {
+      const { count, error } = await q;
+      return error ? 0 : (count ?? 0);
+    } catch {
+      return 0;
+    }
+  };
+  const base = (p: PatternKey) => supabase.from("sales_leads").select("id", { count: "exact", head: true }).eq("pattern_key", p);
+  const rows = await Promise.all(
+    BREAKDOWN_PATTERNS.map(async (pattern): Promise<LeadsBreakdownRow> => {
+      const [total, withWebsite, withEmail, formOnly, noContact, contacted] = await Promise.all([
+        n(base(pattern)),
+        n(base(pattern).not("website", "is", null)),
+        n(base(pattern).not("contact_email", "is", null)),
+        n(base(pattern).is("contact_email", null).not("contact_form_url", "is", null)),
+        n(base(pattern).is("contact_email", null).is("contact_form_url", null)),
+        n(base(pattern).eq("status", "contacted")),
+      ]);
+      return { pattern, total, withWebsite, withEmail, formOnly, noContact, contacted };
+    }),
+  );
+  const excludedByReason = await Promise.all(
+    EXCLUDE_REASONS.map(async (reason) => ({
+      reason,
+      count: await n(supabase.from("sales_leads").select("id", { count: "exact", head: true }).eq("status", "excluded").eq("exclude_reason", reason)),
+    })),
+  );
+  return { rows, excludedByReason };
+}

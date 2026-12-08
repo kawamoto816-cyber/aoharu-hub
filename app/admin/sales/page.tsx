@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { listRecentOutreach, salesFunnelStats, salesVariantStats, SALES_FOLDER_ID } from "@/lib/sales/outreach";
-import { countApprovedWaiting, countQueuedWithEmail, leadsPipelineStats, listRecentLeads } from "@/lib/sales/leads";
+import { countApprovedWaiting, countQueuedWithEmail, leadsBreakdown, leadsPipelineStats, listRecentLeads } from "@/lib/sales/leads";
 import { approveAllQueuedEmailsAction } from "./actions";
 import { PATTERN_LABEL, VARIANTS, VARIANT_LABEL } from "@/lib/sales/patterns";
 import { getServiceAccount } from "@/lib/metrics/google-auth";
@@ -63,7 +63,7 @@ export default async function AdminSalesPage() {
     );
   }
 
-  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant] = await Promise.all([
+  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown] = await Promise.all([
     salesFunnelStats(),
     listRecentOutreach(50),
     leadsPipelineStats(),
@@ -71,6 +71,7 @@ export default async function AdminSalesPage() {
     countApprovedWaiting(),
     countQueuedWithEmail(),
     salesVariantStats().catch(() => null),
+    leadsBreakdown().catch(() => null),
   ]);
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "—");
   const openRate = stats.sent ? Math.round((stats.opened / stats.sent) * 100) : 0;
@@ -109,6 +110,57 @@ export default async function AdminSalesPage() {
             </div>
           ))}
         </div>
+        {breakdown && (
+          <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 className="text-sm font-bold text-slate-900">どこで減っているか（業種ごと）</h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              発見した見込み先のうち、サイトが分かった数、メールアドレスが拾えた数、フォームだけ分かった数、連絡先が何も拾えなかった数です。「連絡先なし」が多い業種は、連絡先の拾い方を直すと送れる先がふえます。
+            </p>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[560px] text-left text-xs">
+                <thead className="text-slate-500">
+                  <tr>
+                    {["業種", "発見", "サイトあり", "メールあり", "フォームだけ", "連絡先なし", "送信済み"].map((h) => (
+                      <th key={h} className="whitespace-nowrap border-b border-slate-200 px-2 py-1.5 font-bold">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {breakdown.rows.map((r) => (
+                    <tr key={r.pattern} className="border-b border-slate-100">
+                      <td className="px-2 py-1.5 font-bold text-slate-700">{PATTERN_LABEL[r.pattern]}</td>
+                      <td className="px-2 py-1.5">{r.total}</td>
+                      <td className="px-2 py-1.5">
+                        {r.withWebsite}（{pct(r.withWebsite, r.total)}）
+                      </td>
+                      <td className="px-2 py-1.5">
+                        {r.withEmail}（{pct(r.withEmail, r.total)}）
+                      </td>
+                      <td className="px-2 py-1.5">
+                        {r.formOnly}（{pct(r.formOnly, r.total)}）
+                      </td>
+                      <td className="px-2 py-1.5">
+                        {r.noContact}（{pct(r.noContact, r.total)}）
+                      </td>
+                      <td className="px-2 py-1.5">{r.contacted}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-xs text-slate-500">
+              除外の理由：
+              {breakdown.excludedByReason
+                .map(
+                  (e) =>
+                    `${({ no_contact: "連絡先なし", opt_out_notice: "営業お断りの表示", name_suppressed: "名前で除外", pattern_paused: "業種を止めている", bad_contact: "使えない連絡先" } as Record<string, string>)[e.reason] ?? e.reason} ${e.count}件`,
+                )
+                .join("／")}
+            </p>
+          </div>
+        )}
         {leadsStats.byStatus.queued > 0 && (
           <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-800">
             「提案作成済み・承認待ち」が{leadsStats.byStatus.queued}件あります。毎朝の法人営業エージェントの報告（通知）に「送信OK」と返信すると、エージェントが「送信承認」ドキュメントを作り、次の平日09:30 JSTの送信ジョブが直近5日分の承認をまとめてメール送信します（フォーム宛ては12:30に自動入力・送信）。
