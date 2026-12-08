@@ -705,7 +705,10 @@ export type NobelFigKey =
   | "herzberg-radicalmap"
   | "sutherland-signal"
   | "sutherland-relay"
-  | "sutherland-camp";
+  | "sutherland-camp"
+  | "cooper-zero"
+  | "cooper-pair"
+  | "cooper-bcs";
 
 export interface NobelLaureate {
   id: string;

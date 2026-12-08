@@ -34991,6 +34991,134 @@ function SutherlandCamp() {
   );
 }
 
+function CooperZero() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても冷やすと、電気抵抗がゼロになる</title>
+      <line x1="40" y1="130" x2="330" y2="130" stroke={INK} strokeWidth="2" />
+      <line x1="40" y1="130" x2="40" y2="20" stroke={INK} strokeWidth="2" />
+      <text x="185" y="152" textAnchor="middle" fontSize="10" {...T}>
+        温度（右ほど高い）
+      </text>
+      <text x="48" y="18" fontSize="10" {...T}>
+        電気抵抗
+      </text>
+      <polyline
+        points="320,40 200,75 130,95 110,100"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="3"
+      />
+      <line x1="110" y1="100" x2="110" y2="128" stroke={RED} strokeWidth="3" />
+      <line x1="44" y1="128" x2="110" y2="128" stroke={RED} strokeWidth="4" />
+      <text
+        x="76"
+        y="118"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+        {...T}
+      >
+        ゼロ
+      </text>
+    </svg>
+  );
+}
+
+function CooperPair() {
+  const atoms = [0, 1, 2, 3, 4, 5].flatMap((i) =>
+    [0, 1, 2].map((j) => [60 + i * 48, 40 + j * 40]),
+  );
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子と結晶の原子が作用しあい、電子が2つずつ対になる</title>
+      {atoms.map(([x, y]) => (
+        <circle
+          key={`${x}-${y}`}
+          cx={x}
+          cy={y}
+          r="9"
+          fill="#E5E7EB"
+          stroke={GRAY}
+          strokeWidth="1.5"
+        />
+      ))}
+      <ellipse
+        cx="160"
+        cy="80"
+        rx="46"
+        ry="18"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 3"
+      />
+      <circle cx="135" cy="80" r="7" fill={BLUE} />
+      <circle cx="185" cy="80" r="7" fill={BLUE} />
+      <text x="160" y="150" textAnchor="middle" fontSize="10" {...T}>
+        電子（青）が2つずつ「対」になる
+      </text>
+    </svg>
+  );
+}
+
+function CooperBcs() {
+  const ppl = [
+    ["B", "バーディーン"],
+    ["C", "クーパー"],
+    ["S", "シュリーファー"],
+  ];
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>3人の頭文字をとって BCS理論（1957年）</title>
+      {ppl.map(([k, n], i) => (
+        <g key={k}>
+          <rect
+            x={30 + i * 105}
+            y="35"
+            width="90"
+            height="70"
+            rx="12"
+            fill={i === 1 ? YEL : "#F3F4F6"}
+            stroke={INK}
+            strokeWidth="2"
+          />
+          <text
+            x={75 + i * 105}
+            y="72"
+            textAnchor="middle"
+            fontSize="24"
+            fontWeight="900"
+            {...T}
+          >
+            {k}
+          </text>
+          <text
+            x={75 + i * 105}
+            y="95"
+            textAnchor="middle"
+            fontSize="10"
+            {...T}
+          >
+            {n}
+          </text>
+        </g>
+      ))}
+      <text
+        x="180"
+        y="138"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        1957年 BCS理論
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -35663,6 +35791,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "sutherland-signal": SutherlandSignal,
   "sutherland-relay": SutherlandRelay,
   "sutherland-camp": SutherlandCamp,
+  "cooper-zero": CooperZero,
+  "cooper-pair": CooperPair,
+  "cooper-bcs": CooperBcs,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
