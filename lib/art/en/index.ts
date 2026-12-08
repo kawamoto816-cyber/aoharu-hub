@@ -2,7 +2,10 @@ import type { ArtGroup, ValueKey, ViewKata } from "../types";
 import { ASHURA_EN } from "./ashura";
 import { CHOJUGIGA_EN } from "./chojugiga";
 import { FUJIN_EN } from "./fujin";
+import { GENJI_EN } from "./genji";
 import { KAKITSUBATA_EN } from "./kakitsubata";
+import { KOHAKUBAI_EN } from "./kohakubai";
+import { SHORIN_EN } from "./shorin";
 import type { ArtEn } from "./types";
 import { YOHEN_EN } from "./yohen";
 
@@ -12,7 +15,10 @@ export const ART_EN: Record<string, ArtEn> = {
   ashura: ASHURA_EN,
   chojugiga: CHOJUGIGA_EN,
   fujin: FUJIN_EN,
+  genji: GENJI_EN,
   kakitsubata: KAKITSUBATA_EN,
+  kohakubai: KOHAKUBAI_EN,
+  shorin: SHORIN_EN,
   yohen: YOHEN_EN,
 };
 
