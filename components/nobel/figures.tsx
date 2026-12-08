@@ -35121,6 +35121,410 @@ function CooperBcs() {
   );
 }
 
+function AnfinsenChain() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        アミノ酸のくさりは、決まった形に折りたたまれる。その形は何で決まるのか
+      </title>
+      <line x1="30" y1="55" x2="50" y2="55" stroke={INK} strokeWidth="2" />
+      <line x1="50" y1="55" x2="70" y2="55" stroke={INK} strokeWidth="2" />
+      <line x1="70" y1="55" x2="90" y2="55" stroke={INK} strokeWidth="2" />
+      <line x1="90" y1="55" x2="110" y2="55" stroke={INK} strokeWidth="2" />
+      <line x1="110" y1="55" x2="130" y2="55" stroke={INK} strokeWidth="2" />
+      <line x1="130" y1="55" x2="150" y2="55" stroke={INK} strokeWidth="2" />
+      <line x1="150" y1="55" x2="170" y2="55" stroke={INK} strokeWidth="2" />
+      <circle
+        cx="30"
+        cy="55"
+        r="7"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="50"
+        cy="55"
+        r="7"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="70"
+        cy="55"
+        r="7"
+        fill="#F7C8BE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="90"
+        cy="55"
+        r="7"
+        fill="#DDF3E4"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="110"
+        cy="55"
+        r="7"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="130"
+        cy="55"
+        r="7"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="150"
+        cy="55"
+        r="7"
+        fill="#F7C8BE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="170"
+        cy="55"
+        r="7"
+        fill="#DDF3E4"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="100"
+        y="90"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        アミノ酸のくさり
+      </text>
+      <line x1="188" y1="55" x2="222" y2="55" stroke={INK} strokeWidth="2" />
+      <polygon points="222,49 232,55 222,61" fill={INK} />
+      <line x1="250" y1="40" x2="270" y2="35" stroke={INK} strokeWidth="2" />
+      <line x1="270" y1="35" x2="290" y2="45" stroke={INK} strokeWidth="2" />
+      <line x1="290" y1="45" x2="300" y2="62" stroke={INK} strokeWidth="2" />
+      <line x1="300" y1="62" x2="288" y2="78" stroke={INK} strokeWidth="2" />
+      <line x1="288" y1="78" x2="268" y2="80" stroke={INK} strokeWidth="2" />
+      <line x1="268" y1="80" x2="254" y2="68" stroke={INK} strokeWidth="2" />
+      <line x1="254" y1="68" x2="268" y2="56" stroke={INK} strokeWidth="2" />
+      <circle
+        cx="250"
+        cy="40"
+        r="7"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="270"
+        cy="35"
+        r="7"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="290"
+        cy="45"
+        r="7"
+        fill="#F7C8BE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="300"
+        cy="62"
+        r="7"
+        fill="#DDF3E4"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="288"
+        cy="78"
+        r="7"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="268"
+        cy="80"
+        r="7"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="254"
+        cy="68"
+        r="7"
+        fill="#F7C8BE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="268"
+        cy="56"
+        r="7"
+        fill="#DDF3E4"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="275"
+        y="108"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        決まった形
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        折りたたまれ方は、何で決まる？
+      </text>
+    </svg>
+  );
+}
+
+function AnfinsenRnase() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酵素リボヌクレアーゼは、RNAを小さな部品に分ける</title>
+      <rect
+        x="25"
+        y="50"
+        width="90"
+        height="16"
+        rx="8"
+        fill="#DDF3E4"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="70"
+        y="85"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        RNA
+      </text>
+      <circle cx="170" cy="58" r="26" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text
+        x="170"
+        y="56"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        {...T}
+      >
+        リボヌク
+      </text>
+      <text
+        x="170"
+        y="68"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        {...T}
+      >
+        レアーゼ
+      </text>
+      <text
+        x="170"
+        y="102"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="700"
+        fontFamily="inherit"
+        fill={GRAY}
+      >
+        酵素（タンパク質のなかま）
+      </text>
+      <line x1="205" y1="58" x2="232" y2="58" stroke={INK} strokeWidth="2" />
+      <polygon points="232,52 242,58 232,64" fill={INK} />
+      <rect
+        x="255"
+        y="50"
+        width="24"
+        height="16"
+        rx="8"
+        fill="#DDF3E4"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <rect
+        x="287"
+        y="50"
+        width="24"
+        height="16"
+        rx="8"
+        fill="#DDF3E4"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <rect
+        x="319"
+        y="50"
+        width="24"
+        height="16"
+        rx="8"
+        fill="#DDF3E4"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="299"
+        y="85"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        小さな部品
+      </text>
+      <text
+        x="180"
+        y="138"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        この酵素を使って、形の決まり方をしらべた
+      </text>
+    </svg>
+  );
+}
+
+function AnfinsenFold() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        1961年、折りたたまれ方はアミノ酸のならび方だけで決まると示した
+      </title>
+      <rect
+        x="20"
+        y="30"
+        width="130"
+        height="60"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="85"
+        y="56"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        アミノ酸の
+      </text>
+      <text
+        x="85"
+        y="72"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ならび方
+      </text>
+      <line x1="158" y1="60" x2="198" y2="60" stroke={RED} strokeWidth="2.5" />
+      <polygon points="198,54 208,60 198,66" fill={RED} />
+      <text
+        x="183"
+        y="48"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        だけで決まる
+      </text>
+      <rect
+        x="216"
+        y="30"
+        width="124"
+        height="60"
+        rx="10"
+        fill="#E0F2FE"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="278"
+        y="56"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        くさりの
+      </text>
+      <text
+        x="278"
+        y="72"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        折りたたまれ方
+      </text>
+      <text
+        x="180"
+        y="116"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        ほかの遺伝の情報はいらない（1961年）
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="700"
+        fontFamily="inherit"
+        fill={GRAY}
+      >
+        ノーベル財団の説明をもとにした図
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -35954,6 +36358,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "bardeen-tube": BardeenTube,
   "bardeen-semi": BardeenSemi,
   "bardeen-twice": BardeenTwice,
+  "anfinsen-chain": AnfinsenChain,
+  "anfinsen-rnase": AnfinsenRnase,
+  "anfinsen-fold": AnfinsenFold,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

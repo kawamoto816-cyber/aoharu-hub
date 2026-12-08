@@ -711,7 +711,10 @@ export type NobelFigKey =
   | "cooper-bcs"
   | "bardeen-tube"
   | "bardeen-semi"
-  | "bardeen-twice";
+  | "bardeen-twice"
+  | "anfinsen-chain"
+  | "anfinsen-rnase"
+  | "anfinsen-fold";
 
 export interface NobelLaureate {
   id: string;
