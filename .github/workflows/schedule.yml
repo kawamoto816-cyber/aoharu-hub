@@ -111,6 +111,20 @@ jobs:
           done
           echo "HTTP $code"; cat out.json; echo
           [ "$code" = "200" ]
+      # 塾向けご案内の自動送信 (2026-12-08)。平日の送信ジョブのあとに呼ぶ。管理画面のスイッチがオフなら何も送らない。
+      # 1回の呼び出しで送りきれないとき (more: true) は、つづけて呼ぶ (最大8回)。上限・時間帯はサーバー側で守る。
+      - name: Campaign auto send (sales job only)
+        if: steps.pick.outputs.job == 'sales'
+        continue-on-error: true
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          for i in 1 2 3 4 5 6 7 8; do
+            code=$(curl -sS -o campaign.json -w '%{http_code}' --max-time 150 -H "Authorization: Bearer $CRON_SECRET" "https://app.bluespring.co.jp/internal/sales/campaign/auto") || true
+            echo "HTTP $code"; cat campaign.json || true; echo
+            grep -q '"more":true' campaign.json || break
+            sleep 5
+          done
       # GitHub の定時実行は抜けが多く、1時間おきのショート動画投稿が1日2〜3回しか動かない日があった (2026-10-13〜14)。
       # どのジョブで起動した場合も、ついでにショート動画の投稿を1回試みる (間隔・時間帯・上限はサーバー側で守るので重複投稿にはならない)。
       - name: Shorts publish (piggyback)

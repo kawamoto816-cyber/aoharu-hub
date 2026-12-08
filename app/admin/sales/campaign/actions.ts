@@ -2,10 +2,10 @@
 
 import { redirect } from "next/navigation";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
-import { enqueueCampaignForms, runCampaign, sendCampaignTest, setCampaignSkip } from "@/lib/sales/campaign";
+import { enqueueCampaignForms, runCampaign, sendCampaignTest, setCampaignAutoOn, setCampaignSkip } from "@/lib/sales/campaign";
 
 // /admin/sales/campaign のボタン。社内アカウント (@bluespring.co.jp) だけが実行できる。
-// 送るのは、ここでボタンを押したときだけ（自動では送らない）。
+// 送るのは、ここでボタンを押したときと、自動送信のスイッチをオンにしているとき（lib/sales/campaign.ts の runCampaignAuto）。
 
 export async function sendCampaignTestAction(): Promise<void> {
   const admin = await isAdminUser();
@@ -60,6 +60,22 @@ export async function enqueueCampaignFormsAction(formData: FormData): Promise<vo
     msg = r.note ?? `フォーム宛て ${r.queued}件を、送信待ちの列に並べました（残り ${r.left}件）。平日12:30 の自動送信が、古い順に送ります`;
   } catch (e) {
     msg = `並べられませんでした：${e instanceof Error ? e.message : String(e)}`;
+  }
+  redirect(`/admin/sales/campaign?msg=${encodeURIComponent(msg)}`);
+}
+
+/** 自動送信のスイッチ（オン・オフ）。オンにすると、次の平日の送信ジョブから、ボタンなしで送る。 */
+export async function setCampaignAutoAction(formData: FormData): Promise<void> {
+  const admin = await isAdminUser();
+  if (!admin.ok) throw new Error("権限がありません");
+  const on = formData.get("on") === "1";
+  let msg: string;
+  try {
+    await setCampaignAutoOn(on);
+    console.log(`[sales] campaign auto switched ${on ? "on" : "off"} by ${admin.email}`);
+    msg = on ? "自動送信をオンにしました。次の平日の朝から、上限の範囲で自動で送ります" : "自動送信をオフにしました";
+  } catch (e) {
+    msg = `変えられませんでした：${e instanceof Error ? e.message : String(e)}`;
   }
   redirect(`/admin/sales/campaign?msg=${encodeURIComponent(msg)}`);
 }

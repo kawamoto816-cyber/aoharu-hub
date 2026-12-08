@@ -1,11 +1,12 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
+import { jstNow } from "@/lib/social/queue";
 import { isUsableEmail, isUsableFormUrl } from "./contact";
 import { getSalesControls, isResendConfigured, markLeadContacted, recordOutreach, sendEmail, type OutreachItem } from "./outreach";
 
 // 塾向けのご案内（学びのOS・先生用ダッシュボード・無料お試し）を、過去に営業メールを送った学習塾へ、1通ずつ送る。
 // BCC の一斉送信ではなく、ふだんの営業送信と同じ道を通す（送信停止リスト・バウンス時の自動停止・開封とクリックの記録が効く）。
-// 送るのは、/admin/sales で「送る」を押したときだけ（1回に sales_controls.max_per_run 件まで）。自動では送らない。
+// 送るのは、/admin/sales/campaign で「送る」を押したとき（1回に sales_controls.max_per_run 件まで）と、自動送信のスイッチがオンのとき（下の「自動送信」。2026-12-08 から。はじめはオフ）。
 //
 // 対象：見込み先リスト (sales_leads) の「学習塾」で、メールアドレスのある宛先。送信済みの塾に加えて、まだ送っていない塾（承認待ち・未着手）にも、書き出しを「はじめてご連絡します」に変えて送る（2026-11-24 じゅんさんの指示で広げた）。
 // 外す：送信停止の宛先、バウンス・苦情があった宛先、返信をくれた宛先（個別にやりとり中）、このご案内をもう送った宛先。
@@ -191,8 +192,8 @@ export interface CampaignRun {
   note?: string;
 }
 
-/** ご案内を、まだ送っていない宛先へ、1通ずつ送る（1回に max_per_run 件まで）。 */
-export async function runCampaign(): Promise<CampaignRun> {
+/** ご案内を、まだ送っていない宛先へ、1通ずつ送る（1回に max_per_run 件まで。max を渡すと、その件数まで）。 */
+export async function runCampaign(max?: number): Promise<CampaignRun> {
   const controls = await getSalesControls();
   const st = await campaignStatus();
   if (controls.paused) return { sent: 0, failed: 0, left: st.eligible.length, note: `送信は止まっています：${controls.pausedReason ?? "理由の記録なし"}` };
@@ -200,7 +201,7 @@ export async function runCampaign(): Promise<CampaignRun> {
   const started = Date.now();
   let sent = 0;
   let failed = 0;
-  for (const t of st.eligible.slice(0, controls.maxPerRun)) {
+  for (const t of st.eligible.slice(0, max ?? controls.maxPerRun)) {
     if (Date.now() - started > 80_000) break; // 時間切れの前にやめる。残りは次に押したとき
     const it = item(t.email, t.company, !!t.first);
     try {
@@ -215,6 +216,111 @@ export async function runCampaign(): Promise<CampaignRun> {
     }
   }
   return { sent, failed, left: st.eligible.length - sent - failed };
+}
+
+// ---------------------------------------------------------------------------
+// 自動送信（2026-12-08 じゅんさん「自動で営業する仕組みへ」「1日の上限は可能な限り多く」）
+// ---------------------------------------------------------------------------
+// 平日の送信ジョブ（schedule.yml の sales）が /internal/sales/campaign/auto を呼ぶと、ボタンを押さなくても送る。
+// スイッチは管理画面（/admin/sales/campaign）。はじめはオフで、じゅんさんがオンにしたときから動く。
+// 1日の上限は段階式：はじめ AUTO_START 件 → 問題がなければ、送った次の平日に AUTO_STEP 件ずつふやす → 最大 AUTO_MAX 件。
+//   ふやさない日：直近7日のこのご案内で、届かなかった割合が2%をこえた、または苦情が1件でもあった。前の回に1通も送れなかった。
+//   全体を止める仕組み（直近100件でバウンス5%超・苦情2件。sales_controls.paused）は、今までどおり先に効く。
+// 送る文面は、このファイルの CAMPAIGN（代表が確認した塾向けご案内）だけ。宛先の決まり（送信停止・返信あり・「送らない」など）も同じ。
+// 送る時間は、日本時間の平日 9〜17時台だけ（定時の起動がおくれて夜に動いても送らない）。
+export const AUTO_START = 50;
+export const AUTO_STEP = 50;
+export const AUTO_MAX = 500;
+const AUTO_KEY = `sales_campaign_auto:${CAMPAIGN.id}`;
+
+export interface CampaignAutoState {
+  on: boolean;
+  /** いまの1日の上限 */
+  cap: number;
+  /** さいごに動いた日（日本時間 YYYY-MM-DD） */
+  date: string | null;
+  /** その日に送った数 */
+  sentToday: number;
+  /** さいごの回のメモ（管理画面に出す） */
+  note: string | null;
+}
+
+export async function getCampaignAuto(): Promise<CampaignAutoState> {
+  const init: CampaignAutoState = { on: false, cap: AUTO_START, date: null, sentToday: 0, note: null };
+  try {
+    const v = JSON.parse((await getSetting(AUTO_KEY)) ?? "null") as Partial<CampaignAutoState> | null;
+    if (!v || typeof v !== "object") return init;
+    return {
+      on: v.on === true,
+      cap: Math.min(AUTO_MAX, Math.max(1, Number(v.cap) || AUTO_START)),
+      date: typeof v.date === "string" ? v.date : null,
+      sentToday: Number(v.sentToday) || 0,
+      note: typeof v.note === "string" ? v.note : null,
+    };
+  } catch {
+    return init;
+  }
+}
+
+export async function setCampaignAutoOn(on: boolean): Promise<void> {
+  const cur = await getCampaignAuto();
+  await setSetting(AUTO_KEY, JSON.stringify({ ...cur, on, note: on ? "自動送信をオンにしました" : "自動送信をオフにしました" }));
+}
+
+/** 直近7日の、このご案内の「届かなかった割合」と「苦情の数」 */
+async function campaignHealth(): Promise<{ sent: number; bounced: number; complained: number }> {
+  const db = getSupabaseAdmin();
+  const since = new Date(Date.now() - 7 * 86400_000).toISOString();
+  const q = () => db.from("sales_outreach").select("id", { count: "exact", head: true }).eq("source", SOURCE).eq("status", "sent").gte("sent_at", since);
+  const [a, b, c] = await Promise.all([q(), q().not("bounced_at", "is", null), q().not("complained_at", "is", null)]);
+  return { sent: a.count ?? 0, bounced: b.count ?? 0, complained: c.count ?? 0 };
+}
+
+export interface CampaignAutoRun extends CampaignRun {
+  on: boolean;
+  cap: number;
+  sentToday: number;
+  /** まだ今日の分がのこっていて、もう一度呼ぶと続きを送れる */
+  more: boolean;
+}
+
+/** 自動送信を1回ぶん進める（時間切れなら、同じ日にもう一度呼ぶと続きから）。 */
+export async function runCampaignAuto(now = new Date()): Promise<CampaignAutoRun> {
+  const state = await getCampaignAuto();
+  const stop = (note: string): CampaignAutoRun => ({ sent: 0, failed: 0, left: 0, note, on: state.on, cap: state.cap, sentToday: state.sentToday, more: false });
+  if (!state.on) return stop("自動送信はオフです");
+  const { date, hour } = jstNow(now);
+  const dow = new Date(`${date}T00:00:00Z`).getUTCDay();
+  if (dow === 0 || dow === 6) return stop("土日は送りません");
+  if (hour < 9 || hour > 17) return stop("日本時間の9〜17時台だけ送ります");
+
+  let { cap, sentToday } = state;
+  let note: string | null = null;
+  if (state.date !== date) {
+    // 新しい日：上限をふやすかどうかを決める
+    if (state.date && state.sentToday > 0) {
+      const h = await campaignHealth().catch(() => null);
+      const bounceRate = h && h.sent >= 20 ? h.bounced / h.sent : 0;
+      if (!h) note = "送信の記録を読めなかったので、上限はそのままです";
+      else if (h.complained > 0) note = `直近7日に苦情が${h.complained}件あったので、上限はそのままです`;
+      else if (bounceRate > 0.02) note = `直近7日に届かなかった割合が${Math.round(bounceRate * 1000) / 10}%だったので、上限はそのままです`;
+      else if (cap < AUTO_MAX) {
+        cap = Math.min(AUTO_MAX, cap + AUTO_STEP);
+        note = `上限を${cap}件にふやしました`;
+      }
+    }
+    sentToday = 0;
+  }
+  const room = cap - sentToday;
+  if (room <= 0) {
+    await setSetting(AUTO_KEY, JSON.stringify({ on: true, cap, date, sentToday, note: note ?? "きょうの上限まで送りました" }));
+    return { sent: 0, failed: 0, left: 0, note: "きょうの上限まで送りました", on: true, cap, sentToday, more: false };
+  }
+  const r = await runCampaign(room);
+  sentToday += r.sent;
+  const lastNote = r.note ?? note ?? `${r.sent}通を送りました（きょう${sentToday}／上限${cap}・残り${r.left}件）`;
+  await setSetting(AUTO_KEY, JSON.stringify({ on: true, cap, date, sentToday, note: lastNote }));
+  return { ...r, note: lastNote, on: true, cap, sentToday, more: !r.note && r.sent > 0 && r.left > 0 && sentToday < cap };
 }
 
 /** 文面の確認用に、自分あてへ1通だけ送る（送信の記録には入れない） */
