@@ -773,4 +773,195 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "2021年 ノーベル物理学賞の分け方":
         "How the 2021 Nobel Prize in Physics was shared",
     },
+    "kitagawa-frame": {
+      "金属のイオンをつなぎ目に、有機分子を棒にして組み立てると、中にすきまのある骨組みができる、という図":
+        "With metal ions as joints and organic molecules as rods, a framework with spaces inside can be built.",
+      "金属のイオン（つなぎ目）": "Metal ion (joint)",
+      "有機分子（棒）": "Organic molecule (rod)",
+      "すきま（穴）": "Space (hole)",
+      "ジャングルジムのような骨組みが、規則正しくくり返す":
+        "A framework like a jungle gym, repeating regularly",
+    },
+    "kitagawa-gas": {
+      "骨組みの穴に気体の分子が入り、また出ていく。出し入れしても骨組みの形は変わらない、という図":
+        "Gas molecules go into the holes of the framework and come out again. The shape of the framework does not change.",
+      吸いこむ: "Take in",
+      出す: "Release",
+      空の骨組み: "Empty framework",
+      気体が入った骨組み: "Framework with gas",
+      "メタン・窒素・酸素を出し入れしても、形は変わらない":
+        "Methane, nitrogen, oxygen go in and out; the shape stays",
+    },
+    "kitagawa-area": {
+      "1グラムあたりの表面の広さをくらべた図。活性炭はサッカー場のおよそ半分、ゼオライトはバスケットボールのコート1面ほど、北川たちの材料はサッカー場1面以上":
+        "A comparison of surface area per gram: activated carbon is about half a football pitch, zeolite about one basketball court, and the materials of Kitagawa and his colleagues more than a whole football pitch.",
+      "1グラムあたりの表面の広さ（北川の講演から）":
+        "Surface area per gram (from Kitagawa’s lecture)",
+      活性炭: "Activated carbon",
+      サッカー場の約半分: "About half a football pitch",
+      ゼオライト: "Zeolite",
+      バスケのコート1面: "One basketball court",
+      "＋それ以上": "+ more",
+      北川たちの材料: "Kitagawa’s materials",
+      サッカー場1面以上: "Over one football pitch",
+    },
+    "sakaguchi-puzzle": {
+      "マウスから胸腺を取りのぞくと、免疫が弱まると予想されたのに、じっさいには自分の組織を攻撃する炎症が起きた、という図":
+        "When the thymus was removed from mice, immunity was expected to weaken, but in fact inflammation that attacked their own tissues broke out.",
+      "胸腺（T細胞が育つ場所）": "Thymus (where T cells mature)",
+      を取りのぞく: "is removed",
+      予想: "Expected",
+      免疫が弱まるはず: "Immunity should weaken",
+      じっさい: "In fact",
+      自分の組織を攻撃する炎症: "Inflammation attacking own tissues",
+    },
+    "sakaguchi-treg": {
+      "攻撃するT細胞が自分の組織を攻撃しようとするのを、制御性T細胞がおさえている、という図":
+        "Regulatory T cells hold back the attacking T cells that would attack the body’s own tissues.",
+      攻撃する: "Attacking",
+      T細胞: "T cell",
+      制御性: "Regulatory",
+      自分の体の: "The body’s",
+      組織: "own tissue",
+      "「おさえる役」が攻撃を止める":
+        "The “holding-back” cells stop the attack",
+    },
+    "sakaguchi-timeline": {
+      "1977年に愛知県がんセンターへ、1979年に研究を始め、1995年に制御性T細胞を見分け、2003年にFoxp3とのつながりを示し、2025年にノーベル賞、という年表":
+        "A timeline: to the Aichi Cancer Center in 1977, research begun in 1979, regulatory T cells identified in 1995, the link with Foxp3 shown in 2003, and the Nobel Prize in 2025.",
+      がん: "To Cancer",
+      センターへ: "Center",
+      研究を: "Research",
+      始める: "begins",
+      細胞を: "Cells",
+      見分ける: "identified",
+      Foxp3と: "Link to",
+      つながる: "Foxp3",
+      ノーベル: "Nobel",
+      賞: "Prize",
+      "研究を始めてから受賞まで、46年":
+        "46 years from starting the research to the prize",
+    },
+    "soai-mirror": {
+      "鏡うつしの2種類の分子。ふつうの反応では同じ数だけできるが、生き物は片方だけを使っている、という図":
+        "Two mirror-image forms of a molecule. An ordinary reaction makes them in equal numbers, but living things use only one.",
+      鏡: "Mirror",
+      左手型: "Left-handed",
+      右手型: "Right-handed",
+      "生き物が使うのは片方だけ。なぜ？": "Living things use only one. Why?",
+    },
+    "soai-auto": {
+      "自己触媒のしくみ。できた分子が触媒になって、自分と同じ型の分子をつくるのを助ける。くり返すうちに同じ型がふえていく、という図":
+        "How autocatalysis works: the molecule that is formed acts as a catalyst and helps make molecules of its own form. As this repeats, that form increases.",
+      材料: "Materials",
+      反応: "Reaction",
+      "できた分子（同じ型）": "Product (same form)",
+      できた分子が触媒になる: "The product becomes the catalyst",
+      "同じ型が、自分と同じ型をふやしていく":
+        "One form makes more of its own form",
+    },
+    "soai-amplify": {
+      "片寄りがふえるようす。1995年の実験では、片方が2%多い状態から87%多い状態になった。2003年の反応では、生成物の99.99%が片方になりうる、という図":
+        "How the imbalance grows: in the 1995 experiment an excess of 2% of one form became an excess of 87%. In the 2003 reaction, 99.99% of the product can be of one form.",
+      "2つの型の割合（黄＝片方の型、青＝もう片方の型）":
+        "Share of the two forms (yellow = one form, blue = the other)",
+      はじめ: "Start",
+      "2%多い": "2% excess",
+      "1995年": "1995",
+      "87%多い": "87% excess",
+      "2003年": "2003",
+      "「2%多い」は51：49、「87%多い」は93.5：6.5の割合":
+        "“2% excess” is a ratio of 51:49; “87% excess” is 93.5:6.5",
+    },
+    "herzberg-radical": {
+      "分子がこわれて、すぐに結びつく小さな部分（フリーラジカル）ができる":
+        "A molecule breaks, making small pieces (free radicals) that quickly combine again.",
+      分子: "Molecule",
+      フリーラジカル: "Free radicals",
+      すぐに: "Quickly",
+      新しい分子に: "New molecule",
+    },
+    "herzberg-spectrum": {
+      "分子は決まった波長の光を吸収する（スペクトル）":
+        "A molecule absorbs light of particular wavelengths (its spectrum).",
+      "黒い線＝分子が吸収した光": "Black lines = light the molecule absorbed",
+      "線のならびから、分子の形がわかる":
+        "The pattern of lines reveals the molecule’s shape",
+    },
+    "herzberg-radicalmap": {
+      "1950〜1960年代に、多くのフリーラジカルの形を明らかにした":
+        "In the 1950s and 1960s he revealed the shapes of many free radicals.",
+      メチル: "Methyl",
+      メチレン: "Methylene",
+      ほか多数: "Many more",
+      "フリーラジカルの形を地図のように明らかにした（1950〜1960年代）":
+        "He mapped out the shapes of free radicals (1950s–1960s)",
+    },
+    "sutherland-signal": {
+      "体の中の知らせは、電気の信号とホルモンで伝わる":
+        "Messages in the body travel as electrical signals and as hormones.",
+      電気の信号: "Electrical signals",
+      ホルモン: "Hormones",
+      "細胞にとどいたあとは？ ← ここがなぞだった":
+        "After reaching the cell? ← This was the mystery",
+    },
+    "sutherland-relay": {
+      "細胞から細胞へはホルモン、細胞の中では別の伝え役":
+        "Hormones carry the message from cell to cell; inside the cell, another messenger does.",
+      アドレナリン: "Adrenaline",
+      細胞: "Cell",
+      中で伝える: "Relayed inside",
+      "1番目の伝え役＝ホルモン、2番目の伝え役＝？":
+        "First messenger = hormone; second messenger = ?",
+    },
+    "sutherland-camp": {
+      "サイクリックAMP（cAMP）が細胞の中で2番目の伝え役になる":
+        "Cyclic AMP (cAMP) acts as the second messenger inside the cell.",
+      ホルモン: "Hormone",
+      はたらき: "Response",
+      "1960年ごろ、cAMP が「2番目の伝え役」だと示した":
+        "Around 1960 he showed that cAMP is the “second messenger”",
+    },
+    "cooper-zero": {
+      "とても冷やすと、電気抵抗がゼロになる":
+        "When cooled to a very low temperature, electrical resistance becomes zero.",
+      "温度（右ほど高い）": "Temperature (higher to the right)",
+      電気抵抗: "Resistance",
+      ゼロ: "Zero",
+    },
+    "cooper-pair": {
+      "電子と結晶の原子が作用しあい、電子が2つずつ対になる":
+        "Electrons interact with the atoms of the crystal, and the electrons form pairs.",
+      "電子（青）が2つずつ「対」になる": "Electrons (blue) form “pairs”",
+    },
+    "cooper-bcs": {
+      "3人の頭文字をとって BCS理論（1957年）":
+        "The BCS theory (1957), named after the initials of the three.",
+      バーディーン: "Bardeen",
+      クーパー: "Cooper",
+      シュリーファー: "Schrieffer",
+      "1957年 BCS理論": "1957: BCS theory",
+    },
+    "bardeen-tube": {
+      "大きな電子管から、小さな半導体の増幅器へ":
+        "From the large vacuum tube to a small semiconductor amplifier.",
+      電子管: "Vacuum tube",
+      "半導体で小さく？": "Smaller, with a semiconductor?",
+    },
+    "bardeen-semi": {
+      "小さな信号を、大きな信号にする増幅器":
+        "An amplifier turns a small signal into a large one.",
+      小さな信号: "Small signal",
+      半導体: "Semiconductor",
+      大きな信号: "Large signal",
+    },
+    "bardeen-twice": {
+      "1956年はトランジスタ、1972年は超伝導で受賞":
+        "He received the prize in 1956 for the transistor and in 1972 for superconductivity.",
+      "1956年": "1956",
+      トランジスタ: "Transistor",
+      "1972年": "1972",
+      "超伝導（BCS理論）": "Superconductivity (BCS theory)",
+      物理学賞を2回: "Physics Prize twice",
+    },
   };
