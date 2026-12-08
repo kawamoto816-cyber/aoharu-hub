@@ -33846,6 +33846,216 @@ function NeelFerri() {
   );
 }
 
+function LeloirCarb() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        炭水化物（糖やでんぷん）は、体の中でどうつくられ、変わるのか
+      </title>
+      {[0, 1, 2].map((i) => (
+        <polygon
+          key={i}
+          points={`${60 + i * 40},60 ${78 + i * 40},70 ${78 + i * 40},90 ${60 + i * 40},100 ${42 + i * 40},90 ${42 + i * 40},70`}
+          fill="#FEF3C7"
+          stroke={INK}
+          strokeWidth="2"
+        />
+      ))}
+      <text
+        x="100"
+        y="125"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        糖
+      </text>
+      <text
+        x="190"
+        y="88"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={RED}
+        {...T}
+      >
+        ？
+      </text>
+      {Array.from({ length: 6 }, (_, i) => (
+        <circle
+          key={i}
+          cx={235 + (i % 3) * 30}
+          cy={65 + Math.floor(i / 3) * 30}
+          r="12"
+          fill="#FEF3C7"
+          stroke={INK}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text
+        x="265"
+        y="125"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        でんぷん・グリコーゲン
+      </text>
+    </svg>
+  );
+}
+
+function LeloirSugarnuc() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ヌクレオチドと糖がくっついた分子（糖ヌクレオチド）</title>
+      <rect
+        x="20"
+        y="60"
+        width="70"
+        height="36"
+        rx="8"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="55"
+        y="83"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        ヌクレオチド
+      </text>
+      <text
+        x="108"
+        y="84"
+        textAnchor="middle"
+        fontSize="16"
+        fontWeight="900"
+        {...T}
+      >
+        ＋
+      </text>
+      <polygon
+        points="145,58 165,68 165,88 145,98 125,88 125,68"
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="145"
+        y="83"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        糖
+      </text>
+      <line x1="180" y1="78" x2="208" y2="78" stroke={INK} strokeWidth="2" />
+      <polygon points="208,72 218,78 208,84" fill={INK} />
+      <rect
+        x="225"
+        y="60"
+        width="60"
+        height="36"
+        rx="8"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <polygon
+        points="305,58 325,68 325,88 305,98 285,88 285,68"
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="285"
+        y="125"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fill={RED}
+        {...T}
+      >
+        糖ヌクレオチド（1949年）
+      </text>
+    </svg>
+  );
+}
+
+function LeloirBuild() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        糖ヌクレオチドが、グリコーゲンやでんぷんをつくるときに糖をわたす
+      </title>
+      <rect
+        x="20"
+        y="62"
+        width="44"
+        height="32"
+        rx="8"
+        fill="#DDD6FE"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <polygon
+        points="82,60 100,70 100,88 82,98 64,88 64,70"
+        fill="#FEF3C7"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <path
+        d="M 105 70 q 30 -30 70 0"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <polygon points="175,70 166,64 168,74" fill={RED} />
+      <text
+        x="140"
+        y="40"
+        textAnchor="middle"
+        fontSize="10"
+        fill={RED}
+        fontWeight="900"
+        {...T}
+      >
+        糖をわたす
+      </text>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <polygon
+          key={i}
+          points={`${200 + i * 30},62 ${214 + i * 30},70 ${214 + i * 30},86 ${200 + i * 30},94 ${186 + i * 30},86 ${186 + i * 30},70`}
+          fill="#FEF3C7"
+          stroke={INK}
+          strokeWidth="1.5"
+        />
+      ))}
+      <text
+        x="260"
+        y="125"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        のびていく糖のくさり
+      </text>
+      <text x="260" y="142" textAnchor="middle" fontSize="10" {...T}>
+        （グリコーゲン・でんぷん）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -34500,6 +34710,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "neel-ferro": NeelFerro,
   "neel-anti": NeelAnti,
   "neel-ferri": NeelFerri,
+  "leloir-carb": LeloirCarb,
+  "leloir-sugarnuc": LeloirSugarnuc,
+  "leloir-build": LeloirBuild,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,
