@@ -77,6 +77,9 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
               オンにすると、平日の朝の送信ジョブが、ボタンを押さなくてもこのご案内を送ります（日本時間9〜17時台だけ）。1日の上限は {AUTO_START} 件から始め、問題がなければ送った次の平日に {AUTO_STEP} 件ずつふえ、最大 {AUTO_MAX}
               件です。直近7日に届かなかった割合が2%をこえるか、苦情が1件でもあると、ふやしません。送信が全体で止まっているときは送りません。文面と宛先の決まりは、下のボタンで送るときと同じです。
             </p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              最大の件数は、メール送信サービス（Resend）の無料プランの上限（1日100通・1か月3,000通）に合わせています。有料プランにしたときは、環境変数 SALES_DAILY_CEILING で上げられます（500まで）。
+            </p>
             <p className="mt-2 text-xs font-bold text-slate-800">
               いまの1日の上限 {auto.cap} 件
               {auto.date ? `／さいごに動いた日 ${auto.date}（${auto.sentToday} 通）` : "／まだ動いていません"}

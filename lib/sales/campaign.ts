@@ -228,9 +228,14 @@ export async function runCampaign(max?: number): Promise<CampaignRun> {
 //   全体を止める仕組み（直近100件でバウンス5%超・苦情2件。sales_controls.paused）は、今までどおり先に効く。
 // 送る文面は、このファイルの CAMPAIGN（代表が確認した塾向けご案内）だけ。宛先の決まり（送信停止・返信あり・「送らない」など）も同じ。
 // 送る時間は、日本時間の平日 9〜17時台だけ（定時の起動がおくれて夜に動いても送らない）。
+// メール送信サービス（Resend）の無料プランは、1日100通・1か月3,000通まで（https://resend.com/pricing、2026-12-08 確認）。
+// アプリのほかのメール（登録の確認など）も同じ枠を使うので、営業の自動送信は1日 80 通を天井にしておく。
+// 有料プランにしたら、環境変数 SALES_DAILY_CEILING で天井を上げる（最大 500）。上げなければ 80 のまま。
+const CEILING_ENV = Number(process.env.SALES_DAILY_CEILING);
 export const AUTO_START = 50;
-export const AUTO_STEP = 50;
-export const AUTO_MAX = 500;
+export const AUTO_STEP = 30;
+export const AUTO_MAX =
+  Number.isFinite(CEILING_ENV) && CEILING_ENV >= 1 ? Math.min(500, Math.floor(CEILING_ENV)) : 80;
 const AUTO_KEY = `sales_campaign_auto:${CAMPAIGN.id}`;
 
 export interface CampaignAutoState {
