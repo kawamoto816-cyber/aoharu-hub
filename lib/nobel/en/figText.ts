@@ -1561,4 +1561,57 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1884年の本：患者480人をもとに書いた":
         "The book of 1884: based on 480 patients",
     },
+    "michelson-interfere": {
+      "光の波は、山と山が重なると強め合い、山と谷が重なると弱め合う":
+        "Light waves strengthen each other when crest meets crest, and weaken each other when crest meets trough.",
+      "山と山 → 強め合う": "Crest + crest → stronger",
+      明るくなる: "Brighter",
+      "山と谷 → 弱め合う": "Crest + trough → weaker",
+      暗くなる: "Darker",
+    },
+    "michelson-device": {
+      "干渉計：半分だけ光を通す鏡で光を2つに分け、鏡ではね返して、また重ねる":
+        "The interferometer: light is split in two by a mirror that lets only half through, reflected by mirrors, and brought together again.",
+      光: "Light",
+      半分だけ通す鏡: "Half-transmitting mirror",
+      鏡A: "Mirror A",
+      鏡B: "Mirror B",
+      しま模様: "Fringes",
+      "2つの道の長さが": "If the two paths differ",
+      "少しちがうと…": "slightly in length…",
+    },
+    "michelson-meter": {
+      "1メートルは、カドミウムの光の波長の1,553,164.03個分":
+        "One metre is 1,553,164.03 wavelengths of cadmium light.",
+      "1メートル": "1 metre",
+      "＝ カドミウムの光の波長": "= wavelengths of cadmium light:",
+      "1,553,164.03 個分": "1,553,164.03",
+      "別の方法の値との差は 0.1波長（0.00006mm）":
+        "Difference from the value by another method: 0.1 wavelength (0.00006 mm)",
+    },
+    "ehrlich-stain": {
+      "染める前は見分けにくいものも、色素で染めると色で見分けられる":
+        "Things hard to tell apart before staining can be told apart by colour once stained with dyes.",
+      染める前: "Before staining",
+      色素: "Dye",
+      "染めると、色で見分けられる": "Stained, they can be told apart by colour",
+    },
+    "ehrlich-unit": {
+      "強さのわからない血清を、基準とくらべて単位で表す":
+        "A serum of unknown strength is compared with a standard and expressed in units.",
+      強さがわからない血清: "Serum of unknown strength",
+      基準とくらべて: "Against a standard,",
+      "「単位」で表す": "in “units”",
+      同じものさしで: "With the same yardstick",
+    },
+    "ehrlich-two": {
+      "細胞が病原菌を食べる免疫（メチニコフ）と、毒にはたらく抗体の免疫（エールリヒ）":
+        "Immunity in which cells eat germs (Metchnikoff), and immunity by antibodies that act on toxins (Ehrlich).",
+      メチニコフ: "Metchnikoff",
+      細胞が病原菌を食べる: "Cells eat germs",
+      エールリヒ: "Ehrlich",
+      抗体が毒にはたらく: "Antibodies act on toxins",
+      "1908年 2人で 免疫の研究に ノーベル賞":
+        "1908: the two share the Nobel Prize for research on immunity",
+    },
   };
