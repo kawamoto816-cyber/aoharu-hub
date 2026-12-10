@@ -530,6 +530,21 @@ export async function harvestYield(): Promise<{ runs: number; searches: number; 
   return { runs: xs.length, searches: sum("searches"), found: sum("found"), added: sum("added"), contact: sum("contact") };
 }
 
+/** 管理画面用：発見の最後の1回の結果（発見・見直し・URLの取りなおし）。2026-12-11 S44 */
+export async function harvestLast(): Promise<{
+  at: string;
+  harvest?: { combos: number; searches: number; found: number; added: number; contact: number; capped: string | null };
+  reinspect?: { checked?: number; revived?: number; optedOut?: number; sameForm?: number; error?: string };
+  refetch?: { checked?: number; found?: number; capped?: boolean; error?: string };
+} | null> {
+  try {
+    const raw = await getSetting("sales_harvest_last");
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** 管理画面用：「地域×キーワード」の組み合わせのうち、まだ探していない数など（combo-log.ts） */
 export async function harvestCoverage(): Promise<{ total: number; never: number; due: number; recent: number }> {
   return comboCoverage(allCombos(), await loadComboLog());

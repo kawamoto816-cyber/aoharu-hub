@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { listRecentOutreach, listRepliedOutreach, salesFunnelStats, salesVariantStats, SALES_FOLDER_ID } from "@/lib/sales/outreach";
-import { countApprovedWaiting, countQueuedWithEmail, harvestCoverage, harvestYield, leadsByPref, leadsBreakdown, leadsPipelineStats, listRecentLeads } from "@/lib/sales/leads";
+import { countApprovedWaiting, countQueuedWithEmail, harvestCoverage, harvestLast, harvestYield, leadsByPref, leadsBreakdown, leadsPipelineStats, listRecentLeads } from "@/lib/sales/leads";
 import { approveAllQueuedEmailsAction } from "./actions";
 import { PATTERN_LABEL, VARIANTS, VARIANT_LABEL } from "@/lib/sales/patterns";
 import { getServiceAccount } from "@/lib/metrics/google-auth";
@@ -77,7 +77,7 @@ export default async function AdminSalesPage() {
     );
   }
 
-  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage, volume, coverage, replied, yieldWeek, byPref] = await Promise.all([
+  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage, volume, coverage, replied, yieldWeek, byPref, last] = await Promise.all([
     salesFunnelStats(),
     listRecentOutreach(50),
     leadsPipelineStats(),
@@ -93,6 +93,7 @@ export default async function AdminSalesPage() {
     listRepliedOutreach().catch(() => null),
     harvestYield().catch(() => null),
     leadsByPref().catch(() => null),
+    harvestLast().catch(() => null),
   ]);
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "—");
   const openRate = stats.sent ? Math.round((stats.opened / stats.sent) * 100) : 0;
@@ -253,6 +254,14 @@ export default async function AdminSalesPage() {
             <b className="text-slate-800">発見の手ごたえ（ここ7日）</b>：{yieldWeek.runs}回・検索 {yieldWeek.searches}回 → 見つけた {yieldWeek.found}件 → 新しく足した {yieldWeek.added}件 → 連絡先があって「新規」になった {yieldWeek.contact}件
             {yieldWeek.searches > 0 ? `（検索1回あたり 連絡先のある先 ${Math.round((yieldWeek.contact / yieldWeek.searches) * 100) / 100}件）` : ""}
             。有料にしたときの見こみを考える材料です（12月11日から記録）。
+          </p>
+        )}
+        {last && (
+          <p className="mt-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs leading-relaxed text-slate-600">
+            <b className="text-slate-800">発見の最後の1回</b>（{new Date(last.at).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}）：
+            {last.harvest ? `探した ${last.harvest.combos}組・検索 ${last.harvest.searches}回 → 足した ${last.harvest.added}件（連絡先あり ${last.harvest.contact}件）${last.harvest.capped ? "・無料の回数の上限で止まった" : ""}` : "発見の記録なし"}
+            ／見直し {last.reinspect?.error ? `エラー：${last.reinspect.error}` : `${last.reinspect?.checked ?? 0}件 → 戻った ${last.reinspect?.revived ?? 0}件・営業お断り ${last.reinspect?.optedOut ?? 0}件・同じフォーム ${last.reinspect?.sameForm ?? 0}件`}
+            ／URLの取りなおし {last.refetch?.error ? `エラー：${last.refetch.error}` : `${last.refetch?.checked ?? 0}件 → 見つかった ${last.refetch?.found ?? 0}件${last.refetch?.capped ? "（きょうの分の上限）" : ""}`}
           </p>
         )}
         {coverage && (

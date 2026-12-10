@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdminToken } from "@/lib/metrics/admin-auth";
 import { harvestNext, refetchMissingWebsites, reinspectNoContact } from "@/lib/sales/leads";
 import { isPlacesConfigured } from "@/lib/sales/places";
+import { setSetting } from "@/lib/social/store";
 
 // Google Places API で見込み先候補を少しずつ拾い、sales_leads に積む (冪等・続き実行)。
 //   GET /internal/sales/leads/harvest?token=...
@@ -27,6 +28,11 @@ export async function GET(req: Request) {
     const reinspect = await reinspectNoContact({ limit: 40, budgetMs: 100_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
     // 2026-12-11：サイトの URL がわからなかった先は、地図の情報で URL を取りなおす（くわしい情報の月の上限を日割りにした中で。20秒）
     const refetch = await refetchMissingWebsites({ limit: 10, budgetMs: 20_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
+    // 2026-12-11 S44：最後の1回の結果を、管理画面に出すためにのこす（読むだけ）
+    await setSetting(
+      "sales_harvest_last",
+      JSON.stringify({ at: new Date().toISOString(), harvest: { combos: result.combosProcessed, searches: result.searches, found: result.placesFound, added: result.leadsAdded, contact: result.leadsWithContact, capped: result.capped }, reinspect, refetch }),
+    ).catch(() => undefined);
     return NextResponse.json({ ok: true, ...result, reinspect, refetch }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 502 });
