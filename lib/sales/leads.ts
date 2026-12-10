@@ -372,16 +372,20 @@ async function inspectWebsite(
   const subMax = opts.deep ? SUBPAGE_MAX_DEEP : SUBPAGE_MAX;
   try {
     // SNS・リンク集なら、そこに書かれた本当のサイトを1つたどる。見つからなければ、そのページのまま見る（2026-12-11 S57）
+    let fromHub: string | undefined;
     if (isSnsOrHubUrl(url)) {
       const hub = await fetchHtml(url, 6000);
       const real = hub ? pickRealSiteLink(hub) : null;
-      if (real) url = real;
+      if (real) {
+        url = real;
+        fromHub = real; // 見直しのときは、website を本当のサイトに入れなおす（2026-12-11 S76）
+      }
     }
     const top = await fetchHtmlFinal(url, 6000);
     const html = top.html;
     if (!html) return { email: null, formUrl: null, optedOut: false, unreachable: true };
     // 別のドメインへ転送された（サイトが引っ越した）ときは、新しいサイトを見て、呼び出し元に知らせる（2026-12-11 S67）
-    let movedTo: string | undefined;
+    let movedTo: string | undefined = fromHub;
     if (movedToOtherSite(url, top.finalUrl)) {
       movedTo = top.finalUrl;
       url = top.finalUrl;
@@ -832,7 +836,7 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
     }
 
     // サイトを見る（連絡先と「営業お断り」）。時間がかかるので、6件ずつ同時に見る（2026-12-10 じゅんさん「量で圧倒する営業」）
-    const inspectedList: { email: string | null; formUrl: string | null; optedOut: boolean }[] = [];
+    const inspectedList: { email: string | null; formUrl: string | null; optedOut: boolean; movedTo?: string }[] = [];
     for (let k = 0; k < fresh.length; k += 6) {
       const chunk = fresh.slice(k, k + 6);
       const res = await Promise.all(
@@ -863,7 +867,7 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
         activity_label: query.activityLabel,
         pref: prefFromAddress(place.address, pref),
         address: place.address,
-        website,
+        website: inspectedList[k].movedTo ?? website, // SNS・リンク集や引っ越しなら、本当のサイト（2026-12-11 S76）
         contact_email: email,
         contact_form_url: formUrl,
         opted_out_notice: optedOut,
