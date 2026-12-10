@@ -258,11 +258,11 @@ async function robotsDisallow(origin: string): Promise<string[]> {
 async function inspectWebsite(
   url: string,
   opts: { deep?: boolean } = {},
-): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean }> {
+): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean; unreachable?: boolean }> {
   const subMax = opts.deep ? SUBPAGE_MAX_DEEP : SUBPAGE_MAX;
   try {
     const html = await fetchHtml(url, 6000);
-    if (!html) return { email: null, formUrl: null, optedOut: false };
+    if (!html) return { email: null, formUrl: null, optedOut: false, unreachable: true }; // トップページが開けなかった（2026-12-11 S47）
     let email = pickEmail(html);
     let formUrl: string | null = null;
     for (const m of html.matchAll(new RegExp(CONTACT_LINK_PATTERN.source, "gi"))) {
@@ -366,7 +366,7 @@ async function inspectWebsite(
  * 連絡先が見つかったら「新規（未着手）」にもどす。営業お断りの表示があれば、その理由で除外のままにする。
  * 見たものは updated_at を今にするので、古い順に少しずつ一巡する。送信はしない（提案・承認の流れは今までどおり）。
  */
-export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number; sameForm: number }> {
+export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number; sameForm: number; unreachable: number }> {
   const limit = opts.limit ?? 30;
   const budgetMs = opts.budgetMs ?? 90_000;
   const started = Date.now();
@@ -385,6 +385,7 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
   let revived = 0;
   let optedOutCount = 0;
   let sameForm = 0;
+  let unreachable = 0;
   for (const row of (data ?? []) as { id: number; name: string; website: string }[]) {
     if (Date.now() - started > budgetMs) break;
     const inspected = await inspectWebsite(row.website, { deep: true });
@@ -407,12 +408,20 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
         .from("sales_leads")
         .update({ contact_email: email, contact_form_url: formUrl, status: "new", exclude_reason: null, updated_at: now })
         .eq("id", row.id);
+    } else if (inspected.unreachable) {
+      // トップページが開けなかった（一時的なことが多い）。ふつうより早く、もう一度見に行く（2026-12-11 S47）。
+      //   updated_at を「いまから30日前」にして、古い順の列の中ほどに入れる（先頭にはしないので、ずっと開けない先が列をふさがない）。
+      unreachable += 1;
+      await supabase
+        .from("sales_leads")
+        .update({ updated_at: new Date(Date.now() - 30 * 86_400_000).toISOString() })
+        .eq("id", row.id);
     } else {
       await supabase.from("sales_leads").update({ updated_at: now }).eq("id", row.id);
     }
   }
   await addRevived(revived).catch(() => undefined);
-  return { checked, revived, optedOut: optedOutCount, sameForm };
+  return { checked, revived, optedOut: optedOutCount, sameForm, unreachable };
 }
 
 /** そのフォーム（formKey が同じもの）を、ほかの見込み先がもう持っているか（除外の先はのぞく）。2026-12-11 S43 */
@@ -534,7 +543,7 @@ export async function harvestYield(): Promise<{ runs: number; searches: number; 
 export async function harvestLast(): Promise<{
   at: string;
   harvest?: { combos: number; searches: number; found: number; added: number; contact: number; capped: string | null };
-  reinspect?: { checked?: number; revived?: number; optedOut?: number; sameForm?: number; error?: string };
+  reinspect?: { checked?: number; revived?: number; optedOut?: number; sameForm?: number; unreachable?: number; error?: string };
   refetch?: { checked?: number; found?: number; capped?: boolean; error?: string };
 } | null> {
   try {
