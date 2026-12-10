@@ -421,17 +421,17 @@ export async function runCampaign(max?: number): Promise<CampaignRun> {
   };
 }
 
-const FREE_MAIL_DOMAIN =
+export const FREE_MAIL_DOMAIN =
   /^(gmail\.com|googlemail\.com|yahoo\.co\.jp|ybb\.ne\.jp|icloud\.com|me\.com|outlook\.(jp|com)|hotmail\.(co\.jp|com)|live\.jp|docomo\.ne\.jp|ezweb\.ne\.jp|au\.com|softbank\.ne\.jp|i\.softbank\.jp|nifty\.com|biglobe\.ne\.jp|ocn\.ne\.jp|so-net\.ne\.jp)$/i;
 
-/** きょう（日本時間）このご案内を送ったドメイン */
-async function todaysSentDomains(): Promise<Set<string>> {
+/** きょう（日本時間）このご案内（と extraSources のご案内）を送ったドメイン */
+export async function todaysSentDomains(extraSources: string[] = []): Promise<Set<string>> {
   const db = getSupabaseAdmin();
   const startJst = new Date(`${jstNow().date}T00:00:00+09:00`).toISOString();
   const { data, error } = await db
     .from("sales_outreach")
     .select("recipient")
-    .eq("source", SOURCE)
+    .in("source", [SOURCE, ...extraSources])
     .eq("status", "sent")
     .gte("sent_at", startJst)
     .limit(2000);
