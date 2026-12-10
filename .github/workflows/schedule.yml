@@ -125,6 +125,16 @@ jobs:
             grep -q '"more":true' campaign.json || break
             sleep 5
           done
+      # 送った営業メールの開封・クリック・バウンス・苦情を Resend に聞いて記録する (2026-12-10)。
+      # 見込み先のハーベスト (3時間おき) のついでに呼ぶ (新しい定時実行は足さない)。送信はしない。
+      - name: Sales email events sync (harvest job only)
+        if: always() && steps.pick.outputs.job == 'sales-leads-harvest'
+        continue-on-error: true
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          code=$(curl -sS -o events.json -w '%{http_code}' --max-time 90 -H "Authorization: Bearer $CRON_SECRET" "https://app.bluespring.co.jp/internal/sales/events") || true
+          echo "HTTP $code"; cat events.json || true; echo
       # GitHub の定時実行は抜けが多く、1時間おきのショート動画投稿が1日2〜3回しか動かない日があった (2026-10-13〜14)。
       # どのジョブで起動した場合も、ついでにショート動画の投稿を1回試みる (間隔・時間帯・上限はサーバー側で守るので重複投稿にはならない)。
       - name: Shorts publish (piggyback)
