@@ -2,6 +2,7 @@ import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
 import { jstNow } from "@/lib/social/queue";
 import { formKey, isUsableEmail, isUsableFormUrl } from "./contact";
+import { emailDomainAcceptsMail } from "./mx";
 import { getSalesControls, isResendConfigured, markLeadContacted, recordOutreach, sendEmail, type OutreachItem } from "./outreach";
 
 // 塾向けのご案内（学びのOS・先生用ダッシュボード・無料お試し）を、過去に営業メールを送った学習塾へ、1通ずつ送る。
@@ -190,6 +191,8 @@ export interface CampaignRun {
   failed: number;
   left: number;
   note?: string;
+  /** ドメインにメールの受け口がなく、送らずに「送らない」にした数 */
+  skippedDeadDomain?: number;
 }
 
 /** ご案内を、まだ送っていない宛先へ、1通ずつ送る（1回に max_per_run 件まで。max を渡すと、その件数まで）。 */
@@ -201,7 +204,14 @@ export async function runCampaign(max?: number): Promise<CampaignRun> {
   const started = Date.now();
   let sent = 0;
   let failed = 0;
+  let deadDomain = 0;
   for (const t of st.eligible.slice(0, max ?? controls.maxPerRun)) {
+    // ドメインにメールの受け口がないアドレスは送らず、「送らない」にする（2026-12-10。バウンスをへらす）
+    if (!(await emailDomainAcceptsMail(t.email))) {
+      deadDomain += 1;
+      await setCampaignSkip(t.email, true).catch(() => undefined);
+      continue;
+    }
     if (Date.now() - started > 80_000) break; // 時間切れの前にやめる。残りは次に押したとき
     const it = item(t.email, t.company, !!t.first);
     try {
@@ -215,7 +225,12 @@ export async function runCampaign(max?: number): Promise<CampaignRun> {
       await recordOutreach({ ...it, recipient: it.to, status: "failed", error: e instanceof Error ? e.message : String(e), source: SOURCE }).catch(() => undefined);
     }
   }
-  return { sent, failed, left: st.eligible.length - sent - failed };
+  return {
+    sent,
+    failed,
+    left: st.eligible.length - sent - failed - deadDomain,
+    ...(deadDomain ? { skippedDeadDomain: deadDomain } : {}),
+  };
 }
 
 // ---------------------------------------------------------------------------

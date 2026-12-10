@@ -6,6 +6,7 @@ import { PLACES_DETAILS_CAP, PLACES_SEARCH_CAP, PLACES_SEARCH_ENT_CAP, PLACES_SE
 import { ACTIVE_PATTERNS, CAMPAIGN_ONLY_PATTERNS, buildProposal, type LeadForProposal, type PatternKey, type ProposalPattern } from "./patterns";
 import { isUsableEmail, isUsableFormUrl } from "./contact";
 import { addRevived } from "./volume";
+import { emailDomainAcceptsMail } from "./mx";
 
 // 法人営業の見込み先を、Google Places API で機械的に大量発見するパイプライン。
 //   1. harvestNext()  — 都道府県×業態の組み合わせを少しずつ回し、sales_leads に候補を積む
@@ -294,7 +295,8 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
   for (const row of (data ?? []) as { id: number; name: string; website: string }[]) {
     if (Date.now() - started > budgetMs) break;
     const inspected = await inspectWebsite(row.website, { deep: true });
-    const email = isUsableEmail(inspected.email) ? inspected.email : null;
+    let email = isUsableEmail(inspected.email) ? inspected.email : null;
+    if (email && !(await emailDomainAcceptsMail(email))) email = null; // 受け口のないドメインは使わない（2026-12-10）
     const formUrl = isUsableFormUrl(inspected.formUrl) ? inspected.formUrl : null;
     const now = new Date().toISOString();
     checked += 1;
@@ -418,6 +420,8 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
 
       // 記入例のアドレス (xxxx@example.com)、画像名 (logo@2x.png)、javascript:void(0) などは連絡先として扱わない
       if (!isUsableEmail(email)) email = null;
+      // ドメインにメールの受け口がないアドレスは使わない（2026-12-10。バウンスをへらす）
+      if (email && !(await emailDomainAcceptsMail(email))) email = null;
       if (!isUsableFormUrl(formUrl)) formUrl = null;
       const hasContact = Boolean(email || formUrl);
       const nameSuppressed = nameMatchesSuppression(place.name, ngPatterns);
