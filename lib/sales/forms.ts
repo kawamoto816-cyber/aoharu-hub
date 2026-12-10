@@ -140,6 +140,7 @@ const FORM_REASONS: { label: string; re: RegExp; fixable: boolean }[] = [
   // 2026-12-11 S70：S66・S69・S55 で足した見送りの理由（上の行ほど先に当てはめる）
   { label: "本文の文字数の上限が本文より短い", re: /本文の文字数の上限/, fixable: false },
   { label: "送信ボタンが押せない（入力の不足かも）", re: /送信ボタンが押せない/, fixable: true },
+  { label: "何ページかに分かれたフォーム（2ページ目は入れていない）", re: /何ページかに分かれたフォーム/, fixable: true },
   { label: "次の画面を確認画面とみなさず押していない", re: /確認画面とみなさず/, fixable: true },
   { label: "「営業お断り」の記載", re: /営業お断り/, fixable: false },
   { label: "問い合わせ以外のフォーム・コメント欄", re: /問い合わせ以外が目的|コメント欄/, fixable: false },

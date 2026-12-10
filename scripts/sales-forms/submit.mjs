@@ -180,6 +180,17 @@ function closeOverlayBanners() {
   return n;
 }
 
+/** 画面に、見えていて空の必須の入力欄があるか（何ページかに分かれたフォームの2ページ目を見分ける。2026-12-11 S102） */
+function hasEmptyRequiredFields() {
+  const els = [...document.querySelectorAll("input,textarea,select")].filter((e) => {
+    const t = (e.type || "").toLowerCase();
+    if (["hidden", "submit", "button", "reset", "image", "checkbox", "radio"].includes(t)) return false;
+    const r = e.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && !e.readOnly && !e.disabled;
+  });
+  return els.some((e) => (e.required || e.getAttribute("aria-required") === "true") && !e.value);
+}
+
 /** 本命のフォームに入力する。入れられない必須項目は miss に入れて返す (その場合は送信しない) */
 function fillForm(args) {
   const { P, subject, body } = args;
@@ -821,6 +832,15 @@ async function processItem(context, item, idx) {
       }
       if (c === "no-button" || c === "no-echo" || c === "disabled-button") {
         lastConfirm = c;
+        // 2026-12-11 S102：次の画面に、まだ空の入力欄（必須）があるなら、何ページかに分かれたフォーム。2ページ目は入れずに、理由を分けて残す
+        if (c === "no-echo") {
+          for (const fr of page.frames()) {
+            if (await fr.evaluate(hasEmptyRequiredFields).catch(() => false)) {
+              lastConfirm = "multistep";
+              break;
+            }
+          }
+        }
         break;
       }
       clicked = c;
@@ -833,7 +853,7 @@ async function processItem(context, item, idx) {
     }
     await shot("unknown");
     const tail = (await pageText(page)).replace(/\s+/g, " ").slice(0, 80);
-    return { status: "failed", note: `送信ボタンは押したが完了表示を確認できない [${kind}]${lastConfirm === "no-echo" ? " (次の画面に入力した値が出ていないので、確認画面とみなさず押していない)" : ""} (二重送信を避けるため再送しない)。画面: ${tail}` };
+    return { status: "failed", note: `送信ボタンは押したが完了表示を確認できない [${kind}]${lastConfirm === "no-echo" ? " (次の画面に入力した値が出ていないので、確認画面とみなさず押していない)" : lastConfirm === "multistep" ? " (何ページかに分かれたフォームで、次のページに空の必須欄がある。2ページ目は入れていない)" : ""} (二重送信を避けるため再送しない)。画面: ${tail}` };
   } finally {
     await page.close().catch(() => undefined);
   }
