@@ -762,7 +762,10 @@ export type NobelFigKey =
   | "temin-flow"
   | "richter-quarks"
   | "richter-collide"
-  | "richter-charm";
+  | "richter-charm"
+  | "lipscomb-borane"
+  | "lipscomb-xray"
+  | "lipscomb-bond";
 
 export interface NobelLaureate {
   id: string;

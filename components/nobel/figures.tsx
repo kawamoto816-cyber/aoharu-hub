@@ -38080,6 +38080,155 @@ function RichterCharm() {
   );
 }
 
+function LipscombBorane() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ボランはホウ素と水素でできた物質。原子はどうつながっているのか</title>
+      <line x1="90" y1="75" x2="130" y2="55" stroke={INK} strokeWidth="1.5" strokeDasharray="3 3" />
+      <line x1="90" y1="75" x2="130" y2="95" stroke={INK} strokeWidth="1.5" strokeDasharray="3 3" />
+      <line x1="170" y1="75" x2="130" y2="55" stroke={INK} strokeWidth="1.5" strokeDasharray="3 3" />
+      <line x1="170" y1="75" x2="130" y2="95" stroke={INK} strokeWidth="1.5" strokeDasharray="3 3" />
+      <line x1="90" y1="75" x2="60" y2="50" stroke={INK} strokeWidth="1.5" />
+      <line x1="90" y1="75" x2="60" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="170" y1="75" x2="200" y2="50" stroke={INK} strokeWidth="1.5" />
+      <line x1="170" y1="75" x2="200" y2="100" stroke={INK} strokeWidth="1.5" />
+      <circle cx="90" cy="75" r="13" fill="#FFE4C4" stroke={INK} strokeWidth="1.5" />
+      <text x="90" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        B
+      </text>
+      <circle cx="170" cy="75" r="13" fill="#FFE4C4" stroke={INK} strokeWidth="1.5" />
+      <text x="170" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        B
+      </text>
+      <circle cx="130" cy="55" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="130" y="59" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="130" cy="95" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="130" y="99" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="60" cy="50" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="60" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="60" cy="100" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="60" y="104" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="200" cy="50" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="200" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="200" cy="100" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="200" y="104" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <text x="130" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ボラン（ホウ素 B と水素 H）
+      </text>
+      <text x="290" y="68" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        どう
+      </text>
+      <text x="290" y="86" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        つながる？
+      </text>
+    </svg>
+  );
+}
+
+function LipscombXray() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>X線を使う方法で、ボランの形（構造）を明らかにした（1950年代から）</title>
+      <line x1="30" y1="75" x2="95" y2="75" stroke={BLUE} strokeWidth="3" strokeDasharray="6 4" />
+      <polygon points="95,69 105,75 95,81" fill={BLUE} />
+      <text x="60" y="62" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        X線
+      </text>
+      <rect x="115" y="50" width="50" height="50" rx="8" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <text x="140" y="80" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ボラン
+      </text>
+      <line x1="170" y1="75" x2="240" y2="35" stroke={BLUE} strokeWidth="1.5" strokeDasharray="4 3" />
+      <line x1="170" y1="75" x2="245" y2="75" stroke={BLUE} strokeWidth="1.5" strokeDasharray="4 3" />
+      <line x1="170" y1="75" x2="240" y2="115" stroke={BLUE} strokeWidth="1.5" strokeDasharray="4 3" />
+      <rect x="255" y="30" width="80" height="90" rx="6" fill="#F1F2F6" stroke={INK} strokeWidth="1.5" />
+      <circle cx="275" cy="50" r="3" fill={INK} />
+      <circle cx="295" cy="60" r="3" fill={INK} />
+      <circle cx="315" cy="45" r="3" fill={INK} />
+      <circle cx="285" cy="85" r="3" fill={INK} />
+      <circle cx="305" cy="95" r="3" fill={INK} />
+      <circle cx="320" cy="75" r="3" fill={INK} />
+      <circle cx="280" cy="105" r="3" fill={INK} />
+      <text x="295" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        形の地図
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年代から
+      </text>
+    </svg>
+  );
+}
+
+function LipscombBond() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>量子力学の計算もあわせて反応を予想し、原子の結びつき方の理解を深めた</title>
+      <line x1="90" y1="75" x2="130" y2="55" stroke={INK} strokeWidth="1.5" strokeDasharray="3 3" />
+      <line x1="90" y1="75" x2="130" y2="95" stroke={INK} strokeWidth="1.5" strokeDasharray="3 3" />
+      <line x1="170" y1="75" x2="130" y2="55" stroke={INK} strokeWidth="1.5" strokeDasharray="3 3" />
+      <line x1="170" y1="75" x2="130" y2="95" stroke={INK} strokeWidth="1.5" strokeDasharray="3 3" />
+      <line x1="90" y1="75" x2="60" y2="50" stroke={INK} strokeWidth="1.5" />
+      <line x1="90" y1="75" x2="60" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="170" y1="75" x2="200" y2="50" stroke={INK} strokeWidth="1.5" />
+      <line x1="170" y1="75" x2="200" y2="100" stroke={INK} strokeWidth="1.5" />
+      <circle cx="90" cy="75" r="13" fill="#FFE4C4" stroke={INK} strokeWidth="1.5" />
+      <text x="90" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        B
+      </text>
+      <circle cx="170" cy="75" r="13" fill="#FFE4C4" stroke={INK} strokeWidth="1.5" />
+      <text x="170" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        B
+      </text>
+      <circle cx="130" cy="55" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="130" y="59" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="130" cy="95" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="130" y="99" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="60" cy="50" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="60" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="60" cy="100" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="60" y="104" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="200" cy="50" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="200" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="200" cy="100" r="9" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="200" y="104" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <rect x="235" y="45" width="100" height="56" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="285" y="68" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        量子力学の
+      </text>
+      <text x="285" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        計算
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        原子がどう結びつくかの理解が深まった
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -38961,6 +39110,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "richter-quarks": RichterQuarks,
   "richter-collide": RichterCollide,
   "richter-charm": RichterCharm,
+  "lipscomb-borane": LipscombBorane,
+  "lipscomb-xray": LipscombXray,
+  "lipscomb-bond": LipscombBond,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,
