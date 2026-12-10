@@ -45,7 +45,12 @@ export async function runCampaignAction(): Promise<void> {
   try {
     const r = await runCampaign();
     console.log(`[sales] campaign run by ${admin.email}: sent=${r.sent} failed=${r.failed} left=${r.left}`);
-    msg = r.note ?? `${r.sent}通を送りました（失敗 ${r.failed}通・残り ${r.left}件）`;
+    // 2026-12-11 S88：受け口のないドメインで送らなかった数、同じドメインへきょう送り済みであとまわしにした数も出す
+    const extra = [
+      r.skippedDeadDomain ? `受け口なし ${r.skippedDeadDomain}件` : "",
+      r.skippedSameDomainToday ? `同じドメインへきょう送り済みであとまわし ${r.skippedSameDomainToday}件` : "",
+    ].filter(Boolean);
+    msg = r.note ?? `${r.sent}通を送りました（失敗 ${r.failed}通・残り ${r.left}件${extra.length ? `・${extra.join("・")}` : ""}）`;
   } catch (e) {
     msg = `送れませんでした：${e instanceof Error ? e.message : String(e)}`;
   }
