@@ -83,14 +83,15 @@ export function looksPublicHighSchool(name: string, email: string | null): boole
   return !!email && PUBLIC_SCHOOL_MAIL.test(email.trim().toLowerCase());
 }
 
-// 塾の多い大きな市（政令指定都市）。県の名前で探すと60件で切れるので、塾だけは市の名前でも探す（2026-12-10）
+// 塾や学校の多い大きな市（政令指定都市）。県の名前で探すと60件で切れるので、市の名前でも探す（2026-12-10）
 const BIG_CITIES: [string, string][] = [
   ["北海道", "札幌市"], ["宮城県", "仙台市"], ["埼玉県", "さいたま市"], ["千葉県", "千葉市"], ["神奈川県", "横浜市"],
   ["神奈川県", "川崎市"], ["神奈川県", "相模原市"], ["新潟県", "新潟市"], ["静岡県", "静岡市"], ["静岡県", "浜松市"],
   ["愛知県", "名古屋市"], ["京都府", "京都市"], ["大阪府", "大阪市"], ["大阪府", "堺市"], ["兵庫県", "神戸市"],
   ["岡山県", "岡山市"], ["広島県", "広島市"], ["福岡県", "北九州市"], ["福岡県", "福岡市"], ["熊本県", "熊本市"],
 ];
-const CITY_KEYWORDS = ["学習塾", "個別指導塾", "進学塾"];
+// 2026-12-10：通信制サポート校・フリースクール・私立高校も、市の名前で探す（業種は増やさない）
+const CITY_KEYWORDS = ["学習塾", "個別指導塾", "進学塾", "通信制高校 サポート校", "フリースクール", "私立高等学校"];
 
 /** 探す組み合わせ。area は検索に使う地名（県か市）、pref は記録する都道府県 */
 function allCombos(): { pref: string; area: string; query: CategoryQuery }[] {
@@ -98,8 +99,8 @@ function allCombos(): { pref: string; area: string; query: CategoryQuery }[] {
   // 止めているパターン (習い事教室) は、もう探さない
   const active = CATEGORY_QUERIES.filter((q) => ACTIVE_PATTERNS.includes(q.pattern) || (q.pattern === "gakudo" && harvestGakudo()));
   for (const pref of PREFECTURES) for (const query of active) out.push({ pref, area: pref, query });
-  const juku = CATEGORY_QUERIES.filter((q) => q.pattern === "juku" && CITY_KEYWORDS.includes(q.keyword) && ACTIVE_PATTERNS.includes(q.pattern));
-  for (const [pref, city] of BIG_CITIES) for (const query of juku) out.push({ pref, area: `${pref}${city}`, query });
+  const cityQueries = CATEGORY_QUERIES.filter((q) => CITY_KEYWORDS.includes(q.keyword) && ACTIVE_PATTERNS.includes(q.pattern));
+  for (const [pref, city] of BIG_CITIES) for (const query of cityQueries) out.push({ pref, area: `${pref}${city}`, query });
   return out;
 }
 
