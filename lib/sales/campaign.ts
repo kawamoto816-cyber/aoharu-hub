@@ -667,7 +667,7 @@ export interface CampaignFormStatus {
   /** これから並べられるフォーム（以前にフォームで送った塾。返信・苦情・送信停止の先は外してある） */
   again: CampaignFormTarget[];
   /** again から外した数 */
-  againExcluded: { replied: number; suppressed: number };
+  againExcluded: { replied: number; suppressed: number; sameHost: number };
   /** このご案内で並べたもののいま：送信待ち・送信済み・見送り・失敗 */
   waiting: number;
   sent: number;
@@ -787,6 +787,22 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
       return true;
     })
     .map((u) => ({ url: u, company: leads.get(u) ?? "" }));
+  // 同じサイト（ホスト）の「はじめて」のフォームは1つまでにまとめる（パスがちがう同じ塾のフォーム。2026-12-11 S45）
+  {
+    const seenHosts = new Set<string>([...touched].map(hostOf).filter(Boolean));
+    const keep: CampaignFormTarget[] = [];
+    for (const t of eligible) {
+      const h = hostOf(t.url);
+      if (h && seenHosts.has(h)) {
+        drop.duplicate++;
+        continue;
+      }
+      if (h) seenHosts.add(h);
+      keep.push(t);
+    }
+    eligible.length = 0;
+    eligible.push(...keep);
+  }
 
   // 3'. 以前にフォームで送った塾（送信済み・メールなし・フォームあり）。返信や苦情の記録がある先、送信停止の先は外す
   const old = new Map<string, string>();
@@ -848,13 +864,32 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
       oldHit.add(r.pattern);
   }
   const again: CampaignFormTarget[] = [];
-  const againExcluded = { replied: 0, suppressed: 0 };
+  const againExcluded = { replied: 0, suppressed: 0, sameHost: 0 };
   for (const u of oldUrls) {
     if (!sentOk.has(u) || inCampaign.has(u)) continue;
     if (oldHit.has(u) || oldHit.has(`@${hostOf(u)}`))
       againExcluded.suppressed++;
     else if (answered.has(u)) againExcluded.replied++;
     else again.push({ url: u, company: old.get(u) ?? "" });
+  }
+  // 同じサイト（ホスト）のフォームは1つまでにまとめる。このご案内でもう並べたサイト、「はじめて」に入っているサイトもはぶく（2026-12-11 S45）
+  {
+    const usedHosts = new Set<string>(
+      [...inCampaign].map(hostOf).filter(Boolean),
+    );
+    for (const t of eligible) usedHosts.add(hostOf(t.url));
+    const keep: CampaignFormTarget[] = [];
+    for (const t of again) {
+      const h = hostOf(t.url);
+      if (h && usedHosts.has(h)) {
+        againExcluded.sameHost++;
+        continue;
+      }
+      if (h) usedHosts.add(h);
+      keep.push(t);
+    }
+    again.length = 0;
+    again.push(...keep);
   }
 
   // 4. このご案内で並べたもののいま
@@ -949,7 +984,8 @@ export async function enqueueCampaignForms(
       note: `送信は止まっています：${controls.pausedReason ?? "理由の記録なし"}`,
     };
   // 「塾以外？」「資料請求・体験だけ？」の印がつく先は、うしろに回す（外さない。2026-12-11 S42）
-  const flagged = (t: CampaignFormTarget) => looksNonJuku(t.company) || looksNonContactFormUrl(t.url);
+  const flagged = (t: CampaignFormTarget) =>
+    looksNonJuku(t.company) || looksNonContactFormUrl(t.url);
   const ordered = [...list.filter((t) => !flagged(t)), ...list.filter(flagged)];
   let queued = 0;
   for (const t of ordered.slice(0, Math.max(1, Math.min(n, 150)))) {

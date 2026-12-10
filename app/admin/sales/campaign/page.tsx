@@ -272,7 +272,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
             </div>
           )}
           <p className="mt-2 text-xs text-slate-500">
-            以前に送った塾のうち、外した先：返信・苦情の記録あり {fs.againExcluded.replied}・送信停止 {fs.againExcluded.suppressed}
+            以前に送った塾のうち、外した先：返信・苦情の記録あり {fs.againExcluded.replied}・送信停止 {fs.againExcluded.suppressed}・同じサイトの2つめ {fs.againExcluded.sameHost}
           </p>
           <p className="mt-2 text-xs leading-relaxed text-slate-500">押すと、列に入ります（取り消すときは、Claude に伝えてください）。実際に送られるのは、次の平日12:30 からです。</p>
           {fs.eligible.length > 0 && (
