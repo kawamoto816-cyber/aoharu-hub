@@ -344,6 +344,8 @@ export interface CampaignRun {
   note?: string;
   /** ドメインにメールの受け口がなく、送らずに「送らない」にした数 */
   skippedDeadDomain?: number;
+  /** きょう同じドメインへもう送ったので、この回は送らなかった数（2026-12-11 S87） */
+  skippedSameDomainToday?: number;
 }
 
 /** ご案内を、まだ送っていない宛先へ、1通ずつ送る（1回に max_per_run 件まで。max を渡すと、その件数まで）。 */
@@ -368,7 +370,16 @@ export async function runCampaign(max?: number): Promise<CampaignRun> {
   let sent = 0;
   let failed = 0;
   let deadDomain = 0;
+  // 2026-12-11 S87：同じ日に、同じドメイン（チェーン塾の別の教室など）へ2通以上送らない。送る直前にもう一度確かめる。
+  //   gmail.com などのだれでも使えるメールは別の人なので、まとめない。
+  const sentDomainsToday = await todaysSentDomains().catch(() => new Set<string>());
+  let sameDomainToday = 0;
   for (const t of st.eligible.slice(0, max ?? controls.maxPerRun)) {
+    const dom = t.email.split("@")[1]?.toLowerCase() ?? "";
+    if (dom && !FREE_MAIL_DOMAIN.test(dom) && sentDomainsToday.has(dom)) {
+      sameDomainToday += 1;
+      continue; // 「送らない」にはしない。次の日以降に、また候補になる
+    }
     // ドメインにメールの受け口がないアドレスは送らず、「送らない」にする（2026-12-10。バウンスをへらす）
     if (!(await emailDomainAcceptsMail(t.email))) {
       deadDomain += 1;
@@ -388,6 +399,7 @@ export async function runCampaign(max?: number): Promise<CampaignRun> {
       });
       // はじめての宛先は、見込み先リストでも「送信済み」にする（ふだんの営業送信が、同じ塾へ別の文面を送らないように）
       if (t.first) await markLeadContacted(it.to).catch(() => undefined);
+      if (dom) sentDomainsToday.add(dom);
       sent++;
     } catch (e) {
       failed++;
@@ -405,7 +417,31 @@ export async function runCampaign(max?: number): Promise<CampaignRun> {
     failed,
     left: st.eligible.length - sent - failed - deadDomain,
     ...(deadDomain ? { skippedDeadDomain: deadDomain } : {}),
+    ...(sameDomainToday ? { skippedSameDomainToday: sameDomainToday } : {}),
   };
+}
+
+const FREE_MAIL_DOMAIN =
+  /^(gmail\.com|googlemail\.com|yahoo\.co\.jp|ybb\.ne\.jp|icloud\.com|me\.com|outlook\.(jp|com)|hotmail\.(co\.jp|com)|live\.jp|docomo\.ne\.jp|ezweb\.ne\.jp|au\.com|softbank\.ne\.jp|i\.softbank\.jp|nifty\.com|biglobe\.ne\.jp|ocn\.ne\.jp|so-net\.ne\.jp)$/i;
+
+/** きょう（日本時間）このご案内を送ったドメイン */
+async function todaysSentDomains(): Promise<Set<string>> {
+  const db = getSupabaseAdmin();
+  const startJst = new Date(`${jstNow().date}T00:00:00+09:00`).toISOString();
+  const { data, error } = await db
+    .from("sales_outreach")
+    .select("recipient")
+    .eq("source", SOURCE)
+    .eq("status", "sent")
+    .gte("sent_at", startJst)
+    .limit(2000);
+  if (error) throw new Error(`sales_outreach select (today domains): ${error.message}`);
+  const out = new Set<string>();
+  for (const r of (data ?? []) as { recipient: string | null }[]) {
+    const d = (r.recipient ?? "").split("@")[1]?.toLowerCase();
+    if (d && !FREE_MAIL_DOMAIN.test(d)) out.add(d);
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
