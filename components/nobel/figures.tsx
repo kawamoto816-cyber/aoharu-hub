@@ -38995,6 +38995,239 @@ function CmbBigbang() {
   );
 }
 
+function PmitchellAtp() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ATP がリン酸を1つはなして ADP になるとき、エネルギーが出る</title>
+      <rect x="40" y="56" width="34" height="28" rx="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="57" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        ATP
+      </text>
+      <circle cx="84" cy="70" r="7" fill={YEL} stroke={INK} strokeWidth="1.2" />
+      <circle cx="100" cy="70" r="7" fill={YEL} stroke={INK} strokeWidth="1.2" />
+      <circle cx="116" cy="70" r="7" fill={YEL} stroke={INK} strokeWidth="1.2" />
+      <line x1="150" y1="70" x2="190" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="210" y="56" width="34" height="28" rx="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="227" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        ADP
+      </text>
+      <circle cx="254" cy="70" r="7" fill={YEL} stroke={INK} strokeWidth="1.2" />
+      <circle cx="270" cy="70" r="7" fill={YEL} stroke={INK} strokeWidth="1.2" />
+      <circle cx="300" cy="110" r="7" fill={YEL} stroke={INK} strokeWidth="1.2" />
+      <text x="300" y="132" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        リン酸
+      </text>
+      <text x="170" y="52" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        エネルギーが出る
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ATP はどうつくられ、どうこわれるのか？
+      </text>
+    </svg>
+  );
+}
+
+function PmitchellMembrane() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ミトコンドリアの膜をこえて、電子と水素イオンが流れる（1961年）</title>
+      <circle cx="40" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="40" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="52" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="52" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="64" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="64" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="76" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="76" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="88" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="88" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="100" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="100" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="112" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="112" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="124" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="124" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="136" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="136" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="148" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="148" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="160" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="160" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="172" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="172" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="184" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="184" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="196" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="196" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="208" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="208" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="220" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="220" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="232" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="232" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="244" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="244" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="256" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="256" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="268" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="268" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="280" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="280" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="292" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="292" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="304" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="304" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="316" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="316" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="328" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="328" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <line x1="40" y1="73" x2="40" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="52" y1="73" x2="52" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="64" y1="73" x2="64" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="76" y1="73" x2="76" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="88" y1="73" x2="88" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="100" y1="73" x2="100" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="112" y1="73" x2="112" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="124" y1="73" x2="124" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="136" y1="73" x2="136" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="148" y1="73" x2="148" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="160" y1="73" x2="160" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="172" y1="73" x2="172" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="184" y1="73" x2="184" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="196" y1="73" x2="196" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="208" y1="73" x2="208" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="220" y1="73" x2="220" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="232" y1="73" x2="232" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="244" y1="73" x2="244" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="256" y1="73" x2="256" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="268" y1="73" x2="268" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="280" y1="73" x2="280" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="292" y1="73" x2="292" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="304" y1="73" x2="304" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="316" y1="73" x2="316" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="328" y1="73" x2="328" y2="87" stroke={INK} strokeWidth="0.8" />
+      <text x="180" y="30" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ミトコンドリアの膜
+      </text>
+      <line x1="110" y1="120" x2="110" y2="45" stroke={RED} strokeWidth="2" />
+      <polygon points="105,48 110,38 115,48" fill={RED} />
+      <text x="126" y="128" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        H+
+      </text>
+      <line x1="200" y1="120" x2="200" y2="45" stroke={RED} strokeWidth="2" />
+      <polygon points="195,48 200,38 205,48" fill={RED} />
+      <text x="216" y="128" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        H+
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        水素イオン（H+）が 膜をこえて流れる
+      </text>
+    </svg>
+  );
+}
+
+function PmitchellFlow() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>膜の両がわの電気のちがいで流れがおこり、ATP がつくられる（化学浸透説）</title>
+      <circle cx="40" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="40" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="52" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="52" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="64" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="64" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="76" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="76" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="88" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="88" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="100" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="100" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="112" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="112" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="124" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="124" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="136" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="136" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="148" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="148" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="160" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="160" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="172" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="172" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="184" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="184" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="196" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="196" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="208" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="208" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="220" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="220" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="232" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="232" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="244" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="244" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="256" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="256" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="268" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="268" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="280" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="280" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="292" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="292" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="304" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="304" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="316" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="316" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="328" cy="68" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <circle cx="328" cy="92" r="5" fill="#F4C7B8" stroke={INK} strokeWidth="0.8" />
+      <line x1="40" y1="73" x2="40" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="52" y1="73" x2="52" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="64" y1="73" x2="64" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="76" y1="73" x2="76" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="88" y1="73" x2="88" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="100" y1="73" x2="100" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="112" y1="73" x2="112" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="124" y1="73" x2="124" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="136" y1="73" x2="136" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="148" y1="73" x2="148" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="160" y1="73" x2="160" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="172" y1="73" x2="172" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="184" y1="73" x2="184" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="196" y1="73" x2="196" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="208" y1="73" x2="208" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="220" y1="73" x2="220" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="232" y1="73" x2="232" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="244" y1="73" x2="244" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="256" y1="73" x2="256" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="268" y1="73" x2="268" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="280" y1="73" x2="280" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="292" y1="73" x2="292" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="304" y1="73" x2="304" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="316" y1="73" x2="316" y2="87" stroke={INK} strokeWidth="0.8" />
+      <line x1="328" y1="73" x2="328" y2="87" stroke={INK} strokeWidth="0.8" />
+      <text x="60" y="36" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        ＋ ＋ ＋
+      </text>
+      <text x="60" y="124" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        － － －
+      </text>
+      <rect x="210" y="56" width="40" height="48" rx="8" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <text x="230" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        酵素
+      </text>
+      <line x1="230" y1="40" x2="230" y2="112" stroke={RED} strokeWidth="2" />
+      <polygon points="225,108 230,118 235,108" fill={RED} />
+      <text x="300" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        ATP ができる
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        電気のちがいで流れがおこる
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -39903,6 +40136,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "cmb-weak": CmbWeak,
   "cmb-antenna": CmbAntenna,
   "cmb-bigbang": CmbBigbang,
+  "pmitchell-atp": PmitchellAtp,
+  "pmitchell-membrane": PmitchellMembrane,
+  "pmitchell-flow": PmitchellFlow,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,

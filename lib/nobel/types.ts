@@ -789,7 +789,10 @@ export type NobelFigKey =
   | "kapitsa-superfluid"
   | "cmb-weak"
   | "cmb-antenna"
-  | "cmb-bigbang";
+  | "cmb-bigbang"
+  | "pmitchell-atp"
+  | "pmitchell-membrane"
+  | "pmitchell-flow";
 
 export interface NobelLaureate {
   id: string;
