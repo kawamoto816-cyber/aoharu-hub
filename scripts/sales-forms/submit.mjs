@@ -383,7 +383,12 @@ function fillForm(args) {
       const AGREE = /同意|承諾|了承|agree|accept|プライバシー|個人情報|確認しました|確認の上|規約|policy|privacy/i;
       const NEWS = /メルマガ|メールマガジン|ニュースレター|newsletter|お知らせ.{0,6}(受け取|希望|配信)|配信を希望|案内を希望/i;
       if (t === "checkbox" && grp.length === 1 && AGREE.test(L) && !NEWS.test(L)) {
-        if (!e.checked) e.click();
+        if (!e.checked && !e.disabled) e.click();
+        // 2026-12-11 S86：規約のページを開かないとチェックできない作り（押せない・押しても外れる）は、開かずに見送る
+        if (!e.checked) {
+          miss.push("同意のチェックが押せない（規約などのページを開く作り）");
+          continue;
+        }
         filled[key] = "agree";
         continue;
       }
@@ -391,7 +396,11 @@ function fillForm(args) {
         const cbText = (r) => [r.labels && r.labels[0] && txt(r.labels[0]), r.value, r.nextSibling && r.nextSibling.textContent].filter(Boolean).join(" ");
         const ag = grp.filter((r) => AGREE.test(cbText(r)) && !NEWS.test(cbText(r)) && !/同意しない|disagree/i.test(cbText(r)));
         if (ag.length === 1) {
-          if (!ag[0].checked) ag[0].click();
+          if (!ag[0].checked && !ag[0].disabled) ag[0].click();
+          if (!ag[0].checked) {
+            miss.push("同意のチェックが押せない（規約などのページを開く作り）");
+            continue;
+          }
           filled[key] = "agree";
           continue;
         }
