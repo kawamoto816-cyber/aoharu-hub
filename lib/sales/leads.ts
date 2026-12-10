@@ -145,6 +145,9 @@ export async function nameSuppressionPatterns(): Promise<string[]> {
 const SUBPAGE_LINK_PATTERN =
   /href="([^"#]+)"[^>]*>(?:\s|<[^>]+>)*[^<]{0,20}(お問い合わせ|お問合せ|問い合わせ|会社概要|運営会社|運営者|特定商取引|教室案内|アクセス|contact|about|company)/gi;
 const SUBPAGE_MAX = 2;
+// 教室一覧・校舎一覧へのリンク（チェーンの塾。見直しのときだけ使う。2026-12-11 S33）
+const CLASSROOM_LINK_PATTERN =
+  /href="([^"#]+)"[^>]*>(?:\s|<[^>]+>)*[^<]{0,20}(教室一覧|校舎一覧|教室案内|校舎案内|教室紹介|校舎紹介|スクール一覧|教室を探す|校舎を探す|教室のご案内|校舎のご案内)/i;
 // 「連絡先なし」の見直し（reinspect）では、もう少し奥まで見る（2026-12-10 じゅんさん「量で圧倒する営業」）
 const SUBPAGE_MAX_DEEP = 4;
 // リンクが見つからないときに試す、よくある場所
@@ -306,6 +309,41 @@ async function inspectWebsite(
           if (opts.deep && !formUrl && looksLikeContactForm(sub) && isUsableFormUrl(sp)) formUrl = sp;
           if (email && (formUrl || !opts.deep)) break;
         }
+      }
+    }
+    // 見直しのときで、まだ連絡先がないときは、「教室一覧」「校舎一覧」のページも1つだけ見る（2026-12-11 S33）。
+    //   チェーンの塾は、トップに連絡先がなく、教室ごとのページにだけメールや問い合わせのリンクがあることがあるため。
+    if (opts.deep && !email && !formUrl && !optedOut) {
+      try {
+        const origin = new URL(url).origin;
+        const m = html.match(CLASSROOM_LINK_PATTERN);
+        const list = m ? new URL(m[1], url) : null;
+        if (list && list.origin === origin) {
+          list.hash = "";
+          const disallow = await robotsDisallow(origin);
+          if (!disallow.some((d) => d !== "" && list.pathname.startsWith(d))) {
+            const page = await fetchHtml(list.toString(), 5000);
+            if (page) {
+              if (OPT_OUT_PATTERNS.test(page.replace(/<[^>]+>/g, ""))) optedOut = true;
+              else {
+                email = pickEmail(page);
+                for (const c of page.matchAll(new RegExp(CONTACT_LINK_PATTERN.source, "gi"))) {
+                  try {
+                    const candidate = new URL(c[1], list).toString();
+                    if (new URL(candidate).origin === origin && isUsableFormUrl(candidate)) {
+                      formUrl = candidate;
+                      break;
+                    }
+                  } catch {
+                    // 壊れたリンクは飛ばす
+                  }
+                }
+              }
+            }
+          }
+        }
+      } catch {
+        // 教室一覧が読めなくても、ここまでの結果を返す
       }
     }
     return { email, formUrl, optedOut };
