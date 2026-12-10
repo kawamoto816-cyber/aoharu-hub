@@ -486,13 +486,28 @@ function fillForm(args) {
 }
 
 /** 送信ボタン (または確認画面の「送信する」) を押す */
-function clickSubmit(confirmStep) {
+function clickSubmit(arg) {
+  // arg は false（はじめの送信）/ true（確認画面）/ { confirm: true, echo: [入力した値] }（確認画面・2026-12-11 S55）
+  const confirmStep = arg === true || Boolean(arg && arg.confirm);
+  const echo = (arg && Array.isArray(arg.echo) ? arg.echo : []).filter(Boolean);
+  // 入力した値がページに出ているか（本文の文字、または入力欄・隠し欄の値）。確認画面なら、ふつうは入力した値が表示される
+  const norm = (x) => String(x || "").normalize("NFKC").replace(/\s+/g, "").toLowerCase();
+  const digits = (x) => String(x || "").replace(/\D/g, "");
+  const echoed = () => {
+    if (!echo.length) return true;
+    const vals = [...document.querySelectorAll("input,textarea")].map((e) => e.value || "").join(" ");
+    const hay = norm((document.body ? document.body.innerText : "") + " " + vals);
+    const hayDigits = digits(hay);
+    return echo.some((v) => (/^[\d-]+$/.test(v) ? digits(v).length >= 8 && hayDigits.includes(digits(v)) : norm(v).length >= 4 && hay.includes(norm(v))));
+  };
   // 確認画面の「送信」を押すのは、元の入力フォームが消えたとき (確認画面に切り替わったとき) だけ。
   // 同じページのまま (送信中・送信済み・拒否) で「送信」を押し直すと、二重送信になるおそれがあるため
   if (confirmStep && window.__aoForm && document.contains(window.__aoForm)) {
     const ta = window.__aoForm.querySelector("textarea");
     if (ta && ta.offsetParent !== null && !ta.readOnly && !ta.disabled) return "form-still-visible";
   }
+  // 確認画面のはずなのに、入力した値がどこにも出ていないときは、確認画面とは限らないので押さない（2026-12-11 S55）
+  if (confirmStep && echo.length && !echoed()) return "no-echo";
   const scope = (!confirmStep && window.__aoForm && document.contains(window.__aoForm) ? window.__aoForm : document);
   const cands = [...scope.querySelectorAll("button,input[type=submit],input[type=image],input[type=button],a[role=button],div[role=button],span[role=button]")];
   const label = (b) => (b.value || b.innerText || b.alt || b.getAttribute("aria-label") || "").trim();
@@ -656,6 +671,9 @@ async function processItem(context, item, idx) {
       if (hasVisibleCaptcha(page)) return { status: "failed", note: "送信後に画像認証が出た (届いていない)" };
       return null;
     };
+    // 確認画面で「入力した値が出ているか」を見るための値（2026-12-11 S55）
+    const ECHO = [SENDER.email, SENDER.company, SENDER.tel, String(item.body || "").replace(/\s+/g, "").slice(0, 15)];
+    let lastConfirm = "";
     for (let step = 0; step < 3; step++) {
       const r = await judge();
       if (r) {
@@ -665,8 +683,8 @@ async function processItem(context, item, idx) {
       // 確認画面なら「送信」を押す (元のフォームが残っている間は押し直さない)
       let c = "no-button";
       for (const fr of page.frames()) {
-        c = await fr.evaluate(clickSubmit, true).catch(() => "no-button");
-        if (c !== "no-button") break;
+        c = await fr.evaluate(clickSubmit, { confirm: true, echo: ECHO }).catch(() => "no-button");
+        if (c !== "no-button" && c !== "no-echo") break;
       }
       if (c === "form-still-visible") {
         // 同じページで送信処理中 (Contact Form 7 等)。結果が出るまで最大15秒待つ
@@ -680,7 +698,10 @@ async function processItem(context, item, idx) {
         }
         break;
       }
-      if (c === "no-button") break;
+      if (c === "no-button" || c === "no-echo") {
+        lastConfirm = c;
+        break;
+      }
       clicked = c;
       await settle(page);
     }
@@ -691,7 +712,7 @@ async function processItem(context, item, idx) {
     }
     await shot("unknown");
     const tail = (await pageText(page)).replace(/\s+/g, " ").slice(0, 80);
-    return { status: "failed", note: `送信ボタンは押したが完了表示を確認できない [${kind}] (二重送信を避けるため再送しない)。画面: ${tail}` };
+    return { status: "failed", note: `送信ボタンは押したが完了表示を確認できない [${kind}]${lastConfirm === "no-echo" ? " (次の画面に入力した値が出ていないので、確認画面とみなさず押していない)" : ""} (二重送信を避けるため再送しない)。画面: ${tail}` };
   } finally {
     await page.close().catch(() => undefined);
   }
