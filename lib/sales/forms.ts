@@ -134,6 +134,7 @@ const FORM_REASONS: { label: string; re: RegExp; fixable: boolean }[] = [
   { label: "次の画面を確認画面とみなさず押していない", re: /確認画面とみなさず/, fixable: true },
   { label: "「営業お断り」の記載", re: /営業お断り/, fixable: false },
   { label: "問い合わせ以外のフォーム・コメント欄", re: /問い合わせ以外が目的|コメント欄/, fixable: false },
+  { label: "フォームなし・LINE や電話での問い合わせのみ", re: /フォームなし・(LINE|電話)/, fixable: false },
   { label: "フォームが見つからない（メール・電話・LINEだけ等）", re: /フォームが見つからない|LINEの友だち追加|フォームのURLではない/, fixable: true },
   { label: "答えられない必須項目がある", re: /正しく答えられない必須項目/, fixable: true },
   { label: "入力できない・本文欄がない・送信ボタンがない", re: /フォームに入力できない|本文欄が見つからない|送信ボタンが見つからない/, fixable: true },

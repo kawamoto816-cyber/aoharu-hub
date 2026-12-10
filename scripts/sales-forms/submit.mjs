@@ -683,6 +683,11 @@ async function processItem(context, item, idx) {
     }
     if (!target) {
       await shot("noform");
+      // 2026-12-11 S83：「LINE で」「お電話で」とだけ書かれたページは、理由を分ける（フォームを探しなおしても見つからない先）
+      const t = await pageText(page);
+      const line = /LINE.{0,12}(友だち|友達|追加|お問い?合わ?せ|ご相談|ご連絡)|公式LINE|LINE公式/i.test(t);
+      const tel = /(お電話|電話|TEL|ＴＥＬ).{0,12}(お問い?合わ?せ|ご相談|ご連絡|受付)|(お問い?合わ?せ|ご相談).{0,12}(お電話|電話)/i.test(t);
+      if (line || tel) return { status: "skipped", note: `フォームなし・${line && tel ? "LINE・電話" : line ? "LINE" : "電話"}での問い合わせのみ` };
       return { status: "skipped", note: "問い合わせフォームが見つからない (メール・電話・LINEのみ等)" };
     }
     if (target.info.isComment) return { status: "skipped", note: "ブログのコメント欄 (問い合わせフォームではない)" };
