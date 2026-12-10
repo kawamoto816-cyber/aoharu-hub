@@ -780,7 +780,10 @@ export type NobelFigKey =
   | "vanvleck-moment"
   | "prigogine-disorder"
   | "prigogine-order"
-  | "prigogine-use";
+  | "prigogine-use"
+  | "yalow-tiny"
+  | "yalow-tracer"
+  | "yalow-measure";
 
 export interface NobelLaureate {
   id: string;

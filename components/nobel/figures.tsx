@@ -38769,6 +38769,84 @@ function PrigogineUse() {
   );
 }
 
+function YalowTiny() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>血液の中のホルモンは、とてもわずかな量しかない</title>
+      <rect x="60" y="30" width="34" height="90" rx="12" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <rect x="62" y="55" width="30" height="63" rx="10" fill="#E86A4A" />
+      <circle cx="77" cy="85" r="2.5" fill={YEL} stroke={INK} strokeWidth="0.8" />
+      <text x="77" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        血液
+      </text>
+      <circle cx="210" cy="75" r="30" fill="none" stroke={INK} strokeWidth="2" />
+      <line x1="231" y1="96" x2="255" y2="120" stroke={INK} strokeWidth="4" />
+      <circle cx="210" cy="75" r="5" fill={YEL} stroke={INK} strokeWidth="1" />
+      <text x="300" y="62" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ホルモンは
+      </text>
+      <text x="300" y="80" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        ほんのわずか
+      </text>
+      <text x="300" y="98" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        どうはかる？
+      </text>
+    </svg>
+  );
+}
+
+function YalowTracer() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>放射線を出すヨウ素を目印にして、インスリンなどのホルモンを追いかける</title>
+      <circle cx="90" cy="75" r="22" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="90" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ホルモン
+      </text>
+      <circle cx="112" cy="55" r="9" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="112" y="59" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        I
+      </text>
+      <path d="M125 50 q 4 -4 8 0" fill="none" stroke={RED} strokeWidth="1.5" />
+      <path d="M133 44 q 4 -4 8 0" fill="none" stroke={RED} strokeWidth="1.5" />
+      <path d="M141 38 q 4 -4 8 0" fill="none" stroke={RED} strokeWidth="1.5" />
+      <text x="90" y="125" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ヨウ素（I）の目印をつけた ホルモン
+      </text>
+      <line x1="170" y1="75" x2="215" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="215,69 225,75 215,81" fill={INK} />
+      <text x="280" y="68" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        目印の放射線で
+      </text>
+      <text x="280" y="86" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        追いかける
+      </text>
+    </svg>
+  );
+}
+
+function YalowMeasure() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ラジオイムノアッセイで、ごくわずかな物質の量をはかれるようになった</title>
+      <rect x="60" y="30" width="34" height="90" rx="12" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <rect x="62" y="55" width="30" height="63" rx="10" fill="#E86A4A" />
+      <line x1="110" y1="75" x2="160" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="160,69 170,75 160,81" fill={INK} />
+      <rect x="180" y="40" width="140" height="70" rx="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="250" y="66" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        ラジオイムノアッセイ
+      </text>
+      <text x="250" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ごくわずかな量もはかれる
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        血液の中のホルモンの量がわかる
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -39668,6 +39746,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "prigogine-disorder": PrigogineDisorder,
   "prigogine-order": PrigogineOrder,
   "prigogine-use": PrigogineUse,
+  "yalow-tiny": YalowTiny,
+  "yalow-tracer": YalowTracer,
+  "yalow-measure": YalowMeasure,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,
