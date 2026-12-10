@@ -1,10 +1,11 @@
+import { FOLLOWUP, FOLLOWUP_AFTER_DAYS, FOLLOWUP_BODY, FOLLOWUP_DAILY, followupStatus, getFollowupAuto } from "@/lib/sales/campaign-followup";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { CAMPAIGN, CAMPAIGN_BODY, CAMPAIGN_FORM_BODY, FORM_BATCH, FORM_OPEN_AGAIN, OPEN_FIRST, AUTO_MAX, AUTO_START, AUTO_STEP, campaignFormStatus, campaignHealth, campaignStatus, getCampaignAuto } from "@/lib/sales/campaign";
 import { GAKUDO, GAKUDO_BODY, GAKUDO_DAILY, gakudoStatus, getGakudoAuto } from "@/lib/sales/campaign-gakudo";
 import { getSalesControls } from "@/lib/sales/outreach";
-import { enqueueCampaignFormsAction, runCampaignAction, sendCampaignTestAction, setCampaignAutoAction, skipCampaignAction, runGakudoAction, sendGakudoTestAction, setGakudoAutoAction } from "./actions";
+import { setFollowupAutoAction, enqueueCampaignFormsAction, runCampaignAction, sendCampaignTestAction, setCampaignAutoAction, skipCampaignAction, runGakudoAction, sendGakudoTestAction, setGakudoAutoAction } from "./actions";
 
 // /admin/sales/campaign: 塾向けのご案内を、過去に営業メールを送った学習塾へ、1通ずつ送る（@bluespring.co.jp でログインした人だけ）。
 // 送るのはボタンを押したときだけ。1回に送る数は、ふだんの営業送信と同じ上限 (sales_controls.max_per_run)。
@@ -31,6 +32,8 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
   const gauto = await getGakudoAuto();
   const btn = "min-h-[44px] rounded-lg px-4 text-sm font-bold";
   const health = await campaignHealth().catch(() => null);
+  const fu = await followupStatus().catch((e) => (e instanceof Error ? e.message : String(e)));
+  const fauto = await getFollowupAuto();
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10 text-slate-900">
@@ -326,6 +329,34 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
         {GAKUDO.subject}
       </p>
       <pre className="mt-2 whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-4 text-[13px] leading-relaxed">{GAKUDO_BODY}</pre>
+
+      <h2 className="mt-10 text-xl font-bold">{FOLLOWUP.name}</h2>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        塾向けご案内（メール）を送って{FOLLOWUP_AFTER_DAYS}日以上たち、返信・苦情・届かなかった記録・送信停止・「送らない」がない塾へ、1回だけ短く送ります。1日 {FOLLOWUP_DAILY} 通までで、塾むけ・学童むけと合わせて全体の天井（{AUTO_MAX} 通）もこえません。
+        <b className="text-red-700"> 下の文面はまだ案です。じゅんさんのOKが出るまで、自動送信はオフのままにします。</b>
+      </p>
+      {typeof fu === "string" ? (
+        <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm font-bold text-red-700">宛先を読みこめませんでした：{fu}</p>
+      ) : (
+        <p className="mt-3 text-sm">
+          これから送れる <b>{fu.eligible.length}</b> 件／{FOLLOWUP_AFTER_DAYS}日待ち {fu.waiting} 件／2通目を送った {fu.sent} 件
+        </p>
+      )}
+      <section className={`mt-4 rounded-xl border p-4 ${fauto.on ? "border-emerald-300 bg-emerald-50" : "border-slate-200 bg-white"}`}>
+        <h3 className="text-sm font-bold">2通目の自動送信：{fauto.on ? "オン" : "オフ"}</h3>
+        {fauto.note ? <p className="mt-2 text-xs font-bold text-slate-800">さいごの回：{fauto.note}</p> : null}
+        <form action={setFollowupAutoAction} className="mt-3">
+          <input type="hidden" name="on" value={fauto.on ? "0" : "1"} />
+          <button type="submit" className={`${btn} ${fauto.on ? "border border-slate-300 bg-white text-slate-800" : "bg-emerald-600 text-white"}`}>
+            {fauto.on ? "自動送信をオフにする" : "自動送信をオンにする"}
+          </button>
+        </form>
+      </section>
+      <p className="mt-4 text-sm">
+        <b>件名（案）：</b>
+        {FOLLOWUP.subject}
+      </p>
+      <pre className="mt-2 whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-4 text-[13px] leading-relaxed">{FOLLOWUP_BODY}</pre>
     </main>
   );
 }

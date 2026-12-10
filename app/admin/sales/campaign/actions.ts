@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { GAKUDO_DAILY, runGakudo, sendGakudoTest, setGakudoAutoOn, getGakudoAuto, gakudoRoom } from "@/lib/sales/campaign-gakudo";
 import { jstNow } from "@/lib/social/queue";
+import { setFollowupAutoOn } from "@/lib/sales/campaign-followup";
 import { enqueueCampaignForms, runCampaign, sendCampaignTest, setCampaignAutoOn, setCampaignSkip } from "@/lib/sales/campaign";
 
 // /admin/sales/campaign のボタン。社内アカウント (@bluespring.co.jp) だけが実行できる。
@@ -127,6 +128,22 @@ export async function setGakudoAutoAction(formData: FormData): Promise<void> {
     await setGakudoAutoOn(on);
     console.log(`[sales] gakudo auto switched ${on ? "on" : "off"} by ${admin.email}`);
     msg = on ? "学童むけの自動送信をオンにしました" : "学童むけの自動送信をオフにしました";
+  } catch (e) {
+    msg = `変えられませんでした：${e instanceof Error ? e.message : String(e)}`;
+  }
+  redirect(`/admin/sales/campaign?msg=${encodeURIComponent(msg)}`);
+}
+
+// ---- 塾向けご案内の2通目（lib/sales/campaign-followup.ts）。文面がOKになるまでオフのまま ----
+export async function setFollowupAutoAction(formData: FormData): Promise<void> {
+  const admin = await isAdminUser();
+  if (!admin.ok) throw new Error("権限がありません");
+  const on = formData.get("on") === "1";
+  let msg: string;
+  try {
+    await setFollowupAutoOn(on);
+    console.log(`[sales] followup auto switched ${on ? "on" : "off"} by ${admin.email}`);
+    msg = on ? "2通目の自動送信をオンにしました" : "2通目の自動送信をオフにしました";
   } catch (e) {
     msg = `変えられませんでした：${e instanceof Error ? e.message : String(e)}`;
   }

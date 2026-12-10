@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdminToken } from "@/lib/metrics/admin-auth";
 import { runCampaignAuto } from "@/lib/sales/campaign";
 import { runGakudoAuto } from "@/lib/sales/campaign-gakudo";
+import { runFollowupAuto } from "@/lib/sales/campaign-followup";
 
 // 塾向けご案内の自動送信を1回ぶん進める（lib/sales/campaign.ts の runCampaignAuto）。
 //   GET /internal/sales/campaign/auto   Authorization: Bearer CRON_SECRET（GitHub Actions）または管理トークン
@@ -31,7 +32,16 @@ export async function GET(req: Request) {
         gakudo = { error: e instanceof Error ? e.message : String(e) };
       }
     }
-    return NextResponse.json({ ok: true, ...r, gakudo }, { headers: { "Cache-Control": "no-store" } });
+    // 塾向けご案内の2通目（別のスイッチ。文面がOKになるまでオフ）。塾むけ・学童むけのあと、のこりの枠で送る。
+    let followup: unknown = null;
+    if (!r.more) {
+      try {
+        followup = await runFollowupAuto();
+      } catch (e) {
+        followup = { error: e instanceof Error ? e.message : String(e) };
+      }
+    }
+    return NextResponse.json({ ok: true, ...r, gakudo, followup }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 502, headers: { "Cache-Control": "no-store" } });
   }
