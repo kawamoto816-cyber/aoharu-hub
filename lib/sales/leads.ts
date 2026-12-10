@@ -362,6 +362,61 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
   return { checked, revived, optedOut: optedOutCount };
 }
 
+/**
+ * 「連絡先なし」で、サイトの URL がわからなかった先の URL を、地図の情報（Place Details）で取りなおす（2026-12-11）。
+ *   - その月のくわしい情報の上限（PLACES_DETAILS_CAP）を日割りにした回数の中だけで使う（無料の回数の中におさめる）。
+ *   - URL が見つかったら website に入れる。連絡先の見直しは、次からの reinspectNoContact が行う。
+ *   - 見つからなくても updated_at を進めるので、同じ先ばかり取りなおすことはない。
+ */
+export async function refetchMissingWebsites(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; found: number; capped: boolean }> {
+  const limit = opts.limit ?? 10;
+  const budgetMs = opts.budgetMs ?? 20_000;
+  const started = Date.now();
+  const supabase = getSupabaseAdmin();
+  const usage = await getPlacesUsage();
+  const capToday = pacedCap(PLACES_DETAILS_CAP);
+  if (usage.details >= capToday) return { checked: 0, found: 0, capped: true };
+  const monthAgo = new Date(Date.now() - 30 * 86_400_000).toISOString();
+  const { data, error } = await supabase
+    .from("sales_leads")
+    .select("id,place_id")
+    .eq("status", "excluded")
+    .eq("exclude_reason", "no_contact")
+    .is("website", null)
+    .not("place_id", "is", null)
+    .or(`updated_at.is.null,updated_at.lt.${monthAgo}`)
+    .order("updated_at", { ascending: true, nullsFirst: true })
+    .limit(limit);
+  if (error) throw new Error(`sales_leads select (refetch website): ${error.message}`);
+  let checked = 0;
+  let found = 0;
+  let capped = false;
+  for (const row of (data ?? []) as { id: number; place_id: string }[]) {
+    if (Date.now() - started > budgetMs) break;
+    if (usage.details >= capToday) {
+      capped = true;
+      break;
+    }
+    usage.details += 1;
+    checked += 1;
+    let website: string | null = null;
+    try {
+      website = (await placeDetails(row.place_id)).website;
+    } catch {
+      website = null;
+    }
+    const now = new Date().toISOString();
+    if (website) found += 1;
+    // URL が見つかった先は、updated_at を古いままにして、次の見直しで先に見る
+    await supabase
+      .from("sales_leads")
+      .update(website ? { website, updated_at: new Date(0).toISOString() } : { updated_at: now })
+      .eq("id", row.id);
+  }
+  await savePlacesUsage(usage).catch(() => undefined);
+  return { checked, found, capped };
+}
+
 /** 管理画面用：「地域×キーワード」の組み合わせのうち、まだ探していない数など（combo-log.ts） */
 export async function harvestCoverage(): Promise<{ total: number; never: number; due: number; recent: number }> {
   return comboCoverage(allCombos(), await loadComboLog());

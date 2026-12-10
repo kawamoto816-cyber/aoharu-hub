@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { isAdminToken } from "@/lib/metrics/admin-auth";
-import { harvestNext, reinspectNoContact } from "@/lib/sales/leads";
+import { harvestNext, refetchMissingWebsites, reinspectNoContact } from "@/lib/sales/leads";
 import { isPlacesConfigured } from "@/lib/sales/places";
 
 // Google Places API で見込み先候補を少しずつ拾い、sales_leads に積む (冪等・続き実行)。
 //   GET /internal/sales/leads/harvest?token=...
 // Authorization: Bearer CRON_SECRET でも可 (GitHub Actions)。1日に複数回呼ぶ想定。
 export const dynamic = "force-dynamic";
-export const maxDuration = 240;
+export const maxDuration = 240; // 拾う100秒＋見直し100秒＋URLの取りなおし20秒
 
 function isCron(req: Request): boolean {
   const secret = process.env.CRON_SECRET;
@@ -25,7 +25,9 @@ export async function GET(req: Request) {
     // 2026-12-10：拾う時間を 60秒→100秒（サイトの URL を検索でまとめて取り、サイトは6件ずつ同時に見る）。見直しは 100秒。
     const result = await harvestNext({ budgetMs: 100_000 });
     const reinspect = await reinspectNoContact({ limit: 40, budgetMs: 100_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
-    return NextResponse.json({ ok: true, ...result, reinspect }, { headers: { "Cache-Control": "no-store" } });
+    // 2026-12-11：サイトの URL がわからなかった先は、地図の情報で URL を取りなおす（くわしい情報の月の上限を日割りにした中で。20秒）
+    const refetch = await refetchMissingWebsites({ limit: 10, budgetMs: 20_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
+    return NextResponse.json({ ok: true, ...result, reinspect, refetch }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 502 });
   }
