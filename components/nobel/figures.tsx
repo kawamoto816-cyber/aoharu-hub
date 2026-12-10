@@ -38317,6 +38317,328 @@ function BlumbergVaccine() {
   );
 }
 
+function PandersonDisorder() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子の並びがばらばらな物質（合金やガラス）。その中で電子はどう動くのか</title>
+      <circle cx="40" cy="40" r="5" fill={GRAY} />
+      <circle cx="40" cy="62" r="5" fill={GRAY} />
+      <circle cx="40" cy="84" r="5" fill={GRAY} />
+      <circle cx="40" cy="106" r="5" fill={GRAY} />
+      <circle cx="62" cy="40" r="5" fill={GRAY} />
+      <circle cx="62" cy="62" r="5" fill={GRAY} />
+      <circle cx="62" cy="84" r="5" fill={GRAY} />
+      <circle cx="62" cy="106" r="5" fill={GRAY} />
+      <circle cx="84" cy="40" r="5" fill={GRAY} />
+      <circle cx="84" cy="62" r="5" fill={GRAY} />
+      <circle cx="84" cy="84" r="5" fill={GRAY} />
+      <circle cx="84" cy="106" r="5" fill={GRAY} />
+      <circle cx="106" cy="40" r="5" fill={GRAY} />
+      <circle cx="106" cy="62" r="5" fill={GRAY} />
+      <circle cx="106" cy="84" r="5" fill={GRAY} />
+      <circle cx="106" cy="106" r="5" fill={GRAY} />
+      <circle cx="128" cy="40" r="5" fill={GRAY} />
+      <circle cx="128" cy="62" r="5" fill={GRAY} />
+      <circle cx="128" cy="84" r="5" fill={GRAY} />
+      <circle cx="128" cy="106" r="5" fill={GRAY} />
+      <text x="85" y="140" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        きちんと並んだ結晶
+      </text>
+      <circle cx="250" cy="104" r="5" fill={GRAY} />
+      <circle cx="236" cy="82" r="5" fill={GRAY} />
+      <circle cx="297" cy="95" r="5" fill={GRAY} />
+      <circle cx="300" cy="43" r="5" fill={GRAY} />
+      <circle cx="297" cy="36" r="5" fill={GRAY} />
+      <circle cx="280" cy="68" r="5" fill={GRAY} />
+      <circle cx="290" cy="64" r="5" fill={GRAY} />
+      <circle cx="244" cy="95" r="5" fill={GRAY} />
+      <circle cx="289" cy="105" r="5" fill={GRAY} />
+      <circle cx="280" cy="85" r="5" fill={GRAY} />
+      <circle cx="301" cy="54" r="5" fill={GRAY} />
+      <circle cx="249" cy="54" r="5" fill={GRAY} />
+      <circle cx="286" cy="84" r="5" fill={GRAY} />
+      <circle cx="314" cy="36" r="5" fill={GRAY} />
+      <circle cx="305" cy="43" r="5" fill={GRAY} />
+      <circle cx="240" cy="40" r="5" fill={GRAY} />
+      <circle cx="258" cy="38" r="5" fill={GRAY} />
+      <circle cx="254" cy="95" r="5" fill={GRAY} />
+      <circle cx="296" cy="84" r="5" fill={GRAY} />
+      <circle cx="311" cy="89" r="5" fill={GRAY} />
+      <text x="270" y="140" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ばらばら（合金・ガラス）
+      </text>
+      <text x="180" y="24" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        電子はどう動く？
+      </text>
+    </svg>
+  );
+}
+
+function PandersonLocal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子が自由に動けるときと、1か所にしばりつけられるときがある（1958年）</title>
+      <rect x="25" y="40" width="140" height="70" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <circle cx="45" cy="75" r="5" fill={BLUE} />
+      <line x1="55" y1="75" x2="140" y2="75" stroke={BLUE} strokeWidth="2" />
+      <polygon points="140,69 150,75 140,81" fill={BLUE} />
+      <text x="95" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        自由に動ける
+      </text>
+      <rect x="195" y="40" width="140" height="70" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <circle cx="265" cy="75" r="5" fill={BLUE} />
+      <circle cx="265" cy="75" r="16" fill="none" stroke={RED} strokeWidth="2" strokeDasharray="3 3" />
+      <text x="265" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        1か所にとどまる
+      </text>
+      <text x="180" y="24" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1958年 アンダーソン
+      </text>
+    </svg>
+  );
+}
+
+function PandersonElec() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ばらばらな物質の中の電気の現象の理解が深まった</title>
+      <rect x="30" y="55" width="90" height="40" rx="8" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <text x="75" y="80" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        電気の現象
+      </text>
+      <line x1="130" y1="75" x2="180" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="180,69 190,75 180,81" fill={INK} />
+      <circle cx="250" cy="104" r="5" fill={GRAY} />
+      <circle cx="236" cy="82" r="5" fill={GRAY} />
+      <circle cx="297" cy="95" r="5" fill={GRAY} />
+      <circle cx="300" cy="43" r="5" fill={GRAY} />
+      <circle cx="297" cy="36" r="5" fill={GRAY} />
+      <circle cx="280" cy="68" r="5" fill={GRAY} />
+      <circle cx="290" cy="64" r="5" fill={GRAY} />
+      <circle cx="244" cy="95" r="5" fill={GRAY} />
+      <circle cx="289" cy="105" r="5" fill={GRAY} />
+      <circle cx="280" cy="85" r="5" fill={GRAY} />
+      <circle cx="301" cy="54" r="5" fill={GRAY} />
+      <circle cx="249" cy="54" r="5" fill={GRAY} />
+      <circle cx="286" cy="84" r="5" fill={GRAY} />
+      <circle cx="314" cy="36" r="5" fill={GRAY} />
+      <circle cx="305" cy="43" r="5" fill={GRAY} />
+      <circle cx="240" cy="40" r="5" fill={GRAY} />
+      <circle cx="258" cy="38" r="5" fill={GRAY} />
+      <circle cx="254" cy="95" r="5" fill={GRAY} />
+      <circle cx="296" cy="84" r="5" fill={GRAY} />
+      <circle cx="311" cy="89" r="5" fill={GRAY} />
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        ばらばらな物質の中の電気の理解が深まった
+      </text>
+    </svg>
+  );
+}
+
+function MottElectrons() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電気や磁石の性質は、電子が原子核やほかの電子に対してどう動くかで決まる</title>
+      <circle cx="70" cy="75" r="12" fill="#FFE4C4" />
+      <circle cx="125" cy="75" r="12" fill="#FFE4C4" />
+      <circle cx="180" cy="75" r="12" fill="#FFE4C4" />
+      <circle cx="235" cy="75" r="12" fill="#FFE4C4" />
+      <circle cx="290" cy="75" r="12" fill="#FFE4C4" />
+      <circle cx="97" cy="58" r="5" fill={BLUE} />
+      <circle cx="152" cy="58" r="5" fill={BLUE} />
+      <circle cx="207" cy="58" r="5" fill={BLUE} />
+      <circle cx="262" cy="58" r="5" fill={BLUE} />
+      <text x="180" y="120" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        原子核（大きな丸）と電子（青い点）
+      </text>
+      <text x="180" y="24" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        電気を通すか通さないかは どう決まる？
+      </text>
+    </svg>
+  );
+}
+
+function MottSwitch() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子どうしのはたらき合いで、結晶が導体と絶縁体のあいだで切りかわる（1949年）</title>
+      <rect x="30" y="50" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="85" y="72" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        導体
+      </text>
+      <text x="85" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電気を通す
+      </text>
+      <rect x="220" y="50" width="110" height="50" rx="8" fill="#F1F2F6" stroke={INK} strokeWidth="2" />
+      <text x="275" y="72" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        絶縁体
+      </text>
+      <text x="275" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電気を通さない
+      </text>
+      <line x1="150" y1="62" x2="200" y2="62" stroke={INK} strokeWidth="2" />
+      <polygon points="200,56 210,62 200,68" fill={INK} />
+      <line x1="210" y1="88" x2="160" y2="88" stroke={INK} strokeWidth="2" />
+      <polygon points="160,82 150,88 160,94" fill={INK} />
+      <text x="180" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        電子どうしのはたらき合いで 切りかわる
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1949年 モット
+      </text>
+    </svg>
+  );
+}
+
+function MottDisorder() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子の並びがばらばらな固体を理解するための考え方も出した</title>
+      <rect x="30" y="50" width="130" height="50" rx="8" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <text x="95" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ばらばらな固体を
+      </text>
+      <text x="95" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        理解する考え方
+      </text>
+      <circle cx="250" cy="104" r="5" fill={GRAY} />
+      <circle cx="236" cy="82" r="5" fill={GRAY} />
+      <circle cx="297" cy="95" r="5" fill={GRAY} />
+      <circle cx="300" cy="43" r="5" fill={GRAY} />
+      <circle cx="297" cy="36" r="5" fill={GRAY} />
+      <circle cx="280" cy="68" r="5" fill={GRAY} />
+      <circle cx="290" cy="64" r="5" fill={GRAY} />
+      <circle cx="244" cy="95" r="5" fill={GRAY} />
+      <circle cx="289" cy="105" r="5" fill={GRAY} />
+      <circle cx="280" cy="85" r="5" fill={GRAY} />
+      <circle cx="301" cy="54" r="5" fill={GRAY} />
+      <circle cx="249" cy="54" r="5" fill={GRAY} />
+      <circle cx="286" cy="84" r="5" fill={GRAY} />
+      <circle cx="314" cy="36" r="5" fill={GRAY} />
+      <circle cx="305" cy="43" r="5" fill={GRAY} />
+      <circle cx="240" cy="40" r="5" fill={GRAY} />
+      <circle cx="258" cy="38" r="5" fill={GRAY} />
+      <circle cx="254" cy="95" r="5" fill={GRAY} />
+      <circle cx="296" cy="84" r="5" fill={GRAY} />
+      <circle cx="311" cy="89" r="5" fill={GRAY} />
+      <text x="270" y="140" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ばらばらな固体
+      </text>
+    </svg>
+  );
+}
+
+function VanvleckImpurity() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>結晶の中にほかの原子を入れると、性質が変わることがある</title>
+      <circle cx="60" cy="45" r="6" fill={GRAY} />
+      <circle cx="60" cy="75" r="6" fill={GRAY} />
+      <circle cx="60" cy="105" r="6" fill={GRAY} />
+      <circle cx="90" cy="45" r="6" fill={GRAY} />
+      <circle cx="90" cy="75" r="6" fill={GRAY} />
+      <circle cx="90" cy="105" r="6" fill={GRAY} />
+      <circle cx="120" cy="45" r="6" fill={GRAY} />
+      <circle cx="120" cy="75" r="6" fill={GRAY} />
+      <circle cx="120" cy="105" r="6" fill={GRAY} />
+      <circle cx="150" cy="45" r="6" fill={GRAY} />
+      <circle cx="150" cy="75" r="6" fill={GRAY} />
+      <circle cx="150" cy="105" r="6" fill={GRAY} />
+      <circle cx="180" cy="45" r="6" fill={GRAY} />
+      <circle cx="180" cy="75" r="6" fill={GRAY} />
+      <circle cx="180" cy="105" r="6" fill={GRAY} />
+      <circle cx="120" cy="75" r="10" fill={RED} />
+      <text x="120" y="138" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        結晶の中に入った ほかの原子（赤）
+      </text>
+      <text x="290" y="68" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        性質が
+      </text>
+      <text x="290" y="86" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        変わる？
+      </text>
+    </svg>
+  );
+}
+
+function VanvleckField() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>結晶の中の電気の力（結晶場）が、入りこんだ原子にどうはたらくか（1930年代）</title>
+      <circle cx="60" cy="45" r="6" fill={GRAY} />
+      <circle cx="60" cy="75" r="6" fill={GRAY} />
+      <circle cx="60" cy="105" r="6" fill={GRAY} />
+      <circle cx="90" cy="45" r="6" fill={GRAY} />
+      <circle cx="90" cy="75" r="6" fill={GRAY} />
+      <circle cx="90" cy="105" r="6" fill={GRAY} />
+      <circle cx="120" cy="45" r="6" fill={GRAY} />
+      <circle cx="120" cy="75" r="6" fill={GRAY} />
+      <circle cx="120" cy="105" r="6" fill={GRAY} />
+      <circle cx="150" cy="45" r="6" fill={GRAY} />
+      <circle cx="150" cy="75" r="6" fill={GRAY} />
+      <circle cx="150" cy="105" r="6" fill={GRAY} />
+      <circle cx="180" cy="45" r="6" fill={GRAY} />
+      <circle cx="180" cy="75" r="6" fill={GRAY} />
+      <circle cx="180" cy="105" r="6" fill={GRAY} />
+      <circle cx="120" cy="75" r="10" fill={RED} />
+      <line x1="90" y1="45" x2="106" y2="62" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="150" y1="45" x2="134" y2="62" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="90" y1="105" x2="106" y2="88" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="150" y1="105" x2="134" y2="88" stroke={BLUE} strokeWidth="1.5" />
+      <text x="285" y="62" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        まわりからの
+      </text>
+      <text x="285" y="80" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        電気の力
+      </text>
+      <text x="285" y="98" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        （結晶場）
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1930年代 ヴァン・ヴレック
+      </text>
+    </svg>
+  );
+}
+
+function VanvleckMoment() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子どうしのはたらき合いで、結晶の中のところどころに小さな磁石ができる</title>
+      <circle cx="60" cy="45" r="6" fill={GRAY} />
+      <circle cx="60" cy="75" r="6" fill={GRAY} />
+      <circle cx="60" cy="105" r="6" fill={GRAY} />
+      <circle cx="90" cy="45" r="6" fill={GRAY} />
+      <circle cx="90" cy="75" r="6" fill={GRAY} />
+      <circle cx="90" cy="105" r="6" fill={GRAY} />
+      <circle cx="120" cy="45" r="6" fill={GRAY} />
+      <circle cx="120" cy="75" r="6" fill={GRAY} />
+      <circle cx="120" cy="105" r="6" fill={GRAY} />
+      <circle cx="150" cy="45" r="6" fill={GRAY} />
+      <circle cx="150" cy="75" r="6" fill={GRAY} />
+      <circle cx="150" cy="105" r="6" fill={GRAY} />
+      <circle cx="180" cy="45" r="6" fill={GRAY} />
+      <circle cx="180" cy="75" r="6" fill={GRAY} />
+      <circle cx="180" cy="105" r="6" fill={GRAY} />
+      <line x1="90" y1="85" x2="90" y2="61" stroke={RED} strokeWidth="2.5" />
+      <polygon points="86,65 90,57 94,65" fill={RED} />
+      <line x1="150" y1="55" x2="150" y2="31" stroke={RED} strokeWidth="2.5" />
+      <polygon points="146,35 150,27 154,35" fill={RED} />
+      <line x1="180" y1="115" x2="180" y2="91" stroke={RED} strokeWidth="2.5" />
+      <polygon points="176,95 180,87 184,95" fill={RED} />
+      <text x="285" y="70" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        小さな磁石
+      </text>
+      <text x="285" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        （磁気モーメント）
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        電子どうしのはたらき合いでできる
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -39204,6 +39526,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "blumberg-liver": BlumbergLiver,
   "blumberg-blood": BlumbergBlood,
   "blumberg-vaccine": BlumbergVaccine,
+  "panderson-disorder": PandersonDisorder,
+  "panderson-local": PandersonLocal,
+  "panderson-elec": PandersonElec,
+  "mott-electrons": MottElectrons,
+  "mott-switch": MottSwitch,
+  "mott-disorder": MottDisorder,
+  "vanvleck-impurity": VanvleckImpurity,
+  "vanvleck-field": VanvleckField,
+  "vanvleck-moment": VanvleckMoment,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,

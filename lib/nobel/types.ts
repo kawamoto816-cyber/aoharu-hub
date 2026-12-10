@@ -768,7 +768,16 @@ export type NobelFigKey =
   | "lipscomb-bond"
   | "blumberg-liver"
   | "blumberg-blood"
-  | "blumberg-vaccine";
+  | "blumberg-vaccine"
+  | "panderson-disorder"
+  | "panderson-local"
+  | "panderson-elec"
+  | "mott-electrons"
+  | "mott-switch"
+  | "mott-disorder"
+  | "vanvleck-impurity"
+  | "vanvleck-field"
+  | "vanvleck-moment";
 
 export interface NobelLaureate {
   id: string;
