@@ -798,7 +798,12 @@ export type NobelFigKey =
   | "rz-use"
   | "ew-forces"
   | "ew-unify"
-  | "ew-neutral";
+  | "ew-neutral"
+  | "synth-question"
+  | "hcbrown-boron"
+  | "hcbrown-use"
+  | "wittig-double"
+  | "wittig-vitamin";
 
 export interface NobelLaureate {
   id: string;

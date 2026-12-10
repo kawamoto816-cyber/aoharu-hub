@@ -39456,6 +39456,183 @@ function EwNeutral() {
   );
 }
 
+function SynthQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>化学反応で、自然にはない化合物も実験室でつくれる。ほしい炭素の化合物をどうつくるか</title>
+      <line x1="40" y1="75" x2="70" y2="75" stroke={INK} strokeWidth="2" />
+      <circle cx="40" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="40" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <circle cx="70" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="70" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <line x1="95" y1="75" x2="125" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="125,69 135,75 125,81" fill={INK} />
+      <path d="M150 35 h30 v22 l24 50 h-78 l24 -50 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <path d="M134 92 l12 -22 h38 l12 22 Z" fill="#EEF3FF" stroke={BLUE} strokeWidth="1" />
+      <line x1="215" y1="75" x2="245" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="245,69 255,75 245,81" fill={INK} />
+      <rect x="255" y="55" width="80" height="40" rx="8" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <text x="295" y="80" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ほしい化合物
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        自然にはない化合物も つくれる
+      </text>
+      <text x="295" y="40" textAnchor="middle" fontSize="14" fontWeight="900" {...T} fill={RED}>
+        ？
+      </text>
+    </svg>
+  );
+}
+
+function HcbrownBoron() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ホウ素をふくむ化合物を炭素の化合物と反応させて、ほかの炭素の化合物をつくる（1950年代の終わり）</title>
+      <circle cx="50" cy="75" r="11" fill="#FFE4C4" stroke={INK} strokeWidth="1.5" />
+      <text x="50" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        B
+      </text>
+      <text x="50" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ホウ素の化合物
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="14" fontWeight="900" {...T}>
+        ＋
+      </text>
+      <line x1="130" y1="75" x2="160" y2="75" stroke={INK} strokeWidth="2" />
+      <circle cx="130" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="130" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <circle cx="160" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="160" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <text x="145" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        炭素の化合物
+      </text>
+      <line x1="190" y1="75" x2="225" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="225,69 235,75 225,81" fill={INK} />
+      <line x1="250" y1="75" x2="280" y2="75" stroke={INK} strokeWidth="2" />
+      <line x1="280" y1="75" x2="310" y2="75" stroke={INK} strokeWidth="2" />
+      <circle cx="250" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="250" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <circle cx="280" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="280" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <circle cx="310" cy="75" r="11" fill="#EEF7EE" stroke={INK} strokeWidth="1.5" />
+      <text x="310" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <text x="280" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={GREEN}>
+        新しい炭素の化合物
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年代の終わり ブラウン
+      </text>
+    </svg>
+  );
+}
+
+function HcbrownUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>いろいろな炭素の化合物がつくれるようになり、くすりなどづくりに使われている</title>
+      <rect x="30" y="45" width="70" height="40" rx="8" fill="#EEF7EE" stroke={GREEN} strokeWidth="1.5" />
+      <rect x="145" y="45" width="70" height="40" rx="8" fill="#EEF7EE" stroke={GREEN} strokeWidth="1.5" />
+      <rect x="260" y="45" width="70" height="40" rx="8" fill="#EEF7EE" stroke={GREEN} strokeWidth="1.5" />
+      <text x="65" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        化合物A
+      </text>
+      <text x="180" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        化合物B
+      </text>
+      <text x="295" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        化合物C
+      </text>
+      <text x="180" y="120" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        くすりなどをつくるのに使われている
+      </text>
+    </svg>
+  );
+}
+
+function WittigDouble() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>リンと炭素の化合物を反応させると、炭素どうしの二重結合をもつ化合物ができる（1953年）</title>
+      <line x1="40" y1="75" x2="70" y2="75" stroke={INK} strokeWidth="2" />
+      <circle cx="40" cy="75" r="11" fill="#FFE4C4" stroke={INK} strokeWidth="1.5" />
+      <text x="40" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        P
+      </text>
+      <circle cx="70" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="70" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <text x="55" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        リンと炭素の化合物
+      </text>
+      <text x="105" y="80" textAnchor="middle" fontSize="14" fontWeight="900" {...T}>
+        ＋
+      </text>
+      <circle cx="135" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="135" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <text x="135" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        炭素の化合物
+      </text>
+      <line x1="160" y1="75" x2="195" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="195,69 205,75 195,81" fill={INK} />
+      <line x1="230" y1="72" x2="280" y2="72" stroke={RED} strokeWidth="2" />
+      <line x1="230" y1="78" x2="280" y2="78" stroke={RED} strokeWidth="2" />
+      <circle cx="230" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="230" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <circle cx="280" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="280" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <text x="255" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        炭素どうしの二重結合
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1953年 ウィッティヒ反応
+      </text>
+    </svg>
+  );
+}
+
+function WittigVitamin() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>この反応で、ビタミンAのような体ではたらく物質も人の手でつくれる</title>
+      <rect x="40" y="50" width="110" height="46" rx="10" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <text x="95" y="78" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ウィッティヒ反応
+      </text>
+      <line x1="160" y1="73" x2="200" y2="73" stroke={INK} strokeWidth="2" />
+      <polygon points="200,67 210,73 200,79" fill={INK} />
+      <circle cx="265" cy="73" r="34" fill="#FDE7E1" stroke={RED} strokeWidth="2.5" />
+      <text x="265" y="77" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        ビタミンA
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        体ではたらく物質も 人の手でつくれる
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -40373,6 +40550,11 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ew-forces": EwForces,
   "ew-unify": EwUnify,
   "ew-neutral": EwNeutral,
+  "synth-question": SynthQuestion,
+  "hcbrown-boron": HcbrownBoron,
+  "hcbrown-use": HcbrownUse,
+  "wittig-double": WittigDouble,
+  "wittig-vitamin": WittigVitamin,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,
