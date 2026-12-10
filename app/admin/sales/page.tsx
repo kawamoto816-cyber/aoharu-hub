@@ -104,6 +104,18 @@ export default async function AdminSalesPage() {
     <main className="mx-auto max-w-5xl px-6 py-12">
       <p className="text-xs font-bold uppercase tracking-wide text-indigo-600">アオハルOS ／ 社内</p>
       <h1 className="mt-2 text-2xl font-bold text-slate-900">法人営業ダッシュボード</h1>
+      {/* 2026-12-11 S97：12/10〜11 の夜に足したしくみの短い一覧。2026-12-18 をすぎたら出さない（そのあと、この部分ごと消してよい） */}
+      {Date.now() < Date.parse("2026-12-18T00:00:00+09:00") && (
+        <details className="mt-3 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs leading-relaxed text-slate-700">
+          <summary className="cursor-pointer font-bold text-indigo-800">12/10〜11 の夜に足したしくみ（12/18 まで表示）</summary>
+          <ul className="mt-1 list-disc pl-5">
+            <li>発見：調べた割合が低い県を先に。見つかった数が多い組み合わせは30日で探しなおし。足した割合が低いキーワードは後回し。閉業・休業・「閉校」「移転しました」は足さない。県は住所から記録。</li>
+            <li>連絡先：問い合わせのリンクがないサイトは /contact/ などを直接ためす。SNS・リンク集から本当のサイトへ。引っ越したサイトは新しい URL に。文字化け（Shift_JIS など）を直して読む。代表のメール（info@ など）を先に。「アット」の書き方も拾う。「準備中」「LINE・電話だけ」は見直しを後回し。ほかの先と同じメールは使わない。</li>
+            <li>フォーム：確認画面は入力した値が出ているかで見分ける。お問い合わせの種類・電話のハイフン・Google フォームに対応。学校名・教室名の欄には会社名を入れない。文字数の上限・押せない送信ボタン・押せない同意は見送って理由を残す。1回の実行で同じドメインへは1件。</li>
+            <li>メール：ふだんの営業でも送る直前に受け口を確かめる。ご案内メール（塾向け・2通目・学童むけ）は、同じ日に同じドメインへ2通以上送らない。</li>
+          </ul>
+        </details>
+      )}
       <p className="mt-3 text-sm leading-relaxed text-slate-500">
         見込み先は Google Places API で毎日少しずつ発見し（3時間おき）、テンプレートで提案文を組み立てて承認待ちにします。
         じゅんさんが法人営業エージェントに「送信OK」と返信すると「送信承認」ドキュメントが作られ、次の平日09:30 JSTにサーバーが自動送信します（直近5日分の承認をまとめて処理）。フォーム宛ては、同じ日の12:30 JSTにGitHub上のブラウザが自動で入力・送信します（営業お断り・画像認証・住所や学年など答えられない必須項目があるフォームは見送り）。
