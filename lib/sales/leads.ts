@@ -5,7 +5,7 @@ import { upsertDriveDoc, SALES_FOLDER_ID } from "./outreach";
 import { placeDetails, textSearchPage } from "./places";
 import { PLACES_DETAILS_CAP, PLACES_SEARCH_CAP, PLACES_SEARCH_ENT_CAP, PLACES_SEARCH_WITH_WEBSITE, getPlacesUsage, pacedCap, savePlacesUsage } from "./places-usage";
 import { ACTIVE_PATTERNS, CAMPAIGN_ONLY_PATTERNS, buildProposal, type LeadForProposal, type PatternKey, type ProposalPattern } from "./patterns";
-import { isUsableEmail, isUsableFormUrl } from "./contact";
+import { formKey, isUsableEmail, isUsableFormUrl } from "./contact";
 import { addRevived } from "./volume";
 import { emailDomainAcceptsMail } from "./mx";
 import { comboCoverage, comboKey, loadComboLog, pickNextCombo, saveComboLog } from "./combo-log";
@@ -366,7 +366,7 @@ async function inspectWebsite(
  * 連絡先が見つかったら「新規（未着手）」にもどす。営業お断りの表示があれば、その理由で除外のままにする。
  * 見たものは updated_at を今にするので、古い順に少しずつ一巡する。送信はしない（提案・承認の流れは今までどおり）。
  */
-export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number }> {
+export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number; sameForm: number }> {
   const limit = opts.limit ?? 30;
   const budgetMs = opts.budgetMs ?? 90_000;
   const started = Date.now();
@@ -384,6 +384,7 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
   let checked = 0;
   let revived = 0;
   let optedOutCount = 0;
+  let sameForm = 0;
   for (const row of (data ?? []) as { id: number; name: string; website: string }[]) {
     if (Date.now() - started > budgetMs) break;
     const inspected = await inspectWebsite(row.website, { deep: true });
@@ -395,6 +396,11 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
     if (inspected.optedOut) {
       optedOutCount += 1;
       await supabase.from("sales_leads").update({ opted_out_notice: true, exclude_reason: "opt_out_notice", updated_at: now }).eq("id", row.id);
+    } else if (!email && formUrl && (await formTakenByOtherLead(formUrl, row.id))) {
+      // フォームだけ見つかったが、ほかの先（同じ塾の別の教室など）がもう同じフォームを持っている（2026-12-11 S43）。
+      // 新規にもどさない（同じフォームに2度送らないため）。連絡先なしのまま、次の見直しまで待つ。
+      sameForm += 1;
+      await supabase.from("sales_leads").update({ updated_at: now }).eq("id", row.id);
     } else if ((email || formUrl) && !nameMatchesSuppression(row.name, ngPatterns)) {
       revived += 1;
       await supabase
@@ -406,7 +412,25 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
     }
   }
   await addRevived(revived).catch(() => undefined);
-  return { checked, revived, optedOut: optedOutCount };
+  return { checked, revived, optedOut: optedOutCount, sameForm };
+}
+
+/** そのフォーム（formKey が同じもの）を、ほかの見込み先がもう持っているか（除外の先はのぞく）。2026-12-11 S43 */
+async function formTakenByOtherLead(formUrl: string, selfId: number): Promise<boolean> {
+  try {
+    const key = formKey(formUrl);
+    const like = key.split("?")[0].replace(/[%_\\]/g, (c) => `\\${c}`);
+    const { data } = await getSupabaseAdmin()
+      .from("sales_leads")
+      .select("id,contact_form_url")
+      .neq("id", selfId)
+      .neq("status", "excluded")
+      .ilike("contact_form_url", `%${like}%`)
+      .limit(20);
+    return ((data ?? []) as { id: number; contact_form_url: string | null }[]).some((r) => r.contact_form_url && formKey(r.contact_form_url) === key);
+  } catch {
+    return false;
+  }
 }
 
 /**
