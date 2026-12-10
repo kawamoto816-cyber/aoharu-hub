@@ -302,7 +302,17 @@ function fillForm(args) {
     };
     if (e.tagName === "TEXTAREA") {
       if (!bodyDone) {
-        put("body", hasSubject ? body : `【件名】${subject}\n\n${body}`);
+        const text = hasSubject ? body : `【件名】${subject}\n\n${body}`;
+        // 2026-12-11 S66：本文欄の文字数の上限（maxlength や「〇〇文字以内」）が本文より短いときは、切って入れずに見送る（文面を勝手に変えない）
+        const near = txt(e.closest("tr,dl,li,.form-group,.form-item") || e.parentElement || e).slice(0, 300) + " " + (e.placeholder || "");
+        const mNote = near.normalize("NFKC").match(/(\d{2,5})\s*(文字|字)\s*(以内|まで|以下)/);
+        const maxLen = Math.min(e.maxLength > 0 ? e.maxLength : Infinity, mNote ? Number(mNote[1]) : Infinity);
+        if (text.length > maxLen) {
+          miss.push(`本文の文字数の上限 ${maxLen}字（本文は ${text.length}字）`);
+          bodyDone = true;
+          continue;
+        }
+        put("body", text);
         bodyDone = true;
       } else if (req) miss.push("textarea:" + L.slice(0, 30));
       continue;
