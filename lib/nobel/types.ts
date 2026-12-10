@@ -765,7 +765,10 @@ export type NobelFigKey =
   | "richter-charm"
   | "lipscomb-borane"
   | "lipscomb-xray"
-  | "lipscomb-bond";
+  | "lipscomb-bond"
+  | "blumberg-liver"
+  | "blumberg-blood"
+  | "blumberg-vaccine";
 
 export interface NobelLaureate {
   id: string;

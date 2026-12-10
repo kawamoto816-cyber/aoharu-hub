@@ -38229,6 +38229,94 @@ function LipscombBond() {
   );
 }
 
+function BlumbergLiver() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>黄疸は肝臓の炎症からおこる。肝炎は何によっておこり、どう広がるのか</title>
+      <path d="M50 70 C 50 40, 140 35, 170 50 C 190 60, 170 95, 130 100 C 90 105, 50 100, 50 70 Z" fill="#F4C7B8" stroke={INK} strokeWidth="2" />
+      <text x="110" y="75" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        肝臓
+      </text>
+      <text x="110" y="128" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        炎症 → 黄疸（体が黄色くなる）
+      </text>
+      <text x="275" y="62" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        何がもと？
+      </text>
+      <text x="275" y="82" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        どう広がる？
+      </text>
+    </svg>
+  );
+}
+
+function BlumbergBlood() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>世界のいろいろな地域の人の血液を調べるうちに、B型肝炎のもとを見つけた（1969年ごろ）</title>
+      <rect x="40" y="45" width="18" height="56" rx="8" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <rect x="42" y="67" width="14" height="32" rx="6" fill="#E86A4A" />
+      <rect x="70" y="45" width="18" height="56" rx="8" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <rect x="72" y="67" width="14" height="32" rx="6" fill="#E86A4A" />
+      <rect x="100" y="45" width="18" height="56" rx="8" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <rect x="102" y="67" width="14" height="32" rx="6" fill="#E86A4A" />
+      <rect x="130" y="45" width="18" height="56" rx="8" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <rect x="132" y="67" width="14" height="32" rx="6" fill="#E86A4A" />
+      <text x="95" y="125" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        世界の いろいろな地域の血液
+      </text>
+      <line x1="165" y1="72" x2="205" y2="72" stroke={INK} strokeWidth="2" />
+      <polygon points="205,66 215,72 205,78" fill={INK} />
+      <circle cx="265" cy="72" r="30" fill="#FDE7E1" stroke={RED} strokeWidth="2.5" />
+      <text x="265" y="70" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        B型肝炎
+      </text>
+      <text x="265" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        のもと
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1969年ごろ 思いがけず見つけた
+      </text>
+    </svg>
+  );
+}
+
+function BlumbergVaccine() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>見つけたウイルスから、ワクチンと、輸血で広がるのをふせぐ検査が生まれた</title>
+      <circle cx="70" cy="72" r="28" fill="#FDE7E1" stroke={RED} strokeWidth="2.5" />
+      <text x="70" y="76" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        ウイルス
+      </text>
+      <line x1="105" y1="55" x2="140" y2="55" stroke={INK} strokeWidth="2" />
+      <polygon points="140,49 150,55 140,61" fill={INK} />
+      <line x1="105" y1="95" x2="140" y2="95" stroke={INK} strokeWidth="2" />
+      <polygon points="140,89 150,95 140,101" fill={INK} />
+      <rect x="155" y="38" width="80" height="34" rx="8" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <text x="195" y="60" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ワクチン
+      </text>
+      <rect x="155" y="80" width="80" height="34" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="195" y="102" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        輸血の検査
+      </text>
+      <text x="300" y="62" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        病気が
+      </text>
+      <text x="300" y="80" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        広がるのを
+      </text>
+      <text x="300" y="98" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={GREEN}>
+        ふせぐ
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        もっていても病気にならない人もいるウイルス
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -39113,6 +39201,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "lipscomb-borane": LipscombBorane,
   "lipscomb-xray": LipscombXray,
   "lipscomb-bond": LipscombBond,
+  "blumberg-liver": BlumbergLiver,
+  "blumberg-blood": BlumbergBlood,
+  "blumberg-vaccine": BlumbergVaccine,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,

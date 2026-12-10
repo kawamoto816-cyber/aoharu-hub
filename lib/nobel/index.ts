@@ -257,6 +257,7 @@ import { TEMIN } from "./laureates/temin";
 import { RICHTER } from "./laureates/richter";
 import { TING } from "./laureates/ting";
 import { LIPSCOMB } from "./laureates/lipscomb";
+import { BLUMBERG } from "./laureates/blumberg";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -543,6 +544,7 @@ export const NOBEL: NobelLaureate[] = [
   RICHTER,
   TING,
   LIPSCOMB,
+  BLUMBERG,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;
