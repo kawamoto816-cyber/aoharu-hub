@@ -19,6 +19,13 @@ export interface PlaceDetail {
   phone: string | null;
 }
 
+// 閉業（CLOSED_PERMANENTLY）・休業中（CLOSED_TEMPORARILY）のところは見込み先に足さない（2026-12-11 S58）。
+//   places.businessStatus は Text Search Pro の項目で、名前・住所（displayName・formattedAddress）と同じ区分なので、課金の区分は変わらない
+//   （https://developers.google.com/maps/documentation/places/web-service/text-search 、2026-12-11 確認）。
+export function isOpenBusiness(status: string | undefined): boolean {
+  return status !== "CLOSED_PERMANENTLY" && status !== "CLOSED_TEMPORARILY";
+}
+
 function apiKey(): string {
   const key = process.env.GOOGLE_PLACES_API_KEY;
   if (!key) throw new Error("GOOGLE_PLACES_API_KEY が未設定です");
@@ -36,16 +43,16 @@ export async function textSearch(query: string, pageSize = 20): Promise<PlaceSum
     headers: {
       "Content-Type": "application/json",
       "X-Goog-Api-Key": apiKey(),
-      "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress",
+      "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.businessStatus",
     },
     body: JSON.stringify({ textQuery: query, languageCode: "ja", regionCode: "JP", pageSize }),
   });
   if (!res.ok) throw new Error(`Places textSearch ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = (await res.json()) as {
-    places?: { id: string; displayName?: { text?: string }; formattedAddress?: string; websiteUri?: string }[];
+    places?: { id: string; displayName?: { text?: string }; formattedAddress?: string; websiteUri?: string; businessStatus?: string }[];
   };
   return (json.places ?? [])
-    .filter((p) => p.id && p.displayName?.text)
+    .filter((p) => p.id && p.displayName?.text && isOpenBusiness(p.businessStatus))
     .map((p) => ({ id: p.id, name: p.displayName!.text!, address: p.formattedAddress ?? null }));
 }
 
@@ -67,17 +74,17 @@ export async function textSearchPage(
     headers: {
       "Content-Type": "application/json",
       "X-Goog-Api-Key": apiKey(),
-      "X-Goog-FieldMask": `places.id,places.displayName,places.formattedAddress${opts.withWebsite ? ",places.websiteUri" : ""},nextPageToken`,
+      "X-Goog-FieldMask": `places.id,places.displayName,places.formattedAddress,places.businessStatus${opts.withWebsite ? ",places.websiteUri" : ""},nextPageToken`,
     },
     body: JSON.stringify({ textQuery: query, languageCode: "ja", regionCode: "JP", pageSize: 20, ...(pageToken ? { pageToken } : {}) }),
   });
   if (!res.ok) throw new Error(`Places textSearch ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = (await res.json()) as {
-    places?: { id: string; displayName?: { text?: string }; formattedAddress?: string; websiteUri?: string }[];
+    places?: { id: string; displayName?: { text?: string }; formattedAddress?: string; websiteUri?: string; businessStatus?: string }[];
     nextPageToken?: string;
   };
   const places = (json.places ?? [])
-    .filter((p) => p.id && p.displayName?.text)
+    .filter((p) => p.id && p.displayName?.text && isOpenBusiness(p.businessStatus))
     .map((p) => ({
       id: p.id,
       name: p.displayName!.text!,
