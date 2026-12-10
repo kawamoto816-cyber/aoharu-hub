@@ -52,7 +52,34 @@ const SENDER = {
 const OPT_OUT =
   /営業(?!時間|日|中|所|部|担当)[^。\n]{0,15}(お断り|ご遠慮|禁止)|勧誘[^。\n]{0,12}(お断り|ご遠慮|禁止)|セールス[^。\n]{0,12}(お断り|ご遠慮|禁止)|売り込み[^。\n]{0,12}(お断り|ご遠慮|禁止)|飛び込み営業/;
 const SUCCESS =
-  /送信(が|を)?(完了|しました|されました|いたしました|致しました)|ありがとうございま(す|した)|受け付け(ました|いたしました|致しました)|受付(完了|いたしました|致しました|しました)|承りました|thank\s*you|thanks for|successfully|has been sent|was sent/gi;
+  /送信(が|を)?(完了|しました|されました|いたしました|致しました)|ありがとうございま(す|した)|受け付け(ました|いたしました|致しました)|受付(完了|いたしました|致しました|しました)|承りました|受信(しました|いたしました|致しました)|確認メールを(送信|お送り)|thank\s*you|thanks for|successfully|has been sent|was sent/gi;
+// 完了ページの URL によくある言葉 (2026-12-10：完了の文が画像だけのサイトでも、URL が変われば送れたと分かる)
+const SUCCESS_URL = /(?:^|[\/_\-=.?&])(thanks|thank-?you|complete|completed|finish|finished|done|kanryo|sent|success)(\.html?|\.php|\/|$|\?)/i;
+/** Contact Form 7 などが「送れた」状態を、画面の文ではなく印 (class・data-status) で示しているか */
+function sentMarker() {
+  return Boolean(
+    document.querySelector('.wpcf7 form[data-status="sent"], form.wpcf7-form.sent, .wpcf7-mail-sent-ok, .wpforms-confirmation-container, .mw_wp_form_complete, .snow-monkey-form[data-screen="complete"]'),
+  );
+}
+/** 本文に「お問い合わせ」などがあるリンクのうち、同じサイトの中の最初のもの (フォームが見当たらないとき、1回だけたどる) */
+function contactLinkOnPage() {
+  const here = location.origin;
+  for (const a of document.querySelectorAll("a[href]")) {
+    const t = (a.textContent || "").trim();
+    if (!t || t.length > 30) continue;
+    if (!/(問い?合|問合|contact|inquiry)/i.test(t)) continue;
+    try {
+      const u = new URL(a.getAttribute("href"), location.href);
+      if (u.origin !== here || !/^https?:$/.test(u.protocol)) continue;
+      u.hash = "";
+      if (u.toString() === location.href.split("#")[0]) continue;
+      return u.toString();
+    } catch {
+      // 壊れたリンクは飛ばす
+    }
+  }
+  return null;
+}
 const INPUT_ERROR = /入力してください|入力して下さい|選択してください|必須項目です|必須です|正しく入力|入力内容に(誤り|エラー)|エラーがあります|入力されていません|invalid|is required|required field/gi;
 // サイト側で送信を断られたときの表示 (reCAPTCHA v3 でスパム判定された Contact Form 7 など)。この場合は届いていない
 const REJECTED = /送信に失敗|失敗しました|スパム|spam|エラーが発生|送信できませんでした|送信中にエラー|failed to send|could not be sent/gi;
@@ -465,14 +492,31 @@ async function processItem(context, item, idx) {
     if (res && typeof res.status === "function" && res.status() >= 400) return { status: "failed", note: `ページを開けない (HTTP ${res.status()})` };
     await settle(page);
 
-    const before = await pageText(page);
+    let before = await pageText(page);
     if (OPT_OUT.test(before)) return { status: "skipped", note: "ページに「営業お断り」等の記載あり" };
 
     // 本命のフォームがあるフレームを探す (埋め込みフォームにも対応)
-    let target = null;
-    for (const fr of page.frames()) {
-      const info = await fr.evaluate(inspectFrame).catch(() => null);
-      if (info && info.hasForm && (!target || info.fields > target.info.fields)) target = { fr, info };
+    const findTarget = async () => {
+      let t = null;
+      for (const fr of page.frames()) {
+        const info = await fr.evaluate(inspectFrame).catch(() => null);
+        if (info && info.hasForm && (!t || info.fields > t.info.fields)) t = { fr, info };
+      }
+      return t;
+    };
+    let target = await findTarget();
+    // 見当たらないときは、そのページの「お問い合わせ」リンクを1回だけたどる (2026-12-10。トップや教室ページが登録されている先が多い)
+    if (!target) {
+      const link = await page.evaluate(contactLinkOnPage).catch(() => null);
+      if (link) {
+        const r2 = await page.goto(link, { waitUntil: "domcontentloaded", timeout: 30000 }).catch((e) => ({ err: e }));
+        if (!(r2 && r2.err) && !(r2 && typeof r2.status === "function" && r2.status() >= 400)) {
+          await settle(page);
+          before = await pageText(page);
+          if (OPT_OUT.test(before)) return { status: "skipped", note: "お問い合わせページに「営業お断り」等の記載あり" };
+          target = await findTarget();
+        }
+      }
     }
     if (!target) {
       await shot("noform");
@@ -500,6 +544,7 @@ async function processItem(context, item, idx) {
 
     // 送信 → (確認画面なら) もう一度送信 → 完了表示を確かめる
     const beforeOk = count(SUCCESS, before);
+    const startUrl = page.url();
     const beforeErr = count(INPUT_ERROR, before);
     let clicked = await target.fr.evaluate(clickSubmit, false);
     if (clicked === "no-button") return { status: "skipped", note: "送信ボタンが見つからない" };
@@ -508,6 +553,13 @@ async function processItem(context, item, idx) {
     const judge = async () => {
       const t = await pageText(page);
       if (count(SUCCESS, t) > beforeOk) return { status: "sent", note: `完了表示を確認 (${clicked})` };
+      const nowUrl = page.url();
+      if (nowUrl !== startUrl && SUCCESS_URL.test(new URL(nowUrl).pathname + new URL(nowUrl).search)) {
+        return { status: "sent", note: `完了ページへ移動したのを確認 (${new URL(nowUrl).pathname.slice(0, 60)})` };
+      }
+      for (const fr of page.frames()) {
+        if (await fr.evaluate(sentMarker).catch(() => false)) return { status: "sent", note: `フォームの「送信済み」の印を確認 (${clicked})` };
+      }
       if (count(REJECTED, t) > beforeRej) {
         const m = t.match(new RegExp(`.{0,20}(${REJECTED.source}).{0,40}`, "i"));
         return { status: "skipped", note: `サイト側で送信を拒否された (届いていない。手動送信の候補): ${(m ? m[0] : "").replace(/\s+/g, " ").slice(0, 100)}` };
