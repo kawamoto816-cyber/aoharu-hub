@@ -795,7 +795,10 @@ export type NobelFigKey =
   | "pmitchell-flow"
   | "rz-long"
   | "rz-cut"
-  | "rz-use";
+  | "rz-use"
+  | "ew-forces"
+  | "ew-unify"
+  | "ew-neutral";
 
 export interface NobelLaureate {
   id: string;

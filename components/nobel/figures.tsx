@@ -39376,6 +39376,86 @@ function RzUse() {
   );
 }
 
+function EwForces() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>自然界の4つの基本的な力。電磁気の力と弱い力は、別のものに見えていた</title>
+      <rect x="20" y="40" width="75" height="40" rx="10" fill="#F1F2F6" stroke={GRAY} strokeWidth="2" />
+      <text x="57" y="64" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        重力
+      </text>
+      <rect x="105" y="40" width="75" height="40" rx="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="142" y="64" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        電磁気の力
+      </text>
+      <rect x="190" y="40" width="75" height="40" rx="10" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="227" y="64" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        弱い力
+      </text>
+      <rect x="275" y="40" width="75" height="40" rx="10" fill="#F1F2F6" stroke={GRAY} strokeWidth="2" />
+      <text x="312" y="64" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        強い力
+      </text>
+      <text x="180" y="110" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        自然界の4つの基本的な力
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        電磁気の力と弱い力は 別もの？
+      </text>
+    </svg>
+  );
+}
+
+function EwUnify() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電磁気の力と弱い力を、1つの「電弱相互作用」にまとめた（1968年ごろまでに）</title>
+      <rect x="20" y="30" width="100" height="36" rx="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="52" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        電磁気の力
+      </text>
+      <rect x="20" y="90" width="100" height="36" rx="10" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="70" y="112" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        弱い力
+      </text>
+      <line x1="125" y1="48" x2="190" y2="78" stroke={INK} strokeWidth="2" />
+      <line x1="125" y1="108" x2="190" y2="78" stroke={INK} strokeWidth="2" />
+      <polygon points="190,72 200,78 190,84" fill={INK} />
+      <rect x="210" y="55" width="130" height="46" rx="10" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <text x="275" y="82" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        電弱相互作用
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        グラショー・サラム・ワインバーグ
+      </text>
+    </svg>
+  );
+}
+
+function EwNeutral() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>理論が予言した「弱い中性カレント」が、のちの実験でたしかめられた</title>
+      <rect x="30" y="50" width="110" height="46" rx="10" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <text x="85" y="77" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        理論の予言
+      </text>
+      <line x1="150" y1="73" x2="200" y2="73" stroke={INK} strokeWidth="2" />
+      <polygon points="200,67 210,73 200,79" fill={INK} />
+      <rect x="215" y="50" width="120" height="46" rx="10" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <text x="275" y="77" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        実験でたしかめた
+      </text>
+      <text x="180" y="30" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        弱い中性カレント
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        予言が実験で正しいとわかった
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -40290,6 +40370,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "rz-long": RzLong,
   "rz-cut": RzCut,
   "rz-use": RzUse,
+  "ew-forces": EwForces,
+  "ew-unify": EwUnify,
+  "ew-neutral": EwNeutral,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,
