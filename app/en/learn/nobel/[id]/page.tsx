@@ -99,7 +99,7 @@ function Photo({
           rel="noopener noreferrer"
           className="text-[#5A5D73] underline"
         >
-          {c.via}
+          {enLabel(c.via)}
         </a>{" "}
         / {enLabel(c.author)} /{" "}
         {c.licenseUrl ? (

@@ -1958,4 +1958,51 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "左右が逆の2つの形を、40以上の系列で取り出した":
         "Mirror-image pairs isolated in over 40 series",
     },
+    "laue-unknown": {
+      "X線の正体と、結晶の中の原子のならび方は、まだ確かめられていなかった":
+        "What X-rays are, and how atoms are arranged in a crystal, had not been confirmed",
+      X線の正体: "What X-rays are",
+      結晶の原子のならび: "Atoms in a crystal",
+      "どちらも、直接は確かめられていなかった":
+        "Neither had been confirmed directly",
+    },
+    "laue-grating": {
+      "結晶の原子のならびを格子と考え、X線を当てれば回折するはずだと思いついた（1912年）":
+        "Treating the atoms of a crystal as a lattice, he reasoned X-rays should be diffracted (1912)",
+      X線: "X-rays",
+      "結晶の原子（格子）": "Crystal atoms (lattice)",
+      回折するはず: "Should diffract",
+    },
+    "laue-pattern": {
+      "X線は波（電磁波）で、結晶の原子は規則正しくならんでいるとわかった":
+        "X-rays are waves (electromagnetic), and crystal atoms are regularly arranged",
+      "回折の模様（イメージ）": "Diffraction pattern (illustration)",
+      "X線は波（電磁波）": "X-rays are waves",
+      原子は規則正しくならぶ: "Atoms are regularly arranged",
+    },
+    "richards-scale": {
+      "原子量は化学のものさし。ずれていると計算がすべてずれる":
+        "Atomic weight is chemistry’s yardstick; if it is off, every calculation is off",
+      元素A: "Element A",
+      元素B: "Element B",
+      "原子量＝原子の重さをくらべる、化学のものさし":
+        "Atomic weight = chemistry’s yardstick for comparing atoms’ weights",
+    },
+    "richards-water": {
+      "試料にふくまれる水分が、はかった重さをくるわせる":
+        "Water contained in a sample throws off the measured weight",
+      試料: "Sample",
+      とじこめられた水分: "Trapped water",
+      重さがくるう: "Weight is off",
+      まちがいのもと: "Source of error",
+      まちがいのもとを1つずつへらした:
+        "He reduced the sources of error one by one",
+    },
+    "richards-elements": {
+      "1912年までに、30をこえる大切な元素の原子量をはかり直した":
+        "By 1912 he had remeasured the atomic weights of over 30 important elements",
+      "…など30をこえる元素（1912年まで）": "…over 30 elements (by 1912)",
+      "元素記号はイメージ（はかった元素の一覧ではありません）":
+        "Symbols are illustrative (not the list of elements measured)",
+    },
   };
