@@ -2105,4 +2105,51 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1919年": "1919",
       "1918年のノーベル賞を受ける": "Receives the 1918 prize",
     },
+    "bordet-blood": {
+      "血液は細菌をこわす。でも、血液の中の何がこわしているのか":
+        "Blood destroys bacteria. But what in the blood does it?",
+      血液: "Blood",
+      細菌: "Bacteria",
+    },
+    "bordet-two": {
+      "細菌をこわすには、抗体と補体の2つの協力がいる":
+        "Destroying bacteria needs antibody and complement working together",
+      抗体: "Antibody",
+      その細菌用につくられる: "Made for that bacterium",
+      補体: "Complement",
+      もともと血液にある: "In the blood from the start",
+      細菌がこわれる: "Bacteria destroyed",
+      "2つで": "Together",
+    },
+    "bordet-test": {
+      "抗体と補体がむすびつくことを、病気を見つける検査に使う":
+        "The binding of antibody and complement is used in tests to detect disease",
+      抗体: "Ab",
+      補体: "C'",
+      むすびつく: "Ab + C' (complement) bind",
+      病気を見つける検査: "Test to detect disease",
+      "（梅毒など）": "(e.g. syphilis)",
+    },
+    "guillaume-expand": {
+      "ふつうの金属は、あたたまるとのびる":
+        "Ordinary metals expand when they warm up",
+      つめたい: "Cold",
+      あたたかい: "Warm",
+      のびる: "Expands",
+      ものさしや時計のふりこがずれる: "Rods and clock pendulums go off",
+    },
+    "guillaume-series": {
+      "ニッケルの量を変えた合金を、次々に調べた":
+        "He studied one alloy after another with different amounts of nickel",
+      のび方: "Expansion",
+      "ニッケルの量を変える →": "Changing the nickel →",
+      "ほとんどのびない！": "Hardly expands!",
+    },
+    "guillaume-invar": {
+      "インバーは、温度が変わっても長さがほとんど変わらない。精密な道具に使われた":
+        "Invar hardly changes length with temperature; used in precision instruments",
+      インバー: "Invar",
+      "つめたくても、あたたかくても同じ長さ": "Same length, cold or warm",
+      "時計のふりこ など": "Clock pendulums, etc.",
+    },
   };
