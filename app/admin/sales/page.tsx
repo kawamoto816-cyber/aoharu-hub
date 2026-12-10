@@ -259,7 +259,7 @@ export default async function AdminSalesPage() {
         {last && (
           <p className="mt-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs leading-relaxed text-slate-600">
             <b className="text-slate-800">発見の最後の1回</b>（{new Date(last.at).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}）：
-            {last.harvest ? `探した ${last.harvest.combos}組・検索 ${last.harvest.searches}回 → 足した ${last.harvest.added}件（連絡先あり ${last.harvest.contact}件）${last.harvest.capped ? "・無料の回数の上限で止まった" : ""}` : "発見の記録なし"}
+            {last.harvest ? `探した ${last.harvest.combos}組・検索 ${last.harvest.searches}回 → 足した ${last.harvest.added}件（連絡先あり ${last.harvest.contact}件${last.harvest.parked ? `・準備中や売り出し中のサイト ${last.harvest.parked}件` : ""}）${last.harvest.capped ? "・無料の回数の上限で止まった" : ""}` : "発見の記録なし"}
             ／見直し {last.reinspect?.error ? `エラー：${last.reinspect.error}` : `${last.reinspect?.checked ?? 0}件 → 戻った ${last.reinspect?.revived ?? 0}件・営業お断り ${last.reinspect?.optedOut ?? 0}件・同じフォーム ${last.reinspect?.sameForm ?? 0}件・ページが開けない ${last.reinspect?.unreachable ?? 0}件（早めに見直す）・サイトの引っ越し ${last.reinspect?.moved ?? 0}件（新しい URL に直した）・準備中・売り出し中のドメイン ${last.reinspect?.parked ?? 0}件（あとまわし）`}
             ／URLの取りなおし {last.refetch?.error ? `エラー：${last.refetch.error}` : `${last.refetch?.checked ?? 0}件 → 見つかった ${last.refetch?.found ?? 0}件${last.refetch?.capped ? "（きょうの分の上限）" : ""}`}
           </p>

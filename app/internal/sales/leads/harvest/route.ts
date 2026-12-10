@@ -31,7 +31,7 @@ export async function GET(req: Request) {
     // 2026-12-11 S44：最後の1回の結果を、管理画面に出すためにのこす（読むだけ）
     await setSetting(
       "sales_harvest_last",
-      JSON.stringify({ at: new Date().toISOString(), harvest: { combos: result.combosProcessed, searches: result.searches, found: result.placesFound, added: result.leadsAdded, contact: result.leadsWithContact, capped: result.capped }, reinspect, refetch }),
+      JSON.stringify({ at: new Date().toISOString(), harvest: { combos: result.combosProcessed, searches: result.searches, found: result.placesFound, added: result.leadsAdded, contact: result.leadsWithContact, parked: result.leadsParked, capped: result.capped }, reinspect, refetch }),
     ).catch(() => undefined);
     return NextResponse.json({ ok: true, ...result, reinspect, refetch }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {

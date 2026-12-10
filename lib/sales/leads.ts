@@ -731,7 +731,7 @@ export async function harvestYield(): Promise<{ runs: number; searches: number; 
 /** 管理画面用：発見の最後の1回の結果（発見・見直し・URLの取りなおし）。2026-12-11 S44 */
 export async function harvestLast(): Promise<{
   at: string;
-  harvest?: { combos: number; searches: number; found: number; added: number; contact: number; capped: string | null };
+  harvest?: { combos: number; searches: number; found: number; added: number; contact: number; parked?: number; capped: string | null };
   reinspect?: { checked?: number; revived?: number; optedOut?: number; sameForm?: number; unreachable?: number; moved?: number; parked?: number; error?: string };
   refetch?: { checked?: number; found?: number; capped?: boolean; error?: string };
 } | null> {
@@ -761,6 +761,8 @@ export interface HarvestResult {
   leadsAdded: number;
   /** 足した先のうち、連絡先があって「新規」になった数（2026-12-11 S38） */
   leadsWithContact: number;
+  /** 足した先のうち、サイトが「準備中」「売り出し中のドメイン」だけだった数（連絡先なし。2026-12-11 S82） */
+  leadsParked: number;
   /** この回に使った検索の回数（2026-12-11 S38） */
   searches: number;
   nextIndex: number;
@@ -791,6 +793,7 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
   let placesFound = 0;
   let leadsAdded = 0;
   let leadsWithContact = 0;
+  let leadsParked = 0;
   const usage = await getPlacesUsage();
   const searchesBefore = usage.search + usage.searchEnt;
   let capped: HarvestResult["capped"] = null;
@@ -855,7 +858,7 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
     }
 
     // サイトを見る（連絡先と「営業お断り」）。時間がかかるので、6件ずつ同時に見る（2026-12-10 じゅんさん「量で圧倒する営業」）
-    const inspectedList: { email: string | null; formUrl: string | null; optedOut: boolean; movedTo?: string }[] = [];
+    const inspectedList: { email: string | null; formUrl: string | null; optedOut: boolean; movedTo?: string; parked?: boolean }[] = [];
     for (let k = 0; k < fresh.length; k += 6) {
       const chunk = fresh.slice(k, k + 6);
       const res = await Promise.all(
@@ -906,6 +909,7 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
       if (!error) {
         leadsAdded += 1;
         if (hasContact && !optedOut && !nameSuppressed && !publicGakudo && !publicSchool) leadsWithContact += 1;
+        if (!hasContact && inspectedList[k].parked) leadsParked += 1;
       }
     }
     if (!pageToken || capped) break;
@@ -925,7 +929,7 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
   await supabase.from("sales_harvest_state").upsert({ id: 1, next_index: index, updated_at: new Date().toISOString() }, { onConflict: "id" });
   const searches = usage.search + usage.searchEnt - searchesBefore;
   await appendHarvestLog({ at: new Date().toISOString(), combos: combosProcessed, searches, found: placesFound, added: leadsAdded, contact: leadsWithContact }).catch(() => undefined);
-  return { combosProcessed, placesFound, leadsAdded, leadsWithContact, searches, nextIndex: index, capped, usage };
+  return { combosProcessed, placesFound, leadsAdded, leadsWithContact, leadsParked, searches, nextIndex: index, capped, usage };
 }
 
 interface LeadRow {
