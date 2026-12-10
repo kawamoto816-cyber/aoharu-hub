@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { listRecentOutreach, listRepliedOutreach, salesFunnelStats, salesVariantStats, SALES_FOLDER_ID } from "@/lib/sales/outreach";
-import { countApprovedWaiting, countQueuedWithEmail, harvestCoverage, leadsBreakdown, leadsPipelineStats, listRecentLeads } from "@/lib/sales/leads";
+import { countApprovedWaiting, countQueuedWithEmail, harvestCoverage, harvestYield, leadsBreakdown, leadsPipelineStats, listRecentLeads } from "@/lib/sales/leads";
 import { approveAllQueuedEmailsAction } from "./actions";
 import { PATTERN_LABEL, VARIANTS, VARIANT_LABEL } from "@/lib/sales/patterns";
 import { getServiceAccount } from "@/lib/metrics/google-auth";
@@ -77,7 +77,7 @@ export default async function AdminSalesPage() {
     );
   }
 
-  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage, volume, coverage, replied] = await Promise.all([
+  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage, volume, coverage, replied, yieldWeek] = await Promise.all([
     salesFunnelStats(),
     listRecentOutreach(50),
     leadsPipelineStats(),
@@ -91,6 +91,7 @@ export default async function AdminSalesPage() {
     salesVolume().catch(() => null),
     harvestCoverage().catch(() => null),
     listRepliedOutreach().catch(() => null),
+    harvestYield().catch(() => null),
   ]);
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "—");
   const openRate = stats.sent ? Math.round((stats.opened / stats.sent) * 100) : 0;
@@ -213,6 +214,13 @@ export default async function AdminSalesPage() {
           <p className="mt-3 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs leading-relaxed text-slate-600">
             <b className="text-slate-800">見込み先を拾う回数（{placesUsage.month}・無料の回数の中におさめています）</b>
             ：サイトの URL つきの検索 {placesUsage.searchEnt}／{PLACES_SEARCH_ENT_CAP}回（きょうまでに使ってよいのは {pacedCap(PLACES_SEARCH_ENT_CAP)}回{PLACES_SEARCH_WITH_WEBSITE ? "・使用中" : "・止めています"}）、検索 {placesUsage.search}／{PLACES_SEARCH_CAP}回、くわしい情報 {placesUsage.details}／{PLACES_DETAILS_CAP}回。上限に届くと、その月はそこで止まり、翌月に続きから拾います。このアプリが数えた回数で、Google の請求の数字そのものではありません。
+          </p>
+        )}
+        {yieldWeek && yieldWeek.runs > 0 && (
+          <p className="mt-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs leading-relaxed text-slate-600">
+            <b className="text-slate-800">発見の手ごたえ（ここ7日）</b>：{yieldWeek.runs}回・検索 {yieldWeek.searches}回 → 見つけた {yieldWeek.found}件 → 新しく足した {yieldWeek.added}件 → 連絡先があって「新規」になった {yieldWeek.contact}件
+            {yieldWeek.searches > 0 ? `（検索1回あたり 連絡先のある先 ${Math.round((yieldWeek.contact / yieldWeek.searches) * 100) / 100}件）` : ""}
+            。有料にしたときの見こみを考える材料です（12月11日から記録）。
           </p>
         )}
         {coverage && (

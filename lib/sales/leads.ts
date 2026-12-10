@@ -1,5 +1,6 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { jstNow } from "@/lib/social/queue";
+import { getSetting, setSetting } from "@/lib/social/store";
 import { upsertDriveDoc, SALES_FOLDER_ID } from "./outreach";
 import { placeDetails, textSearchPage } from "./places";
 import { PLACES_DETAILS_CAP, PLACES_SEARCH_CAP, PLACES_SEARCH_ENT_CAP, PLACES_SEARCH_WITH_WEBSITE, getPlacesUsage, pacedCap, savePlacesUsage } from "./places-usage";
@@ -460,6 +461,48 @@ export async function refetchMissingWebsites(opts: { limit?: number; budgetMs?: 
   return { checked, found, capped };
 }
 
+// ------------------------------------------------------------------
+// 発見の手ごたえ（2026-12-11 S38）。発見の1回ごとの結果を app_settings に7日分のこす。
+//   無料の回数でどれだけ連絡先のある先が増えたかを見て、有料にする価値があるかを判断する材料にする。
+// ------------------------------------------------------------------
+export interface HarvestLogEntry {
+  at: string;
+  combos: number;
+  searches: number;
+  found: number;
+  added: number;
+  contact: number;
+}
+const HARVEST_LOG_KEY = "sales_harvest_log";
+
+async function appendHarvestLog(e: HarvestLogEntry): Promise<void> {
+  const raw = await getSetting(HARVEST_LOG_KEY).catch(() => null);
+  let list: HarvestLogEntry[] = [];
+  try {
+    list = raw ? (JSON.parse(raw) as HarvestLogEntry[]) : [];
+  } catch {
+    list = [];
+  }
+  const since = Date.now() - 7 * 86_400_000;
+  list = [...list.filter((x) => Date.parse(x.at) >= since), e];
+  await setSetting(HARVEST_LOG_KEY, JSON.stringify(list));
+}
+
+/** 管理画面用：ここ7日の発見の合計（回数・検索・見つけた・足した・連絡先あり） */
+export async function harvestYield(): Promise<{ runs: number; searches: number; found: number; added: number; contact: number }> {
+  const raw = await getSetting(HARVEST_LOG_KEY).catch(() => null);
+  let list: HarvestLogEntry[] = [];
+  try {
+    list = raw ? (JSON.parse(raw) as HarvestLogEntry[]) : [];
+  } catch {
+    list = [];
+  }
+  const since = Date.now() - 7 * 86_400_000;
+  const xs = list.filter((x) => Date.parse(x.at) >= since);
+  const sum = (k: keyof Omit<HarvestLogEntry, "at">) => xs.reduce((a, x) => a + (Number(x[k]) || 0), 0);
+  return { runs: xs.length, searches: sum("searches"), found: sum("found"), added: sum("added"), contact: sum("contact") };
+}
+
 /** 管理画面用：「地域×キーワード」の組み合わせのうち、まだ探していない数など（combo-log.ts） */
 export async function harvestCoverage(): Promise<{ total: number; never: number; due: number; recent: number }> {
   return comboCoverage(allCombos(), await loadComboLog());
@@ -469,6 +512,10 @@ export interface HarvestResult {
   combosProcessed: number;
   placesFound: number;
   leadsAdded: number;
+  /** 足した先のうち、連絡先があって「新規」になった数（2026-12-11 S38） */
+  leadsWithContact: number;
+  /** この回に使った検索の回数（2026-12-11 S38） */
+  searches: number;
   nextIndex: number;
   /** その月の無料の回数の上限で止まったとき、どちらの上限か */
   capped: "search" | "details" | "searchEnt" | null;
@@ -496,7 +543,9 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
   let combosProcessed = 0;
   let placesFound = 0;
   let leadsAdded = 0;
+  let leadsWithContact = 0;
   const usage = await getPlacesUsage();
+  const searchesBefore = usage.search + usage.searchEnt;
   let capped: HarvestResult["capped"] = null;
   const withWebsite = PLACES_SEARCH_WITH_WEBSITE;
   // サイトの URL もいっしょに取るときは、月の上限を日割りにして、その日までの分だけ使う（月のはじめに使い切らない）
@@ -607,7 +656,10 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
                   ? "opt_out_notice"
                   : null,
       });
-      if (!error) leadsAdded += 1;
+      if (!error) {
+        leadsAdded += 1;
+        if (hasContact && !optedOut && !nameSuppressed && !publicGakudo && !publicSchool) leadsWithContact += 1;
+      }
     }
     if (!pageToken || capped) break;
     }
@@ -624,7 +676,9 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
   await saveComboLog(comboLog);
 
   await supabase.from("sales_harvest_state").upsert({ id: 1, next_index: index, updated_at: new Date().toISOString() }, { onConflict: "id" });
-  return { combosProcessed, placesFound, leadsAdded, nextIndex: index, capped, usage };
+  const searches = usage.search + usage.searchEnt - searchesBefore;
+  await appendHarvestLog({ at: new Date().toISOString(), combos: combosProcessed, searches, found: placesFound, added: leadsAdded, contact: leadsWithContact }).catch(() => undefined);
+  return { combosProcessed, placesFound, leadsAdded, leadsWithContact, searches, nextIndex: index, capped, usage };
 }
 
 interface LeadRow {
