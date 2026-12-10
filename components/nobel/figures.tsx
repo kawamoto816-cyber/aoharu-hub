@@ -39702,6 +39702,85 @@ function CtImage() {
   );
 }
 
+function CpMirror() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>左右と、物質と反物質を入れかえた「鏡の世界」でも、法則は変わらないと考えられていた</title>
+      <line x1="180" y1="25" x2="180" y2="125" stroke={GRAY} strokeWidth="2" />
+      <text x="180" y="20" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={GRAY}>
+        鏡
+      </text>
+      <circle cx="110" cy="75" r="18" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        物質
+      </text>
+      <line x1="130" y1="75" x2="150" y2="75" stroke={BLUE} strokeWidth="2" />
+      <polygon points="150,69 160,75 150,81" fill={BLUE} />
+      <circle cx="250" cy="75" r="18" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="250" y="79" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        反物質
+      </text>
+      <line x1="230" y1="75" x2="210" y2="75" stroke={RED} strokeWidth="2" />
+      <polygon points="210,69 200,75 210,81" fill={RED} />
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        鏡の世界でも 法則は同じ？
+      </text>
+    </svg>
+  );
+}
+
+function CpKaon() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1964年、中性K中間子がこわれるようすから、物質と反物質の対称性のやぶれを見つけた</title>
+      <circle cx="80" cy="75" r="20" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="80" y="79" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        K
+      </text>
+      <text x="80" y="115" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        中性K中間子
+      </text>
+      <line x1="100" y1="75" x2="170" y2="45" stroke={INK} strokeWidth="1.5" />
+      <circle cx="170" cy="45" r="7" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <line x1="100" y1="75" x2="180" y2="105" stroke={INK} strokeWidth="1.5" />
+      <circle cx="180" cy="105" r="7" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="140" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        こわれる
+      </text>
+      <text x="280" y="65" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        対称性が
+      </text>
+      <text x="280" y="85" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        やぶれていた
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1964年 クローニンとフィッチ
+      </text>
+    </svg>
+  );
+}
+
+function CpTime() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>時間を逆にしても同じ、という対称性も成り立たない</title>
+      <line x1="60" y1="60" x2="170" y2="60" stroke={BLUE} strokeWidth="2" />
+      <polygon points="170,54 180,60 170,66" fill={BLUE} />
+      <text x="115" y="48" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        前に進める
+      </text>
+      <line x1="300" y1="100" x2="190" y2="100" stroke={RED} strokeWidth="2" />
+      <polygon points="190,94 180,100 190,106" fill={RED} />
+      <text x="245" y="118" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        時間を逆にする
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        まったく同じにはならない
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -40627,6 +40706,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ct-xray": CtXray,
   "ct-angles": CtAngles,
   "ct-image": CtImage,
+  "cp-mirror": CpMirror,
+  "cp-kaon": CpKaon,
+  "cp-time": CpTime,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,

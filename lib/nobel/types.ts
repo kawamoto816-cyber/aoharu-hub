@@ -806,7 +806,10 @@ export type NobelFigKey =
   | "wittig-vitamin"
   | "ct-xray"
   | "ct-angles"
-  | "ct-image";
+  | "ct-image"
+  | "cp-mirror"
+  | "cp-kaon"
+  | "cp-time";
 
 export interface NobelLaureate {
   id: string;
