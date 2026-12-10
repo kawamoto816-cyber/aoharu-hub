@@ -33,18 +33,21 @@ export interface VolumeWindow {
 export interface SalesVolume {
   today: VolumeWindow;
   week: VolumeWindow;
+  /** 日本時間のきのう（0時〜24時。2026-12-11 S99） */
+  yesterday: VolumeWindow;
 }
 
-async function windowStats(since: Date, days: number): Promise<VolumeWindow> {
+async function windowStats(since: Date, days: number, until?: Date): Promise<VolumeWindow> {
   const supabase = getSupabaseAdmin();
   const iso = since.toISOString();
+  const end = (until ?? new Date(Date.now() + 365 * DAY)).toISOString(); // until がなければ、いまより先までぜんぶ
   const n = async (q: PromiseLike<{ count: number | null }>) => (await q).count ?? 0;
   const [newEmail, newFormOnly, sentEmail, sentForm] = await Promise.all([
-    n(supabase.from("sales_leads").select("id", { count: "exact", head: true }).gte("discovered_at", iso).neq("status", "excluded").not("contact_email", "is", null)),
-    n(supabase.from("sales_leads").select("id", { count: "exact", head: true }).gte("discovered_at", iso).neq("status", "excluded").is("contact_email", null).not("contact_form_url", "is", null)),
-    n(supabase.from("sales_outreach").select("id", { count: "exact", head: true }).eq("status", "sent").eq("method", "email").gte("sent_at", iso)),
+    n(supabase.from("sales_leads").select("id", { count: "exact", head: true }).gte("discovered_at", iso).lt("discovered_at", end).neq("status", "excluded").not("contact_email", "is", null)),
+    n(supabase.from("sales_leads").select("id", { count: "exact", head: true }).gte("discovered_at", iso).lt("discovered_at", end).neq("status", "excluded").is("contact_email", null).not("contact_form_url", "is", null)),
+    n(supabase.from("sales_outreach").select("id", { count: "exact", head: true }).eq("status", "sent").eq("method", "email").gte("sent_at", iso).lt("sent_at", end)),
     // フォームは、自動送信が送れたときに status が manual_sent になる（lib/sales/forms.ts）
-    n(supabase.from("sales_outreach").select("id", { count: "exact", head: true }).in("status", ["sent", "manual_sent"]).eq("method", "form").gte("sent_at", iso)),
+    n(supabase.from("sales_outreach").select("id", { count: "exact", head: true }).in("status", ["sent", "manual_sent"]).eq("method", "form").gte("sent_at", iso).lt("sent_at", end)),
   ]);
   let revived = 0;
   for (let i = 0; i < days; i++) {
@@ -56,8 +59,8 @@ async function windowStats(since: Date, days: number): Promise<VolumeWindow> {
 export async function salesVolume(now = new Date()): Promise<SalesVolume> {
   const today = jstStartOfToday(now);
   const weekStart = new Date(today.getTime() - 6 * DAY);
-  const [t, w] = await Promise.all([windowStats(today, 1), windowStats(weekStart, 7)]);
-  return { today: t, week: w };
+  const [t, w, y] = await Promise.all([windowStats(today, 1), windowStats(weekStart, 7), windowStats(new Date(today.getTime() - DAY), 1, today)]);
+  return { today: t, week: w, yesterday: y };
 }
 
 // ------------------------------------------------------------------

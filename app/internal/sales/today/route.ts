@@ -34,6 +34,7 @@ export async function GET(req: Request) {
     `【きょう押せるもの】メール ${q(st?.eligible.length)}件（はじめて ${q(st?.firstCount)}件）／フォーム はじめて ${q(fs?.eligible.length)}件・以前 ${q(fs?.again.length)}件`,
     `【自動送信】${auto ? (auto.on ? `オン（1日の上限 ${auto.cap}件）` : "オフ") : "？"}／きょう送ったメール ${q(quota?.todayUtc)}通（日本時間9時から）`,
     `【きょう（0時から）】見つけた先 メールあり ${q(volume?.today.newEmail)}件・フォームだけ ${q(volume?.today.newFormOnly)}件・見直しで戻った ${q(volume?.today.revived)}件`,
+    `【きのう見つけた先】${volume ? `メールあり ${volume.yesterday.newEmail}件・フォームだけ ${volume.yesterday.newFormOnly}件・見直しで戻った ${volume.yesterday.revived}件／送ったメール ${volume.yesterday.sentEmail}通・フォーム ${volume.yesterday.sentForm}件` : "？"}`,
     `【きのうのフォーム】${formsY ? `${formsY.date}：送れた ${formsY.sent}件・見送り ${formsY.skipped}件・失敗 ${formsY.failed}件（12月11日から記録）` : "？"}`,
     `【きのうのメールで送らなかった分】${skipsY ? `${skipsY.date}：同じドメインへ送り済みであとまわし ${skipsY.sameDomain}件・受け口なし ${skipsY.deadDomain}件（12月11日から記録）` : "？"}`,
     `【返信】ここ7日 ${q(replied?.length)}件`,
