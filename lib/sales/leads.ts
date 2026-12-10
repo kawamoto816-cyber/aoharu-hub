@@ -221,7 +221,7 @@ function unmaskEmails(html: string): string {
     .map((m) => decodeCfEmail(m[1]))
     .filter((e): e is string => Boolean(e));
   let h = html
-    .replace(/&#0*64;|&#x0*40;|&commat;/gi, "@")
+    .replace(/&#0*64;|&#x0*40;|&commat;|\\u0040|\\x40/gi, "@") // \u0040 は JSON-LD・スクリプトの中の書き方（2026-12-11 S103）
     .replace(/&#0*46;|&#x0*2e;|&period;/gi, ".")
     .normalize("NFKC") // 全角の英数字・＠・．を半角に
     .replace(/\s*[\[(（〔【<]\s*(?:at|atmark|アット|アットマーク|あっと|あっとまーく)\s*[\])）〕】>]\s*/gi, "@")
