@@ -7,7 +7,7 @@ import type { KyotoImage, KyotoKata } from "./types";
 // 広告ではない（店からの依頼・対価はない）。味や品質の優劣は書かない。
 
 export type ShiniseFigKey =
-  "unryu-roll" | "unryu-dent" | "unryu-dragon" | "matsukaze-cut";
+  "unryu-roll" | "unryu-dent" | "unryu-dragon" | "matsukaze-cut" | "yatsuhashi-koto";
 
 export interface KyotoShinise {
   id: string;

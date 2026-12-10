@@ -33001,7 +33001,7 @@ function BartonFlexible() {
         strokeWidth="2"
       />
       <polygon points="234,50 230,42 240,44" fill={RED} />
-      <text x="290" y="60" textAnchor="middle" fontSize="10" fill={RED} {...T}>
+      <text {...T} x="290" y="60" textAnchor="middle" fontSize="10" fill={RED}>
         少し回る・まがる
       </text>
       <text x="180" y="140" textAnchor="middle" fontSize="10" {...T}>
@@ -33447,7 +33447,7 @@ function HersheyDna() {
         stroke={RED}
         strokeWidth="3"
       />
-      <text x="230" y="112" fontSize="11" fontWeight="900" fill={RED} {...T}>
+      <text {...T} x="230" y="112" fontSize="11" fontWeight="900" fill={RED}>
         DNA が中へ
       </text>
       <text x="290" y="138" textAnchor="middle" fontSize="10" {...T}>
@@ -33463,14 +33463,13 @@ function HersheyDna() {
       >
         遺伝の情報をになうのは
       </text>
-      <text
+      <text {...T}
         x="250"
         y="68"
         textAnchor="middle"
         fontSize="12"
         fontWeight="900"
         fill={BLUE}
-        {...T}
       >
         DNA（1952年）
       </text>
@@ -33549,13 +33548,12 @@ function AlfvenAurora() {
       >
         オーロラ
       </text>
-      <text
+      <text {...T}
         x="290"
         y="152"
         textAnchor="middle"
         fontSize="10"
         fill={BLUE}
-        {...T}
       >
         地球の磁場
       </text>
@@ -33677,14 +33675,13 @@ function AlfvenMhd() {
           </text>
         </g>
       ))}
-      <text
+      <text {...T}
         x="180"
         y="95"
         textAnchor="middle"
         fontSize="10"
         fill={RED}
         fontWeight="900"
-        {...T}
       >
         電磁流体力学
       </text>
@@ -33873,14 +33870,13 @@ function LeloirCarb() {
       >
         糖
       </text>
-      <text
+      <text {...T}
         x="190"
         y="88"
         textAnchor="middle"
         fontSize="22"
         fontWeight="900"
         fill={RED}
-        {...T}
       >
         ？
       </text>
@@ -33977,14 +33973,13 @@ function LeloirSugarnuc() {
         stroke={INK}
         strokeWidth="2"
       />
-      <text
+      <text {...T}
         x="285"
         y="125"
         textAnchor="middle"
         fontSize="11"
         fontWeight="900"
         fill={RED}
-        {...T}
       >
         糖ヌクレオチド（1949年）
       </text>
@@ -34021,14 +34016,13 @@ function LeloirBuild() {
         strokeWidth="2"
       />
       <polygon points="175,70 166,64 168,74" fill={RED} />
-      <text
+      <text {...T}
         x="140"
         y="40"
         textAnchor="middle"
         fontSize="10"
         fill={RED}
         fontWeight="900"
-        {...T}
       >
         糖をわたす
       </text>
@@ -34112,14 +34106,13 @@ function KatzNerve() {
       >
         筋肉
       </text>
-      <text
+      <text {...T}
         x="222"
         y="130"
         textAnchor="middle"
         fontSize="10"
         fontWeight="900"
         fill={RED}
-        {...T}
       >
         シナプス
       </text>
@@ -34260,25 +34253,23 @@ function AxelrodNor() {
       </text>
       <line x1="200" y1="80" x2="240" y2="80" stroke={INK} strokeWidth="2" />
       <polygon points="240,74 250,80 240,86" fill={INK} />
-      <text
+      <text {...T}
         x="300"
         y="76"
         textAnchor="middle"
         fontSize="11"
         fontWeight="900"
         fill={RED}
-        {...T}
       >
         はたらきを
       </text>
-      <text
+      <text {...T}
         x="300"
         y="94"
         textAnchor="middle"
         fontSize="11"
         fontWeight="900"
         fill={RED}
-        {...T}
       >
         高める
       </text>
@@ -34549,14 +34540,13 @@ function GaborRecord() {
         strokeWidth="2"
         strokeDasharray="6 3"
       />
-      <text
+      <text {...T}
         x="170"
         y="112"
         textAnchor="middle"
         fontSize="10"
         fill={BLUE}
         fontWeight="900"
-        {...T}
       >
         参照光（物にあたらない光）
       </text>
@@ -34588,14 +34578,13 @@ function GaborReplay() {
         strokeWidth="2"
         strokeDasharray="6 3"
       />
-      <text
+      <text {...T}
         x="65"
         y="70"
         textAnchor="middle"
         fontSize="10"
         fill={BLUE}
         fontWeight="900"
-        {...T}
       >
         参照光だけ
       </text>
@@ -34685,14 +34674,13 @@ function HerzbergRadical() {
       />
       <circle cx="200" cy="50" r="3" fill={RED} />
       <circle cx="210" cy="110" r="3" fill={RED} />
-      <text
+      <text {...T}
         x="205"
         y="140"
         textAnchor="middle"
         fontSize="10"
         fontWeight="900"
         fill={RED}
-        {...T}
       >
         フリーラジカル
       </text>
@@ -35013,14 +35001,13 @@ function CooperZero() {
       />
       <line x1="110" y1="100" x2="110" y2="128" stroke={RED} strokeWidth="3" />
       <line x1="44" y1="128" x2="110" y2="128" stroke={RED} strokeWidth="4" />
-      <text
+      <text {...T}
         x="76"
         y="118"
         textAnchor="middle"
         fontSize="11"
         fontWeight="900"
         fill={RED}
-        {...T}
       >
         ゼロ
       </text>
