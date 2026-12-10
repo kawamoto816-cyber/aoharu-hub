@@ -155,6 +155,8 @@ export interface FormReasonBreakdown {
   failed: FormReasonRow[];
   /** 答えられなかった必須項目の名前（多い順、上位15） */
   missingFields: { name: string; count: number }[];
+  /** 「完了表示を確認できない」失敗の、フォームの作りごとの数（2026-12-11 S37。印のない古い記録は「記録なし」） */
+  unconfirmedByKind: { kind: string; count: number }[];
   /** ここ7日に並べた分（行を作った日で数える）のうち、見送り・失敗の件数 */
   recent7: { skipped: number; failed: number };
 }
@@ -164,6 +166,7 @@ export async function formReasonBreakdown(): Promise<FormReasonBreakdown> {
   const fields = new Map<string, number>();
   const since = new Date(Date.now() - 7 * 86400_000).toISOString();
   const recent7 = { skipped: 0, failed: 0 };
+  const kinds = new Map<string, number>();
   const tally = async (status: "skipped" | "failed"): Promise<FormReasonRow[]> => {
     const counts = new Map<string, number>();
     for (let from = 0; from < 10000; from += 1000) {
@@ -178,6 +181,10 @@ export async function formReasonBreakdown(): Promise<FormReasonBreakdown> {
       for (const r of (data ?? []) as { error: string | null; created_at: string | null }[]) {
         if (r.created_at && r.created_at >= since) recent7[status] += 1;
         for (const f of missingFieldNames(r.error)) fields.set(f, (fields.get(f) ?? 0) + 1);
+        if (status === "failed" && /完了表示を確認できない/.test(r.error ?? "")) {
+          const k = (r.error ?? "").match(/完了表示を確認できない \[(\w+)\]/)?.[1] ?? "記録なし";
+          kinds.set(k, (kinds.get(k) ?? 0) + 1);
+        }
         const hit = FORM_REASONS.find((x) => x.re.test(r.error ?? ""));
         const label = hit?.label ?? "そのほか";
         counts.set(label, (counts.get(label) ?? 0) + 1);
@@ -193,5 +200,6 @@ export async function formReasonBreakdown(): Promise<FormReasonBreakdown> {
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count)
     .slice(0, 15);
-  return { skipped, failed, missingFields, recent7 };
+  const unconfirmedByKind = [...kinds.entries()].map(([kind, count]) => ({ kind, count })).sort((a, b) => b.count - a.count);
+  return { skipped, failed, missingFields, recent7, unconfirmedByKind };
 }

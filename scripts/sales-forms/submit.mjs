@@ -68,6 +68,16 @@ function sentMarker() {
     document.querySelector('.wpcf7 form[data-status="sent"], form.wpcf7-form.sent, .wpcf7-mail-sent-ok, .wpforms-confirmation-container, .mw_wp_form_complete, .snow-monkey-form[data-screen="complete"]'),
   );
 }
+/** フォームの作り (WordPress のプラグインなど) を見分ける。完了を確かめられなかった数を作りごとに数えるため (2026-12-11 S37) */
+function formKindOnPage() {
+  if (document.querySelector(".wpcf7")) return "cf7";
+  if (document.querySelector(".wpforms-form, .wpforms-container")) return "wpforms";
+  if (document.querySelector(".mw_wp_form")) return "mwwpform";
+  if (document.querySelector(".snow-monkey-form")) return "snowmonkey";
+  if (document.querySelector('form[action*="formmailer"], form[action*="formmail"], form[action*=".cgi"]')) return "cgi";
+  if (document.querySelector('iframe[src*="docs.google.com/forms"], form[action*="docs.google.com/forms"]')) return "googleforms";
+  return "other";
+}
 /** 本文に「お問い合わせ」などがあるリンクのうち、同じサイトの中の最初のもの (フォームが見当たらないとき、1回だけたどる) */
 function contactLinkOnPage() {
   const here = location.origin;
@@ -588,6 +598,7 @@ async function processItem(context, item, idx) {
     const beforeOk = count(SUCCESS, before);
     const startUrl = page.url();
     const beforeErr = count(INPUT_ERROR, before);
+    const kind = await target.fr.evaluate(formKindOnPage).catch(() => "other");
     let clicked = await target.fr.evaluate(clickSubmit, false);
     if (clicked === "no-button") return { status: "skipped", note: "送信ボタンが見つからない" };
     await settle(page);
@@ -648,7 +659,7 @@ async function processItem(context, item, idx) {
     }
     await shot("unknown");
     const tail = (await pageText(page)).replace(/\s+/g, " ").slice(0, 80);
-    return { status: "failed", note: `送信ボタンは押したが完了表示を確認できない (二重送信を避けるため再送しない)。画面: ${tail}` };
+    return { status: "failed", note: `送信ボタンは押したが完了表示を確認できない [${kind}] (二重送信を避けるため再送しない)。画面: ${tail}` };
   } finally {
     await page.close().catch(() => undefined);
   }

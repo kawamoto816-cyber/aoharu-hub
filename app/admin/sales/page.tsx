@@ -52,6 +52,17 @@ const OUTREACH_STATUS_LABEL: Record<string, string> = {
   failed: "失敗",
 };
 
+const KIND_LABEL: Record<string, string> = {
+  cf7: "Contact Form 7",
+  wpforms: "WPForms",
+  mwwpform: "MW WP Form",
+  snowmonkey: "Snow Monkey Forms",
+  cgi: "CGI のフォーム",
+  googleforms: "Google フォーム",
+  other: "そのほか",
+  記録なし: "記録なし（12月10日まで）",
+};
+
 export default async function AdminSalesPage() {
   const admin = await isAdminUser();
   if (!admin.ok) {
@@ -373,6 +384,13 @@ export default async function AdminSalesPage() {
             ここ7日に並べた分のうち：見送り <span className="font-bold tabular-nums">{formReasons.recent7.skipped}</span>件・失敗{" "}
             <span className="font-bold tabular-nums">{formReasons.recent7.failed}</span>件
           </p>
+          {formReasons.unconfirmedByKind.length > 0 && (
+            <p className="mt-2 text-xs leading-relaxed text-slate-600">
+              「完了表示を確認できない」のフォームの作り：
+              {formReasons.unconfirmedByKind.map((k) => `${KIND_LABEL[k.kind] ?? k.kind} ${k.count}件`).join("・")}
+              （12月11日から記録。多い作りから、完了の見分け方を足します）
+            </p>
+          )}
           {formReasons.missingFields.length > 0 && (
             <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-5">
               <h3 className="text-sm font-bold text-slate-900">答えられなかった必須項目（多い順）</h3>
