@@ -215,6 +215,8 @@ function fillForm(args) {
   /** 文字の欄の種類を判定する (該当なしは null) */
   const classify = (s, t) => {
     if (/お子|生徒|児童|学年|保護者|性別|gender|郵便|〒|zip|住所|address|生年月日|誕生|birth|年齢/.test(s)) return null;
+    // 2026-12-11 S65：「学校名」「教室名」「塾名」「校舎」「志望校」などは、先方（塾・教室）や保護者・生徒むけの欄。こちらの会社名は入れない
+    if (/学校名|在籍校|志望校|教室名|塾名|校舎|希望.{0,3}教室|ご希望の(校|教室)|school.?name|classroom/i.test(s)) return null;
     if (t === "email" || /mail|メール/.test(s)) return "email";
     if (/fax/.test(s)) return "fax";
     if (t === "tel" || /tel|phone|電話|携帯/.test(s)) return "tel";
@@ -222,7 +224,7 @@ function fillForm(args) {
     if (KANA.test(s)) return SEI.test(s) ? "seiKana" : MEI.test(s) ? "meiKana" : "kana";
     if (/部署|部門|department|division|dept/.test(s)) return "dept";
     if (/役職|肩書|position|job.?title/.test(s)) return "position";
-    if (/会社|法人|団体|組織|所属|company|organization|corp|貴社|御社|屋号|店名|学校名|教室名/.test(s)) return "company";
+    if (/会社|法人|団体|組織|所属|company|organization|corp|貴社|御社|屋号|店名/.test(s)) return "company";
     if (isSubject(s)) return "subject";
     if (/氏名|名前|お名|ご芳名|担当者|full.?name/.test(s)) return SEI.test(s) && !/氏名/.test(s) ? "sei" : MEI.test(s) && !/氏名|名前/.test(s) ? "mei" : "name";
     if (SEI.test(s)) return "sei";
@@ -278,7 +280,7 @@ function fillForm(args) {
   const reqOf = (e, L) => e.required || e.getAttribute("aria-required") === "true" || /必須|※|\*|required/i.test(L);
   const isSubject = (l) => /件名|subject|題名|タイトル|title|用件/.test(l) && !/種別|種類|区分/.test(l);
   const hasSubject = els.some((e) => e.tagName === "INPUT" && isSubject(lab(e).toLowerCase()));
-  const hasCo = els.some((x) => /会社|法人|団体|組織|所属|company|organization|貴社|御社|屋号|学校名|教室名/i.test(lab(x)));
+  const hasCo = els.some((x) => /会社|法人|団体|組織|所属|company|organization|貴社|御社|屋号/i.test(lab(x)));
   const filled = {};
   const miss = [];
   const tels = [];
