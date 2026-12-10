@@ -249,6 +249,31 @@ const EMAIL_RECRUIT_LOCAL = /recruit|saiyo|saiyou|jinji|career|job|kyujin|kyuuji
 export const __pickEmailForTest = pickEmail;
 export const __inspectWebsiteForTest = (url: string, deep = false) => inspectWebsite(url, { deep });
 
+/** fetchHtml と同じだが、転送のあとの最後の URL も返す（2026-12-11 S67） */
+async function fetchHtmlFinal(url: string, ms: number): Promise<{ html: string | null; finalUrl: string }> {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), ms);
+    const res = await fetch(url, { signal: controller.signal, redirect: "follow" });
+    clearTimeout(timeout);
+    if (!res.ok) return { html: null, finalUrl: url };
+    return { html: (await res.text()).slice(0, 200_000), finalUrl: res.url || url };
+  } catch {
+    return { html: null, finalUrl: url };
+  }
+}
+
+/** 転送で、ちがうサイト（ドメイン）に引っ越したか。www. のあるなし・http と https のちがいは引っ越しとみなさない */
+export function movedToOtherSite(from: string, to: string): boolean {
+  try {
+    const a = new URL(from).hostname.replace(/^www\./, "").toLowerCase();
+    const b = new URL(to).hostname.replace(/^www\./, "").toLowerCase();
+    return a !== b && !isSnsOrHubUrl(to);
+  } catch {
+    return false;
+  }
+}
+
 async function fetchHtml(url: string, ms: number): Promise<string | null> {
   try {
     const controller = new AbortController();
@@ -320,7 +345,7 @@ export function pickRealSiteLink(html: string): string | null {
 async function inspectWebsite(
   url: string,
   opts: { deep?: boolean } = {},
-): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean; unreachable?: boolean }> {
+): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean; unreachable?: boolean; movedTo?: string }> {
   const subMax = opts.deep ? SUBPAGE_MAX_DEEP : SUBPAGE_MAX;
   try {
     // SNS・リンク集なら、そこに書かれた本当のサイトを1つたどる。見つからなければ、そのページのまま見る（2026-12-11 S57）
@@ -329,8 +354,15 @@ async function inspectWebsite(
       const real = hub ? pickRealSiteLink(hub) : null;
       if (real) url = real;
     }
-    const html = await fetchHtml(url, 6000);
-    if (!html) return { email: null, formUrl: null, optedOut: false, unreachable: true }; // トップページが開けなかった（2026-12-11 S47）
+    const top = await fetchHtmlFinal(url, 6000);
+    const html = top.html;
+    if (!html) return { email: null, formUrl: null, optedOut: false, unreachable: true };
+    // 別のドメインへ転送された（サイトが引っ越した）ときは、新しいサイトを見て、呼び出し元に知らせる（2026-12-11 S67）
+    let movedTo: string | undefined;
+    if (movedToOtherSite(url, top.finalUrl)) {
+      movedTo = top.finalUrl;
+      url = top.finalUrl;
+    } // トップページが開けなかった（2026-12-11 S47）
     let email = pickEmail(html);
     let formUrl: string | null = null;
     const tried = new Set<string>([url]);
@@ -455,7 +487,7 @@ async function inspectWebsite(
         // 教室一覧が読めなくても、ここまでの結果を返す
       }
     }
-    return { email, formUrl, optedOut };
+    return { email, formUrl, optedOut, ...(movedTo ? { movedTo } : {}) };
   } catch {
     return { email: null, formUrl: null, optedOut: false };
   }
@@ -466,7 +498,7 @@ async function inspectWebsite(
  * 連絡先が見つかったら「新規（未着手）」にもどす。営業お断りの表示があれば、その理由で除外のままにする。
  * 見たものは updated_at を今にするので、古い順に少しずつ一巡する。送信はしない（提案・承認の流れは今までどおり）。
  */
-export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number; sameForm: number; unreachable: number }> {
+export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number; sameForm: number; unreachable: number; moved: number }> {
   const limit = opts.limit ?? 30;
   const budgetMs = opts.budgetMs ?? 90_000;
   const started = Date.now();
@@ -486,6 +518,7 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
   let optedOutCount = 0;
   let sameForm = 0;
   let unreachable = 0;
+  let moved = 0;
   for (const row of (data ?? []) as { id: number; name: string; website: string }[]) {
     if (Date.now() - started > budgetMs) break;
     const inspected = await inspectWebsite(row.website, { deep: true });
@@ -494,6 +527,11 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
     const formUrl = isUsableFormUrl(inspected.formUrl) ? inspected.formUrl : null;
     const now = new Date().toISOString();
     checked += 1;
+    if (inspected.movedTo) {
+      // サイトが別のドメインに引っ越していた。website を新しい URL に入れなおす（2026-12-11 S67）
+      moved += 1;
+      await supabase.from("sales_leads").update({ website: inspected.movedTo }).eq("id", row.id);
+    }
     if (inspected.optedOut) {
       optedOutCount += 1;
       await supabase.from("sales_leads").update({ opted_out_notice: true, exclude_reason: "opt_out_notice", updated_at: now }).eq("id", row.id);
@@ -521,7 +559,7 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
     }
   }
   await addRevived(revived).catch(() => undefined);
-  return { checked, revived, optedOut: optedOutCount, sameForm, unreachable };
+  return { checked, revived, optedOut: optedOutCount, sameForm, unreachable, moved };
 }
 
 /** そのフォーム（formKey が同じもの）を、ほかの見込み先がもう持っているか（除外の先はのぞく）。2026-12-11 S43 */
