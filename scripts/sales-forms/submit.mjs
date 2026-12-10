@@ -472,17 +472,27 @@ function clickSubmit(confirmStep) {
     if (ta && ta.offsetParent !== null && !ta.readOnly && !ta.disabled) return "form-still-visible";
   }
   const scope = (!confirmStep && window.__aoForm && document.contains(window.__aoForm) ? window.__aoForm : document);
-  const cands = [...scope.querySelectorAll("button,input[type=submit],input[type=image],input[type=button],a[role=button]")];
+  const cands = [...scope.querySelectorAll("button,input[type=submit],input[type=image],input[type=button],a[role=button],div[role=button],span[role=button]")];
   const label = (b) => (b.value || b.innerText || b.alt || b.getAttribute("aria-label") || "").trim();
   const visible = (b) => {
     const r = b.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
   };
-  const re = confirmStep ? /送信|この内容|submit|send|確定|完了/i : /送信|確認|submit|send|次へ|進む|問い?合わ?せ/i;
-  const b = cands.find((b) => visible(b) && re.test(label(b)) && !/戻|修正|back|リセット|クリア|reset/i.test(label(b)));
+  // 2026-12-11 S50：「上記の内容で」「申し込む」「同意して」などの言い方も送信ボタンとみなす
+  const re = confirmStep
+    ? /送信|この内容|上記の内容|submit|send|確定|完了|申し?込/i
+    : /送信|確認|submit|send|次へ|進む|問い?合わ?せ|上記の内容|同意して|申し?込/i;
+  const NG = /戻|修正|back|リセット|クリア|reset|検索|search|ログイン|login|閉じる|close/i;
+  const b = cands.find((b) => visible(b) && re.test(label(b)) && !NG.test(label(b)));
   if (b) {
     b.click();
     return "clicked:" + label(b).slice(0, 20);
+  }
+  // 文字のない送信ボタン（画像だけ・value なし）：その範囲に type=submit のボタンが1つだけなら、それを押す
+  const subs = [...scope.querySelectorAll("button[type=submit],input[type=submit],input[type=image]")].filter((b) => visible(b) && !NG.test(label(b)));
+  if (subs.length === 1) {
+    subs[0].click();
+    return "clicked:submit-only";
   }
   if (!confirmStep && window.__aoForm && window.__aoForm.requestSubmit) {
     window.__aoForm.requestSubmit();
