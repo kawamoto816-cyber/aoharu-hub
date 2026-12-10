@@ -8,7 +8,8 @@
 // 見送るもの (嘘の内容を入れない・迷惑をかけないためのルール):
 //   - 「営業お断り」「セールスお断り」等の記載があるページ
 //   - CAPTCHA (画像認証) があるフォーム
-//   - 住所・郵便番号・学年・お子さまの情報・性別など、こちらが正しく答えられない必須項目があるフォーム
+//   - 学年・お子さまの情報・性別など、こちらが正しく答えられない必須項目があるフォーム
+//     (住所・郵便番号は SALES_FORM_ADDRESS=1 のときだけ、公開している会社の所在地を入れる。2026-12-11)
 //     (生年月日・年齢が必須の場合は、じゅんさん本人の生年月日 1980年8月16日 と、そこから計算した年齢を入れる)
 //   - 体験・見学の予約、入会・入塾の申込、採用応募など、問い合わせ以外が目的のフォーム
 //   - ブログのコメント欄
@@ -47,6 +48,12 @@ const SENDER = {
   url: "https://app.bluespring.co.jp",
   // 生年月日・年齢が必須のフォーム用 (じゅんさん本人の生年月日。じゅんさん指定)
   birth: { y: 1980, m: 8, d: 16 },
+  // 郵便番号・住所が必須のフォーム用 (2026-12-11)。会社の所在地として「特定商取引法に基づく表記」(app/legal/tokushoho) に
+  // 公開しているものだけを使う。じゅんさんの OK が出るまでは使わない (SALES_FORM_ADDRESS=1 のときだけ入れる)
+  address:
+    process.env.SALES_FORM_ADDRESS === "1"
+      ? { zip: "700-0826", zipParts: ["700", "0826"], pref: "岡山県", city: "岡山市北区", street: "磨屋町7-2", full: "岡山県岡山市北区磨屋町7-2" }
+      : null,
 };
 
 const OPT_OUT =
@@ -233,6 +240,9 @@ function fillForm(args) {
   const filled = {};
   const miss = [];
   const tels = [];
+  const zips = [];
+  // 都道府県の欄が別にあるフォームでは、住所の欄に都道府県を重ねて入れない
+  const hasPrefField = els.some((x) => /都道府県|pref/i.test((x.name || "") + " " + (x.id || "") + " " + lab(x).slice(0, 20)) && !/mail|メール/i.test(x.name || ""));
   const textFields = [];
   const done = new Set();
   let bodyDone = false;
@@ -269,6 +279,15 @@ function fillForm(args) {
         e.dispatchEvent(new Event("change", { bubbles: true }));
         filled[key] = isAge(l) ? "age" : "birth-" + part;
       } else if (req) miss.push("生年月日/年齢の選択肢:" + L.slice(0, 20));
+      continue;
+    }
+    if (e.tagName === "SELECT" && P.address && /都道府県|pref/.test(ownLab(e) + " " + (e.name || ""))) {
+      const opt = [...e.options].find((x) => x.value && x.text.trim().replace(/県$/, "") === P.address.pref.replace(/県$/, ""));
+      if (opt) {
+        e.value = opt.value;
+        e.dispatchEvent(new Event("change", { bubbles: true }));
+        filled[key] = "select:都道府県";
+      } else if (req) miss.push("select:都道府県");
       continue;
     }
     if (e.tagName === "SELECT" && /学年|生徒|お子|児童|保護者|校舎|教室を選|性別|gender|都道府県|pref/.test(ownLab(e) + " " + (e.name || ""))) {
@@ -324,11 +343,28 @@ function fillForm(args) {
       continue;
     }
     if (/郵便|〒|zip|postal/.test(l)) {
-      if (req) miss.push("郵便番号");
+      if (P.address) zips.push(e);
+      else if (req) miss.push("郵便番号");
       continue;
     }
     if (/住所|address|都道府県|市区町村|番地|pref/.test(l) && !/mail|メール/.test(l)) {
-      if (req) miss.push("住所");
+      // 会社の所在地 (公開している表記) を、欄の種類 (都道府県・市区町村・番地・まとめて) に合わせて入れる。建物名の欄は空のまま
+      const own = (ownLab(e) + " " + (e.name || "") + " " + (e.id || "")).toLowerCase();
+      const v = !P.address
+        ? null
+        : /建物|building|マンション|ビル|apartment/.test(own)
+          ? null
+          : /都道府県|pref/.test(own)
+            ? P.address.pref
+            : /市区町村|市町村|city/.test(own)
+              ? P.address.city
+              : /番地|丁目|street|addr(ess)?_?2|line2/.test(own)
+                ? P.address.street
+                : hasPrefField
+                  ? P.address.city + P.address.street
+                  : P.address.full;
+      if (v) put("address", v);
+      else if (req && !/建物|building|マンション|ビル|apartment/.test(own)) miss.push("住所");
       continue;
     }
     if (isBirth(l)) {
@@ -402,6 +438,12 @@ function fillForm(args) {
     if (tels.length === 3) tels.forEach((x, i) => set(x.e, P.telParts[i]));
     else set(tels[0].e, P.tel);
     filled.tel = "tel";
+  }
+  // 郵便番号 (3けた・4けたに分かれた欄にも対応)
+  if (P.address && zips.length) {
+    if (zips.length === 2) zips.forEach((e, i) => set(e, P.address.zipParts[i]));
+    else zips.forEach((e) => set(e, e.maxLength === 7 ? P.address.zip.replace("-", "") : P.address.zip));
+    filled.zip = "zip";
   }
   // ブラウザ標準の入力チェックで引っかかる項目 (必須なのに空など) も拾う
   const invalid = [...f.elements]
