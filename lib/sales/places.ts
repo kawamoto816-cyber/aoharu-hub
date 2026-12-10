@@ -10,6 +10,8 @@ export interface PlaceSummary {
   id: string;
   name: string;
   address: string | null;
+  /** withWebsite のときだけ入る（公式サイトの URL。のっていなければ null） */
+  website?: string | null;
 }
 
 export interface PlaceDetail {
@@ -40,7 +42,7 @@ export async function textSearch(query: string, pageSize = 20): Promise<PlaceSum
   });
   if (!res.ok) throw new Error(`Places textSearch ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = (await res.json()) as {
-    places?: { id: string; displayName?: { text?: string }; formattedAddress?: string }[];
+    places?: { id: string; displayName?: { text?: string }; formattedAddress?: string; websiteUri?: string }[];
   };
   return (json.places ?? [])
     .filter((p) => p.id && p.displayName?.text)
@@ -48,24 +50,40 @@ export async function textSearch(query: string, pageSize = 20): Promise<PlaceSum
 }
 
 /** テキスト検索を1ページぶん（20件まで）。next があれば、それを渡すと続きのページ（全部で60件まで）。1ページごとに1回と数えられる */
-export async function textSearchPage(query: string, pageToken?: string): Promise<{ places: PlaceSummary[]; next: string | null }> {
+/**
+ * Text Search を1ページ（最大20件）。
+ * withWebsite のときは、公式サイトの URL（places.websiteUri）もいっしょに取る（2026-12-10）。
+ * そのときは「Text Search Enterprise」の課金区分になり、無料は月1,000回（1回の呼び出しで最大20件。課金の単位は「成功した呼び出し」：
+ * https://developers.google.com/maps/billing-and-pricing/sku-details/places ・ https://developers.google.com/maps/billing-and-pricing/pricing 、2026-12-10 確認）。
+ * これまでは1件ずつ Place Details（無料は月1,000回）でサイトを取っていたので、同じ無料の回数で約20倍の見込み先にサイトがつく。
+ */
+export async function textSearchPage(
+  query: string,
+  pageToken?: string,
+  opts: { withWebsite?: boolean } = {},
+): Promise<{ places: PlaceSummary[]; next: string | null }> {
   const res = await fetch(`${BASE}/places:searchText`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "X-Goog-Api-Key": apiKey(),
-      "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,nextPageToken",
+      "X-Goog-FieldMask": `places.id,places.displayName,places.formattedAddress${opts.withWebsite ? ",places.websiteUri" : ""},nextPageToken`,
     },
     body: JSON.stringify({ textQuery: query, languageCode: "ja", regionCode: "JP", pageSize: 20, ...(pageToken ? { pageToken } : {}) }),
   });
   if (!res.ok) throw new Error(`Places textSearch ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = (await res.json()) as {
-    places?: { id: string; displayName?: { text?: string }; formattedAddress?: string }[];
+    places?: { id: string; displayName?: { text?: string }; formattedAddress?: string; websiteUri?: string }[];
     nextPageToken?: string;
   };
   const places = (json.places ?? [])
     .filter((p) => p.id && p.displayName?.text)
-    .map((p) => ({ id: p.id, name: p.displayName!.text!, address: p.formattedAddress ?? null }));
+    .map((p) => ({
+      id: p.id,
+      name: p.displayName!.text!,
+      address: p.formattedAddress ?? null,
+      ...(opts.withWebsite ? { website: p.websiteUri ?? null } : {}),
+    }));
   return { places, next: json.nextPageToken ?? null };
 }
 

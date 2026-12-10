@@ -22,8 +22,9 @@ export async function GET(req: Request) {
   try {
     // 新しく拾うのに60秒、そのあと「連絡先なし」で除外になった先のサイトを見直すのに120秒（2026-12-08、12-10 に 35秒→120秒・15件→40件）。
     // 見直しは Places API を使わない（公式サイトを読むだけ）ので、費用はかからない。
-    const result = await harvestNext({ budgetMs: 60_000 });
-    const reinspect = await reinspectNoContact({ limit: 40, budgetMs: 120_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
+    // 2026-12-10：拾う時間を 60秒→100秒（サイトの URL を検索でまとめて取り、サイトは6件ずつ同時に見る）。見直しは 100秒。
+    const result = await harvestNext({ budgetMs: 100_000 });
+    const reinspect = await reinspectNoContact({ limit: 40, budgetMs: 100_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
     return NextResponse.json({ ok: true, ...result, reinspect }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 502 });

@@ -13,12 +13,24 @@ const num = (v: string | undefined, d: number) => {
 };
 export const PLACES_SEARCH_CAP = num(process.env.PLACES_SEARCH_MONTHLY_CAP, 4500);
 export const PLACES_DETAILS_CAP = num(process.env.PLACES_DETAILS_MONTHLY_CAP, 900);
+// サイトの URL もいっしょに取る検索（Text Search Enterprise。無料は月1,000回）の上限。余裕をみて 900回（2026-12-10）。
+export const PLACES_SEARCH_ENT_CAP = num(process.env.PLACES_SEARCH_ENTERPRISE_MONTHLY_CAP, 900);
+// 検索でサイトの URL もいっしょに取るか。"0" にすると、これまでどおり（検索 Pro ＋ 1件ずつ Place Details）にもどる。
+export const PLACES_SEARCH_WITH_WEBSITE = process.env.PLACES_SEARCH_WITH_WEBSITE !== "0";
+
+/** 月のはじめに使い切らないよう、その日までに使ってよい回数（上限 × 経過日数 ÷ 月の日数。UTC の日付） */
+export function pacedCap(cap: number, now = new Date()): number {
+  const days = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate();
+  return Math.min(cap, Math.ceil((cap * now.getUTCDate()) / days));
+}
 
 export interface PlacesUsage {
   /** YYYY-MM（UTC） */
   month: string;
   search: number;
   details: number;
+  /** サイトの URL もいっしょに取る検索（Text Search Enterprise）の回数 */
+  searchEnt: number;
 }
 
 const monthOf = (now = new Date()) => now.toISOString().slice(0, 7);
@@ -28,12 +40,12 @@ export async function getPlacesUsage(now = new Date()): Promise<PlacesUsage> {
   const month = monthOf(now);
   try {
     const v = JSON.parse((await getSetting(key(month))) ?? "null") as Partial<PlacesUsage> | null;
-    return { month, search: Number(v?.search) || 0, details: Number(v?.details) || 0 };
+    return { month, search: Number(v?.search) || 0, details: Number(v?.details) || 0, searchEnt: Number(v?.searchEnt) || 0 };
   } catch {
-    return { month, search: 0, details: 0 };
+    return { month, search: 0, details: 0, searchEnt: 0 };
   }
 }
 
 export async function savePlacesUsage(u: PlacesUsage): Promise<void> {
-  await setSetting(key(u.month), JSON.stringify({ search: u.search, details: u.details }));
+  await setSetting(key(u.month), JSON.stringify({ search: u.search, details: u.details, searchEnt: u.searchEnt }));
 }

@@ -2,7 +2,7 @@ import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { jstNow } from "@/lib/social/queue";
 import { upsertDriveDoc, SALES_FOLDER_ID } from "./outreach";
 import { placeDetails, textSearchPage } from "./places";
-import { PLACES_DETAILS_CAP, PLACES_SEARCH_CAP, getPlacesUsage, savePlacesUsage } from "./places-usage";
+import { PLACES_DETAILS_CAP, PLACES_SEARCH_CAP, PLACES_SEARCH_ENT_CAP, PLACES_SEARCH_WITH_WEBSITE, getPlacesUsage, pacedCap, savePlacesUsage } from "./places-usage";
 import { ACTIVE_PATTERNS, CAMPAIGN_ONLY_PATTERNS, buildProposal, type LeadForProposal, type PatternKey, type ProposalPattern } from "./patterns";
 import { isUsableEmail, isUsableFormUrl } from "./contact";
 
@@ -301,8 +301,8 @@ export interface HarvestResult {
   leadsAdded: number;
   nextIndex: number;
   /** その月の無料の回数の上限で止まったとき、どちらの上限か */
-  capped: "search" | "details" | null;
-  usage: { month: string; search: number; details: number };
+  capped: "search" | "details" | "searchEnt" | null;
+  usage: { month: string; search: number; details: number; searchEnt: number };
 }
 
 /**
@@ -324,7 +324,10 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
   let placesFound = 0;
   let leadsAdded = 0;
   const usage = await getPlacesUsage();
-  let capped: "search" | "details" | null = null;
+  let capped: HarvestResult["capped"] = null;
+  const withWebsite = PLACES_SEARCH_WITH_WEBSITE;
+  // サイトの URL もいっしょに取るときは、月の上限を日割りにして、その日までの分だけ使う（月のはじめに使い切らない）
+  const entCapToday = pacedCap(PLACES_SEARCH_ENT_CAP);
 
   for (let i = 0; i < combosPerRun; i++) {
     if (Date.now() - started > budgetMs) break;
@@ -336,14 +339,15 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
     let pageToken: string | undefined;
     for (let page = 0; page < 3; page++) {
     if (Date.now() - started > budgetMs) break;
-    if (usage.search >= PLACES_SEARCH_CAP) {
-      capped = "search";
+    if (withWebsite ? usage.searchEnt >= entCapToday : usage.search >= PLACES_SEARCH_CAP) {
+      capped = withWebsite ? "searchEnt" : "search";
       break;
     }
     let places;
     try {
-      const r = await textSearchPage(`${pref} ${query.keyword}`, pageToken);
-      usage.search += 1;
+      const r = await textSearchPage(`${pref} ${query.keyword}`, pageToken, { withWebsite });
+      if (withWebsite) usage.searchEnt += 1;
+      else usage.search += 1;
       places = r.places;
       pageToken = r.next ?? undefined;
     } catch {
@@ -351,33 +355,46 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
     }
     placesFound += places.length;
 
+    // まず、まだ登録していない場所と、そのサイトの URL をそろえる（URL は検索の結果、なければ Place Details で1件ずつ）
+    const fresh: { place: (typeof places)[number]; website: string | null }[] = [];
     for (const place of places) {
       if (Date.now() - started > budgetMs) break;
       const { data: existing } = await supabase.from("sales_leads").select("id").eq("place_id", place.id).limit(1);
       if (existing?.length) continue;
-
-      // くわしい情報（サイトのアドレス）は、その月の上限まで。こえたら、この先は来月に回す（行を足さないので、来月また拾える）
-      if (usage.details >= PLACES_DETAILS_CAP) {
-        capped = "details";
-        break;
-      }
       let website: string | null = null;
-      try {
-        usage.details += 1;
-        website = (await placeDetails(place.id)).website;
-      } catch {
-        website = null;
+      if (withWebsite) {
+        website = place.website ?? null;
+      } else {
+        // くわしい情報（サイトのアドレス）は、その月の上限まで。こえたら、この先は来月に回す（行を足さないので、来月また拾える）
+        if (usage.details >= PLACES_DETAILS_CAP) {
+          capped = "details";
+          break;
+        }
+        try {
+          usage.details += 1;
+          website = (await placeDetails(place.id)).website;
+        } catch {
+          website = null;
+        }
       }
+      fresh.push({ place, website });
+    }
 
-      let email: string | null = null;
-      let formUrl: string | null = null;
-      let optedOut = false;
-      if (website) {
-        const inspected = await inspectWebsite(website);
-        email = inspected.email;
-        formUrl = inspected.formUrl;
-        optedOut = inspected.optedOut;
-      }
+    // サイトを見る（連絡先と「営業お断り」）。時間がかかるので、6件ずつ同時に見る（2026-12-10 じゅんさん「量で圧倒する営業」）
+    const inspectedList: { email: string | null; formUrl: string | null; optedOut: boolean }[] = [];
+    for (let k = 0; k < fresh.length; k += 6) {
+      const chunk = fresh.slice(k, k + 6);
+      const res = await Promise.all(
+        chunk.map((f) => (f.website ? inspectWebsite(f.website) : Promise.resolve({ email: null, formUrl: null, optedOut: false }))),
+      );
+      inspectedList.push(...res);
+    }
+
+    for (let k = 0; k < fresh.length; k++) {
+      const { place, website } = fresh[k];
+      let email: string | null = inspectedList[k].email;
+      let formUrl: string | null = inspectedList[k].formUrl;
+      const optedOut = inspectedList[k].optedOut;
 
       // 記入例のアドレス (xxxx@example.com)、画像名 (logo@2x.png)、javascript:void(0) などは連絡先として扱わない
       if (!isUsableEmail(email)) email = null;
