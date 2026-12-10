@@ -1,7 +1,7 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
 import { jstNow } from "@/lib/social/queue";
-import { formKey, isUsableEmail, isUsableFormUrl } from "./contact";
+import { formKey, isUsableEmail, isUsableFormUrl, looksNonJuku } from "./contact";
 import { emailDomainAcceptsMail } from "./mx";
 import { getSalesControls, isResendConfigured, markLeadContacted, recordOutreach, sendEmail, type OutreachItem } from "./outreach";
 
@@ -101,6 +101,8 @@ export interface CampaignStatus {
   skips: CampaignTarget[];
   /** 「はじめて」がどの段で減っているか（2026-12-11。少ないときに管理画面に1行で出す） */
   firstFunnel: { freshLeads: number; alreadySent: number; excluded: number; eligible: number };
+  /** eligible のうち、名前から学習塾ではなさそうな先（2026-12-11 S30。外さず、数を出すだけ） */
+  nonJuku: number;
 }
 
 const chunk = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
@@ -190,7 +192,8 @@ export async function campaignStatus(): Promise<CampaignStatus> {
     else eligible.push({ email, company: leads.get(email) ?? "", ...(first ? { first: true } : {}) });
   }
   eligible.sort((a, b) => Number(!!a.first) - Number(!!b.first));
-  return { base, eligible, firstCount: eligible.filter((t) => t.first).length, sent: done.size, excluded, skips, firstFunnel };
+  const nonJuku = eligible.filter((t) => looksNonJuku(t.company)).length;
+  return { base, eligible, firstCount: eligible.filter((t) => t.first).length, sent: done.size, excluded, skips, firstFunnel, nonJuku };
 }
 
 const item = (to: string, company: string, first = false): OutreachItem => ({ method: "email", to, company, subject: CAMPAIGN.subject, body: campaignBody(first) });
@@ -421,6 +424,8 @@ export interface CampaignFormStatus {
   failed: number;
   /** フォーム送信の列ぜんたいの送信待ち（ふだんの営業の分もふくむ） */
   queueAll: number;
+  /** eligible・again のうち、名前から学習塾ではなさそうな先（2026-12-11 S30。外さず、数を出すだけ） */
+  nonJuku: { eligible: number; again: number };
   /** 「はじめて」がどの段で減っているか（2026-12-11。少ないときに管理画面に1行で出す） */
   funnel: {
     /** 学習塾として見つけた先（ぜんぶ） */
@@ -595,7 +600,8 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
     formOnly: urls.length,
     ...drop,
   };
-  return { eligible, again, againExcluded, waiting, sent, skipped, failed, queueAll, funnel };
+  const nonJuku = { eligible: eligible.filter((t) => looksNonJuku(t.company)).length, again: again.filter((t) => looksNonJuku(t.company)).length };
+  return { eligible, again, againExcluded, waiting, sent, skipped, failed, queueAll, funnel, nonJuku };
 }
 
 /** フォーム宛てのご案内を、送信待ちの列に並べる（1回に FORM_BATCH 件まで）。送るのは、平日12:30 の自動送信 */

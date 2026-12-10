@@ -2,6 +2,7 @@ import { FOLLOWUP, FOLLOWUP_AFTER_DAYS, FOLLOWUP_BODY, FOLLOWUP_DAILY, followupS
 import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
+import { looksNonJuku } from "@/lib/sales/contact";
 import { CAMPAIGN, CAMPAIGN_BODY, CAMPAIGN_FORM_BODY, FORM_BATCH, FORM_OPEN_AGAIN, OPEN_FIRST, AUTO_MAX, AUTO_START, AUTO_STEP, campaignFormStatus, campaignHealth, campaignStatus, getCampaignAuto } from "@/lib/sales/campaign";
 import { GAKUDO, GAKUDO_BODY, GAKUDO_DAILY, gakudoStatus, getGakudoAuto } from "@/lib/sales/campaign-gakudo";
 import { getSalesControls } from "@/lib/sales/outreach";
@@ -58,6 +59,12 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
           <b className="ml-1 text-red-700">→ 苦情か届かなかった分が多いので、押す前に確かめてください</b>
         ) : null}
         {controls.paused ? <b className="ml-1 text-red-700">→ 送信は止まっています</b> : null}
+        {(typeof st !== "string" && st.nonJuku > 0) || (typeof fs !== "string" && fs.nonJuku.eligible + fs.nonJuku.again > 0) ? (
+          <span className="ml-1">
+            ／名前から塾ではなさそうな先：メール {typeof st === "string" ? "？" : st.nonJuku}件・フォーム{" "}
+            {typeof fs === "string" ? "？" : fs.nonJuku.eligible + fs.nonJuku.again}件（ピアノ・そろばんだけ等。下の一覧で「塾以外？」の印。外してはいません）
+          </span>
+        ) : null}
       </p>
       {/* メールの「はじめて」が少ないとき、どの段で減っているか（2026-12-11。読むだけ） */}
       {typeof st !== "string" && st.firstFunnel.eligible < 30 && (
@@ -154,6 +161,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
                   <li key={t.email} className={`flex items-center justify-between gap-2 py-1 ${i < controls.maxPerRun ? "" : "opacity-60"}`}>
                     <span className="min-w-0">
                       {t.first && <span className="mr-1 rounded bg-amber-100 px-1 text-[10px] font-bold text-amber-900">はじめて</span>}
+                      {looksNonJuku(t.company) && <span className="mr-1 rounded bg-amber-100 px-1 text-[10px] font-bold text-amber-800">塾以外？</span>}
                       {t.company}　<span className="break-all font-mono">{t.email}</span>
                     </span>
                     <form action={skipCampaignAction}>
@@ -175,6 +183,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
                 {st.skips.map((t) => (
                   <li key={t.email} className="flex items-center justify-between gap-2 py-1">
                     <span className="min-w-0">
+                      {looksNonJuku(t.company) && <span className="mr-1 rounded bg-amber-100 px-1 text-[10px] font-bold text-amber-800">塾以外？</span>}
                       {t.company}　<span className="break-all font-mono">{t.email}</span>
                     </span>
                     <form action={skipCampaignAction}>
@@ -254,6 +263,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
               <ul className="mt-2 divide-y divide-slate-100 text-xs leading-relaxed text-slate-600">
                 {fs.eligible.slice(0, 300).map((t) => (
                   <li key={t.url} className="py-1">
+                    {looksNonJuku(t.company) && <span className="mr-1 rounded bg-amber-100 px-1 text-[10px] font-bold text-amber-800">塾以外？</span>}
                     {t.company}　<span className="break-all font-mono">{t.url}</span>
                   </li>
                 ))}
