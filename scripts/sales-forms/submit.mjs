@@ -187,6 +187,16 @@ function fillForm(args) {
     return s;
   };
   const short = (s) => s.replace(/\s+/g, " ").trim().slice(0, 14);
+  // ふりがな欄に「ひらがな」と「カタカナ」のどちらを入れるか（2026-12-11 S51）。
+  //   入力例（placeholder）の文字の種類をいちばんに見る。つぎに「カタカナ」「全角カナ」「フリガナ」の注意書き。
+  //   「ふりがな」「ひらがな」とだけあれば、ひらがな。どれもなければカタカナ（いままでどおり）。
+  const wantsHira = (e, text) => {
+    const ph = (e.placeholder || "").replace(/[\s　]/g, "");
+    if (/^[\u3041-\u309Fー]+$/.test(ph)) return true;
+    if (/^[\u30A1-\u30FFー]+$/.test(ph)) return false;
+    if (/カタカナ|全角カナ|全角カタカナ|フリガナ/.test(text)) return false;
+    return /ふりがな|ひらがな/.test(text);
+  };
   const KANA = /カナ|かな|フリガナ|ふりがな|kana|furigana|ruby|yomi/;
   const SEI = /姓|せい|セイ|sei_?kana|namesei|(^|[^a-z])sei([^a-z]|$)|last.?name|family|lname/;
   const MEI = /(^|[\s（(【])名([\s)）】]|$)|めい|メイ|mei_?kana|namemei|(^|[^a-z])mei([^a-z]|$)|first.?name|given|fname/;
@@ -349,7 +359,7 @@ function fillForm(args) {
     const core = [e.labels && e.labels[0] && txt(e.labels[0]), e.getAttribute("aria-label"), e.placeholder, e.name, e.id].filter(Boolean).join(" ").toLowerCase();
     const ownKind = classify(core, t) || classify(ownFull.toLowerCase(), t);
     if (ownKind) {
-      textFields.push({ e, kind: ownKind, own: ownFull, req, hira: /ふりがな|ひらがな/.test(ownFull + " " + L) });
+      textFields.push({ e, kind: ownKind, own: ownFull, req, hira: wantsHira(e, ownFull + " " + L) });
       continue;
     }
     if (/郵便|〒|zip|postal/.test(l)) {
@@ -397,7 +407,7 @@ function fillForm(args) {
     const own = ownLab(e).toLowerCase();
     const kind = classify(own, t) || classify(l, t);
     if (kind) {
-      textFields.push({ e, kind, own: ownLab(e), req, hira: /ふりがな|ひらがな/.test(own + " " + L) });
+      textFields.push({ e, kind, own: ownLab(e), req, hira: wantsHira(e, own + " " + L) });
       continue;
     }
     if (req && !e.value) miss.push((t || e.tagName) + ":" + L.slice(0, 40));
