@@ -2152,4 +2152,50 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "つめたくても、あたたかくても同じ長さ": "Same length, cold or warm",
       "時計のふりこ など": "Clock pendulums, etc.",
     },
+    "krogh-muscle": {
+      "運動すると、筋肉にたくさんの酸素がいる。どうやってとどくのか":
+        "Working muscles need lots of oxygen. How does it get there?",
+      筋肉: "Muscle",
+      運動すると酸素がたくさんいる: "Exercise needs lots of oxygen",
+    },
+    "krogh-capillary": {
+      "考えられていたこと：流れが速くなる。クローグの考え：毛細血管が開いたり閉じたりする":
+        "Old view: blood flows faster. Krogh: capillaries open and close",
+      それまでの考え: "Earlier view",
+      血液の流れが速くなる: "Blood flows faster",
+      クローグの考え: "Krogh’s idea",
+      毛細血管が開いたり閉じたり: "Capillaries open and close",
+    },
+    "krogh-open": {
+      "休んでいるときは開いている毛細血管が少なく、運動すると多くが開く":
+        "At rest few capillaries are open; during exercise many open",
+      休んでいるとき: "At rest",
+      運動しているとき: "During exercise",
+      開いているのは少し: "Only a few open",
+      閉じていたものも開く: "Closed ones open too",
+    },
+    "nernst-equilibrium": {
+      "化学反応は、どこまで進んで止まるのか":
+        "How far does a chemical reaction go before it stops?",
+      もとの物質: "Starting substances",
+      できる物質: "Products",
+      "どこでつりあう？ 計算で知りたい":
+        "Where is the balance? Find it by calculation",
+    },
+    "nernst-cold": {
+      "絶対零度に近い、とても低い温度でのふるまいに注目した":
+        "He focused on behaviour at very low temperatures, near absolute zero",
+      高い温度: "High temperature",
+      絶対零度の近く: "Near absolute zero",
+      出入りする熱: "Heat in and out",
+      "→ 取り出せる仕事を計算": "→ Calculate obtainable work",
+    },
+    "nernst-third": {
+      "熱定理で、たくさんの反応の平衡が計算でき、工業にも使われた":
+        "The heat theorem let many equilibria be calculated, and was used in industry",
+      熱定理: "Heat theorem",
+      "（熱力学の第三法則）": "(Third law of thermodynamics)",
+      反応の平衡を計算: "Calculate equilibria",
+      アンモニア合成など: "e.g. ammonia synthesis",
+    },
   };
