@@ -167,6 +167,16 @@ function fillForm(args) {
   const txt = (e) => ((e && e.innerText) || "").replace(/\s+/g, " ").trim();
   const lab = (e) => {
     let s = [e.labels && e.labels[0] && txt(e.labels[0]), e.getAttribute("aria-label"), e.placeholder, e.name, e.id].filter(Boolean).join(" ");
+    // 2026-12-11 S74：aria-labelledby の見出し（Google フォームなど、label を使わないフォーム）
+    const by = (e.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean);
+    for (const id of by) {
+      const el = document.getElementById(id);
+      if (el) s += " " + txt(el);
+    }
+    // Google フォーム：質問のまとまり（role=listitem）の見出し（role=heading）
+    const item = e.closest('[role="listitem"]');
+    const head = item && item.querySelector('[role="heading"]');
+    if (head) s += " " + txt(head);
     const tr = e.closest("tr");
     if (tr && tr.querySelector("th")) s += " " + txt(tr.querySelector("th"));
     const dd = e.closest("dd");
@@ -275,8 +285,10 @@ function fillForm(args) {
   const pad = (n) => String(n).padStart(2, "0");
   const els = [...f.elements].filter((e) => {
     const t = (e.type || "").toLowerCase();
-    return !["hidden", "submit", "button", "reset", "image", "file", "password"].includes(t) && (e.name || e.id);
+    // 2026-12-11 S74：name・id のない欄も、見出しにひもづいていれば（aria-labelledby・Google フォームの質問）入れる
+    return !["hidden", "submit", "button", "reset", "image", "file", "password"].includes(t) && (e.name || e.id || e.getAttribute("aria-labelledby") || e.closest('[role="listitem"]'));
   });
+  const keyOf = (e) => e.name || e.id || e.getAttribute("aria-labelledby") || "q" + els.indexOf(e);
   const reqOf = (e, L) => e.required || e.getAttribute("aria-required") === "true" || /必須|※|\*|required/i.test(L);
   const isSubject = (l) => /件名|subject|題名|タイトル|title|用件/.test(l) && !/種別|種類|区分/.test(l);
   const hasSubject = els.some((e) => e.tagName === "INPUT" && isSubject(lab(e).toLowerCase()));
@@ -295,7 +307,7 @@ function fillForm(args) {
     const L = lab(e);
     const l = L.toLowerCase();
     const req = reqOf(e, L);
-    const key = e.name || e.id;
+    const key = keyOf(e);
     const put = (k, v) => {
       set(e, v);
       filled[key] = k;
@@ -501,7 +513,7 @@ function fillForm(args) {
     const v = valueOf(x);
     if (v === null) continue;
     set(x.e, v);
-    filled[x.e.name || x.e.id] = `${x.kind}「${short(x.own)}」`;
+    filled[keyOf(x.e)] = `${x.kind}「${short(x.own)}」`;
   }
   // 電話番号の「ハイフンあり・なし」の指定を、placeholder・pattern・近くの注意書きから読む（2026-12-11 S62）。指定がなければハイフンなし（これまでどおり）
   const wantsTelHyphen = (e) => {
