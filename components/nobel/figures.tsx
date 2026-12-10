@@ -37501,6 +37501,123 @@ function PaladePath() {
   );
 }
 
+function AbohrSphere() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子核は、むかしはまるい球の形だと考えられていた</title>
+      <ellipse cx="120" cy="75" rx="42" ry="42" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <circle cx="120" cy="75" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="138" cy="75" r="5" fill={RED} opacity="0.85" />
+      <circle cx="101" cy="75" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="120" cy="93" r="5" fill={RED} opacity="0.85" />
+      <circle cx="120" cy="56" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="134" cy="89" r="5" fill={RED} opacity="0.85" />
+      <circle cx="105" cy="60" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="134" cy="60" r="5" fill={RED} opacity="0.85" />
+      <circle cx="105" cy="89" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="149" cy="79" r="5" fill={RED} opacity="0.85" />
+      <circle cx="90" cy="70" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="124" cy="104" r="5" fill={RED} opacity="0.85" />
+      <circle cx="115" cy="45" r="5" fill={BLUE} opacity="0.85" />
+      <text x="120" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        原子核（まるい球？）
+      </text>
+      <text x="270" y="62" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        むかしの考え
+      </text>
+      <text x="270" y="82" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        でも うまく
+      </text>
+      <text x="270" y="98" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        説明できないことも
+      </text>
+    </svg>
+  );
+}
+
+function AbohrDeform() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>外がわのつぶが動き、内がわのつぶとはたらき合って、原子核の形がゆがむことがある</title>
+      <ellipse cx="90" cy="75" rx="36" ry="36" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <circle cx="90" cy="75" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="106" cy="75" r="5" fill={RED} opacity="0.85" />
+      <circle cx="73" cy="75" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="90" cy="91" r="5" fill={RED} opacity="0.85" />
+      <circle cx="90" cy="58" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="102" cy="87" r="5" fill={RED} opacity="0.85" />
+      <circle cx="77" cy="62" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="102" cy="62" r="5" fill={RED} opacity="0.85" />
+      <circle cx="77" cy="87" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="115" cy="78" r="5" fill={RED} opacity="0.85" />
+      <circle cx="64" cy="71" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="93" cy="100" r="5" fill={RED} opacity="0.85" />
+      <circle cx="86" cy="49" r="5" fill={BLUE} opacity="0.85" />
+      <line x1="140" y1="75" x2="190" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="190,69 200,75 190,81" fill={INK} />
+      <ellipse cx="270" cy="75" rx="62" ry="32" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <circle cx="270" cy="75" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="297" cy="75" r="5" fill={RED} opacity="0.85" />
+      <circle cx="242" cy="75" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="270" cy="89" r="5" fill={RED} opacity="0.85" />
+      <circle cx="270" cy="60" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="291" cy="86" r="5" fill={RED} opacity="0.85" />
+      <circle cx="248" cy="63" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="291" cy="63" r="5" fill={RED} opacity="0.85" />
+      <circle cx="248" cy="86" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="313" cy="78" r="5" fill={RED} opacity="0.85" />
+      <circle cx="226" cy="71" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="276" cy="97" r="5" fill={RED} opacity="0.85" />
+      <circle cx="263" cy="52" r="5" fill={BLUE} opacity="0.85" />
+      <text x="90" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        まるい
+      </text>
+      <text x="270" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        形がゆがむ
+      </text>
+      <text x="180" y="24" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年 レインウォーターの考え（ボーアも べつに同じ考え）
+      </text>
+    </svg>
+  );
+}
+
+function AbohrTeam() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1952〜53年、モッテルソンとともに、この考えを実験で裏づけた</title>
+      <ellipse cx="180" cy="70" rx="58" ry="30" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <circle cx="180" cy="70" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="206" cy="70" r="5" fill={RED} opacity="0.85" />
+      <circle cx="153" cy="70" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="180" cy="83" r="5" fill={RED} opacity="0.85" />
+      <circle cx="180" cy="56" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="200" cy="80" r="5" fill={RED} opacity="0.85" />
+      <circle cx="159" cy="59" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="200" cy="59" r="5" fill={RED} opacity="0.85" />
+      <circle cx="159" cy="80" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="220" cy="73" r="5" fill={RED} opacity="0.85" />
+      <circle cx="139" cy="67" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="185" cy="91" r="5" fill={RED} opacity="0.85" />
+      <circle cx="174" cy="49" r="5" fill={BLUE} opacity="0.85" />
+      <circle cx="55" cy="60" r="16" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="55" y="98" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        ボーア
+      </text>
+      <circle cx="305" cy="60" r="16" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="305" y="98" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        モッテルソン
+      </text>
+      <text x="180" y="128" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        実験で裏づけた
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1952〜1953年
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -38367,6 +38484,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "palade-question": PaladeQuestion,
   "palade-ribosome": PaladeRibosome,
   "palade-path": PaladePath,
+  "abohr-sphere": AbohrSphere,
+  "abohr-deform": AbohrDeform,
+  "abohr-team": AbohrTeam,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

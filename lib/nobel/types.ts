@@ -744,7 +744,10 @@ export type NobelFigKey =
   | "deduve-digest"
   | "palade-question"
   | "palade-ribosome"
-  | "palade-path";
+  | "palade-path"
+  | "abohr-sphere"
+  | "abohr-deform"
+  | "abohr-team";
 
 export interface NobelLaureate {
   id: string;

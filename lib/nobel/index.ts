@@ -246,6 +246,7 @@ import { HEWISH } from "./laureates/hewish";
 import { CLAUDE } from "./laureates/claude";
 import { DEDUVE } from "./laureates/deduve";
 import { PALADE } from "./laureates/palade";
+import { ABOHR } from "./laureates/abohr";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -521,6 +522,7 @@ export const NOBEL: NobelLaureate[] = [
   CLAUDE,
   DEDUVE,
   PALADE,
+  ABOHR,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

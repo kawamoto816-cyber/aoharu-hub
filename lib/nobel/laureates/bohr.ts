@@ -137,6 +137,7 @@ export const BOHR: NobelLaureate = {
       "この研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "オーゲ・ボーア（息子・1975年 物理学賞）", href: "/learn/nobel/abohr" },
     { label: "中学理科（原子のつくり）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子の構造）", href: "/learn/ko-rika" },
     {
