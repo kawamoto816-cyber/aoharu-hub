@@ -161,7 +161,7 @@ export default async function AdminSalesPage() {
               {breakdown.excludedByReason
                 .map(
                   (e) =>
-                    `${({ no_contact: "連絡先なし", opt_out_notice: "営業お断りの表示", name_suppressed: "名前で除外", pattern_paused: "業種を止めている", bad_contact: "使えない連絡先", public_gakudo: "公立らしい学童" } as Record<string, string>)[e.reason] ?? e.reason} ${e.count}件`,
+                    `${({ no_contact: "連絡先なし", opt_out_notice: "営業お断りの表示", name_suppressed: "名前で除外", pattern_paused: "業種を止めている", bad_contact: "使えない連絡先", public_gakudo: "公立らしい学童", public_school: "公立らしい高校" } as Record<string, string>)[e.reason] ?? e.reason} ${e.count}件`,
                 )
                 .join("／")}
             </p>

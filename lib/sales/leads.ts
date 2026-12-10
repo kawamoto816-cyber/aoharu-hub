@@ -73,6 +73,16 @@ export function looksPublicGakudo(name: string, email: string | null): boolean {
   return !!email && PUBLIC_MAIL.test(email.trim().toLowerCase());
 }
 
+// 「私立高校」で探しても、県立・市立などの公立校がまじる（例：沖縄県立開邦高等学校。2026-12-10）。
+// 私立高校へのご案内なので、名前やメールから公立らしいものは除外する（まよったら除外）。
+// ※ .ed.jp は私立校も使うので、それだけでは決めない。
+const PUBLIC_SCHOOL_NAME = /(都立|道立|府立|県立|市立|町立|村立|区立|組合立|公立|国立)/;
+const PUBLIC_SCHOOL_MAIL = /\.lg\.jp$|(^|[.@])(pref|city|town|vill)\.|\.open\.ed\.jp$/;
+export function looksPublicHighSchool(name: string, email: string | null): boolean {
+  if (PUBLIC_SCHOOL_NAME.test(name.normalize("NFKC"))) return true;
+  return !!email && PUBLIC_SCHOOL_MAIL.test(email.trim().toLowerCase());
+}
+
 // 塾の多い大きな市（政令指定都市）。県の名前で探すと60件で切れるので、塾だけは市の名前でも探す（2026-12-10）
 const BIG_CITIES: [string, string][] = [
   ["北海道", "札幌市"], ["宮城県", "仙台市"], ["埼玉県", "さいたま市"], ["千葉県", "千葉市"], ["神奈川県", "横浜市"],
@@ -426,6 +436,7 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
       const hasContact = Boolean(email || formUrl);
       const nameSuppressed = nameMatchesSuppression(place.name, ngPatterns);
       const publicGakudo = query.pattern === "gakudo" && looksPublicGakudo(place.name, email);
+      const publicSchool = query.pattern === "high_school" && looksPublicHighSchool(place.name, email);
       const { error } = await supabase.from("sales_leads").insert({
         place_id: place.id,
         name: place.name,
@@ -437,8 +448,18 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
         contact_email: email,
         contact_form_url: formUrl,
         opted_out_notice: optedOut,
-        status: nameSuppressed || publicGakudo ? "excluded" : !hasContact ? "excluded" : optedOut ? "excluded" : "new",
-        exclude_reason: nameSuppressed ? "name_suppressed" : publicGakudo ? "public_gakudo" : !hasContact ? "no_contact" : optedOut ? "opt_out_notice" : null,
+        status: nameSuppressed || publicGakudo || publicSchool ? "excluded" : !hasContact ? "excluded" : optedOut ? "excluded" : "new",
+        exclude_reason: nameSuppressed
+          ? "name_suppressed"
+          : publicGakudo
+            ? "public_gakudo"
+            : publicSchool
+              ? "public_school"
+              : !hasContact
+                ? "no_contact"
+                : optedOut
+                  ? "opt_out_notice"
+                  : null,
       });
       if (!error) leadsAdded += 1;
     }
@@ -534,6 +555,15 @@ export async function generateCandidateDoc(limit = 150): Promise<{ count: number
   const ngIds = new Set(ngLeads.map((l) => l.id));
 
   // 止めているパターン (習い事教室) の見込み先は、提案文を作らずに除外する
+  // 「私立高校」の見込み先にまじった公立校は、提案を作らずに除外する（2026-12-10）
+  const publicSchools = leads.filter((l) => !ngIds.has(l.id) && l.pattern_key === "high_school" && looksPublicHighSchool(l.name, l.contact_email));
+  if (publicSchools.length > 0) {
+    await supabase
+      .from("sales_leads")
+      .update({ status: "excluded", exclude_reason: "public_school", updated_at: new Date().toISOString() })
+      .in("id", publicSchools.map((l) => l.id));
+    for (const l of publicSchools) ngIds.add(l.id);
+  }
   const pausedLeads = leads.filter((l) => !ngIds.has(l.id) && !ACTIVE_PATTERNS.includes(l.pattern_key));
   if (pausedLeads.length > 0) {
     await supabase
@@ -671,7 +701,7 @@ export interface LeadsBreakdown {
 }
 
 const BREAKDOWN_PATTERNS: PatternKey[] = ["juku", "school_support", "high_school", "gakudo", "club"];
-const EXCLUDE_REASONS = ["no_contact", "opt_out_notice", "name_suppressed", "pattern_paused", "bad_contact", "public_gakudo"] as const;
+const EXCLUDE_REASONS = ["no_contact", "opt_out_notice", "name_suppressed", "pattern_paused", "bad_contact", "public_gakudo", "public_school"] as const;
 
 export async function leadsBreakdown(): Promise<LeadsBreakdown> {
   const supabase = getSupabaseAdmin();
