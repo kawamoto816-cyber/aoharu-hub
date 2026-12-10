@@ -169,6 +169,12 @@ export async function nameSuppressionPatterns(): Promise<string[]> {
 const SUBPAGE_LINK_PATTERN =
   /href="([^"#]+)"[^>]*>(?:\s|<[^>]+>)*[^<]{0,20}(お問い合わせ|お問合せ|問い合わせ|会社概要|運営会社|運営者|特定商取引|教室案内|アクセス|contact|about|company)/gi;
 const SUBPAGE_MAX = 2;
+/** 下のページを見る順番（小さいほど先） */
+function subpageRank(label: string): number {
+  if (/問い?合わ?せ|contact/i.test(label)) return 0;
+  if (/会社概要|運営会社|運営者|特定商取引|about|company/i.test(label)) return 1;
+  return 2;
+}
 // 教室一覧・校舎一覧へのリンク（チェーンの塾。見直しのときだけ使う。2026-12-11 S33）
 const CLASSROOM_LINK_PATTERN =
   /href="([^"#]+)"[^>]*>(?:\s|<[^>]+>)*[^<]{0,20}(教室一覧|校舎一覧|教室案内|校舎案内|教室紹介|校舎紹介|スクール一覧|教室を探す|校舎を探す|教室のご案内|校舎のご案内)/i;
@@ -383,7 +389,8 @@ async function inspectWebsite(
 
     if ((!email || (opts.deep && !formUrl)) && !optedOut) {
       const origin = new URL(url).origin;
-      const subpages: string[] = [];
+      // 2026-12-11 S73：見る順番は「お問い合わせ」→「会社概要・運営会社・特定商取引法」→「教室案内・アクセス」。同じ順位ならページに出てくる順
+      const found: { s: string; r: number; i: number }[] = [];
       for (const m of html.matchAll(SUBPAGE_LINK_PATTERN)) {
         try {
           const u = new URL(m[1], url);
@@ -391,12 +398,16 @@ async function inspectWebsite(
           if (/\.(pdf|jpe?g|png|gif|zip|docx?|xlsx?)$/i.test(u.pathname)) continue;
           u.hash = "";
           const s = u.toString();
-          if (s !== url && !subpages.includes(s)) subpages.push(s);
+          if (s !== url && !found.some((x) => x.s === s)) found.push({ s, r: subpageRank(m[2]), i: found.length });
         } catch {
           // 壊れたリンクは飛ばす
         }
-        if (subpages.length >= subMax) break;
+        if (found.length >= 20) break;
       }
+      const subpages: string[] = found
+        .sort((a, b) => a.r - b.r || a.i - b.i)
+        .slice(0, subMax)
+        .map((x) => x.s);
       // 見直しのときは、リンクが足りなければ、よくある場所も試す（同じサイトの中だけ）
       if (opts.deep) {
         for (const path of COMMON_CONTACT_PATHS) {
