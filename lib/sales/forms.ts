@@ -140,20 +140,44 @@ const FORM_REASONS: { label: string; re: RegExp; fixable: boolean }[] = [
   { label: "処理エラー", re: /処理エラー/, fixable: true },
 ];
 
-export async function formReasonBreakdown(): Promise<{ skipped: FormReasonRow[]; failed: FormReasonRow[] }> {
+/** 「正しく答えられない必須項目あり: 学年, 志望校」の項目名を取り出す（どの項目に答えられるようにすると届く数が増えるかを見るため） */
+export function missingFieldNames(note: string | null): string[] {
+  const m = (note ?? "").match(/正しく答えられない必須項目あり:\s*(.+)$/);
+  if (!m) return [];
+  return m[1]
+    .split(/[,、]/)
+    .map((x) => x.replace(/[*＊※（(]?必須[)）]?/g, "").replace(/\s+/g, " ").trim().slice(0, 30))
+    .filter(Boolean);
+}
+
+export interface FormReasonBreakdown {
+  skipped: FormReasonRow[];
+  failed: FormReasonRow[];
+  /** 答えられなかった必須項目の名前（多い順、上位15） */
+  missingFields: { name: string; count: number }[];
+  /** ここ7日に並べた分（行を作った日で数える）のうち、見送り・失敗の件数 */
+  recent7: { skipped: number; failed: number };
+}
+
+export async function formReasonBreakdown(): Promise<FormReasonBreakdown> {
   const supabase = getSupabaseAdmin();
+  const fields = new Map<string, number>();
+  const since = new Date(Date.now() - 7 * 86400_000).toISOString();
+  const recent7 = { skipped: 0, failed: 0 };
   const tally = async (status: "skipped" | "failed"): Promise<FormReasonRow[]> => {
     const counts = new Map<string, number>();
     for (let from = 0; from < 10000; from += 1000) {
       const { data, error } = await supabase
         .from("sales_outreach")
-        .select("error")
+        .select("error, created_at")
         .eq("method", "form")
         .eq("status", status)
         .order("id", { ascending: true })
         .range(from, from + 999);
       if (error) throw new Error(`sales_outreach select (form reasons): ${error.message}`);
-      for (const r of (data ?? []) as { error: string | null }[]) {
+      for (const r of (data ?? []) as { error: string | null; created_at: string | null }[]) {
+        if (r.created_at && r.created_at >= since) recent7[status] += 1;
+        for (const f of missingFieldNames(r.error)) fields.set(f, (fields.get(f) ?? 0) + 1);
         const hit = FORM_REASONS.find((x) => x.re.test(r.error ?? ""));
         const label = hit?.label ?? "そのほか";
         counts.set(label, (counts.get(label) ?? 0) + 1);
@@ -165,5 +189,9 @@ export async function formReasonBreakdown(): Promise<{ skipped: FormReasonRow[];
       .sort((a, b) => b.count - a.count);
   };
   const [skipped, failed] = await Promise.all([tally("skipped"), tally("failed")]);
-  return { skipped, failed };
+  const missingFields = [...fields.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 15);
+  return { skipped, failed, missingFields, recent7 };
 }

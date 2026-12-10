@@ -339,6 +339,25 @@ export default async function AdminSalesPage() {
               </div>
             ))}
           </div>
+          <p className="mt-3 text-xs text-slate-600">
+            ここ7日に並べた分のうち：見送り <span className="font-bold tabular-nums">{formReasons.recent7.skipped}</span>件・失敗{" "}
+            <span className="font-bold tabular-nums">{formReasons.recent7.failed}</span>件
+          </p>
+          {formReasons.missingFields.length > 0 && (
+            <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+              <h3 className="text-sm font-bold text-slate-900">答えられなかった必須項目（多い順）</h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                上の方の項目に正しく答えられるようにすると、届く数が増える見こみです。事実でない答えは入れません（わからない項目は見送りのままにします）。
+              </p>
+              <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                {formReasons.missingFields.map((f) => (
+                  <li key={f.name} className="rounded-full bg-white px-2.5 py-1 text-slate-700 ring-1 ring-amber-200">
+                    {f.name} <span className="font-bold tabular-nums">{f.count}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
 
