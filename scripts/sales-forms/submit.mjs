@@ -152,6 +152,34 @@ function formHiddenNotes() {
   return out.filter(Boolean).join("\n").slice(0, 5000);
 }
 
+/** 画面に固定された「Cookie」「お知らせ」の帯の「閉じる」「×」を押す。同意・承諾・受け入れのボタンは押さない。押した数を返す */
+function closeOverlayBanners() {
+  const BANNER = /cookie|クッキー|お知らせ|notice|プライバシー|privacy/i;
+  const CLOSE = /^(閉じる|とじる|×|✕|✖|x|close|dismiss)$/i;
+  const NO = /同意|承諾|受け入れ|許可|accept|agree|allow|ok/i;
+  let n = 0;
+  for (const el of document.querySelectorAll("body *")) {
+    const cs = getComputedStyle(el);
+    if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    const text = (el.innerText || "").slice(0, 400);
+    if (!BANNER.test(text)) continue;
+    if (el.querySelector("textarea")) continue; // フォームそのものはさわらない
+    for (const b of el.querySelectorAll("button,a,[role=button],span,div")) {
+      const label = ((b.getAttribute("aria-label") || "") + " " + (b.innerText || "")).trim();
+      const short = (b.innerText || "").trim() || (b.getAttribute("aria-label") || "").trim();
+      if (!CLOSE.test(short) && !/^(閉じる|close)$/i.test((b.getAttribute("aria-label") || "").trim())) continue;
+      if (NO.test(label)) continue;
+      b.click();
+      n += 1;
+      break;
+    }
+    if (n >= 3) break;
+  }
+  return n;
+}
+
 /** 本命のフォームに入力する。入れられない必須項目は miss に入れて返す (その場合は送信しない) */
 function fillForm(args) {
   const { P, subject, body } = args;
@@ -676,6 +704,9 @@ async function processItem(context, item, idx) {
       }
       return t;
     };
+    // 2026-12-11 S101：「Cookie」「お知らせ」の帯がフォームをかくしているときは、帯の「閉じる」「×」だけ押す（同意のボタンは押さない）
+    const closed = await page.evaluate(closeOverlayBanners).catch(() => 0);
+    if (closed) await page.waitForTimeout(500);
     let target = await findTarget();
     // 見当たらないときは、そのページの「お問い合わせ」リンクを1回だけたどる (2026-12-10。トップや教室ページが登録されている先が多い)
     if (!target) {
