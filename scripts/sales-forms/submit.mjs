@@ -327,10 +327,22 @@ function fillForm(args) {
       if (done.has(e.name)) continue;
       done.add(e.name);
       const grp = e.name ? [...f.querySelectorAll(`[name="${CSS.escape(e.name)}"]`)] : [e];
-      if (t === "checkbox" && grp.length === 1 && /同意|承諾|agree|プライバシー|個人情報|確認|規約|policy|privacy/i.test(L)) {
+      // 同意のチェック（2026-12-11 S52：「上記に同意」「規約を確認しました」「了承」なども。メルマガ・お知らせの配信の申込にはチェックしない）
+      const AGREE = /同意|承諾|了承|agree|accept|プライバシー|個人情報|確認しました|確認の上|規約|policy|privacy/i;
+      const NEWS = /メルマガ|メールマガジン|ニュースレター|newsletter|お知らせ.{0,6}(受け取|希望|配信)|配信を希望|案内を希望/i;
+      if (t === "checkbox" && grp.length === 1 && AGREE.test(L) && !NEWS.test(L)) {
         if (!e.checked) e.click();
         filled[key] = "agree";
         continue;
+      }
+      if (t === "checkbox" && grp.length > 1) {
+        const cbText = (r) => [r.labels && r.labels[0] && txt(r.labels[0]), r.value, r.nextSibling && r.nextSibling.textContent].filter(Boolean).join(" ");
+        const ag = grp.filter((r) => AGREE.test(cbText(r)) && !NEWS.test(cbText(r)) && !/同意しない|disagree/i.test(cbText(r)));
+        if (ag.length === 1) {
+          if (!ag[0].checked) ag[0].click();
+          filled[key] = "agree";
+          continue;
+        }
       }
       const grpReq = grp.some((r) => r.required) || /必須|※|\*/.test(L);
       if (grp.some((r) => r.checked)) continue;
