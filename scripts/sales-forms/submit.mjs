@@ -241,6 +241,16 @@ function fillForm(args) {
     for (const ev of ["input", "change", "blur"]) e.dispatchEvent(new Event(ev, { bubbles: true }));
   };
   const OK = /その他|お問い?合わ?せ|問合|ご相談|other|一般|提案|営業|取材|法人|企業/i;
+  // 「お問い合わせの種類」の選び方（2026-12-11 S61）。上から順に探す。保護者・生徒・求職者むけの選択肢（KIND_NG）は選ばない
+  const KIND_PRIORITY = [
+    /法人|企業|会社|団体/,
+    /営業|提案|取材|ご案内|業者/,
+    /その他|other/i,
+    /ご意見|ご要望|ご感想/,
+    /サービス(について|に関する)|サービス全般/,
+    /お問い?合わ?せ|問合|ご質問/,
+  ];
+  const KIND_NG = /個人|入会|入塾|入学|体験|資料請求|求人|採用|応募|見学|予約|講習|申し?込|保護者|生徒|お子/;
   // 生年月日・年齢 (じゅんさん本人の値)
   const B = P.birth;
   const nowD = new Date();
@@ -327,7 +337,13 @@ function fillForm(args) {
       continue;
     }
     if (e.tagName === "SELECT") {
-      const opt = [...e.options].find((x) => OK.test(x.text) && x.value);
+      // 2026-12-11 S61：選ぶ順番を決める（「入塾のご相談」などを先に選ばないように）。「その他」がなければ「ご意見・ご要望」「サービスについて」も
+      let opt = null;
+      for (const re of KIND_PRIORITY) {
+        opt = [...e.options].find((x) => x.value && re.test(x.text) && !KIND_NG.test(x.text));
+        if (opt) break;
+      }
+      if (!opt) opt = [...e.options].find((x) => OK.test(x.text) && x.value && !KIND_NG.test(x.text));
       if (opt) {
         e.value = opt.value;
         e.dispatchEvent(new Event("change", { bubbles: true }));
@@ -361,10 +377,9 @@ function fillForm(args) {
       // 選択肢そのものの文字 (ラベル・値・直後の文字) だけで選ぶ。周りの文字で選ぶと「個人・法人」の「個人」を選ぶ等の誤りが起きる。
       // 「一般」はクラス名 (例:「月曜Girls一般」) にも使われるため、選択肢の決め手にしない
       const optText = (r) => [r.labels && r.labels[0] && txt(r.labels[0]), r.value, r.nextSibling && r.nextSibling.textContent].filter(Boolean).join(" ");
-      const PRIORITY = [/法人|企業|会社|団体/, /営業|提案|取材|ご案内/, /お問い?合わ?せ|問合|ご相談|ご質問/, /その他|other/i];
       let pick = null;
-      for (const re of PRIORITY) {
-        pick = grp.find((r) => re.test(optText(r)) && !/個人/.test(optText(r)));
+      for (const re of KIND_PRIORITY) {
+        pick = grp.find((r) => re.test(optText(r)) && !KIND_NG.test(optText(r)));
         if (pick) break;
       }
       if (pick) {
