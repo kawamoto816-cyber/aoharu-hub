@@ -412,6 +412,25 @@ export interface CampaignFormStatus {
   failed: number;
   /** フォーム送信の列ぜんたいの送信待ち（ふだんの営業の分もふくむ） */
   queueAll: number;
+  /** 「はじめて」がどの段で減っているか（2026-12-11。少ないときに管理画面に1行で出す） */
+  funnel: {
+    /** 学習塾として見つけた先（ぜんぶ） */
+    jukuAll: number;
+    /** 「連絡先なし」で外した先 */
+    noContact: number;
+    /** 公開の注意書き（営業お断りなど）・名前のNG・そのほかの理由で外した先 */
+    otherExcluded: number;
+    /** メールがある先（メールのご案内のほうに回る） */
+    withEmail: number;
+    /** メールがなく、フォームがある先（使えないURL・LINEをのぞく） */
+    formOnly: number;
+    /** そのうち、もうフォームの記録がある先 */
+    touched: number;
+    /** そのうち、送信停止の先 */
+    suppressed: number;
+    /** そのうち、同じフォームの重なり */
+    duplicate: number;
+  };
 }
 
 const hostOf = (u: string) => {
@@ -466,10 +485,22 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
   // 同じ塾の別の教室などで同じフォームを使っている先は、1つにまとめる（#印・末尾の「/」などのちがいは同じとみなす。2026-12-10）
   const touchedKeys = new Set([...touched].map(formKey));
   const seenKeys = new Set<string>();
+  const drop = { touched: 0, suppressed: 0, duplicate: 0 };
   const eligible = urls
     .filter((u) => {
       const k = formKey(u);
-      if (touched.has(u) || touchedKeys.has(k) || hit.has(u) || hit.has(`@${hostOf(u)}`) || seenKeys.has(k)) return false;
+      if (touched.has(u) || touchedKeys.has(k)) {
+        drop.touched++;
+        return false;
+      }
+      if (hit.has(u) || hit.has(`@${hostOf(u)}`)) {
+        drop.suppressed++;
+        return false;
+      }
+      if (seenKeys.has(k)) {
+        drop.duplicate++;
+        return false;
+      }
       seenKeys.add(k);
       return true;
     })
@@ -530,14 +561,32 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
     if (error) throw new Error(`sales_outreach count: ${error.message}`);
     return n ?? 0;
   };
-  const [waiting, sent, skipped, failed, queueAll] = await Promise.all([
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const leadCount = async (f: (q: any) => any) => {
+    const { count: n, error } = await f(db.from("sales_leads").select("id", { count: "exact", head: true }).eq("pattern_key", "juku"));
+    if (error) throw new Error(`sales_leads count: ${error.message}`);
+    return (n as number | null) ?? 0;
+  };
+  const [waiting, sent, skipped, failed, queueAll, jukuAll, noContact, excludedAll, withEmail] = await Promise.all([
     count(["manual"], FORM_SOURCE),
     count(["manual_sent"], FORM_SOURCE),
     count(["skipped"], FORM_SOURCE),
     count(["failed"], FORM_SOURCE),
     count(["manual"]),
+    leadCount((q) => q),
+    leadCount((q) => q.eq("status", "excluded").eq("exclude_reason", "no_contact")),
+    leadCount((q) => q.eq("status", "excluded")),
+    leadCount((q) => q.not("contact_email", "is", null)),
   ]);
-  return { eligible, again, againExcluded, waiting, sent, skipped, failed, queueAll };
+  const funnel = {
+    jukuAll,
+    noContact,
+    otherExcluded: Math.max(0, excludedAll - noContact),
+    withEmail,
+    formOnly: urls.length,
+    ...drop,
+  };
+  return { eligible, again, againExcluded, waiting, sent, skipped, failed, queueAll, funnel };
 }
 
 /** フォーム宛てのご案内を、送信待ちの列に並べる（1回に FORM_BATCH 件まで）。送るのは、平日12:30 の自動送信 */

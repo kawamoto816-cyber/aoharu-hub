@@ -59,6 +59,13 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
         ) : null}
         {controls.paused ? <b className="ml-1 text-red-700">→ 送信は止まっています</b> : null}
       </p>
+      {/* 「はじめて」のフォームが少ないとき、どの段で減っているか（2026-12-11。読むだけ） */}
+      {typeof fs !== "string" && fs.eligible.length < FORM_BATCH && (
+        <p className="mt-2 rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-600">
+          <b className="text-slate-800">フォーム「はじめて」が少ないわけ</b>：見つけた学習塾 {fs.funnel.jukuAll}件 → 連絡先なしで外した {fs.funnel.noContact}件・ほかの理由で外した {fs.funnel.otherExcluded}件・メールがある（メールのご案内へ） {fs.funnel.withEmail}件 → フォームだけの先 {fs.funnel.formOnly}件 → もう記録がある {fs.funnel.touched}件・送信停止 {fs.funnel.suppressed}件・同じフォームの重なり {fs.funnel.duplicate}件 → 並べられる {fs.eligible.length}件。
+          {fs.funnel.formOnly - fs.funnel.touched - fs.funnel.suppressed - fs.funnel.duplicate <= 0 ? " いちばん効くのは、新しい塾を見つけること（発見）と、「連絡先なし」の見直しです。" : ""}
+        </p>
+      )}
 
       {msg && <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm font-bold text-emerald-800">{msg}</p>}
 
