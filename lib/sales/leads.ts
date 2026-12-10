@@ -546,7 +546,7 @@ async function inspectWebsite(
  * 連絡先が見つかったら「新規（未着手）」にもどす。営業お断りの表示があれば、その理由で除外のままにする。
  * 見たものは updated_at を今にするので、古い順に少しずつ一巡する。送信はしない（提案・承認の流れは今までどおり）。
  */
-export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number; sameForm: number; unreachable: number; moved: number; parked: number; lineTel: number }> {
+export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number; sameForm: number; unreachable: number; moved: number; parked: number; lineTel: number; sameEmail: number }> {
   const limit = opts.limit ?? 30;
   const budgetMs = opts.budgetMs ?? 90_000;
   const started = Date.now();
@@ -569,11 +569,17 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
   let moved = 0;
   let parked = 0;
   let lineTel = 0;
+  let sameEmail = 0;
   for (const row of (data ?? []) as { id: number; name: string; website: string }[]) {
     if (Date.now() - started > budgetMs) break;
     const inspected = await inspectWebsite(row.website, { deep: true });
     let email = isUsableEmail(inspected.email) ? inspected.email : null;
     if (email && !(await emailDomainAcceptsMail(email))) email = null; // 受け口のないドメインは使わない（2026-12-10）
+    // 同じメールがほかの見込み先にもうついているなら使わない（同じ宛先に2通送らない。2026-12-11 S95）
+    if (email && (await emailTakenByOtherLead(email, row.id))) {
+      email = null;
+      sameEmail += 1;
+    }
     const formUrl = isUsableFormUrl(inspected.formUrl) ? inspected.formUrl : null;
     const now = new Date().toISOString();
     checked += 1;
@@ -617,10 +623,25 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
     }
   }
   await addRevived(revived).catch(() => undefined);
-  return { checked, revived, optedOut: optedOutCount, sameForm, unreachable, moved, parked, lineTel };
+  return { checked, revived, optedOut: optedOutCount, sameForm, unreachable, moved, parked, lineTel, sameEmail };
 }
 
 /** そのフォーム（formKey が同じもの）を、ほかの見込み先がもう持っているか（除外の先はのぞく）。2026-12-11 S43 */
+/** 同じメールアドレスが、ほかの見込み先（同じ塾の別の教室など）にもうついているか（2026-12-11 S95） */
+async function emailTakenByOtherLead(email: string, selfId: number): Promise<boolean> {
+  try {
+    const { data } = await getSupabaseAdmin()
+      .from("sales_leads")
+      .select("id")
+      .neq("id", selfId)
+      .ilike("contact_email", email.replace(/[%_\\]/g, (c) => `\\${c}`))
+      .limit(1);
+    return (data ?? []).length > 0;
+  } catch {
+    return false;
+  }
+}
+
 async function formTakenByOtherLead(formUrl: string, selfId: number): Promise<boolean> {
   try {
     const key = formKey(formUrl);
@@ -739,7 +760,7 @@ export async function harvestYield(): Promise<{ runs: number; searches: number; 
 export async function harvestLast(): Promise<{
   at: string;
   harvest?: { combos: number; searches: number; found: number; added: number; contact: number; parked?: number; capped: string | null };
-  reinspect?: { checked?: number; revived?: number; optedOut?: number; sameForm?: number; unreachable?: number; moved?: number; parked?: number; lineTel?: number; error?: string };
+  reinspect?: { checked?: number; revived?: number; optedOut?: number; sameForm?: number; unreachable?: number; moved?: number; parked?: number; lineTel?: number; sameEmail?: number; error?: string };
   refetch?: { checked?: number; found?: number; capped?: boolean; error?: string };
 } | null> {
   try {
