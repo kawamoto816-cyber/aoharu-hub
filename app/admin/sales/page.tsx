@@ -252,6 +252,7 @@ export default async function AdminSalesPage() {
         {volume && (
           <p className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs leading-relaxed text-emerald-900">
             <b>営業の量</b>（日本時間）：きょう ― 新しく送れる先 メール{volume.today.newEmail}・フォームだけ{volume.today.newFormOnly}、見直しで戻った{volume.today.revived}、送った メール{volume.today.sentEmail}・フォーム{volume.today.sentForm}
+            ／ きのう ― 新しく送れる先 メール{volume.yesterday.newEmail}・フォームだけ{volume.yesterday.newFormOnly}、見直しで戻った{volume.yesterday.revived}、送った メール{volume.yesterday.sentEmail}・フォーム{volume.yesterday.sentForm}
             ／ この7日 ― 新しく送れる先 メール{volume.week.newEmail}・フォームだけ{volume.week.newFormOnly}、見直しで戻った{volume.week.revived}、送った メール{volume.week.sentEmail}・フォーム{volume.week.sentForm}
           </p>
         )}
