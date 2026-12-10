@@ -54,6 +54,11 @@ const CATEGORY_QUERIES: CategoryQuery[] = [
   { pattern: "juku", keyword: "学習教室 小学生", activityLabel: null },
   { pattern: "juku", keyword: "塾 中学生", activityLabel: null },
   { pattern: "juku", keyword: "予備校 大学受験", activityLabel: null },
+  // 2026-12-11 S34：塾むけの取りこぼしをへらす（探した組み合わせは combo-log.ts で覚えるので、同じところは何度も探さない）
+  { pattern: "juku", keyword: "中学受験 塾", activityLabel: null },
+  { pattern: "juku", keyword: "高校受験 塾", activityLabel: null },
+  { pattern: "juku", keyword: "家庭教師", activityLabel: null },
+  { pattern: "juku", keyword: "オンライン塾", activityLabel: null },
   { pattern: "school_support", keyword: "通信制高校 サポート校", activityLabel: null },
   { pattern: "school_support", keyword: "フリースクール", activityLabel: null },
   { pattern: "high_school", keyword: "私立高等学校", activityLabel: null },
@@ -92,7 +97,7 @@ const BIG_CITIES: [string, string][] = [
   ["岡山県", "岡山市"], ["広島県", "広島市"], ["福岡県", "北九州市"], ["福岡県", "福岡市"], ["熊本県", "熊本市"],
 ];
 // 2026-12-10：通信制サポート校・フリースクール・私立高校も、市の名前で探す（業種は増やさない）
-const CITY_KEYWORDS = ["学習塾", "個別指導塾", "進学塾", "通信制高校 サポート校", "フリースクール", "私立高等学校"];
+const CITY_KEYWORDS = ["学習塾", "個別指導塾", "進学塾", "中学受験 塾", "高校受験 塾", "通信制高校 サポート校", "フリースクール", "私立高等学校"];
 
 /** 探す組み合わせ。area は検索に使う地名（県か市）、pref は記録する都道府県 */
 function allCombos(): { pref: string; area: string; query: CategoryQuery }[] {
