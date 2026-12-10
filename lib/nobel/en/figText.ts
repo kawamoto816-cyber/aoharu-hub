@@ -2198,4 +2198,50 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       反応の平衡を計算: "Calculate equilibria",
       アンモニア合成など: "e.g. ammonia synthesis",
     },
+    "soddy-puzzle": {
+      "知られている元素とそっくりなのに、放射能がちがう物質がたくさん見つかった":
+        "Many substances were found that looked just like known elements but had different radioactivity",
+      元素X: "Element X",
+      "化学的にはそっくり。でも放射能がちがう":
+        "Chemically alike, but different radioactivity",
+    },
+    "soddy-shift": {
+      "アルファ線を出すと、元素は周期表で2つ前の場所にうつる（変位則）":
+        "Giving off alpha rays moves an element two places back in the periodic table (displacement law)",
+      もと: "Before",
+      あと: "After",
+      アルファ線を出すと2つ前へ: "Alpha rays: two places back",
+      周期表のならび: "Order in the periodic table",
+    },
+    "soddy-isotope": {
+      "同位体：化学的には同じで、重さがちがう原子":
+        "Isotopes: atoms that are chemically the same but differ in weight",
+      "同じ元素（化学的な性質は同じ）":
+        "Same element (same chemical properties)",
+      軽い: "Lighter",
+      重い: "Heavier",
+      "＝ 同位体（1913年）": "= isotopes (1913)",
+    },
+    "aston-question": {
+      "放射能を出さないふつうの元素にも、同位体はあるのか":
+        "Do ordinary, non-radioactive elements have isotopes too?",
+      放射能を出す元素: "Radioactive elements",
+      同位体がある: "Have isotopes",
+      ふつうの元素: "Ordinary elements",
+    },
+    "aston-spectrograph": {
+      "原子のビームを電気と磁石の力で曲げると、軽いものほど大きく曲がる":
+        "When a beam of atoms is bent by electric and magnetic forces, lighter ones bend more",
+      原子のビーム: "Beam of atoms",
+      電気と磁石の力: "Electric and magnetic forces",
+      軽い: "Lighter",
+      重い: "Heavier",
+    },
+    "aston-whole": {
+      "同位体の重さは、ほとんど整数になる（整数則）":
+        "The weights of isotopes are almost whole numbers (whole-number rule)",
+      "重さは、ほとんど整数の目もりにのる":
+        "Weights fall almost exactly on whole-number marks",
+      "（図はイメージ）": "(Illustration)",
+    },
   };
