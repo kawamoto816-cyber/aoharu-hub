@@ -229,6 +229,15 @@ function unmaskEmails(html: string): string {
     .replace(/([a-zA-Z0-9._%+-]+)\s*(?:アットマーク|アット|あっとまーく|あっと)\s*([a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+)/g, "$1@$2")
     .replace(/\s*[\[(（〔【<]\s*(?:dot|ドット)\s*[\])）〕】>]\s*/gi, ".")
     .replace(/([a-zA-Z0-9._%+-])\s+@\s+([a-zA-Z0-9-]+\.)/g, "$1@$2");
+  // 2026-12-11 S104：スクリプトで文字をつないで作るメール（"info" + "@" + "abc.jp"、'info' + '@abc' + '.jp' など）。
+  //   引用符で囲んだ文字と「+」だけでつながり、どこかの切れ目が「@」をふくむときだけ、つないで本文に足す
+  const joined: string[] = [];
+  for (const m of h.matchAll(/(?:["'][A-Za-z0-9._%+@-]{1,64}["']\s*\+\s*){1,5}["'][A-Za-z0-9._%+@-]{1,64}["']/g)) {
+    const parts = [...m[0].matchAll(/["']([^"']*)["']/g)].map((x) => x[1]);
+    const e = parts.join("");
+    if (parts.length >= 2 && parts.some((x) => x.includes("@")) && /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(e)) joined.push(e);
+  }
+  if (joined.length) h = `${h}\n${joined.join(" ")}`;
   // タグで分けた書き方：タグを消した本文も見る
   const text = h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, "");
   h = `${h}\n${replaceMarkerAt(text)}`;
