@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
-import { CAMPAIGN, CAMPAIGN_BODY, CAMPAIGN_FORM_BODY, FORM_BATCH, FORM_OPEN_AGAIN, OPEN_FIRST, AUTO_MAX, AUTO_START, AUTO_STEP, campaignFormStatus, campaignStatus, getCampaignAuto } from "@/lib/sales/campaign";
+import { CAMPAIGN, CAMPAIGN_BODY, CAMPAIGN_FORM_BODY, FORM_BATCH, FORM_OPEN_AGAIN, OPEN_FIRST, AUTO_MAX, AUTO_START, AUTO_STEP, campaignFormStatus, campaignHealth, campaignStatus, getCampaignAuto } from "@/lib/sales/campaign";
 import { GAKUDO, GAKUDO_BODY, GAKUDO_DAILY, gakudoStatus, getGakudoAuto } from "@/lib/sales/campaign-gakudo";
 import { getSalesControls } from "@/lib/sales/outreach";
 import { enqueueCampaignFormsAction, runCampaignAction, sendCampaignTestAction, setCampaignAutoAction, skipCampaignAction, runGakudoAction, sendGakudoTestAction, setGakudoAutoAction } from "./actions";
@@ -30,6 +30,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
   const gs = await gakudoStatus().catch((e) => (e instanceof Error ? e.message : String(e)));
   const gauto = await getGakudoAuto();
   const btn = "min-h-[44px] rounded-lg px-4 text-sm font-bold";
+  const health = await campaignHealth().catch(() => null);
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10 text-slate-900">
@@ -42,6 +43,18 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
       <h1 className="mt-2 text-2xl font-bold">{CAMPAIGN.name}</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
         見込み先リストの学習塾のうち、メールアドレスのある宛先へ、1通ずつ送ります。これまでに営業メールを送った塾が先で、そのあと、まだ一度も送っていない塾（書き出しが「はじめてご連絡します」になります）です。お問い合わせフォームしかない塾には、ここからは送れません。送信停止の宛先、届かなかった宛先、返信をくださった宛先、このご案内をもう送った宛先には送りません。送るのは、下のボタンを押したときだけです。
+      </p>
+
+      {/* きょう押せるもの（2026-12-10。平日の朝の確認で押すときの見落としを減らす。読むだけ） */}
+      <p className="mt-4 rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-sm leading-relaxed text-indigo-900">
+        <b>きょう押せるもの</b>：メール {typeof st === "string" ? "？" : `${st.eligible.length}件`}
+        {typeof st !== "string" && st.firstCount > 0 ? `（はじめて${st.firstCount}件）` : ""}
+        ／フォーム はじめて {typeof fs === "string" ? "？" : `${fs.eligible.length}件`}・以前 {typeof fs === "string" ? "？" : `${fs.again.length}件`}
+        ／直近7日の苦情 {health ? `${health.complained}件` : "？"}・届かなかった {health ? `${health.bounced}件（送った${health.sent}件のうち）` : "？"}
+        {health && (health.complained > 0 || (health.sent >= 20 && health.bounced / health.sent > 0.02)) ? (
+          <b className="ml-1 text-red-700">→ 苦情か届かなかった分が多いので、押す前に確かめてください</b>
+        ) : null}
+        {controls.paused ? <b className="ml-1 text-red-700">→ 送信は止まっています</b> : null}
       </p>
 
       {msg && <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm font-bold text-emerald-800">{msg}</p>}

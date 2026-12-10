@@ -288,7 +288,7 @@ export async function setCampaignAutoOn(on: boolean): Promise<void> {
 }
 
 /** 直近7日の、このご案内の「届かなかった割合」と「苦情の数」 */
-async function campaignHealth(): Promise<{ sent: number; bounced: number; complained: number }> {
+export async function campaignHealth(): Promise<{ sent: number; bounced: number; complained: number }> {
   const db = getSupabaseAdmin();
   const since = new Date(Date.now() - 7 * 86400_000).toISOString();
   const q = () => db.from("sales_outreach").select("id", { count: "exact", head: true }).eq("source", SOURCE).eq("status", "sent").gte("sent_at", since);
