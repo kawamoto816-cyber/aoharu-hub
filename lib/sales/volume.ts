@@ -98,3 +98,23 @@ export async function formResultsYesterday(now = new Date()): Promise<{ date: st
   const [sent, skipped, failed] = await Promise.all([get("sent"), get("skipped"), get("failed")]);
   return { date, sent, skipped, failed };
 }
+
+// ------------------------------------------------------------------
+// ご案内メールを送らなかった数（2026-12-11 S91）。きのうのまとめ（/internal/sales/today）に出す。
+//   sameDomain：同じドメインへその日もう送ったので、あとまわし。deadDomain：メールの受け口がないドメイン。
+// ------------------------------------------------------------------
+const mailSkipKey = (date: string, kind: string) => `sales_mail_skips:${date}:${kind}`;
+
+export async function addMailSkips(kind: "sameDomain" | "deadDomain", n: number, now = new Date()): Promise<void> {
+  if (!n) return;
+  const k = mailSkipKey(jstDate(now), kind);
+  const cur = Number((await getSetting(k).catch(() => null)) ?? 0) || 0;
+  await setSetting(k, String(cur + n)).catch(() => undefined);
+}
+
+export async function mailSkipsYesterday(now = new Date()): Promise<{ date: string; sameDomain: number; deadDomain: number }> {
+  const date = jstDate(new Date(jstStartOfToday(now).getTime() - DAY));
+  const get = async (kind: string) => Number((await getSetting(mailSkipKey(date, kind)).catch(() => null)) ?? 0) || 0;
+  const [sameDomain, deadDomain] = await Promise.all([get("sameDomain"), get("deadDomain")]);
+  return { date, sameDomain, deadDomain };
+}

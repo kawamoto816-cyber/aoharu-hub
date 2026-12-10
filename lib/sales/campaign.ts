@@ -1,3 +1,4 @@
+import { addMailSkips } from "./volume";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
 import { jstNow } from "@/lib/social/queue";
@@ -412,6 +413,8 @@ export async function runCampaign(max?: number): Promise<CampaignRun> {
       }).catch(() => undefined);
     }
   }
+  await addMailSkips("sameDomain", sameDomainToday).catch(() => undefined);
+  await addMailSkips("deadDomain", deadDomain).catch(() => undefined);
   return {
     sent,
     failed,

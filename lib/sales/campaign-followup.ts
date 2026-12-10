@@ -1,3 +1,4 @@
+import { addMailSkips } from "./volume";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { jstNow } from "@/lib/social/queue";
 import { getSetting, setSetting } from "@/lib/social/store";
@@ -166,11 +167,19 @@ export async function runFollowupAuto(now = new Date()): Promise<{ sent: number;
   const started = Date.now();
   // 2026-12-11 S89：同じ日に同じドメインへ2通以上送らない（塾向けご案内の1通目・2通目を合わせて。だれでも使えるメールは別の人なので除く）
   const sentDomainsToday = await todaysSentDomains([SOURCE]).catch(() => new Set<string>());
+  let skipSame = 0;
+  let skipDead = 0;
   for (const t of st.eligible.slice(0, room)) {
     if (Date.now() - started > 80_000) break;
     const dom = t.email.split("@")[1]?.toLowerCase() ?? "";
-    if (dom && !FREE_MAIL_DOMAIN.test(dom) && sentDomainsToday.has(dom)) continue; // あとまわし（次の日以降にまた候補）
-    if (!(await emailDomainAcceptsMail(t.email))) continue;
+    if (dom && !FREE_MAIL_DOMAIN.test(dom) && sentDomainsToday.has(dom)) {
+      skipSame += 1;
+      continue; // あとまわし（次の日以降にまた候補）
+    }
+    if (!(await emailDomainAcceptsMail(t.email))) {
+      skipDead += 1;
+      continue;
+    }
     const it: OutreachItem = { method: "email", to: t.email, company: t.company, subject: FOLLOWUP.subject, body: FOLLOWUP_BODY };
     try {
       const r = await sendEmail(it);
@@ -182,6 +191,8 @@ export async function runFollowupAuto(now = new Date()): Promise<{ sent: number;
       await recordOutreach({ ...it, recipient: it.to, status: "failed", error: e instanceof Error ? e.message : String(e), source: SOURCE }).catch(() => undefined);
     }
   }
+  await addMailSkips("sameDomain", skipSame).catch(() => undefined);
+  await addMailSkips("deadDomain", skipDead).catch(() => undefined);
   sentToday += sent;
   const note = `${sent}通を送りました（きょう${sentToday}・残り${Math.max(0, st.eligible.length - sent - failed)}件）`;
   await setSetting(AUTO_KEY, JSON.stringify({ on: true, date, sentToday, note }));

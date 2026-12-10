@@ -1,3 +1,4 @@
+import { addMailSkips } from "./volume";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
 import { jstNow } from "@/lib/social/queue";
@@ -138,11 +139,19 @@ export async function runGakudo(max: number): Promise<GakudoRun> {
   // 2026-12-11 S90：同じ日に同じドメインへ2通以上送らない（塾向け・学童むけを合わせて。だれでも使えるメールは別の人なので除く）。
   //   受け口のないドメインにも送らない（バウンスをへらす）。どちらも「送らない」にはせず、次の回にまた候補になる
   const sentDomainsToday = await todaysSentDomains([SOURCE]).catch(() => new Set<string>());
+  let skipSame = 0;
+  let skipDead = 0;
   for (const t of st.eligible.slice(0, Math.max(0, max))) {
     if (Date.now() - started > 40_000) break;
     const dom = t.email.split("@")[1]?.toLowerCase() ?? "";
-    if (dom && !FREE_MAIL_DOMAIN.test(dom) && sentDomainsToday.has(dom)) continue;
-    if (!(await emailDomainAcceptsMail(t.email))) continue;
+    if (dom && !FREE_MAIL_DOMAIN.test(dom) && sentDomainsToday.has(dom)) {
+      skipSame += 1;
+      continue;
+    }
+    if (!(await emailDomainAcceptsMail(t.email))) {
+      skipDead += 1;
+      continue;
+    }
     const it = item(t.email, t.company);
     try {
       const r = await sendEmail(it);
@@ -155,6 +164,8 @@ export async function runGakudo(max: number): Promise<GakudoRun> {
       await recordOutreach({ ...it, recipient: it.to, status: "failed", error: e instanceof Error ? e.message : String(e), source: SOURCE }).catch(() => undefined);
     }
   }
+  await addMailSkips("sameDomain", skipSame).catch(() => undefined);
+  await addMailSkips("deadDomain", skipDead).catch(() => undefined);
   return { sent, failed, left: st.eligible.length - sent - failed };
 }
 
