@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { emailDomainAcceptsMail } from "./mx";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getGoogleAccessToken, getServiceAccount } from "@/lib/metrics/google-auth";
 import { jstNow } from "@/lib/social/queue";
@@ -711,6 +712,12 @@ export async function runOutreach(opts: { date?: string; days?: number; dry?: bo
     }
     if (sentCount >= controls.maxPerRun) {
       results.push({ ...base, status: "limit" });
+      continue;
+    }
+    // 送る直前に、ドメインにメールの受け口があるかを確かめる（2026-12-11 S60。見つけたときから日がたって、ドメインがなくなっていることがある）。
+    //   はっきり受けられないときだけ送らない（DNS が答えないなど、わからないときは送る）
+    if (!(await emailDomainAcceptsMail(it.to))) {
+      results.push({ ...base, status: "suppressed", error: "ドメインにメールの受け口がない（送るとはね返る）" });
       continue;
     }
     if (opts.dry) {
