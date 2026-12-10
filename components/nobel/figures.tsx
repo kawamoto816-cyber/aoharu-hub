@@ -39781,6 +39781,137 @@ function CpTime() {
   );
 }
 
+function SeqDna() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ゲノムは DNA の中にヌクレオチドの長い列としてしまわれている。ならび方を決める必要があった</title>
+      <rect x="52" y="50" width="26" height="26" rx="17" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="65" y="68" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        A
+      </text>
+      <rect x="84" y="50" width="26" height="26" rx="17" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="97" y="68" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        T
+      </text>
+      <rect x="116" y="50" width="26" height="26" rx="17" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="129" y="68" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        G
+      </text>
+      <rect x="148" y="50" width="26" height="26" rx="17" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="161" y="68" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        C
+      </text>
+      <rect x="180" y="50" width="26" height="26" rx="17" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="193" y="68" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        C
+      </text>
+      <rect x="212" y="50" width="26" height="26" rx="17" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="225" y="68" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        G
+      </text>
+      <rect x="244" y="50" width="26" height="26" rx="17" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="257" y="68" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        A
+      </text>
+      <rect x="276" y="50" width="26" height="26" rx="17" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="289" y="68" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        T
+      </text>
+      <text x="180" y="110" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={RED}>
+        この ならび方は？
+      </text>
+      <text x="180" y="30" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        DNA（ヌクレオチドの長い列）
+      </text>
+    </svg>
+  );
+}
+
+function SeqLabel() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1976年、DNA の分子のはしに放射性の物質で目じるしをつけた</title>
+      <circle cx="60" cy="75" r="12" fill={YEL} stroke={RED} strokeWidth="2" />
+      <rect x="80" y="62" width="26" height="26" rx="5" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="93" y="80" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        A
+      </text>
+      <rect x="112" y="62" width="26" height="26" rx="5" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="125" y="80" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        T
+      </text>
+      <rect x="144" y="62" width="26" height="26" rx="5" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="157" y="80" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        G
+      </text>
+      <rect x="176" y="62" width="26" height="26" rx="5" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="189" y="80" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        C
+      </text>
+      <rect x="208" y="62" width="26" height="26" rx="5" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="221" y="80" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        C
+      </text>
+      <rect x="240" y="62" width="26" height="26" rx="5" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="253" y="80" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        G
+      </text>
+      <rect x="272" y="62" width="26" height="26" rx="5" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="285" y="80" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={BLUE}>
+        A
+      </text>
+      <text x="60" y="115" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        目じるし
+      </text>
+      <text x="180" y="30" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1976年 マクサムとギルバート
+      </text>
+      <text x="220" y="125" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        DNA のはしに放射性の目じるし
+      </text>
+    </svg>
+  );
+}
+
+function SeqGel() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>薬で長さのちがう切れはしをつくり、電気泳動でならべるとならび方がわかる</title>
+      <rect x="40" y="25" width="170" height="115" rx="6" fill="#F1F2F6" stroke={INK} strokeWidth="1.5" />
+      <text x="65" y="40" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        A
+      </text>
+      <text x="105" y="40" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        G
+      </text>
+      <text x="145" y="40" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        C
+      </text>
+      <text x="185" y="40" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        T
+      </text>
+      <rect x="172" y="128" width="26" height="5" fill={INK} />
+      <rect x="52" y="116" width="26" height="5" fill={INK} />
+      <rect x="92" y="104" width="26" height="5" fill={INK} />
+      <rect x="132" y="92" width="26" height="5" fill={INK} />
+      <rect x="132" y="80" width="26" height="5" fill={INK} />
+      <rect x="52" y="68" width="26" height="5" fill={INK} />
+      <rect x="172" y="56" width="26" height="5" fill={INK} />
+      <line x1="220" y1="82" x2="250" y2="82" stroke={INK} strokeWidth="2" />
+      <polygon points="250,76 260,82 250,88" fill={INK} />
+      <text x="305" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        ならび方が
+      </text>
+      <text x="305" y="92" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        わかる
+      </text>
+      <text x="125" y="154" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電気泳動
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -40709,6 +40840,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "cp-mirror": CpMirror,
   "cp-kaon": CpKaon,
   "cp-time": CpTime,
+  "seq-dna": SeqDna,
+  "seq-label": SeqLabel,
+  "seq-gel": SeqGel,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,

@@ -809,7 +809,10 @@ export type NobelFigKey =
   | "ct-image"
   | "cp-mirror"
   | "cp-kaon"
-  | "cp-time";
+  | "cp-time"
+  | "seq-dna"
+  | "seq-label"
+  | "seq-gel";
 
 export interface NobelLaureate {
   id: string;
