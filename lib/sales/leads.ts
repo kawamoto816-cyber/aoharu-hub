@@ -260,12 +260,48 @@ async function robotsDisallow(origin: string): Promise<string[]> {
  * 2ページまで見る（2026-12-08：連絡先なしで除外になる見込み先が多いため）。robots.txt で止められているページは見ない。
  * 「営業お断り」は、見たどのページにあっても optedOut にする。
  */
+// Places のサイトが SNS やリンク集のとき、そこに書かれた本当のサイトを1つたどる（2026-12-11 S57）
+const SNS_OR_HUB_HOST = /(^|\.)(instagram\.com|facebook\.com|fb\.com|twitter\.com|x\.com|tiktok\.com|youtube\.com|youtu\.be|line\.me|lin\.ee|lit\.link|linktr\.ee|linkco\.re|profu\.link|bio\.site|instabio\.cc|potofu\.me|google\.com|goo\.gl|g\.page|apple\.com|w3\.org|schema\.org|gstatic\.com|googleapis\.com|cloudflare\.com|jsdelivr\.net)$/i;
+
+export function isSnsOrHubUrl(url: string): boolean {
+  try {
+    return SNS_OR_HUB_HOST.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** SNS・リンク集のページから、外のサイト（SNS・リンク集以外）への最初のリンクを返す。なければ null */
+export function pickRealSiteLink(html: string): string | null {
+  for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"/gi)) {
+    try {
+      const u = new URL(m[1].replace(/&amp;/g, "&"));
+      // リンク集の「外へ行く」リンク（?url= / ?u= / ?q=）も中身を見る
+      const inner = u.searchParams.get("url") || u.searchParams.get("u") || u.searchParams.get("q");
+      const cand = inner && /^https?:\/\//i.test(inner) ? new URL(inner) : u;
+      if (SNS_OR_HUB_HOST.test(cand.hostname)) continue;
+      if (/\.(png|jpe?g|gif|svg|webp|css|js|ico)(\?|$)/i.test(cand.pathname)) continue;
+      cand.hash = "";
+      return cand.toString();
+    } catch {
+      // 壊れたリンクは飛ばす
+    }
+  }
+  return null;
+}
+
 async function inspectWebsite(
   url: string,
   opts: { deep?: boolean } = {},
 ): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean; unreachable?: boolean }> {
   const subMax = opts.deep ? SUBPAGE_MAX_DEEP : SUBPAGE_MAX;
   try {
+    // SNS・リンク集なら、そこに書かれた本当のサイトを1つたどる。見つからなければ、そのページのまま見る（2026-12-11 S57）
+    if (isSnsOrHubUrl(url)) {
+      const hub = await fetchHtml(url, 6000);
+      const real = hub ? pickRealSiteLink(hub) : null;
+      if (real) url = real;
+    }
     const html = await fetchHtml(url, 6000);
     if (!html) return { email: null, formUrl: null, optedOut: false, unreachable: true }; // トップページが開けなかった（2026-12-11 S47）
     let email = pickEmail(html);
