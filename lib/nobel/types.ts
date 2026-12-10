@@ -783,7 +783,13 @@ export type NobelFigKey =
   | "prigogine-use"
   | "yalow-tiny"
   | "yalow-tracer"
-  | "yalow-measure";
+  | "yalow-measure"
+  | "kapitsa-cold"
+  | "kapitsa-liquefy"
+  | "kapitsa-superfluid"
+  | "cmb-weak"
+  | "cmb-antenna"
+  | "cmb-bigbang";
 
 export interface NobelLaureate {
   id: string;

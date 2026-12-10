@@ -38847,6 +38847,154 @@ function YalowMeasure() {
   );
 }
 
+function KapitsaCold() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても低い温度で物質の性質が変わる。液体ヘリウムはたくさんつくるのがむずかしかった</title>
+      <rect x="60" y="30" width="16" height="90" rx="8" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <rect x="63" y="105" width="10" height="12" rx="5" fill={BLUE} />
+      <text x="68" y="138" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        とても低い温度
+      </text>
+      <path d="M160 40 h30 v20 l20 40 h-70 l20 -40 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <path d="M148 110 l12 -24 h30 l12 24 Z" fill="#DCEBFF" stroke={BLUE} strokeWidth="1" />
+      <text x="175" y="138" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        液体ヘリウム
+      </text>
+      <text x="300" y="68" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        たくさん
+      </text>
+      <text x="300" y="86" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        つくれない？
+      </text>
+    </svg>
+  );
+}
+
+function KapitsaLiquefy() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1934年、液体ヘリウムを大量につくる方法を生み出した</title>
+      <rect x="40" y="45" width="100" height="60" rx="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="72" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ヘリウムを
+      </text>
+      <text x="90" y="88" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        冷やす装置
+      </text>
+      <line x1="150" y1="75" x2="190" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="190,69 200,75 190,81" fill={INK} />
+      <path d="M215 40 h30 v20 l20 40 h-70 l20 -40 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <path d="M203 110 l12 -24 h30 l12 24 Z" fill="#DCEBFF" stroke={BLUE} strokeWidth="1" />
+      <path d="M265 40 h30 v20 l20 40 h-70 l20 -40 Z" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <path d="M253 110 l12 -24 h30 l12 24 Z" fill="#DCEBFF" stroke={BLUE} strokeWidth="1" />
+      <text x="255" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        液体ヘリウムを大量に
+      </text>
+      <text x="90" y="138" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1934年
+      </text>
+    </svg>
+  );
+}
+
+function KapitsaSuperfluid() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1937年、液体ヘリウムが少しもひっかからずに流れる「超流動」を見つけた</title>
+      <path d="M40 60 h140 v50 h-140 Z" fill="#DCEBFF" stroke={BLUE} strokeWidth="2" />
+      <line x1="50" y1="85" x2="80" y2="85" stroke={BLUE} strokeWidth="2" />
+      <polygon points="80,81 88,85 80,89" fill={BLUE} />
+      <line x1="95" y1="85" x2="125" y2="85" stroke={BLUE} strokeWidth="2" />
+      <polygon points="125,81 133,85 125,89" fill={BLUE} />
+      <line x1="140" y1="85" x2="170" y2="85" stroke={BLUE} strokeWidth="2" />
+      <polygon points="170,81 178,85 170,89" fill={BLUE} />
+      <text x="110" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        すいすい流れる
+      </text>
+      <text x="270" y="70" textAnchor="middle" fontSize="14" fontWeight="900" {...T} fill={RED}>
+        超流動
+      </text>
+      <text x="270" y="92" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        少しもひっかからない
+      </text>
+      <text x="180" y="24" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1937年 とても低い温度で
+      </text>
+    </svg>
+  );
+}
+
+function CmbWeak() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>宇宙からの電波は、波長が短くなるほど弱くなると考えられていた</title>
+      <line x1="50" y1="120" x2="320" y2="120" stroke={INK} strokeWidth="1.5" />
+      <line x1="50" y1="120" x2="50" y2="30" stroke={INK} strokeWidth="1.5" />
+      <path d="M60 40 C 140 60, 220 100, 310 112" fill="none" stroke={GRAY} strokeWidth="2.5" strokeDasharray="6 4" />
+      <text x="185" y="140" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        波長が短い →
+      </text>
+      <text x="110" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        強さ
+      </text>
+      <text x="240" y="70" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={GRAY}>
+        だんだん弱くなる？
+      </text>
+    </svg>
+  );
+}
+
+function CmbAntenna() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1964年、波長7cmくらいのマイクロ波が思っていたより強かった。はじめは、はかりまちがいと考えた</title>
+      <path d="M60 110 L120 50 L160 50 L160 110 Z" fill="#F1F2F6" stroke={INK} strokeWidth="2" />
+      <text x="110" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        アンテナ
+      </text>
+      <path d="M200 60 q 6 -8 12 0 t 12 0" fill="none" stroke={RED} strokeWidth="2" />
+      <path d="M212 62 q 6 -8 12 0 t 12 0" fill="none" stroke={RED} strokeWidth="2" />
+      <path d="M224 64 q 6 -8 12 0 t 12 0" fill="none" stroke={RED} strokeWidth="2" />
+      <text x="280" y="66" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        7cmくらいの
+      </text>
+      <text x="280" y="84" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        マイクロ波が強い
+      </text>
+      <text x="280" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={GRAY}>
+        はかりまちがい？
+      </text>
+      <text x="180" y="24" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1964年 ペンジアスとウィルソン
+      </text>
+    </svg>
+  );
+}
+
+function CmbBigbang() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>強いマイクロ波は本当にあった。宇宙のはじまり（ビッグバン）の名ごりと考えられている</title>
+      <circle cx="90" cy="75" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <circle cx="90" cy="75" r="30" fill="none" stroke={RED} strokeWidth="1.5" strokeDasharray="4 4" />
+      <circle cx="90" cy="75" r="46" fill="none" stroke={RED} strokeWidth="1.5" strokeDasharray="4 4" />
+      <text x="90" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        ビッグバン
+      </text>
+      <line x1="150" y1="75" x2="200" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="200,69 210,75 200,81" fill={INK} />
+      <circle cx="270" cy="75" r="40" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="270" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        いまの宇宙に
+      </text>
+      <text x="270" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        のこる名ごり
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -39749,6 +39897,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yalow-tiny": YalowTiny,
   "yalow-tracer": YalowTracer,
   "yalow-measure": YalowMeasure,
+  "kapitsa-cold": KapitsaCold,
+  "kapitsa-liquefy": KapitsaLiquefy,
+  "kapitsa-superfluid": KapitsaSuperfluid,
+  "cmb-weak": CmbWeak,
+  "cmb-antenna": CmbAntenna,
+  "cmb-bigbang": CmbBigbang,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,
