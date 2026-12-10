@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { listRecentOutreach, listRepliedOutreach, salesFunnelStats, salesVariantStats, SALES_FOLDER_ID } from "@/lib/sales/outreach";
-import { countApprovedWaiting, countQueuedWithEmail, harvestCoverage, harvestYield, leadsBreakdown, leadsPipelineStats, listRecentLeads } from "@/lib/sales/leads";
+import { countApprovedWaiting, countQueuedWithEmail, harvestCoverage, harvestYield, leadsByPref, leadsBreakdown, leadsPipelineStats, listRecentLeads } from "@/lib/sales/leads";
 import { approveAllQueuedEmailsAction } from "./actions";
 import { PATTERN_LABEL, VARIANTS, VARIANT_LABEL } from "@/lib/sales/patterns";
 import { getServiceAccount } from "@/lib/metrics/google-auth";
@@ -77,7 +77,7 @@ export default async function AdminSalesPage() {
     );
   }
 
-  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage, volume, coverage, replied, yieldWeek] = await Promise.all([
+  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage, volume, coverage, replied, yieldWeek, byPref] = await Promise.all([
     salesFunnelStats(),
     listRecentOutreach(50),
     leadsPipelineStats(),
@@ -92,6 +92,7 @@ export default async function AdminSalesPage() {
     harvestCoverage().catch(() => null),
     listRepliedOutreach().catch(() => null),
     harvestYield().catch(() => null),
+    leadsByPref().catch(() => null),
   ]);
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "—");
   const openRate = stats.sent ? Math.round((stats.opened / stats.sent) * 100) : 0;
@@ -203,6 +204,37 @@ export default async function AdminSalesPage() {
                 .join("／")}
             </p>
           </div>
+        )}
+        {byPref && byPref.length > 0 && (
+          <details className="mt-3 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs text-slate-600">
+            <summary className="cursor-pointer font-bold text-slate-800">都道府県ごとの見込み先（連絡先あり／なし）</summary>
+            <div className="mt-2 overflow-x-auto">
+              <table className="min-w-full text-left tabular-nums">
+                <thead>
+                  <tr className="text-slate-500">
+                    <th className="py-1 pr-3">都道府県</th>
+                    <th className="py-1 pr-3">ぜんぶ</th>
+                    <th className="py-1 pr-3">メールあり</th>
+                    <th className="py-1 pr-3">フォームだけ</th>
+                    <th className="py-1 pr-3">連絡先なし</th>
+                    <th className="py-1 pr-3">連絡先ありの割合</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {byPref.map((r) => (
+                    <tr key={r.pref} className="border-t border-slate-100">
+                      <td className="py-1 pr-3">{r.pref}</td>
+                      <td className="py-1 pr-3">{r.total}</td>
+                      <td className="py-1 pr-3">{r.email}</td>
+                      <td className="py-1 pr-3">{r.formOnly}</td>
+                      <td className="py-1 pr-3">{r.none}</td>
+                      <td className="py-1 pr-3">{r.total ? `${Math.round(((r.email + r.formOnly) / r.total) * 100)}%` : "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
         )}
         {volume && (
           <p className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs leading-relaxed text-emerald-900">

@@ -911,6 +911,31 @@ export interface LeadsBreakdown {
 const BREAKDOWN_PATTERNS: PatternKey[] = ["juku", "school_support", "high_school", "gakudo", "club"];
 const EXCLUDE_REASONS = ["no_contact", "opt_out_notice", "name_suppressed", "pattern_paused", "bad_contact", "public_gakudo", "public_school"] as const;
 
+/** 管理画面用：都道府県ごとの見込み先の数（連絡先あり／なし）。どの地域を掘ると効くかを見る（2026-12-11 S40。読むだけ） */
+export async function leadsByPref(): Promise<{ pref: string; total: number; email: number; formOnly: number; none: number }[]> {
+  const supabase = getSupabaseAdmin();
+  const m = new Map<string, { total: number; email: number; formOnly: number; none: number }>();
+  for (let from = 0; from < 50000; from += 1000) {
+    const { data, error } = await supabase
+      .from("sales_leads")
+      .select("pref,contact_email,contact_form_url")
+      .order("id", { ascending: true })
+      .range(from, from + 999);
+    if (error) throw new Error(`sales_leads select (by pref): ${error.message}`);
+    for (const r of (data ?? []) as { pref: string | null; contact_email: string | null; contact_form_url: string | null }[]) {
+      const k = r.pref || "（不明）";
+      const v = m.get(k) ?? { total: 0, email: 0, formOnly: 0, none: 0 };
+      v.total += 1;
+      if (r.contact_email) v.email += 1;
+      else if (r.contact_form_url) v.formOnly += 1;
+      else v.none += 1;
+      m.set(k, v);
+    }
+    if ((data?.length ?? 0) < 1000) break;
+  }
+  return [...m.entries()].map(([pref, v]) => ({ pref, ...v })).sort((a, b) => b.total - a.total);
+}
+
 export async function leadsBreakdown(): Promise<LeadsBreakdown> {
   const supabase = getSupabaseAdmin();
   const n = async (q: PromiseLike<{ count: number | null; error: unknown }>): Promise<number> => {
