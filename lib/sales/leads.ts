@@ -65,6 +65,9 @@ const CATEGORY_QUERIES: CategoryQuery[] = [
   { pattern: "high_school", keyword: "私立高等学校", activityLabel: null },
   { pattern: "gakudo", keyword: "民間学童", activityLabel: null },
   { pattern: "gakudo", keyword: "アフタースクール 小学生", activityLabel: null },
+  // 2026-12-11 S39：学童むけの取りこぼしをへらす（SALES_HARVEST_GAKUDO=1 のときだけ探す。公立らしい学童は looksPublicGakudo で外す）
+  { pattern: "gakudo", keyword: "民間学童保育", activityLabel: null },
+  { pattern: "gakudo", keyword: "放課後 学習 教室", activityLabel: null },
 ];
 
 // 民間の学童を拾うのは、環境変数 SALES_HARVEST_GAKUDO=1 のときだけ。
