@@ -6,7 +6,8 @@ const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
 
-const src = fs.readFileSync(path.join(__dirname, "sales-forms", "submit.mjs"), "utf8");
+// SUBMIT_PATH：GitHub の動き（sales-forms.yml）では submit.mjs を /tmp/pw に写して使うので、その場所を渡す
+const src = fs.readFileSync(process.env.SUBMIT_PATH || path.join(__dirname, "sales-forms", "submit.mjs"), "utf8");
 const fnOf = (name) => {
   const i = src.indexOf(`function ${name}(`);
   const j = src.indexOf("\n}\n", i);

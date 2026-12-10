@@ -38,6 +38,13 @@ jobs:
           npx playwright install --with-deps chromium > /dev/null
           sudo apt-get install -y -qq fonts-noto-cjk > /dev/null
           cp "$GITHUB_WORKSPACE/scripts/sales-forms/submit.mjs" /tmp/pw/
+          cp "$GITHUB_WORKSPACE/scripts/check-sales-forms.cjs" /tmp/pw/
+      # 2026-12-11 S108：送る前に、フォーム入力の決まりがこわれていないか確かめる。NG があれば、ここで止まって送らない
+      - name: Check form filling rules
+        working-directory: /tmp/pw
+        env:
+          SUBMIT_PATH: /tmp/pw/submit.mjs
+        run: node check-sales-forms.cjs
       - name: Submit approved forms
         working-directory: /tmp/pw
         env:
