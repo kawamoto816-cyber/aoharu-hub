@@ -274,6 +274,13 @@ async function decodeBody(res: Response): Promise<string> {
   }
 }
 
+/** 中身のない「準備中」「売り出し中のドメイン」のページか（文字が少ないページだけを見る。大きなサイトの「準備中」の一文では判定しない） */
+const PARKED_PATTERN = /このドメイン(は|を)?.{0,10}(売却|販売|購入|取得)|ドメイン.{0,6}(売り出し中|販売中|購入できます)|this domain (is|may be) for sale|buy this domain|domain (is )?parked|parked (free|domain)|coming soon|under construction|ただいま(準備中|工事中)|(サイト|ホームページ)は(現在)?(準備中|工事中|リニューアル中)|現在(準備中|工事中)です/i;
+export function looksParkedPage(html: string): boolean {
+  const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return text.length < 1500 && PARKED_PATTERN.test(text);
+}
+
 /** fetchHtml と同じだが、転送のあとの最後の URL も返す（2026-12-11 S67） */
 async function fetchHtmlFinal(url: string, ms: number): Promise<{ html: string | null; finalUrl: string }> {
   try {
@@ -370,7 +377,7 @@ export function pickRealSiteLink(html: string): string | null {
 async function inspectWebsite(
   url: string,
   opts: { deep?: boolean } = {},
-): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean; unreachable?: boolean; movedTo?: string }> {
+): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean; unreachable?: boolean; movedTo?: string; parked?: boolean }> {
   const subMax = opts.deep ? SUBPAGE_MAX_DEEP : SUBPAGE_MAX;
   try {
     // SNS・リンク集なら、そこに書かれた本当のサイトを1つたどる。見つからなければ、そのページのまま見る（2026-12-11 S57）
@@ -387,6 +394,8 @@ async function inspectWebsite(
     const html = top.html;
     if (!html) return { email: null, formUrl: null, optedOut: false, unreachable: true };
     // 別のドメインへ転送された（サイトが引っ越した）ときは、新しいサイトを見て、呼び出し元に知らせる（2026-12-11 S67）
+    // 2026-12-11 S81：「準備中」「Coming soon」「このドメインは売り出し中」だけのページは、連絡先なしとしてすぐ返す（下のページは見ない）
+    if (looksParkedPage(html)) return { email: null, formUrl: null, optedOut: false, parked: true };
     let movedTo: string | undefined = fromHub;
     if (movedToOtherSite(url, top.finalUrl)) {
       movedTo = top.finalUrl;
@@ -532,7 +541,7 @@ async function inspectWebsite(
  * 連絡先が見つかったら「新規（未着手）」にもどす。営業お断りの表示があれば、その理由で除外のままにする。
  * 見たものは updated_at を今にするので、古い順に少しずつ一巡する。送信はしない（提案・承認の流れは今までどおり）。
  */
-export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number; sameForm: number; unreachable: number; moved: number }> {
+export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number; sameForm: number; unreachable: number; moved: number; parked: number }> {
   const limit = opts.limit ?? 30;
   const budgetMs = opts.budgetMs ?? 90_000;
   const started = Date.now();
@@ -553,6 +562,7 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
   let sameForm = 0;
   let unreachable = 0;
   let moved = 0;
+  let parked = 0;
   for (const row of (data ?? []) as { id: number; name: string; website: string }[]) {
     if (Date.now() - started > budgetMs) break;
     const inspected = await inspectWebsite(row.website, { deep: true });
@@ -580,6 +590,13 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
         .from("sales_leads")
         .update({ contact_email: email, contact_form_url: formUrl, status: "new", exclude_reason: null, updated_at: now })
         .eq("id", row.id);
+    } else if (inspected.parked) {
+      // 「準備中」「売り出し中のドメイン」だけのページ（2026-12-11 S81）。見直しの列のうしろへ（updated_at を60日先にする）
+      parked += 1;
+      await supabase
+        .from("sales_leads")
+        .update({ updated_at: new Date(Date.now() + 60 * 86_400_000).toISOString() })
+        .eq("id", row.id);
     } else if (inspected.unreachable) {
       // トップページが開けなかった（一時的なことが多い）。ふつうより早く、もう一度見に行く（2026-12-11 S47）。
       //   updated_at を「いまから30日前」にして、古い順の列の中ほどに入れる（先頭にはしないので、ずっと開けない先が列をふさがない）。
@@ -593,7 +610,7 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
     }
   }
   await addRevived(revived).catch(() => undefined);
-  return { checked, revived, optedOut: optedOutCount, sameForm, unreachable, moved };
+  return { checked, revived, optedOut: optedOutCount, sameForm, unreachable, moved, parked };
 }
 
 /** そのフォーム（formKey が同じもの）を、ほかの見込み先がもう持っているか（除外の先はのぞく）。2026-12-11 S43 */
@@ -715,7 +732,7 @@ export async function harvestYield(): Promise<{ runs: number; searches: number; 
 export async function harvestLast(): Promise<{
   at: string;
   harvest?: { combos: number; searches: number; found: number; added: number; contact: number; capped: string | null };
-  reinspect?: { checked?: number; revived?: number; optedOut?: number; sameForm?: number; unreachable?: number; moved?: number; error?: string };
+  reinspect?: { checked?: number; revived?: number; optedOut?: number; sameForm?: number; unreachable?: number; moved?: number; parked?: number; error?: string };
   refetch?: { checked?: number; found?: number; capped?: boolean; error?: string };
 } | null> {
   try {
