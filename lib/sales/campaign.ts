@@ -1,9 +1,22 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
 import { jstNow } from "@/lib/social/queue";
-import { formKey, isUsableEmail, isUsableFormUrl, looksNonContactFormUrl, looksNonJuku } from "./contact";
+import {
+  formKey,
+  isUsableEmail,
+  isUsableFormUrl,
+  looksNonContactFormUrl,
+  looksNonJuku,
+} from "./contact";
 import { emailDomainAcceptsMail } from "./mx";
-import { getSalesControls, isResendConfigured, markLeadContacted, recordOutreach, sendEmail, type OutreachItem } from "./outreach";
+import {
+  getSalesControls,
+  isResendConfigured,
+  markLeadContacted,
+  recordOutreach,
+  sendEmail,
+  type OutreachItem,
+} from "./outreach";
 
 // 塾向けのご案内（学びのOS・先生用ダッシュボード・無料お試し）を、過去に営業メールを送った学習塾へ、1通ずつ送る。
 // BCC の一斉送信ではなく、ふだんの営業送信と同じ道を通す（送信停止リスト・バウンス時の自動停止・開封とクリックの記録が効く）。
@@ -18,7 +31,8 @@ export const CAMPAIGN = {
   name: "塾向けご案内（学びのOS・無料お試し）",
   flyer: "https://app.bluespring.co.jp/docs/aoharu-os-juku-flyer.pdf",
   slides: "https://app.bluespring.co.jp/docs/aoharu-os-juku-slides.pdf",
-  subject: "先生お一人でも、生徒ひとりひとりに目が届く｜5教科848単元を30日無料でお試し",
+  subject:
+    "先生お一人でも、生徒ひとりひとりに目が届く｜5教科848単元を30日無料でお試し",
 } as const;
 const SOURCE = `campaign-${CAMPAIGN.id}`;
 // 管理画面で「この宛先には送らない」にした宛先（個別にやりとり中の塾など。返信の記録が無くても外せるように）
@@ -27,24 +41,32 @@ const SKIP_KEY = `sales_campaign_skip:${CAMPAIGN.id}`;
 export async function getCampaignSkips(): Promise<string[]> {
   try {
     const v = JSON.parse((await getSetting(SKIP_KEY)) ?? "[]");
-    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+    return Array.isArray(v)
+      ? v.filter((x): x is string => typeof x === "string")
+      : [];
   } catch {
     return [];
   }
 }
 
-export async function setCampaignSkip(email: string, skip: boolean): Promise<void> {
+export async function setCampaignSkip(
+  email: string,
+  skip: boolean,
+): Promise<void> {
   const e = email.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) throw new Error("メールアドレスの形ではありません");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))
+    throw new Error("メールアドレスの形ではありません");
   const cur = new Set(await getCampaignSkips());
   if (skip) cur.add(e);
   else cur.delete(e);
   await setSetting(SKIP_KEY, JSON.stringify([...cur]));
 }
 
-const OPEN_BEFORE = "以前、志望理由書の添削についてご連絡した、株式会社ブルースプリング「アオハルOS」の川本です。";
+const OPEN_BEFORE =
+  "以前、志望理由書の添削についてご連絡した、株式会社ブルースプリング「アオハルOS」の川本です。";
 // まだ一度もご連絡していない学習塾（見込み先リストで、承認待ち・未着手のもの）には、書き出しだけを変える
-export const OPEN_FIRST = "はじめてご連絡します。学習サービス「アオハルOS」を運営している、株式会社ブルースプリングの川本です。貴塾のホームページに掲載されている連絡先へ、ご案内をお送りしています。";
+export const OPEN_FIRST =
+  "はじめてご連絡します。学習サービス「アオハルOS」を運営している、株式会社ブルースプリングの川本です。貴塾のホームページに掲載されている連絡先へ、ご案内をお送りしています。";
 
 export const CAMPAIGN_BODY = `学習塾の先生へ
 
@@ -78,7 +100,8 @@ ${CAMPAIGN.flyer}
 pr@bluespring.co.jp
 https://app.bluespring.co.jp/juku`;
 
-export const campaignBody = (first: boolean) => (first ? CAMPAIGN_BODY.replace(OPEN_BEFORE, OPEN_FIRST) : CAMPAIGN_BODY);
+export const campaignBody = (first: boolean) =>
+  first ? CAMPAIGN_BODY.replace(OPEN_BEFORE, OPEN_FIRST) : CAMPAIGN_BODY;
 
 export interface CampaignTarget {
   email: string;
@@ -96,16 +119,31 @@ export interface CampaignStatus {
   firstCount: number;
   /** このご案内を送った数 */
   sent: number;
-  excluded: { suppressed: number; bounced: number; replied: number; unusable: number; skipped: number };
+  excluded: {
+    suppressed: number;
+    bounced: number;
+    replied: number;
+    unusable: number;
+    skipped: number;
+    sameDomain: number;
+  };
   /** 「送らない」にした宛先 */
   skips: CampaignTarget[];
   /** 「はじめて」がどの段で減っているか（2026-12-11。少ないときに管理画面に1行で出す） */
-  firstFunnel: { freshLeads: number; alreadySent: number; excluded: number; eligible: number };
+  firstFunnel: {
+    freshLeads: number;
+    alreadySent: number;
+    excluded: number;
+    eligible: number;
+  };
   /** eligible のうち、名前から学習塾ではなさそうな先（2026-12-11 S30。外さず、数を出すだけ） */
   nonJuku: number;
 }
 
-const chunk = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
+const chunk = <T>(a: T[], n: number) =>
+  Array.from({ length: Math.ceil(a.length / n) }, (_, i) =>
+    a.slice(i * n, i * n + n),
+  );
 
 export async function campaignStatus(): Promise<CampaignStatus> {
   const db = getSupabaseAdmin();
@@ -123,7 +161,11 @@ export async function campaignStatus(): Promise<CampaignStatus> {
       .order("id", { ascending: true })
       .range(from, from + 999);
     if (error) throw new Error(`sales_leads select: ${error.message}`);
-    for (const r of (data ?? []) as { name: string; contact_email: string; status: string }[]) {
+    for (const r of (data ?? []) as {
+      name: string;
+      contact_email: string;
+      status: string;
+    }[]) {
       const e = r.contact_email.trim().toLowerCase();
       if (!e) continue;
       if (!leads.has(e)) leads.set(e, r.name);
@@ -133,7 +175,14 @@ export async function campaignStatus(): Promise<CampaignStatus> {
     if ((data?.length ?? 0) < 1000) break;
   }
   const emails = [...leads.keys()];
-  const excluded = { suppressed: 0, bounced: 0, replied: 0, unusable: 0, skipped: 0 };
+  const excluded = {
+    suppressed: 0,
+    bounced: 0,
+    replied: 0,
+    unusable: 0,
+    skipped: 0,
+    sameDomain: 0,
+  };
   const skipSet = new Set(await getCampaignSkips());
   const skips: CampaignTarget[] = [];
 
@@ -143,9 +192,20 @@ export async function campaignStatus(): Promise<CampaignStatus> {
   const replied = new Set<string>();
   const done = new Set<string>();
   for (const part of chunk(emails, 100)) {
-    const { data, error } = await db.from("sales_outreach").select("recipient,source,bounced_at,complained_at,replied_at").eq("method", "email").eq("status", "sent").in("recipient", part);
+    const { data, error } = await db
+      .from("sales_outreach")
+      .select("recipient,source,bounced_at,complained_at,replied_at")
+      .eq("method", "email")
+      .eq("status", "sent")
+      .in("recipient", part);
     if (error) throw new Error(`sales_outreach select: ${error.message}`);
-    for (const r of (data ?? []) as { recipient: string; source: string | null; bounced_at: string | null; complained_at: string | null; replied_at: string | null }[]) {
+    for (const r of (data ?? []) as {
+      recipient: string;
+      source: string | null;
+      bounced_at: string | null;
+      complained_at: string | null;
+      replied_at: string | null;
+    }[]) {
       if (r.source === SOURCE) done.add(r.recipient);
       else sentBefore.add(r.recipient);
       if (r.bounced_at || r.complained_at) bad.add(r.recipient);
@@ -162,20 +222,40 @@ export async function campaignStatus(): Promise<CampaignStatus> {
   }
   const hit = new Set<string>();
   for (const part of chunk([...patterns], 100)) {
-    const { data, error } = await db.from("sales_suppression").select("pattern").in("pattern", part);
+    const { data, error } = await db
+      .from("sales_suppression")
+      .select("pattern")
+      .in("pattern", part);
     if (error) throw new Error(`sales_suppression select: ${error.message}`);
     for (const r of (data ?? []) as { pattern: string }[]) hit.add(r.pattern);
   }
 
   const eligible: CampaignTarget[] = [];
   let base = 0;
-  const firstFunnel = { freshLeads: fresh.size, alreadySent: 0, excluded: 0, eligible: 0 };
-  for (const email of fresh) if (sentBefore.has(email) || done.has(email) || contactedLead.has(email)) firstFunnel.alreadySent++;
+  const firstFunnel = {
+    freshLeads: fresh.size,
+    alreadySent: 0,
+    excluded: 0,
+    eligible: 0,
+  };
+  for (const email of fresh)
+    if (sentBefore.has(email) || done.has(email) || contactedLead.has(email))
+      firstFunnel.alreadySent++;
   for (const email of emails) {
     // はじめての宛先：見込み先リストで「まだ送っていない」になっていて、メールを送った記録もない
-    const first = !sentBefore.has(email) && !done.has(email) && fresh.has(email) && !contactedLead.has(email);
+    const first =
+      !sentBefore.has(email) &&
+      !done.has(email) &&
+      fresh.has(email) &&
+      !contactedLead.has(email);
     if (first) {
-      const out = skipSet.has(email) || !isUsableEmail(email) || hit.has(email) || hit.has(`@${email.split("@")[1]}`) || bad.has(email) || replied.has(email);
+      const out =
+        skipSet.has(email) ||
+        !isUsableEmail(email) ||
+        hit.has(email) ||
+        hit.has(`@${email.split("@")[1]}`) ||
+        bad.has(email) ||
+        replied.has(email);
       if (out) firstFunnel.excluded++;
       else firstFunnel.eligible++;
     }
@@ -186,17 +266,76 @@ export async function campaignStatus(): Promise<CampaignStatus> {
       excluded.skipped++;
       skips.push({ email, company: leads.get(email) ?? "" });
     } else if (!isUsableEmail(email)) excluded.unusable++;
-    else if (hit.has(email) || hit.has(`@${email.split("@")[1]}`)) excluded.suppressed++;
+    else if (hit.has(email) || hit.has(`@${email.split("@")[1]}`))
+      excluded.suppressed++;
     else if (bad.has(email)) excluded.bounced++;
     else if (replied.has(email)) excluded.replied++;
-    else eligible.push({ email, company: leads.get(email) ?? "", ...(first ? { first: true } : {}) });
+    else
+      eligible.push({
+        email,
+        company: leads.get(email) ?? "",
+        ...(first ? { first: true } : {}),
+      });
+  }
+  // はじめての宛先は、同じドメイン（同じ塾の別の教室など）に1通までにまとめる（2026-12-11 S41）。
+  //   このご案内をもう送ったドメイン・以前に送ったドメインにも、はじめての宛先としては送らない。
+  //   gmail.com などのだれでも使えるメールは、別の人なので、まとめない。
+  const FREE_MAIL =
+    /^(gmail\.com|googlemail\.com|yahoo\.co\.jp|ybb\.ne\.jp|icloud\.com|me\.com|outlook\.(jp|com)|hotmail\.(co\.jp|com)|live\.jp|docomo\.ne\.jp|ezweb\.ne\.jp|au\.com|softbank\.ne\.jp|i\.softbank\.jp|nifty\.com|biglobe\.ne\.jp|ocn\.ne\.jp|so-net\.ne\.jp)$/i;
+  const domainOf = (e: string) => e.split("@")[1]?.toLowerCase() ?? "";
+  const usedDomains = new Set<string>();
+  for (const e of [...done, ...sentBefore]) {
+    const d = domainOf(e);
+    if (d && !FREE_MAIL.test(d)) usedDomains.add(d);
+  }
+  for (const t of eligible)
+    if (!t.first) {
+      const d = domainOf(t.email);
+      if (d && !FREE_MAIL.test(d)) usedDomains.add(d);
+    }
+  {
+    const keep: CampaignTarget[] = [];
+    for (const t of eligible) {
+      if (!t.first) {
+        keep.push(t);
+        continue;
+      }
+      const d = domainOf(t.email);
+      if (d && !FREE_MAIL.test(d)) {
+        if (usedDomains.has(d)) {
+          excluded.sameDomain++;
+          continue;
+        }
+        usedDomains.add(d);
+      }
+      keep.push(t);
+    }
+    eligible.length = 0;
+    eligible.push(...keep);
   }
   eligible.sort((a, b) => Number(!!a.first) - Number(!!b.first));
+  firstFunnel.excluded += excluded.sameDomain;
+  firstFunnel.eligible = eligible.filter((t) => t.first).length;
   const nonJuku = eligible.filter((t) => looksNonJuku(t.company)).length;
-  return { base, eligible, firstCount: eligible.filter((t) => t.first).length, sent: done.size, excluded, skips, firstFunnel, nonJuku };
+  return {
+    base,
+    eligible,
+    firstCount: eligible.filter((t) => t.first).length,
+    sent: done.size,
+    excluded,
+    skips,
+    firstFunnel,
+    nonJuku,
+  };
 }
 
-const item = (to: string, company: string, first = false): OutreachItem => ({ method: "email", to, company, subject: CAMPAIGN.subject, body: campaignBody(first) });
+const item = (to: string, company: string, first = false): OutreachItem => ({
+  method: "email",
+  to,
+  company,
+  subject: CAMPAIGN.subject,
+  body: campaignBody(first),
+});
 
 export interface CampaignRun {
   sent: number;
@@ -211,8 +350,20 @@ export interface CampaignRun {
 export async function runCampaign(max?: number): Promise<CampaignRun> {
   const controls = await getSalesControls();
   const st = await campaignStatus();
-  if (controls.paused) return { sent: 0, failed: 0, left: st.eligible.length, note: `送信は止まっています：${controls.pausedReason ?? "理由の記録なし"}` };
-  if (!isResendConfigured()) return { sent: 0, failed: 0, left: st.eligible.length, note: "メール送信（Resend）の設定がありません" };
+  if (controls.paused)
+    return {
+      sent: 0,
+      failed: 0,
+      left: st.eligible.length,
+      note: `送信は止まっています：${controls.pausedReason ?? "理由の記録なし"}`,
+    };
+  if (!isResendConfigured())
+    return {
+      sent: 0,
+      failed: 0,
+      left: st.eligible.length,
+      note: "メール送信（Resend）の設定がありません",
+    };
   const started = Date.now();
   let sent = 0;
   let failed = 0;
@@ -228,13 +379,25 @@ export async function runCampaign(max?: number): Promise<CampaignRun> {
     const it = item(t.email, t.company, !!t.first);
     try {
       const r = await sendEmail(it);
-      await recordOutreach({ ...it, recipient: it.to, status: "sent", external_id: r.id, source: SOURCE });
+      await recordOutreach({
+        ...it,
+        recipient: it.to,
+        status: "sent",
+        external_id: r.id,
+        source: SOURCE,
+      });
       // はじめての宛先は、見込み先リストでも「送信済み」にする（ふだんの営業送信が、同じ塾へ別の文面を送らないように）
       if (t.first) await markLeadContacted(it.to).catch(() => undefined);
       sent++;
     } catch (e) {
       failed++;
-      await recordOutreach({ ...it, recipient: it.to, status: "failed", error: e instanceof Error ? e.message : String(e), source: SOURCE }).catch(() => undefined);
+      await recordOutreach({
+        ...it,
+        recipient: it.to,
+        status: "failed",
+        error: e instanceof Error ? e.message : String(e),
+        source: SOURCE,
+      }).catch(() => undefined);
     }
   }
   return {
@@ -262,7 +425,9 @@ const CEILING_ENV = Number(process.env.SALES_DAILY_CEILING);
 export const AUTO_START = 50;
 export const AUTO_STEP = 30;
 export const AUTO_MAX =
-  Number.isFinite(CEILING_ENV) && CEILING_ENV >= 1 ? Math.min(500, Math.floor(CEILING_ENV)) : 80;
+  Number.isFinite(CEILING_ENV) && CEILING_ENV >= 1
+    ? Math.min(500, Math.floor(CEILING_ENV))
+    : 80;
 const AUTO_KEY = `sales_campaign_auto:${CAMPAIGN.id}`;
 
 export interface CampaignAutoState {
@@ -278,9 +443,17 @@ export interface CampaignAutoState {
 }
 
 export async function getCampaignAuto(): Promise<CampaignAutoState> {
-  const init: CampaignAutoState = { on: false, cap: AUTO_START, date: null, sentToday: 0, note: null };
+  const init: CampaignAutoState = {
+    on: false,
+    cap: AUTO_START,
+    date: null,
+    sentToday: 0,
+    note: null,
+  };
   try {
-    const v = JSON.parse((await getSetting(AUTO_KEY)) ?? "null") as Partial<CampaignAutoState> | null;
+    const v = JSON.parse(
+      (await getSetting(AUTO_KEY)) ?? "null",
+    ) as Partial<CampaignAutoState> | null;
     if (!v || typeof v !== "object") return init;
     return {
       on: v.on === true,
@@ -296,16 +469,41 @@ export async function getCampaignAuto(): Promise<CampaignAutoState> {
 
 export async function setCampaignAutoOn(on: boolean): Promise<void> {
   const cur = await getCampaignAuto();
-  await setSetting(AUTO_KEY, JSON.stringify({ ...cur, on, note: on ? "自動送信をオンにしました" : "自動送信をオフにしました" }));
+  await setSetting(
+    AUTO_KEY,
+    JSON.stringify({
+      ...cur,
+      on,
+      note: on ? "自動送信をオンにしました" : "自動送信をオフにしました",
+    }),
+  );
 }
 
 /** 直近7日の、このご案内の「届かなかった割合」と「苦情の数」 */
-export async function campaignHealth(): Promise<{ sent: number; bounced: number; complained: number }> {
+export async function campaignHealth(): Promise<{
+  sent: number;
+  bounced: number;
+  complained: number;
+}> {
   const db = getSupabaseAdmin();
   const since = new Date(Date.now() - 7 * 86400_000).toISOString();
-  const q = () => db.from("sales_outreach").select("id", { count: "exact", head: true }).eq("source", SOURCE).eq("status", "sent").gte("sent_at", since);
-  const [a, b, c] = await Promise.all([q(), q().not("bounced_at", "is", null), q().not("complained_at", "is", null)]);
-  return { sent: a.count ?? 0, bounced: b.count ?? 0, complained: c.count ?? 0 };
+  const q = () =>
+    db
+      .from("sales_outreach")
+      .select("id", { count: "exact", head: true })
+      .eq("source", SOURCE)
+      .eq("status", "sent")
+      .gte("sent_at", since);
+  const [a, b, c] = await Promise.all([
+    q(),
+    q().not("bounced_at", "is", null),
+    q().not("complained_at", "is", null),
+  ]);
+  return {
+    sent: a.count ?? 0,
+    bounced: b.count ?? 0,
+    complained: c.count ?? 0,
+  };
 }
 
 export interface CampaignAutoRun extends CampaignRun {
@@ -317,9 +515,20 @@ export interface CampaignAutoRun extends CampaignRun {
 }
 
 /** 自動送信を1回ぶん進める（時間切れなら、同じ日にもう一度呼ぶと続きから）。 */
-export async function runCampaignAuto(now = new Date()): Promise<CampaignAutoRun> {
+export async function runCampaignAuto(
+  now = new Date(),
+): Promise<CampaignAutoRun> {
   const state = await getCampaignAuto();
-  const stop = (note: string): CampaignAutoRun => ({ sent: 0, failed: 0, left: 0, note, on: state.on, cap: state.cap, sentToday: state.sentToday, more: false });
+  const stop = (note: string): CampaignAutoRun => ({
+    sent: 0,
+    failed: 0,
+    left: 0,
+    note,
+    on: state.on,
+    cap: state.cap,
+    sentToday: state.sentToday,
+    more: false,
+  });
   if (!state.on) return stop("自動送信はオフです");
   const { date, hour } = jstNow(now);
   const dow = new Date(`${date}T00:00:00Z`).getUTCDay();
@@ -334,8 +543,10 @@ export async function runCampaignAuto(now = new Date()): Promise<CampaignAutoRun
       const h = await campaignHealth().catch(() => null);
       const bounceRate = h && h.sent >= 20 ? h.bounced / h.sent : 0;
       if (!h) note = "送信の記録を読めなかったので、上限はそのままです";
-      else if (h.complained > 0) note = `直近7日に苦情が${h.complained}件あったので、上限はそのままです`;
-      else if (bounceRate > 0.02) note = `直近7日に届かなかった割合が${Math.round(bounceRate * 1000) / 10}%だったので、上限はそのままです`;
+      else if (h.complained > 0)
+        note = `直近7日に苦情が${h.complained}件あったので、上限はそのままです`;
+      else if (bounceRate > 0.02)
+        note = `直近7日に届かなかった割合が${Math.round(bounceRate * 1000) / 10}%だったので、上限はそのままです`;
       else if (cap < AUTO_MAX) {
         cap = Math.min(AUTO_MAX, cap + AUTO_STEP);
         note = `上限を${cap}件にふやしました`;
@@ -345,20 +556,55 @@ export async function runCampaignAuto(now = new Date()): Promise<CampaignAutoRun
   }
   const room = cap - sentToday;
   if (room <= 0) {
-    await setSetting(AUTO_KEY, JSON.stringify({ on: true, cap, date, sentToday, note: note ?? "きょうの上限まで送りました" }));
-    return { sent: 0, failed: 0, left: 0, note: "きょうの上限まで送りました", on: true, cap, sentToday, more: false };
+    await setSetting(
+      AUTO_KEY,
+      JSON.stringify({
+        on: true,
+        cap,
+        date,
+        sentToday,
+        note: note ?? "きょうの上限まで送りました",
+      }),
+    );
+    return {
+      sent: 0,
+      failed: 0,
+      left: 0,
+      note: "きょうの上限まで送りました",
+      on: true,
+      cap,
+      sentToday,
+      more: false,
+    };
   }
   const r = await runCampaign(room);
   sentToday += r.sent;
-  const lastNote = r.note ?? note ?? `${r.sent}通を送りました（きょう${sentToday}／上限${cap}・残り${r.left}件）`;
-  await setSetting(AUTO_KEY, JSON.stringify({ on: true, cap, date, sentToday, note: lastNote }));
-  return { ...r, note: lastNote, on: true, cap, sentToday, more: !r.note && r.sent > 0 && r.left > 0 && sentToday < cap };
+  const lastNote =
+    r.note ??
+    note ??
+    `${r.sent}通を送りました（きょう${sentToday}／上限${cap}・残り${r.left}件）`;
+  await setSetting(
+    AUTO_KEY,
+    JSON.stringify({ on: true, cap, date, sentToday, note: lastNote }),
+  );
+  return {
+    ...r,
+    note: lastNote,
+    on: true,
+    cap,
+    sentToday,
+    more: !r.note && r.sent > 0 && r.left > 0 && sentToday < cap,
+  };
 }
 
 /** 文面の確認用に、自分あてへ1通だけ送る（送信の記録には入れない） */
 export async function sendCampaignTest(to: string): Promise<void> {
-  if (!isResendConfigured()) throw new Error("メール送信（Resend）の設定がありません");
-  await sendEmail({ ...item(to, "（確認用）"), subject: `【確認用】${CAMPAIGN.subject}` });
+  if (!isResendConfigured())
+    throw new Error("メール送信（Resend）の設定がありません");
+  await sendEmail({
+    ...item(to, "（確認用）"),
+    subject: `【確認用】${CAMPAIGN.subject}`,
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -375,9 +621,11 @@ export async function sendCampaignTest(to: string): Promise<void> {
 const FORM_SOURCE = `campaign-form-${CAMPAIGN.id}`;
 export const FORM_BATCH = 30;
 
-const FORM_OPEN_FIRST = "はじめてご連絡します。学習サービス「アオハルOS」を運営している、株式会社ブルースプリングの川本と申します。";
+const FORM_OPEN_FIRST =
+  "はじめてご連絡します。学習サービス「アオハルOS」を運営している、株式会社ブルースプリングの川本と申します。";
 // 以前にフォームからご連絡した学習塾へ、改めて送るときの書き出し
-export const FORM_OPEN_AGAIN = "以前、お問い合わせフォームよりご連絡した、株式会社ブルースプリング「アオハルOS」の川本です。たびたびのご連絡、失礼いたします。";
+export const FORM_OPEN_AGAIN =
+  "以前、お問い合わせフォームよりご連絡した、株式会社ブルースプリング「アオハルOS」の川本です。たびたびのご連絡、失礼いたします。";
 
 export const CAMPAIGN_FORM_BODY = `学習塾の先生へ
 
@@ -408,7 +656,10 @@ export interface CampaignFormTarget {
   company: string;
 }
 
-export const campaignFormBody = (again: boolean) => (again ? CAMPAIGN_FORM_BODY.replace(FORM_OPEN_FIRST, FORM_OPEN_AGAIN) : CAMPAIGN_FORM_BODY);
+export const campaignFormBody = (again: boolean) =>
+  again
+    ? CAMPAIGN_FORM_BODY.replace(FORM_OPEN_FIRST, FORM_OPEN_AGAIN)
+    : CAMPAIGN_FORM_BODY;
 
 export interface CampaignFormStatus {
   /** これから並べられるフォーム（まだ一度も送っていない塾） */
@@ -472,9 +723,16 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
       .order("id", { ascending: true })
       .range(from, from + 999);
     if (error) throw new Error(`sales_leads select: ${error.message}`);
-    for (const r of (data ?? []) as { name: string; contact_form_url: string }[]) {
+    for (const r of (data ?? []) as {
+      name: string;
+      contact_form_url: string;
+    }[]) {
       const u = r.contact_form_url.trim().toLowerCase();
-      if (!isUsableFormUrl(u) || /^https?:\/\/(lin\.ee|line\.me|page\.line\.me)\//.test(u)) continue;
+      if (
+        !isUsableFormUrl(u) ||
+        /^https?:\/\/(lin\.ee|line\.me|page\.line\.me)\//.test(u)
+      )
+        continue;
       if (!leads.has(u)) leads.set(u, r.name);
     }
     if ((data?.length ?? 0) < 1000) break;
@@ -484,16 +742,24 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
   // 2. もう記録のあるフォーム（送信待ち・送信済み・見送り・失敗のどれでも）には並べない
   const touched = new Set<string>();
   for (const part of chunk(urls, 50)) {
-    const { data, error } = await db.from("sales_outreach").select("recipient").eq("method", "form").in("recipient", part);
+    const { data, error } = await db
+      .from("sales_outreach")
+      .select("recipient")
+      .eq("method", "form")
+      .in("recipient", part);
     if (error) throw new Error(`sales_outreach select: ${error.message}`);
-    for (const r of (data ?? []) as { recipient: string }[]) touched.add(r.recipient);
+    for (const r of (data ?? []) as { recipient: string }[])
+      touched.add(r.recipient);
   }
 
   // 3. 送信停止（フォームのURLそのもの、または同じドメインのメールで受信拒否があった先）
   const patterns = [...new Set(urls.flatMap((u) => [u, `@${hostOf(u)}`]))];
   const hit = new Set<string>();
   for (const part of chunk(patterns, 50)) {
-    const { data, error } = await db.from("sales_suppression").select("pattern").in("pattern", part);
+    const { data, error } = await db
+      .from("sales_suppression")
+      .select("pattern")
+      .in("pattern", part);
     if (error) throw new Error(`sales_suppression select: ${error.message}`);
     for (const r of (data ?? []) as { pattern: string }[]) hit.add(r.pattern);
   }
@@ -535,9 +801,13 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
       .order("id", { ascending: true })
       .range(from, from + 999);
     if (error) throw new Error(`sales_leads select: ${error.message}`);
-    for (const r of (data ?? []) as { name: string; contact_form_url: string }[]) {
+    for (const r of (data ?? []) as {
+      name: string;
+      contact_form_url: string;
+    }[]) {
       const u = r.contact_form_url.trim().toLowerCase();
-      if (isUsableFormUrl(u) && !old.has(u) && !leads.has(u)) old.set(u, r.name);
+      if (isUsableFormUrl(u) && !old.has(u) && !leads.has(u))
+        old.set(u, r.name);
     }
     if ((data?.length ?? 0) < 1000) break;
   }
@@ -546,32 +816,54 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
   const inCampaign = new Set<string>(); // このご案内で、もう並べた・送った
   const answered = new Set<string>(); // 返信・苦情の記録がある
   for (const part of chunk(oldUrls, 50)) {
-    const { data, error } = await db.from("sales_outreach").select("recipient,status,source,replied_at,complained_at").eq("method", "form").in("recipient", part);
+    const { data, error } = await db
+      .from("sales_outreach")
+      .select("recipient,status,source,replied_at,complained_at")
+      .eq("method", "form")
+      .in("recipient", part);
     if (error) throw new Error(`sales_outreach select: ${error.message}`);
-    for (const r of (data ?? []) as { recipient: string; status: string; source: string | null; replied_at: string | null; complained_at: string | null }[]) {
+    for (const r of (data ?? []) as {
+      recipient: string;
+      status: string;
+      source: string | null;
+      replied_at: string | null;
+      complained_at: string | null;
+    }[]) {
       if (r.source === FORM_SOURCE) inCampaign.add(r.recipient);
       else if (r.status === "manual_sent") sentOk.add(r.recipient);
       if (r.replied_at || r.complained_at) answered.add(r.recipient);
     }
   }
   const oldHit = new Set<string>();
-  for (const part of chunk([...new Set(oldUrls.flatMap((u) => [u, `@${hostOf(u)}`]))], 50)) {
-    const { data, error } = await db.from("sales_suppression").select("pattern").in("pattern", part);
+  for (const part of chunk(
+    [...new Set(oldUrls.flatMap((u) => [u, `@${hostOf(u)}`]))],
+    50,
+  )) {
+    const { data, error } = await db
+      .from("sales_suppression")
+      .select("pattern")
+      .in("pattern", part);
     if (error) throw new Error(`sales_suppression select: ${error.message}`);
-    for (const r of (data ?? []) as { pattern: string }[]) oldHit.add(r.pattern);
+    for (const r of (data ?? []) as { pattern: string }[])
+      oldHit.add(r.pattern);
   }
   const again: CampaignFormTarget[] = [];
   const againExcluded = { replied: 0, suppressed: 0 };
   for (const u of oldUrls) {
     if (!sentOk.has(u) || inCampaign.has(u)) continue;
-    if (oldHit.has(u) || oldHit.has(`@${hostOf(u)}`)) againExcluded.suppressed++;
+    if (oldHit.has(u) || oldHit.has(`@${hostOf(u)}`))
+      againExcluded.suppressed++;
     else if (answered.has(u)) againExcluded.replied++;
     else again.push({ url: u, company: old.get(u) ?? "" });
   }
 
   // 4. このご案内で並べたもののいま
   const count = async (status: string[], source?: string) => {
-    let q = db.from("sales_outreach").select("id", { count: "exact", head: true }).eq("method", "form").in("status", status);
+    let q = db
+      .from("sales_outreach")
+      .select("id", { count: "exact", head: true })
+      .eq("method", "form")
+      .in("status", status);
     if (source) q = q.eq("source", source);
     const { count: n, error } = await q;
     if (error) throw new Error(`sales_outreach count: ${error.message}`);
@@ -579,18 +871,35 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
   };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const leadCount = async (f: (q: any) => any) => {
-    const { count: n, error } = await f(db.from("sales_leads").select("id", { count: "exact", head: true }).eq("pattern_key", "juku"));
+    const { count: n, error } = await f(
+      db
+        .from("sales_leads")
+        .select("id", { count: "exact", head: true })
+        .eq("pattern_key", "juku"),
+    );
     if (error) throw new Error(`sales_leads count: ${error.message}`);
     return (n as number | null) ?? 0;
   };
-  const [waiting, sent, skipped, failed, queueAll, jukuAll, noContact, excludedAll, withEmail] = await Promise.all([
+  const [
+    waiting,
+    sent,
+    skipped,
+    failed,
+    queueAll,
+    jukuAll,
+    noContact,
+    excludedAll,
+    withEmail,
+  ] = await Promise.all([
     count(["manual"], FORM_SOURCE),
     count(["manual_sent"], FORM_SOURCE),
     count(["skipped"], FORM_SOURCE),
     count(["failed"], FORM_SOURCE),
     count(["manual"]),
     leadCount((q) => q),
-    leadCount((q) => q.eq("status", "excluded").eq("exclude_reason", "no_contact")),
+    leadCount((q) =>
+      q.eq("status", "excluded").eq("exclude_reason", "no_contact"),
+    ),
     leadCount((q) => q.eq("status", "excluded")),
     leadCount((q) => q.not("contact_email", "is", null)),
   ]);
@@ -602,20 +911,54 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
     formOnly: urls.length,
     ...drop,
   };
-  const nonJuku = { eligible: eligible.filter((t) => looksNonJuku(t.company)).length, again: again.filter((t) => looksNonJuku(t.company)).length };
-  const nonContact = { eligible: eligible.filter((t) => looksNonContactFormUrl(t.url)).length, again: again.filter((t) => looksNonContactFormUrl(t.url)).length };
-  return { eligible, again, againExcluded, waiting, sent, skipped, failed, queueAll, funnel, nonJuku, nonContact };
+  const nonJuku = {
+    eligible: eligible.filter((t) => looksNonJuku(t.company)).length,
+    again: again.filter((t) => looksNonJuku(t.company)).length,
+  };
+  const nonContact = {
+    eligible: eligible.filter((t) => looksNonContactFormUrl(t.url)).length,
+    again: again.filter((t) => looksNonContactFormUrl(t.url)).length,
+  };
+  return {
+    eligible,
+    again,
+    againExcluded,
+    waiting,
+    sent,
+    skipped,
+    failed,
+    queueAll,
+    funnel,
+    nonJuku,
+    nonContact,
+  };
 }
 
 /** フォーム宛てのご案内を、送信待ちの列に並べる（1回に FORM_BATCH 件まで）。送るのは、平日12:30 の自動送信 */
-export async function enqueueCampaignForms(n = FORM_BATCH, again = false): Promise<{ queued: number; left: number; note?: string }> {
+export async function enqueueCampaignForms(
+  n = FORM_BATCH,
+  again = false,
+): Promise<{ queued: number; left: number; note?: string }> {
   const controls = await getSalesControls();
   const st = await campaignFormStatus();
   const list = again ? st.again : st.eligible;
-  if (controls.paused) return { queued: 0, left: list.length, note: `送信は止まっています：${controls.pausedReason ?? "理由の記録なし"}` };
+  if (controls.paused)
+    return {
+      queued: 0,
+      left: list.length,
+      note: `送信は止まっています：${controls.pausedReason ?? "理由の記録なし"}`,
+    };
   let queued = 0;
   for (const t of list.slice(0, Math.max(1, Math.min(n, 150)))) {
-    await recordOutreach({ method: "form", recipient: t.url, company: t.company, subject: CAMPAIGN.subject, body: campaignFormBody(again), status: "manual", source: FORM_SOURCE });
+    await recordOutreach({
+      method: "form",
+      recipient: t.url,
+      company: t.company,
+      subject: CAMPAIGN.subject,
+      body: campaignFormBody(again),
+      status: "manual",
+      source: FORM_SOURCE,
+    });
     queued++;
   }
   return { queued, left: list.length - queued };

@@ -124,7 +124,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
             これから送れる {st.eligible.length} 件のうち、以前に送った塾 {st.eligible.length - st.firstCount} 件・はじめての塾 {st.firstCount} 件
           </p>
           <p className="mt-2 text-xs text-slate-500">
-            送らない宛先：送信停止 {st.excluded.suppressed}・届かなかった／苦情 {st.excluded.bounced}・返信あり {st.excluded.replied}・送れないアドレス {st.excluded.unusable}・「送らない」にした {st.excluded.skipped}
+            送らない宛先：送信停止 {st.excluded.suppressed}・届かなかった／苦情 {st.excluded.bounced}・返信あり {st.excluded.replied}・送れないアドレス {st.excluded.unusable}・「送らない」にした {st.excluded.skipped}・同じドメインへの2通め（はじめての宛先） {st.excluded.sameDomain}
           </p>
           <p className="mt-2 rounded-lg bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
             「返信あり」は、返信の記録（営業エージェントへの報告）がある宛先だけです。お試しのコードを出した塾など、個別にやりとりしている宛先は、下の一覧の「送らない」で外してください。
