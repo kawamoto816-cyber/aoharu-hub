@@ -24,8 +24,15 @@ export async function GET(req: Request) {
     // 新しく拾うのに60秒、そのあと「連絡先なし」で除外になった先のサイトを見直すのに120秒（2026-12-08、12-10 に 35秒→120秒・15件→40件）。
     // 見直しは Places API を使わない（公式サイトを読むだけ）ので、費用はかからない。
     // 2026-12-10：拾う時間を 60秒→100秒（サイトの URL を検索でまとめて取り、サイトは6件ずつ同時に見る）。見直しは 100秒。
+    // 2026-12-11 じゅんさん「見込み先探しの有効策を」：?only=reinspect のときは、見直しだけを長く回す（Places は使わない＝無料）。
+    //   連絡先なしで外れている先（サイトはある）が5,000件あまりあるので、毎時の実行で見直して、送れる先にもどす。
+    if (new URL(req.url).searchParams.get("only") === "reinspect") {
+      const reinspect = await reinspectNoContact({ limit: 400, budgetMs: 200_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
+      await setSetting("sales_reinspect_last", JSON.stringify({ at: new Date().toISOString(), reinspect })).catch(() => undefined);
+      return NextResponse.json({ ok: true, only: "reinspect", reinspect }, { headers: { "Cache-Control": "no-store" } });
+    }
     const result = await harvestNext({ budgetMs: 100_000 });
-    const reinspect = await reinspectNoContact({ limit: 40, budgetMs: 100_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
+    const reinspect = await reinspectNoContact({ limit: 150, budgetMs: 100_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
     // 2026-12-11：サイトの URL がわからなかった先は、地図の情報で URL を取りなおす（くわしい情報の月の上限を日割りにした中で。20秒）
     const refetch = await refetchMissingWebsites({ limit: 10, budgetMs: 20_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
     // 2026-12-11 S44：最後の1回の結果を、管理画面に出すためにのこす（読むだけ）

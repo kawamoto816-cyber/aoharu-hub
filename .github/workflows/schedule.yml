@@ -33,6 +33,7 @@ on:
     - cron: "0 3 * * *"     # 12:00 JST SEO記事の取り込み
     - cron: "0 4 * * *"     # 13:00 JST 法人営業の返信記録の取り込み
     - cron: "15 */3 * * *"  # 3時間おき 見込み先のハーベスト (Google Places API)
+    - cron: "45 * * * *"    # 毎時 連絡先なしの見込み先の見直し (サイトを読みなおすだけ。Places は使わない＝無料。2026-12-11)
     - cron: "50 20 * * *"   # 05:50 JST テンプレート提案の書き出し (エージェント実行前)
     - cron: "0 18 * * 0"    # 月曜 03:00 JST Threads/Instagram トークン更新
     - cron: "20 23,0-12 * * *"  # 08:20〜21:20 JST 1時間おき ショート動画の投稿
@@ -41,7 +42,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "metrics | run-queue | shorts-publish | sales | refresh-tokens | health | onboarding | guide-ingest | sales-replies-ingest | sales-leads-harvest | sales-leads-candidates"
+        description: "metrics | run-queue | shorts-publish | sales | refresh-tokens | health | onboarding | guide-ingest | sales-replies-ingest | sales-leads-harvest | sales-leads-reinspect | sales-leads-candidates"
         default: "run-queue"
 jobs:
   run:
@@ -63,6 +64,8 @@ jobs:
             echo "job=sales-replies-ingest" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "15 */3 * * *" ]; then
             echo "job=sales-leads-harvest" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "45 * * * *" ]; then
+            echo "job=sales-leads-reinspect" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "50 20 * * *" ]; then
             echo "job=sales-leads-candidates" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "20 23,0-12 * * *" ]; then
@@ -92,6 +95,8 @@ jobs:
             url="https://app.bluespring.co.jp/internal/sales/replies/ingest?all=1"
           elif [ "${{ steps.pick.outputs.job }}" = "sales-leads-harvest" ]; then
             url="https://app.bluespring.co.jp/internal/sales/leads/harvest"
+          elif [ "${{ steps.pick.outputs.job }}" = "sales-leads-reinspect" ]; then
+            url="https://app.bluespring.co.jp/internal/sales/leads/harvest?only=reinspect"
           elif [ "${{ steps.pick.outputs.job }}" = "sales-leads-candidates" ]; then
             url="https://app.bluespring.co.jp/internal/sales/leads/candidates"
           elif [ "${{ steps.pick.outputs.job }}" = "shorts-publish" ]; then

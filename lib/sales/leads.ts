@@ -555,6 +555,8 @@ async function inspectWebsite(
  * 連絡先が見つかったら「新規（未着手）」にもどす。営業お断りの表示があれば、その理由で除外のままにする。
  * 見たものは updated_at を今にするので、古い順に少しずつ一巡する。送信はしない（提案・承認の流れは今までどおり）。
  */
+const REINSPECT_PARALLEL = 8;
+
 export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number; sameForm: number; unreachable: number; moved: number; parked: number; lineTel: number; sameEmail: number }> {
   const limit = opts.limit ?? 30;
   const budgetMs = opts.budgetMs ?? 90_000;
@@ -579,9 +581,19 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
   let parked = 0;
   let lineTel = 0;
   let sameEmail = 0;
-  for (const row of (data ?? []) as { id: number; name: string; website: string }[]) {
+  // 2026-12-11 じゅんさん「見込み先探しの有効策を」：サイトを見るところを、REINSPECT_PARALLEL 件ずつ同時にする
+  //   （連絡先なしの先が5,000件あまりあり、1件ずつでは1日に見られる数が少なすぎるため。記録の書きこみは1件ずつ）。
+  const allRows = (data ?? []) as { id: number; name: string; website: string }[];
+  const inspectedById = new Map<number, Awaited<ReturnType<typeof inspectWebsite>>>();
+  for (let i = 0; i < allRows.length; i += REINSPECT_PARALLEL) {
     if (Date.now() - started > budgetMs) break;
-    const inspected = await inspectWebsite(row.website, { deep: true });
+    const chunk = allRows.slice(i, i + REINSPECT_PARALLEL);
+    const res = await Promise.all(chunk.map((r) => inspectWebsite(r.website, { deep: true })));
+    chunk.forEach((r, k) => inspectedById.set(r.id, res[k]));
+  }
+  for (const row of allRows) {
+    const inspected = inspectedById.get(row.id);
+    if (!inspected) break; // 時間切れで見られなかった分は、次の回に
     let email = isUsableEmail(inspected.email) ? inspected.email : null;
     if (email && !(await emailDomainAcceptsMail(email))) email = null; // 受け口のないドメインは使わない（2026-12-10）
     // 同じメールがほかの見込み先にもうついているなら使わない（同じ宛先に2通送らない。2026-12-11 S95）
