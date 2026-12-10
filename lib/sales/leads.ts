@@ -681,7 +681,7 @@ export async function harvestYield(): Promise<{ runs: number; searches: number; 
 export async function harvestLast(): Promise<{
   at: string;
   harvest?: { combos: number; searches: number; found: number; added: number; contact: number; capped: string | null };
-  reinspect?: { checked?: number; revived?: number; optedOut?: number; sameForm?: number; unreachable?: number; error?: string };
+  reinspect?: { checked?: number; revived?: number; optedOut?: number; sameForm?: number; unreachable?: number; moved?: number; error?: string };
   refetch?: { checked?: number; found?: number; capped?: boolean; error?: string };
 } | null> {
   try {
