@@ -834,6 +834,16 @@ async function main() {
 
   const tally = rows.reduce((a, r) => ((a[r.status] = (a[r.status] || 0) + 1), a), {});
   log("集計:", JSON.stringify(tally));
+  // 2026-12-11 S77：送れなかった理由ごとの件数（朝に何がつまったか一目でわかるように）。理由は備考の最初の「:」「(」「（」「[」の前まで
+  const reasonOf = (note) => String(note || "").split(/[:：(（\[]/)[0].trim().slice(0, 40) || "（理由なし）";
+  const reasons = new Map();
+  for (const r of rows) {
+    if (r.status === "sent" || r.status === "dry") continue;
+    const k = `${r.status}：${reasonOf(r.note)}`;
+    reasons.set(k, (reasons.get(k) || 0) + 1);
+  }
+  const reasonLines = [...reasons.entries()].sort((a, b) => b[1] - a[1]);
+  if (reasonLines.length) log("理由ごと:", reasonLines.map(([k, n]) => `${k} ${n}件`).join(" / "));
   writeFileSync(join(OUT_DIR, "summary.tsv"), ["法人名\tURL\t結果\t備考", ...rows.map((r) => [r.company, r.url, r.status, r.note].join("\t"))].join("\n"));
   if (process.env.GITHUB_STEP_SUMMARY) {
     const md = [
@@ -841,6 +851,7 @@ async function main() {
       "",
       `送信 ${tally.sent || 0} / 見送り ${tally.skipped || 0} / 失敗 ${tally.failed || 0}${DRY ? ` / 入力OK ${tally.dry || 0}` : ""}`,
       "",
+      ...(reasonLines.length ? ["**送れなかった理由ごと**", "", "| 理由 | 件数 |", "|---|---|", ...reasonLines.map(([k, n]) => `| ${k.replace(/\|/g, "／")} | ${n} |`), ""] : []),
       "| 法人名 | 結果 | 備考 |",
       "|---|---|---|",
       ...rows.map((r) => `| ${r.company.replace(/\|/g, "／")} | ${r.status} | ${r.note.replace(/\|/g, "／")} |`),
