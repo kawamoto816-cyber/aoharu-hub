@@ -39228,6 +39228,154 @@ function PmitchellFlow() {
   );
 }
 
+function RzLong() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>DNA はとても長い分子。決まった場所で切る道具がほしい</title>
+      <line x1="30" y1="69" x2="330" y2="69" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="30" y1="81" x2="330" y2="81" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="36" y1="69" x2="36" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="46" y1="69" x2="46" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="56" y1="69" x2="56" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="66" y1="69" x2="66" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="76" y1="69" x2="76" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="86" y1="69" x2="86" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="96" y1="69" x2="96" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="106" y1="69" x2="106" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="116" y1="69" x2="116" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="126" y1="69" x2="126" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="136" y1="69" x2="136" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="146" y1="69" x2="146" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="156" y1="69" x2="156" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="166" y1="69" x2="166" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="176" y1="69" x2="176" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="186" y1="69" x2="186" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="196" y1="69" x2="196" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="206" y1="69" x2="206" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="216" y1="69" x2="216" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="226" y1="69" x2="226" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="236" y1="69" x2="236" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="246" y1="69" x2="246" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="256" y1="69" x2="256" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="266" y1="69" x2="266" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="276" y1="69" x2="276" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="286" y1="69" x2="286" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="296" y1="69" x2="296" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="306" y1="69" x2="306" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="316" y1="69" x2="316" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="326" y1="69" x2="326" y2="81" stroke={BLUE} strokeWidth="1" />
+      <text x="180" y="40" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        とても長い DNA
+      </text>
+      <text x="180" y="120" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        決まった場所で切る道具は？
+      </text>
+    </svg>
+  );
+}
+
+function RzCut() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>制限酵素は、DNA の決まった並びのところで DNA を切る</title>
+      <line x1="30" y1="69" x2="160" y2="69" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="30" y1="81" x2="160" y2="81" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="36" y1="69" x2="36" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="46" y1="69" x2="46" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="56" y1="69" x2="56" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="66" y1="69" x2="66" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="76" y1="69" x2="76" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="86" y1="69" x2="86" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="96" y1="69" x2="96" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="106" y1="69" x2="106" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="116" y1="69" x2="116" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="126" y1="69" x2="126" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="136" y1="69" x2="136" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="146" y1="69" x2="146" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="156" y1="69" x2="156" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="200" y1="69" x2="330" y2="69" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="200" y1="81" x2="330" y2="81" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="206" y1="69" x2="206" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="216" y1="69" x2="216" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="226" y1="69" x2="226" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="236" y1="69" x2="236" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="246" y1="69" x2="246" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="256" y1="69" x2="256" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="266" y1="69" x2="266" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="276" y1="69" x2="276" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="286" y1="69" x2="286" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="296" y1="69" x2="296" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="306" y1="69" x2="306" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="316" y1="69" x2="316" y2="81" stroke={BLUE} strokeWidth="1" />
+      <line x1="326" y1="69" x2="326" y2="81" stroke={BLUE} strokeWidth="1" />
+      <rect x="150" y="58" width="60" height="34" rx="6" fill="#FFF4D6" stroke={INK} strokeWidth="1.5" />
+      <text x="180" y="79" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        決まった並び
+      </text>
+      <circle cx="174" cy="34" r="5" fill="none" stroke={RED} strokeWidth="2" />
+      <circle cx="186" cy="34" r="5" fill="none" stroke={RED} strokeWidth="2" />
+      <line x1="176" y1="38" x2="183" y2="52" stroke={RED} strokeWidth="2" />
+      <line x1="184" y1="38" x2="177" y2="52" stroke={RED} strokeWidth="2" />
+      <text x="180" y="125" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        制限酵素がここで切る
+      </text>
+    </svg>
+  );
+}
+
+function RzUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>切った DNA の切れはしで、遺伝子の地図づくりや研究ができる</title>
+      <line x1="30" y1="54" x2="100" y2="54" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="30" y1="66" x2="100" y2="66" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="36" y1="54" x2="36" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="46" y1="54" x2="46" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="56" y1="54" x2="56" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="66" y1="54" x2="66" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="76" y1="54" x2="76" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="86" y1="54" x2="86" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="96" y1="54" x2="96" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="130" y1="54" x2="200" y2="54" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="130" y1="66" x2="200" y2="66" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="136" y1="54" x2="136" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="146" y1="54" x2="146" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="156" y1="54" x2="156" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="166" y1="54" x2="166" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="176" y1="54" x2="176" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="186" y1="54" x2="186" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="196" y1="54" x2="196" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="230" y1="54" x2="300" y2="54" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="230" y1="66" x2="300" y2="66" stroke={BLUE} strokeWidth="2.5" />
+      <line x1="236" y1="54" x2="236" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="246" y1="54" x2="246" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="256" y1="54" x2="256" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="266" y1="54" x2="266" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="276" y1="54" x2="276" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="286" y1="54" x2="286" y2="66" stroke={BLUE} strokeWidth="1" />
+      <line x1="296" y1="54" x2="296" y2="66" stroke={BLUE} strokeWidth="1" />
+      <text x="180" y="30" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        DNA の切れはし
+      </text>
+      <rect x="25" y="95" width="80" height="30" rx="6" fill="#EEF7EE" stroke={GREEN} strokeWidth="1.5" />
+      <rect x="140" y="95" width="80" height="30" rx="6" fill="#EEF7EE" stroke={GREEN} strokeWidth="1.5" />
+      <rect x="255" y="95" width="80" height="30" rx="6" fill="#EEF7EE" stroke={GREEN} strokeWidth="1.5" />
+      <text x="65" y="114" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        遺伝子の地図
+      </text>
+      <text x="180" y="114" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        つくりを調べる
+      </text>
+      <text x="295" y="114" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        組みかえる
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        遺伝子の研究の道具になった
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -40139,6 +40287,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "pmitchell-atp": PmitchellAtp,
   "pmitchell-membrane": PmitchellMembrane,
   "pmitchell-flow": PmitchellFlow,
+  "rz-long": RzLong,
+  "rz-cut": RzCut,
+  "rz-use": RzUse,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,

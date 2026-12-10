@@ -792,7 +792,10 @@ export type NobelFigKey =
   | "cmb-bigbang"
   | "pmitchell-atp"
   | "pmitchell-membrane"
-  | "pmitchell-flow";
+  | "pmitchell-flow"
+  | "rz-long"
+  | "rz-cut"
+  | "rz-use";
 
 export interface NobelLaureate {
   id: string;
