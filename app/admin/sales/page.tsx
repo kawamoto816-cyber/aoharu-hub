@@ -266,7 +266,7 @@ export default async function AdminSalesPage() {
         )}
         {coverage && (
           <p className="mt-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs leading-relaxed text-slate-600">
-            <b className="text-slate-800">探す「地域×キーワード」</b>：全部で {coverage.total}組。まだ探していない {coverage.never}組、探しなおしの時期（60日たった） {coverage.due}組、最近探した {coverage.recent}組。まだ探していないものから先に回します。
+            <b className="text-slate-800">探す「地域×キーワード」</b>：全部で {coverage.total}組。まだ探していない {coverage.never}組、探しなおしの時期（60日たった。たくさん見つかった組み合わせは30日） {coverage.due}組、最近探した {coverage.recent}組。まだ探していないものから先に回します。
           </p>
         )}
         {leadsStats.byStatus.queued > 0 && (

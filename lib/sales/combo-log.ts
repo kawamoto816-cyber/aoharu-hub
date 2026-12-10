@@ -9,6 +9,14 @@ import { getSetting, setSetting } from "@/lib/social/store";
 
 export const COMBO_LOG_KEY = "sales_harvest_combo_log";
 export const REVISIT_DAYS = 60;
+// 見つかった数が多かった組み合わせ（1回で RICH_FOUND 件以上）は、新しい塾もできやすいので早めに探しなおす（2026-12-11 S56）
+export const REVISIT_DAYS_RICH = 30;
+export const RICH_FOUND = 40;
+
+/** その組み合わせを、何日たったら探しなおすか */
+export function revisitDays(e: ComboLogEntry | undefined): number {
+  return e && e.f >= RICH_FOUND ? REVISIT_DAYS_RICH : REVISIT_DAYS;
+}
 
 export interface ComboLogEntry {
   d: string;
@@ -54,7 +62,7 @@ export function prefSearchedRatio<T extends { pref?: string; area: string; query
     tot.set(pref, (tot.get(pref) ?? 0) + 1);
     const key = comboKey(c);
     const e = log[key];
-    if (alsoDone.has(key) || (e && daysSince(e.d, now) < REVISIT_DAYS)) done.set(pref, (done.get(pref) ?? 0) + 1);
+    if (alsoDone.has(key) || (e && daysSince(e.d, now) < revisitDays(e))) done.set(pref, (done.get(pref) ?? 0) + 1);
   }
   const out = new Map<string, number>();
   for (const [pref, t] of tot) out.set(pref, (done.get(pref) ?? 0) / t);
@@ -95,7 +103,7 @@ export function pickNextCombo<T extends { pref?: string; area: string; query: { 
   };
   const a = pickBest((key) => !log[key]);
   if (a >= 0) return a;
-  const b = pickBest((key) => !!log[key] && daysSince(log[key].d, now) >= REVISIT_DAYS);
+  const b = pickBest((key) => !!log[key] && daysSince(log[key].d, now) >= revisitDays(log[key]));
   if (b >= 0) return b;
   return start % n;
 }
@@ -111,7 +119,7 @@ export function comboCoverage<T extends { area: string; query: { keyword: string
   for (const c of combos) {
     const e = log[comboKey(c)];
     if (!e) never += 1;
-    else if (daysSince(e.d, now) >= REVISIT_DAYS) due += 1;
+    else if (daysSince(e.d, now) >= revisitDays(e)) due += 1;
   }
   return { total: combos.length, never, due, recent: combos.length - never - due };
 }
