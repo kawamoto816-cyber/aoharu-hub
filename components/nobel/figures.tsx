@@ -37226,6 +37226,96 @@ function HewishNeutron() {
   );
 }
 
+function ClaudeCell() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞の中には小さな部品（細胞小器官）があるが、ふつうの顕微鏡では小さすぎてよくわからなかった</title>
+      <ellipse cx="120" cy="75" rx="80" ry="50" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <circle cx="120" cy="75" r="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <ellipse cx="76" cy="55" rx="8" ry="4" fill={YEL} stroke={INK} strokeWidth="1" />
+      <ellipse cx="164" cy="92" rx="8" ry="4" fill={YEL} stroke={INK} strokeWidth="1" />
+      <ellipse cx="80" cy="97" rx="8" ry="4" fill={YEL} stroke={INK} strokeWidth="1" />
+      <ellipse cx="168" cy="55" rx="8" ry="4" fill={YEL} stroke={INK} strokeWidth="1" />
+      <ellipse cx="128" cy="110" rx="8" ry="4" fill={YEL} stroke={INK} strokeWidth="1" />
+      <text x="120" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <text x="275" y="65" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        小さな部品が
+      </text>
+      <text x="275" y="82" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        いろいろある
+      </text>
+      <text x="275" y="108" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        小さすぎて よく見えない
+      </text>
+    </svg>
+  );
+}
+
+function ClaudeEm() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>できたばかりの電子顕微鏡で、それまでよりずっとくわしく見えるようになった（1945年ごろ）</title>
+      <circle cx="90" cy="80" r="45" fill="#F1F2F6" stroke={INK} strokeWidth="2" />
+      <ellipse cx="90" cy="80" rx="25" ry="16" fill="#EEF7EE" stroke={GREEN} strokeWidth="1.5" />
+      <circle cx="270" cy="80" r="45" fill="#F1F2F6" stroke={INK} strokeWidth="2" />
+      <ellipse cx="270" cy="80" rx="38" ry="28" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <circle cx="270" cy="80" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <ellipse cx="249" cy="68" rx="3" ry="2" fill={YEL} stroke={INK} strokeWidth="1" />
+      <ellipse cx="290" cy="89" rx="3" ry="2" fill={YEL} stroke={INK} strokeWidth="1" />
+      <ellipse cx="251" cy="92" rx="3" ry="2" fill={YEL} stroke={INK} strokeWidth="1" />
+      <ellipse cx="292" cy="68" rx="3" ry="2" fill={YEL} stroke={INK} strokeWidth="1" />
+      <ellipse cx="273" cy="99" rx="3" ry="2" fill={YEL} stroke={INK} strokeWidth="1" />
+      <line x1="150" y1="80" x2="205" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="205,74 215,80 205,86" fill={INK} />
+      <text x="90" y="142" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ふつうの顕微鏡
+      </text>
+      <text x="270" y="142" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        電子顕微鏡
+      </text>
+      <text x="180" y="24" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        1945年ごろ
+      </text>
+    </svg>
+  );
+}
+
+function ClaudeCentrifuge() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞をくだいて、遠心分離機で回し、部品ごとに分けた</title>
+      <circle cx="70" cy="70" r="26" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" strokeDasharray="5 4" />
+      <text x="70" y="115" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞をくだく
+      </text>
+      <line x1="105" y1="70" x2="135" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="135,64 145,70 135,76" fill={INK} />
+      <circle cx="180" cy="70" r="28" fill="none" stroke={BLUE} strokeWidth="2" strokeDasharray="4 3" />
+      <polygon points="206,58 212,70 200,68" fill={BLUE} />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        回す
+      </text>
+      <text x="180" y="115" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        遠心分離機
+      </text>
+      <line x1="215" y1="70" x2="245" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="245,64 255,70 245,76" fill={INK} />
+      <rect x="275" y="28" width="34" height="86" rx="10" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <rect x="277" y="40" width="30" height="28" fill="#EEF7EE" />
+      <rect x="277" y="68" width="30" height="22" fill="#EEF3FF" />
+      <rect x="277" y="90" width="30" height="22" rx="8" fill={YEL} />
+      <text x="292" y="132" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        部品ごとに分かれる
+      </text>
+      <text x="180" y="152" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        部品を1つずつ くわしく調べられる
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -38083,6 +38173,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hewish-antenna": HewishAntenna,
   "hewish-pulse": HewishPulse,
   "hewish-neutron": HewishNeutron,
+  "claude-cell": ClaudeCell,
+  "claude-em": ClaudeEm,
+  "claude-centrifuge": ClaudeCentrifuge,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

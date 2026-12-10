@@ -735,7 +735,10 @@ export type NobelFigKey =
   | "ryle-synthesis"
   | "hewish-antenna"
   | "hewish-pulse"
-  | "hewish-neutron";
+  | "hewish-neutron"
+  | "claude-cell"
+  | "claude-em"
+  | "claude-centrifuge";
 
 export interface NobelLaureate {
   id: string;
