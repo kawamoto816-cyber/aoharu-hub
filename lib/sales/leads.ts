@@ -178,6 +178,8 @@ function subpageRank(label: string): number {
 // 教室一覧・校舎一覧へのリンク（チェーンの塾。見直しのときだけ使う。2026-12-11 S33）
 const CLASSROOM_LINK_PATTERN =
   /href="([^"#]+)"[^>]*>(?:\s|<[^>]+>)*[^<]{0,20}(教室一覧|校舎一覧|教室案内|校舎案内|教室紹介|校舎紹介|スクール一覧|教室を探す|校舎を探す|教室のご案内|校舎のご案内)/i;
+// 一覧ページがないチェーン塾は、フッターなどに「〇〇校」「〇〇教室」へのリンクだけがある（2026-12-11 S85）。リンクの文字が「校」「教室」で終わるもの
+const SINGLE_CLASSROOM_LINK_PATTERN = /href="([^"#]+)"[^>]*>(?:\s|<[^>]+>)*([^<]{1,15}(?:校|教室))\s*</;
 // 「連絡先なし」の見直し（reinspect）では、もう少し奥まで見る（2026-12-10 じゅんさん「量で圧倒する営業」）
 const SUBPAGE_MAX_DEEP = 4;
 // リンクが見つからないときに試す、よくある場所
@@ -501,7 +503,7 @@ async function inspectWebsite(
     if (opts.deep && !email && !formUrl && !optedOut) {
       try {
         const origin = new URL(url).origin;
-        const m = html.match(CLASSROOM_LINK_PATTERN);
+        const m = html.match(CLASSROOM_LINK_PATTERN) ?? html.match(SINGLE_CLASSROOM_LINK_PATTERN); // 一覧がなければ「〇〇校」「〇〇教室」のページを1つ（2026-12-11 S85）
         const list = m ? new URL(m[1], url) : null;
         if (list && list.origin === origin) {
           list.hash = "";
