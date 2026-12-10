@@ -1907,4 +1907,55 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "水銀（1911年）→「超伝導」とよばれる":
         "Mercury (1911) → called “superconductivity”",
     },
+    "richet-question": {
+      "同じものが2回入ると、体はいつも守られるのか":
+        "When the same thing enters twice, is the body always protected?",
+      "1回目": "1st time",
+      "守る力（免疫）がつく？": "Gains protection (immunity)?",
+      "2回目": "2nd time",
+      "2回目も、体はいつも守られるのだろうか":
+        "Is the body always protected the 2nd time too?",
+    },
+    "richet-second": {
+      "1回目の少しの毒ではほとんど反応しないが、2〜3週間後の2回目ではげしい反応":
+        "Hardly any reaction to a little poison the 1st time, but a violent reaction to the 2nd, 2 to 3 weeks later",
+      "1回目（少し）": "1st (a little)",
+      ほぼ反応なし: "Almost no reaction",
+      "2〜3週間": "2–3 weeks",
+      "2回目（少し）": "2nd (a little)",
+      はげしい反応: "Violent reaction",
+      "2回を同時か数日以内にすると、反応は起きなかった":
+        "Given together or within a few days, no reaction occurred",
+    },
+    "richet-allergy": {
+      "守るプロフィラキシーの反対で、アナフィラキシーと名づけた":
+        "Named anaphylaxis, the opposite of protective prophylaxis",
+      プロフィラキシー: "Prophylaxis",
+      体を守る: "Protects the body",
+      アナフィラキシー: "Anaphylaxis",
+      体が敏感になる: "Body becomes sensitive",
+      "アレルギーの理解に、大切な意味をもった":
+        "Important for understanding allergy",
+    },
+    "werner-puzzle": {
+      "原子価は決まった手の数か、中心から一様にはたらく力か":
+        "Is valence a fixed number of hands, or a force acting evenly from the centre?",
+      "決まった数の「手」": "A fixed number of “hands”",
+      中心から一様にはたらく力: "A force acting evenly from the centre",
+    },
+    "werner-octahedron": {
+      "配位数6：中心の原子のまわりに6つが八面体の頂点にならぶ":
+        "Coordination number 6: six around the central atom, at the corners of an octahedron",
+      中心の金属: "Central metal",
+      "＋まわりに6つ": "+ six around it",
+      "配位数6 → 八面体の頂点にならぶ（1893年）":
+        "Coordination number 6 → corners of an octahedron (1893)",
+    },
+    "werner-mirror": {
+      鏡にうつしたように左右が逆の2つの形を取り出した:
+        "He isolated two forms reversed left to right, as in a mirror",
+      鏡: "Mirror",
+      "左右が逆の2つの形を、40以上の系列で取り出した":
+        "Mirror-image pairs isolated in over 40 series",
+    },
   };

@@ -8,6 +8,8 @@ import { COOPER_EN } from "./cooper";
 import { BARDEEN_EN } from "./bardeen";
 import { SCHRIEFFER_EN } from "./schrieffer";
 import { TOMONAGA_EN } from "./tomonaga";
+import { RICHET_EN } from "./richet";
+import { WERNER_EN } from "./werner";
 import { GRIGNARD_EN } from "./grignard";
 import { ONNES_EN } from "./onnes";
 import { WIEN_EN } from "./wien";
@@ -83,6 +85,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   fukui: FUKUI_EN,
   esaki: ESAKI_EN,
   tomonaga: TOMONAGA_EN,
+  richet: RICHET_EN,
+  werner: WERNER_EN,
   grignard: GRIGNARD_EN,
   onnes: ONNES_EN,
   wien: WIEN_EN,
