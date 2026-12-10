@@ -79,3 +79,22 @@ export async function mailQuota(now = new Date()): Promise<{ todayUtc: number; m
   const [todayUtc, monthUtc] = await Promise.all([n(dayStart), n(monthStart)]);
   return { todayUtc, monthUtc };
 }
+
+// ------------------------------------------------------------------
+// フォーム送信の結果を、日本時間の日付ごとに数える（2026-12-11 S46）。朝の確認で「きのうの結果」を見るため。
+// ------------------------------------------------------------------
+const formResultKey = (date: string, status: string) => `sales_form_results:${date}:${status}`;
+
+export async function addFormResult(status: "sent" | "skipped" | "failed", now = new Date()): Promise<void> {
+  const k = formResultKey(jstDate(now), status);
+  const cur = Number((await getSetting(k).catch(() => null)) ?? 0) || 0;
+  await setSetting(k, String(cur + 1)).catch(() => undefined);
+}
+
+/** 日本時間のきのうの、フォーム送信の結果（送れた・見送り・失敗） */
+export async function formResultsYesterday(now = new Date()): Promise<{ date: string; sent: number; skipped: number; failed: number }> {
+  const date = jstDate(new Date(jstStartOfToday(now).getTime() - DAY));
+  const get = async (st: string) => Number((await getSetting(formResultKey(date, st)).catch(() => null)) ?? 0) || 0;
+  const [sent, skipped, failed] = await Promise.all([get("sent"), get("skipped"), get("failed")]);
+  return { date, sent, skipped, failed };
+}

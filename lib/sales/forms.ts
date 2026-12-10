@@ -3,6 +3,7 @@ import { markLeadContacted } from "./outreach";
 import { formKey, isUsableFormUrl } from "./contact";
 import { nameMatchesSuppression, nameSuppressionPatterns } from "./leads";
 import { pausedContacts } from "./paused";
+import { addFormResult } from "./volume";
 
 // 法人営業のフォーム宛て自動送信 (GitHub Actions の sales-forms ワークフローが使う)。
 //   平日09:30 の送信ジョブが、承認済みの [form] 項目を sales_outreach に status='manual' で記録する。
@@ -109,6 +110,7 @@ export async function recordFormResult(id: number, status: FormResultStatus, not
   if (error) throw new Error(`sales_outreach update: ${error.message}`);
   const row = (data ?? [])[0] as { recipient: string } | undefined;
   if (row && status === "sent") await markLeadContacted(row.recipient).catch(() => undefined);
+  if (row) await addFormResult(status).catch(() => undefined); // 日ごとの結果の数（2026-12-11 S46）
   return { updated: Boolean(row) };
 }
 

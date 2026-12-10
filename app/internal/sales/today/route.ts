@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdminToken } from "@/lib/metrics/admin-auth";
 import { campaignFormStatus, campaignHealth, campaignStatus, getCampaignAuto } from "@/lib/sales/campaign";
 import { getSalesControls, listRepliedOutreach } from "@/lib/sales/outreach";
-import { mailQuota, RESEND_FREE_DAILY, salesVolume } from "@/lib/sales/volume";
+import { formResultsYesterday, mailQuota, RESEND_FREE_DAILY, salesVolume } from "@/lib/sales/volume";
 
 // 朝の確認（平日 09:05）で見る「きょう押せるもの」を、チャットにそのまま貼れる短い文で返す（2026-12-11 S35）。
 //   GET /internal/sales/today?token=...  → text/plain
@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   if (!isAdminToken(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const safe = async <T,>(p: Promise<T>): Promise<T | null> => p.catch(() => null);
-  const [st, fs, health, controls, auto, quota, volume, replied] = await Promise.all([
+  const [st, fs, health, controls, auto, quota, volume, replied, formsY] = await Promise.all([
     safe(campaignStatus()),
     safe(campaignFormStatus()),
     safe(campaignHealth()),
@@ -21,6 +21,7 @@ export async function GET(req: Request) {
     safe(mailQuota()),
     safe(salesVolume()),
     safe(listRepliedOutreach(7, 50)),
+    safe(formResultsYesterday()),
   ]);
   const q = (v: number | null | undefined) => (v === null || v === undefined ? "？" : String(v));
   const warn: string[] = [];
@@ -32,6 +33,7 @@ export async function GET(req: Request) {
     `【きょう押せるもの】メール ${q(st?.eligible.length)}件（はじめて ${q(st?.firstCount)}件）／フォーム はじめて ${q(fs?.eligible.length)}件・以前 ${q(fs?.again.length)}件`,
     `【自動送信】${auto ? (auto.on ? `オン（1日の上限 ${auto.cap}件）` : "オフ") : "？"}／きょう送ったメール ${q(quota?.todayUtc)}通（日本時間9時から）`,
     `【きょう（0時から）】見つけた先 メールあり ${q(volume?.today.newEmail)}件・フォームだけ ${q(volume?.today.newFormOnly)}件・見直しで戻った ${q(volume?.today.revived)}件`,
+    `【きのうのフォーム】${formsY ? `${formsY.date}：送れた ${formsY.sent}件・見送り ${formsY.skipped}件・失敗 ${formsY.failed}件（12月11日から記録）` : "？"}`,
     `【返信】ここ7日 ${q(replied?.length)}件`,
     warn.length ? `【注意】${warn.join("・")}` : "【注意】なし",
   ];
