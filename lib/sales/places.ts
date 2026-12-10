@@ -26,6 +26,12 @@ export function isOpenBusiness(status: string | undefined): boolean {
   return status !== "CLOSED_PERMANENTLY" && status !== "CLOSED_TEMPORARILY";
 }
 
+// 名前に「閉校」「閉業」「休校」「移転しました」などと書かれているところも足さない（2026-12-11 S79。Places の状態が「営業中」のままのことがある）
+const CLOSED_NAME = /閉校|閉室|閉業|廃業|休校|休業中|移転しました|移転のため|\(旧\)|（旧）/;
+export function looksClosedByName(name: string): boolean {
+  return CLOSED_NAME.test(name);
+}
+
 function apiKey(): string {
   const key = process.env.GOOGLE_PLACES_API_KEY;
   if (!key) throw new Error("GOOGLE_PLACES_API_KEY が未設定です");
@@ -52,7 +58,7 @@ export async function textSearch(query: string, pageSize = 20): Promise<PlaceSum
     places?: { id: string; displayName?: { text?: string }; formattedAddress?: string; websiteUri?: string; businessStatus?: string }[];
   };
   return (json.places ?? [])
-    .filter((p) => p.id && p.displayName?.text && isOpenBusiness(p.businessStatus))
+    .filter((p) => p.id && p.displayName?.text && isOpenBusiness(p.businessStatus) && !looksClosedByName(p.displayName.text))
     .map((p) => ({ id: p.id, name: p.displayName!.text!, address: p.formattedAddress ?? null }));
 }
 
@@ -84,7 +90,7 @@ export async function textSearchPage(
     nextPageToken?: string;
   };
   const places = (json.places ?? [])
-    .filter((p) => p.id && p.displayName?.text && isOpenBusiness(p.businessStatus))
+    .filter((p) => p.id && p.displayName?.text && isOpenBusiness(p.businessStatus) && !looksClosedByName(p.displayName.text))
     .map((p) => ({
       id: p.id,
       name: p.displayName!.text!,
