@@ -881,7 +881,7 @@ async function main() {
     const md = [
       `### 法人営業 フォーム自動送信${DRY ? " (DRY)" : ""}`,
       "",
-      `送信 ${tally.sent || 0} / 見送り ${tally.skipped || 0} / 失敗 ${tally.failed || 0}${DRY ? ` / 入力OK ${tally.dry || 0}` : ""}`,
+      `送信 ${tally.sent || 0} / 見送り ${tally.skipped || 0} / 失敗 ${tally.failed || 0}${DRY ? ` / 入力OK ${tally.dry || 0}` : ""}${laterSameHost ? ` / 同じドメインで次の回へ ${laterSameHost}` : ""}`,
       "",
       ...(reasonLines.length ? ["**送れなかった理由ごと**", "", "| 理由 | 件数 |", "|---|---|", ...reasonLines.map(([k, n]) => `| ${k.replace(/\|/g, "／")} | ${n} |`), ""] : []),
       "| 法人名 | 結果 | 備考 |",
