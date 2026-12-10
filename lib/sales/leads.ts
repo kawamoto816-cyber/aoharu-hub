@@ -214,9 +214,21 @@ function pickEmail(html: string): string | null {
   const h = unmaskEmails(html);
   const mailtos = [...h.matchAll(/mailto:([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)].map((m) => m[1]);
   const plain = [...h.matchAll(new RegExp(EMAIL_PATTERN.source, "g"))].map((m) => m[0]);
-  // 最初に見つかったものではなく、「送れる」最初のアドレスを採る (記入例や画像名が先に出てくることがあるため)
-  return [...mailtos, ...plain].find((e) => isUsableEmail(e)) ?? null;
+  // 最初に見つかったものではなく、「送れる」アドレスを採る (記入例や画像名が先に出てくることがあるため)
+  const usable = [...new Set([...mailtos, ...plain])].filter((e) => isUsableEmail(e));
+  if (usable.length <= 1) return usable[0] ?? null;
+  // 2026-12-11 S63：いくつもあるときは、info@・contact@ など代表のアドレスを先に、採用・求人用（recruit@ など）を後に。同じ順位なら見つかった順
+  const rank = (e: string): number => {
+    const local = e.split("@")[0].toLowerCase();
+    if (EMAIL_RECRUIT_LOCAL.test(local)) return 2;
+    if (EMAIL_ROLE_LOCAL.test(local)) return 0;
+    return 1;
+  };
+  return usable.map((e, i) => ({ e, i, r: rank(e) })).sort((a, b) => a.r - b.r || a.i - b.i)[0].e;
 }
+
+const EMAIL_ROLE_LOCAL = /^(info|information|contact|inquiry|inquiries|toiawase|otoiawase|office|mail|support|juku|school|kyoshitsu|kyositu|desk|uketsuke|soudan|sodan)([._-]?[a-z0-9]*)?$/;
+const EMAIL_RECRUIT_LOCAL = /recruit|saiyo|saiyou|jinji|career|job|kyujin|kyuujin|hr$|^hr[._-]|staff-?boshu|boshu/;
 
 /** テスト用 */
 export const __pickEmailForTest = pickEmail;
