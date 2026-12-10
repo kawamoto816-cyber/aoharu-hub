@@ -10,6 +10,7 @@ name: sales-forms
 on:
   schedule:
     - cron: "30 3 * * 1-5" # 12:30 JST 平日
+    - cron: "30 6 * * 1-5" # 15:30 JST 平日（2026-12-11 じゅんさん「大量に自動で」：1日2回に）
   workflow_dispatch:
     inputs:
       limit:
@@ -49,7 +50,7 @@ jobs:
         working-directory: /tmp/pw
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          LIMIT: ${{ github.event.inputs.limit || '30' }}
+          LIMIT: ${{ github.event.inputs.limit || '60' }} # 2026-12-11：1回30件→60件（25分で入りきらない分は次の回）
           DRY: ${{ github.event.inputs.dry || '0' }}
           # 2026-12-11 じゅんさん「よいです」：郵便番号・住所が必須のフォームに、特定商取引法のページの会社の所在地を入れる
           SALES_FORM_ADDRESS: "1"

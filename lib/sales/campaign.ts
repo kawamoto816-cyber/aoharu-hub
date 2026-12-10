@@ -576,6 +576,11 @@ export async function runCampaignAuto(
   if (dow === 0 || dow === 6) return stop("土日は送りません");
   if (hour < 9 || hour > 17) return stop("日本時間の9〜17時台だけ送ります");
 
+  // 2026-12-11 じゅんさん「大量に自動でご案内する体制を」「承認は不要」：
+  //   フォームしか連絡先のない、はじめての塾も、1日1回、自動で送信待ちの列に並べる（これまでは「並べる」ボタン）。
+  //   送るのは sales-forms の自動送信。宛先の決まり・営業お断りの見送りなどは、ボタンのときと同じ。
+  await autoEnqueueFormsOncePerDay(date).catch(() => undefined);
+
   let { cap, sentToday } = state;
   let note: string | null = null;
   if (state.date !== date) {
@@ -635,6 +640,21 @@ export async function runCampaignAuto(
     sentToday,
     more: !r.note && r.sent > 0 && r.left > 0 && sentToday < cap,
   };
+}
+
+const FORM_AUTO_KEY = `sales_campaign_form_auto:${CAMPAIGN.id}`;
+/** フォーム宛て（はじめての塾）を、1日1回、自動で並べる。止めたいときは app_settings の sales_campaign_form_auto_off を "1" にする */
+async function autoEnqueueFormsOncePerDay(date: string): Promise<void> {
+  if ((await getSetting("sales_campaign_form_auto_off").catch(() => null)) === "1") return;
+  const raw = await getSetting(FORM_AUTO_KEY).catch(() => null);
+  if (raw && raw.startsWith(date)) return;
+  const r = await enqueueCampaignForms(150, false);
+  await setSetting(FORM_AUTO_KEY, `${date} 並べた ${r.queued}件・残り ${r.left}件${r.note ? `（${r.note}）` : ""}`);
+}
+
+/** 管理画面用：フォーム宛ての自動の並べの、さいごの記録 */
+export async function getFormAutoNote(): Promise<string | null> {
+  return getSetting(FORM_AUTO_KEY).catch(() => null);
 }
 
 /** 文面の確認用に、自分あてへ1通だけ送る（送信の記録には入れない） */

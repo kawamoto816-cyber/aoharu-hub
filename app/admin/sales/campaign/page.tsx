@@ -222,7 +222,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
       <h2 className="mt-10 text-lg font-bold">フォーム宛て（メールアドレスの無い学習塾）</h2>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
         お問い合わせフォームしか連絡先の無い学習塾のうち、まだ一度も送っていない先へ、同じご案内を出します。ここで「並べる」を押すと送信待ちの列に入り、平日12:30
-        の自動送信（GitHub 上のブラウザ）が、古い順に1日30件まで入力・送信します。営業お断り・画像認証・答えられない必須項目のあるフォームは、自動で見送ります。以前にフォームで送った塾にも、返信・苦情・送信停止の記録が無ければ、下の別のボタンで改めて並べられます（書き出しが「以前、お問い合わせフォームよりご連絡した…」になります）。
+        と15:30 の自動送信（GitHub 上のブラウザ）が、古い順に1回60件まで入力・送信します（同じドメインへは1日1件）。自動送信がオンのあいだは、はじめての塾は毎日（平日）自動で並びます。営業お断り・画像認証・答えられない必須項目のあるフォームは、自動で見送ります。以前にフォームで送った塾にも、返信・苦情・送信停止の記録が無ければ、下の別のボタンで改めて並べられます（書き出しが「以前、お問い合わせフォームよりご連絡した…」になります）。
       </p>
       {typeof fs === "string" ? (
         <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm font-bold text-red-700">フォーム宛てを読みこめませんでした：{fs}</p>
@@ -244,7 +244,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
             ))}
           </ul>
           <p className="mt-2 text-xs text-slate-500">
-            フォーム送信の列ぜんたいの送信待ち：{fs.queueAll}件（ふだんの営業の分もふくみます。1日30件ずつ、古い順に進みます。いまの列だと、あと約{Math.ceil(fs.queueAll / 30)}営業日分）
+            フォーム送信の列ぜんたいの送信待ち：{fs.queueAll}件（ふだんの営業の分もふくみます。1日2回・1回60件まで、古い順に進みます。いまの列だと、あと約{Math.ceil(fs.queueAll / 120)}営業日分）
           </p>
           {fs.eligible.length > 0 && !controls.paused && (
             <div className="mt-4 flex flex-wrap gap-3">
