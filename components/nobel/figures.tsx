@@ -39633,6 +39633,75 @@ function WittigVitamin() {
   );
 }
 
+function CtXray() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1方向からのX線写真では、体の断面はわからない</title>
+      <line x1="20" y1="75" x2="60" y2="75" stroke={BLUE} strokeWidth="3" strokeDasharray="6 4" />
+      <text x="40" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        X線
+      </text>
+      <ellipse cx="110" cy="75" rx="40" ry="30" fill="#FDECE4" stroke={INK} strokeWidth="2" />
+      <circle cx="110" cy="75" r="9" fill="#FFFFFF" stroke={GRAY} strokeWidth="1.5" />
+      <rect x="160" y="40" width="10" height="70" fill="#F1F2F6" stroke={INK} strokeWidth="1.5" />
+      <text x="165" y="128" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        フィルム
+      </text>
+      <text x="275" y="62" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        体の断面（輪切り）は
+      </text>
+      <text x="275" y="80" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        わからない？
+      </text>
+    </svg>
+  );
+}
+
+function CtAngles() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>いろいろな向きから体にX線を当てて、体を通ったX線を記録する</title>
+      <ellipse cx="180" cy="75" rx="40" ry="30" fill="#FDECE4" stroke={INK} strokeWidth="2" />
+      <circle cx="180" cy="75" r="9" fill="#FFFFFF" stroke={GRAY} strokeWidth="1.5" />
+      <line x1="260" y1="75" x2="100" y2="75" stroke={BLUE} strokeWidth="1.5" strokeDasharray="4 3" />
+      <line x1="237" y1="117" x2="123" y2="33" stroke={BLUE} strokeWidth="1.5" strokeDasharray="4 3" />
+      <line x1="180" y1="135" x2="180" y2="15" stroke={BLUE} strokeWidth="1.5" strokeDasharray="4 3" />
+      <line x1="123" y1="117" x2="237" y2="33" stroke={BLUE} strokeWidth="1.5" strokeDasharray="4 3" />
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        いろいろな向きから X線を当てて記録
+      </text>
+    </svg>
+  );
+}
+
+function CtImage() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>記録をコンピューターで計算すると、体の断面の画像ができる（CT）</title>
+      <rect x="30" y="50" width="80" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="80" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        X線の記録
+      </text>
+      <line x1="115" y1="75" x2="145" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="145,69 155,75 145,81" fill={INK} />
+      <rect x="160" y="45" width="70" height="60" rx="6" fill="#F1F2F6" stroke={INK} strokeWidth="2" />
+      <text x="195" y="80" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        計算
+      </text>
+      <line x1="235" y1="75" x2="255" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="255,69 265,75 255,81" fill={INK} />
+      <ellipse cx="305" cy="75" rx="34" ry="26" fill="#FDECE4" stroke={INK} strokeWidth="2" />
+      <circle cx="305" cy="75" r="9" fill="#FFFFFF" stroke={GRAY} strokeWidth="1.5" />
+      <text x="305" y="122" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        断面の画像
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        CT（コンピューター断層撮影）
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -40555,6 +40624,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hcbrown-use": HcbrownUse,
   "wittig-double": WittigDouble,
   "wittig-vitamin": WittigVitamin,
+  "ct-xray": CtXray,
+  "ct-angles": CtAngles,
+  "ct-image": CtImage,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,

@@ -803,7 +803,10 @@ export type NobelFigKey =
   | "hcbrown-boron"
   | "hcbrown-use"
   | "wittig-double"
-  | "wittig-vitamin";
+  | "wittig-vitamin"
+  | "ct-xray"
+  | "ct-angles"
+  | "ct-image";
 
 export interface NobelLaureate {
   id: string;
