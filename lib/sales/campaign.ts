@@ -427,14 +427,16 @@ export async function runCampaign(max?: number): Promise<CampaignRun> {
 export const FREE_MAIL_DOMAIN =
   /^(gmail\.com|googlemail\.com|yahoo\.co\.jp|ybb\.ne\.jp|icloud\.com|me\.com|outlook\.(jp|com)|hotmail\.(co\.jp|com)|live\.jp|docomo\.ne\.jp|ezweb\.ne\.jp|au\.com|softbank\.ne\.jp|i\.softbank\.jp|nifty\.com|biglobe\.ne\.jp|ocn\.ne\.jp|so-net\.ne\.jp)$/i;
 
-/** きょう（日本時間）このご案内（と extraSources のご案内）を送ったドメイン */
+/** きょう（日本時間）ご案内メール（塾向け・2通目・学童むけ。extraSources も）を送ったドメイン */
 export async function todaysSentDomains(extraSources: string[] = []): Promise<Set<string>> {
   const db = getSupabaseAdmin();
   const startJst = new Date(`${jstNow().date}T00:00:00+09:00`).toISOString();
   const { data, error } = await db
     .from("sales_outreach")
     .select("recipient")
-    .in("source", [SOURCE, ...extraSources])
+    // 2026-12-11 S92：塾向け・2通目のひと押し・学童むけのご案内（source が「campaign-」で始まる）を、どれを送るときもまとめて見る。
+    //   フォームの記録（宛先が URL）は「@」がないので、ドメインには数えられない
+    .or([`source.like.campaign-*`, ...extraSources.map((x) => `source.eq.${x}`)].join(","))
     .eq("status", "sent")
     .gte("sent_at", startJst)
     .limit(2000);
