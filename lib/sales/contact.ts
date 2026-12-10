@@ -70,3 +70,22 @@ export function looksNonJuku(name: string | null | undefined): boolean {
   const n = (name ?? "").normalize("NFKC");
   return NON_JUKU.test(n) && !JUKU_WORD.test(n);
 }
+
+// ------------------------------------------------------------------
+// フォームの URL から「問い合わせではなく、資料請求・体験申込・入塾申込だけのフォーム」らしい先を見分ける（2026-12-11 S36）。
+//   送信のとき（scripts/sales-forms/submit.mjs）は、ページの見出しを見て「問い合わせ以外が目的のフォーム」を見送っている。
+//   ここでは URL だけを見て、並べる前に目印をつける（外さない。数を出すだけ）。URL に contact・inquiry などがあれば印をつけない。
+// ------------------------------------------------------------------
+const NON_CONTACT_FORM_URL =
+  /(shiryo|siryo|document|request|taiken|trial|experience|entry|apply|application|moushikomi|mosikomi|nyujuku|nyukai|reserve|reservation|yoyaku|booking|seminar|event|setsumeikai|資料請求|体験|申込|申し込み|予約)/i;
+const CONTACT_FORM_URL = /(contact|inquiry|toiawase|otoiawase|問い合わせ|問合せ)/i;
+
+export function looksNonContactFormUrl(url: string | null | undefined): boolean {
+  let u = url ?? "";
+  try {
+    u = decodeURIComponent(u);
+  } catch {
+    // そのまま見る
+  }
+  return NON_CONTACT_FORM_URL.test(u) && !CONTACT_FORM_URL.test(u);
+}

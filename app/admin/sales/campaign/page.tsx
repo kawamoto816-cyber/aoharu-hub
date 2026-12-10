@@ -2,7 +2,7 @@ import { FOLLOWUP, FOLLOWUP_AFTER_DAYS, FOLLOWUP_BODY, FOLLOWUP_DAILY, followupS
 import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
-import { looksNonJuku } from "@/lib/sales/contact";
+import { looksNonContactFormUrl, looksNonJuku } from "@/lib/sales/contact";
 import { mailQuota, RESEND_FREE_DAILY, RESEND_FREE_MONTHLY } from "@/lib/sales/volume";
 import { CAMPAIGN, CAMPAIGN_BODY, CAMPAIGN_FORM_BODY, FORM_BATCH, FORM_OPEN_AGAIN, OPEN_FIRST, AUTO_MAX, AUTO_START, AUTO_STEP, campaignFormStatus, campaignHealth, campaignStatus, getCampaignAuto } from "@/lib/sales/campaign";
 import { GAKUDO, GAKUDO_BODY, GAKUDO_DAILY, gakudoStatus, getGakudoAuto } from "@/lib/sales/campaign-gakudo";
@@ -65,6 +65,11 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
           <span className="ml-1">
             ／名前から塾ではなさそうな先：メール {typeof st === "string" ? "？" : st.nonJuku}件・フォーム{" "}
             {typeof fs === "string" ? "？" : fs.nonJuku.eligible + fs.nonJuku.again}件（ピアノ・そろばんだけ等。下の一覧で「塾以外？」の印。外してはいません）
+          </span>
+        ) : null}
+        {typeof fs !== "string" && fs.nonContact.eligible + fs.nonContact.again > 0 ? (
+          <span className="ml-1">
+            ／URL から資料請求・体験申込だけのフォームらしい先 {fs.nonContact.eligible + fs.nonContact.again}件（「資料請求・体験だけ？」の印。送るときにページを見て、問い合わせ以外なら見送ります）
           </span>
         ) : null}
       </p>
@@ -277,6 +282,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
                 {fs.eligible.slice(0, 300).map((t) => (
                   <li key={t.url} className="py-1">
                     {looksNonJuku(t.company) && <span className="mr-1 rounded bg-amber-100 px-1 text-[10px] font-bold text-amber-800">塾以外？</span>}
+                    {looksNonContactFormUrl(t.url) && <span className="mr-1 rounded bg-sky-100 px-1 text-[10px] font-bold text-sky-800">資料請求・体験だけ？</span>}
                     {t.company}　<span className="break-all font-mono">{t.url}</span>
                   </li>
                 ))}

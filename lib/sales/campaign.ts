@@ -1,7 +1,7 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
 import { jstNow } from "@/lib/social/queue";
-import { formKey, isUsableEmail, isUsableFormUrl, looksNonJuku } from "./contact";
+import { formKey, isUsableEmail, isUsableFormUrl, looksNonContactFormUrl, looksNonJuku } from "./contact";
 import { emailDomainAcceptsMail } from "./mx";
 import { getSalesControls, isResendConfigured, markLeadContacted, recordOutreach, sendEmail, type OutreachItem } from "./outreach";
 
@@ -426,6 +426,8 @@ export interface CampaignFormStatus {
   queueAll: number;
   /** eligible・again のうち、名前から学習塾ではなさそうな先（2026-12-11 S30。外さず、数を出すだけ） */
   nonJuku: { eligible: number; again: number };
+  /** eligible・again のうち、URL から資料請求・体験申込だけのフォームらしい先（2026-12-11 S36。外さず、数を出すだけ） */
+  nonContact: { eligible: number; again: number };
   /** 「はじめて」がどの段で減っているか（2026-12-11。少ないときに管理画面に1行で出す） */
   funnel: {
     /** 学習塾として見つけた先（ぜんぶ） */
@@ -601,7 +603,8 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
     ...drop,
   };
   const nonJuku = { eligible: eligible.filter((t) => looksNonJuku(t.company)).length, again: again.filter((t) => looksNonJuku(t.company)).length };
-  return { eligible, again, againExcluded, waiting, sent, skipped, failed, queueAll, funnel, nonJuku };
+  const nonContact = { eligible: eligible.filter((t) => looksNonContactFormUrl(t.url)).length, again: again.filter((t) => looksNonContactFormUrl(t.url)).length };
+  return { eligible, again, againExcluded, waiting, sent, skipped, failed, queueAll, funnel, nonJuku, nonContact };
 }
 
 /** フォーム宛てのご案内を、送信待ちの列に並べる（1回に FORM_BATCH 件まで）。送るのは、平日12:30 の自動送信 */
