@@ -36505,6 +36505,629 @@ function WilkinsonSandwich() {
   );
 }
 
+function FloryChain() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        高分子は、小さな分子が長いくさりのようにつながった大きな分子。液体にとけるとどんな形になるのか
+      </title>
+      <line x1="40" y1="60" x2="62" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="62" y1="60" x2="84" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="84" y1="60" x2="106" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="106" y1="60" x2="128" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="128" y1="60" x2="150" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="150" y1="60" x2="172" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="172" y1="60" x2="194" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="194" y1="60" x2="216" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="216" y1="60" x2="238" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="238" y1="60" x2="260" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="260" y1="60" x2="282" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="282" y1="60" x2="304" y2="60" stroke={INK} strokeWidth="2" />
+      <circle
+        cx="40"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="62"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="84"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="106"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="128"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="150"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="172"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="194"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="216"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="238"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="260"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="282"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="304"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="180"
+        y="95"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        小さな分子が長くつながった「高分子」
+      </text>
+      <text
+        x="180"
+        y="128"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        液体にとけると、どんな形になる？
+      </text>
+    </svg>
+  );
+}
+
+function FloryStretch() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        液体にとけた高分子は、力のために少しのびて広がる。温度を下げるとちぢむ
+      </title>
+      <rect
+        x="60"
+        y="25"
+        width="110"
+        height="90"
+        rx="10"
+        fill="#EEF3FF"
+        stroke={BLUE}
+        strokeWidth="1.5"
+      />
+      <rect
+        x="195"
+        y="25"
+        width="140"
+        height="90"
+        rx="10"
+        fill="#FFF1EC"
+        stroke={RED}
+        strokeWidth="1.5"
+      />
+      <line x1="90" y1="50" x2="110" y2="40" stroke={INK} strokeWidth="2" />
+      <line x1="110" y1="40" x2="125" y2="55" stroke={INK} strokeWidth="2" />
+      <line x1="125" y1="55" x2="110" y2="70" stroke={INK} strokeWidth="2" />
+      <line x1="110" y1="70" x2="95" y2="80" stroke={INK} strokeWidth="2" />
+      <line x1="95" y1="80" x2="115" y2="90" stroke={INK} strokeWidth="2" />
+      <line x1="115" y1="90" x2="135" y2="78" stroke={INK} strokeWidth="2" />
+      <line x1="135" y1="78" x2="145" y2="60" stroke={INK} strokeWidth="2" />
+      <circle
+        cx="90"
+        cy="50"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="110"
+        cy="40"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="125"
+        cy="55"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="110"
+        cy="70"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="95"
+        cy="80"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="115"
+        cy="90"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="135"
+        cy="78"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="145"
+        cy="60"
+        r="5"
+        fill="#E0F2FE"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <line x1="220" y1="40" x2="250" y2="55" stroke={INK} strokeWidth="2" />
+      <line x1="250" y1="55" x2="235" y2="80" stroke={INK} strokeWidth="2" />
+      <line x1="235" y1="80" x2="270" y2="95" stroke={INK} strokeWidth="2" />
+      <line x1="270" y1="95" x2="300" y2="70" stroke={INK} strokeWidth="2" />
+      <line x1="300" y1="70" x2="285" y2="45" stroke={INK} strokeWidth="2" />
+      <line x1="285" y1="45" x2="320" y2="40" stroke={INK} strokeWidth="2" />
+      <circle
+        cx="220"
+        cy="40"
+        r="5"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="250"
+        cy="55"
+        r="5"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="235"
+        cy="80"
+        r="5"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="270"
+        cy="95"
+        r="5"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="300"
+        cy="70"
+        r="5"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="285"
+        cy="45"
+        r="5"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="320"
+        cy="40"
+        r="5"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x="115"
+        y="135"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        温度を下げると ちぢむ
+      </text>
+      <text
+        x="265"
+        y="135"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        液体の中で 少しのびる
+      </text>
+      <text
+        x="180"
+        y="153"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="700"
+        fontFamily="inherit"
+        fill={GRAY}
+      >
+        高分子と液体のあいだの力による（1930年代なかば）
+      </text>
+    </svg>
+  );
+}
+
+function FloryBalance() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        力がつりあう温度では、とけていないときと同じくらいの長さになる
+      </title>
+      <line x1="90" y1="70" x2="270" y2="70" stroke={INK} strokeWidth="3" />
+      <polygon points="180,72 168,96 192,96" fill={GRAY} />
+      <rect
+        x="70"
+        y="48"
+        width="60"
+        height="22"
+        rx="4"
+        fill="#EEF3FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <rect
+        x="230"
+        y="48"
+        width="60"
+        height="22"
+        rx="4"
+        fill="#FFF1EC"
+        stroke={RED}
+        strokeWidth="2"
+      />
+      <text
+        x="100"
+        y="63"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        ちぢむ力
+      </text>
+      <text
+        x="260"
+        y="63"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        のびる力
+      </text>
+      <text
+        x="180"
+        y="120"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        力がつりあう温度
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        → とけていないときと同じくらいの長さ
+      </text>
+    </svg>
+  );
+}
+
+function RyleRadio() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>天体は、目に見える光だけでなく電波も出している</title>
+      <circle cx="70" cy="70" r="22" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text
+        x="70"
+        y="110"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        星や銀河
+      </text>
+      <path
+        d="M110 70 q 12 -14 24 0 t 24 0 t 24 0 t 24 0 t 24 0"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="2.5"
+      />
+      <text
+        x="170"
+        y="50"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        電波
+      </text>
+      <rect
+        x="250"
+        y="45"
+        width="80"
+        height="50"
+        rx="8"
+        fill="#F1F2F6"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="290"
+        y="75"
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        電波をとらえて、宇宙をくわしく知るには？
+      </text>
+    </svg>
+  );
+}
+
+function RyleTelescope() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        電波をとらえる望遠鏡と、データを読みとって処理する方法をつくった（1940年代）
+      </title>
+      <path
+        d="M60 95 Q 100 40 140 95 Z"
+        fill="#EEF3FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <line x1="100" y1="95" x2="100" y2="120" stroke={INK} strokeWidth="3" />
+      <text
+        x="100"
+        y="140"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        電波望遠鏡
+      </text>
+      <line x1="150" y1="80" x2="200" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="200,74 210,80 200,86" fill={INK} />
+      <rect
+        x="215"
+        y="55"
+        width="120"
+        height="50"
+        rx="8"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="275"
+        y="76"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        データを読みとり
+      </text>
+      <text
+        x="275"
+        y="94"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        処理する方法
+      </text>
+      <text
+        x="180"
+        y="24"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        1940年代
+      </text>
+    </svg>
+  );
+}
+
+function RyleSynthesis() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        はなれた望遠鏡をつなぐと、そのあいだの広さぜんぶの大きさの1つの望遠鏡のようにはたらく（開口合成）
+      </title>
+      <path
+        d="M40 60 Q 180 -10 320 60"
+        fill="none"
+        stroke={RED}
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <path
+        d="M40 90 Q 60 70 80 90 Z"
+        fill="#EEF3FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <path
+        d="M160 90 Q 180 70 200 90 Z"
+        fill="#EEF3FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <path
+        d="M280 90 Q 300 70 320 90 Z"
+        fill="#EEF3FF"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <line x1="60" y1="98" x2="300" y2="98" stroke={INK} strokeWidth="2" />
+      <text
+        x="180"
+        y="42"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        1つの大きな望遠鏡のように
+      </text>
+      <text
+        x="180"
+        y="118"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        何kmもはなれた望遠鏡をつなぐ
+      </text>
+      <text
+        x="180"
+        y="142"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        星や銀河の位置を、正確に地図にできる
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -37353,6 +37976,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "wilkinson-question": WilkinsonQuestion,
   "wilkinson-new": WilkinsonNew,
   "wilkinson-sandwich": WilkinsonSandwich,
+  "flory-chain": FloryChain,
+  "flory-stretch": FloryStretch,
+  "flory-balance": FloryBalance,
+  "ryle-radio": RyleRadio,
+  "ryle-telescope": RyleTelescope,
+  "ryle-synthesis": RyleSynthesis,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

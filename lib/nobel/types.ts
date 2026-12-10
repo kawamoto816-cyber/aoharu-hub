@@ -726,7 +726,13 @@ export type NobelFigKey =
   | "eofischer-sandwich"
   | "wilkinson-question"
   | "wilkinson-new"
-  | "wilkinson-sandwich";
+  | "wilkinson-sandwich"
+  | "flory-chain"
+  | "flory-stretch"
+  | "flory-balance"
+  | "ryle-radio"
+  | "ryle-telescope"
+  | "ryle-synthesis";
 
 export interface NobelLaureate {
   id: string;
