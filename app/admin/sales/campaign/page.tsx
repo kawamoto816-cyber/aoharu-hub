@@ -59,6 +59,15 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
         ) : null}
         {controls.paused ? <b className="ml-1 text-red-700">→ 送信は止まっています</b> : null}
       </p>
+      {/* メールの「はじめて」が少ないとき、どの段で減っているか（2026-12-11。読むだけ） */}
+      {typeof st !== "string" && st.firstFunnel.eligible < 30 && (
+        <p className="mt-2 rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-600">
+          <b className="text-slate-800">メール「はじめて」が少ないわけ</b>：
+          {typeof fs !== "string" ? `見つけた学習塾 ${fs.funnel.jukuAll}件のうち、メールがある先 ${fs.funnel.withEmail}件 → ` : ""}
+          まだ送っていない先として残っている {st.firstFunnel.freshLeads}件 → もう送った記録がある {st.firstFunnel.alreadySent}件・送信停止や届かなかった等で外した {st.firstFunnel.excluded}件 → はじめて送れる {st.firstFunnel.eligible}件。
+          メールのある新しい塾が増えないと、この数は増えません。発見と「連絡先なし」の見直しが、そのまま効きます。
+        </p>
+      )}
       {/* 「はじめて」のフォームが少ないとき、どの段で減っているか（2026-12-11。読むだけ） */}
       {typeof fs !== "string" && fs.eligible.length < FORM_BATCH && (
         <p className="mt-2 rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-600">

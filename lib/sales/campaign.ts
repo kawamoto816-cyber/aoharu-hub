@@ -99,6 +99,8 @@ export interface CampaignStatus {
   excluded: { suppressed: number; bounced: number; replied: number; unusable: number; skipped: number };
   /** 「送らない」にした宛先 */
   skips: CampaignTarget[];
+  /** 「はじめて」がどの段で減っているか（2026-12-11。少ないときに管理画面に1行で出す） */
+  firstFunnel: { freshLeads: number; alreadySent: number; excluded: number; eligible: number };
 }
 
 const chunk = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
@@ -165,9 +167,16 @@ export async function campaignStatus(): Promise<CampaignStatus> {
 
   const eligible: CampaignTarget[] = [];
   let base = 0;
+  const firstFunnel = { freshLeads: fresh.size, alreadySent: 0, excluded: 0, eligible: 0 };
+  for (const email of fresh) if (sentBefore.has(email) || done.has(email) || contactedLead.has(email)) firstFunnel.alreadySent++;
   for (const email of emails) {
     // はじめての宛先：見込み先リストで「まだ送っていない」になっていて、メールを送った記録もない
     const first = !sentBefore.has(email) && !done.has(email) && fresh.has(email) && !contactedLead.has(email);
+    if (first) {
+      const out = skipSet.has(email) || !isUsableEmail(email) || hit.has(email) || hit.has(`@${email.split("@")[1]}`) || bad.has(email) || replied.has(email);
+      if (out) firstFunnel.excluded++;
+      else firstFunnel.eligible++;
+    }
     if (!first && !sentBefore.has(email) && !done.has(email)) continue; // 「送信済み」なのにメールの記録がない宛先（フォームで送ったものなど）には送らない
     base++;
     if (done.has(email)) continue;
@@ -181,7 +190,7 @@ export async function campaignStatus(): Promise<CampaignStatus> {
     else eligible.push({ email, company: leads.get(email) ?? "", ...(first ? { first: true } : {}) });
   }
   eligible.sort((a, b) => Number(!!a.first) - Number(!!b.first));
-  return { base, eligible, firstCount: eligible.filter((t) => t.first).length, sent: done.size, excluded, skips };
+  return { base, eligible, firstCount: eligible.filter((t) => t.first).length, sent: done.size, excluded, skips, firstFunnel };
 }
 
 const item = (to: string, company: string, first = false): OutreachItem => ({ method: "email", to, company, subject: CAMPAIGN.subject, body: campaignBody(first) });
