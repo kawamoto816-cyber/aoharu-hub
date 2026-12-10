@@ -103,6 +103,21 @@ const BIG_CITIES: [string, string][] = [
 // 2026-12-10：通信制サポート校・フリースクール・私立高校も、市の名前で探す（業種は増やさない）
 const CITY_KEYWORDS = ["学習塾", "個別指導塾", "進学塾", "中学受験 塾", "高校受験 塾", "通信制高校 サポート校", "フリースクール", "私立高等学校"];
 
+/**
+ * Places の住所から都道府県を読む（2026-12-11 S64）。検索した県のとなりの県の結果がまじることがあるため、
+ * 住所に都道府県名があればそれを、なければ検索した県（fallback）を使う。
+ */
+export function prefFromAddress(address: string | null | undefined, fallback: string): string {
+  if (!address) return fallback;
+  const a = address.normalize("NFKC").replace(/〒?\d{3}-?\d{4}/, "");
+  let best: { pref: string; at: number } | null = null;
+  for (const pref of PREFECTURES) {
+    const at = a.indexOf(pref);
+    if (at >= 0 && (!best || at < best.at)) best = { pref, at };
+  }
+  return best ? best.pref : fallback;
+}
+
 /** 探す組み合わせ。area は検索に使う地名（県か市）、pref は記録する都道府県 */
 function allCombos(): { pref: string; area: string; query: CategoryQuery }[] {
   const out: { pref: string; area: string; query: CategoryQuery }[] = [];
@@ -773,7 +788,7 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
         name: place.name,
         pattern_key: query.pattern,
         activity_label: query.activityLabel,
-        pref,
+        pref: prefFromAddress(place.address, pref),
         address: place.address,
         website,
         contact_email: email,
