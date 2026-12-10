@@ -2050,4 +2050,59 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       葉緑素にはマグネシウムが欠かせない:
         "Magnesium is essential to chlorophyll",
     },
+    "barkla-secondary": {
+      "物にX線を当てると、物からもX線が出てくる。それは何か":
+        "When X-rays strike an object, X-rays also come out of it. What are they?",
+      当てるX線: "X-rays in",
+      物: "Object",
+    },
+    "barkla-two": {
+      "出てくるX線は2種類。そのまま散らばったものと、物によって決まったもの":
+        "The X-rays coming out are of two kinds: scattered ones, and ones fixed by the object",
+      物: "Object",
+      "① 散らばったX線": "① Scattered X-rays",
+      当てたX線がそのまま: "The incoming X-rays as they are",
+      "② その物ならではのX線": "② X-rays of that object",
+      物によって決まっている: "Fixed by the object",
+    },
+    "barkla-elements": {
+      "元素ごとに、出てくる特性X線はちがう":
+        "The characteristic X-rays differ for each element",
+      元素A: "Element A",
+      元素B: "Element B",
+      元素C: "Element C",
+      "X線の種類（元素ごとに決まった位置）":
+        "Kind of X-ray (a fixed position for each element)",
+    },
+    "planck-curve": {
+      "熱い物が出す光の強さは、実際には山の形になるのに、古い物理の計算では、波長の短い光ほど強くなり、どこまでも大きくなってしまう、という図":
+        "The light from a hot body really forms a peak, but old calculations made shorter wavelengths ever stronger, without limit",
+      "↑ 古い計算：どこまでも大きく": "↑ Old calculation: grows without limit",
+      "実際の光：山の形": "Actual light: a peak",
+      "光の振動数（右ほど、波長が短い）→":
+        "Frequency of light (shorter wavelength to the right) →",
+      "熱い物（黒体）が出す光の強さ。図は形のイメージ":
+        "Strength of light from a hot (black) body. Shape is illustrative",
+    },
+    "planck-steps": {
+      "エネルギーは、なめらかな坂ではなく、hνという決まった大きさの階段のように、とびとびの値しかとれない、という図":
+        "Energy is not a smooth slope but takes only stepped values, like stairs of fixed size hν",
+      それまでの考え: "Earlier idea",
+      "なめらかな坂（どんな値も）": "A smooth slope (any value)",
+      プランクの考え: "Planck’s idea",
+      "hνずつの階段（とびとび）": "Stairs of hν (in steps)",
+    },
+    "planck-timeline": {
+      プランクと量子の考えの年表: "Timeline of Planck and the quantum idea",
+      "1879年": "1879",
+      ミュンヘンで博士に: "Doctorate in Munich",
+      "1889年": "1889",
+      "ベルリン大学へ（キルヒホフのあと）": "To Berlin (after Kirchhoff)",
+      "1900年": "1900",
+      エネルギー量子の考えを発表: "Publishes energy quanta",
+      その後: "Later",
+      "アインシュタイン・ボーアが発展": "Developed by Einstein, Bohr",
+      "1919年": "1919",
+      "1918年のノーベル賞を受ける": "Receives the 1918 prize",
+    },
   };
