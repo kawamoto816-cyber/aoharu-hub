@@ -7,7 +7,7 @@ import { isPlacesConfigured } from "@/lib/sales/places";
 //   GET /internal/sales/leads/harvest?token=...
 // Authorization: Bearer CRON_SECRET でも可 (GitHub Actions)。1日に複数回呼ぶ想定。
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
+export const maxDuration = 240;
 
 function isCron(req: Request): boolean {
   const secret = process.env.CRON_SECRET;
@@ -20,9 +20,10 @@ export async function GET(req: Request) {
     return NextResponse.json({ ok: false, error: "GOOGLE_PLACES_API_KEY が未設定です" }, { status: 503 });
   }
   try {
-    // 新しく拾うのに60秒、そのあと「連絡先なし」で除外になった先のサイトを見直すのに35秒（2026-12-08）。
+    // 新しく拾うのに60秒、そのあと「連絡先なし」で除外になった先のサイトを見直すのに120秒（2026-12-08、12-10 に 35秒→120秒・15件→40件）。
+    // 見直しは Places API を使わない（公式サイトを読むだけ）ので、費用はかからない。
     const result = await harvestNext({ budgetMs: 60_000 });
-    const reinspect = await reinspectNoContact({ limit: 15, budgetMs: 35_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
+    const reinspect = await reinspectNoContact({ limit: 40, budgetMs: 120_000 }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
     return NextResponse.json({ ok: true, ...result, reinspect }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 502 });

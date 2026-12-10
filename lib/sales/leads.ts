@@ -75,7 +75,8 @@ function allCombos(): { pref: string; query: CategoryQuery }[] {
 
 const OPT_OUT_PATTERNS = /営業(のご連絡|目的|のお電話|お断り|に関するご連絡)?は?お断り|勧誘.{0,4}お断り|セールスお断り|飛び込み営業/;
 const EMAIL_PATTERN = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
-const CONTACT_LINK_PATTERN = /href="([^"]+)"[^>]*>[^<]*(お問い合わせ|お問合せ|contact|CONTACT|Contact)/i;
+// 2026-12-10：「問い合わせ」「問合せ」「inquiry」も拾う（「お」が付かない書き方のサイトがあるため）
+const CONTACT_LINK_PATTERN = /href="([^"]+)"[^>]*>(?:\s|<[^>]+>)*[^<]{0,20}(お問い合わせ|お問合せ|問い合わせ|問合せ|contact|inquiry)/i;
 
 // ------------------------------------------------------------------
 // 法人名NGリスト (じゅんさんが「ここには送らないで」と指定した先。
@@ -112,6 +113,15 @@ export async function nameSuppressionPatterns(): Promise<string[]> {
 const SUBPAGE_LINK_PATTERN =
   /href="([^"#]+)"[^>]*>(?:\s|<[^>]+>)*[^<]{0,20}(お問い合わせ|お問合せ|問い合わせ|会社概要|運営会社|運営者|特定商取引|教室案内|アクセス|contact|about|company)/gi;
 const SUBPAGE_MAX = 2;
+// 「連絡先なし」の見直し（reinspect）では、もう少し奥まで見る（2026-12-10 じゅんさん「量で圧倒する営業」）
+const SUBPAGE_MAX_DEEP = 4;
+// リンクが見つからないときに試す、よくある場所
+const COMMON_CONTACT_PATHS = ["/contact/", "/contact.html", "/inquiry/", "/company/", "/about/"];
+
+/** そのページ自体が問い合わせフォームか（form と、本文を書く欄 textarea がある） */
+function looksLikeContactForm(html: string): boolean {
+  return /<form[\s>]/i.test(html) && /<textarea[\s>]/i.test(html) && /(問い合わせ|問合せ|contact|inquiry)/i.test(html);
+}
 
 /** 「info＠example.jp」「info[at]example.jp」「info&#64;example.jp」のような、ぼかした書き方をふつうの形にもどす */
 function unmaskEmails(html: string): string {
@@ -168,7 +178,11 @@ async function robotsDisallow(origin: string): Promise<string[]> {
  * 2ページまで見る（2026-12-08：連絡先なしで除外になる見込み先が多いため）。robots.txt で止められているページは見ない。
  * 「営業お断り」は、見たどのページにあっても optedOut にする。
  */
-async function inspectWebsite(url: string): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean }> {
+async function inspectWebsite(
+  url: string,
+  opts: { deep?: boolean } = {},
+): Promise<{ email: string | null; formUrl: string | null; optedOut: boolean }> {
+  const subMax = opts.deep ? SUBPAGE_MAX_DEEP : SUBPAGE_MAX;
   try {
     const html = await fetchHtml(url, 6000);
     if (!html) return { email: null, formUrl: null, optedOut: false };
@@ -187,7 +201,7 @@ async function inspectWebsite(url: string): Promise<{ email: string | null; form
     }
     let optedOut = OPT_OUT_PATTERNS.test(html.replace(/<[^>]+>/g, ""));
 
-    if (!email && !optedOut) {
+    if ((!email || (opts.deep && !formUrl)) && !optedOut) {
       const origin = new URL(url).origin;
       const subpages: string[] = [];
       for (const m of html.matchAll(SUBPAGE_LINK_PATTERN)) {
@@ -201,7 +215,15 @@ async function inspectWebsite(url: string): Promise<{ email: string | null; form
         } catch {
           // 壊れたリンクは飛ばす
         }
-        if (subpages.length >= SUBPAGE_MAX) break;
+        if (subpages.length >= subMax) break;
+      }
+      // 見直しのときは、リンクが足りなければ、よくある場所も試す（同じサイトの中だけ）
+      if (opts.deep) {
+        for (const path of COMMON_CONTACT_PATHS) {
+          if (subpages.length >= subMax) break;
+          const s = new URL(path, origin).toString();
+          if (s !== url && !subpages.includes(s)) subpages.push(s);
+        }
       }
       if (subpages.length) {
         const disallow = await robotsDisallow(origin);
@@ -214,8 +236,10 @@ async function inspectWebsite(url: string): Promise<{ email: string | null; form
             optedOut = true;
             break;
           }
-          email = pickEmail(sub);
-          if (email) break;
+          if (!email) email = pickEmail(sub);
+          // 見直しのときは、下のページそのものが問い合わせフォームなら、そのページをフォームの宛先にする
+          if (opts.deep && !formUrl && looksLikeContactForm(sub) && isUsableFormUrl(sp)) formUrl = sp;
+          if (email && (formUrl || !opts.deep)) break;
         }
       }
     }
@@ -231,8 +255,8 @@ async function inspectWebsite(url: string): Promise<{ email: string | null; form
  * 見たものは updated_at を今にするので、古い順に少しずつ一巡する。送信はしない（提案・承認の流れは今までどおり）。
  */
 export async function reinspectNoContact(opts: { limit?: number; budgetMs?: number } = {}): Promise<{ checked: number; revived: number; optedOut: number }> {
-  const limit = opts.limit ?? 15;
-  const budgetMs = opts.budgetMs ?? 35_000;
+  const limit = opts.limit ?? 30;
+  const budgetMs = opts.budgetMs ?? 90_000;
   const started = Date.now();
   const supabase = getSupabaseAdmin();
   const { data, error } = await supabase
@@ -250,7 +274,7 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
   let optedOutCount = 0;
   for (const row of (data ?? []) as { id: number; name: string; website: string }[]) {
     if (Date.now() - started > budgetMs) break;
-    const inspected = await inspectWebsite(row.website);
+    const inspected = await inspectWebsite(row.website, { deep: true });
     const email = isUsableEmail(inspected.email) ? inspected.email : null;
     const formUrl = isUsableFormUrl(inspected.formUrl) ? inspected.formUrl : null;
     const now = new Date().toISOString();
