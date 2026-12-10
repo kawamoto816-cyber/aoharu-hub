@@ -255,6 +255,23 @@ const EMAIL_RECRUIT_LOCAL = /recruit|saiyo|saiyou|jinji|career|job|kyujin|kyuuji
 export const __pickEmailForTest = pickEmail;
 export const __inspectWebsiteForTest = (url: string, deep = false) => inspectWebsite(url, { deep });
 
+/**
+ * 本文を、ページの文字コードで読む（2026-12-11 S75）。Shift_JIS・EUC-JP のサイトを UTF-8 で読むと文字化けして、
+ * 「お問い合わせ」のリンクや「営業お断り」の文が見つからないため。文字コードは、ヘッダー → ページの meta の順に見る。
+ */
+async function decodeBody(res: Response): Promise<string> {
+  const buf = new Uint8Array(await res.arrayBuffer());
+  const fromHeader = (res.headers.get("content-type") ?? "").match(/charset=["']?([\w-]+)/i)?.[1];
+  const head = new TextDecoder("latin1").decode(buf.slice(0, 4096));
+  const fromMeta = head.match(/<meta[^>]+charset=["']?([\w-]+)/i)?.[1];
+  const label = (fromHeader || fromMeta || "utf-8").toLowerCase();
+  try {
+    return new TextDecoder(label).decode(buf);
+  } catch {
+    return new TextDecoder("utf-8").decode(buf);
+  }
+}
+
 /** fetchHtml と同じだが、転送のあとの最後の URL も返す（2026-12-11 S67） */
 async function fetchHtmlFinal(url: string, ms: number): Promise<{ html: string | null; finalUrl: string }> {
   try {
@@ -263,7 +280,7 @@ async function fetchHtmlFinal(url: string, ms: number): Promise<{ html: string |
     const res = await fetch(url, { signal: controller.signal, redirect: "follow" });
     clearTimeout(timeout);
     if (!res.ok) return { html: null, finalUrl: url };
-    return { html: (await res.text()).slice(0, 200_000), finalUrl: res.url || url };
+    return { html: (await decodeBody(res)).slice(0, 200_000), finalUrl: res.url || url };
   } catch {
     return { html: null, finalUrl: url };
   }
@@ -287,7 +304,7 @@ async function fetchHtml(url: string, ms: number): Promise<string | null> {
     const res = await fetch(url, { signal: controller.signal, redirect: "follow" });
     clearTimeout(timeout);
     if (!res.ok) return null;
-    return (await res.text()).slice(0, 200_000);
+    return (await decodeBody(res)).slice(0, 200_000);
   } catch {
     return null;
   }
