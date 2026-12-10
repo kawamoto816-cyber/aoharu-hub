@@ -254,6 +254,8 @@ import { PRELOG } from "./laureates/prelog";
 import { DULBECCO } from "./laureates/dulbecco";
 import { BALTIMORE } from "./laureates/baltimore";
 import { TEMIN } from "./laureates/temin";
+import { RICHTER } from "./laureates/richter";
+import { TING } from "./laureates/ting";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -537,6 +539,8 @@ export const NOBEL: NobelLaureate[] = [
   DULBECCO,
   BALTIMORE,
   TEMIN,
+  RICHTER,
+  TING,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

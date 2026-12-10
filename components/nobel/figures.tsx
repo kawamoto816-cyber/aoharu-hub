@@ -37974,6 +37974,112 @@ function TeminFlow() {
   );
 }
 
+function RichterQuarks() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>たくさんの素粒子の多くは、2つか3つのクォークでできていた（1970年ごろ）</title>
+      <circle cx="90" cy="70" r="36" fill="#F1F2F6" stroke={INK} strokeWidth="2" />
+      <circle cx="75" cy="60" r="11" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="75" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        q
+      </text>
+      <circle cx="105" cy="60" r="11" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="105" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        q
+      </text>
+      <circle cx="90" cy="86" r="11" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="90" y="90" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        q
+      </text>
+      <text x="90" y="125" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        3つのクォーク
+      </text>
+      <circle cx="200" cy="70" r="30" fill="#F1F2F6" stroke={INK} strokeWidth="2" />
+      <circle cx="186" cy="70" r="11" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="186" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        q
+      </text>
+      <circle cx="214" cy="70" r="11" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="214" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        q
+      </text>
+      <text x="200" y="125" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        2つのクォーク
+      </text>
+      <text x="300" y="62" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        クォークは
+      </text>
+      <text x="300" y="80" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        何種類？
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1970年ごろ
+      </text>
+    </svg>
+  );
+}
+
+function RichterCollide() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても大きなエネルギーで粒子をぶつける実験（1974年）</title>
+      <circle cx="60" cy="70" r="10" fill={BLUE} />
+      <circle cx="300" cy="70" r="10" fill={RED} />
+      <line x1="75" y1="70" x2="160" y2="70" stroke={BLUE} strokeWidth="2.5" />
+      <polygon points="160,64 170,70 160,76" fill={BLUE} />
+      <line x1="285" y1="70" x2="200" y2="70" stroke={RED} strokeWidth="2.5" />
+      <polygon points="200,64 190,70 200,76" fill={RED} />
+      <polygon points="180,50 186,64 200,62 190,72 198,86 182,78 174,90 172,76 158,74 170,66" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="180" y="120" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        とても大きなエネルギーで ぶつける
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1974年 リヒターとティンが それぞれべつに
+      </text>
+    </svg>
+  );
+}
+
+function RichterCharm() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>新しい重い素粒子 J/ψ を見つけ、4つめのクォーク（チャーム）があることを示した</title>
+      <circle cx="90" cy="72" r="36" fill="#FDE7E1" stroke={RED} strokeWidth="2.5" />
+      <text x="90" y="78" textAnchor="middle" fontSize="16" fontWeight="900" {...T} fill={RED}>
+        J/ψ
+      </text>
+      <text x="90" y="128" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        新しい重い素粒子
+      </text>
+      <circle cx="200" cy="72" r="11" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="200" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1
+      </text>
+      <circle cx="235" cy="72" r="11" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="235" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        2
+      </text>
+      <circle cx="270" cy="72" r="11" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="270" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        3
+      </text>
+      <circle cx="305" cy="72" r="11" fill={RED} stroke={INK} strokeWidth="1.5" />
+      <text x="305" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        4
+      </text>
+      <text x="305" y="105" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        チャーム
+      </text>
+      <text x="250" y="46" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        クォークの種類
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        4つめのクォークがあることが 実験で示された
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -38852,6 +38958,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "temin-question": TeminQuestion,
   "temin-enzyme": TeminEnzyme,
   "temin-flow": TeminFlow,
+  "richter-quarks": RichterQuarks,
+  "richter-collide": RichterCollide,
+  "richter-charm": RichterCharm,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,

@@ -759,7 +759,10 @@ export type NobelFigKey =
   | "dulbecco-growth"
   | "temin-question"
   | "temin-enzyme"
-  | "temin-flow";
+  | "temin-flow"
+  | "richter-quarks"
+  | "richter-collide"
+  | "richter-charm";
 
 export interface NobelLaureate {
   id: string;
