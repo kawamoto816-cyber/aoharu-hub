@@ -747,7 +747,13 @@ export type NobelFigKey =
   | "palade-path"
   | "abohr-sphere"
   | "abohr-deform"
-  | "abohr-team";
+  | "abohr-team"
+  | "cornforth-enzyme"
+  | "cornforth-isotope"
+  | "cornforth-make"
+  | "prelog-shape"
+  | "prelog-ring"
+  | "prelog-mirror";
 
 export interface NobelLaureate {
   id: string;

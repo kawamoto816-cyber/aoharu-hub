@@ -37618,6 +37618,204 @@ function AbohrTeam() {
   );
 }
 
+function CornforthEnzyme() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酵素は反応を助けるが、できあがったものの一部にはならない。どの水素原子を入れかえるのか</title>
+      <line x1="60" y1="75" x2="100" y2="75" stroke={INK} strokeWidth="2" />
+      <line x1="100" y1="75" x2="140" y2="75" stroke={INK} strokeWidth="2" />
+      <line x1="100" y1="75" x2="100" y2="40" stroke={INK} strokeWidth="2" />
+      <line x1="100" y1="75" x2="100" y2="110" stroke={INK} strokeWidth="2" />
+      <circle cx="60" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="60" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <circle cx="100" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="100" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <circle cx="140" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="140" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <circle cx="100" cy="40" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="100" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="100" cy="110" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="100" y="114" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <path d="M170 45 h60 l-10 30 l10 30 h-60 Z" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="200" y="80" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        酵素
+      </text>
+      <text x="300" y="62" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どの水素（H）を
+      </text>
+      <text x="300" y="78" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        入れかえる？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        酵素は できあがったものの一部にはならない
+      </text>
+    </svg>
+  );
+}
+
+function CornforthIsotope() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>重さのちがう水素（同位体）を目印にした。重さがちがうと反応の速さもちがう（1950年代なかばから）</title>
+      <circle cx="110" cy="70" r="12" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <circle cx="250" cy="70" r="18" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="250" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        H
+      </text>
+      <text x="110" y="112" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ふつうの水素
+      </text>
+      <text x="250" y="112" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        重さのちがう水素（同位体）
+      </text>
+      <text x="180" y="24" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        重さのちがう水素を 目印にする
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        重さがちがうと、反応する速さもちがう
+      </text>
+    </svg>
+  );
+}
+
+function CornforthMake() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>わかったことをもとに、生き物にとって大切な物質をいくつもつくれた</title>
+      <rect x="40" y="50" width="90" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="85" y="70" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        わかった
+      </text>
+      <text x="85" y="86" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        反応のしくみ
+      </text>
+      <line x1="140" y1="72" x2="190" y2="72" stroke={INK} strokeWidth="2" />
+      <polygon points="190,66 200,72 190,78" fill={INK} />
+      <circle cx="230" cy="55" r="14" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <circle cx="270" cy="90" r="14" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <circle cx="310" cy="55" r="14" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        生き物にとって大切な物質を いくつもつくれた
+      </text>
+    </svg>
+  );
+}
+
+function PrelogShape() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子のつくりと、反応のしかたには、どんなつながりがあるのか</title>
+      <polygon points="118,88 90,104 62,88 62,56 90,40 118,56" fill="none" stroke={INK} strokeWidth="2" />
+      <text x="90" y="128" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        分子の形
+      </text>
+      <text x="180" y="78" textAnchor="middle" fontSize="20" fontWeight="900" {...T} fill={RED}>
+        ?
+      </text>
+      <rect x="230" y="50" width="90" height="44" rx="8" fill="#FFF4D6" stroke={INK} strokeWidth="2" />
+      <text x="275" y="76" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        反応のしかた
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        形がちがうと、反応のしかたも変わる
+      </text>
+    </svg>
+  );
+}
+
+function PrelogRing() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>中くらいの大きさの輪の分子や、分子の中のはなれた部分どうしがふれあう反応を調べた（1940年代の終わりから）</title>
+      <polygon points="145,75 136,101 114,118 86,118 64,101 55,75 64,49 86,32 114,32 136,49" fill="#EEF3FF" stroke={INK} strokeWidth="2" />
+      <text x="100" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        中くらいの大きさの輪
+      </text>
+      <polygon points="305,75 296,101 274,118 246,118 224,101 215,75 224,49 246,32 274,32 296,49" fill="#EEF3FF" stroke={INK} strokeWidth="2" />
+      <line x1="225" y1="60" x2="295" y2="90" stroke={RED} strokeWidth="2.5" />
+      <text x="260" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        はなれた部分どうしが ふれあう
+      </text>
+    </svg>
+  );
+}
+
+function PrelogMirror() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>右手と左手のように、鏡にうつした2つの形がある物質と、その反応を調べた</title>
+      <line x1="180" y1="25" x2="180" y2="125" stroke={GRAY} strokeWidth="2" />
+      <line x1="110" y1="75" x2="80" y2="50" stroke={INK} strokeWidth="2" />
+      <line x1="110" y1="75" x2="80" y2="100" stroke={INK} strokeWidth="2" />
+      <line x1="110" y1="75" x2="140" y2="75" stroke={INK} strokeWidth="2" />
+      <line x1="110" y1="75" x2="110" y2="40" stroke={INK} strokeWidth="2" />
+      <circle cx="110" cy="75" r="11" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="110" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <circle cx="80" cy="50" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="80" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        A
+      </text>
+      <circle cx="80" cy="100" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="80" y="104" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        B
+      </text>
+      <circle cx="140" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="140" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        D
+      </text>
+      <circle cx="110" cy="40" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="110" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        E
+      </text>
+      <line x1="250" y1="75" x2="280" y2="50" stroke={INK} strokeWidth="2" />
+      <line x1="250" y1="75" x2="280" y2="100" stroke={INK} strokeWidth="2" />
+      <line x1="250" y1="75" x2="220" y2="75" stroke={INK} strokeWidth="2" />
+      <line x1="250" y1="75" x2="250" y2="40" stroke={INK} strokeWidth="2" />
+      <circle cx="250" cy="75" r="11" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="250" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <circle cx="280" cy="50" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="280" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        A
+      </text>
+      <circle cx="280" cy="100" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="280" y="104" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        B
+      </text>
+      <circle cx="220" cy="75" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="220" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        D
+      </text>
+      <circle cx="250" cy="40" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="250" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        E
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        鏡にうつした2つの形（右手と左手のよう）
+      </text>
+      <text x="195" y="22" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={GRAY}>
+        鏡
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -38484,6 +38682,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "palade-question": PaladeQuestion,
   "palade-ribosome": PaladeRibosome,
   "palade-path": PaladePath,
+  "cornforth-enzyme": CornforthEnzyme,
+  "cornforth-isotope": CornforthIsotope,
+  "cornforth-make": CornforthMake,
+  "prelog-shape": PrelogShape,
+  "prelog-ring": PrelogRing,
+  "prelog-mirror": PrelogMirror,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,
