@@ -128,6 +128,10 @@ export interface FormReasonRow {
 
 const FORM_REASONS: { label: string; re: RegExp; fixable: boolean }[] = [
   { label: "画像認証（CAPTCHA）", re: /CAPTCHA|画像認証/, fixable: false },
+  // 2026-12-11 S70：S66・S69・S55 で足した見送りの理由（上の行ほど先に当てはめる）
+  { label: "本文の文字数の上限が本文より短い", re: /本文の文字数の上限/, fixable: false },
+  { label: "送信ボタンが押せない（入力の不足かも）", re: /送信ボタンが押せない/, fixable: true },
+  { label: "次の画面を確認画面とみなさず押していない", re: /確認画面とみなさず/, fixable: true },
   { label: "「営業お断り」の記載", re: /営業お断り/, fixable: false },
   { label: "問い合わせ以外のフォーム・コメント欄", re: /問い合わせ以外が目的|コメント欄/, fixable: false },
   { label: "フォームが見つからない（メール・電話・LINEだけ等）", re: /フォームが見つからない|LINEの友だち追加|フォームのURLではない/, fixable: true },
@@ -149,7 +153,7 @@ export function missingFieldNames(note: string | null): string[] {
   return m[1]
     .split(/[,、]/)
     .map((x) => x.replace(/[*＊※（(]?必須[)）]?/g, "").replace(/\s+/g, " ").trim().slice(0, 30))
-    .filter(Boolean);
+    .filter((x) => Boolean(x) && !/^本文の文字数の上限/.test(x));
 }
 
 export interface FormReasonBreakdown {
