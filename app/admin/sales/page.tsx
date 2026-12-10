@@ -484,7 +484,17 @@ export default async function AdminSalesPage() {
                     <td className="whitespace-nowrap border-b border-slate-200 px-3 py-2 text-slate-500">{fmt(r.opened_at)}</td>
                     <td className="whitespace-nowrap border-b border-slate-200 px-3 py-2 text-slate-500">{fmt(r.replied_at)}</td>
                     <td className="whitespace-nowrap border-b border-slate-200 px-3 py-2 text-slate-500">{fmt(r.meeting_at)}</td>
-                    <td className="border-b border-slate-200 px-3 py-2 text-xs text-slate-500">{r.reply_note || (r.status === "skipped" || r.status === "failed" ? r.error : "") || ""}</td>
+                    {/* 見送り・失敗の理由は、最初の一文（80字まで）だけ出し、全文はマウスを重ねると見える（2026-12-11 S49） */}
+                    <td
+                      className="border-b border-slate-200 px-3 py-2 text-xs text-slate-500"
+                      title={r.status === "skipped" || r.status === "failed" ? (r.error ?? undefined) : undefined}
+                    >
+                      {r.reply_note ||
+                        (r.status === "skipped" || r.status === "failed"
+                          ? (r.error ?? "").split(/。|画面:/)[0].slice(0, 80) + ((r.error ?? "").length > 80 ? "…" : "")
+                          : "") ||
+                        ""}
+                    </td>
                   </tr>
                 ))}
               </tbody>
