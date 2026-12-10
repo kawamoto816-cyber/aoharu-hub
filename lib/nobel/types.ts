@@ -717,7 +717,10 @@ export type NobelFigKey =
   | "anfinsen-fold"
   | "giaever-wall"
   | "giaever-layer"
-  | "giaever-super";
+  | "giaever-super"
+  | "josephson-tunnel"
+  | "josephson-sandwich"
+  | "josephson-effects";
 
 export interface NobelLaureate {
   id: string;

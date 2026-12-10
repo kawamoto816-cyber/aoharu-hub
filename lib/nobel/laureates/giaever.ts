@@ -109,6 +109,10 @@ export const GIAEVER: NobelLaureate = {
       href: "/learn/nobel/esaki",
     },
     {
+      label: "ブライアン・ジョセフソン（1973年に一緒に受賞。ジョセフソン効果の予言）",
+      href: "/learn/nobel/josephson",
+    },
+    {
       label: "カメルリング・オネス（超伝導の発見）",
       href: "/learn/nobel/onnes",
     },
