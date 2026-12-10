@@ -37128,6 +37128,104 @@ function RyleSynthesis() {
   );
 }
 
+function HewishAntenna() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>たくさんのアンテナを並べた大きな装置で、空を広く調べた（1967年に完成）</title>
+      <line x1="40" y1="100" x2="320" y2="100" stroke={INK} strokeWidth="2" />
+      <line x1="50" y1="70" x2="50" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="64" y1="70" x2="64" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="78" y1="70" x2="78" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="92" y1="70" x2="92" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="106" y1="70" x2="106" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="120" y1="70" x2="120" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="134" y1="70" x2="134" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="148" y1="70" x2="148" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="162" y1="70" x2="162" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="176" y1="70" x2="176" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="190" y1="70" x2="190" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="204" y1="70" x2="204" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="218" y1="70" x2="218" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="232" y1="70" x2="232" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="246" y1="70" x2="246" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="260" y1="70" x2="260" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="274" y1="70" x2="274" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="288" y1="70" x2="288" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="302" y1="70" x2="302" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="316" y1="70" x2="316" y2="100" stroke={INK} strokeWidth="1.5" />
+      <line x1="40" y1="70" x2="320" y2="70" stroke={INK} strokeWidth="1.5" />
+      <text x="180" y="40" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        空からとどく電波
+      </text>
+      <text x="180" y="128" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        たくさんのアンテナを並べた大きな装置
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        1967年に完成、7月から空の調査
+      </text>
+    </svg>
+  );
+}
+
+function HewishPulse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電波が、短い合図のように、とても決まった間かくでとどいていた</title>
+      <line x1="40" y1="95" x2="330" y2="95" stroke={INK} strokeWidth="2" />
+      <line x1="60" y1="95" x2="60" y2="45" stroke={RED} strokeWidth="3" />
+      <line x1="110" y1="95" x2="110" y2="45" stroke={RED} strokeWidth="3" />
+      <line x1="160" y1="95" x2="160" y2="45" stroke={RED} strokeWidth="3" />
+      <line x1="210" y1="95" x2="210" y2="45" stroke={RED} strokeWidth="3" />
+      <line x1="260" y1="95" x2="260" y2="45" stroke={RED} strokeWidth="3" />
+      <line x1="310" y1="95" x2="310" y2="45" stroke={RED} strokeWidth="3" />
+      <line x1="60" y1="112" x2="110" y2="112" stroke={BLUE} strokeWidth="1.5" />
+      <text x="85" y="128" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        同じ間かく
+      </text>
+      <line x1="110" y1="112" x2="160" y2="112" stroke={BLUE} strokeWidth="1.5" />
+      <text x="135" y="128" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        同じ間かく
+      </text>
+      <text x="180" y="28" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        電波の「パルス」（短い合図）
+      </text>
+      <text x="240" y="128" textAnchor="middle" fontSize="9" fontWeight="700" {...T} fill={GRAY}>
+        時間 →
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        大学院生のジョスリン・ベルが気づいた
+      </text>
+    </svg>
+  );
+}
+
+function HewishNeutron() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>パルサーの中心には、とても小さくつまった星（中性子星）がある</title>
+      <circle cx="120" cy="75" r="40" fill="none" stroke={BLUE} strokeWidth="1.5" strokeDasharray="4 4" />
+      <circle cx="120" cy="75" r="10" fill={YEL} stroke={INK} strokeWidth="2" />
+      <line x1="120" y1="65" x2="120" y2="25" stroke={RED} strokeWidth="2.5" />
+      <line x1="120" y1="85" x2="120" y2="125" stroke={RED} strokeWidth="2.5" />
+      <text x="120" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        パルサー
+      </text>
+      <text x="255" y="60" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        中心は「中性子星」
+      </text>
+      <text x="255" y="80" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        とても小さく
+      </text>
+      <text x="255" y="96" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ぎゅっとつまった星
+      </text>
+      <text x="255" y="125" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        本当にあると示せた
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -37982,6 +38080,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ryle-radio": RyleRadio,
   "ryle-telescope": RyleTelescope,
   "ryle-synthesis": RyleSynthesis,
+  "hewish-antenna": HewishAntenna,
+  "hewish-pulse": HewishPulse,
+  "hewish-neutron": HewishNeutron,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

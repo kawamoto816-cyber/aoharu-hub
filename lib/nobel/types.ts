@@ -732,7 +732,10 @@ export type NobelFigKey =
   | "flory-balance"
   | "ryle-radio"
   | "ryle-telescope"
-  | "ryle-synthesis";
+  | "ryle-synthesis"
+  | "hewish-antenna"
+  | "hewish-pulse"
+  | "hewish-neutron";
 
 export interface NobelLaureate {
   id: string;
