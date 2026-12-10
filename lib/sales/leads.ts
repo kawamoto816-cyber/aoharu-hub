@@ -161,6 +161,10 @@ const CLASSROOM_LINK_PATTERN =
 const SUBPAGE_MAX_DEEP = 4;
 // リンクが見つからないときに試す、よくある場所
 const COMMON_CONTACT_PATHS = ["/contact/", "/contact.html", "/inquiry/", "/company/", "/about/"];
+// 問い合わせへのリンクがないサイトで、フォームがありそうな URL を直接ためす（2026-12-11 S54）。
+//   1サイト FORM_GUESS_MAX 回まで。開いたページが本当に問い合わせフォーム（form と textarea）のときだけ使う。
+const FORM_GUESS_PATHS = ["/contact/", "/inquiry/", "/otoiawase/", "/toiawase/", "/contact.html", "/inquiry.html", "/otoiawase.html", "/form/"];
+const FORM_GUESS_MAX = 3;
 
 /** そのページ自体が問い合わせフォームか（form と、本文を書く欄 textarea がある） */
 function looksLikeContactForm(html: string): boolean {
@@ -216,6 +220,7 @@ function pickEmail(html: string): string | null {
 
 /** テスト用 */
 export const __pickEmailForTest = pickEmail;
+export const __inspectWebsiteForTest = (url: string, deep = false) => inspectWebsite(url, { deep });
 
 async function fetchHtml(url: string, ms: number): Promise<string | null> {
   try {
@@ -265,7 +270,10 @@ async function inspectWebsite(
     if (!html) return { email: null, formUrl: null, optedOut: false, unreachable: true }; // トップページが開けなかった（2026-12-11 S47）
     let email = pickEmail(html);
     let formUrl: string | null = null;
+    const tried = new Set<string>([url]);
+    let topHasContactLink = false;
     for (const m of html.matchAll(new RegExp(CONTACT_LINK_PATTERN.source, "gi"))) {
+      topHasContactLink = true;
       try {
         const candidate = new URL(m[1], url).toString();
         if (isUsableFormUrl(candidate)) {
@@ -307,6 +315,7 @@ async function inspectWebsite(
         for (const sp of subpages) {
           const path = new URL(sp).pathname;
           if (disallow.some((d) => d !== "" && path.startsWith(d))) continue;
+          tried.add(sp);
           const sub = await fetchHtml(sp, 5000);
           if (!sub) continue;
           if (OPT_OUT_PATTERNS.test(sub.replace(/<[^>]+>/g, ""))) {
@@ -318,6 +327,34 @@ async function inspectWebsite(
           if (opts.deep && !formUrl && looksLikeContactForm(sub) && isUsableFormUrl(sp)) formUrl = sp;
           if (email && (formUrl || !opts.deep)) break;
         }
+      }
+    }
+    // トップに問い合わせへのリンクがなく、フォームもまだ見つからないときは、よくある URL を直接ためす（2026-12-11 S54）
+    if (!formUrl && !topHasContactLink && !optedOut) {
+      try {
+        const origin = new URL(url).origin;
+        const disallow = await robotsDisallow(origin);
+        let tries = 0;
+        for (const path of FORM_GUESS_PATHS) {
+          if (tries >= FORM_GUESS_MAX) break;
+          const s = new URL(path, origin).toString();
+          if (tried.has(s) || disallow.some((d) => d !== "" && path.startsWith(d))) continue;
+          tried.add(s);
+          tries += 1;
+          const page = await fetchHtml(s, 4000);
+          if (!page) continue;
+          if (OPT_OUT_PATTERNS.test(page.replace(/<[^>]+>/g, ""))) {
+            optedOut = true;
+            break;
+          }
+          if (!email) email = pickEmail(page);
+          if (looksLikeContactForm(page) && isUsableFormUrl(s)) {
+            formUrl = s;
+            break;
+          }
+        }
+      } catch {
+        // ためせなくても、ここまでの結果を返す
       }
     }
     // 見直しのときで、まだ連絡先がないときは、「教室一覧」「校舎一覧」のページも1つだけ見る（2026-12-11 S33）。
