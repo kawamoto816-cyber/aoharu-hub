@@ -1,6 +1,6 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { markLeadContacted } from "./outreach";
-import { isUsableFormUrl } from "./contact";
+import { formKey, isUsableFormUrl } from "./contact";
 import { nameMatchesSuppression, nameSuppressionPatterns } from "./leads";
 import { pausedContacts } from "./paused";
 
@@ -76,7 +76,7 @@ export async function listPendingForms(limit = 30): Promise<PendingForm[]> {
   for (const r of rows) {
     const company = r.company ?? "";
     let skip: string | null = null;
-    if (seen.has(r.recipient)) skip = "同じフォームが重複して承認されていたため";
+    if (seen.has(formKey(r.recipient))) skip = "同じフォームが重複して承認されていたため（同じ塾の別の教室などで、同じフォームを使っている）";
     else if (isCampaign(r.source) ? sentBySource.has(`${r.source}\n${r.recipient}`) : alreadySent.has(r.recipient)) skip = "90日以内に同じフォームへ送信済み";
     else if (alreadyTried.has(r.recipient)) skip = "以前に見送り・失敗になったフォーム (同じフォームに繰り返し送らない)";
     else if (suppressed.has(r.recipient) || suppressed.has(`@${hostOf(r.recipient)}`)) skip = "送信停止リストにある宛先";
@@ -89,7 +89,7 @@ export async function listPendingForms(limit = 30): Promise<PendingForm[]> {
       await recordFormResult(r.id, "skipped", skip).catch(() => undefined);
       continue;
     }
-    seen.add(r.recipient);
+    seen.add(formKey(r.recipient));
     out.push({ id: r.id, url: r.recipient, company, subject: r.subject ?? "", body: r.body ?? "" });
     if (out.length >= limit) break;
   }

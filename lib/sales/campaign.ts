@@ -1,7 +1,7 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
 import { jstNow } from "@/lib/social/queue";
-import { isUsableEmail, isUsableFormUrl } from "./contact";
+import { formKey, isUsableEmail, isUsableFormUrl } from "./contact";
 import { getSalesControls, isResendConfigured, markLeadContacted, recordOutreach, sendEmail, type OutreachItem } from "./outreach";
 
 // 塾向けのご案内（学びのOS・先生用ダッシュボード・無料お試し）を、過去に営業メールを送った学習塾へ、1通ずつ送る。
@@ -448,7 +448,17 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
     for (const r of (data ?? []) as { pattern: string }[]) hit.add(r.pattern);
   }
 
-  const eligible = urls.filter((u) => !touched.has(u) && !hit.has(u) && !hit.has(`@${hostOf(u)}`)).map((u) => ({ url: u, company: leads.get(u) ?? "" }));
+  // 同じ塾の別の教室などで同じフォームを使っている先は、1つにまとめる（#印・末尾の「/」などのちがいは同じとみなす。2026-12-10）
+  const touchedKeys = new Set([...touched].map(formKey));
+  const seenKeys = new Set<string>();
+  const eligible = urls
+    .filter((u) => {
+      const k = formKey(u);
+      if (touched.has(u) || touchedKeys.has(k) || hit.has(u) || hit.has(`@${hostOf(u)}`) || seenKeys.has(k)) return false;
+      seenKeys.add(k);
+      return true;
+    })
+    .map((u) => ({ url: u, company: leads.get(u) ?? "" }));
 
   // 3'. 以前にフォームで送った塾（送信済み・メールなし・フォームあり）。返信や苦情の記録がある先、送信停止の先は外す
   const old = new Map<string, string>();

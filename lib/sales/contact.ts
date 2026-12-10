@@ -38,3 +38,20 @@ export function isUsableFormUrl(url: string | null | undefined): boolean {
     return false;
   }
 }
+
+/**
+ * 同じフォームかどうかを見分けるための、くらべる用の形（2026-12-10）。
+ * チェーン塾の各教室が、同じお問い合わせフォームを「#教室ごとの印」や末尾の「/」だけ変えてのせていることがあるので、
+ * 印（#…）・末尾の「/」・http と https のちがい・「www.」・大文字小文字をそろえる。? のあと（クエリ）は残す（別のフォームのことがあるため）。
+ */
+export function formKey(url: string): string {
+  const raw = url.trim();
+  try {
+    const u = new URL(raw);
+    const host = u.hostname.toLowerCase().replace(/^www\./, "");
+    const path = u.pathname.replace(/\/+$/, "") || "/";
+    return `${host}${path}${u.search}`.toLowerCase();
+  } catch {
+    return raw.toLowerCase().replace(/#.*$/, "").replace(/\/+$/, "");
+  }
+}
