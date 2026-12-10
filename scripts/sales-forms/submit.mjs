@@ -823,11 +823,27 @@ async function main() {
   context.on("dialog", (d) => d.accept().catch(() => undefined)); // 「送信してよろしいですか？」の確認ダイアログ
   const started = Date.now();
   const rows = [];
+  // 2026-12-11 S93：この回で同じドメイン（チェーン塾の教室ごとのフォームなど）へ送れたら、そのドメインの残りは次の回に回す（記録は書かない）
+  const hostOf = (u) => {
+    try {
+      return new URL(u).hostname.replace(/^www\./, "").toLowerCase();
+    } catch {
+      return "";
+    }
+  };
+  const sentHosts = new Set();
+  let laterSameHost = 0;
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
     if (Date.now() - started > RUN_BUDGET_MS) {
       log("時間切れのため残りは次回に回します");
       break;
+    }
+    const host = hostOf(item.url);
+    if (host && sentHosts.has(host)) {
+      laterSameHost += 1;
+      log(`[${i + 1}/${items.length}] あとまわし ${item.company} — 同じドメイン（${host}）へこの回でもう送った`);
+      continue;
     }
     let result;
     try {
@@ -839,6 +855,7 @@ async function main() {
       result = { status: "failed", note: `処理エラー: ${String(e && e.message ? e.message : e).slice(0, 150)}` };
     }
     log(`[${i + 1}/${items.length}] ${result.status.padEnd(7)} ${item.company} — ${result.note}`);
+    if (result.status === "sent" && host) sentHosts.add(host);
     rows.push({ ...item, ...result });
     if (!DRY && result.status !== "dry") {
       await api("POST", "/internal/sales/forms", { id: item.id, status: result.status, note: result.note }).catch((e) => log("書き戻し失敗:", e.message));
@@ -848,6 +865,7 @@ async function main() {
 
   const tally = rows.reduce((a, r) => ((a[r.status] = (a[r.status] || 0) + 1), a), {});
   log("集計:", JSON.stringify(tally));
+  if (laterSameHost) log(`同じドメインへこの回で送り済みのため、次の回に回した: ${laterSameHost}件`);
   // 2026-12-11 S77：送れなかった理由ごとの件数（朝に何がつまったか一目でわかるように）。理由は備考の最初の「:」「(」「（」「[」の前まで
   const reasonOf = (note) => String(note || "").split(/[:：(（\[]/)[0].trim().slice(0, 40) || "（理由なし）";
   const reasons = new Map();
