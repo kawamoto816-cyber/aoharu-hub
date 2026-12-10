@@ -9,7 +9,7 @@ import { getSalesControls, isResendConfigured, recordOutreach, sendEmail, type O
 
 // 塾向けご案内の「2通目のひと押し」（2026-12-10 じゅんさん「量で圧倒する営業」）。
 // 塾向けご案内（メール）を送って14日以上たち、返信・苦情・届かなかった記録・送信停止・「送らない」がない塾へ、1回だけ短く送る。
-// ・文面は案（FOLLOWUP_BODY）。じゅんさんのOKが出るまで、スイッチはオフのまま（新しい文面は要OK）。
+// ・文面（FOLLOWUP_BODY）は、2026-12-11 じゅんさんのOK済み（「このまま使ってください」）。文面を変えるときは、またOKをもらう。
 // ・スイッチがオンでも、平日・日本時間9〜17時台だけ。1日の数は、塾向け・学童むけのご案内と合わせて AUTO_MAX をこえない。
 // ・送信が止まっているとき（sales_controls.paused）は送らない。
 
@@ -24,7 +24,7 @@ const AUTO_KEY = `sales_campaign_auto:${FOLLOWUP.id}`;
 export const FOLLOWUP_AFTER_DAYS = 14;
 export const FOLLOWUP_DAILY = 30;
 
-// 文面の案（前回のご案内に書いたことだけを、短くまとめた。新しい約束や数字は足していない）
+// 文面（前回のご案内に書いたことだけを、短くまとめた。新しい約束や数字は足していない。2026-12-11 じゅんさんOK）
 export const FOLLOWUP_BODY = `学習塾の先生へ
 
 先日、塾向けの学習サービス「アオハルOS」のご案内をお送りした、株式会社ブルースプリングの川本です。重ねてのご連絡、失礼いたします。

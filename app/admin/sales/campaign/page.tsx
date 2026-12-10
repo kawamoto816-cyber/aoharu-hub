@@ -378,7 +378,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
       <h2 className="mt-10 text-xl font-bold">{FOLLOWUP.name}</h2>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
         塾向けご案内（メール）を送って{FOLLOWUP_AFTER_DAYS}日以上たち、返信・苦情・届かなかった記録・送信停止・「送らない」がない塾へ、1回だけ短く送ります。1日 {FOLLOWUP_DAILY} 通までで、塾むけ・学童むけと合わせて全体の天井（{AUTO_MAX} 通）もこえません。
-        <b className="text-red-700"> 下の文面はまだ案です。じゅんさんのOKが出るまで、自動送信はオフのままにします。</b>
+        <b className="text-emerald-700"> 下の文面は、じゅんさんのOK済みです（2026-12-11「このまま使ってください」）。自動送信は、下のボタンでオンにしたときから動きます。</b>
       </p>
       {typeof fu === "string" ? (
         <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm font-bold text-red-700">宛先を読みこめませんでした：{fu}</p>
