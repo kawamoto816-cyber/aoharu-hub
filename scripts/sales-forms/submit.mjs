@@ -49,7 +49,7 @@ const SENDER = {
   // 生年月日・年齢が必須のフォーム用 (じゅんさん本人の生年月日。じゅんさん指定)
   birth: { y: 1980, m: 8, d: 16 },
   // 郵便番号・住所が必須のフォーム用 (2026-12-11)。会社の所在地として「特定商取引法に基づく表記」(app/legal/tokushoho) に
-  // 公開しているものだけを使う。じゅんさんの OK が出るまでは使わない (SALES_FORM_ADDRESS=1 のときだけ入れる)
+  // 公開しているものだけを使う。SALES_FORM_ADDRESS=1 のときだけ入れる（2026-12-11 じゅんさんOK。sales-forms.yml でオン）
   address:
     process.env.SALES_FORM_ADDRESS === "1"
       ? { zip: "700-0826", zipParts: ["700", "0826"], pref: "岡山県", city: "岡山市北区", street: "磨屋町7-2", full: "岡山県岡山市北区磨屋町7-2" }
