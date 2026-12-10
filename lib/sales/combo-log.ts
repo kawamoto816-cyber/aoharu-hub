@@ -101,10 +101,20 @@ export function pickNextCombo<T extends { pref?: string; area: string; query: { 
     }
     return best;
   };
-  const a = pickBest((key) => !log[key]);
-  if (a >= 0) return a;
-  const b = pickBest((key) => !!log[key] && daysSince(log[key].d, now) >= revisitDays(log[key]));
-  if (b >= 0) return b;
+  // 2026-12-11 S72：新しく足した割合がとても低いキーワード（ほかのキーワードと同じ塾ばかり）は後回しにする
+  const low = lowYieldKeywords(log);
+  const kwOf = (key: string) => key.slice(key.indexOf("|") + 1);
+  const isNew = (key: string) => !log[key];
+  const isDue = (key: string) => !!log[key] && daysSince(log[key].d, now) >= revisitDays(log[key]);
+  for (const ok of [
+    (key: string) => isNew(key) && !low.has(kwOf(key)),
+    (key: string) => isDue(key) && !low.has(kwOf(key)),
+    isNew,
+    isDue,
+  ]) {
+    const i = pickBest(ok);
+    if (i >= 0) return i;
+  }
   return start % n;
 }
 
@@ -139,4 +149,15 @@ export function keywordYield(log: ComboLog): { keyword: string; searched: number
     m.set(keyword, v);
   }
   return [...m.entries()].map(([keyword, v]) => ({ keyword, ...v })).sort((a, b) => b.added - a.added);
+}
+
+/** 新しく足した割合がとても低いキーワード（LOW_YIELD_MIN_SEARCHED 組以上探して、足したのが見つかった数の LOW_YIELD_RATE 未満） */
+export const LOW_YIELD_MIN_SEARCHED = 10;
+export const LOW_YIELD_RATE = 0.1;
+export function lowYieldKeywords(log: ComboLog): Set<string> {
+  return new Set(
+    keywordYield(log)
+      .filter((k) => k.searched >= LOW_YIELD_MIN_SEARCHED && k.found > 0 && k.added / k.found < LOW_YIELD_RATE)
+      .map((k) => k.keyword),
+  );
 }
