@@ -646,6 +646,17 @@ async function prefetchRecipientState(recipients: string[]): Promise<{ recent: S
 export async function runOutreach(opts: { date?: string; days?: number; dry?: boolean }): Promise<{ date: string; docs: string[]; queued: number; results: RunResult[] }> {
   // date 指定時はその日の承認だけ (従来どおり)。未指定なら直近 APPROVAL_LOOKBACK_DAYS 日分の承認をまとめて処理する
   const date = opts.date ?? jstNow().date;
+  // 2026-12-11 じゅんさん「送信OKの承認は不要なので自動送信してもらって構いません」：
+  //   ふだんの送信（日付の指定なし・dry でない）の前に、承認待ち（queued）のメール宛てをまとめて承認する。
+  //   止めたいときは app_settings の sales_outreach_auto_approve を "0" にする（送る宛先の決まり・上限・自動停止は今までどおり効く）。
+  if (!opts.date && !opts.dry) {
+    const { getSetting } = await import("@/lib/social/store");
+    const flag = await getSetting("sales_outreach_auto_approve").catch(() => null);
+    if (flag !== "0") {
+      const { approveQueuedEmailLeads } = await import("./leads");
+      await approveQueuedEmailLeads().catch(() => undefined);
+    }
+  }
   const loaded = await loadApprovals(opts.date, opts.days);
   const docs = loaded.docs;
   // 承認ドキュメントの分を先に、続けてダッシュボードで一括承認された分 (日付指定の再実行時は含めない)
