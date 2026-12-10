@@ -59,3 +59,23 @@ export async function salesVolume(now = new Date()): Promise<SalesVolume> {
   const [t, w] = await Promise.all([windowStats(today, 1), windowStats(weekStart, 7)]);
   return { today: t, week: w };
 }
+
+// ------------------------------------------------------------------
+// メールの送信数と、Resend の無料プランの枠（2026-12-11 S32）。
+//   無料プラン：1日100通・月3,000通。1日の区切りは UTC の0時（日本時間9時）。受信したメールも数に入る。
+//   （出典：https://resend.com/docs/knowledge-base/account-quotas-and-limits 、https://resend.com/pricing 2026-12-11 に確認）
+//   有料のいちばん下は Pro（月20ドル・月50,000通・1日の上限なし）。どのプランかは、じゅんさんが Resend の画面で確かめる。
+//   ここで数えるのは、このアプリが送った営業メールだけ（ほかの送信や受信は入らない）。送る数は変えない。読むだけ。
+// ------------------------------------------------------------------
+export const RESEND_FREE_DAILY = 100;
+export const RESEND_FREE_MONTHLY = 3000;
+
+export async function mailQuota(now = new Date()): Promise<{ todayUtc: number; monthUtc: number }> {
+  const supabase = getSupabaseAdmin();
+  const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())).toISOString();
+  const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
+  const n = async (since: string) =>
+    (await supabase.from("sales_outreach").select("id", { count: "exact", head: true }).eq("status", "sent").eq("method", "email").gte("sent_at", since)).count ?? 0;
+  const [todayUtc, monthUtc] = await Promise.all([n(dayStart), n(monthStart)]);
+  return { todayUtc, monthUtc };
+}

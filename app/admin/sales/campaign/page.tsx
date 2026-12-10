@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { looksNonJuku } from "@/lib/sales/contact";
+import { mailQuota, RESEND_FREE_DAILY, RESEND_FREE_MONTHLY } from "@/lib/sales/volume";
 import { CAMPAIGN, CAMPAIGN_BODY, CAMPAIGN_FORM_BODY, FORM_BATCH, FORM_OPEN_AGAIN, OPEN_FIRST, AUTO_MAX, AUTO_START, AUTO_STEP, campaignFormStatus, campaignHealth, campaignStatus, getCampaignAuto } from "@/lib/sales/campaign";
 import { GAKUDO, GAKUDO_BODY, GAKUDO_DAILY, gakudoStatus, getGakudoAuto } from "@/lib/sales/campaign-gakudo";
 import { getSalesControls } from "@/lib/sales/outreach";
@@ -35,6 +36,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
   const health = await campaignHealth().catch(() => null);
   const fu = await followupStatus().catch((e) => (e instanceof Error ? e.message : String(e)));
   const fauto = await getFollowupAuto();
+  const quota = await mailQuota().catch(() => null);
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10 text-slate-900">
@@ -66,6 +68,17 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
           </span>
         ) : null}
       </p>
+      {/* メールの送信数と、Resend の無料プランの枠（2026-12-11 S32。読むだけ。送る数は変えない） */}
+      {quota && (
+        <p
+          className={`mt-2 rounded-lg border p-3 text-xs leading-relaxed ${
+            quota.todayUtc >= RESEND_FREE_DAILY * 0.8 || quota.monthUtc >= RESEND_FREE_MONTHLY * 0.8 ? "border-amber-300 bg-amber-50 text-amber-900" : "border-slate-200 bg-white text-slate-600"
+          }`}
+        >
+          <b className="text-slate-800">メールの送信数と無料の枠</b>：きょう（日本時間9時から） {quota.todayUtc}通／{RESEND_FREE_DAILY}通、今月 {quota.monthUtc}通／{RESEND_FREE_MONTHLY}通。自動送信の1日の天井は {AUTO_MAX}通です。
+          枠は Resend の無料プランの場合（1日100通・月3,000通。1日は日本時間9時で切りかわり、受け取ったメールも数に入ります）。有料のいちばん下の Pro は月20ドルで月50,000通・1日の上限なしです（2026年12月11日に Resend の料金ページで確認）。どのプランかは Resend の画面でお確かめください。ここで数えているのは、このアプリが送った営業メールだけです。
+        </p>
+      )}
       {/* メールの「はじめて」が少ないとき、どの段で減っているか（2026-12-11。読むだけ） */}
       {typeof st !== "string" && st.firstFunnel.eligible < 30 && (
         <p className="mt-2 rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-600">
