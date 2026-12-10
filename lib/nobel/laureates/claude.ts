@@ -91,6 +91,8 @@ export const CLAUDE: NobelLaureate = {
       "細胞の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "クリスチャン・ド・デューブ（同じ年に受賞・リソソーム）", href: "/learn/nobel/deduve" },
+    { label: "ジョージ・パラーデ（同じ年に受賞・リボソーム）", href: "/learn/nobel/palade" },
     { label: "ジュール・ボルデ（名前のついた研究所の所長をつとめた）", href: "/learn/nobel/bordet" },
     { label: "中学理科（生物の体のつくり・細胞）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・細胞の構造）", href: "/learn/ko-rika" },

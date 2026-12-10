@@ -37316,6 +37316,191 @@ function ClaudeCentrifuge() {
   );
 }
 
+function DeduveParts() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子顕微鏡と細胞を分ける方法で、細胞の中をくわしく調べる道がひらけた</title>
+      <ellipse cx="150" cy="78" rx="120" ry="58" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <circle cx="150" cy="78" r="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="80" cy="60" r="6" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <circle cx="100" cy="105" r="6" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <circle cx="210" cy="55" r="6" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <circle cx="220" cy="100" r="6" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <circle cx="120" cy="40" r="6" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <text x="80" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ?
+      </text>
+      <text x="100" y="109" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ?
+      </text>
+      <text x="210" y="59" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ?
+      </text>
+      <text x="220" y="104" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ?
+      </text>
+      <text x="120" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ?
+      </text>
+      <text x="320" y="60" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ほかに
+      </text>
+      <text x="320" y="76" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どんな部品が
+      </text>
+      <text x="320" y="92" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        ある？
+      </text>
+      <text x="150" y="152" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞
+      </text>
+    </svg>
+  );
+}
+
+function DeduveLysosome() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ものを分解するはたらきをもつ部品があることを見つけた</title>
+      <ellipse cx="150" cy="78" rx="120" ry="58" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <circle cx="150" cy="78" r="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="225" cy="70" r="16" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="225" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        分解
+      </text>
+      <line x1="242" y1="70" x2="290" y2="70" stroke={INK} strokeWidth="1.5" />
+      <text x="318" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ものを分解する
+      </text>
+      <text x="318" y="80" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        部品
+      </text>
+      <text x="150" y="152" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞を部品ごとに分けて調べた
+      </text>
+    </svg>
+  );
+}
+
+function DeduveDigest() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>リソソームは細菌や古くなった細胞の部品などを分解する（1955年に名づけた）</title>
+      <circle cx="180" cy="75" r="38" fill="#FDE7E1" stroke={RED} strokeWidth="2.5" />
+      <text x="180" y="72" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        リソソーム
+      </text>
+      <text x="180" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1955年
+      </text>
+      <rect x="40" y="40" width="70" height="26" rx="13" fill="#FFF4D6" stroke={INK} strokeWidth="1.5" />
+      <text x="75" y="57" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細菌
+      </text>
+      <rect x="40" y="86" width="70" height="26" rx="6" fill="#F1F2F6" stroke={INK} strokeWidth="1.5" />
+      <text x="75" y="103" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        古い部品
+      </text>
+      <line x1="112" y1="53" x2="140" y2="65" stroke={INK} strokeWidth="1.5" />
+      <line x1="112" y1="99" x2="140" y2="86" stroke={INK} strokeWidth="1.5" />
+      <line x1="220" y1="75" x2="260" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="260,69 270,75 260,81" fill={INK} />
+      <text x="310" y="79" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        分解する
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        のちに「ペルオキシソーム」も見つけた
+      </text>
+    </svg>
+  );
+}
+
+function PaladeQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>タンパク質は細胞の中のどこでつくられ、どこを通るのか</title>
+      <ellipse cx="150" cy="78" rx="120" ry="58" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <circle cx="150" cy="78" r="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <rect x="205" y="60" width="26" height="18" rx="4" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="218" y="95" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        タンパク質
+      </text>
+      <text x="320" y="56" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どこで
+      </text>
+      <text x="320" y="72" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        つくられる？
+      </text>
+      <text x="320" y="96" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どこを
+      </text>
+      <text x="320" y="112" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        通る？
+      </text>
+      <text x="150" y="152" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞
+      </text>
+    </svg>
+  );
+}
+
+function PaladeRibosome() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子顕微鏡で、細胞の中に小さなつぶがたくさんあることに気づいた</title>
+      <ellipse cx="150" cy="78" rx="120" ry="58" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <circle cx="150" cy="78" r="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="70" cy="60" r="3" fill={INK} />
+      <circle cx="82" cy="64" r="3" fill={INK} />
+      <circle cx="94" cy="58" r="3" fill={INK} />
+      <circle cx="106" cy="63" r="3" fill={INK} />
+      <circle cx="76" cy="96" r="3" fill={INK} />
+      <circle cx="88" cy="100" r="3" fill={INK} />
+      <circle cx="100" cy="94" r="3" fill={INK} />
+      <circle cx="205" cy="52" r="3" fill={INK} />
+      <circle cx="217" cy="56" r="3" fill={INK} />
+      <circle cx="229" cy="50" r="3" fill={INK} />
+      <circle cx="212" cy="100" r="3" fill={INK} />
+      <circle cx="224" cy="104" r="3" fill={INK} />
+      <circle cx="236" cy="98" r="3" fill={INK} />
+      <text x="150" y="152" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        小さなつぶが たくさん
+      </text>
+      <text x="320" y="70" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        電子
+      </text>
+      <text x="320" y="86" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        顕微鏡で
+      </text>
+    </svg>
+  );
+}
+
+function PaladePath() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>リボソームでタンパク質がつくられ、細胞の中の決まった道すじを通っていく</title>
+      <circle cx="60" cy="70" r="14" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <circle cx="60" cy="70" r="4" fill={INK} />
+      <text x="60" y="105" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        リボソーム
+      </text>
+      <text x="60" y="120" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        つくる場所
+      </text>
+      <path d="M80 70 C 120 30, 160 110, 200 70 S 270 40, 300 70" fill="none" stroke={BLUE} strokeWidth="2.5" strokeDasharray="6 4" />
+      <polygon points="300,63 312,70 300,77" fill={BLUE} />
+      <rect x="135" y="58" width="22" height="16" rx="4" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="200" y="115" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        タンパク質が通っていく道すじ
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1955年ごろ
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -38176,6 +38361,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "claude-cell": ClaudeCell,
   "claude-em": ClaudeEm,
   "claude-centrifuge": ClaudeCentrifuge,
+  "deduve-parts": DeduveParts,
+  "deduve-lysosome": DeduveLysosome,
+  "deduve-digest": DeduveDigest,
+  "palade-question": PaladeQuestion,
+  "palade-ribosome": PaladeRibosome,
+  "palade-path": PaladePath,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

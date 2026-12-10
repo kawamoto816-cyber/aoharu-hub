@@ -738,7 +738,13 @@ export type NobelFigKey =
   | "hewish-neutron"
   | "claude-cell"
   | "claude-em"
-  | "claude-centrifuge";
+  | "claude-centrifuge"
+  | "deduve-parts"
+  | "deduve-lysosome"
+  | "deduve-digest"
+  | "palade-question"
+  | "palade-ribosome"
+  | "palade-path";
 
 export interface NobelLaureate {
   id: string;
