@@ -720,7 +720,7 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
       .in("status", ["queued", "new"])
       .is("contact_email", null)
       .not("contact_form_url", "is", null)
-      .order("id", { ascending: true })
+      .order("id", { ascending: false }) // 2026-12-11 S42：新しく見つけた先から（サイトの問い合わせフォームが生きている見こみが高い）
       .range(from, from + 999);
     if (error) throw new Error(`sales_leads select: ${error.message}`);
     for (const r of (data ?? []) as {
@@ -798,7 +798,7 @@ export async function campaignFormStatus(): Promise<CampaignFormStatus> {
       .eq("status", "contacted")
       .is("contact_email", null)
       .not("contact_form_url", "is", null)
-      .order("id", { ascending: true })
+      .order("id", { ascending: false }) // 2026-12-11 S42：新しく見つけた先から（サイトの問い合わせフォームが生きている見こみが高い）
       .range(from, from + 999);
     if (error) throw new Error(`sales_leads select: ${error.message}`);
     for (const r of (data ?? []) as {
@@ -948,8 +948,11 @@ export async function enqueueCampaignForms(
       left: list.length,
       note: `送信は止まっています：${controls.pausedReason ?? "理由の記録なし"}`,
     };
+  // 「塾以外？」「資料請求・体験だけ？」の印がつく先は、うしろに回す（外さない。2026-12-11 S42）
+  const flagged = (t: CampaignFormTarget) => looksNonJuku(t.company) || looksNonContactFormUrl(t.url);
+  const ordered = [...list.filter((t) => !flagged(t)), ...list.filter(flagged)];
   let queued = 0;
-  for (const t of list.slice(0, Math.max(1, Math.min(n, 150)))) {
+  for (const t of ordered.slice(0, Math.max(1, Math.min(n, 150)))) {
     await recordOutreach({
       method: "form",
       recipient: t.url,
