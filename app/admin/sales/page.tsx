@@ -269,6 +269,36 @@ export default async function AdminSalesPage() {
             <b className="text-slate-800">探す「地域×キーワード」</b>：全部で {coverage.total}組。まだ探していない {coverage.never}組、探しなおしの時期（60日たった。たくさん見つかった組み合わせは30日） {coverage.due}組、最近探した {coverage.recent}組。まだ探していないものから先に回します。
           </p>
         )}
+        {coverage && coverage.byKeyword.length > 0 && (
+          <details className="mt-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs leading-relaxed text-slate-600">
+            <summary className="cursor-pointer font-bold text-slate-800">キーワードごとの、見つかった数と新しく足した数</summary>
+            <p className="mt-1">足した数が見つかった数よりずっと少ないキーワードは、ほかのキーワードと同じ塾が多い（ことばが重なっている）ということです。</p>
+            <div className="mt-1 overflow-x-auto">
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="text-slate-500">
+                    <th className="py-1 pr-3">キーワード</th>
+                    <th className="py-1 pr-3">探した組</th>
+                    <th className="py-1 pr-3">見つかった</th>
+                    <th className="py-1 pr-3">新しく足した</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {coverage.byKeyword.map((k) => (
+                    <tr key={k.keyword} className="border-t border-slate-100">
+                      <td className="py-1 pr-3">{k.keyword}</td>
+                      <td className="py-1 pr-3">{k.searched}</td>
+                      <td className="py-1 pr-3">{k.found}</td>
+                      <td className="py-1 pr-3">
+                        {k.added}（{pct(k.added, k.found)}）
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        )}
         {leadsStats.byStatus.queued > 0 && (
           <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-800">
             「提案作成済み・承認待ち」が{leadsStats.byStatus.queued}件あります。毎朝の法人営業エージェントの報告（通知）に「送信OK」と返信すると、エージェントが「送信承認」ドキュメントを作り、次の平日09:30 JSTの送信ジョブが直近5日分の承認をまとめてメール送信します（フォーム宛ては12:30に自動入力・送信）。

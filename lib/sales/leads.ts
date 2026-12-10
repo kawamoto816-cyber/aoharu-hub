@@ -8,7 +8,7 @@ import { ACTIVE_PATTERNS, CAMPAIGN_ONLY_PATTERNS, buildProposal, type LeadForPro
 import { formKey, isUsableEmail, isUsableFormUrl } from "./contact";
 import { addRevived } from "./volume";
 import { emailDomainAcceptsMail } from "./mx";
-import { comboCoverage, comboKey, loadComboLog, pickNextCombo, saveComboLog } from "./combo-log";
+import { comboCoverage, comboKey, keywordYield, loadComboLog, pickNextCombo, saveComboLog } from "./combo-log";
 
 // 法人営業の見込み先を、Google Places API で機械的に大量発見するパイプライン。
 //   1. harvestNext()  — 都道府県×業態の組み合わせを少しずつ回し、sales_leads に候補を積む
@@ -693,8 +693,15 @@ export async function harvestLast(): Promise<{
 }
 
 /** 管理画面用：「地域×キーワード」の組み合わせのうち、まだ探していない数など（combo-log.ts） */
-export async function harvestCoverage(): Promise<{ total: number; never: number; due: number; recent: number }> {
-  return comboCoverage(allCombos(), await loadComboLog());
+export async function harvestCoverage(): Promise<{
+  total: number;
+  never: number;
+  due: number;
+  recent: number;
+  byKeyword: { keyword: string; searched: number; found: number; added: number }[];
+}> {
+  const log = await loadComboLog();
+  return { ...comboCoverage(allCombos(), log), byKeyword: keywordYield(log) };
 }
 
 export interface HarvestResult {

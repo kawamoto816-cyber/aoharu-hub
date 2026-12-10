@@ -123,3 +123,20 @@ export function comboCoverage<T extends { area: string; query: { keyword: string
   }
   return { total: combos.length, never, due, recent: combos.length - never - due };
 }
+
+/**
+ * 管理画面用：キーワードごとに、探した回数・見つかった数・足した数（新しい見込み先）をまとめる（2026-12-11 S71）。
+ * 「進学塾」「補習塾」など言い方を足したとき、ほかのキーワードと同じ塾ばかり（足した数が少ない）になっていないかを見る。
+ */
+export function keywordYield(log: ComboLog): { keyword: string; searched: number; found: number; added: number }[] {
+  const m = new Map<string, { searched: number; found: number; added: number }>();
+  for (const [key, e] of Object.entries(log)) {
+    const keyword = key.slice(key.indexOf("|") + 1);
+    const v = m.get(keyword) ?? { searched: 0, found: 0, added: 0 };
+    v.searched += 1;
+    v.found += e.f || 0;
+    v.added += e.a || 0;
+    m.set(keyword, v);
+  }
+  return [...m.entries()].map(([keyword, v]) => ({ keyword, ...v })).sort((a, b) => b.added - a.added);
+}
