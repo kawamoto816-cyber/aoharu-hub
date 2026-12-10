@@ -720,7 +720,13 @@ export type NobelFigKey =
   | "giaever-super"
   | "josephson-tunnel"
   | "josephson-sandwich"
-  | "josephson-effects";
+  | "josephson-effects"
+  | "eofischer-question"
+  | "eofischer-new"
+  | "eofischer-sandwich"
+  | "wilkinson-question"
+  | "wilkinson-new"
+  | "wilkinson-sandwich";
 
 export interface NobelLaureate {
   id: string;

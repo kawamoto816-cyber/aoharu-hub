@@ -36061,6 +36061,450 @@ function JosephsonEffects() {
   );
 }
 
+function EofischerQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>炭素の化合物と金属原子は、どんなふうに結びつくのか</title>
+      <rect
+        x="40"
+        y="45"
+        width="100"
+        height="50"
+        rx="10"
+        fill="#DDF3E4"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <text
+        x="90"
+        y="75"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={GREEN}
+      >
+        炭素の化合物
+      </text>
+      <circle cx="270" cy="70" r="24" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text
+        x="270"
+        y="74"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        金属
+      </text>
+      <text
+        x="180"
+        y="76"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text
+        x="180"
+        y="128"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        どんなふうに結びつく？
+      </text>
+    </svg>
+  );
+}
+
+function EofischerNew() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        1952年、ウィルキンソンとは別々に、新しい種類の化合物を見つけた
+      </title>
+      <rect
+        x="30"
+        y="30"
+        width="130"
+        height="56"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="95"
+        y="54"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        炭素の化合物
+      </text>
+      <text
+        x="95"
+        y="72"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        ＋ 金属原子
+      </text>
+      <line x1="168" y1="58" x2="200" y2="58" stroke={INK} strokeWidth="2" />
+      <polygon points="200,52 210,58 200,64" fill={INK} />
+      <rect
+        x="215"
+        y="30"
+        width="120"
+        height="56"
+        rx="10"
+        fill="#E0F2FE"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="275"
+        y="54"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        新しい種類の
+      </text>
+      <text
+        x="275"
+        y="72"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        化合物
+      </text>
+      <text
+        x="180"
+        y="116"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        1952年、ウィルキンソンとは別々に見つけた
+      </text>
+    </svg>
+  );
+}
+
+function EofischerSandwich() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        輪の形の2つの炭素の化合物が、1つの金属原子を両側からはさむ（サンドイッチ化合物）
+      </title>
+      <polygon
+        points="110,50 83,43 94,32 126,32 137,43"
+        fill="#DDF3E4"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <circle cx="110" cy="72" r="13" fill={YEL} stroke={INK} strokeWidth="2" />
+      <polygon
+        points="110,114 83,107 94,96 126,96 137,107"
+        fill="#DDF3E4"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <text
+        x="110"
+        y="76"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        {...T}
+      >
+        金属
+      </text>
+      <text
+        x="255"
+        y="52"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={GREEN}
+      >
+        輪の形の炭素の化合物
+      </text>
+      <text
+        x="255"
+        y="76"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        1つの金属原子
+      </text>
+      <text
+        x="255"
+        y="100"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={GREEN}
+      >
+        輪の形の炭素の化合物
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        両側からはさむ「サンドイッチ」。自然にはない形
+      </text>
+    </svg>
+  );
+}
+
+function WilkinsonQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>炭素の化合物と金属原子は、どんなふうに結びつくのか</title>
+      <rect
+        x="40"
+        y="45"
+        width="100"
+        height="50"
+        rx="10"
+        fill="#DDF3E4"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <text
+        x="90"
+        y="75"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={GREEN}
+      >
+        炭素の化合物
+      </text>
+      <circle cx="270" cy="70" r="24" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text
+        x="270"
+        y="74"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        金属
+      </text>
+      <text
+        x="180"
+        y="76"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        ？
+      </text>
+      <text
+        x="180"
+        y="128"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        どんなふうに結びつく？
+      </text>
+    </svg>
+  );
+}
+
+function WilkinsonNew() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        1952年、フィッシャーとは別々に、新しい種類の化合物を見つけた
+      </title>
+      <rect
+        x="30"
+        y="30"
+        width="130"
+        height="56"
+        rx="10"
+        fill="#FFF4D6"
+        stroke={INK}
+        strokeWidth="2"
+      />
+      <text
+        x="95"
+        y="54"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        {...T}
+      >
+        炭素の化合物
+      </text>
+      <text
+        x="95"
+        y="72"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        ＋ 金属原子
+      </text>
+      <line x1="168" y1="58" x2="200" y2="58" stroke={INK} strokeWidth="2" />
+      <polygon points="200,52 210,58 200,64" fill={INK} />
+      <rect
+        x="215"
+        y="30"
+        width="120"
+        height="56"
+        rx="10"
+        fill="#E0F2FE"
+        stroke={BLUE}
+        strokeWidth="2"
+      />
+      <text
+        x="275"
+        y="54"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        新しい種類の
+      </text>
+      <text
+        x="275"
+        y="72"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={BLUE}
+      >
+        化合物
+      </text>
+      <text
+        x="180"
+        y="116"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        1952年、フィッシャーとは別々に見つけた
+      </text>
+    </svg>
+  );
+}
+
+function WilkinsonSandwich() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>
+        輪の形の2つの炭素の化合物が、1つの金属原子を両側からはさむ（サンドイッチ化合物）
+      </title>
+      <polygon
+        points="110,50 83,43 94,32 126,32 137,43"
+        fill="#DDF3E4"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <circle cx="110" cy="72" r="13" fill={YEL} stroke={INK} strokeWidth="2" />
+      <polygon
+        points="110,114 83,107 94,96 126,96 137,107"
+        fill="#DDF3E4"
+        stroke={GREEN}
+        strokeWidth="2"
+      />
+      <text
+        x="110"
+        y="76"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="900"
+        {...T}
+      >
+        金属
+      </text>
+      <text
+        x="255"
+        y="52"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={GREEN}
+      >
+        輪の形の炭素の化合物
+      </text>
+      <text
+        x="255"
+        y="76"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={RED}
+      >
+        1つの金属原子
+      </text>
+      <text
+        x="255"
+        y="100"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="900"
+        fontFamily="inherit"
+        fill={GREEN}
+      >
+        輪の形の炭素の化合物
+      </text>
+      <text
+        x="180"
+        y="140"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="900"
+        {...T}
+      >
+        両側からはさむ「サンドイッチ」。自然にはない形
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -36903,6 +37347,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "josephson-tunnel": JosephsonTunnel,
   "josephson-sandwich": JosephsonSandwich,
   "josephson-effects": JosephsonEffects,
+  "eofischer-question": EofischerQuestion,
+  "eofischer-new": EofischerNew,
+  "eofischer-sandwich": EofischerSandwich,
+  "wilkinson-question": WilkinsonQuestion,
+  "wilkinson-new": WilkinsonNew,
+  "wilkinson-sandwich": WilkinsonSandwich,
   "honjo-brake": HonjoBrake,
   "honjo-release": HonjoRelease,
   "honjo-timeline": HonjoTimeline,

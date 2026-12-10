@@ -238,6 +238,8 @@ import { SCHRIEFFER } from "./laureates/schrieffer";
 import { ANFINSEN } from "./laureates/anfinsen";
 import { GIAEVER } from "./laureates/giaever";
 import { JOSEPHSON } from "./laureates/josephson";
+import { EOFISCHER } from "./laureates/eofischer";
+import { WILKINSON } from "./laureates/wilkinson";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -505,6 +507,8 @@ export const NOBEL: NobelLaureate[] = [
   ANFINSEN,
   GIAEVER,
   JOSEPHSON,
+  EOFISCHER,
+  WILKINSON,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;
