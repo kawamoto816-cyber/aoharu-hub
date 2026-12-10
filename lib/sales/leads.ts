@@ -7,6 +7,7 @@ import { ACTIVE_PATTERNS, CAMPAIGN_ONLY_PATTERNS, buildProposal, type LeadForPro
 import { isUsableEmail, isUsableFormUrl } from "./contact";
 import { addRevived } from "./volume";
 import { emailDomainAcceptsMail } from "./mx";
+import { comboCoverage, comboKey, loadComboLog, pickNextCombo, saveComboLog } from "./combo-log";
 
 // 法人営業の見込み先を、Google Places API で機械的に大量発見するパイプライン。
 //   1. harvestNext()  — 都道府県×業態の組み合わせを少しずつ回し、sales_leads に候補を積む
@@ -361,6 +362,11 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
   return { checked, revived, optedOut: optedOutCount };
 }
 
+/** 管理画面用：「地域×キーワード」の組み合わせのうち、まだ探していない数など（combo-log.ts） */
+export async function harvestCoverage(): Promise<{ total: number; never: number; due: number; recent: number }> {
+  return comboCoverage(allCombos(), await loadComboLog());
+}
+
 export interface HarvestResult {
   combosProcessed: number;
   placesFound: number;
@@ -385,6 +391,9 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
   const { data: stateRow } = await supabase.from("sales_harvest_state").select("next_index").eq("id", 1).limit(1);
   let index = (stateRow?.[0] as { next_index: number } | undefined)?.next_index ?? 0;
   const ngPatterns = await nameSuppressionPatterns();
+  // まだ探していない組み合わせを先に回す（2026-12-11。combo-log.ts）
+  const comboLog = await loadComboLog();
+  const pickedThisRun = new Set<string>();
 
   let combosProcessed = 0;
   let placesFound = 0;
@@ -397,9 +406,14 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
 
   for (let i = 0; i < combosPerRun; i++) {
     if (Date.now() - started > budgetMs) break;
-    const { pref, area, query } = combos[index % combos.length];
-    index = (index + 1) % combos.length;
+    const pickedIndex = pickNextCombo(combos, index, comboLog, pickedThisRun);
+    const { pref, area, query } = combos[pickedIndex];
+    const thisKey = comboKey(combos[pickedIndex]);
+    pickedThisRun.add(thisKey);
+    index = (pickedIndex + 1) % combos.length;
     combosProcessed += 1;
+    const foundBefore = placesFound;
+    const addedBefore = leadsAdded;
 
     // 1つの組み合わせで3ページ（60件）まで見る。その月の無料の回数（places-usage.ts）をこえそうなら、そこでやめる。
     let pageToken: string | undefined;
@@ -500,11 +514,16 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
     if (!pageToken || capped) break;
     }
     if (capped) {
-      index = (index - 1 + combos.length) % combos.length; // 上限で止まった組み合わせは、来月もう一度見る
+      index = pickedIndex; // 上限で止まった組み合わせは、次にもう一度見る（記録もしない）
       break;
+    }
+    if (Date.now() - started <= budgetMs) {
+      // 時間内に最後まで見られた組み合わせだけ「探した」と記録する
+      comboLog[thisKey] = { d: new Date().toISOString().slice(0, 10), f: placesFound - foundBefore, a: leadsAdded - addedBefore };
     }
   }
   await savePlacesUsage(usage).catch(() => undefined);
+  await saveComboLog(comboLog);
 
   await supabase.from("sales_harvest_state").upsert({ id: 1, next_index: index, updated_at: new Date().toISOString() }, { onConflict: "id" });
   return { combosProcessed, placesFound, leadsAdded, nextIndex: index, capped, usage };
