@@ -822,6 +822,7 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
   let leadsAdded = 0;
   let leadsWithContact = 0;
   let leadsParked = 0;
+  const emailsThisRun = new Set<string>();
   const usage = await getPlacesUsage();
   const searchesBefore = usage.search + usage.searchEnt;
   let capped: HarvestResult["capped"] = null;
@@ -905,6 +906,9 @@ export async function harvestNext(opts: { combosPerRun?: number; budgetMs?: numb
       if (!isUsableEmail(email)) email = null;
       // ドメインにメールの受け口がないアドレスは使わない（2026-12-10。バウンスをへらす）
       if (email && !(await emailDomainAcceptsMail(email))) email = null;
+      // 同じメールがほかの見込み先（同じ塾の別の教室など）にもうついていれば、メールなしで足す（2026-12-11 S96。同じ宛先に2通送らない）
+      if (email && (emailsThisRun.has(email.toLowerCase()) || (await emailTakenByOtherLead(email, -1)))) email = null;
+      if (email) emailsThisRun.add(email.toLowerCase());
       if (!isUsableFormUrl(formUrl)) formUrl = null;
       const hasContact = Boolean(email || formUrl);
       const nameSuppressed = nameMatchesSuppression(place.name, ngPatterns);
