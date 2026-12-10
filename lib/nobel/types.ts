@@ -777,7 +777,10 @@ export type NobelFigKey =
   | "mott-disorder"
   | "vanvleck-impurity"
   | "vanvleck-field"
-  | "vanvleck-moment";
+  | "vanvleck-moment"
+  | "prigogine-disorder"
+  | "prigogine-order"
+  | "prigogine-use";
 
 export interface NobelLaureate {
   id: string;

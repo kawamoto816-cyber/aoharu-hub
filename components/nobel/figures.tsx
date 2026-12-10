@@ -38639,6 +38639,136 @@ function VanvleckMoment() {
   );
 }
 
+function PrigogineDisorder() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>もとにもどらない変化は、ふつうは、よりばらばらなほうへ向かう</title>
+      <rect x="30" y="35" width="110" height="80" rx="10" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <circle cx="55" cy="55" r="4" fill={BLUE} />
+      <circle cx="85" cy="55" r="4" fill={BLUE} />
+      <circle cx="115" cy="55" r="4" fill={BLUE} />
+      <circle cx="55" cy="75" r="4" fill={RED} />
+      <circle cx="85" cy="75" r="4" fill={RED} />
+      <circle cx="115" cy="75" r="4" fill={RED} />
+      <circle cx="55" cy="95" r="4" fill={BLUE} />
+      <circle cx="85" cy="95" r="4" fill={BLUE} />
+      <circle cx="115" cy="95" r="4" fill={BLUE} />
+      <line x1="150" y1="75" x2="200" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="200,69 210,75 200,81" fill={INK} />
+      <rect x="215" y="35" width="110" height="80" rx="10" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <circle cx="266" cy="105" r="4" fill={BLUE} />
+      <circle cx="244" cy="70" r="4" fill={BLUE} />
+      <circle cx="308" cy="48" r="4" fill={BLUE} />
+      <circle cx="234" cy="97" r="4" fill={BLUE} />
+      <circle cx="293" cy="51" r="4" fill={BLUE} />
+      <circle cx="271" cy="82" r="4" fill={BLUE} />
+      <circle cx="232" cy="103" r="4" fill={BLUE} />
+      <circle cx="289" cy="58" r="4" fill={BLUE} />
+      <circle cx="229" cy="50" r="4" fill={BLUE} />
+      <circle cx="280" cy="71" r="4" fill={BLUE} />
+      <circle cx="233" cy="60" r="4" fill={BLUE} />
+      <circle cx="236" cy="80" r="4" fill={BLUE} />
+      <circle cx="279" cy="48" r="4" fill={BLUE} />
+      <circle cx="297" cy="52" r="4" fill={BLUE} />
+      <circle cx="253" cy="85" r="4" fill={BLUE} />
+      <circle cx="305" cy="82" r="4" fill={BLUE} />
+      <circle cx="232" cy="81" r="4" fill={BLUE} />
+      <circle cx="299" cy="70" r="4" fill={BLUE} />
+      <circle cx="231" cy="59" r="4" fill={BLUE} />
+      <circle cx="230" cy="80" r="4" fill={BLUE} />
+      <circle cx="242" cy="63" r="4" fill={BLUE} />
+      <circle cx="278" cy="54" r="4" fill={BLUE} />
+      <text x="85" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        きちんとしている
+      </text>
+      <text x="270" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ばらばら
+      </text>
+      <text x="180" y="24" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        ふつうは ばらばらなほうへ
+      </text>
+    </svg>
+  );
+}
+
+function PrigogineOrder() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>つりあいにたどりつく前に、ばらばらな状態から、きちんとした形が生まれることがある（散逸構造）</title>
+      <rect x="30" y="35" width="110" height="80" rx="10" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <circle cx="109" cy="52" r="4" fill={BLUE} />
+      <circle cx="113" cy="64" r="4" fill={BLUE} />
+      <circle cx="111" cy="97" r="4" fill={BLUE} />
+      <circle cx="127" cy="56" r="4" fill={BLUE} />
+      <circle cx="53" cy="82" r="4" fill={BLUE} />
+      <circle cx="113" cy="85" r="4" fill={BLUE} />
+      <circle cx="64" cy="68" r="4" fill={BLUE} />
+      <circle cx="52" cy="80" r="4" fill={BLUE} />
+      <circle cx="48" cy="81" r="4" fill={BLUE} />
+      <circle cx="47" cy="84" r="4" fill={BLUE} />
+      <circle cx="66" cy="76" r="4" fill={BLUE} />
+      <circle cx="127" cy="79" r="4" fill={BLUE} />
+      <circle cx="94" cy="94" r="4" fill={BLUE} />
+      <circle cx="80" cy="74" r="4" fill={BLUE} />
+      <circle cx="114" cy="104" r="4" fill={BLUE} />
+      <circle cx="98" cy="68" r="4" fill={BLUE} />
+      <circle cx="78" cy="60" r="4" fill={BLUE} />
+      <circle cx="63" cy="89" r="4" fill={BLUE} />
+      <circle cx="71" cy="50" r="4" fill={BLUE} />
+      <circle cx="113" cy="64" r="4" fill={BLUE} />
+      <circle cx="107" cy="76" r="4" fill={BLUE} />
+      <circle cx="83" cy="91" r="4" fill={BLUE} />
+      <line x1="150" y1="75" x2="200" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="200,69 210,75 200,81" fill={INK} />
+      <rect x="215" y="35" width="110" height="80" rx="10" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <circle cx="240" cy="55" r="4" fill={BLUE} />
+      <circle cx="270" cy="55" r="4" fill={BLUE} />
+      <circle cx="300" cy="55" r="4" fill={BLUE} />
+      <circle cx="240" cy="75" r="4" fill={RED} />
+      <circle cx="270" cy="75" r="4" fill={RED} />
+      <circle cx="300" cy="75" r="4" fill={RED} />
+      <circle cx="240" cy="95" r="4" fill={BLUE} />
+      <circle cx="270" cy="95" r="4" fill={BLUE} />
+      <circle cx="300" cy="95" r="4" fill={BLUE} />
+      <text x="85" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ばらばら
+      </text>
+      <text x="270" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        きちんとした形が生まれる
+      </text>
+      <text x="180" y="24" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={RED}>
+        散逸構造
+      </text>
+    </svg>
+  );
+}
+
+function PrigogineUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>散逸構造の考えは、いろいろな分野で使われている</title>
+      <circle cx="180" cy="72" r="30" fill="#FDE7E1" stroke={RED} strokeWidth="2.5" />
+      <text x="180" y="70" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        散逸構造
+      </text>
+      <text x="180" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        の考え
+      </text>
+      <line x1="142" y1="61" x2="70" y2="40" stroke={GRAY} strokeWidth="1.5" />
+      <circle cx="70" cy="40" r="12" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="142" y1="84" x2="70" y2="105" stroke={GRAY} strokeWidth="1.5" />
+      <circle cx="70" cy="105" r="12" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="218" y1="61" x2="290" y2="40" stroke={GRAY} strokeWidth="1.5" />
+      <circle cx="290" cy="40" r="12" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="218" y1="84" x2="290" y2="105" stroke={GRAY} strokeWidth="1.5" />
+      <circle cx="290" cy="105" r="12" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        いろいろな分野で使われている
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -39535,6 +39665,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "vanvleck-impurity": VanvleckImpurity,
   "vanvleck-field": VanvleckField,
   "vanvleck-moment": VanvleckMoment,
+  "prigogine-disorder": PrigogineDisorder,
+  "prigogine-order": PrigogineOrder,
+  "prigogine-use": PrigogineUse,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,
