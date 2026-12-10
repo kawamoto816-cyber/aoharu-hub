@@ -1,7 +1,8 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
 import { jstNow } from "@/lib/social/queue";
-import { AUTO_MAX, getCampaignAuto } from "./campaign";
+import { AUTO_MAX, FREE_MAIL_DOMAIN, getCampaignAuto, todaysSentDomains } from "./campaign";
+import { emailDomainAcceptsMail } from "./mx";
 import { isUsableEmail } from "./contact";
 import { looksPublicGakudo } from "./leads";
 import { getSalesControls, isResendConfigured, markLeadContacted, recordOutreach, sendEmail, type OutreachItem } from "./outreach";
@@ -134,13 +135,20 @@ export async function runGakudo(max: number): Promise<GakudoRun> {
   const started = Date.now();
   let sent = 0;
   let failed = 0;
+  // 2026-12-11 S90：同じ日に同じドメインへ2通以上送らない（塾向け・学童むけを合わせて。だれでも使えるメールは別の人なので除く）。
+  //   受け口のないドメインにも送らない（バウンスをへらす）。どちらも「送らない」にはせず、次の回にまた候補になる
+  const sentDomainsToday = await todaysSentDomains([SOURCE]).catch(() => new Set<string>());
   for (const t of st.eligible.slice(0, Math.max(0, max))) {
     if (Date.now() - started > 40_000) break;
+    const dom = t.email.split("@")[1]?.toLowerCase() ?? "";
+    if (dom && !FREE_MAIL_DOMAIN.test(dom) && sentDomainsToday.has(dom)) continue;
+    if (!(await emailDomainAcceptsMail(t.email))) continue;
     const it = item(t.email, t.company);
     try {
       const r = await sendEmail(it);
       await recordOutreach({ ...it, recipient: it.to, status: "sent", external_id: r.id, source: SOURCE });
       await markLeadContacted(it.to).catch(() => undefined);
+      if (dom) sentDomainsToday.add(dom);
       sent++;
     } catch (e) {
       failed++;
