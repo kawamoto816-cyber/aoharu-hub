@@ -491,11 +491,22 @@ function fillForm(args) {
     set(x.e, v);
     filled[x.e.name || x.e.id] = `${x.kind}「${short(x.own)}」`;
   }
+  // 電話番号の「ハイフンあり・なし」の指定を、placeholder・pattern・近くの注意書きから読む（2026-12-11 S62）。指定がなければハイフンなし（これまでどおり）
+  const wantsTelHyphen = (e) => {
+    const near = txt(e.closest("tr,dl,li,p,.form-group,.form-item") || e.parentElement || e).slice(0, 300);
+    const notes = `${e.placeholder || ""} ${e.title || ""} ${near}`;
+    if (/ハイフン(なし|無し|不要|を?入れない|を?入れず|を?除|は?いりません)|ハイフン.{0,4}(不要|なし)|-?なしで|数字のみ/.test(notes)) return false;
+    if (/ハイフン(あり|有り|付き|つき|を?入れて|を?含め)/.test(notes)) return true;
+    if (/\d{2,4}-\d{2,4}-\d{3,4}/.test(e.placeholder || "")) return true;
+    const pat = e.getAttribute("pattern") || "";
+    if (/-/.test(pat.replace(/\[[^\]]*\]/g, (m) => m.replace("-", ""))) && /\\d|\[0-9\]/.test(pat)) return true;
+    return false;
+  };
   // 電話番号は必須のときだけ入れる (3分割の欄にも対応)
   const telReq = tels.some((x) => x.req);
   if (tels.length && telReq) {
     if (tels.length === 3) tels.forEach((x, i) => set(x.e, P.telParts[i]));
-    else set(tels[0].e, P.tel);
+    else set(tels[0].e, wantsTelHyphen(tels[0].e) ? P.telParts.join("-") : P.tel);
     filled.tel = "tel";
   }
   // 郵便番号 (3けた・4けたに分かれた欄にも対応)
