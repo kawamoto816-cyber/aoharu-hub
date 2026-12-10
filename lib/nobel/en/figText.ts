@@ -2005,4 +2005,49 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "元素記号はイメージ（はかった元素の一覧ではありません）":
         "Symbols are illustrative (not the list of elements measured)",
     },
+    "bragg-question": {
+      "回折の模様から、原子のならびをどう読みとるか":
+        "How can the arrangement of atoms be read from a diffraction pattern?",
+      "ラウエの回折の模様（1912年）": "Laue’s diffraction pattern (1912)",
+      原子のならび: "Arrangement of atoms",
+    },
+    "bragg-layers": {
+      "X線の波長・当たる角度・原子の層の間かくには、決まった関係がある":
+        "There is a fixed relation between X-ray wavelength, angle and layer spacing",
+      X線: "X-rays",
+      層の間かく: "Layer spacing",
+      "波長・当たる角度・層の間かくに、決まった関係":
+        "A fixed relation: wavelength, angle, layer spacing",
+    },
+    "bragg-structure": {
+      "父と子の共同研究（1913〜1914年）が、X線で結晶を調べる新しい分野をつくった":
+        "Father and son’s joint work (1913–1914) created a new field of studying crystals with X-rays",
+      "父 ヘンリー": "Father, Henry",
+      "子 ローレンス": "Son, Lawrence",
+      X線で結晶のつくりを調べる分野: "Studying crystal structure with X-rays",
+    },
+    "willstatter-leaf": {
+      "葉っぱを緑に見せる葉緑素は、どんな物質か":
+        "What substance is chlorophyll, which makes leaves look green?",
+      緑の葉: "Green leaf",
+      葉緑素: "Chlorophyll",
+    },
+    "willstatter-two": {
+      "葉緑素は2種類のまざりもの。それぞれを純粋な形で取り出した":
+        "Chlorophyll is a mixture of two kinds; he isolated each in pure form",
+      葉緑素: "Chlorophyll",
+      "1種類め": "Kind 1",
+      "2種類め": "Kind 2",
+      "どの植物でも同じ。2種類のまざりもの（1906〜1914年）":
+        "The same in every plant: a mixture of two (1906–1914)",
+    },
+    "willstatter-mg": {
+      "葉緑素にはマグネシウムが欠かせない。ヘモグロビンとの関係も指摘した":
+        "Magnesium is essential to chlorophyll; he also noted its relation to haemoglobin",
+      葉緑素: "Chlorophyll",
+      ヘモグロビン: "Haemoglobin",
+      血液の赤血球: "Red blood cells",
+      葉緑素にはマグネシウムが欠かせない:
+        "Magnesium is essential to chlorophyll",
+    },
   };
