@@ -40,12 +40,34 @@ function daysSince(d: string, now: Date): number {
   return Number.isFinite(t) ? (now.getTime() - t) / 86_400_000 : Infinity;
 }
 
+/** 県ごとの「最近探した割合」（REVISIT_DAYS 日以内に探した組み合わせ ÷ その県の組み合わせ） */
+export function prefSearchedRatio<T extends { pref?: string; area: string; query: { keyword: string } }>(
+  combos: T[],
+  log: ComboLog,
+  now = new Date(),
+  alsoDone: Set<string> = new Set(),
+): Map<string, number> {
+  const tot = new Map<string, number>();
+  const done = new Map<string, number>();
+  for (const c of combos) {
+    const pref = c.pref ?? c.area;
+    tot.set(pref, (tot.get(pref) ?? 0) + 1);
+    const key = comboKey(c);
+    const e = log[key];
+    if (alsoDone.has(key) || (e && daysSince(e.d, now) < REVISIT_DAYS)) done.set(pref, (done.get(pref) ?? 0) + 1);
+  }
+  const out = new Map<string, number>();
+  for (const [pref, t] of tot) out.set(pref, (done.get(pref) ?? 0) / t);
+  return out;
+}
+
 /**
- * 次に探す組み合わせを選ぶ。start から順に見て、
- *   1) まだ一度も探していないもの、2) REVISIT_DAYS 日より前に探したもの、の順に最初に見つかったものを返す。
- *   どれもなければ start のもの（ふつうの順番）を返す。
+ * 次に探す組み合わせを選ぶ。
+ *   1) まだ一度も探していないもの、2) REVISIT_DAYS 日より前に探したもの、の順に候補にする。
+ *   候補の中では、最近探した割合がいちばん低い県のものを先にする（2026-12-11：全国にまんべんなく広げる）。
+ *   同じ割合なら start からの順番で最初のもの。どれもなければ start のもの（ふつうの順番）を返す。
  */
-export function pickNextCombo<T extends { area: string; query: { keyword: string } }>(
+export function pickNextCombo<T extends { pref?: string; area: string; query: { keyword: string } }>(
   combos: T[],
   start: number,
   log: ComboLog,
@@ -54,16 +76,27 @@ export function pickNextCombo<T extends { area: string; query: { keyword: string
 ): number {
   const n = combos.length;
   if (n === 0) return 0;
-  for (let k = 0; k < n; k++) {
-    const i = (start + k) % n;
-    const key = comboKey(combos[i]);
-    if (!skip.has(key) && !log[key]) return i;
-  }
-  for (let k = 0; k < n; k++) {
-    const i = (start + k) % n;
-    const key = comboKey(combos[i]);
-    if (!skip.has(key) && daysSince(log[key].d, now) >= REVISIT_DAYS) return i;
-  }
+  const ratio = prefSearchedRatio(combos, log, now, skip); // この回で選んだものも「探した」に数える
+  const pickBest = (ok: (key: string) => boolean): number => {
+    let best = -1;
+    let bestR = Infinity;
+    for (let k = 0; k < n; k++) {
+      const i = (start + k) % n;
+      const c = combos[i];
+      const key = comboKey(c);
+      if (skip.has(key) || !ok(key)) continue;
+      const r = ratio.get(c.pref ?? c.area) ?? 0;
+      if (r < bestR) {
+        best = i;
+        bestR = r;
+      }
+    }
+    return best;
+  };
+  const a = pickBest((key) => !log[key]);
+  if (a >= 0) return a;
+  const b = pickBest((key) => !!log[key] && daysSince(log[key].d, now) >= REVISIT_DAYS);
+  if (b >= 0) return b;
   return start % n;
 }
 
