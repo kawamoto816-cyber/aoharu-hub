@@ -753,7 +753,13 @@ export type NobelFigKey =
   | "cornforth-make"
   | "prelog-shape"
   | "prelog-ring"
-  | "prelog-mirror";
+  | "prelog-mirror"
+  | "dulbecco-virus"
+  | "dulbecco-insert"
+  | "dulbecco-growth"
+  | "temin-question"
+  | "temin-enzyme"
+  | "temin-flow";
 
 export interface NobelLaureate {
   id: string;

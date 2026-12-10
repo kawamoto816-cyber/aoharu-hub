@@ -251,6 +251,9 @@ import { MOTTELSON } from "./laureates/mottelson";
 import { RAINWATER } from "./laureates/rainwater";
 import { CORNFORTH } from "./laureates/cornforth";
 import { PRELOG } from "./laureates/prelog";
+import { DULBECCO } from "./laureates/dulbecco";
+import { BALTIMORE } from "./laureates/baltimore";
+import { TEMIN } from "./laureates/temin";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
 import { SHIMOMURA } from "./laureates/shimomura";
 import { SHIRAKAWA } from "./laureates/shirakawa";
@@ -531,6 +534,9 @@ export const NOBEL: NobelLaureate[] = [
   RAINWATER,
   CORNFORTH,
   PRELOG,
+  DULBECCO,
+  BALTIMORE,
+  TEMIN,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

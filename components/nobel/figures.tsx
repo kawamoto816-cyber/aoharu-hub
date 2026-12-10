@@ -37816,6 +37816,164 @@ function PrelogMirror() {
   );
 }
 
+function DulbeccoVirus() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>がんをひきおこすウイルスがある（1910年 ラウス）。どのようにして細胞をがんにするのか</title>
+      <polygon points="86,70 78,84 62,84 54,70 62,56 78,56" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="70" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        がんをひきおこすウイルス
+      </text>
+      <line x1="100" y1="70" x2="150" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="150,64 160,70 150,76" fill={INK} />
+      <ellipse cx="230" cy="72" rx="60" ry="40" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <text x="230" y="76" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <text x="320" y="62" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どうやって
+      </text>
+      <text x="320" y="78" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        がんに？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1910年 ラウスが、こうしたウイルスがあることを示した
+      </text>
+    </svg>
+  );
+}
+
+function DulbeccoInsert() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ウイルスの遺伝のもと（DNA）が、細胞の遺伝子の中に入りこむ（1950年代）</title>
+      <ellipse cx="180" cy="75" rx="150" ry="55" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <path d="M60 75 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0" fill="none" stroke={BLUE} strokeWidth="2.5" />
+      <rect x="156" y="62" width="48" height="26" rx="4" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="180" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        ウイルス
+      </text>
+      <text x="180" y="40" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        細胞の遺伝子（DNA）
+      </text>
+      <text x="180" y="120" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        ウイルスの遺伝のもとが 入りこむ
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年代 ダルベッコとなかま
+      </text>
+    </svg>
+  );
+}
+
+function DulbeccoGrowth() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>入りこんだウイルスの遺伝のもとは、細胞がふつうではないふえ方をするもとになる</title>
+      <ellipse cx="70" cy="75" rx="30" ry="22" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <line x1="110" y1="75" x2="150" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="150,69 160,75 150,81" fill={INK} />
+      <ellipse cx="190" cy="50" rx="20" ry="15" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <ellipse cx="230" cy="50" rx="20" ry="15" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <ellipse cx="270" cy="50" rx="20" ry="15" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <ellipse cx="190" cy="95" rx="20" ry="15" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <ellipse cx="230" cy="95" rx="20" ry="15" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <ellipse cx="270" cy="95" rx="20" ry="15" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <ellipse cx="310" cy="72" rx="20" ry="15" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <text x="70" y="120" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <text x="250" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        ふつうではない ふえ方
+      </text>
+    </svg>
+  );
+}
+
+function TeminQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>遺伝のもとが RNA のウイルスも、細胞の DNA に入りこめるのか</title>
+      <rect x="40" y="55" width="80" height="34" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="80" y="77" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        RNA のウイルス
+      </text>
+      <line x1="130" y1="72" x2="170" y2="72" stroke={INK} strokeWidth="2" />
+      <polygon points="170,66 180,72 170,78" fill={INK} />
+      <ellipse cx="260" cy="72" rx="80" ry="40" fill="#EEF7EE" stroke={GREEN} strokeWidth="2" />
+      <path d="M200 72 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0 q 6 -8 12 0 t 12 0" fill="none" stroke={BLUE} strokeWidth="2.5" />
+      <text x="260" y="48" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        細胞の DNA
+      </text>
+      <text x="150" y="58" textAnchor="middle" fontSize="14" fontWeight="900" {...T} fill={RED}>
+        ？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        DNA のウイルスは入りこめた。では RNA のウイルスは？
+      </text>
+    </svg>
+  );
+}
+
+function TeminEnzyme() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>逆転写酵素のはたらきで、RNA のウイルスも細胞の DNA に入りこめる</title>
+      <rect x="30" y="55" width="60" height="34" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="60" y="77" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        RNA
+      </text>
+      <line x1="95" y1="72" x2="135" y2="72" stroke={INK} strokeWidth="2" />
+      <polygon points="135,66 145,72 135,78" fill={INK} />
+      <path d="M150 50 h70 l-10 22 l10 22 h-70 Z" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="185" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        逆転写
+      </text>
+      <text x="185" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        酵素
+      </text>
+      <line x1="225" y1="72" x2="260" y2="72" stroke={INK} strokeWidth="2" />
+      <polygon points="260,66 270,72 260,78" fill={INK} />
+      <rect x="275" y="55" width="60" height="34" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="305" y="77" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        DNA
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ボルティモアとテミンが、それぞれべつに見つけた
+      </text>
+    </svg>
+  );
+}
+
+function TeminFlow() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>遺伝の情報は DNA から RNA へ一方向だけと考えられていたが、RNA から DNA へもうつる</title>
+      <rect x="60" y="45" width="70" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="65" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        DNA
+      </text>
+      <rect x="230" y="45" width="70" height="30" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="65" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        RNA
+      </text>
+      <line x1="140" y1="55" x2="215" y2="55" stroke={INK} strokeWidth="2" />
+      <polygon points="215,49 225,55 215,61" fill={INK} />
+      <text x="180" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        これまでの考え
+      </text>
+      <line x1="225" y1="75" x2="145" y2="75" stroke={RED} strokeWidth="2.5" strokeDasharray="5 3" />
+      <polygon points="145,69 135,75 145,81" fill={RED} />
+      <text x="180" y="96" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        逆の向きもある
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        一方向だけ、という考えを見なおすことになった
+      </text>
+    </svg>
+  );
+}
+
 function BardeenTube() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -38688,6 +38846,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "prelog-shape": PrelogShape,
   "prelog-ring": PrelogRing,
   "prelog-mirror": PrelogMirror,
+  "dulbecco-virus": DulbeccoVirus,
+  "dulbecco-insert": DulbeccoInsert,
+  "dulbecco-growth": DulbeccoGrowth,
+  "temin-question": TeminQuestion,
+  "temin-enzyme": TeminEnzyme,
+  "temin-flow": TeminFlow,
   "abohr-sphere": AbohrSphere,
   "abohr-deform": AbohrDeform,
   "abohr-team": AbohrTeam,
