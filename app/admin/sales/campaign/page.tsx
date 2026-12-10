@@ -135,7 +135,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
             <h2 className="text-sm font-bold">自動送信：{auto.on ? "オン" : "オフ"}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
               オンにすると、平日の朝の送信ジョブが、ボタンを押さなくてもこのご案内を送ります（日本時間9〜17時台だけ）。1日の上限は {AUTO_START} 件から始め、問題がなければ送った次の平日に {AUTO_STEP} 件ずつふえ、最大 {AUTO_MAX}
-              件です。直近7日に届かなかった割合が2%をこえるか、苦情が1件でもあると、ふやしません。送信が全体で止まっているときは送りません。文面と宛先の決まりは、下のボタンで送るときと同じです。
+              件です。直近7日に届かなかった割合が2%をこえると、ふやしません。苦情があった宛先には、それ以後送りません（全体は止めません）。送信が全体で止まっているときは送りません。文面と宛先の決まりは、下のボタンで送るときと同じです。
             </p>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
               最大の件数は、メール送信サービス（Resend）の無料プランの上限（1日100通・1か月3,000通）に合わせています。有料プランにしたときは、環境変数 SALES_DAILY_CEILING で上げられます（500まで）。
@@ -347,7 +347,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
       <section className={`mt-4 rounded-xl border p-4 ${gauto.on ? "border-emerald-300 bg-emerald-50" : "border-slate-200 bg-white"}`}>
         <h3 className="text-sm font-bold">学童むけの自動送信：{gauto.on ? "オン" : "オフ"}</h3>
         <p className="mt-1 text-xs leading-relaxed text-slate-600">
-          オンにすると、平日の送信ジョブが、塾むけのきょうの分が終わったあとに送ります（日本時間9〜17時台だけ）。直近7日に苦情が1件でもあるか、届かなかった割合が2%をこえると、その日は送りません。
+          オンにすると、平日の送信ジョブが、塾むけのきょうの分が終わったあとに送ります（日本時間9〜17時台だけ）。直近7日に届かなかった割合が2%をこえると、その日は送りません。苦情があった宛先には、それ以後送りません（全体は止めません）。
         </p>
         {gauto.note ? <p className="mt-2 text-xs font-bold text-slate-800">さいごの回：{gauto.note}</p> : null}
         <div className="mt-3 flex flex-wrap gap-2">

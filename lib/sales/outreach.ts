@@ -19,10 +19,9 @@ const FROM = process.env.SALES_FROM_EMAIL ?? "アオハルOS（株式会社ブ�
 const REPLY_TO = process.env.SALES_REPLY_TO ?? "pr@bluespring.co.jp";
 const DEFAULT_MAX_PER_RUN = 20;
 const RESEND_COOLDOWN_DAYS = 90;
-// バウンス・苦情が増えたときの自動停止のしきい値 (直近の送信N件のうち)
+// バウンスが増えたときの自動停止のしきい値 (直近の送信N件のうち)。苦情では全体を止めない（2026-12-11 じゅんさん。苦情の宛先だけ送信停止）
 const BOUNCE_WINDOW = 100;
 const BOUNCE_RATE_LIMIT = 0.05; // 5%
-const COMPLAINT_COUNT_LIMIT = 2; // 直近BOUNCE_WINDOW件中2件以上の苦情で停止
 
 export type OutreachMethod = "email" | "form";
 
@@ -435,11 +434,11 @@ async function checkAutoPause(): Promise<void> {
   if (error || !data || data.length < 10) return; // 母数が少なすぎる判断は避ける
   const rows = data as { bounced_at: string | null; complained_at: string | null }[];
   const bounceRate = rows.filter((r) => r.bounced_at).length / rows.length;
-  const complaints = rows.filter((r) => r.complained_at).length;
+  // 2026-12-11 じゅんさん「苦情は苦情として受け止めて、その顧客だけに止めればいい。全体をとめることはしないで」：
+  //   苦情（スパム報告）では全体を止めない。苦情の宛先だけを送信停止リストに入れる（markComplained）。
+  //   届かない宛先（バウンス）の割合が高いときの自動停止は、メールが届かなくなるのを防ぐため、今までどおり残す。
   if (bounceRate > BOUNCE_RATE_LIMIT) {
     await pauseSending(`直近${rows.length}件のバウンス率が${Math.round(bounceRate * 100)}%に達したため自動停止`);
-  } else if (complaints >= COMPLAINT_COUNT_LIMIT) {
-    await pauseSending(`直近${rows.length}件で苦情(スパム報告)が${complaints}件に達したため自動停止`);
   }
 }
 
@@ -454,10 +453,19 @@ export async function markBounced(externalId: string): Promise<boolean> {
 
 export async function markComplained(externalId: string): Promise<boolean> {
   const supabase = getSupabaseAdmin();
-  const { data, error } = await supabase.from("sales_outreach").update({ complained_at: new Date().toISOString() }).eq("external_id", externalId).is("complained_at", null).select("id");
+  const { data, error } = await supabase.from("sales_outreach").update({ complained_at: new Date().toISOString() }).eq("external_id", externalId).is("complained_at", null).select("id,recipient");
   if (error) throw new Error(`sales_outreach update (complained): ${error.message}`);
   const changed = (data?.length ?? 0) > 0;
-  if (changed) await checkAutoPause();
+  // 苦情の宛先だけを送信停止リストに入れる（その顧客にだけ、二度と送らない。全体は止めない。2026-12-11）
+  for (const r of (data ?? []) as { recipient: string | null }[]) {
+    const addr = (r.recipient ?? "").trim().toLowerCase();
+    if (addr.includes("@")) {
+      await supabase.from("sales_suppression").upsert({ pattern: addr, reason: "苦情（スパム報告）" }, { onConflict: "pattern" }).then(
+        () => undefined,
+        () => undefined,
+      );
+    }
+  }
   return changed;
 }
 

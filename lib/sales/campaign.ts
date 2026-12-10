@@ -455,8 +455,8 @@ export async function todaysSentDomains(extraSources: string[] = []): Promise<Se
 // 平日の送信ジョブ（schedule.yml の sales）が /internal/sales/campaign/auto を呼ぶと、ボタンを押さなくても送る。
 // スイッチは管理画面（/admin/sales/campaign）。はじめはオフで、じゅんさんがオンにしたときから動く。
 // 1日の上限は段階式：はじめ AUTO_START 件 → 問題がなければ、送った次の平日に AUTO_STEP 件ずつふやす → 最大 AUTO_MAX 件。
-//   ふやさない日：直近7日のこのご案内で、届かなかった割合が2%をこえた、または苦情が1件でもあった。前の回に1通も送れなかった。
-//   全体を止める仕組み（直近100件でバウンス5%超・苦情2件。sales_controls.paused）は、今までどおり先に効く。
+//   ふやさない日：直近7日のこのご案内で、届かなかった割合が2%をこえた。前の回に1通も送れなかった。（苦情ではおさえない。苦情の宛先だけ送信停止。2026-12-11）
+//   全体を止める仕組み（直近100件でバウンス5%超。sales_controls.paused）は、今までどおり先に効く。苦情では全体を止めない。
 // 送る文面は、このファイルの CAMPAIGN（代表が確認した塾向けご案内）だけ。宛先の決まり（送信停止・返信あり・「送らない」など）も同じ。
 // 送る時間は、日本時間の平日 9〜17時台だけ（定時の起動がおくれて夜に動いても送らない）。
 // メール送信サービス（Resend）の無料プランは、1日100通・1か月3,000通まで（https://resend.com/pricing、2026-12-08 確認）。
@@ -584,8 +584,7 @@ export async function runCampaignAuto(
       const h = await campaignHealth().catch(() => null);
       const bounceRate = h && h.sent >= 20 ? h.bounced / h.sent : 0;
       if (!h) note = "送信の記録を読めなかったので、上限はそのままです";
-      else if (h.complained > 0)
-        note = `直近7日に苦情が${h.complained}件あったので、上限はそのままです`;
+      // 苦情では上限をおさえない（苦情の宛先だけ送信停止にする。2026-12-11 じゅんさん）
       else if (bounceRate > 0.02)
         note = `直近7日に届かなかった割合が${Math.round(bounceRate * 1000) / 10}%だったので、上限はそのままです`;
       else if (cap < AUTO_MAX) {

@@ -224,14 +224,14 @@ export async function runGakudoAuto(now = new Date()): Promise<GakudoAutoRun> {
   const sentToday = state.date === date ? state.sentToday : 0;
   const save = (n: number, note: string) => setSetting(AUTO_KEY, JSON.stringify({ on: true, date, sentToday: n, note }));
 
-  // 直近7日に苦情が1件でもあるか、届かなかった割合が2%をこえたら、その日は送らない（スイッチはそのまま）
   const h = await health().catch(() => null);
   if (!h) {
     await save(sentToday, "送信の記録を読めなかったので、きょうは送りません");
     return { ...stop("送信の記録を読めなかったので、きょうは送りません"), on: true, sentToday };
   }
-  if (h.complained > 0 || (h.sent >= 20 && h.bounced / h.sent > 0.02)) {
-    const note = h.complained > 0 ? `直近7日に苦情が${h.complained}件あったので、送りません` : "直近7日に届かなかった割合が2%をこえたので、送りません";
+  // 苦情では止めない（苦情の宛先だけ送信停止にする。2026-12-11 じゅんさん）。届かなかった割合が高いときだけ、その日は送らない
+  if (h.sent >= 20 && h.bounced / h.sent > 0.02) {
+    const note = "直近7日に届かなかった割合が2%をこえたので、送りません";
     await save(sentToday, note);
     return { ...stop(note), on: true, sentToday };
   }
