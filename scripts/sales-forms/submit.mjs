@@ -140,6 +140,18 @@ function inspectFrame() {
   return { hasForm: true, fields: best.n, isComment, headings, formText: (f.innerText || "").replace(/\s+/g, " ").slice(0, 3000) };
 }
 
+/** フォームの中の、画面の文字（innerText）にあらわれない注意書き：placeholder・title・aria-label・画像の alt（2026-12-11 S59） */
+function formHiddenNotes() {
+  const forms = [...document.forms].filter((f) => f.querySelector("textarea"));
+  const out = [];
+  for (const f of forms) {
+    for (const e of f.querySelectorAll("[placeholder],[title],[aria-label],img[alt]")) {
+      out.push(e.getAttribute("placeholder") || "", e.getAttribute("title") || "", e.getAttribute("aria-label") || "", e.getAttribute("alt") || "");
+    }
+  }
+  return out.filter(Boolean).join("\n").slice(0, 5000);
+}
+
 /** 本命のフォームに入力する。入れられない必須項目は miss に入れて返す (その場合は送信しない) */
 function fillForm(args) {
   const { P, subject, body } = args;
@@ -629,6 +641,14 @@ async function processItem(context, item, idx) {
     if (hasVisibleCaptcha(page)) {
       await shot("captcha");
       return { status: "skipped", note: "CAPTCHA (画像認証) あり" };
+    }
+
+    // 入力の前に、フォームのページそのものに「営業お断り」がないか、もう一度確かめる（2026-12-11 S59）。
+    //   あとから読みこまれたフレームの文字や、入力欄の placeholder・注意書きの画像の alt だけに書いてあるサイトがあるため
+    const formNotes = await target.fr.evaluate(formHiddenNotes).catch(() => "");
+    if (OPT_OUT.test(await pageText(page)) || OPT_OUT.test(formNotes)) {
+      await shot("optout");
+      return { status: "skipped", note: "フォームのページに「営業お断り」等の記載あり" };
     }
 
     const r = await target.fr.evaluate(fillForm, { P: SENDER, subject: item.subject, body: item.body });
