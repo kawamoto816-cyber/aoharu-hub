@@ -72,9 +72,17 @@ export async function listPendingForms(limit = 30): Promise<PendingForm[]> {
   const suppressed = new Set(((supRows ?? []) as { pattern: string }[]).map((r) => r.pattern));
   const paused = await pausedContacts(urls).catch(() => new Set<string>());
 
+  // 2026-12-11 S98：同じ日（日本時間）に、同じドメインのフォームへは1件だけ。きょう送れたドメインと、この一覧に入れたドメインの残りは
+  //   「見送り」にせず、そのまま次の日以降に回す（チェーン塾の教室ごとのフォームに、一度に何件も届かないように）
+  const startJst = new Date(`${new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10)}T00:00:00+09:00`).toISOString();
+  const { data: todayRows } = await supabase.from("sales_outreach").select("recipient").eq("method", "form").eq("status", "sent").gte("sent_at", startJst).limit(2000);
+  const hostsToday = new Set(((todayRows ?? []) as { recipient: string }[]).map((r) => hostOf(r.recipient)).filter(Boolean));
+
   const out: PendingForm[] = [];
   const seen = new Set<string>();
   for (const r of rows) {
+    const host = hostOf(r.recipient);
+    if (host && hostsToday.has(host)) continue; // 次の日以降に回す（記録は書かない）
     const company = r.company ?? "";
     let skip: string | null = null;
     if (seen.has(formKey(r.recipient))) skip = "同じフォームが重複して承認されていたため（同じ塾の別の教室などで、同じフォームを使っている）";
@@ -91,6 +99,7 @@ export async function listPendingForms(limit = 30): Promise<PendingForm[]> {
       continue;
     }
     seen.add(formKey(r.recipient));
+    if (host) hostsToday.add(host);
     out.push({ id: r.id, url: r.recipient, company, subject: r.subject ?? "", body: r.body ?? "" });
     if (out.length >= limit) break;
   }
