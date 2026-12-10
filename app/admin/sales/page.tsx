@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
-import { listRecentOutreach, salesFunnelStats, salesVariantStats, SALES_FOLDER_ID } from "@/lib/sales/outreach";
+import { listRecentOutreach, listRepliedOutreach, salesFunnelStats, salesVariantStats, SALES_FOLDER_ID } from "@/lib/sales/outreach";
 import { countApprovedWaiting, countQueuedWithEmail, harvestCoverage, leadsBreakdown, leadsPipelineStats, listRecentLeads } from "@/lib/sales/leads";
 import { approveAllQueuedEmailsAction } from "./actions";
 import { PATTERN_LABEL, VARIANTS, VARIANT_LABEL } from "@/lib/sales/patterns";
@@ -66,7 +66,7 @@ export default async function AdminSalesPage() {
     );
   }
 
-  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage, volume, coverage] = await Promise.all([
+  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage, volume, coverage, replied] = await Promise.all([
     salesFunnelStats(),
     listRecentOutreach(50),
     leadsPipelineStats(),
@@ -79,6 +79,7 @@ export default async function AdminSalesPage() {
     getPlacesUsage().catch(() => null),
     salesVolume().catch(() => null),
     harvestCoverage().catch(() => null),
+    listRepliedOutreach().catch(() => null),
   ]);
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "—");
   const openRate = stats.sent ? Math.round((stats.opened / stats.sent) * 100) : 0;
@@ -94,6 +95,29 @@ export default async function AdminSalesPage() {
         じゅんさんが法人営業エージェントに「送信OK」と返信すると「送信承認」ドキュメントが作られ、次の平日09:30 JSTにサーバーが自動送信します（直近5日分の承認をまとめて処理）。フォーム宛ては、同じ日の12:30 JSTにGitHub上のブラウザが自動で入力・送信します（営業お断り・画像認証・住所や学年など答えられない必須項目があるフォームは見送り）。
         開封・クリックは送信メールの追跡で自動的に記録され、返信・面談は営業エージェントに伝えると自動で反映されます。
       </p>
+
+      {/* 返信が来た先（2026-12-11 S31）。返事はじゅんさんが書く。ここは並べるだけ */}
+      {replied && replied.length > 0 && (
+        <section className="mt-6 rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-5">
+          <h2 className="text-base font-bold text-emerald-900">返事を書く（ここ30日に返信が来た先 {replied.length}件）</h2>
+          <ul className="mt-3 space-y-2 text-sm text-slate-800">
+            {replied.map((r) => (
+              <li key={r.id} className="rounded-lg bg-white px-3 py-2 ring-1 ring-emerald-200">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <b>{r.company || "（名前なし）"}</b>
+                  <span className="break-all font-mono text-xs text-slate-500">{r.recipient}</span>
+                  <span className="text-xs text-slate-500">
+                    返信 {new Date(r.replied_at).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}
+                    {r.method === "form" ? "（フォームで送った先）" : ""}
+                  </span>
+                  {r.meeting_at && <span className="rounded bg-emerald-600 px-1.5 text-[10px] font-bold text-white">面談済み</span>}
+                </div>
+                {r.reply_note && <p className="mt-1 text-xs leading-relaxed text-slate-600">{r.reply_note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <p className="mt-4">
         <Link href="/admin/sales/campaign" className="inline-flex min-h-[40px] items-center rounded-full border border-indigo-200 bg-indigo-50 px-4 text-sm font-bold text-indigo-700">

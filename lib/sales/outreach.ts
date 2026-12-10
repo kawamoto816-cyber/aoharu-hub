@@ -528,6 +528,30 @@ export async function listRecentOutreach(limit = 50) {
   return data ?? [];
 }
 
+/** 返信が来た先（新しい順）。管理画面の一番上の「返事を書く」一覧用（2026-12-11 S31）。返事はじゅんさんが書く */
+export async function listRepliedOutreach(days = 30, limit = 30) {
+  const supabase = getSupabaseAdmin();
+  const since = new Date(Date.now() - days * 86_400_000).toISOString();
+  const { data, error } = await supabase
+    .from("sales_outreach")
+    .select("id,method,recipient,company,subject,replied_at,meeting_at,reply_note")
+    .not("replied_at", "is", null)
+    .gte("replied_at", since)
+    .order("replied_at", { ascending: false })
+    .limit(limit);
+  if (error) throw new Error(`sales_outreach select (replied): ${error.message}`);
+  return (data ?? []) as {
+    id: number;
+    method: string;
+    recipient: string;
+    company: string | null;
+    subject: string | null;
+    replied_at: string;
+    meeting_at: string | null;
+    reply_note: string | null;
+  }[];
+}
+
 // ------------------------------------------------------------------
 // Resend
 // ------------------------------------------------------------------
