@@ -154,13 +154,43 @@ function looksLikeContactForm(html: string): boolean {
   return /<form[\s>]/i.test(html) && /<textarea[\s>]/i.test(html) && /(問い合わせ|問合せ|contact|inquiry)/i.test(html);
 }
 
-/** 「info＠example.jp」「info[at]example.jp」「info&#64;example.jp」のような、ぼかした書き方をふつうの形にもどす */
+/** Cloudflare の「メールアドレスの保護」（data-cfemail="..."）を、サイトにのっている元のアドレスにもどす */
+function decodeCfEmail(hex: string): string | null {
+  if (!/^[0-9a-f]+$/i.test(hex) || hex.length < 4 || hex.length % 2) return null;
+  const key = parseInt(hex.slice(0, 2), 16);
+  let out = "";
+  for (let i = 2; i < hex.length; i += 2) out += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16) ^ key);
+  return out;
+}
+
+/** 「★を@に」「◆を＠に変えて」のような案内があるときだけ、その記号を @ にもどす（案内がない記号はさわらない） */
+function replaceMarkerAt(text: string): string {
+  const m = text.match(/([★☆◆◇■□●○※＊*#])\s*(?:を|は|→)\s*[@＠]/);
+  if (!m) return text;
+  const mark = m[1].replace(/[*#]/g, "\\$&");
+  return text.replace(new RegExp(`([a-zA-Z0-9._%+-])\\s*${mark}\\s*([a-zA-Z0-9-]+\\.)`, "g"), "$1@$2");
+}
+
+/**
+ * 「info＠example.jp」「info[at]example.jp」「info&#64;example.jp」「info @ example.jp」のような、ぼかした書き方をふつうの形にもどす。
+ * 2026-12-11：全角の英数字、タグで分けた書き方（info<span>@</span>example.jp）、「★を@に」の案内、Cloudflare の保護も読む。
+ * サイトにのっているアドレスを読みとるだけで、ないアドレスを作ることはしない。
+ */
 function unmaskEmails(html: string): string {
-  return html
+  const cf = [...html.matchAll(/data-cfemail="([0-9a-fA-F]+)"/g)]
+    .map((m) => decodeCfEmail(m[1]))
+    .filter((e): e is string => Boolean(e));
+  let h = html
     .replace(/&#0*64;|&#x0*40;|&commat;/gi, "@")
-    .replace(/＠/g, "@")
-    .replace(/\s*[\[(（]\s*(?:at|アット)\s*[\])）]\s*/gi, "@")
-    .replace(/\s*[\[(（]\s*(?:dot|ドット)\s*[\])）]\s*/gi, ".");
+    .replace(/&#0*46;|&#x0*2e;|&period;/gi, ".")
+    .normalize("NFKC") // 全角の英数字・＠・．を半角に
+    .replace(/\s*[\[(（〔【<]\s*(?:at|アット|あっと)\s*[\])）〕】>]\s*/gi, "@")
+    .replace(/\s*[\[(（〔【<]\s*(?:dot|ドット)\s*[\])）〕】>]\s*/gi, ".")
+    .replace(/([a-zA-Z0-9._%+-])\s+@\s+([a-zA-Z0-9-]+\.)/g, "$1@$2");
+  // タグで分けた書き方：タグを消した本文も見る
+  const text = h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, "");
+  h = `${h}\n${replaceMarkerAt(text)}`;
+  return cf.length ? `${cf.map((e) => `mailto:${e}`).join(" ")}\n${h}` : h;
 }
 
 function pickEmail(html: string): string | null {
@@ -170,6 +200,9 @@ function pickEmail(html: string): string | null {
   // 最初に見つかったものではなく、「送れる」最初のアドレスを採る (記入例や画像名が先に出てくることがあるため)
   return [...mailtos, ...plain].find((e) => isUsableEmail(e)) ?? null;
 }
+
+/** テスト用 */
+export const __pickEmailForTest = pickEmail;
 
 async function fetchHtml(url: string, ms: number): Promise<string | null> {
   try {
