@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "check:sales": "npx tsx scripts/check-sales-contact.ts && node scripts/check-sales-forms.cjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
