@@ -571,6 +571,8 @@ function clickSubmit(arg) {
     : /送信|確認|submit|send|次へ|進む|問い?合わ?せ|上記の内容|同意して|申し?込/i;
   const NG = /戻|修正|back|リセット|クリア|reset|検索|search|ログイン|login|閉じる|close/i;
   const b = cands.find((b) => visible(b) && re.test(label(b)) && !NG.test(label(b)));
+  // 2026-12-11 S69：送信ボタンが押せない（disabled）ままなら押さない（入力の不足かもしれない。押したつもりで「完了が確認できない」にしない）
+  if (b && (b.disabled || b.getAttribute("aria-disabled") === "true")) return "disabled-button";
   if (b) {
     b.click();
     return "clicked:" + label(b).slice(0, 20);
@@ -706,6 +708,10 @@ async function processItem(context, item, idx) {
     const kind = await target.fr.evaluate(formKindOnPage).catch(() => "other");
     let clicked = await target.fr.evaluate(clickSubmit, false);
     if (clicked === "no-button") return { status: "skipped", note: "送信ボタンが見つからない" };
+    if (clicked === "disabled-button") {
+      await shot("disabled");
+      return { status: "skipped", note: "送信ボタンが押せない（入力の不足かも。届いていない）" };
+    }
     await settle(page);
     const beforeRej = count(REJECTED, before);
     const judge = async () => {
@@ -742,7 +748,7 @@ async function processItem(context, item, idx) {
       let c = "no-button";
       for (const fr of page.frames()) {
         c = await fr.evaluate(clickSubmit, { confirm: true, echo: ECHO }).catch(() => "no-button");
-        if (c !== "no-button" && c !== "no-echo") break;
+        if (c !== "no-button" && c !== "no-echo" && c !== "disabled-button") break;
       }
       if (c === "form-still-visible") {
         // 同じページで送信処理中 (Contact Form 7 等)。結果が出るまで最大15秒待つ
@@ -756,7 +762,7 @@ async function processItem(context, item, idx) {
         }
         break;
       }
-      if (c === "no-button" || c === "no-echo") {
+      if (c === "no-button" || c === "no-echo" || c === "disabled-button") {
         lastConfirm = c;
         break;
       }
