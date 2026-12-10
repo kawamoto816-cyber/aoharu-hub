@@ -5,6 +5,7 @@ import { placeDetails, textSearchPage } from "./places";
 import { PLACES_DETAILS_CAP, PLACES_SEARCH_CAP, PLACES_SEARCH_ENT_CAP, PLACES_SEARCH_WITH_WEBSITE, getPlacesUsage, pacedCap, savePlacesUsage } from "./places-usage";
 import { ACTIVE_PATTERNS, CAMPAIGN_ONLY_PATTERNS, buildProposal, type LeadForProposal, type PatternKey, type ProposalPattern } from "./patterns";
 import { isUsableEmail, isUsableFormUrl } from "./contact";
+import { addRevived } from "./volume";
 
 // 法人営業の見込み先を、Google Places API で機械的に大量発見するパイプライン。
 //   1. harvestNext()  — 都道府県×業態の組み合わせを少しずつ回し、sales_leads に候補を積む
@@ -310,6 +311,7 @@ export async function reinspectNoContact(opts: { limit?: number; budgetMs?: numb
       await supabase.from("sales_leads").update({ updated_at: now }).eq("id", row.id);
     }
   }
+  await addRevived(revived).catch(() => undefined);
   return { checked, revived, optedOut: optedOutCount };
 }
 

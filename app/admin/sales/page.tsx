@@ -7,6 +7,7 @@ import { approveAllQueuedEmailsAction } from "./actions";
 import { PATTERN_LABEL, VARIANTS, VARIANT_LABEL } from "@/lib/sales/patterns";
 import { getServiceAccount } from "@/lib/metrics/google-auth";
 import { formReasonBreakdown } from "@/lib/sales/forms";
+import { salesVolume } from "@/lib/sales/volume";
 import { PLACES_DETAILS_CAP, PLACES_SEARCH_CAP, PLACES_SEARCH_ENT_CAP, PLACES_SEARCH_WITH_WEBSITE, getPlacesUsage, pacedCap } from "@/lib/sales/places-usage";
 
 // /admin/sales: 法人営業の見込み先リスト（Places APIでの発見〜提案〜送信）と
@@ -65,7 +66,7 @@ export default async function AdminSalesPage() {
     );
   }
 
-  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage] = await Promise.all([
+  const [stats, recent, leadsStats, leads, approvedWaiting, queuedWithEmail, byVariant, breakdown, formReasons, placesUsage, volume] = await Promise.all([
     salesFunnelStats(),
     listRecentOutreach(50),
     leadsPipelineStats(),
@@ -76,6 +77,7 @@ export default async function AdminSalesPage() {
     leadsBreakdown().catch(() => null),
     formReasonBreakdown().catch(() => null),
     getPlacesUsage().catch(() => null),
+    salesVolume().catch(() => null),
   ]);
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "—");
   const openRate = stats.sent ? Math.round((stats.opened / stats.sent) * 100) : 0;
@@ -164,6 +166,12 @@ export default async function AdminSalesPage() {
                 .join("／")}
             </p>
           </div>
+        )}
+        {volume && (
+          <p className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs leading-relaxed text-emerald-900">
+            <b>営業の量</b>（日本時間）：きょう ― 新しく送れる先 メール{volume.today.newEmail}・フォームだけ{volume.today.newFormOnly}、見直しで戻った{volume.today.revived}、送った メール{volume.today.sentEmail}・フォーム{volume.today.sentForm}
+            ／ この7日 ― 新しく送れる先 メール{volume.week.newEmail}・フォームだけ{volume.week.newFormOnly}、見直しで戻った{volume.week.revived}、送った メール{volume.week.sentEmail}・フォーム{volume.week.sentForm}
+          </p>
         )}
         {placesUsage && (
           <p className="mt-3 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs leading-relaxed text-slate-600">

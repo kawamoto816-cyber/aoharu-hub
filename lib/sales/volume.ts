@@ -1,0 +1,61 @@
+import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
+import { getSetting, setSetting } from "@/lib/social/store";
+
+// 営業の「量」を1行で見るための数（2026-12-10 じゅんさん「量で圧倒する営業」）。読むだけ。送信はしない。
+//   - 新しく見つけた「送れる先」（メールあり／フォームだけ）：sales_leads.discovered_at が期間内で、除外されていないもの
+//   - 送った数：sales_outreach の status=sent（メール）と、フォームの送信済み（manual_sent）
+//   - 見直しで戻った数（「連絡先なし」→ 連絡先が見つかった）：reinspectNoContact が日ごとに数える（app_settings）
+
+const DAY = 86_400_000;
+/** 日本時間のきょうの0時（UTC の ISO 文字列） */
+function jstStartOfToday(now = new Date()): Date {
+  const j = new Date(now.getTime() + 9 * 3_600_000);
+  return new Date(Date.UTC(j.getUTCFullYear(), j.getUTCMonth(), j.getUTCDate()) - 9 * 3_600_000);
+}
+const jstDate = (d: Date) => new Date(d.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+const revivedKey = (date: string) => `sales_revived:${date}`;
+
+/** 見直しで戻った数を、日本時間の日付ごとに足す */
+export async function addRevived(n: number, now = new Date()): Promise<void> {
+  if (n <= 0) return;
+  const k = revivedKey(jstDate(now));
+  const cur = Number((await getSetting(k).catch(() => null)) ?? 0) || 0;
+  await setSetting(k, String(cur + n)).catch(() => undefined);
+}
+
+export interface VolumeWindow {
+  newEmail: number;
+  newFormOnly: number;
+  sentEmail: number;
+  sentForm: number;
+  revived: number;
+}
+export interface SalesVolume {
+  today: VolumeWindow;
+  week: VolumeWindow;
+}
+
+async function windowStats(since: Date, days: number): Promise<VolumeWindow> {
+  const supabase = getSupabaseAdmin();
+  const iso = since.toISOString();
+  const n = async (q: PromiseLike<{ count: number | null }>) => (await q).count ?? 0;
+  const [newEmail, newFormOnly, sentEmail, sentForm] = await Promise.all([
+    n(supabase.from("sales_leads").select("id", { count: "exact", head: true }).gte("discovered_at", iso).neq("status", "excluded").not("contact_email", "is", null)),
+    n(supabase.from("sales_leads").select("id", { count: "exact", head: true }).gte("discovered_at", iso).neq("status", "excluded").is("contact_email", null).not("contact_form_url", "is", null)),
+    n(supabase.from("sales_outreach").select("id", { count: "exact", head: true }).eq("status", "sent").eq("method", "email").gte("sent_at", iso)),
+    // フォームは、自動送信が送れたときに status が manual_sent になる（lib/sales/forms.ts）
+    n(supabase.from("sales_outreach").select("id", { count: "exact", head: true }).in("status", ["sent", "manual_sent"]).eq("method", "form").gte("sent_at", iso)),
+  ]);
+  let revived = 0;
+  for (let i = 0; i < days; i++) {
+    revived += Number((await getSetting(revivedKey(jstDate(new Date(since.getTime() + i * DAY)))).catch(() => null)) ?? 0) || 0;
+  }
+  return { newEmail, newFormOnly, sentEmail, sentForm, revived };
+}
+
+export async function salesVolume(now = new Date()): Promise<SalesVolume> {
+  const today = jstStartOfToday(now);
+  const weekStart = new Date(today.getTime() - 6 * DAY);
+  const [t, w] = await Promise.all([windowStats(today, 1), windowStats(weekStart, 7)]);
+  return { today: t, week: w };
+}
