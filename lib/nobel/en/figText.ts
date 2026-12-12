@@ -3245,4 +3245,50 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1932年 実験で見つかった、はじめての反粒子":
         "1932: the first antiparticle found by experiment",
     },
+    "debye-question": {
+      "目に見えない分子の形を、どう調べる？":
+        "How can the shape of invisible molecules be studied?",
+      "分子の形は、どうなっている？": "What shape does a molecule have?",
+    },
+    "debye-dipole": {
+      "分子の中の電気のかたより（双極子モーメント）":
+        "The uneven distribution of charge in a molecule (dipole moment)",
+      "電気のかたより＝双極子モーメント（1912年）":
+        "Uneven charge = dipole moment (1912)",
+    },
+    "debye-diffraction": {
+      "X線や電子線を気体の分子にあて、広がり方から形を調べる":
+        "X-rays or electron beams are directed at gas molecules, and the shape is found from how they spread",
+      "X線・電子線": "X-rays / electron beam",
+      気体の分子: "Gas molecule",
+      "広がり方（回折）": "Spreading (diffraction)",
+      "広がり方から、分子の形がわかる":
+        "The spreading reveals the shape of the molecule",
+    },
+    "dale-question": {
+      "神経の信号は電気で伝わる。化学物質でも伝わる？":
+        "Nerve signals travel by electricity. By chemical substances too?",
+      電気の信号: "Electrical signal",
+      "化学物質でも？": "Chemical substances too?",
+      "20世紀のはじめの問い": "A question of the early 20th century",
+    },
+    "dale-ach": {
+      "アセチルコリンが副交感神経ではたらき、心臓のはたらきなどをおさえる":
+        "Acetylcholine acts in the parasympathetic nerves, slowing the action of the heart and other organs",
+      副交感神経: "Parasympathetic nerve",
+      アセチルコリン: "Acetylcholine",
+      心臓など: "Heart etc.",
+      "1914年 はたらきをおさえる刺激を生み出す":
+        "1914: produces stimulation that slows the organ",
+    },
+    "dale-messenger": {
+      "神経と器官のあいだで、化学物質が「伝令」としてはたらく":
+        "Between nerve and organ, a chemical substance works as a “messenger”",
+      神経: "Nerve",
+      器官: "Organ",
+      "化学物質（アセチルコリン）が伝令":
+        "Chemical substance (acetylcholine) as messenger",
+      "レーヴィが示し、デールたちがくわしく調べた":
+        "Shown by Loewi; studied in detail by Dale and colleagues",
+    },
   };

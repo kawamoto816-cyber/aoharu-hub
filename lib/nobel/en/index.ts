@@ -54,6 +54,8 @@ import { JOLIOTCURIE_EN } from "./joliotcurie";
 import { SPEMANN_EN } from "./spemann";
 import { HESS_EN } from "./hess";
 import { CANDERSON_EN } from "./canderson";
+import { DEBYE_EN } from "./debye";
+import { DALE_EN } from "./dale";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -185,6 +187,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   spemann: SPEMANN_EN,
   hess: HESS_EN,
   canderson: CANDERSON_EN,
+  debye: DEBYE_EN,
+  dale: DALE_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
