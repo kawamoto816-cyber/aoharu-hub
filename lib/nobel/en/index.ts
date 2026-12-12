@@ -66,6 +66,8 @@ import { KUHN_EN } from "./kuhn";
 import { LAWRENCE_EN } from "./lawrence";
 import { BUTENANDT_EN } from "./butenandt";
 import { RUZICKA_EN } from "./ruzicka";
+import { DOMAGK_EN } from "./domagk";
+import { HEVESY_EN } from "./hevesy";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -209,6 +211,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   lawrence: LAWRENCE_EN,
   butenandt: BUTENANDT_EN,
   ruzicka: RUZICKA_EN,
+  domagk: DOMAGK_EN,
+  hevesy: HEVESY_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

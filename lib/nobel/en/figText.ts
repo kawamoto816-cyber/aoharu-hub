@@ -3503,4 +3503,41 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       炭素9個の環: "Ring of 9 carbons",
       "30個以上の大きな環も": "Rings of more than 30 too",
     },
+    "domagk-question": {
+      "体の中の細菌をおさえる薬は作れる？":
+        "Can a medicine be made that acts against bacteria inside the body?",
+      病気を起こす細菌: "Disease-causing bacteria",
+      "おさえる薬は？": "A medicine against them?",
+    },
+    "domagk-dye": {
+      赤い染料プロントジルが細菌をおさえた:
+        "The red dye prontosil acted against bacteria",
+      赤い染料: "Red dye",
+      プロントジル: "Prontosil",
+      "細菌をおさえる（1932年）": "Acts against bacteria (1932)",
+    },
+    "domagk-sulfa": {
+      プロントジルからサルファ剤のなかまへ:
+        "From prontosil to the family of sulfa drugs",
+      プロントジル: "Prontosil",
+      サルファ剤: "Sulfa drugs",
+      多くのサルファ剤の土台になった: "The basis of many sulfa drugs",
+    },
+    "hevesy-question": {
+      "元素は体や植物の中をどう動く？":
+        "How do elements move through the body and through plants?",
+      "どう動く？": "How do they move?",
+    },
+    "hevesy-mark": {
+      "放射線を出す同位体で、目じるしをつける":
+        "Adding a marker with a radioactive isotope",
+      ふつうの鉛: "Ordinary lead",
+      目じるしの入った鉛: "Lead with a marker",
+    },
+    "hevesy-trace": {
+      "目じるしを追って、物質の動きがわかる":
+        "Following the marker reveals how a substance moves",
+      目じるしを追いかけると: "Follow the marker and",
+      "物質の動きがわかる（1923年〜）": "the movement is revealed (from 1923)",
+    },
   };
