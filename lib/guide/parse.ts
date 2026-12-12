@@ -9,7 +9,7 @@ import type { Segment } from "@/lib/segments";
 //   ■ タイトル: 志望理由書の自己分析はどこまで書くか
 //   ■ ディスクリプション: （120字前後）
 //   ■ 対象: highschool | student | career
-//   ■ トピック: shibo-riyusho | shoronbun | mensetsu | nyushi-seido | es | tenshoku | manabinaoshi | katei
+//   ■ トピック: shibo-riyusho | shoronbun | mensetsu | nyushi-seido | es | tenshoku | manabinaoshi | katei | juku-nashi | manabi-doko | ai-manabi | column
 //   ■ 検索語: 志望理由書 自己分析, 志望理由書 書けない
 //   ■ CTA: tensakun | shiboriyu | mensatsu | try | parents | start | learn
 //   ■ リード:
@@ -33,7 +33,7 @@ import type { Segment } from "@/lib/segments";
 // 記事どうしは "----" の行で区切る。
 
 const SEGMENTS: Segment[] = ["highschool", "student", "career"];
-const TOPICS: GuideArticle["topic"][] = ["shibo-riyusho", "shoronbun", "mensetsu", "nyushi-seido", "es", "tenshoku", "manabinaoshi", "katei"];
+const TOPICS: GuideArticle["topic"][] = ["shibo-riyusho", "shoronbun", "mensetsu", "nyushi-seido", "es", "tenshoku", "manabinaoshi", "katei", "juku-nashi", "manabi-doko", "ai-manabi", "column"];
 const CTA_APPS: GuideCtaApp[] = ["tensakun", "shiboriyu", "mensatsu", "try", "parents", "start", "learn"];
 
 const CTA_PRESET: Record<GuideCtaApp, { heading: string; text: string; button: string }> = {

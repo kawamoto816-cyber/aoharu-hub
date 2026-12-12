@@ -25,6 +25,10 @@ export const TOPIC_LABEL: Record<GuideArticle["topic"], string> = {
   tenshoku: "転職",
   manabinaoshi: "教科の学び直し",
   katei: "家庭学習・塾選び",
+  "juku-nashi": "塾なしで学ぶ",
+  "manabi-doko": "どこからでも学び直す",
+  "ai-manabi": "AIと学ぶ",
+  column: "コラム",
 };
 
 export function getGuideArticle(slug: string): GuideArticle | undefined {

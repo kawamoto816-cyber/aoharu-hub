@@ -65,7 +65,9 @@ export interface GuideArticle {
   segment: Segment;
   /** 記事一覧・関連記事のグルーピングに使う */
   // manabinaoshi＝教科の学び直し（つまずき・勉強のしかた）、katei＝家庭学習・塾や教材の選び方（保護者向け）。2026-11-22 追加
-  topic: "shibo-riyusho" | "shoronbun" | "mensetsu" | "nyushi-seido" | "es" | "tenshoku" | "manabinaoshi" | "katei";
+  topic: "shibo-riyusho" | "shoronbun" | "mensetsu" | "nyushi-seido" | "es" | "tenshoku" | "manabinaoshi" | "katei"
+    // 2026-12-13 じゅんさんOK（SEOの見直し）：3つの柱（塾なしで学ぶ・どこからでも学び直す・AIと学ぶ）と、考えを語るコラム
+    | "juku-nashi" | "manabi-doko" | "ai-manabi" | "column";
   /** 想定検索語 (SEOの内部メモ。画面には出さない) */
   keywords: string[];
   publishedAt: string; // YYYY-MM-DD
