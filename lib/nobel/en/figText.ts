@@ -2850,4 +2850,53 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1928年、鉄をふくむ赤い色素だとつきとめた":
         "In 1928 he established that it is a red pigment containing iron",
     },
+    "bosch-question": {
+      "実験室の方法を、大きな工場でつかえるか":
+        "Can a laboratory method be used in a large factory?",
+      実験室: "Laboratory",
+      ハーバーの方法: "Haber’s method",
+      大きな工場: "Large factory",
+      "窒素と水素からアンモニア（肥料のもと）をつくる":
+        "Making ammonia (the basis of fertiliser) from nitrogen and hydrogen",
+    },
+    "bosch-pressure": {
+      "高い圧力と高い温度にたえる装置をつくる":
+        "Building equipment that withstands high pressure and high temperature",
+      "窒素 ＋ 水素": "Nitrogen + hydrogen",
+      "（鉄の触媒）": "(iron catalyst)",
+      高い圧力: "High pressure",
+      高い温度: "High temperature",
+      "性質のちがう何種類もの鋼をつかい分けた":
+        "Several kinds of steel with different properties were used",
+    },
+    "bosch-factory": {
+      "1913年、アンモニアの工場が動き出した":
+        "In 1913 the ammonia plant began operating",
+      オッパウの工場: "Oppau plant",
+      肥料: "Fertiliser",
+      "1913年、大きな工場でアンモニアをつくり始めた":
+        "From 1913 ammonia was made in a large factory",
+    },
+    "bergius-question": {
+      "かたい石炭から、液体の油をつくれるか":
+        "Can liquid oil be made from hard coal?",
+      "褐炭（石炭）": "Lignite (coal)",
+      液体の油: "Liquid oil",
+    },
+    "bergius-hydrogen": {
+      "石炭に、高い圧力で水素をくわえる":
+        "Hydrogen is added to coal under high pressure",
+      "石炭 ＋ 水素": "Coal + hydrogen",
+      高い圧力: "High pressure",
+      "水素 →": "Hydrogen →",
+      "→ 炭化水素": "→ hydrocarbons",
+      "1913年、褐炭を液体の油にかえる方法を開発":
+        "1913: a method of turning lignite into liquid oil",
+    },
+    "bergius-fuel": {
+      "できた油は、おもに車の燃料に使われた":
+        "The oil produced was used mainly as fuel for cars",
+      燃料: "Fuel",
+      おもに車の燃料をつくるのに使われた: "Used mainly to make fuel for cars",
+    },
   };
