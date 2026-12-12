@@ -2407,4 +2407,45 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1923年": "1923",
       ノーベル賞: "Nobel Prize",
     },
+    "einthoven-weak": {
+      "心臓が動くと、体の表面にとても弱い電気が流れる":
+        "When the heart beats, very weak electricity flows on the surface of the body",
+      心臓: "Heart",
+      とても弱い電気: "Very weak electricity",
+      正確にはかれない: "Cannot be measured accurately",
+    },
+    "einthoven-string": {
+      "とても弱い電気を正確にはかる「弦線検流計」（1903年）":
+        "The string galvanometer (1903) measures very weak electricity accurately",
+      弱い電気: "Weak electricity",
+      弦線検流計: "String galvanometer",
+      "1903年": "1903",
+      正確に記録: "Accurate record",
+    },
+    "einthoven-ecg": {
+      "心臓の電気の変化を記録したものが心電図":
+        "The record of the changes in the heart’s electricity is the electrocardiogram",
+      "心電図（図はイメージ）": "Electrocardiogram (illustration)",
+    },
+    "franck-bohr": {
+      "原子の中の電子は、決まったエネルギーしかもてないのか":
+        "Can the electrons in an atom have only certain fixed energies?",
+      ボーアの原子のモデル: "Bohr’s model of the atom",
+      実験で: "Can experiment",
+      "たしかめられる？": "confirm it?",
+    },
+    "franck-tube": {
+      "うすい気体の入った管で、電子を原子にぶつける":
+        "In a tube of thin gas, electrons are fired at atoms",
+      電子: "Electron",
+      気体の原子: "Gas atom",
+    },
+    "franck-drop": {
+      "電流はある電圧までふえ、そこで急にへった":
+        "The current rose up to a certain voltage and then dropped suddenly",
+      "電圧 →": "Voltage →",
+      電流: "Current",
+      急にへる: "Sudden drop",
+      "（図はイメージ）": "(Illustration)",
+    },
   };

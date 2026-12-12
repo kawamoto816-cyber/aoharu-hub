@@ -18,6 +18,8 @@ import { MEYERHOF_EN } from "./meyerhof";
 import { SIEGBAHN_EN } from "./siegbahn";
 import { PREGL_EN } from "./pregl";
 import { INSULIN_EN } from "./insulin";
+import { EINTHOVEN_EN } from "./einthoven";
+import { FRANCK_EN } from "./franck";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -113,6 +115,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   siegbahn: SIEGBAHN_EN,
   pregl: PREGL_EN,
   insulin: INSULIN_EN,
+  einthoven: EINTHOVEN_EN,
+  franck: FRANCK_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
