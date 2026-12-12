@@ -4852,4 +4852,42 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       ヘリウム3: "Helium-3",
       "1956〜1958年": "1956–1958",
     },
+    "perutz-question": {
+      "酸素を運ぶタンパク質、ヘモグロビンの形は？":
+        "What is the shape of haemoglobin, the protein that carries oxygen?",
+      ヘモグロビン: "Haemoglobin",
+      酸素: "Oxygen",
+      "どんな形をしている？": "What shape does it have?",
+    },
+    "perutz-xray": {
+      "結晶に X 線を当て、できた模様を写真にとる":
+        "X-rays are directed at a crystal and the pattern is photographed",
+      "X 線": "X-rays",
+      結晶: "Crystal",
+      写真の模様: "Pattern on the photograph",
+    },
+    "perutz-map": {
+      "模様から、ヘモグロビンの形の地図をえがいた":
+        "From the patterns he drew a map of the shape of haemoglobin",
+      "ヘモグロビンの形（1959年）": "The shape of haemoglobin (1959)",
+    },
+    "eccles-cells": {
+      "神経細胞から神経細胞へ、信号はどう伝わるのか":
+        "How do signals pass from nerve cell to nerve cell?",
+      神経細胞: "Nerve cell",
+      つぎの神経細胞: "Next nerve cell",
+      "つなぎ目（シナプス）": "Junction (synapse)",
+    },
+    "eccles-electrode": {
+      "とても細い電極を神経細胞に入れて、電気の小さな変化を記録する":
+        "A very fine electrode in a nerve cell records tiny electrical changes",
+      小さな電気の変化: "Tiny electrical change",
+      神経細胞に細い電極: "Fine electrode in a nerve cell",
+    },
+    "eccles-balance": {
+      "興奮させるシナプスとおさえるシナプスの、どちらが多いかで決まる":
+        "It is decided by whether exciting or inhibiting synapses predominate",
+      "＋が多い": "More +",
+      "→ 興奮する": "→ excited",
+    },
   };

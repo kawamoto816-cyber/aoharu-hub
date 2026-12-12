@@ -134,6 +134,8 @@ import { MOSSBAUER_EN } from "./mossbauer";
 import { DNA_EN } from "./dna";
 import { KENDREW_EN } from "./kendrew";
 import { LANDAU_EN } from "./landau";
+import { PERUTZ_EN } from "./perutz";
+import { ECCLES_EN } from "./eccles";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -345,6 +347,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   dna: DNA_EN,
   kendrew: KENDREW_EN,
   landau: LANDAU_EN,
+  perutz: PERUTZ_EN,
+  eccles: ECCLES_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
