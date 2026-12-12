@@ -4908,4 +4908,43 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       低い: "Lower",
       "原子核の殻のモデル（1949年）": "Nuclear shell model (1949)",
     },
+    "natta-chain": {
+      "プラスチックは、小さな分子が長くつながったもの":
+        "Plastics are small molecules linked into long chains",
+      小さな分子が長いくさりのようにつながる:
+        "Small molecules link together like a long chain",
+    },
+    "natta-catalyst": {
+      "触媒を使って、くさりをつくる": "Building the chain with a catalyst",
+      触媒: "Catalyst",
+      "チーグラーの方法を、ナッタがさらに発展させた":
+        "Natta developed Ziegler’s method further",
+    },
+    "natta-order": {
+      "くさりの部品の向きがそろうと、ゴムや布のような材料ができる":
+        "When the units of the chain are aligned, rubber-like and textile-like materials result",
+      部品の向きがそろったくさり: "Chain with aligned units",
+      "→ ゴムや布のような材料に": "→ rubber-like and textile-like materials",
+    },
+    "wigner-nucleus": {
+      "原子核は陽子と中性子（核子）でできている":
+        "The nucleus is made of protons and neutrons (nucleons)",
+      陽子: "Proton",
+      中性子: "Neutron",
+      "まとめる力？": "Force holding them together?",
+    },
+    "wigner-range": {
+      "核子をまとめる力は、近いととても強く、はなれるととても弱い":
+        "The force holding nucleons together is very strong up close and very weak apart",
+      "近い → とても強い": "Close → very strong",
+      "はなれる → とても弱い": "Apart → very weak",
+    },
+    "wigner-same": {
+      "核子どうしの力は、陽子でも中性子でも同じ":
+        "The force between nucleons is the same for protons and neutrons",
+      陽子と陽子: "Proton and proton",
+      中性子と中性子: "Neutron and neutron",
+      陽子と中性子: "Proton and neutron",
+      "＝ 同じ力": "= the same force",
+    },
   };
