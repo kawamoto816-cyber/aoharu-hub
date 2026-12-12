@@ -20,6 +20,8 @@ import { PREGL_EN } from "./pregl";
 import { INSULIN_EN } from "./insulin";
 import { EINTHOVEN_EN } from "./einthoven";
 import { FRANCK_EN } from "./franck";
+import { GHERTZ_EN } from "./ghertz";
+import { ZSIGMONDY_EN } from "./zsigmondy";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -117,6 +119,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   insulin: INSULIN_EN,
   einthoven: EINTHOVEN_EN,
   franck: FRANCK_EN,
+  ghertz: GHERTZ_EN,
+  zsigmondy: ZSIGMONDY_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

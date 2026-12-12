@@ -2448,4 +2448,24 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       急にへる: "Sudden drop",
       "（図はイメージ）": "(Illustration)",
     },
+    "zsigmondy-colloid": {
+      "コロイドのつぶは小さすぎて、ふつうの顕微鏡では見えない":
+        "Colloid particles are too small to be seen with an ordinary microscope",
+      コロイドの液: "Colloid solution",
+      ふつうの顕微鏡: "Ordinary microscope",
+      見えない: "Cannot be seen",
+    },
+    "zsigmondy-ultra": {
+      "見る向きと直角の方向から光を当てる（限外顕微鏡）":
+        "Light is shone at right angles to the direction of viewing (ultramicroscope)",
+      コロイドの液: "Colloid solution",
+      横から光: "Light from the side",
+      上から見る: "View from above",
+    },
+    "zsigmondy-particles": {
+      "コロイドの液の中に、光るつぶが見えた":
+        "Shining particles were seen in the colloid solution",
+      つぶがまざった: "Heterogeneous:",
+      不均一なもの: "contains particles",
+    },
   };
