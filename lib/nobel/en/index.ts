@@ -86,6 +86,8 @@ import { STANLEY_EN } from "./stanley";
 import { APPLETON_EN } from "./appleton";
 import { ROBINSON_EN } from "./robinson";
 import { CCORI_EN } from "./ccori";
+import { GCORI_EN } from "./gcori";
+import { HOUSSAY_EN } from "./houssay";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -249,6 +251,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   appleton: APPLETON_EN,
   robinson: ROBINSON_EN,
   ccori: CCORI_EN,
+  gcori: GCORI_EN,
+  houssay: HOUSSAY_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

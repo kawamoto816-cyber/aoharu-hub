@@ -3924,4 +3924,25 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       グリコーゲン: "Glycogen",
       "1938〜1939年": "1938–1939",
     },
+    "houssay-question": {
+      "下垂体も、糖の使われ方にかかわる？":
+        "Is the pituitary also involved in how sugar is used?",
+      脳: "Brain",
+      下垂体: "Pituitary",
+      糖を使う: "Use of sugar",
+    },
+    "houssay-pituitary": {
+      "下垂体の前の部分（前葉）からホルモンが出る":
+        "A hormone is released from the front part of the pituitary (anterior lobe)",
+      前葉: "Anterior lobe",
+      後葉: "Posterior lobe",
+      ホルモン: "Hormone",
+    },
+    "houssay-balance": {
+      "下垂体のホルモンとインスリンが、つりあいをとる":
+        "The pituitary hormone and insulin balance each other",
+      インスリン: "Insulin",
+      前葉のホルモン: "Anterior lobe hormone",
+      つりあいで糖を調節: "The balance regulates sugar",
+    },
   };
