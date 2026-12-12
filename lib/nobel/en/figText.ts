@@ -4678,4 +4678,43 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "→ 臓器移植にとって大切な結果":
         "→ an important result for organ transplantation",
     },
+    "glaser-cloud": {
+      "霧箱では、粒子の通り道が見える":
+        "In a cloud chamber the paths of particles can be seen",
+      "ウィルソンの霧箱（粒子の通り道が見える）":
+        "Wilson’s cloud chamber (particle paths are visible)",
+    },
+    "glaser-liquid": {
+      "ふっとう寸前の液体の中を、電気をもった粒子が通る":
+        "A charged particle passes through a liquid on the verge of boiling",
+      ふっとう寸前の液体: "Liquid on the verge of boiling",
+      電気をもった粒子: "Charged particle",
+    },
+    "glaser-bubbles": {
+      "圧力を下げると、通り道にそって泡ができる":
+        "When the pressure is lowered, bubbles form along the path",
+      "圧力を下げると泡ができ、写真にとる":
+        "Lower the pressure, bubbles form, and they are photographed",
+    },
+    "bekesy-ear": {
+      "音は耳の中で振動になり、電気の信号になって脳へ伝わる":
+        "In the ear, sound becomes vibration, then an electrical signal sent to the brain",
+      音の波: "Sound wave",
+      膜と骨の振動: "Vibration of membranes and bones",
+      電気の信号: "Electrical signal",
+      脳: "Brain",
+      "まんなかの「振動」のしくみは？":
+        "How does the “vibration” in the middle work?",
+    },
+    "bekesy-microscope": {
+      "けんび鏡と、続けてとった写真で、膜の振動を調べる":
+        "Studying the membrane’s vibration with a microscope and rapid-sequence photographs",
+      けんび鏡: "Microscope",
+      続けてとった写真: "Photographs in rapid succession",
+    },
+    "bekesy-cochlea": {
+      うずまき管の中のはたらきを明らかにした:
+        "He clarified what happens inside the cochlea",
+      "耳のおくの「うずまき管」": "The “cochlea,” deep in the ear",
+    },
   };
