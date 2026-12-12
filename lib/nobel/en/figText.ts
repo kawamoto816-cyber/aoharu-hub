@@ -5166,4 +5166,38 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       女性ホルモンを加える: "Add female hormones",
       進み方をおさえる: "Hold back the progress",
     },
+    "kastler-levels": {
+      "電子は決まったエネルギーの段にいて、段をうつるとき光を出したりすいこんだりする":
+        "Electrons sit at fixed energy levels and emit or absorb light when moving between them",
+      光: "Light",
+      決まった段: "Fixed levels",
+    },
+    "kastler-pump": {
+      "光で電子を高い段へくみ上げる（光ポンピング）":
+        "Pumping electrons to a higher level with light (optical pumping)",
+      光を当てる: "Shine light",
+      高い段: "Higher level",
+      低い段: "Lower level",
+    },
+    "kastler-precise": {
+      "エネルギーの段を正確にはかれるようになり、レーザーの発展にも大切になった":
+        "Energy levels could be measured precisely; this was also important for the laser",
+      段を正確にはかる: "Measuring levels precisely",
+      レーザーの発展: "Development of the laser",
+    },
+    "mulliken-shells": {
+      "ボーアのモデルでは、電子は原子核のまわりの殻を回る":
+        "In Bohr’s model, electrons move in shells around the nucleus",
+      決まった数が入る殻: "Shells holding a fixed number",
+    },
+    "mulliken-share": {
+      "原子どうしが電子を分け合って結びつく": "Atoms bond by sharing electrons",
+      まん中の電子を分け合う: "Sharing the electrons in the middle",
+    },
+    "mulliken-orbital": {
+      "量子力学で、分子の中の電子の動きを表す分子軌道":
+        "Molecular orbitals: describing electron motion in molecules with quantum mechanics",
+      "分子の中の電子の動きを表す「分子軌道」":
+        "“Molecular orbitals” describing electron motion in the molecule",
+    },
   };
