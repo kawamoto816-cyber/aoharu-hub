@@ -44,6 +44,8 @@ import { HEISENBERG_EN } from "./heisenberg";
 import { LANGMUIR_EN } from "./langmuir";
 import { SHERRINGTON_EN } from "./sherrington";
 import { ADRIAN_EN } from "./adrian";
+import { SCHRODINGER_EN } from "./schrodinger";
+import { DIRAC_EN } from "./dirac";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -165,6 +167,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   langmuir: LANGMUIR_EN,
   sherrington: SHERRINGTON_EN,
   adrian: ADRIAN_EN,
+  schrodinger: SCHRODINGER_EN,
+  dirac: DIRAC_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

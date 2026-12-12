@@ -2995,4 +2995,50 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "高さは同じ。強いと、回数がふえる（1928年）":
         "Same height. Stronger means more signals (1928)",
     },
+    "schrodinger-question": {
+      "水素はうまく説明できたが、複雑な原子には広げられなかった":
+        "Hydrogen was explained well, but the theory could not be extended to complicated atoms",
+      "水素：説明できた": "Hydrogen: explained",
+      "複雑な原子：広げられない": "Complicated atoms: not extended",
+    },
+    "schrodinger-wave": {
+      "電子を、つぶとしても波としても考える":
+        "Thinking of the electron both as a particle and as a wave",
+      つぶ: "Particle",
+      波: "Wave",
+      "電子を波として考えて、計算する":
+        "Calculate by treating the electron as a wave",
+    },
+    "schrodinger-levels": {
+      "波動方程式で、電子のエネルギーの段を計算できた":
+        "The wave equation calculated the energy levels of electrons",
+      いちばん低い段: "Lowest level",
+      高い段: "Higher levels",
+      エネルギー: "Energy",
+      "1926年 波動方程式で、段を正しく計算できた":
+        "1926: the wave equation gave the levels correctly",
+    },
+    "dirac-question": {
+      "量子論の式を、相対性理論に合うように作りかえたい":
+        "The equations of quantum theory needed recasting to agree with relativity",
+      量子論の式: "Equations of quantum theory",
+      相対性理論: "Theory of relativity",
+      "2つは、まだ合っていなかった": "The two did not yet agree",
+    },
+    "dirac-merge": {
+      "1928年、2つを1つにまとめた式をつくった":
+        "In 1928 he created an equation uniting the two",
+      量子論: "Quantum theory",
+      相対性理論: "Theory of relativity",
+      "ディラックの式（1928年）": "Dirac’s equation (1928)",
+    },
+    "dirac-positron": {
+      "電子と同じで電気がプラスのつぶ「陽電子」":
+        "The “positron”: a particle like the electron but with positive charge",
+      電子: "Electron",
+      陽電子: "Positron",
+      電気だけ反対: "Only the charge is opposite",
+      "1932年 アンダーソンが実験で見つけた":
+        "1932: found by Anderson in an experiment",
+    },
   };
