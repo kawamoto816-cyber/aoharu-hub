@@ -4717,4 +4717,46 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
         "He clarified what happens inside the cochlea",
       "耳のおくの「うずまき管」": "The “cochlea,” deep in the ear",
     },
+    "calvin-question": {
+      "植物は光のエネルギーで、水と二酸化炭素から炭水化物をつくる":
+        "Plants use light energy to make carbohydrates from water and carbon dioxide",
+      光: "Light",
+      "水 ＋ 二酸化炭素": "Water + carbon dioxide",
+      炭水化物: "Carbohydrate",
+      "炭素は、どんな道すじを通る？": "What path does the carbon follow?",
+    },
+    "calvin-tracer": {
+      "放射性の炭素を目じるしにして、緑の藻の中を追いかける":
+        "Tracing through green algae with radioactive carbon as a marker",
+      "1つの細胞の緑の藻": "Single-celled green algae",
+      クロマトグラフィーで分ける: "Separated by chromatography",
+      "● 放射性の炭素（目じるし）": "● Radioactive carbon (marker)",
+    },
+    "calvin-phosphorus": {
+      "炭水化物ができるとちゅうで、リンをふくむ物質が大切なはたらきをする":
+        "On the way to carbohydrate, phosphorus-containing substances play an important part",
+      二酸化炭素: "Carbon dioxide",
+      リンをふくむ物質: "Phosphorus-containing substances",
+      炭水化物: "Carbohydrate",
+      とちゅうの道すじがわかった: "The path in between became known",
+    },
+    "hofstadter-question": {
+      "原子核の中は、どうなっている？": "What is it like inside the nucleus?",
+      "まんなかの原子核の中のようすは？":
+        "What is inside the nucleus at the centre?",
+    },
+    "hofstadter-beam": {
+      "加速器から電子をぶつけ、はね返り方を調べる":
+        "Electrons from an accelerator are fired in and their scattering is examined",
+      加速器: "Accelerator",
+      電子: "Electron",
+      原子核: "Nucleus",
+      はね返り方を調べる: "Examine how they bounce off",
+    },
+    "hofstadter-inside": {
+      "原子核や陽子・中性子の中にも、つくりがあった":
+        "Nuclei, protons and neutrons also had an internal structure",
+      "どこも同じ？": "The same throughout?",
+      中につくりがある: "There is an internal structure",
+    },
   };

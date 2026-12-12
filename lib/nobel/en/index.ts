@@ -128,6 +128,8 @@ import { OCHOA_EN } from "./ochoa";
 import { BURNET_EN } from "./burnet";
 import { GLASER_EN } from "./glaser";
 import { BEKESY_EN } from "./bekesy";
+import { CALVIN_EN } from "./calvin";
+import { HOFSTADTER_EN } from "./hofstadter";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -333,6 +335,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   burnet: BURNET_EN,
   glaser: GLASER_EN,
   bekesy: BEKESY_EN,
+  calvin: CALVIN_EN,
+  hofstadter: HOFSTADTER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
