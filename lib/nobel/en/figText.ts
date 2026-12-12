@@ -4563,4 +4563,41 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       遺伝子: "Gene",
       酵素: "Enzyme",
     },
+    "cherenkov-question": {
+      "水の中では、光は真空の中よりおそく進む":
+        "In water, light travels more slowly than in a vacuum",
+      真空: "Vacuum",
+      水: "Water",
+      水の中の光はおそい: "Light is slower in water",
+    },
+    "cherenkov-blue": {
+      "水の中の放射線を出す物質のまわりに、青い光が見えた":
+        "Blue light was seen around a radioactive substance in water",
+      青っぽい光: "Bluish light",
+      "（1934年）": "(1934)",
+    },
+    "cherenkov-wave": {
+      "光より速い粒子のあとに、引き波のような光ができる":
+        "Behind a particle faster than light, light forms like a ship’s wake",
+      粒子: "Particle",
+      引き波のような光: "Light like a wake",
+    },
+    "sanger-question": {
+      "タンパク質はアミノ酸のくさり。どんな順番でならんでいる？":
+        "A protein is a chain of amino acids. In what order are they arranged?",
+      "アミノ酸がどんな順番でならんでいる？":
+        "In what order are the amino acids arranged?",
+    },
+    "sanger-cut": {
+      "酸で小さな部分に切り、より分けて調べる":
+        "Cut into small pieces with acid, then sorted and examined",
+      "酸で切って、電気泳動・クロマトグラフィーでより分ける":
+        "Cut with acid; sorted by electrophoresis and chromatography",
+    },
+    "sanger-chains": {
+      "インスリンの2本のくさりのならび方と、つながり方がわかった":
+        "The sequences of insulin’s two chains and how they are joined became known",
+      "2本のくさりと、そのつながり（1955年）・イメージ":
+        "The two chains and their links (1955); illustrative",
+    },
   };

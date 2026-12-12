@@ -120,6 +120,8 @@ import { BOVET_EN } from "./bovet";
 import { TODD_EN } from "./todd";
 import { YANG_EN } from "./yang";
 import { BEADLE_EN } from "./beadle";
+import { CHERENKOV_EN } from "./cherenkov";
+import { SANGER_EN } from "./sanger";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -317,6 +319,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   todd: TODD_EN,
   yang: YANG_EN,
   beadle: BEADLE_EN,
+  cherenkov: CHERENKOV_EN,
+  sanger: SANGER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
