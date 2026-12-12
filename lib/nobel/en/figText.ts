@@ -2801,4 +2801,53 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1930年": "1930",
       ノーベル賞: "Nobel Prize",
     },
+    "hfischer-question": {
+      "血の赤い色素と、葉の緑の色素は、どんなつくりか":
+        "What is the structure of the red pigment of blood and the green pigment of leaves?",
+      ヘミン: "Haemin",
+      血の色素: "Blood pigment",
+      葉緑素: "Chlorophyll",
+      葉の色素: "Leaf pigment",
+      どちらも生き物に欠かせない色素: "Both are pigments essential to life",
+    },
+    "hfischer-map": {
+      "ピロールという物質の化学を調べ、色素のつくりを明らかにした":
+        "He studied the chemistry of pyrrole and made clear the structure of the pigments",
+      小さな輪: "Small ring",
+      "（ピロール）": "(pyrrole)",
+      "ピロールの化学から、天然の色素のつくりにせまった":
+        "From the chemistry of pyrrole to the structure of natural pigments",
+    },
+    "hfischer-synth": {
+      "1929年、ヘミンを人の手で合成した":
+        "In 1929 he synthesised haemin artificially",
+      小さな材料: "Small building blocks",
+      ヘミン: "Haemin",
+      "1929年、人の手でつくることに成功": "Made artificially in 1929",
+    },
+    "warburg-question": {
+      "細胞の呼吸を進めているのは、どんな酵素か":
+        "Which enzyme drives the respiration of cells?",
+      細胞: "Cell",
+      "栄養 → エネルギー": "Nutrients → energy",
+      "呼吸には酵素が必要。どんな酵素だろう":
+        "Respiration needs an enzyme. Which one?",
+    },
+    "warburg-oxygen": {
+      生きた細胞が使う酸素の量をはかる:
+        "Measuring the oxygen used by living cells",
+      生きた細胞: "Living cells",
+      "酸素 →": "Oxygen →",
+      "どれだけ酸素を使うかをはかって、はたらく酵素をさがした":
+        "He measured oxygen use to find the enzyme at work",
+    },
+    "warburg-iron": {
+      "呼吸酵素は、血の色素ににた赤い鉄の色素だった":
+        "The respiratory enzyme was a red iron pigment similar to the pigment of blood",
+      呼吸酵素: "Respiratory enzyme",
+      ヘモグロビン: "Haemoglobin",
+      血の色素: "Blood pigment",
+      "1928年、鉄をふくむ赤い色素だとつきとめた":
+        "In 1928 he established that it is a red pigment containing iron",
+    },
   };

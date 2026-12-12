@@ -36,6 +36,8 @@ import { HOPKINS_EN } from "./hopkins";
 import { HARDEN_EN } from "./harden";
 import { RAMAN_EN } from "./raman";
 import { LANDSTEINER_EN } from "./landsteiner";
+import { HFISCHER_EN } from "./hfischer";
+import { WARBURG_EN } from "./warburg";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -149,6 +151,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   harden: HARDEN_EN,
   raman: RAMAN_EN,
   landsteiner: LANDSTEINER_EN,
+  hfischer: HFISCHER_EN,
+  warburg: WARBURG_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
