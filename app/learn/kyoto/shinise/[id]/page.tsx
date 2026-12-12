@@ -8,7 +8,7 @@ import { KYOTO_HOME } from "@/lib/kyoto";
 import { KYOTO_SHINISE, getKyotoShinise } from "@/lib/kyoto/shinise";
 import { kataLabel } from "@/lib/kyoto/types";
 
-// /learn/kyoto/shinise/<id>: 京都観光の技法「⑥ くらしの型」の老舗ページ。試作のあいだは検索にのせない（noindex）。
+// /learn/kyoto/shinise/<id>: 京都観光の技法「⑥ くらしの型」の老舗ページ。2026-12-13 から公開版（検索にのせる）。
 
 export function generateStaticParams() {
   return KYOTO_SHINISE.map((s) => ({ id: s.id }));
@@ -26,7 +26,6 @@ export async function generateMetadata({
   return {
     title: `${s.name}（${s.trade}）の見方｜京都観光の技法｜アオハルラーン`,
     description: s.hitokoto,
-    robots: { index: false, follow: false },
   };
 }
 

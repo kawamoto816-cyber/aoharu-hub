@@ -7,13 +7,12 @@ import { KYOTO_GEO } from "@/lib/kyoto/geo";
 import { KYOTO_STAMP_HOME } from "@/lib/kyoto/stamp";
 
 // /learn/kyoto/stamp: アオハルスタンプラリーのスタンプ帳（自分だけのページ。12/4 じゅんさんの決定、無料）。
-// 試作のあいだは検索にのせない（noindex）。
+// 2026-12-13 から公開版（検索にのせる）。
 
 export const metadata: Metadata = {
   title: "アオハルスタンプラリー｜京都観光の技法｜アオハルラーン",
   description:
     "京都の寺社で「現場ミッション」に答えると、スタンプがもらえます。御朱印めぐりのように、自分だけのスタンプ帳をうめていこう。無料。",
-  robots: { index: false, follow: false },
 };
 
 export default function Page() {

@@ -6,7 +6,7 @@ import { KYOTO_HOME, getKyotoSpot, kyotoSpotHref } from "@/lib/kyoto";
 import { KATA_LESSONS, getKataLesson } from "@/lib/kyoto/kata";
 import { KYOTO_KATA } from "@/lib/kyoto/types";
 
-// /learn/kyoto/kata/<型>: 京都観光の技法の「見方の型」のページ。試作は「立地の型」と「建物の型」。試作のあいだは noindex。
+// /learn/kyoto/kata/<型>: 京都観光の技法の「見方の型」のページ。6つの型すべてを公開（2026-12-13 じゅんさん「試作ではなく公開版に」。検索にのせる）。
 
 export function generateStaticParams() {
   return KATA_LESSONS.map((k) => ({ id: k.key }));
@@ -24,7 +24,6 @@ export async function generateMetadata({
   return {
     title: `${k.label}｜京都観光の技法｜アオハルラーン`,
     description: k.get,
-    robots: { index: false, follow: false },
   };
 }
 

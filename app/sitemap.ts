@@ -24,6 +24,10 @@ import { LECTURES } from "@/lib/lecture";
 import { ART_HOME, ART_RANKING, ART_WORKS, artWorkHref } from "@/lib/art";
 import { ART_EN, ART_EN_HOME, artEnHref } from "@/lib/art/en";
 import { KYOTO_EN, KYOTO_EN_HOME, kyotoEnHref } from "@/lib/kyoto/en";
+import { KYOTO_HOME, KYOTO_SPOTS, kyotoKataHref, kyotoSpotHref } from "@/lib/kyoto";
+import { KYOTO_KATA } from "@/lib/kyoto/types";
+import { KYOTO_SHINISE, kyotoShiniseHref } from "@/lib/kyoto/shinise";
+import { KYOTO_STAMP_HOME } from "@/lib/kyoto/stamp";
 import { NOBEL_EN, NOBEL_EN_HOME, nobelEnHref } from "@/lib/nobel/en";
 import { UNIT_MOSHI_IDS } from "@/lib/moshi/unit";
 import { UZ_CASES, UZ_DEN, UZ_ENSHU, UZ_EP, UZ_LECTURES } from "@/lib/unizeb";
@@ -352,6 +356,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...Object.keys(KYOTO_EN).map((id) => ({
       url: `${base}${kyotoEnHref(id)}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    // 京都観光の技法（2026-12-13 公開版。番外編 hisoka は入れない）
+    ...[KYOTO_HOME, KYOTO_STAMP_HOME, ...KYOTO_KATA.map((k) => kyotoKataHref(k.key))].map((p) => ({
+      url: `${base}${p}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...KYOTO_SPOTS.map((x) => ({
+      url: `${base}${kyotoSpotHref(x.id)}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...KYOTO_SHINISE.map((x) => ({
+      url: `${base}${kyotoShiniseHref(x.id)}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.6,

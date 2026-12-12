@@ -22,13 +22,12 @@ import { KYOTO_SHINISE, kyotoShiniseHref } from "@/lib/kyoto/shinise";
 import { KYOTO_KATA } from "@/lib/kyoto/types";
 
 // /learn/kyoto: 京都観光の技法（キーコンセプト「教養としての京都」。2026-12-02 じゅんさんの決定）。
-// いまは試作（トップ・建物の型・清水寺・下鴨神社）。じゅんさんの OK まで検索にのせない（noindex）。2026-12-04 から /learn のトップと沼るシリーズの入口からリンクする。
+// 2026-12-13 じゅんさん「試作ではなく公開版として完成させてほしい」：検索にのせ、サイトマップに入れた（6つの型・寺社276・老舗6・御朱印帳）。番外編（hisoka）だけは noindex のまま。2026-12-04 から /learn のトップと沼るシリーズの入口からリンクする。
 
 export const metadata: Metadata = {
   title: "京都観光の技法｜教養としての京都｜アオハルラーン",
   description:
     "どこへ行くかではなく、どう見るか。6つの見方の型で、京都の寺社を自分で読みとく。事実は寺社の公式資料で確かめ、出典をつけています。",
-  robots: { index: false, follow: false },
 };
 
 export default function Page() {
@@ -41,10 +40,7 @@ export default function Page() {
       ]}
     >
       <div className="text-[15px] leading-[1.85] text-[#15172B]">
-        <p className="m-0 inline-block rounded bg-[#B8892E] px-2 py-0.5 text-[11.5px] font-black text-white">
-          試作（公開前）
-        </p>
-        <h1 className="m-0 mt-2 text-[28px] font-black leading-snug sm:text-[34px]">
+        <h1 className="m-0 text-[28px] font-black leading-snug sm:text-[34px]">
           京都観光の技法
         </h1>
         <p className="m-0 text-[15px] font-bold text-[#5A5D73]">

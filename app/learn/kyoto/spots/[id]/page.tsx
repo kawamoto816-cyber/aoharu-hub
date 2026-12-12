@@ -6,7 +6,7 @@ import Link from "next/link";
 import { KYOTO_HOME, KYOTO_SPOTS, getKyotoSpot } from "@/lib/kyoto";
 import { KYOTO_EN, kyotoEnHref } from "@/lib/kyoto/en";
 
-// /learn/kyoto/spots/<id>: 京都観光の技法の寺社ページ。試作のあいだは検索にのせない（noindex）。
+// /learn/kyoto/spots/<id>: 京都観光の技法の寺社ページ。2026-12-13 から公開版（検索にのせる）。
 
 export function generateStaticParams() {
   return KYOTO_SPOTS.map((s) => ({ id: s.id }));
@@ -24,7 +24,6 @@ export async function generateMetadata({
   return {
     title: `${s.name}の見方｜京都観光の技法｜アオハルラーン`,
     description: s.hitokoto,
-    robots: { index: false, follow: false },
   };
 }
 
