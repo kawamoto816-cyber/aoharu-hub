@@ -3880,4 +3880,48 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "電離層 約97km（1924年）": "Ionosphere, about 97 km (1924)",
       "アップルトン層 約241km": "Appleton layer, about 241 km",
     },
+    "robinson-question": {
+      "植物は、どうやってアルカロイドをつくる？":
+        "How do plants make alkaloids?",
+      植物: "Plant",
+      アルカロイド: "Alkaloid",
+    },
+    "robinson-amino": {
+      "アミノ酸が、アルカロイドづくりに大切な役わり":
+        "Amino acids play an important part in making alkaloids",
+      アミノ酸: "Amino acids",
+      アルカロイド: "Alkaloid",
+      植物の中で: "Inside the plant",
+    },
+    "robinson-synthesis": {
+      "3つのかんたんな分子から、アルカロイドを組み立てる（1917年）":
+        "Building an alkaloid from three simple molecules (1917)",
+      "かんたんな分子 3つ": "Three simple molecules",
+      アルカロイド: "Alkaloid",
+      "1917年": "1917",
+    },
+    "ccori-question": {
+      "糖を使う？たくわえる？": "Use the sugar, or store it?",
+      糖: "Sugar",
+      使う: "Use",
+      たくわえる: "Store",
+      "（グリコーゲン）": "(glycogen)",
+      "どんな道すじ？": "By what course?",
+    },
+    "ccori-cycle": {
+      "コリ回路：筋肉と肝臓のあいだを糖がめぐる":
+        "The Cori cycle: sugar circulates between muscle and liver",
+      筋肉: "Muscle",
+      肝臓: "Liver",
+      "（グリコーゲン）": "(glycogen)",
+      乳酸: "Lactic acid",
+      ブドウ糖: "Glucose",
+    },
+    "ccori-testtube": {
+      "試験管の中でグリコーゲンをつくる（1938〜1939年）":
+        "Making glycogen in a test tube (1938–1939)",
+      酵素: "Enzyme",
+      グリコーゲン: "Glycogen",
+      "1938〜1939年": "1938–1939",
+    },
   };
