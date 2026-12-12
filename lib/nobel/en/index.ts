@@ -136,6 +136,8 @@ import { KENDREW_EN } from "./kendrew";
 import { LANDAU_EN } from "./landau";
 import { PERUTZ_EN } from "./perutz";
 import { ECCLES_EN } from "./eccles";
+import { GOEPPERTMAYER_EN } from "./goeppertmayer";
+import { JENSEN_EN } from "./jensen";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -349,6 +351,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   landau: LANDAU_EN,
   perutz: PERUTZ_EN,
   eccles: ECCLES_EN,
+  goeppertmayer: GOEPPERTMAYER_EN,
+  jensen: JENSEN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

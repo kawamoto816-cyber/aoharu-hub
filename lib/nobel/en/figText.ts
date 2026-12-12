@@ -4890,4 +4890,22 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "＋が多い": "More +",
       "→ 興奮する": "→ excited",
     },
+    "jensen-electron": {
+      "電子は、決まった数の入る「殻」に分かれている":
+        "Electrons are arranged in “shells,” each holding a fixed number",
+      電子の殻: "Electron shells",
+    },
+    "jensen-stable": {
+      "ある数の核子をもつ原子核は、とくに安定":
+        "Nuclei with certain numbers of nucleons are especially stable",
+      "核子（陽子と中性子）の数によって、とくに安定な原子核がある":
+        "Depending on the number of nucleons (protons and neutrons), some nuclei are especially stable",
+    },
+    "jensen-shells": {
+      "原子核の中の核子も、エネルギーのちがう殻に分かれている":
+        "Nucleons in the nucleus are also arranged in shells of different energy",
+      エネルギー高い: "Higher energy",
+      低い: "Lower",
+      "原子核の殻のモデル（1949年）": "Nuclear shell model (1949)",
+    },
   };
