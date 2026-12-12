@@ -5035,4 +5035,38 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "遠赤外線のレーザーのために（1958年）":
         "For lasers in the far infrared (1958)",
     },
+    "townes-maser": {
+      "アンモニアの気体でマイクロ波を強める「メーザー」（1954年）":
+        "The “maser,” amplifying microwaves with ammonia gas (1954)",
+      アンモニアの気体: "Ammonia gas",
+      マイクロ波が強くなる: "Microwaves are amplified",
+      "メーザー（1954年）": "Maser (1954)",
+    },
+    "townes-laser": {
+      "同じしくみで、光でも強められると示した（レーザー、1958年）":
+        "He showed that light can be amplified by the same principle (laser, 1958)",
+      光で同じことを: "The same thing with light",
+      そろった強い光: "Strong, coherent light",
+      "レーザー（1958年に理論で示す）": "Laser (shown theoretically in 1958)",
+    },
+    "feynman-fields": {
+      電気をもつ粒子と電磁場のやりとり:
+        "Interaction between charged particles and the electromagnetic field",
+      電気をもつ粒子と電磁場: "Charged particles and the electromagnetic field",
+      はじめの理論: "The first theory",
+      "→ つくりなおしが必要": "→ needed to be reformulated",
+    },
+    "feynman-diagram": {
+      粒子どうしのやりとりを絵で表すファインマン図:
+        "Feynman diagrams show interactions between particles as pictures",
+      "線と波線で、粒子のやりとりを絵にする":
+        "Straight and wavy lines picture the interactions of particles",
+    },
+    "feynman-probability": {
+      "図を使うと、やりとりが起こる確率を計算しやすくなる":
+        "The diagrams make it easier to calculate the probability of an interaction",
+      ファインマン図: "Feynman diagram",
+      確率の計算: "Calculating probability",
+      がしやすく: "made easier",
+    },
   };
