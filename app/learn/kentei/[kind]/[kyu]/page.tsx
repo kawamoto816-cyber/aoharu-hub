@@ -55,11 +55,16 @@ export default async function KenteiLevelPage({ params }: P) {
           <p className="m-0 mt-1 text-[13.5px] text-[#3A3D55]">カードで読みと言葉を見てから、4択で確かめます。覚えた字は、忘れかけたころにまた出てきます。</p>
           <ul className="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {kanjiGrades.map((x) => (
-              <li key={x.g} className="rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3">
+              <li key={x.g} className={`rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3 ${x.g === l.kanjiUpTo ? "sm:col-span-2 lg:col-span-3" : ""}`}>
                 <p className="m-0 text-[16px] font-black">
                   {x.g}年生の漢字<span className="ml-1.5 text-[13px] font-bold text-[#3A3D55]">{x.list.length}字</span>
                 </p>
-                <p className="m-0 mt-1 font-serif text-[15px] leading-relaxed text-[#3A3D55]">{x.list.slice(0, 12).map((e) => e.k).join("")}…</p>
+                {x.g === l.kanjiUpTo ? (
+                  <p className="m-0 mt-1 text-[11.5px] font-black text-[#1533B8]">この級で新しく範囲に入る字</p>
+                ) : null}
+                <p className="m-0 mt-1 break-all font-serif text-[15px] leading-relaxed text-[#3A3D55]">
+                  {x.g === l.kanjiUpTo ? x.list.map((e) => e.k).join("") : `${x.list.slice(0, 12).map((e) => e.k).join("")}…`}
+                </p>
                 <p className="m-0 mt-2 flex gap-3 text-[14px] font-black">
                   <a href={`/learn/kanji/play?g=${x.g}`} className="text-[#1533B8]">練習する</a>
                   <Link href={`/learn/kanji/${x.g}`} className="text-[#1533B8]">一覧を見る</Link>

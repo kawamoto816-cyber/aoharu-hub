@@ -43,6 +43,7 @@ function rows(): Row[] {
             { label: "社会", href: "/learn/kyoka/shakai", sub: "47都道府県・地理・歴史・公民" },
             { label: "英語", href: "/learn/kyoka/eigo", sub: "中学1200・高校2000・熟語500" },
             { label: "情報", href: "/learn/kyoka/joho", sub: "情報Ⅰの重要語句" },
+            { label: "検定の級に合わせた練習", href: "/learn/kentei", sub: "漢字・英語・数学の級の目安ごと" },
           ],
           note: `公開中 ${school.oboeru.open} / ${school.oboeru.total} 単元`,
         },
