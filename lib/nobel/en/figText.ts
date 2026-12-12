@@ -3755,4 +3755,47 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       多くの量をつくれるように: "Produced in large quantities",
       感染症をなおすはたらき: "The power to cure infectious diseases",
     },
+    "bridgman-question": {
+      "高い圧力をかけると、装置がこわれてしまう":
+        "When high pressure is applied, the apparatus breaks",
+      "すき間から、もれる・こわれる": "It leaks or breaks at the gap",
+      "どうすれば高い圧力に？": "How to reach high pressure?",
+    },
+    "bridgman-seal": {
+      "すき間をふさぐしかけと、外からのささえ":
+        "A device that seals the gap, and support from outside",
+      ふた: "Plug",
+      すき間をふさぐ: "Seals the gap",
+      外からささえる: "Supported from outside",
+      "もれをなくして、もっと高い圧力へ":
+        "No leaks, so still higher pressures",
+    },
+    "bridgman-pressure": {
+      "大気の10万倍までの圧力で、100をこえる物質を調べた":
+        "He studied more than 100 substances at pressures up to 100,000 atmospheres",
+      大気: "Atmosphere",
+      "10万気圧": "100,000 atmospheres",
+      "100をこえる": "More than 100",
+      物質を調べた: "substances studied",
+      "（棒の長さは目安）": "(Bar lengths are a guide only)",
+    },
+    "muller-question": {
+      "突然変異は、何によって起こる？": "What causes mutations?",
+      黄色が突然変異: "Yellow = mutation",
+      "何で起こる？": "What causes it?",
+    },
+    "muller-xray": {
+      ショウジョウバエにX線をあてる: "Fruit flies are exposed to X-rays",
+      X線: "X-rays",
+      ショウジョウバエ: "Fruit fly",
+    },
+    "muller-dose": {
+      "X線の量が多いほど、突然変異も多い":
+        "The larger the dose of X-rays, the more mutations",
+      少ない: "Low",
+      中くらい: "Medium",
+      多い: "High",
+      "X線の量と、突然変異の数（棒の長さは目安）":
+        "Dose of X-rays and number of mutations (bar lengths are a guide only)",
+    },
   };
