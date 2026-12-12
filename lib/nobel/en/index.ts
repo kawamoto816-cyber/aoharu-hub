@@ -100,6 +100,8 @@ import { COCKCROFT_EN } from "./cockcroft";
 import { THEILER_EN } from "./theiler";
 import { BLOCH_EN } from "./bloch";
 import { PURCELL_EN } from "./purcell";
+import { AMARTIN_EN } from "./amartin";
+import { WAKSMAN_EN } from "./waksman";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -277,6 +279,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   theiler: THEILER_EN,
   bloch: BLOCH_EN,
   purcell: PURCELL_EN,
+  amartin: AMARTIN_EN,
+  waksman: WAKSMAN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

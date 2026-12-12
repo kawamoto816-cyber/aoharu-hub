@@ -4186,4 +4186,43 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1946年、原子核の磁気を正確に測る方法":
         "1946: a precise method for measuring nuclear magnetism",
     },
+    "amartin-question": {
+      "紙にしずくを落とすと、物質ごとに広がり方がちがう":
+        "A drop on paper: each substance spreads differently",
+      "しずくの模様（色は目安）": "Pattern of the drop (colours are a guide)",
+    },
+    "amartin-separate": {
+      "進む速さのちがいで、まざった物質が分かれる":
+        "Mixed substances separate by their different speeds of travel",
+      はじめ: "Start",
+      進む向き: "Direction of travel",
+    },
+    "amartin-gas": {
+      "クロマトグラフィーは、気体を使う方法にも広がった":
+        "Chromatography was extended to a method using gas",
+      紙や液体で分ける: "Separating with paper or liquid",
+      気体を使って分ける: "Separating with gas",
+      "1940年代 → のちに気体の方法も": "1940s → later, a gas method too",
+    },
+    "waksman-question": {
+      "土の中の微生物に、結核菌をおさえるものはいる？":
+        "Is there a soil microorganism that checks the tuberculosis bacterium?",
+      土の中の微生物: "Microorganisms in the soil",
+      "結核菌をおさえるものは？": "One that checks the TB bacterium?",
+    },
+    "waksman-soil": {
+      "ストレプトマイセスが、結核菌がふえるのをおさえた":
+        "Streptomyces held back the growth of the tuberculosis bacterium",
+      ストレプトマイセス: "Streptomyces",
+      結核菌: "Tuberculosis bacterium",
+      "1939年から、土の微生物を順に調べた":
+        "From 1939: soil microorganisms examined one by one",
+    },
+    "waksman-medicine": {
+      ストレプトマイシンが結核のくすりに:
+        "Streptomycin becomes a medicine for tuberculosis",
+      ストレプトマイシン: "Streptomycin",
+      "1943年、結核にきく最初の抗生物質":
+        "1943: the first antibiotic effective against tuberculosis",
+    },
   };
