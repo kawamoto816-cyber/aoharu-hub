@@ -2351,4 +2351,60 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       新しい系列を: "Many new series",
       たくさん発見: "were found",
     },
+    "pregl-little": {
+      "調べたい物質が、ほんの少ししか手に入らない":
+        "Only a very small amount of the substance to be studied could be obtained",
+      ほんの少し: "Very little",
+      分析には: "Not enough",
+      足りない: "for analysis",
+    },
+    "pregl-balance": {
+      "とても感度のよいてんびん（微量てんびん）などの器具を考えた":
+        "He devised instruments such as a very sensitive balance (a microbalance)",
+      微量てんびん: "Microbalance",
+    },
+    "pregl-mg": {
+      "1912年までに5〜13mg、のちには3〜5mgで分析できるようになった":
+        "By 1912 analysis was possible with 5–13 mg, and later with 3–5 mg",
+      "1912年まで": "By 1912",
+      のちには: "Later",
+      "炭素・水素・窒素・硫黄などの量をはかる":
+        "Measuring carbon, hydrogen, nitrogen, sulphur and more",
+    },
+    "insulin-sugar": {
+      "すい臓の中の「ランゲルハンス島」が、血液の中の糖をととのえる物質を出していると考えられていた、という図":
+        "The islets of Langerhans in the pancreas were thought to release a substance that regulates sugar in the blood",
+      すい臓: "Pancreas",
+      "黄色の点：ランゲルハンス島（1869年に見つかる）":
+        "Yellow dots: islets of Langerhans (described 1869)",
+      血液の: "Blood",
+      糖: "sugar",
+      "すい臓をとった犬は糖尿病になる（1889年）":
+        "A dog without its pancreas develops diabetes (1889)",
+    },
+    "insulin-duct": {
+      "すい臓の管をしばると、消化液トリプシンをつくる細胞はこわれるが、島はのこる。そこからインスリンを取り出す、という図":
+        "Tying off the duct of the pancreas breaks down the cells that make trypsin, but the islets remain. Insulin is extracted from there",
+      管をしばる: "Tie off the duct",
+      すい臓の管: "Pancreatic duct",
+      トリプシンの: "Trypsin cells",
+      細胞がこわれる: "break down",
+      島がのこる: "Islets remain",
+      "→ とり出す": "→ extract",
+      "トリプシンがインスリンをこわしてしまうのを、さけるくふう":
+        "A way to keep trypsin from destroying the insulin",
+    },
+    "insulin-timeline": {
+      インスリンの発見までの年表: "Timeline to the discovery of insulin",
+      "1869年": "1869",
+      ランゲルハンスが島を記す: "Langerhans describes the islets",
+      "1889年": "1889",
+      すい臓をとると糖尿病に: "No pancreas → diabetes",
+      "1921年5月": "May 1921",
+      トロントで実験開始: "Experiments begin in Toronto",
+      "1922年1月": "Jan 1922",
+      はじめて患者に注射: "First injection in a patient",
+      "1923年": "1923",
+      ノーベル賞: "Nobel Prize",
+    },
   };
