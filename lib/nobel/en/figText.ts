@@ -3841,4 +3841,43 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       キモトリプシン: "Chymotrypsin",
       どれもタンパク質: "All are proteins",
     },
+    "stanley-question": {
+      "ウイルスは、けんび鏡でも見えないほど小さい":
+        "Viruses are too small to be seen even under a microscope",
+      "見えない…": "Cannot be seen…",
+      ウイルスは: "What are viruses",
+      "何でできている？": "made of?",
+    },
+    "stanley-leaves": {
+      病気になったタバコの葉をたくさん集める:
+        "Collecting a large quantity of diseased tobacco leaves",
+      病気になったタバコの葉: "Diseased tobacco leaves",
+    },
+    "stanley-crystal": {
+      "ウイルスを結晶にした。中身はタンパク質とRNA":
+        "He crystallised the virus. It is made of protein and RNA",
+      "結晶（1935年）": "Crystals (1935)",
+      タンパク質: "Protein",
+    },
+    "appleton-question": {
+      "電波が、地球の丸みにそって遠くまで届く？":
+        "Do radio waves follow the curve of the Earth and reach far?",
+      "なぜ届く？": "Why do they arrive?",
+      送る: "Send",
+      受ける: "Receive",
+    },
+    "appleton-reflect": {
+      "空の高いところの層で、電波がはね返る":
+        "Radio waves are reflected by a layer high in the sky",
+      "電子がはなれた層（電離層）": "Layer of freed electrons (ionosphere)",
+      地面ぞいの電波: "Wave along the ground",
+      空ではね返る電波: "Wave reflected from the sky",
+    },
+    "appleton-layers": {
+      "2つの層の高さ（60マイルと150マイル）":
+        "Heights of the two layers (60 miles and 150 miles)",
+      地上: "Ground",
+      "電離層 約97km（1924年）": "Ionosphere, about 97 km (1924)",
+      "アップルトン層 約241km": "Appleton layer, about 241 km",
+    },
   };

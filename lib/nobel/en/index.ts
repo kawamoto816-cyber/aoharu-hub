@@ -82,6 +82,8 @@ import { BRIDGMAN_EN } from "./bridgman";
 import { MULLER_EN } from "./muller";
 import { SUMNER_EN } from "./sumner";
 import { NORTHROP_EN } from "./northrop";
+import { STANLEY_EN } from "./stanley";
+import { APPLETON_EN } from "./appleton";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -241,6 +243,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   muller: MULLER_EN,
   sumner: SUMNER_EN,
   northrop: NORTHROP_EN,
+  stanley: STANLEY_EN,
+  appleton: APPLETON_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
