@@ -2597,4 +2597,48 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "ビタミンDが足りないと、骨が弱くなる病気（くる病）になる":
         "A lack of vitamin D causes rickets, a disease that weakens the bones",
     },
+    "richardson-glow": {
+      "熱くて光る金属線のまわりの空気は、電気をおびる":
+        "The air around a hot, glowing metal wire becomes electrically charged",
+      熱くなって光る金属の線: "A hot, glowing metal wire",
+      "まわりが電気をおびるのは、なぜ？":
+        "Why does the air around it become charged?",
+    },
+    "richardson-out": {
+      "熱で元気になった電子が、金属の外へ飛び出す":
+        "Electrons that gain energy from heat fly out of the metal",
+      熱い金属: "Hot metal",
+      "電子が飛び出して、空気が電気をおびる":
+        "Electrons fly out and the air becomes charged",
+    },
+    "richardson-law": {
+      "温度が高いほど、飛び出す電子はぐんとふえる":
+        "The higher the temperature, the more sharply the escaping electrons increase",
+      "温度 →": "Temperature →",
+      飛び出す電子の量: "Electrons escaping",
+      リチャードソンの法則: "Richardson’s law",
+    },
+    "nicolle-question": {
+      "発疹チフスは、何によってうつるのか": "What passes on typhus?",
+      病人: "Patient",
+      ほかの人: "Other people",
+      "昆虫がうつす病気もある。発疹チフスも？":
+        "Some diseases are passed on by insects. Typhus too?",
+    },
+    "nicolle-clean": {
+      "体を清潔にできた病人は、ほかの人にうつさなくなった":
+        "Patients who could keep their bodies clean no longer passed on the disease",
+      病人: "Patient",
+      体を清潔にする: "Keep the body clean",
+      うつらない: "Not passed on",
+    },
+    "nicolle-louse": {
+      "コロモジラミが、かむことで発疹チフスをうつす":
+        "The body louse passes on typhus by biting",
+      感染したサル: "Infected monkey",
+      コロモジラミ: "Body louse",
+      感染していないサル: "Uninfected monkey",
+      "1909年、シラミがかむとうつることを示した":
+        "In 1909 he showed that a louse’s bite passes it on",
+    },
   };
