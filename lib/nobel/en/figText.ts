@@ -3101,4 +3101,56 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "重水素（2倍）": "Deuterium (×2)",
       "1932年 重水素をとり出した": "1932: deuterium obtained",
     },
+    "whipple-question": {
+      "貧血は、血液の中の赤血球が少なすぎること":
+        "Anaemia means too few red blood cells in the blood",
+      ふつう: "Normal",
+      "貧血（赤血球が少ない）": "Anaemia (few red cells)",
+      "赤い丸＝赤血球": "Red circles = red blood cells",
+    },
+    "whipple-food": {
+      "肝臓、腎臓、肉、杏の多い食事で赤血球がよく作られた":
+        "Red blood cells formed well on a diet rich in liver, kidney, meat and apricots",
+      肝臓: "Liver",
+      腎臓: "Kidney",
+      肉: "Meat",
+      杏: "Apricots",
+      "赤血球がよく作られた（1920年代のはじめ）":
+        "Red blood cells formed well (early 1920s)",
+    },
+    "whipple-liver": {
+      "生の肝臓がいちばん効いた。重い貧血の治療へ":
+        "Raw liver worked best, leading to treatment of severe anaemia",
+      生の肝臓: "Raw liver",
+      重い貧血の: "Treatment of",
+      治療へ: "severe anaemia",
+      毎日たくさんの肝臓を食べてもらう治療:
+        "A treatment of eating a large amount of liver every day",
+    },
+    "chadwick-question": {
+      "ベリリウムにアルファ粒子をあてると、正体のわからない放射線が出た":
+        "When alpha particles struck beryllium, an unidentified radiation came out",
+      アルファ粒子: "Alpha particles",
+      ベリリウム: "Beryllium",
+      "物を通りぬける力の強い放射線（1930年）":
+        "A strongly penetrating radiation (1930)",
+    },
+    "chadwick-idea": {
+      "電磁波か、電気をもたないつぶか":
+        "Electromagnetic waves, or particles without charge?",
+      "考え1": "Idea 1",
+      エネルギーの大きい電磁波: "High-energy electromagnetic waves",
+      "考え2（ラザフォード）": "Idea 2 (Rutherford)",
+      電気をもたないつぶ: "Particles without charge",
+      "どちらだろう？": "Which is it?",
+    },
+    "chadwick-neutron": {
+      "陽子とほぼ同じ重さで、電気をもたない「中性子」":
+        "The “neutron”: almost the same mass as the proton, with no charge",
+      陽子: "Proton",
+      中性子: "Neutron",
+      重さはほぼ同じ: "Almost the same mass",
+      "1932年 電気をもたないつぶを証明":
+        "1932: a particle without charge proved",
+    },
   };
