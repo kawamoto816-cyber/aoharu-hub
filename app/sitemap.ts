@@ -14,6 +14,7 @@ import { KOKUSAI } from "@/lib/learn/kokusai";
 import { GENDAI } from "@/lib/learn/gendai";
 import { BOOKS } from "@/lib/library/books";
 import { STEPS } from "@/lib/math/steps";
+import { KENTEI_LEVELS } from "@/lib/kentei";
 import { STAGES as WORD_STAGES } from "@/lib/eitango/stages";
 import { STEPS as SANSU_STEPS } from "@/lib/sansu/steps";
 import { STEPS as KOUSUU_STEPS } from "@/lib/kousuu/steps";
@@ -287,6 +288,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
+    { url: `${base}/learn/kentei`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
+    ...KENTEI_LEVELS.map((l) => ({ url: `${base}/learn/kentei/${l.kind}/${l.kyu}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     {
       url: `${base}/learn/kanji`,
       lastModified: now,

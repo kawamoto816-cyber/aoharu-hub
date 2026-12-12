@@ -114,6 +114,11 @@ export default function SchoolMap() {
                 定期テスト模試：テスト範囲を選んで本番形式で解く →
               </Link>
             </p>
+            <p className="m-0 mt-2">
+              <Link href="/learn/kentei" className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3 text-[14px] font-black text-[#15172B] no-underline shadow-[2px_2px_0_#15172B]">
+                検定の級に合わせた練習：漢字・英語・数学 →
+              </Link>
+            </p>
             <p className="m-0 mt-2 text-[13px] font-bold">
               <Link href="/learn/gakko" className="text-[#1533B8]">
                 あたらしいがっこう：学年の単元から、きょうの時間割を自動で組む →
