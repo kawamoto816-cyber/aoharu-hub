@@ -4525,4 +4525,42 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       いる物質: "construction",
       "くらべて、つくりを明らかにする": "Compare to work out the structure",
     },
+    "yang-mirror": {
+      "右と左を入れかえた「鏡の世界」でも、同じ法則が成り立つ？":
+        "Do the same laws hold in a “mirror world” with right and left swapped?",
+      鏡: "Mirror",
+      ほんとうの世界: "The real world",
+      鏡の世界: "The mirror world",
+    },
+    "yang-weak": {
+      "弱い力（弱い相互作用）では、右と左の対称性がやぶられている":
+        "In the weak force (weak interaction), left–right symmetry is violated",
+      "これまでの考え：同じ": "Earlier view: the same",
+      "弱い力：ちがう": "Weak force: different",
+      "1956年・楊振寧と李政道の理論": "1956: the theory of Yang and Lee",
+    },
+    "yang-cobalt": {
+      "コバルトのベータ崩壊で、電子の飛ぶ向きを測って確かめた":
+        "Confirmed by measuring the direction of electrons in the beta decay of cobalt",
+      "電子は、ある向きに": "More electrons flew",
+      多く飛んだ: "in one direction",
+    },
+    "beadle-question": {
+      "遺伝子と酵素は、どうかかわっている？":
+        "How are genes and enzymes related?",
+      遺伝子: "Gene",
+      酵素: "Enzyme",
+    },
+    "beadle-xray": {
+      "カビに X 線を当てて、遺伝子に変化を起こす":
+        "Exposing the mould to X-rays to cause changes in its genes",
+      "X 線": "X-rays",
+      "カビ（ニューロスポラ）": "Mould (Neurospora)",
+    },
+    "beadle-enzyme": {
+      "それぞれの酵素は、それぞれ決まった遺伝子に対応する":
+        "Each enzyme corresponds to its own particular gene",
+      遺伝子: "Gene",
+      酵素: "Enzyme",
+    },
   };
