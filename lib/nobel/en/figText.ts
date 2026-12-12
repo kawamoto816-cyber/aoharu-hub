@@ -4365,4 +4365,44 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1949年 培養に成功": "1949: successful culture",
       ポリオのワクチンへ: "Towards a polio vaccine",
     },
+    "lamb-question": {
+      "スペクトルの線をよく見ると、何本かに分かれていた":
+        "Looked at closely, the spectral lines were split into several",
+      "1本に見える線が、近くの何本かに分かれている":
+        "A line that looks single is split into several close lines",
+    },
+    "lamb-levels": {
+      "ディラックの理論では、2つの段はぴったり同じ高さ":
+        "In Dirac’s theory the two levels are at exactly the same height",
+      "2つの段が同じ高さ（1つに見える）":
+        "Two levels at the same height (they look like one)",
+      ディラックの理論: "Dirac’s theory",
+    },
+    "lamb-shift": {
+      "測ってみると、2つの段はほんの少しずれていた（ラムシフト）":
+        "When measured, the two levels were very slightly apart (the Lamb shift)",
+      ずれ: "Shift",
+      "ラムシフト（1947年）": "Lamb shift (1947)",
+      "1つのはずの段が、ほんの少しちがう2つだった":
+        "The level that should be one was two, very slightly different",
+    },
+    "theorell-question": {
+      "酵素は反応を速める。酸化を助ける酵素のつくりは？":
+        "Enzymes speed up reactions. How are the oxidation enzymes built?",
+      物質: "Substance",
+      "酵素（反応を速める）": "Enzyme (speeds up the reaction)",
+      酸化: "Oxidation",
+    },
+    "theorell-split": {
+      "黄色い酵素を、補酵素とタンパク質の2つに分け、また元にもどせた":
+        "The yellow enzyme was split into coenzyme and protein, and put back together",
+      黄色い酵素: "Yellow enzyme",
+      補酵素: "Coenzyme",
+      色のないタンパク質: "Colourless protein",
+    },
+    "theorell-iron": {
+      "酵素の中の鉄の原子が、電子を運ぶ":
+        "Iron atoms in enzymes carry electrons",
+      "鉄（Fe）が電子を受けわたす": "Iron (Fe) passes electrons on",
+    },
   };

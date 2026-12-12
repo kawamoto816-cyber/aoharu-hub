@@ -110,6 +110,8 @@ import { BORN_EN } from "./born";
 import { BOTHE_EN } from "./bothe";
 import { PAULING_EN } from "./pauling";
 import { ENDERS_EN } from "./enders";
+import { LAMB_EN } from "./lamb";
+import { THEORELL_EN } from "./theorell";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -297,6 +299,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   bothe: BOTHE_EN,
   pauling: PAULING_EN,
   enders: ENDERS_EN,
+  lamb: LAMB_EN,
+  theorell: THEORELL_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
