@@ -50,6 +50,8 @@ import { MORGAN_EN } from "./morgan";
 import { UREY_EN } from "./urey";
 import { WHIPPLE_EN } from "./whipple";
 import { CHADWICK_EN } from "./chadwick";
+import { JOLIOTCURIE_EN } from "./joliotcurie";
+import { SPEMANN_EN } from "./spemann";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -177,6 +179,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   urey: UREY_EN,
   whipple: WHIPPLE_EN,
   chadwick: CHADWICK_EN,
+  joliotcurie: JOLIOTCURIE_EN,
+  spemann: SPEMANN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

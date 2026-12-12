@@ -3153,4 +3153,51 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1932年 電気をもたないつぶを証明":
         "1932: a particle without charge proved",
     },
+    "joliotcurie-question": {
+      "放射性元素を、人の手で作れるか":
+        "Can radioactive elements be made artificially?",
+      自然の放射性元素: "Natural radioactive elements",
+      "人が作る？": "Made by people?",
+      人の手で作ることはできるか: "Can they be made artificially?",
+    },
+    "joliotcurie-alpha": {
+      アルミニウムのうすい板にアルファ粒子をあてる:
+        "Alpha particles are directed at a thin sheet of aluminium",
+      アルファ粒子: "Alpha particles",
+      アルミニウム: "Aluminium",
+      新しい放射線のあと: "Traces of a new radiation",
+      "1934年 霧箱の中に見えた": "1934: seen in the cloud chamber",
+    },
+    "joliotcurie-phosphorus": {
+      "アルミニウムが、放射線を出すリンに変わった":
+        "Aluminium turned into phosphorus that gives off radiation",
+      アルミニウム: "Aluminium",
+      放射線を出す: "Radioactive",
+      リン: "phosphorus",
+      はじめて人工的に作られた放射性元素:
+        "The first radioactive element created artificially",
+    },
+    "spemann-question": {
+      "1つの細胞が分裂して胚になる。体の部分の場所はどう決まる？":
+        "One cell divides to become an embryo. How is the place of each body part decided?",
+      "1つの細胞 → 分裂 → 胚": "One cell → division → embryo",
+      "脳や口や骨は、どこにできる？":
+        "Where will the brain, mouth and bones form?",
+    },
+    "spemann-tools": {
+      "細いガラス管や髪の毛の輪で、胚の部分を動かして調べた":
+        "He moved parts of embryos with fine glass tubes and loops of hair",
+      胚: "Embryo",
+      細いガラス管: "Fine glass tube",
+      髪の毛の輪: "Loop of hair",
+      "1920年ごろ 胚の部分を動かして調べた":
+        "Around 1920: moving parts of embryos",
+    },
+    "spemann-organizer": {
+      "まわりの細胞をまとめる場所「形成体」":
+        "The “organizer,” a region that directs the surrounding cells",
+      形成体: "Organizer",
+      "1924年 まわりをまとめる場所を発見":
+        "1924: the region that organises its surroundings found",
+    },
   };
