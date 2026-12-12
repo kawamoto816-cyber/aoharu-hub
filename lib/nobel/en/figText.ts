@@ -2741,4 +2741,64 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "いくつもの物質がはたらいて、発酵が進む":
         "Several substances work together to drive fermentation",
     },
+    "raman-scatter": {
+      "1つの色にしぼった光を物質に当てると、散らばった光の中に、ほんの少しだけ、ちがう色の光がまじっている、という図":
+        "When light of a single colour is shone on a substance, the scattered light contains a very small amount of light of a different colour",
+      水銀灯: "Mercury lamp",
+      "1つの色": "One colour",
+      物質: "Substance",
+      "同じ色（多い）": "Same colour (most)",
+      ちがう色: "Different colour",
+      "（ほんの少し）": "(very little)",
+      "散らばった光を分光器で調べた（1928年）":
+        "The scattered light was examined with a spectrograph (1928)",
+    },
+    "raman-lines": {
+      "分光器で見ると、もとの光の線の両がわに、同じ間かくで新しい線があらわれる、という図":
+        "Seen through a spectrograph, new lines appear at equal spacing on both sides of the line of the original light",
+      もとの光: "Original light",
+      新しい線: "New lines",
+      "間かくは物質ごとに決まっている → 分子を知る手がかり":
+        "The spacing is fixed for each substance → a clue to its molecules",
+    },
+    "raman-energy": {
+      "光と分子のあいだでエネルギーがやりとりされるので、出てくる光の色が少し変わる、という図":
+        "Energy is exchanged between the light and the molecule, so the colour of the outgoing light changes slightly",
+      入る光: "Incoming light",
+      ふるえる分子: "Vibrating molecule",
+      "出る光（色が少し変わる）": "Outgoing light (colour slightly changed)",
+      "光と分子のあいだで、エネルギーがやりとりされる":
+        "Energy is exchanged between the light and the molecule",
+    },
+    "landsteiner-clump": {
+      "ある人の血清に、別の人の赤血球をまぜると、かたまる組み合わせと、かたまらない組み合わせがある、という図":
+        "When one person’s serum is mixed with another person’s red blood cells, some combinations clump and some do not",
+      かたまらない: "No clumping",
+      "かたまる（凝集）": "Clumping (agglutination)",
+      "黄色：ある人の血清　赤：別の人の赤血球（1900年）":
+        "Yellow: one person’s serum. Red: another person’s red cells (1900)",
+    },
+    "landsteiner-groups": {
+      "赤血球の表面にある2種類の目じるしAとBの、あるなしで、血液はA型・B型・AB型・O型の4つに分かれる、という図":
+        "Depending on whether the two markers A and B are present on the surface of the red cells, blood falls into four groups: A, B, AB and O",
+      A型: "Group A",
+      B型: "Group B",
+      AB型: "Group AB",
+      O型: "Group O",
+      "Oは「AやBの目じるしがない」ことをあらわす":
+        "O means “neither the A nor the B marker”",
+    },
+    "landsteiner-timeline": {
+      血液型の発見の年表: "Timeline of the discovery of blood groups",
+      "1900年": "1900",
+      血液がかたまる組み合わせに気づく: "Notices combinations that clump",
+      "1901年": "1901",
+      血液を3つのグループに分ける: "Divides blood into three groups",
+      その翌年: "The next year",
+      "別の研究者がもう1つ（AB）を見つける": "Others find one more (AB)",
+      "1909年": "1909",
+      "A・B・AB・Oの4つの分け方": "Four groups: A, B, AB, O",
+      "1930年": "1930",
+      ノーベル賞: "Nobel Prize",
+    },
   };
