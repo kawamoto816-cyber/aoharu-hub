@@ -20,6 +20,19 @@ export const KANNONJI: KyotoSpot = {
     ["本尊", "十一面観音立像（国宝・木心乾漆造）"],
     ["場所", "京都府京田辺市普賢寺下大門13"],
   ],
+  image: {
+    src: "/media/kyoto/kannonji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "京田辺の観音寺（大御堂）。池のむこうに本堂が見える",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "NoharaR",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Kannnonnjioomidou.jpg",
+    },
+  },
   official: {
     label: "京都府「山城地域の国宝（大御堂観音寺）」",
     url: "https://www.pref.kyoto.jp/kyotoyamashiro/treasure_6.html",

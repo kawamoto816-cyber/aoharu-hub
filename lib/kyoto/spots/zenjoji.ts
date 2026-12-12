@@ -18,6 +18,19 @@ export const ZENJOJI: KyotoSpot = {
     ["本尊", "十一面観音立像（重要文化財）"],
     ["場所", "京都府綴喜郡宇治田原町禅定寺庄地100"],
   ],
+  image: {
+    src: "/media/kyoto/zenjoji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "宇治田原の禅定寺の門と、寺の名前をきざんだ石柱",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hunini",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Zenjyo-ji_Temple_in_Zenjyoji,_Ujitawara,_Kyoto_August_5,_2018_09.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「禅定寺 概要」",
     url: "https://www.mlit.go.jp/tagengo-db/H30-00799.html",

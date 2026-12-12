@@ -19,6 +19,19 @@ export const GANSENJI: KyotoSpot = {
     ["本尊", "阿弥陀如来坐像（重要文化財）"],
     ["場所", "京都府木津川市加茂町岩船上ノ門43"],
   ],
+  image: {
+    src: "/media/kyoto/gansenji.jpg",
+    width: 1280,
+    height: 851,
+    alt: "岩船寺の境内。池のむこうに本堂が見える",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source: "https://commons.wikimedia.org/wiki/File:Gansenji_Kizugawa_Kyoto_pref_Japan35n.jpg",
+    },
+  },
   official: {
     label: "木津川市「岩船寺」",
     url: "https://www.city.kizugawa.lg.jp/index.cfm/8,28742,36,421,html",

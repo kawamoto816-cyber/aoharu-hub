@@ -20,6 +20,19 @@ export const ICHIINONANANO: KyotoSpot = {
     ["石垣", "秀吉が大名たちに築かせた。家紋のある石が残る"],
     ["所在地", "京都府京都市上京区西町 入社横町277"],
   ],
+  image: {
+    src: "/media/kyoto/ichiinonanano.jpg",
+    width: 1280,
+    height: 961,
+    alt: "櫟谷七野神社の社殿と、「賀茂斎院跡」ときざまれた石碑",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Ichidani_nanano_Shichino_Kasuga_jinja_(Kamigyo_Kyoto)_Kamo-Shinosai-in_hdsr_S5_24.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「櫟谷七野神社」",
     url: "https://www.mlit.go.jp/tagengo-db/R2-01416.html",

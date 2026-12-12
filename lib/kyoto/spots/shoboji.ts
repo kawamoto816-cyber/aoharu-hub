@@ -20,6 +20,19 @@ export const SHOBOJI: KyotoSpot = {
     ["本尊", "阿弥陀如来坐像（鎌倉時代）"],
     ["場所", "京都府八幡市八幡清水井73"],
   ],
+  image: {
+    src: "/media/kyoto/shoboji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "八幡の正法寺の庭園と本堂",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "うぃき野郎",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Shoboji_Temple_of_Yawata_city.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「正法寺 正法寺の概要」",
     url: "https://www.mlit.go.jp/tagengo-db/R2-01498.html",

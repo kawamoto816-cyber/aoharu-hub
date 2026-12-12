@@ -20,6 +20,19 @@ export const TANGOKOKUBUNJI: KyotoSpot = {
     ["のこるもの", "礎石。屋根瓦2枚は京都府立丹後郷土資料館に展示"],
     ["場所", "京都府宮津市国分59"],
   ],
+  image: {
+    src: "/media/kyoto/tangokokubunji.jpg",
+    width: 1280,
+    height: 851,
+    alt: "丹後国分寺跡の全景。草地がひろがる",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Saigen Jiro",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Tango_Kokubunji-ato,_zenkei-1.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「丹後国分寺跡（国史跡）」",
     url: "https://www.mlit.go.jp/tagengo-db/R2-01550.html",

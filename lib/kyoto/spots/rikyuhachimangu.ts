@@ -20,6 +20,19 @@ export const RIKYUHACHIMANGU: KyotoSpot = {
     ["まつる神", "八幡神"],
     ["場所", "京都府乙訓郡大山崎町大山崎西谷21-1"],
   ],
+  image: {
+    src: "/media/kyoto/rikyuhachimangu.jpg",
+    width: 1280,
+    height: 840,
+    alt: "離宮八幡宮の拝殿",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Saigen Jiro",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Rikyu-hachimangu,_haiden.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「離宮八幡宮」",
     url: "https://www.mlit.go.jp/tagengo-db/R5-00180.html",

@@ -19,6 +19,19 @@ export const KAIJUSENJI: KyotoSpot = {
     ["本尊", "十一面観音菩薩立像（重要文化財）"],
     ["場所", "京都府木津川市加茂町例幣海住山20"],
   ],
+  image: {
+    src: "/media/kyoto/kaijusenji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "海住山寺の境内にある、岩をくりぬいた大きな石のおけ",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source: "https://commons.wikimedia.org/wiki/File:Kaijusenji10s2048.jpg",
+    },
+  },
   official: {
     label: "木津川市「海住山寺」",
     url: "https://www.city.kizugawa.lg.jp/index.cfm/8,28741,36,421,html",

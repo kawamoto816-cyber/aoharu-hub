@@ -23,6 +23,19 @@ export const KASAGIDERA: KyotoSpot = {
     ["本尊", "弥勒磨崖仏（高さ約16メートル）"],
     ["場所", "京都府相楽郡笠置町笠置笠置山29"],
   ],
+  image: {
+    src: "/media/kyoto/kasagidera.jpg",
+    width: 1280,
+    height: 960,
+    alt: "笠置寺の山門",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Wikiwikiyarou",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Sanmon_of_Kasagidera.JPG",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「笠置寺 概要」",
     url: "https://www.mlit.go.jp/tagengo-db/H30-00804.html",

@@ -19,6 +19,19 @@ export const JORURIJI: KyotoSpot = {
     ["国宝", "本堂、三重塔、九体阿弥陀如来坐像、四天王立像"],
     ["場所", "京都府木津川市加茂町西小札場40"],
   ],
+  image: {
+    src: "/media/kyoto/joruriji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "浄瑠璃寺の本坊",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Ujigis",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:%E6%B5%84%E7%91%A0%E7%92%83%E5%AF%BA.jpg",
+    },
+  },
   official: {
     label: "木津川市「浄瑠璃寺」",
     url: "https://www.city.kizugawa.lg.jp/index.cfm/8,28744,36,421,html",

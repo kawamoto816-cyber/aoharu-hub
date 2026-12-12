@@ -21,6 +21,19 @@ export const SENTOGOSHO: KyotoSpot = {
     ["見学", "一般参観ができる（観光庁の資料による）"],
     ["場所", "京都府京都市上京区（京都御苑）"],
   ],
+  image: {
+    src: "/media/kyoto/sentogosho.jpg",
+    width: 1280,
+    height: 1833,
+    alt: "仙洞御所の庭。丸い石をしきつめた岸辺と、おくに茶室の建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Daderot",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Sento_Imperial_Palace_-_Seika-tei_with_beach.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文（京都御所・仙洞御所など）",
     url: "https://www.mlit.go.jp/tagengo-db/H30-00844.html",

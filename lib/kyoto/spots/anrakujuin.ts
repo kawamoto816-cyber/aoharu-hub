@@ -21,6 +21,19 @@ export const ANRAKUJUIN: KyotoSpot = {
     ["本尊", "阿弥陀如来坐像（重要文化財）"],
     ["場所", "京都市伏見区竹田中内畑町"],
   ],
+  image: {
+    src: "/media/kyoto/anrakujuin.jpg",
+    width: 1280,
+    height: 853,
+    alt: "安楽寿院の境内。石だたみの道のおくにお堂が見える",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source: "https://commons.wikimedia.org/wiki/File:Anrakujuin01n3900.jpg",
+    },
+  },
   official: {
     label: "京都市「京都歴史散策マップ 鳥羽離宮跡」",
     url: "https://www.city.kyoto.lg.jp/bunshi/cmsfiles/contents/0000120/120267/14.pdf",

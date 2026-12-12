@@ -19,6 +19,19 @@ export const KANIMANJI: KyotoSpot = {
     ["本尊", "釈迦如来坐像（国宝・金銅）"],
     ["場所", "京都府木津川市山城町綺田浜36"],
   ],
+  image: {
+    src: "/media/kyoto/kanimanji.jpg",
+    width: 1280,
+    height: 853,
+    alt: "蟹満寺の入口。寺の名前をきざんだ石柱と参道",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "ignis",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Kanimanji_Kyoto_JPN_001.JPG",
+    },
+  },
   official: {
     label: "木津川市「蟹満寺」",
     url: "https://www.city.kizugawa.lg.jp/index.cfm/8,28749,36,421,html",

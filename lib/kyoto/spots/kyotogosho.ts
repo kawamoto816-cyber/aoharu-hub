@@ -21,6 +21,19 @@ export const KYOTOGOSHO: KyotoSpot = {
     ["見学", "一般参観ができる（観光庁の資料による）"],
     ["場所", "京都府京都市上京区（京都御苑）"],
   ],
+  image: {
+    src: "/media/kyoto/kyotogosho.jpg",
+    width: 1280,
+    height: 824,
+    alt: "京都御所の紫宸殿。白い砂の庭のおくに大きな屋根の建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Saigen Jiro",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Kyoto-gosho_Shishinden_zenkei-5.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文（京都御所・仙洞御所など）",
     url: "https://www.mlit.go.jp/tagengo-db/H30-00844.html",

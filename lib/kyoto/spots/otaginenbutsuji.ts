@@ -21,6 +21,19 @@ export const OTAGINENBUTSUJI: KyotoSpot = {
     ["本尊", "厄除千手観音"],
     ["場所", "京都府京都市右京区嵯峨鳥居本深谷町2-5"],
   ],
+  image: {
+    src: "/media/kyoto/otaginenbutsuji.jpg",
+    width: 1280,
+    height: 852,
+    alt: "愛宕念仏寺の本堂。まわりは紅葉",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source: "https://commons.wikimedia.org/wiki/File:Otagi_nenbutsuji09s3200.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「愛宕念仏寺」",
     url: "https://www.mlit.go.jp/tagengo-db/R2-01513.html",

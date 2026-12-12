@@ -18,6 +18,19 @@ export const SARUGATSUJI: KyotoSpot = {
     ["場所", "京都府京都市上京区 京都御苑の中（御所の北東の角）"],
     ["見どころ", "軒下の木の猿（金網の中）"],
   ],
+  image: {
+    src: "/media/kyoto/sarugatsuji.jpg",
+    width: 1280,
+    height: 851,
+    alt: "京都御所の猿ヶ辻。築地塀の角がへこんでいる",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Saigen Jiro",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Kyoto-gosho_Sarugatsuji.JPG",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「猿ヶ辻」",
     url: "https://www.mlit.go.jp/tagengo-db/H30-00821.html",

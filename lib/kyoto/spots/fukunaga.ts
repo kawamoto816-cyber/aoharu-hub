@@ -19,6 +19,19 @@ export const FUKUNAGA: KyotoSpot = {
     ["ここに移った時期", "16世紀のどこかと考えられている"],
     ["所在地", "京都府京都市上京区福長町"],
   ],
+  image: {
+    src: "/media/kyoto/fukunaga.jpg",
+    width: 1280,
+    height: 851,
+    alt: "福長神社の社殿。建物のあいだに立つ小さな社",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Saigen Jiro",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Fukunaga-jinja_(Kyoto)_shaden.JPG",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「福長神社」",
     url: "https://www.mlit.go.jp/tagengo-db/R2-01448.html",

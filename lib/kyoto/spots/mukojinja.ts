@@ -17,6 +17,19 @@ export const MUKOJINJA: KyotoSpot = {
     ["本殿", "1422年（応永29年）上棟。国の重要文化財"],
     ["場所", "京都府向日市向日町北山"],
   ],
+  image: {
+    src: "/media/kyoto/mukojinja.jpg",
+    width: 1280,
+    height: 848,
+    alt: "向日神社の境内。大きな木と社殿",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Nankou Oronain（Panoramio）",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:%E5%90%91%E6%97%A5%E7%A5%9E%E7%A4%BE_%E5%90%91%E6%97%A5%E5%B8%82%E5%90%91%E6%97%A5%E7%94%BA%E5%8C%97%E5%B1%B1_2013.12.23_-_panoramio.jpg",
+    },
+  },
   official: {
     label: "向日市「向日神社」",
     url: "https://www.city.muko.kyoto.jp/site/rekishi/1061.html",

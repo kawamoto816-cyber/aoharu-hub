@@ -20,6 +20,19 @@ export const AITSUCHIJINJA: KyotoSpot = {
     ["まつる神", "稲荷（商売と農業の神）"],
     ["場所", "京都府八幡市八幡平谷10"],
   ],
+  image: {
+    src: "/media/kyoto/aitsuchijinja.jpg",
+    width: 1280,
+    height: 960,
+    alt: "相槌神社。石の鳥居のおくに、朱色のさくと小さな社がある",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Bittercup",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:%E7%9B%B8%E6%A7%8C%E7%A5%9E%E7%A4%BE.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「相槌神社」",
     url: "https://www.mlit.go.jp/tagengo-db/R2-01511.html",

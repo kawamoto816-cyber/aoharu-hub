@@ -20,6 +20,19 @@ export const KAMIDAIGO: KyotoSpot = {
     ["文化財", "多くの建物が重要文化財や国宝"],
     ["所在地", "京都府京都市伏見区醍醐東大路町22（醍醐寺）"],
   ],
+  image: {
+    src: "/media/kyoto/kamidaigo.jpg",
+    width: 1280,
+    height: 853,
+    alt: "上醍醐の白山社。山の中の小さな社",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:060204_Kamidaigo_Daigo-ji_Kyoto_Japan03s3.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「上醍醐」",
     url: "https://www.mlit.go.jp/tagengo-db/R1-00322.html",

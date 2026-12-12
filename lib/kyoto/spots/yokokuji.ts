@@ -21,6 +21,19 @@ export const YOKOKUJI: KyotoSpot = {
     ["本尊", "十一面千手千眼観世音菩薩（秘仏）"],
     ["場所", "京都府長岡京市浄土谷堂ノ谷2"],
   ],
+  image: {
+    src: "/media/kyoto/yokokuji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "楊谷寺の全景。石段の上に山門と本堂が見える",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Taekotukide",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:%E6%A5%8A%E8%B0%B7%E5%AF%BA.JPG",
+    },
+  },
   official: {
     label: "楊谷寺（柳谷観音）公式サイト",
     url: "https://www.yanagidani.jp/",

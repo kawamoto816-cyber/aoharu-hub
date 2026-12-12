@@ -24,6 +24,19 @@ export const HOSHAKUJI: KyotoSpot = {
     ["本尊", "十一面観音立像（鎌倉時代・重要文化財）"],
     ["場所", "京都府乙訓郡大山崎町銭原1"],
   ],
+  image: {
+    src: "/media/kyoto/hoshakuji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "大山崎の宝積寺の本堂",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Ujigis",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:%E5%AE%9D%E7%A9%8D%E5%AF%BA12.jpg",
+    },
+  },
   official: {
     label: "京都府「宝積寺（宝寺）」",
     url: "https://www.pref.kyoto.jp/kyotoyamashirokanko/flower_takaradera.html",

@@ -21,6 +21,19 @@ export const SHOBOJIOHARANO: KyotoSpot = {
     ["本尊", "三面千手観音菩薩像（鎌倉時代のはじめ・重要文化財）"],
     ["場所", "京都府京都市西京区大原野南春日町1102"],
   ],
+  image: {
+    src: "/media/kyoto/shobojioharano.jpg",
+    width: 1280,
+    height: 853,
+    alt: "大原野の正法寺の本堂と庭",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "663highland",
+      license: "CC BY 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      source: "https://commons.wikimedia.org/wiki/File:Shoboji_Nishikyo-ku_Kyoto_Japan10n4380.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「正法寺」",
     url: "https://www.mlit.go.jp/tagengo-db/R5-00172.html",

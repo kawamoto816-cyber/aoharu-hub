@@ -18,6 +18,18 @@ export const UJIJINJA: KyotoSpot = {
     ["本殿", "鎌倉時代。重要文化財"],
     ["場所", "京都府宇治市宇治山田1"],
   ],
+  image: {
+    src: "/media/kyoto/ujijinja.jpg",
+    width: 1280,
+    height: 960,
+    alt: "宇治神社の本殿",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Saigen Jiro",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:%E5%AE%87%E6%B2%BB%E7%A5%9E%E7%A4%BE_%E6%9C%AC%E6%AE%BF.jpg",
+    },
+  },
   official: {
     label: "宇治市「奈良時代以前 宇治らしさを紐解く」",
     url: "https://www.city.uji.kyoto.jp/murasakisp/history/period1.html",

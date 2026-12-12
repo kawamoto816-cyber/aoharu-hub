@@ -20,6 +20,19 @@ export const HIKOJINJA: KyotoSpot = {
     ["まつる神", "饒速日命（中央）"],
     ["場所", "京都府八幡市八幡土井44"],
   ],
+  image: {
+    src: "/media/kyoto/hikojinja.jpg",
+    width: 1280,
+    height: 960,
+    alt: "飛行神社。白い柱がならぶ拝殿",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Brakeet",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Hiko-Jinja_Honden_01.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「飛行神社 飛行神社の概要」",
     url: "https://www.mlit.go.jp/tagengo-db/R2-01507.html",

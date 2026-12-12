@@ -24,6 +24,19 @@ export const WAKIDENOMIYA: KyotoSpot = {
     ["文化財", "涌出宮の宮座行事（国の重要無形民俗文化財）"],
     ["場所", "京都府木津川市山城町平尾里屋敷54"],
   ],
+  image: {
+    src: "/media/kyoto/wakidenomiya.jpg",
+    width: 1280,
+    height: 960,
+    alt: "涌出宮（和伎座天乃夫岐売神社）の拝殿",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Sashimiteishoku",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Wakidenomiya,_Kizugawa,_Kyoto_202603.jpg",
+    },
+  },
   official: {
     label: "木津川市「Wakidenomiya Shrine（涌出宮）」",
     url: "https://www.city.kizugawa.lg.jp/index.cfm/12,32277,103,457,html",

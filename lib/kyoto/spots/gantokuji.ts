@@ -23,6 +23,19 @@ export const GANTOKUJI: KyotoSpot = {
     ["本尊", "如意輪観世音菩薩（国宝）"],
     ["場所", "京都市西京区大原野南春日町1223-2"],
   ],
+  image: {
+    src: "/media/kyoto/gantokuji.jpg",
+    width: 1280,
+    height: 960,
+    alt: "願徳寺の山門。おくに山が見える",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "運動会プロテインパワー",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Gantoku-ji,_Gate.jpg",
+    },
+  },
   official: {
     label: "京都観光Navi 駒札「宝菩提院 願徳寺」",
     url: "https://ja.kyoto.travel/tourism/single02.php?category_id=9&tourism_id=2154",

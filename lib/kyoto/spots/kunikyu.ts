@@ -19,6 +19,19 @@ export const KUNIKYU: KyotoSpot = {
     ["その後", "744年、のこった建物は山城国分寺に"],
     ["場所", "京都府木津川市加茂町例幣中切29"],
   ],
+  image: {
+    src: "/media/kyoto/kunikyu.jpg",
+    width: 1280,
+    height: 834,
+    alt: "恭仁宮跡の大極殿のあと（山城国分寺跡）に立つ石碑",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Saigen Jiro",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Kunikyo-ato,_Daigokuden-1.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「恭仁宮跡（山城国分寺跡）概要」",
     url: "https://www.mlit.go.jp/tagengo-db/H30-00801.html",

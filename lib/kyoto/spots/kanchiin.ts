@@ -21,6 +21,19 @@ export const KANCHIIN: KyotoSpot = {
     ["国宝", "客殿（きゃくでん）"],
     ["所在地", "京都府京都市南区九条町1（東寺）"],
   ],
+  image: {
+    src: "/media/kyoto/kanchiin.jpg",
+    width: 1280,
+    height: 890,
+    alt: "東寺の観智院の入口の庭。松と石だたみ",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Daderot",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Entry_yard_-_Kanchi-in_-_Toji_-_Kyoto,_Japan_-_DSC07101.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「観智院」",
     url: "https://www.mlit.go.jp/tagengo-db/R1-00309.html",

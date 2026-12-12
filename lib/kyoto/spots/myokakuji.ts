@@ -20,6 +20,19 @@ export const MYOKAKUJI: KyotoSpot = {
     ["表の入口の門", "聚楽第がこわされたときに移された大きな門"],
     ["所在地", "京都府京都市上京区上御霊前通小川東入下清蔵口町135"],
   ],
+  image: {
+    src: "/media/kyoto/myokakuji.jpg",
+    width: 1280,
+    height: 961,
+    alt: "妙覚寺のお堂の正面",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Hyppolyte de Saint-Rambert",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Myokaku-ji_(Kamigyo_Kyoto)_hdsr_S5_12.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「妙覚寺」",
     url: "https://www.mlit.go.jp/tagengo-db/R2-01443.html",

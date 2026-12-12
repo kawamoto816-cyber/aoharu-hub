@@ -20,6 +20,19 @@ export const DEMIZUNOOGAWA: KyotoSpot = {
     ["水のもと", "御溝水。井戸の地下水をろ過して、くり返し使う"],
     ["場所", "京都府京都市上京区 京都御苑の中"],
   ],
+  image: {
+    src: "/media/kyoto/demizunoogawa.jpg",
+    width: 1280,
+    height: 853,
+    alt: "京都御苑の出水の小川。石をならべた浅い流れ",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Yasushi IS",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:KyotoGyoenDemizunoOgawa.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「出水の小川」",
     url: "https://www.mlit.go.jp/tagengo-db/H30-00814.html",

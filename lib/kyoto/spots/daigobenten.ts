@@ -19,6 +19,19 @@ export const DAIGOBENTEN: KyotoSpot = {
     ["見どころ", "池のコイ、秋のカエデとイチョウ"],
     ["所在地", "京都府京都市伏見区醍醐東大路町22（醍醐寺）"],
   ],
+  image: {
+    src: "/media/kyoto/daigobenten.jpg",
+    width: 1280,
+    height: 960,
+    alt: "醍醐寺の弁天堂。池のほとりに朱色のお堂と橋がある",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "Motokoka",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Bentendo_Hall,_Daigo-ji.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「弁天堂」",
     url: "https://www.mlit.go.jp/tagengo-db/R1-00329.html",

@@ -21,6 +21,19 @@ export const SHORYUJIJO: KyotoSpot = {
     ["公園になった年", "1992年"],
     ["場所", "京都府長岡京市勝竜寺13-1"],
   ],
+  image: {
+    src: "/media/kyoto/shoryujijo.jpg",
+    width: 1280,
+    height: 853,
+    alt: "勝竜寺城公園。堀と石垣、やぐらの形の建物",
+    credit: {
+      via: "Wikimedia Commons",
+      author: "さかおり",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Shoryuji_Castle_Dec.2018.jpg",
+    },
+  },
   official: {
     label: "観光庁 多言語解説文「勝竜寺城公園」",
     url: "https://www.mlit.go.jp/tagengo-db/R5-00192.html",
