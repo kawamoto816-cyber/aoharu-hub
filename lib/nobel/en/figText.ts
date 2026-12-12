@@ -3463,4 +3463,44 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       原子: "Atom",
       放射性同位体が数百種類: "Hundreds of radioactive isotopes",
     },
+    "butenandt-question": {
+      "ホルモンは、体の中で信号を伝える物質":
+        "Hormones are substances that carry signals in the body",
+      器官: "Organ",
+      細胞: "Cell",
+      "ホルモン（信号）": "Hormone (signal)",
+      "どんな物質？": "What substance?",
+    },
+    "butenandt-crystal": {
+      ホルモンを純粋な結晶としてとり出す: "Isolating hormones as pure crystals",
+      "エストロン（1929年）": "Oestrone (1929)",
+      "アンドロステロン（1931年）": "Androsterone (1931)",
+    },
+    "butenandt-hormones": {
+      アンドロステロンからテストステロンを作る:
+        "Making testosterone from androsterone",
+      アンドロステロン: "Androsterone",
+      テストステロン: "Testosterone",
+      "1939年、ルジチカも別に同じことをなしとげた":
+        "In 1939 Ruzicka independently achieved the same",
+    },
+    "ruzicka-question": {
+      "ゴム、テレビン油、コレステロール。テルペンのなかまは何でできている？":
+        "Rubber, turpentine, cholesterol: what is the terpene family built from?",
+      ゴム: "Rubber",
+      テレビン油: "Turpentine",
+      コレステロール: "Cholesterol",
+      "どんな部品でできている？": "What units are they built from?",
+    },
+    "ruzicka-isoprene": {
+      "同じ部品「イソプレン」がつながってできている":
+        "They are built from the same unit, “isoprene,” joined together",
+      "部品「イソプレン」がつながる": "“Isoprene” units join together",
+    },
+    "ruzicka-ring": {
+      "炭素が9個から30個以上つながった大きな環":
+        "Large rings of nine to more than thirty carbon atoms",
+      炭素9個の環: "Ring of 9 carbons",
+      "30個以上の大きな環も": "Rings of more than 30 too",
+    },
   };
