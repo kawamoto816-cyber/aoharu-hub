@@ -116,6 +116,8 @@ import { VIGNEAUD_EN } from "./vigneaud";
 import { COURNAND_EN } from "./cournand";
 import { HINSHELWOOD_EN } from "./hinshelwood";
 import { SHOCKLEY_EN } from "./shockley";
+import { BOVET_EN } from "./bovet";
+import { TODD_EN } from "./todd";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -309,6 +311,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   cournand: COURNAND_EN,
   hinshelwood: HINSHELWOOD_EN,
   shockley: SHOCKLEY_EN,
+  bovet: BOVET_EN,
+  todd: TODD_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

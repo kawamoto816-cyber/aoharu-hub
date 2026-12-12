@@ -4482,4 +4482,47 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       トランジスタ: "Transistor",
       "1947年・半導体の増幅器": "1947: semiconductor amplifier",
     },
+    "bovet-question": {
+      "ヒスタミンが受け手にとりつくと、アレルギーの反応が起こる":
+        "When histamine attaches to its receptor, an allergic reaction occurs",
+      ヒスタミン: "Histamine",
+      "とりつくと、アレルギーの反応": "Attaches → allergic reaction",
+    },
+    "bovet-block": {
+      "抗ヒスタミン薬が受け手をふさぎ、ヒスタミンがとりつけない":
+        "The antihistamine blocks the receptor so histamine cannot attach",
+      抗ヒスタミン薬がふさぐ: "Blocked by the antihistamine",
+      "1937年・はじめての抗ヒスタミン薬": "1937: the first antihistamine",
+    },
+    "bovet-more": {
+      "ほかにも、信号を伝える物質のはたらきをふさぐ物質をつくった":
+        "He also made other substances that block signal substances",
+      いろいろな信号の物質をふさぐ: "Blocking various signal substances",
+    },
+    "todd-question": {
+      "ヌクレオチドは、リン酸・糖・塩基からできている":
+        "A nucleotide is made of phosphate, sugar and base",
+      リン酸: "Phosphate",
+      糖: "Sugar",
+      塩基: "Base",
+      "DNA・RNA の部品（ヌクレオチド）":
+        "Building block of DNA and RNA (nucleotide)",
+    },
+    "todd-split": {
+      "化学の方法で、ヌクレオチドをばらばらに分けて調べる":
+        "Breaking nucleotides apart by chemical methods to examine them",
+      リン酸: "Phosphate",
+      糖: "Sugar",
+      塩基: "Base",
+      "化学の方法で分ける（1940年ごろから）":
+        "Separated by chemical methods (from about 1940)",
+    },
+    "todd-compare": {
+      "分けた部分を、組み立て方がわかっている物質とくらべる":
+        "Comparing the separated parts with substances of known construction",
+      分けた部分: "Separated part",
+      つくり方がわかって: "Substance of known",
+      いる物質: "construction",
+      "くらべて、つくりを明らかにする": "Compare to work out the structure",
+    },
   };
