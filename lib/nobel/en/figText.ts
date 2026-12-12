@@ -4164,4 +4164,26 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "17D（もっと弱い）": "17D (still weaker)",
       "1937年、人のワクチンへ": "1937: a vaccine for people",
     },
+    "bloch-question": {
+      "原子核は小さな磁石。磁場の中で向きがそろう":
+        "A nucleus is a tiny magnet; in a magnetic field it lines up",
+      磁場の中: "In a magnetic field",
+      小さな磁石の向きがそろう: "The tiny magnets line up",
+    },
+    "bloch-radio": {
+      "電波で向きを変え、もどるときに出る電波をとらえる":
+        "Radio waves change the orientation; the waves emitted on return are picked up",
+      電波をあてる: "Apply radio waves",
+      もどるとき電波が出る: "Radio waves emitted on return",
+      元素ごとに決まった周波数: "A frequency fixed for each element",
+    },
+    "bloch-measure": {
+      "固体・液体・気体の中の原子核を調べられる":
+        "Nuclei in solids, liquids and gases can be examined",
+      固体: "Solid",
+      液体: "Liquid",
+      気体: "Gas",
+      "1946年、原子核の磁気を正確に測る方法":
+        "1946: a precise method for measuring nuclear magnetism",
+    },
   };
