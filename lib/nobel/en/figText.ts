@@ -3378,4 +3378,49 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "構造がわかり、人の手で作る道が開けた":
         "With the structures known, the way to artificial production opened",
     },
+    "szentgyorgyi-question": {
+      "体の中で食べ物を少しずつ「燃やして」エネルギーをとり出す":
+        "In the body, food is “burned” little by little to extract energy",
+      食べ物: "Food",
+      エネルギー: "Energy",
+      "少しずつ酸化する。そのしくみは？":
+        "Oxidised little by little. How does it work?",
+    },
+    "szentgyorgyi-catalyst": {
+      "自分は変わらずに反応を助ける「触媒」":
+        "A “catalyst” helps a reaction without being changed itself",
+      触媒: "Catalyst",
+      "反応の順番を助ける（フマル酸など）":
+        "Helps the sequence of reactions (fumaric acid etc.)",
+    },
+    "szentgyorgyi-paprika": {
+      "ビタミンCをとり出し、パプリカに多いことを見つけた":
+        "He isolated vitamin C and found that paprika is rich in it",
+      パプリカ: "Paprika",
+      ビタミンC: "Vitamin C",
+      "（アスコルビン酸）": "(ascorbic acid)",
+      壊血病をふせぐ: "Prevents scurvy",
+    },
+    "heymans-question": {
+      "呼吸中枢は、体の状態をどうやって知る？":
+        "How does the respiratory centre know the state of the body?",
+      延髄の: "Respiratory centre",
+      呼吸中枢: "in the medulla",
+      呼吸の筋肉: "Breathing muscles",
+      "体の状態をどう知る？": "How does it know the body’s state?",
+    },
+    "heymans-sensor": {
+      "首の頸動脈洞と、心臓の近くの大動脈に注目":
+        "Attention to the carotid sinus in the neck and the aorta near the heart",
+      頸動脈洞のあたり: "Region of the carotid sinus",
+      大動脈のあたり: "Region of the aorta",
+    },
+    "heymans-reflex": {
+      "化学受容器が血液の成分をはかり、呼吸中枢へ知らせる":
+        "Chemoreceptors measure the composition of the blood and inform the respiratory centre",
+      化学受容器: "Chemoreceptor",
+      呼吸中枢: "Respiratory centre",
+      呼吸: "Breathing",
+      血液の成分をはかる: "Measures the composition of the blood",
+    },
   };
