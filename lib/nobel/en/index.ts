@@ -144,6 +144,8 @@ import { ZIEGLER_EN } from "./ziegler";
 import { BASOV_EN } from "./basov";
 import { DHODGKIN_EN } from "./dhodgkin";
 import { KBLOCH_EN } from "./kbloch";
+import { LYNEN_EN } from "./lynen";
+import { PROKHOROV_EN } from "./prokhorov";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -365,6 +367,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   basov: BASOV_EN,
   dhodgkin: DHODGKIN_EN,
   kbloch: KBLOCH_EN,
+  lynen: LYNEN_EN,
+  prokhorov: PROKHOROV_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

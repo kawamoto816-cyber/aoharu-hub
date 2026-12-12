@@ -5022,4 +5022,17 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       酢酸: "Acetic acid",
       たくさんの段階の反応: "Many reaction steps",
     },
+    "prokhorov-ruby": {
+      "ルビーの性質を調べ、レーザーの材料にすることを考えた":
+        "He studied the properties of ruby and proposed it as a laser material",
+      ルビー: "Ruby",
+      "レーザーの材料に（1957年）": "As a laser material (1957)",
+    },
+    "prokhorov-cavity": {
+      "1958年に考えた、開いた形の空洞": "The open resonator devised in 1958",
+      "まわりが閉じていない「開いた形の空洞」":
+        "An “open resonator,” not closed in at the sides",
+      "遠赤外線のレーザーのために（1958年）":
+        "For lasers in the far infrared (1958)",
+    },
   };
