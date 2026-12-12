@@ -2244,4 +2244,62 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
         "Weights fall almost exactly on whole-number marks",
       "（図はイメージ）": "(Illustration)",
     },
+    "bohr-collapse": {
+      "それまでの理論では、原子核のまわりを回る電子は光を出しながらエネルギーを失い、うずをまいて原子核に落ちてしまうはずだった、という図":
+        "In the earlier theory, an electron orbiting the nucleus should give off light, lose energy and spiral into the nucleus",
+      うずをまいて落ちるはず: "Should spiral in",
+      それまでの理論だと: "In the earlier theory",
+      "・原子はつぶれてしまう": "・Atoms would collapse",
+      "・光はなめらかな色の帯になる": "・Light would be a smooth band",
+      じっさいは: "In reality",
+      "・原子はつぶれない": "・Atoms do not collapse",
+      "・光は決まった色の線だけ": "・Only lines of fixed colours",
+    },
+    "bohr-orbits": {
+      "電子は決まった軌道だけを回る。外がわの軌道から内がわの軌道へとびうつるとき、差のエネルギーが光として出る、という図":
+        "Electrons move only in fixed orbits. When one jumps from an outer orbit to an inner one, the energy difference leaves as light",
+      光が出る: "Light is given off",
+      光のエネルギー: "Energy of the light",
+      "＝2つの軌道の": "= difference in energy",
+      エネルギーの差: "of the two orbits",
+      "ゆるされた軌道は、とびとび": "Allowed orbits are separate",
+    },
+    "bohr-lines": {
+      "水素の出す光は、赤、青緑、青、紫の決まった色の線になる。ボーアの考えで計算すると、この線の位置が説明できた、という図":
+        "The light from hydrogen forms lines of fixed colours: red, blue-green, blue and violet. Bohr’s idea explained where the lines fall",
+      "水素が出す光（目に見える線。位置はイメージ）":
+        "Light from hydrogen (visible lines; positions illustrative)",
+      赤: "Red",
+      青緑: "Blue-green",
+      青: "Blue",
+      紫: "Violet",
+      "軌道のとびうつりで、線の色が計算どおりに出る":
+        "Jumps between orbits give the line colours as calculated",
+      "計算した定数と、実験の値とのちがいは1%":
+        "Calculated constant and measured value differ by 1%",
+    },
+    "hill-question": {
+      "それまでの考え：筋肉の動きと化学反応は同時に起こる":
+        "The earlier view: muscle movement and chemical reactions happen at the same time",
+      動き: "Movement",
+      化学反応: "Chemical reactions",
+      "同時にならんで起こる？": "Side by side at the same time?",
+    },
+    "hill-heat": {
+      "筋肉が動くときの、とてもわずかな熱（約0.003℃）をはかった":
+        "He measured the very small heat (about 0.003°C) given off when a muscle works",
+      カエルの筋肉: "Frog muscle",
+      "約0.003℃": "About 0.003°C",
+      "100分の数秒で": "In hundredths of a second",
+      ほんのわずかな熱の変化: "A very small change in heat",
+    },
+    "hill-phases": {
+      "筋肉の化学反応は、はたらく段階と回復する段階にわかれる":
+        "The chemical reactions of muscle divide into a working phase and a recovery phase",
+      "時間 →": "Time →",
+      はたらく段階: "Working phase",
+      酸素はいらない: "No oxygen needed",
+      回復する段階: "Recovery phase",
+      酸素が必要: "Oxygen needed",
+    },
   };
