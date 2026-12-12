@@ -3945,4 +3945,44 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       前葉のホルモン: "Anterior lobe hormone",
       つりあいで糖を調節: "The balance regulates sugar",
     },
+    "blackett-question": {
+      宇宙線はいつ霧箱を通るかわからない:
+        "Nobody knows when a cosmic ray will pass through the cloud chamber",
+      霧箱: "Cloud chamber",
+      宇宙線: "Cosmic ray",
+      "いつ？": "When?",
+    },
+    "blackett-counter": {
+      "2本の計数管が同時に反応したときだけ写真をとる":
+        "A photograph is taken only when two counters respond at the same time",
+      計数管: "Counter",
+      霧箱: "Cloud chamber",
+      "パシャ！": "Click!",
+    },
+    "blackett-pair": {
+      光から電子と陽電子のペアが生まれる:
+        "A pair of an electron and a positron is born from light",
+      "ガンマ線（光）": "Gamma ray (light)",
+      "陽電子（＋）": "Positron (+)",
+      "電子（−）": "Electron (−)",
+    },
+    "tiselius-question": {
+      "電気をかけると、電気をおびた粒が動きだす":
+        "When electricity is applied, charged particles begin to move",
+      "分けられる？": "Can they be separated?",
+    },
+    "tiselius-move": {
+      "電気の強さによって、動く速さがちがう":
+        "The speed of movement differs with the strength of the charge",
+      速い: "Fast",
+      おそい: "Slow",
+      "電気泳動（1930年代）": "Electrophoresis (1930s)",
+    },
+    "tiselius-serum": {
+      "血清のタンパク質は、いくつもの種類に分かれた":
+        "The proteins of serum separated into several kinds",
+      血清のタンパク質はいくつもの種類: "Serum proteins are of several kinds",
+      "（色の帯は種類のちがいの目安）":
+        "(Coloured bands are a guide to the different kinds)",
+    },
   };
