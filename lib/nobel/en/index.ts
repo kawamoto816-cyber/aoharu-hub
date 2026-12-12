@@ -132,6 +132,8 @@ import { CALVIN_EN } from "./calvin";
 import { HOFSTADTER_EN } from "./hofstadter";
 import { MOSSBAUER_EN } from "./mossbauer";
 import { DNA_EN } from "./dna";
+import { KENDREW_EN } from "./kendrew";
+import { LANDAU_EN } from "./landau";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -341,6 +343,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   hofstadter: HOFSTADTER_EN,
   mossbauer: MOSSBAUER_EN,
   dna: DNA_EN,
+  kendrew: KENDREW_EN,
+  landau: LANDAU_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

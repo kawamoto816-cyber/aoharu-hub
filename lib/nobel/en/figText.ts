@@ -4806,4 +4806,50 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "相手が決まっているから、同じものが2つできる":
         "Because the partners are fixed, two identical copies result",
     },
+    "kendrew-question": {
+      "筋肉の細胞で酸素をたくわえるタンパク質、ミオグロビン":
+        "Myoglobin, the protein that stores oxygen in muscle cells",
+      筋肉の細胞: "Muscle cell",
+      ミオグロビン: "Myoglobin",
+      酸素をたくわえる: "Stores oxygen",
+      "原子はどうならんでいる？": "How are the atoms arranged?",
+    },
+    "kendrew-steps": {
+      "1957年に立体の模型、1960年にほぼ全体の構造":
+        "1957: a three-dimensional model; 1960: almost the whole structure",
+      "1957年": "1957",
+      立体の模型: "3-D model",
+      "1960年": "1960",
+      ほぼ全体の構造: "Almost the whole structure",
+    },
+    "kendrew-first": {
+      "タンパク質の原子のならびを、はじめて明らかにした":
+        "The arrangement of atoms in a protein worked out for the first time",
+      "タンパク質の原子のならびが、はじめてわかった":
+        "The atomic arrangement of a protein known for the first time",
+    },
+    "landau-cold": {
+      "とても冷やすと、ヘリウムはまさつなく流れる「超流動」になる":
+        "Cooled very far, helium becomes “superfluid” and flows without friction",
+      絶対零度の少し上: "Just above absolute zero",
+      "まさつなく流れる（超流動）": "Flows without friction (superfluid)",
+    },
+    "landau-quasi": {
+      "音の振動やうずを「準粒子」として考える":
+        "Thinking of sound vibrations and vortices as “quasiparticles”",
+      音の振動: "Sound vibration",
+      うず: "Vortex",
+      "どちらも「準粒子」と考える": "Both treated as “quasiparticles”",
+    },
+    "landau-liquids": {
+      "2種類の量子液体の理論をつくった":
+        "He developed theories of two kinds of quantum liquid",
+      ボース型: "Bose-type",
+      の量子液体: "quantum liquid",
+      ヘリウム4: "Helium-4",
+      "1941〜1947年": "1941–1947",
+      フェルミ型: "Fermi-type",
+      ヘリウム3: "Helium-3",
+      "1956〜1958年": "1956–1958",
+    },
   };
