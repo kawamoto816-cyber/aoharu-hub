@@ -5200,4 +5200,36 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "分子の中の電子の動きを表す「分子軌道」":
         "“Molecular orbitals” describing electron motion in the molecule",
     },
+    "rous-virus": {
+      "しゅようの細胞の中に、がんをうつすウイルスがあると考えた":
+        "He concluded that tumour cells contain a virus that transmits cancer",
+      しゅようの細胞: "Tumour cell",
+      中にウイルス: "Virus inside",
+      "（1910年）": "(1910)",
+    },
+    "rous-gene": {
+      "ウイルスが細胞の遺伝子にはたらきかけるとわかり、発見がふたたび注目された":
+        "When viruses were found to act on cell genes, the discovery drew attention again",
+      細胞の遺伝子: "Cell genes",
+      ふたたび注目: "Renewed attention",
+    },
+    "bethe-fusion": {
+      "軽い原子核どうしがくっつく核融合でも、エネルギーが出る":
+        "Energy is also released in fusion, when light nuclei join",
+      エネルギー: "Energy",
+      軽い原子核: "Light nuclei",
+    },
+    "bethe-star": {
+      "星がかがやく大きなエネルギーは、どこから来るのか":
+        "Where does the enormous energy of shining stars come from?",
+      中で核融合: "Fusion inside",
+    },
+    "bethe-cycle": {
+      "明るい星では炭素・窒素サイクル、太陽ではおもに陽子・陽子反応":
+        "Bright stars: carbon–nitrogen cycle; the Sun: mainly the proton–proton reaction",
+      明るい星: "Bright star",
+      "炭素・窒素サイクル": "Carbon–nitrogen cycle",
+      太陽: "The Sun",
+      "陽子・陽子反応": "Proton–proton reaction",
+    },
   };

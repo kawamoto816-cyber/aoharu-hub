@@ -156,6 +156,8 @@ import { WOODWARD_EN } from "./woodward";
 import { HUGGINS_EN } from "./huggins";
 import { KASTLER_EN } from "./kastler";
 import { MULLIKEN_EN } from "./mulliken";
+import { ROUS_EN } from "./rous";
+import { BETHE_EN } from "./bethe";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -389,6 +391,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   huggins: HUGGINS_EN,
   kastler: KASTLER_EN,
   mulliken: MULLIKEN_EN,
+  rous: ROUS_EN,
+  bethe: BETHE_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
