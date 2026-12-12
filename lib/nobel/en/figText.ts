@@ -2688,4 +2688,57 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1897年、米の外がわに病気をふせぐ物質があると考えた":
         "In 1897 he concluded that the outer part of rice holds a protective substance",
     },
+    "hopkins-question": {
+      "炭水化物・たんぱく質・脂肪だけで、体はそだつのか":
+        "Does the body grow on carbohydrates, proteins and fats alone?",
+      炭水化物: "Carbohydrates",
+      たんぱく質: "Proteins",
+      脂肪: "Fats",
+      "ほかにも必要な物質があるのでは？":
+        "Are other substances needed too?",
+    },
+    "hopkins-rats": {
+      "純粋な栄養素だけをあたえた若いネズミは、そだたなくなった":
+        "Young rats fed on pure nutrients only stopped growing",
+      純粋な栄養素だけ: "Pure nutrients only",
+      若いネズミ: "Young rat",
+      成長が止まる: "Growth stops",
+    },
+    "hopkins-milk": {
+      "少しの牛乳をくわえると、また成長した":
+        "When a little milk was added, they grew again",
+      純粋な栄養素: "Pure nutrients",
+      "＋ 少しの牛乳": "+ a little milk",
+      若いネズミ: "Young rat",
+      また成長する: "Grows again",
+      "少しで足りる、ふしぎな物質 ＝ ビタミン":
+        "Mysterious substances, enough in tiny amounts = vitamins",
+    },
+    "harden-question": {
+      "酵母は、どうやって砂糖をアルコールにかえるのか":
+        "How does yeast turn sugar into alcohol?",
+      砂糖: "Sugar",
+      酵母: "Yeast",
+      アルコール: "Alcohol",
+      "パンやビール、ワインのもとになるしくみ":
+        "The process behind bread, beer and wine",
+    },
+    "harden-filter": {
+      "酵母のしぼり汁をこすと、2つの物質に分かれた":
+        "Filtering yeast juice separated it into two substances",
+      酵母のしぼり汁: "Yeast juice",
+      こまかいフィルター: "Fine filter",
+      本当の酵素: "Enzyme proper",
+      補酵素: "Coenzyme",
+      どちらも発酵に欠かせない: "Both are essential for fermentation",
+    },
+    "harden-phosphate": {
+      "発酵には、リン酸も大切なはたらきをしていた":
+        "Phosphate also plays an important part in fermentation",
+      酵素: "Enzyme",
+      補酵素: "Coenzyme",
+      リン酸: "Phosphate",
+      "いくつもの物質がはたらいて、発酵が進む":
+        "Several substances work together to drive fermentation",
+    },
   };
