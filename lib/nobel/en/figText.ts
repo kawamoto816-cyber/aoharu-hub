@@ -2302,4 +2302,53 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       回復する段階: "Recovery phase",
       酸素が必要: "Oxygen needed",
     },
+    "meyerhof-question": {
+      "筋肉が動くとき、糖・乳酸・酸素はどうかかわるのか":
+        "How are sugar, lactic acid and oxygen involved when a muscle moves?",
+      筋肉: "Muscle",
+      糖: "Sugar",
+      乳酸: "Lactic acid",
+      酸素: "Oxygen",
+    },
+    "meyerhof-measure": {
+      "カエルの筋肉で、出る熱とつかわれる酸素の量をはかった":
+        "In frog muscle he measured the heat given off and the oxygen used",
+      カエルの筋肉: "Frog muscle",
+      出る熱: "Heat given off",
+      つかわれる酸素の量: "Oxygen used",
+    },
+    "meyerhof-cycle": {
+      "はたらくと糖から乳酸ができ、回復するときに一部が燃やされ、残りは糖にもどる":
+        "Working turns sugar into lactic acid; in recovery part is burned and the rest turns back into sugar",
+      糖: "Sugar",
+      乳酸: "Lactic acid",
+      はたらく: "Working",
+      "回復（酸素をつかう）": "Recovery (uses oxygen)",
+      "乳酸の一部は燃やされ、残りは糖にもどる":
+        "Part of the lactic acid is burned; the rest returns to sugar",
+    },
+    "siegbahn-question": {
+      "元素ごとの特性X線の波長は、正確にはどれくらいか":
+        "Exactly how long are the wavelengths of each element’s characteristic X-rays?",
+      元素: "Element",
+      特性X線: "Characteristic X-rays",
+      波長は: "Wavelength",
+    },
+    "siegbahn-spectrograph": {
+      "分光器でX線を分け、角度をとても細かく読みとる":
+        "A spectrograph separates the X-rays, and the angles are read very finely",
+      X線: "X-rays",
+      結晶: "Crystal",
+      角度を細かく読む: "Read the angle finely",
+    },
+    "siegbahn-levels": {
+      "原子の中の電子のエネルギーのようすがわかった":
+        "The energies of the electrons in the atom became known",
+      高い: "High",
+      低い: "Low",
+      "電子のエネルギーの段（図はイメージ）":
+        "Energy levels of electrons (illustration)",
+      新しい系列を: "Many new series",
+      たくさん発見: "were found",
+    },
   };
