@@ -3578,4 +3578,44 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       ビタミンKが足りない: "Too little vitamin K",
       "ビタミンKがある（固まる）": "With vitamin K (clots)",
     },
+    "doisy-question": {
+      "ビタミンKは、どんな化学物質？": "What chemical substance is vitamin K?",
+      ビタミンK: "Vitamin K",
+      "どんな形？": "What structure?",
+    },
+    "doisy-k1k2": {
+      "アルファルファのK1と、魚粉のK2":
+        "K1 from alfalfa and K2 from fish meal",
+      アルファルファから: "From alfalfa",
+      魚粉から: "From fish meal",
+      "同じようにはたらくが、構造が少しちがう":
+        "They act alike but differ slightly in structure",
+    },
+    "doisy-synthesis": {
+      "構造がわかり、人の手で作れるように":
+        "With the structure known, it could be made artificially",
+      純粋にとり出して: "Isolate it pure and",
+      構造を決める: "determine the structure",
+      人の手で: "It can be made",
+      作れるように: "artificially",
+    },
+    "erlanger-question": {
+      "神経は細い線維のたば。1本1本は同じ？":
+        "A nerve is a bundle of fine fibres. Is every fibre the same?",
+      "神経の線維のたば（断面）": "Bundle of nerve fibres (cross-section)",
+      "みな同じ？": "All the same?",
+    },
+    "erlanger-scope": {
+      オシログラフで神経の電気の信号を見る:
+        "Viewing the electrical signals of a nerve with an oscillograph",
+      オシログラフの画面: "Oscillograph screen",
+      神経: "Nerve",
+    },
+    "erlanger-speed": {
+      太い線維ほど信号を速く伝える: "Thicker fibres carry signals faster",
+      速い: "Fast",
+      おそい: "Slow",
+      太い線維: "Thick fibre",
+      細い線維: "Thin fibre",
+    },
   };

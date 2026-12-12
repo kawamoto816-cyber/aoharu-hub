@@ -70,6 +70,8 @@ import { DOMAGK_EN } from "./domagk";
 import { HEVESY_EN } from "./hevesy";
 import { STERN_EN } from "./stern";
 import { DAM_EN } from "./dam";
+import { DOISY_EN } from "./doisy";
+import { ERLANGER_EN } from "./erlanger";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -217,6 +219,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   hevesy: HEVESY_EN,
   stern: STERN_EN,
   dam: DAM_EN,
+  doisy: DOISY_EN,
+  erlanger: ERLANGER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
