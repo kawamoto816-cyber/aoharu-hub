@@ -3540,4 +3540,42 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       目じるしを追いかけると: "Follow the marker and",
       "物質の動きがわかる（1923年〜）": "the movement is revealed (from 1923)",
     },
+    "stern-question": {
+      "原子はとびとびの状態しかとれない？":
+        "Can atoms take only certain separate states?",
+      とびとびの状態: "Separate states",
+      "実験で確かめられる？": "Can experiment confirm it?",
+    },
+    "stern-beam": {
+      "原子を細い流れ（分子線）にして飛ばす":
+        "Atoms are sent out as a narrow stream (a molecular ray)",
+      原子を出す: "Source of atoms",
+      細いすき間: "Narrow slit",
+      "細い流れ（分子線）": "Narrow stream (molecular ray)",
+    },
+    "stern-split": {
+      "銀の原子の流れが、磁場の中で2本に分かれた":
+        "The stream of silver atoms split in two in the magnetic field",
+      磁石: "Magnet",
+      "2本に分かれた（1922年）": "Split in two (1922)",
+    },
+    "dam-question": {
+      "出血がなかなか止まらない。何が足りない？":
+        "The bleeding does not readily stop. What is lacking?",
+      血がなかなか止まらない: "Bleeding does not readily stop",
+      "何が足りない？": "What is lacking?",
+    },
+    "dam-seed": {
+      "麻の実に、血が固まるのに必要な物質がある":
+        "Hemp seeds contain a substance needed for blood to clot",
+      麻の実: "Hemp seeds",
+      ビタミンK: "Vitamin K",
+      血が固まるのに必要: "Needed for blood to clot",
+    },
+    "dam-clot": {
+      "ビタミンKがあると、血が固まって出血が止まる":
+        "With vitamin K, blood clots and the bleeding stops",
+      ビタミンKが足りない: "Too little vitamin K",
+      "ビタミンKがある（固まる）": "With vitamin K (clots)",
+    },
   };
