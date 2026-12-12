@@ -4405,4 +4405,42 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
         "Iron atoms in enzymes carry electrons",
       "鉄（Fe）が電子を受けわたす": "Iron (Fe) passes electrons on",
     },
+    "vigneaud-question": {
+      "硫黄（S）は、生き物の体の物質の中で大切な役わりをしている":
+        "Sulphur (S) plays an important role in the substances of living bodies",
+      "硫黄：体をつくる物質や、体の中の変化に大切":
+        "Sulphur: important in the body’s substances and its chemical changes",
+    },
+    "vigneaud-chain": {
+      "ホルモンは、アミノ酸がつながった鎖。どんな順にならんでいる？":
+        "A hormone is a chain of amino acids. In what order are they arranged?",
+      "アミノ酸の鎖（黄色は硫黄をふくむもの・イメージ）":
+        "Chain of amino acids (yellow = containing sulphur; illustrative)",
+    },
+    "vigneaud-synth": {
+      "ならび方を明らかにして、人工でつくることに成功した":
+        "He worked out the sequence and succeeded in making it artificially",
+      "1953年": "1953",
+      ならび方がわかる: "Sequence known",
+      人工でつくる: "Made artificially",
+      オキシトシン: "Oxytocin",
+    },
+    "cournand-question": {
+      "心臓の中を、体の外から直接測ることはできなかった":
+        "The inside of the heart could not be measured directly from outside the body",
+      "心臓の中の圧力や酸素の量は？":
+        "Pressure and oxygen content inside the heart?",
+    },
+    "cournand-catheter": {
+      "細い管（カテーテル）を血管から心臓まで入れる":
+        "A thin tube (catheter) is passed through a blood vessel into the heart",
+      "カテーテル（細い管）": "Catheter (thin tube)",
+    },
+    "cournand-measure": {
+      "心臓から肺へ向かう血の、圧力と酸素の量を測る":
+        "Measuring the pressure and oxygen content of blood going from heart to lungs",
+      肺: "Lungs",
+      "とちゅうで、血の圧力・酸素の量を測る":
+        "On the way: measure blood pressure and oxygen content",
+    },
   };
