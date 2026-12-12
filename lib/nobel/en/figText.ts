@@ -2468,4 +2468,45 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       つぶがまざった: "Heterogeneous:",
       不均一なもの: "contains particles",
     },
+    "perrin-question": {
+      "物質は、目に見えない小さなつぶでできているのか":
+        "Is matter made of particles too small to see?",
+      水: "Water",
+      "本当にある？": "Do they really exist?",
+    },
+    "perrin-brown": {
+      "水の中のつぶは、水の分子がぶつかってふらふらゆれる（ブラウン運動）":
+        "A particle in water jiggles because water molecules strike it (Brownian motion)",
+      "つぶ（赤）が、水の分子（青）にぶつかってゆれる":
+        "The particle (red) jiggles as water molecules (blue) strike it",
+    },
+    "perrin-sediment": {
+      "つぶは全部しずまず、高さによって決まったわりあいで分かれる（沈降平衡）":
+        "The particles do not all sink; they are distributed in a fixed proportion by height (sedimentation equilibrium)",
+      上ほど少ない: "Fewer higher up",
+      下ほど多い: "More lower down",
+      沈降平衡: "Sedimentation equilibrium",
+    },
+    "svedberg-question": {
+      "大きな分子の重さや大きさは、どうはかるのか":
+        "How can the weight and size of large molecules be measured?",
+      たんぱく質など: "Proteins and other",
+      大きな分子: "large molecules",
+      "重さ・大きさは": "Weight? Size?",
+    },
+    "svedberg-spin": {
+      "超遠心機でものすごい速さで回すと、重い分子ほど外がわへ":
+        "Spun at tremendous speed in the ultracentrifuge, heavier molecules move further outwards",
+      ものすごい速さで回す: "Spin at tremendous speed",
+      重い分子ほど: "Heavier molecules",
+      外がわへ: "move outwards",
+    },
+    "svedberg-sediment": {
+      "しずみ方から、分子の重さ・大きさ・形がわかる":
+        "How molecules settle reveals their weight, size and shape",
+      重い: "Heavy",
+      軽い: "Light",
+      "分子の重さ・大きさ・形": "Weight, size and shape of molecules",
+      まじりものもわかる: "Impurities show too",
+    },
   };

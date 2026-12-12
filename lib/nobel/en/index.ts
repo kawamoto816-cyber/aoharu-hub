@@ -22,6 +22,8 @@ import { EINTHOVEN_EN } from "./einthoven";
 import { FRANCK_EN } from "./franck";
 import { GHERTZ_EN } from "./ghertz";
 import { ZSIGMONDY_EN } from "./zsigmondy";
+import { PERRIN_EN } from "./perrin";
+import { SVEDBERG_EN } from "./svedberg";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -121,6 +123,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   franck: FRANCK_EN,
   ghertz: GHERTZ_EN,
   zsigmondy: ZSIGMONDY_EN,
+  perrin: PERRIN_EN,
+  svedberg: SVEDBERG_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
