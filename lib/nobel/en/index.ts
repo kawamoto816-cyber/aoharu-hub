@@ -26,6 +26,8 @@ import { PERRIN_EN } from "./perrin";
 import { SVEDBERG_EN } from "./svedberg";
 import { COMPTON_EN } from "./compton";
 import { CTRWILSON_EN } from "./ctrwilson";
+import { WIELAND_EN } from "./wieland";
+import { WINDAUS_EN } from "./windaus";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -129,6 +131,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   svedberg: SVEDBERG_EN,
   compton: COMPTON_EN,
   ctrwilson: CTRWILSON_EN,
+  wieland: WIELAND_EN,
+  windaus: WINDAUS_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

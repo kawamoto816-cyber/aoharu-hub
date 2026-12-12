@@ -2550,4 +2550,51 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "通り道が「雲のすじ」になって、写真にとれる":
         "The path becomes a “trail of cloud” and can be photographed",
     },
+    "wieland-bile": {
+      "胆汁の中の胆汁酸は、どんなつくりの物質か":
+        "What is the structure of the bile acids in bile?",
+      胆汁: "Bile",
+      胆汁酸のつくりは: "Structure of bile acids?",
+    },
+    "wieland-study": {
+      "原子がどうつながっているかを、長い年月をかけて調べた":
+        "Over many years he worked out how the atoms are joined together",
+      原子のつながり方: "How the atoms are joined",
+      "1912年ごろから": "From around 1912",
+      長い年月をかけて調べる: "Studied over many years",
+    },
+    "wieland-steroid": {
+      "胆汁酸の研究が、ステロイドの炭素の骨組みの解明につながった":
+        "Research on the bile acids led to revealing the carbon framework of the steroids",
+      胆汁酸のつくり: "Structure of bile acids",
+      "1920年代はじめ": "Early 1920s",
+      ステロイドの骨組み: "Steroid framework",
+      "1932年": "1932",
+    },
+    "windaus-sterol": {
+      "体の細胞にあるコレステロールは、どんなつくりか":
+        "What is the structure of the cholesterol in the body’s cells?",
+      コレステロール: "Cholesterol",
+      つくりは: "Structure?",
+      体の細胞の大切な材料: "An important material of the body’s cells",
+    },
+    "windaus-family": {
+      "コレステロールと胆汁酸は、なかまの物質だった":
+        "Cholesterol and the bile acids turned out to be related substances",
+      ステロール: "Sterols",
+      コレステロールなど: "Cholesterol etc.",
+      なかま: "Related",
+      胆汁酸: "Bile acids",
+      "1919年、コレステロールを胆汁酸のなかまの物質にかえて示した":
+        "Shown in 1919 by converting cholesterol into a bile-acid-type substance",
+    },
+    "windaus-uv": {
+      "エルゴステロールに紫外線があたると、ビタミンDができる":
+        "When ultraviolet light falls on ergosterol, vitamin D is formed",
+      エルゴステロール: "Ergosterol",
+      紫外線: "Ultraviolet light",
+      ビタミンD: "Vitamin D",
+      "ビタミンDが足りないと、骨が弱くなる病気（くる病）になる":
+        "A lack of vitamin D causes rickets, a disease that weakens the bones",
+    },
   };
