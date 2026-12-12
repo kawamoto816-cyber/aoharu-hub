@@ -58,6 +58,8 @@ import { DEBYE_EN } from "./debye";
 import { DALE_EN } from "./dale";
 import { DAVISSON_EN } from "./davisson";
 import { GPTHOMSON_EN } from "./gpthomson";
+import { HAWORTH_EN } from "./haworth";
+import { KARRER_EN } from "./karrer";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -193,6 +195,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   dale: DALE_EN,
   davisson: DAVISSON_EN,
   gpthomson: GPTHOMSON_EN,
+  haworth: HAWORTH_EN,
+  karrer: KARRER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

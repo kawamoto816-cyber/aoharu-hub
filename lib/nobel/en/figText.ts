@@ -3331,4 +3331,51 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "波として説明できるもよう（回折）":
         "A pattern explained by waves (diffraction)",
     },
+    "haworth-question": {
+      "炭水化物やビタミンCは、どんな分子の形？":
+        "What molecular structure do carbohydrates and vitamin C have?",
+      砂糖: "Sugar",
+      でんぷん: "Starch",
+      セルロース: "Cellulose",
+      ビタミンC: "Vitamin C",
+      "分子の形は？": "Molecular structure?",
+    },
+    "haworth-ring": {
+      "糖は、環（わ）の形の分子がつながってできている":
+        "Sugars are made of ring-shaped molecules joined together",
+      "糖の環がつながって、でんぷんやセルロースに":
+        "Sugar rings join to form starch and cellulose",
+    },
+    "haworth-vitaminc": {
+      "ビタミンCの形がわかり、人の手で作れるように":
+        "The structure of vitamin C became known, and it could be made artificially",
+      ビタミンCの: "Structure of vitamin C",
+      "形がわかる（1933年）": "determined (1933)",
+      人の手で: "Can be made",
+      作れるように: "artificially",
+    },
+    "karrer-question": {
+      "ビタミンは、どんな分子の形？":
+        "What molecular structure do vitamins have?",
+      "ビタミンの形は、まだ一つもわからない":
+        "The structure of not a single vitamin is yet known",
+    },
+    "karrer-carotene": {
+      "植物の黄色い色素カロテノイドが、体の中でビタミンAに変わる":
+        "Carotenoids, the yellow pigments of plants, are turned into vitamin A in the body",
+      植物の黄色い色素: "Yellow plant pigments",
+      "（カロテノイド）": "(carotenoids)",
+      体の中で: "In the body",
+      ビタミンA: "Vitamin A",
+    },
+    "karrer-vitamins": {
+      "ビタミンAとB2の構造を決めた":
+        "He determined the structures of vitamins A and B2",
+      ビタミンA: "Vitamin A",
+      "1931年・タラの肝油から": "1931, from cod liver oil",
+      ビタミンB2: "Vitamin B2",
+      "1933年・構造を決める": "1933, structure determined",
+      "構造がわかり、人の手で作る道が開けた":
+        "With the structures known, the way to artificial production opened",
+    },
   };
