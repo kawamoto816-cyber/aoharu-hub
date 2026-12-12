@@ -3798,4 +3798,47 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "X線の量と、突然変異の数（棒の長さは目安）":
         "Dose of X-rays and number of mutations (bar lengths are a guide only)",
     },
+    "sumner-question": {
+      "酵素だけを、純粋にとり出せるか？":
+        "Can an enzyme alone be obtained in pure form?",
+      "細胞の中（赤が酵素）": "Inside a cell (red = enzyme)",
+      酵素だけを: "The enzyme alone:",
+      "とり出せる？": "can it be isolated?",
+    },
+    "sumner-urease": {
+      "ウレアーゼは、尿素をアンモニアと二酸化炭素に分ける":
+        "Urease splits urea into ammonia and carbon dioxide",
+      尿素: "Urea",
+      ウレアーゼ: "Urease",
+      アンモニア: "Ammonia",
+      二酸化炭素: "Carbon dioxide",
+    },
+    "sumner-crystal": {
+      "豆から酵素の結晶をとり出した（1926年）":
+        "He obtained crystals of the enzyme from beans (1926)",
+      ある種類の豆: "A kind of bean",
+      "結晶＝タンパク質": "Crystals = protein",
+      "1926年": "1926",
+    },
+    "northrop-question": {
+      "ウレアーゼのほかの酵素も、結晶にできる？":
+        "Can enzymes other than urease be crystallised too?",
+      "ウレアーゼ（サムナー）": "Urease (Sumner)",
+      "ほかの酵素は？": "Other enzymes?",
+    },
+    "northrop-pepsin": {
+      "消化の酵素ペプシンを結晶にした（1929年）":
+        "He crystallised the digestive enzyme pepsin (1929)",
+      とり出す前: "Before isolation",
+      ペプシンの結晶: "Crystals of pepsin",
+      "1929年": "1929",
+    },
+    "northrop-enzymes": {
+      "同じ方法で、ほかの消化の酵素も結晶に。どれもタンパク質":
+        "By the same method, other digestive enzymes were crystallised too. All are proteins",
+      ペプシン: "Pepsin",
+      トリプシン: "Trypsin",
+      キモトリプシン: "Chymotrypsin",
+      どれもタンパク質: "All are proteins",
+    },
   };
