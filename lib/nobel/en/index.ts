@@ -40,6 +40,8 @@ import { HFISCHER_EN } from "./hfischer";
 import { WARBURG_EN } from "./warburg";
 import { BOSCH_EN } from "./bosch";
 import { BERGIUS_EN } from "./bergius";
+import { HEISENBERG_EN } from "./heisenberg";
+import { LANGMUIR_EN } from "./langmuir";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -157,6 +159,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   warburg: WARBURG_EN,
   bosch: BOSCH_EN,
   bergius: BERGIUS_EN,
+  heisenberg: HEISENBERG_EN,
+  langmuir: LANGMUIR_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

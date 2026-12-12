@@ -2899,4 +2899,48 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       燃料: "Fuel",
       おもに車の燃料をつくるのに使われた: "Used mainly to make fuel for cars",
     },
+    "heisenberg-question": {
+      "電子は、本当に決まった軌道を回っているのか":
+        "Do electrons really move in fixed orbits?",
+      "ボーアの原子：電子は惑星のような軌道を回る？":
+        "Bohr’s atom: do electrons orbit like planets?",
+    },
+    "heisenberg-matrix": {
+      "見える量だけで、行列を使って原子をあらわす":
+        "Describing the atom with matrices, using only observable quantities",
+      原子が出す光: "Light from atoms",
+      "（観測できる量）": "(observable quantity)",
+      "1925年、行列を使う量子力学": "1925: quantum mechanics with matrices",
+    },
+    "heisenberg-uncertainty": {
+      "位置と速さを、同時にいくらでも正確に決めることはできない":
+        "Position and speed cannot both be determined with unlimited accuracy at the same time",
+      位置: "Position",
+      と: "and",
+      "速さ（運動量）": "speed (momentum)",
+      "両方を同時に、かぎりなく正確には決められない":
+        "Both cannot be fixed with unlimited accuracy at once",
+      "1927年 不確定性関係": "1927: uncertainty relation",
+    },
+    "langmuir-question": {
+      "化学反応は、なぜ物の表面でおこりやすいのか":
+        "Why do chemical reactions take place readily at surfaces?",
+      固体の表面: "Surface of a solid",
+      気体: "Gas",
+      "表面では反応がおこりやすい。なぜ？":
+        "Reactions happen readily at surfaces. Why?",
+    },
+    "langmuir-layer": {
+      "表面に、原子1つ分の厚さの層ができる":
+        "A layer one atom thick forms on the surface",
+      原子1つ分の厚さの層: "Layer one atom thick",
+      "電球の中や、水の上の油の膜で調べた":
+        "Studied inside lamps and in oil films on water",
+    },
+    "langmuir-chess": {
+      "表面はチェス盤のよう。1マスに1つだけ入る":
+        "A surface is like a chessboard: only one fits in each square",
+      "1917年、表面は「チェス盤」のようだと考えた":
+        "In 1917 he proposed that a surface is like a “chessboard”",
+    },
   };
