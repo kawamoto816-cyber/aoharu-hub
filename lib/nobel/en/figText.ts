@@ -4980,4 +4980,46 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       電流: "Current",
       "そろった光（レーザー）": "Coherent light (laser)",
     },
+    "dhodgkin-question": {
+      "体に大切な物質の、原子のならびは？":
+        "How are the atoms arranged in substances important to the body?",
+      ペニシリン: "Penicillin",
+      ビタミンB12: "Vitamin B12",
+      "原子はどうならんでいる？": "How are the atoms arranged?",
+    },
+    "dhodgkin-xray": {
+      "たくさんの X 線写真と計算で、形をつきとめる":
+        "Determining the shape with many X-ray photographs and calculations",
+      "たくさんの X 線写真": "Many X-ray photographs",
+      計算と分析: "Calculation and analysis",
+    },
+    "dhodgkin-results": {
+      "1946年にペニシリン、1956年にビタミンB12の構造を明らかにした":
+        "Structure of penicillin in 1946 and of vitamin B12 in 1956",
+      "1946年": "1946",
+      ペニシリン: "Penicillin",
+      "1956年": "1956",
+      ビタミンB12: "Vitamin B12",
+    },
+    "lynen-cell": {
+      "コレステロールは、体の細胞の大事な材料":
+        "Cholesterol is an important component of the body’s cells",
+      細胞の膜: "Cell membrane",
+      コレステロールは: "Cholesterol is one of",
+      "細胞の材料の1つ": "the cell’s components",
+    },
+    "lynen-acetic": {
+      "酢酸が、コレステロールや脂肪酸の材料になる":
+        "Acetic acid is the building material of cholesterol and fatty acids",
+      酢酸: "Acetic acid",
+      コレステロール: "Cholesterol",
+      脂肪酸: "Fatty acids",
+    },
+    "lynen-steps": {
+      "コレステロールは、たくさんの段階の反応をへてつくられる":
+        "Cholesterol is made through a great many reaction steps",
+      コレステロール: "Cholesterol",
+      酢酸: "Acetic acid",
+      たくさんの段階の反応: "Many reaction steps",
+    },
   };

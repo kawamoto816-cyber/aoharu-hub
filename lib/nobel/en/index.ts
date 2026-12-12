@@ -142,6 +142,8 @@ import { NATTA_EN } from "./natta";
 import { WIGNER_EN } from "./wigner";
 import { ZIEGLER_EN } from "./ziegler";
 import { BASOV_EN } from "./basov";
+import { DHODGKIN_EN } from "./dhodgkin";
+import { KBLOCH_EN } from "./kbloch";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -361,6 +363,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   wigner: WIGNER_EN,
   ziegler: ZIEGLER_EN,
   basov: BASOV_EN,
+  dhodgkin: DHODGKIN_EN,
+  kbloch: KBLOCH_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
