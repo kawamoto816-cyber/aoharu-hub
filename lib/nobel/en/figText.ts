@@ -4636,4 +4636,46 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       できていく写し: "Copy being made",
       "部品（ヌクレオチド）": "Parts (nucleotides)",
     },
+    "ochoa-question": {
+      "DNA と RNA は、どうやってつくられる？": "How are DNA and RNA made?",
+      "DNA・RNA": "DNA and RNA",
+      "どの酵素がつくる？": "Which enzyme makes them?",
+    },
+    "ochoa-bacteria": {
+      細菌を調べる: "Studying bacteria",
+      細菌を調べた: "He studied bacteria",
+    },
+    "ochoa-enzyme": {
+      "部品（ヌクレオチド）をつなげる酵素":
+        "An enzyme that links the parts (nucleotides)",
+      酵素: "Enzyme",
+      ばらばらの部品: "Separate parts",
+      つながった部品: "Linked parts",
+    },
+    "burnet-question": {
+      "体は「自分」と「自分でないもの」をどう見分ける？":
+        "How does the body tell “self” from “non-self”?",
+      自分: "Self",
+      自分でない: "Non-self",
+      "生まれつき？ それとも、あとから身につける？":
+        "Inborn? Or acquired later?",
+    },
+    "burnet-fetus": {
+      "見分ける力は、おなかの中にいるあいだに身につく":
+        "The ability to distinguish is acquired while in the womb",
+      "おなかの中（胎児）": "In the womb (fetus)",
+      生まれる: "Birth",
+      生まれたあと: "After birth",
+      "ここで「自分」を覚える": "“Self” is learned here",
+    },
+    "burnet-transplant": {
+      "考えはメダワーの実験で確かめられ、移植の研究につながった":
+        "The idea was confirmed by Medawar’s experiments and led to transplant research",
+      バーネットの考え: "Burnet’s idea",
+      "（1949年）": "(1949)",
+      メダワーが確かめる: "Confirmed by Medawar",
+      胎児どうしの移植: "Transplants between fetuses",
+      "→ 臓器移植にとって大切な結果":
+        "→ an important result for organ transplantation",
+    },
   };
