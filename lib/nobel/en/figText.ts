@@ -3200,4 +3200,49 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1924年 まわりをまとめる場所を発見":
         "1924: the region that organises its surroundings found",
     },
+    "hess-question": {
+      "空の高いところでは、空気のイオンの量はどうなっている？":
+        "How does the amount of ions in the air change high in the sky?",
+      地面: "Ground",
+      空の高いところ: "High in the sky",
+      "● イオン": "● Ion",
+    },
+    "hess-balloon": {
+      "高さとイオンの量：はじめへり、高くなると多くなった":
+        "Height and amount of ions: first fewer, then more higher up",
+      高さ: "Height",
+      イオンの量: "Amount of ions",
+      はじめはへる: "Fewer at first",
+      高いと多くなる: "More higher up",
+    },
+    "hess-cosmic": {
+      "宇宙からやってくる放射線「宇宙線」":
+        "“Cosmic rays,” radiation arriving from space",
+      宇宙から: "From space",
+      "空気（上の方）": "Air (upper part)",
+      "夜や日食のときも同じ → 太陽からではない":
+        "The same at night and during an eclipse → not from the Sun",
+    },
+    "canderson-question": {
+      "すべての物質には、鏡にうつしたような相手がある？":
+        "Does all matter have a mirror-image counterpart?",
+      かがみ: "Mirror",
+      電子: "Electron",
+      "鏡の相手は？": "Its mirror partner?",
+      ディラックの予言: "Dirac’s prediction",
+    },
+    "canderson-chamber": {
+      "霧箱で、宇宙線のつぶが通ったあとが「すじ」になって見える":
+        "In a cloud chamber, the path of a cosmic ray particle shows up as a “track”",
+      "霧箱の中のすじ（1930年から研究）":
+        "Tracks in the cloud chamber (studied from 1930)",
+    },
+    "canderson-positron": {
+      "電子と同じ重さで、電気がプラスのつぶ「陽電子」":
+        "The “positron”: same mass as the electron, positive charge",
+      "電子（−）": "Electron (−)",
+      "陽電子（＋）": "Positron (+)",
+      "1932年 実験で見つかった、はじめての反粒子":
+        "1932: the first antiparticle found by experiment",
+    },
   };
