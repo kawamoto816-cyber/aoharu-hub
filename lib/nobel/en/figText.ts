@@ -4443,4 +4443,43 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "とちゅうで、血の圧力・酸素の量を測る":
         "On the way: measure blood pressure and oxygen content",
     },
+    "hinshelwood-question": {
+      "化学反応では、原子や分子が組みかわって新しい組み合わせができる":
+        "In a chemical reaction, atoms and molecules rearrange into new combinations",
+      "組みかわって、新しい分子ができる": "They rearrange to form new molecules",
+    },
+    "hinshelwood-chain": {
+      "反応でできた分子が次の反応を起こし、つぎつぎにつながる（連鎖反応）":
+        "Molecules formed in one reaction set off the next, on and on (chain reaction)",
+      "連鎖反応：反応がつぎつぎにつながる":
+        "Chain reaction: one reaction leads on to the next",
+    },
+    "hinshelwood-h2o": {
+      "理論の結果が、水素と酸素の反応の観察と合っていた":
+        "The theoretical results agreed with observations of the hydrogen–oxygen reaction",
+      理論: "Theory",
+      観察: "Observation",
+      水素と酸素の反応: "Reaction of hydrogen and oxygen",
+    },
+    "shockley-question": {
+      "小さな信号を大きくする（増幅）。真空管のかわりに半導体は使える？":
+        "Making a small signal larger (amplification). Can semiconductors replace vacuum tubes?",
+      増幅する部品: "Amplifying component",
+      "真空管 → 半導体？": "Vacuum tube → semiconductor?",
+      小さな信号: "Small signal",
+      大きな信号: "Large signal",
+    },
+    "shockley-semi": {
+      "半導体は、電気を通す物質と通さない物質の中間の性質をもつ":
+        "A semiconductor lies midway between conductors and non-conductors",
+      "電気を通す（導体）": "Conducts (conductor)",
+      "中間（半導体）": "Midway (semiconductor)",
+      "通さない（絶縁体）": "Does not conduct (insulator)",
+    },
+    "shockley-transistor": {
+      "1947年、半導体の増幅器ができ、トランジスタと名づけられた":
+        "1947: a semiconductor amplifier was built and named the transistor",
+      トランジスタ: "Transistor",
+      "1947年・半導体の増幅器": "1947: semiconductor amplifier",
+    },
   };
