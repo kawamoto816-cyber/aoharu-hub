@@ -4759,4 +4759,51 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "どこも同じ？": "The same throughout?",
       中につくりがある: "There is an internal structure",
     },
+    "mossbauer-levels": {
+      "原子核のエネルギーは決まった段にしかなく、段を移るときにガンマ線が出入りする":
+        "A nucleus has only fixed energy levels; gamma rays are emitted or absorbed when it moves between them",
+      原子核のエネルギーの段: "Energy levels of the nucleus",
+      ガンマ線: "Gamma ray",
+    },
+    "mossbauer-recoil": {
+      "気体では、ガンマ線を出すと原子が反動ではね返る":
+        "In a gas, an atom recoils when it emits a gamma ray",
+      反動: "Recoil",
+      気体の中の原子: "Atom in a gas",
+    },
+    "mossbauer-crystal": {
+      "結晶の中にうめこむと、反動がなくなる":
+        "Embedded in a crystal, the recoil disappears",
+      "結晶の中の原子（反動なし）": "Atom in a crystal (no recoil)",
+    },
+    "dna-parts": {
+      "DNAは糖とリン酸と4種類の塩基A・T・G・Cからできている。AとTの量、GとCの量はほぼ同じとわかっていたが、立体の形はわかっていなかった、という図":
+        "Diagram: DNA is made of sugar, phosphate and four bases, A, T, G and C. The amounts of A and T, and of G and C, were known to be almost equal, but the three-dimensional shape was not known",
+      "4種類の塩基": "Four kinds of bases",
+      "量をはかると…": "Measuring the amounts…",
+      "シャルガフ（1949年）": "Chargaff (1949)",
+      "立体の形は？": "The 3-D shape?",
+      "どうやってコピーする？": "How is it copied?",
+    },
+    "dna-helix": {
+      "2本のくさりがらせんにからみあい、内がわでAはTと、GはCと対になって結びつく、という二重らせんの図":
+        "Diagram of the double helix: two chains wind around each other, and on the inside A pairs with T and G with C",
+      二重らせん: "Double helix",
+      "（くさりは糖とリン酸）": "(chains: sugar and phosphate)",
+      ほどいて横から見ると: "Unwound and seen from the side",
+      "AはTと、GはCと、かならず対になる":
+        "A always pairs with T, and G with C",
+    },
+    "dna-copy": {
+      "2本のくさりがファスナーのように開き、それぞれのくさりに決まった相手の塩基がついて、もとと同じDNAが2つできる、という図":
+        "Diagram: the two chains open like a zip, each picks up its fixed partner bases, and two DNA molecules identical to the original are formed",
+      もとのDNA: "Original DNA",
+      開く: "Opens",
+      コピー1: "Copy 1",
+      コピー2: "Copy 2",
+      "こい色＝もとのくさり、うすい色＝新しくついた塩基":
+        "Dark = original chain; light = newly added bases",
+      "相手が決まっているから、同じものが2つできる":
+        "Because the partners are fixed, two identical copies result",
+    },
   };

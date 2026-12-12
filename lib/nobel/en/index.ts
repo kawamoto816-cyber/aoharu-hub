@@ -130,6 +130,8 @@ import { GLASER_EN } from "./glaser";
 import { BEKESY_EN } from "./bekesy";
 import { CALVIN_EN } from "./calvin";
 import { HOFSTADTER_EN } from "./hofstadter";
+import { MOSSBAUER_EN } from "./mossbauer";
+import { DNA_EN } from "./dna";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -337,6 +339,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   bekesy: BEKESY_EN,
   calvin: CALVIN_EN,
   hofstadter: HOFSTADTER_EN,
+  mossbauer: MOSSBAUER_EN,
+  dna: DNA_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
