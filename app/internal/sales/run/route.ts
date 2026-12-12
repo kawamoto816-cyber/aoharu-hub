@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminToken } from "@/lib/metrics/admin-auth";
+import { claimIfVercelCron } from "@/lib/cron-lock";
 import { runOutreach } from "@/lib/sales/outreach";
 
 // 法人営業の「送信承認 YYYY-MM-DD」ドキュメントを読み、[email] を送信、[form] を手動対象として記録する (冪等)。
@@ -19,6 +20,8 @@ function isCron(req: Request): boolean {
 export async function GET(req: Request) {
   if (!isAdminToken(req) && !isCron(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const p = new URL(req.url).searchParams;
+  // Vercel Cron（2026-12-12〜）がまれに同じ実行を2回届けても、送るのは1回だけ
+  if (!(await claimIfVercelCron(req, "sales-run", 60))) return NextResponse.json({ ok: true, skipped: "same-slot" });
   try {
     const result = await runOutreach({
       date: p.get("date") ?? undefined,

@@ -1,6 +1,20 @@
 {
   "crons": [
+    { "path": "/internal/metrics/publish", "schedule": "0 19 * * *" },
     { "path": "/internal/social/run-queue", "schedule": "3 1 * * *" },
-    { "path": "/internal/social/run-queue", "schedule": "3 11 * * *" }
+    { "path": "/internal/social/run-queue", "schedule": "3 4 * * *" },
+    { "path": "/internal/social/run-queue", "schedule": "3 11 * * *" },
+    { "path": "/internal/sales/run", "schedule": "30 0 * * 1-5" },
+    { "path": "/internal/sales/campaign/auto", "schedule": "40 0 * * 1-5" },
+    { "path": "/internal/sales/campaign/auto", "schedule": "*/20 1-8 * * 1-5" },
+    { "path": "/internal/guide/ingest", "schedule": "0 3 * * *" },
+    { "path": "/internal/sales/replies/ingest-all", "schedule": "0 4 * * *" },
+    { "path": "/internal/sales/leads/harvest", "schedule": "15 */3 * * *" },
+    { "path": "/internal/sales/leads/reinspect", "schedule": "45 * * * *" },
+    { "path": "/internal/sales/events", "schedule": "25 */3 * * *" },
+    { "path": "/internal/sales/leads/candidates", "schedule": "50 20 * * *" },
+    { "path": "/internal/shorts/publish", "schedule": "20 23,0-12 * * *" },
+    { "path": "/internal/onboarding/run", "schedule": "10 9 * * *" },
+    { "path": "/internal/social/refresh-threads", "schedule": "0 18 * * 0" }
   ]
 }
