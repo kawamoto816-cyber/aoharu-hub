@@ -10,6 +10,7 @@ import {
   looksNonJuku,
 } from "./contact";
 import { emailDomainAcceptsMail } from "./mx";
+import { buildProposal } from "./patterns";
 import {
   getSalesControls,
   isResendConfigured,
@@ -649,7 +650,73 @@ async function autoEnqueueFormsOncePerDay(date: string): Promise<void> {
   const raw = await getSetting(FORM_AUTO_KEY).catch(() => null);
   if (raw && raw.startsWith(date)) return;
   const r = await enqueueCampaignForms(150, false);
-  await setSetting(FORM_AUTO_KEY, `${date} 並べた ${r.queued}件・残り ${r.left}件${r.note ? `（${r.note}）` : ""}`);
+  // 2026-12-13 じゅんさんOK（戦略提案の確認事項）：フォーム宛ての自動の並べを、通信制高校サポート校・フリースクールにも広げる。
+  //   文面は、同じ業種へメールで送っているもの（patterns.ts の buildProposal）と同じ。1日60件まで。
+  const s2 = await enqueueSupportForms(60).catch((e) => ({ queued: 0, left: 0, note: e instanceof Error ? e.message : String(e) }));
+  await setSetting(
+    FORM_AUTO_KEY,
+    `${date} 並べた ${r.queued}件・残り ${r.left}件${r.note ? `（${r.note}）` : ""}／サポート校・フリースクール ${s2.queued}件・残り ${s2.left}件${s2.note ? `（${s2.note}）` : ""}`,
+  );
+}
+
+const SUPPORT_FORM_SOURCE = "lead-form-school_support";
+
+/**
+ * 通信制高校サポート校・フリースクールのうち、メールが無くフォームだけの先を、フォーム送信の列に並べる。
+ * もう記録のあるフォーム・送信停止の先・同じフォームの重なりは並べない（塾むけの campaignFormStatus と同じ決まり）。
+ */
+export async function enqueueSupportForms(n = 60): Promise<{ queued: number; left: number; note?: string }> {
+  const controls = await getSalesControls();
+  const db = getSupabaseAdmin();
+  const leads = new Map<string, { name: string; pref: string | null; activity_label: string | null }>();
+  for (let from = 0; from < 10000; from += 1000) {
+    const { data, error } = await db
+      .from("sales_leads")
+      .select("name,pref,activity_label,contact_form_url")
+      .eq("pattern_key", "school_support")
+      .in("status", ["queued", "new"])
+      .is("contact_email", null)
+      .not("contact_form_url", "is", null)
+      .order("id", { ascending: false })
+      .range(from, from + 999);
+    if (error) throw new Error(`sales_leads select: ${error.message}`);
+    for (const r of (data ?? []) as { name: string; pref: string | null; activity_label: string | null; contact_form_url: string }[]) {
+      const u = r.contact_form_url.trim().toLowerCase();
+      if (!isUsableFormUrl(u) || /^https?:\/\/(lin\.ee|line\.me|page\.line\.me)\//.test(u)) continue;
+      if (!leads.has(u)) leads.set(u, { name: r.name, pref: r.pref, activity_label: r.activity_label });
+    }
+    if ((data?.length ?? 0) < 1000) break;
+  }
+  const urls = [...leads.keys()];
+  const touched = new Set<string>();
+  for (const part of chunk(urls, 50)) {
+    const { data, error } = await db.from("sales_outreach").select("recipient").eq("method", "form").in("recipient", part);
+    if (error) throw new Error(`sales_outreach select: ${error.message}`);
+    for (const r of (data ?? []) as { recipient: string }[]) touched.add(r.recipient);
+  }
+  const hit = new Set<string>();
+  for (const part of chunk([...new Set(urls.flatMap((u) => [u, `@${hostOf(u)}`]))], 50)) {
+    const { data, error } = await db.from("sales_suppression").select("pattern").in("pattern", part);
+    if (error) throw new Error(`sales_suppression select: ${error.message}`);
+    for (const r of (data ?? []) as { pattern: string }[]) hit.add(r.pattern);
+  }
+  const touchedKeys = new Set([...touched].map(formKey));
+  const seen = new Set<string>();
+  const list = urls.filter((u) => {
+    const k = formKey(u);
+    if (touched.has(u) || touchedKeys.has(k) || hit.has(u) || hit.has(`@${hostOf(u)}`) || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  if (controls.paused) return { queued: 0, left: list.length, note: `送信は止まっています：${controls.pausedReason ?? "理由の記録なし"}` };
+  let queued = 0;
+  for (const u of list.slice(0, Math.max(1, Math.min(n, 150)))) {
+    const l = leads.get(u)!;
+    const p = buildProposal({ name: l.name, pref: l.pref, activityLabel: l.activity_label, patternKey: "school_support" });
+    await recordOutreach({ method: "form", recipient: u, company: l.name, subject: p.subject, body: p.body, status: "manual", source: SUPPORT_FORM_SOURCE });
+    queued++;
+  }
+  return { queued, left: list.length - queued };
 }
 
 /** 管理画面用：フォーム宛ての自動の並べの、さいごの記録 */
