@@ -3618,4 +3618,39 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       太い線維: "Thick fibre",
       細い線維: "Thin fibre",
     },
+    "gasser-question": {
+      "神経の電気の記録は、なぜ複雑な形になる？":
+        "Why does the electrical record of a nerve have a complicated shape?",
+      神経の電気の記録: "Electrical record of a nerve",
+      "なぜ複雑？": "Why so complicated?",
+    },
+    "gasser-groups": {
+      太さのちがう線維のグループ: "Groups of fibres of different thickness",
+      "太い・中くらい・細い線維が、いっしょにたばになっている":
+        "Thick, medium and thin fibres are bundled together",
+    },
+    "gasser-arrive": {
+      グループごとに信号のとどく時間がずれる:
+        "Signals arrive at different times for each group",
+      "時間 →": "Time →",
+      "太い（速い）": "Thick (fast)",
+      中くらい: "Medium",
+      "細い（おそい）": "Thin (slow)",
+    },
+    "pauli-question": {
+      "たくさんの電子は、どう軌道に入っている？":
+        "How are many electrons arranged in the orbits?",
+      "どう入っている？": "How are they arranged?",
+    },
+    "pauli-seats": {
+      "同じ状態（同じ組の量子数）に、2つの電子は入れない":
+        "Two electrons cannot be in the same state (the same set of quantum numbers)",
+      "1つの状態に入れる電子は1つだけ（排他原理）":
+        "Only one electron per state (exclusion principle)",
+    },
+    "pauli-nucleus": {
+      陽子や中性子にもあてはまる: "It applies to protons and neutrons too",
+      "原子核の中の陽子・中性子にもあてはまる":
+        "It also applies to the protons and neutrons in the nucleus",
+    },
   };
