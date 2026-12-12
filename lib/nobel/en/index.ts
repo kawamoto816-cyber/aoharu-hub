@@ -90,6 +90,8 @@ import { GCORI_EN } from "./gcori";
 import { HOUSSAY_EN } from "./houssay";
 import { BLACKETT_EN } from "./blackett";
 import { TISELIUS_EN } from "./tiselius";
+import { PMULLER_EN } from "./pmuller";
+import { WHESS_EN } from "./whess";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -257,6 +259,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   houssay: HOUSSAY_EN,
   blackett: BLACKETT_EN,
   tiselius: TISELIUS_EN,
+  pmuller: PMULLER_EN,
+  whess: WHESS_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

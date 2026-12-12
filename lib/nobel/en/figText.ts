@@ -3985,4 +3985,53 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "（色の帯は種類のちがいの目安）":
         "(Coloured bands are a guide to the different kinds)",
     },
+    "pmuller-question": {
+      虫が病気を広める: "Insects spread disease",
+      蚊: "Mosquito",
+      シラミ: "Louse",
+      マラリア: "Malaria",
+      発疹チフス: "Typhus",
+      虫がうつす病気: "Diseases passed on by insects",
+    },
+    "pmuller-search": {
+      "4年間ためして DDT にたどりついた":
+        "After four years of testing he arrived at DDT",
+      虫にふれるだけできく薬をさがす:
+        "Searching for an agent that acts on insects by contact",
+      "4年間の研究（1935年〜）": "Four years of research (from 1935)",
+    },
+    "pmuller-effect": {
+      "虫によくきいたが、のちに食物連鎖で濃くなる問題もわかった":
+        "It worked well against insects, but later it was found to concentrate in the food chain",
+      よくきいた: "Worked well",
+      "ハエ・シラミ・蚊": "Flies, lice, mosquitoes",
+      マラリアをおさえる: "Checks malaria",
+      のちの問題: "Later problems",
+      食物連鎖で濃くなる: "Concentrates in the food chain",
+    },
+    "whess-question": {
+      "内臓のはたらきは、脳のどこで調整されている？":
+        "Where in the brain are the activities of the internal organs regulated?",
+      脳: "Brain",
+      心臓: "Heart",
+      胃: "Stomach",
+      肺: "Lungs",
+      "どこでまとめている？": "Where are they coordinated?",
+    },
+    "whess-brain": {
+      脳の奥にある間脳: "The interbrain, deep inside the brain",
+      間脳: "Interbrain",
+      脳の奥: "Deep in the brain",
+      "（位置は目安）": "(Position is a guide only)",
+    },
+    "whess-map": {
+      "刺激する場所によって、起きる行動がちがう":
+        "Different behaviour results depending on the place stimulated",
+      場所A: "Place A",
+      身を守る動き: "Defensive movement",
+      場所B: "Place B",
+      丸くなって眠る: "Curls up to sleep",
+      間脳の場所ごとにちがう行動:
+        "Different behaviour for each place in the interbrain",
+    },
   };
