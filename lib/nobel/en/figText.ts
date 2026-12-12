@@ -2641,4 +2641,51 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1909年、シラミがかむとうつることを示した":
         "In 1909 he showed that a louse’s bite passes it on",
     },
+    "broglie-question": {
+      "光は波でもつぶでもある。では電子は？":
+        "Light is both a wave and a particle. What about the electron?",
+      光: "Light",
+      "波でも、つぶでもある": "Both a wave and a particle",
+      電子: "Electron",
+      "つぶ。でも波でもある？": "A particle. But also a wave?",
+    },
+    "broglie-wave": {
+      "電子のようなつぶも、波としてあらわせる":
+        "Particles such as electrons can also be described as waves",
+      "1924年、電子も「波」としてあらわせると考えた":
+        "In 1924 he proposed that the electron too can be described as a “wave”",
+    },
+    "broglie-crystal": {
+      "電子を結晶にあてると、波のように広がった":
+        "When electrons struck a crystal, they spread out like a wave",
+      結晶: "Crystal",
+      電子の流れ: "Stream of electrons",
+      "波のように広がる（1927年）": "Spreads like a wave (1927)",
+    },
+    "eijkman-question": {
+      脚気の原因は何か: "What causes beriberi?",
+      脚気: "Beriberi",
+      "筋肉がやせ、まひ": "Muscles waste, paralysis",
+      "原因は？": "Cause?",
+      "アジアのオランダ領で、原因を調べる仕事をまかされた":
+        "In the Dutch territories in Asia he was given the task of finding the cause",
+    },
+    "eijkman-hen": {
+      "精米した米を食べたニワトリに、脚気ににた症状が出た":
+        "Chickens fed on polished rice developed symptoms resembling beriberi",
+      精米した米: "Polished rice",
+      ニワトリ: "Chicken",
+      脚気ににた症状: "Beriberi-like symptoms",
+      "たまたま気づいたことが、手がかりになった":
+        "Something noticed by chance became the clue",
+    },
+    "eijkman-husk": {
+      "米の外がわに、病気をふせぐ物質があった":
+        "The outer part of rice contained a substance that prevents the disease",
+      米の中身: "Inside of the rice",
+      外がわに大切な物質: "Important substance in the outer part",
+      "＝ のちの「ビタミンB1」": "= later “vitamin B1”",
+      "1897年、米の外がわに病気をふせぐ物質があると考えた":
+        "In 1897 he concluded that the outer part of rice holds a protective substance",
+    },
   };

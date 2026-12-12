@@ -30,6 +30,8 @@ import { WIELAND_EN } from "./wieland";
 import { WINDAUS_EN } from "./windaus";
 import { RICHARDSON_EN } from "./richardson";
 import { NICOLLE_EN } from "./nicolle";
+import { BROGLIE_EN } from "./broglie";
+import { EIJKMAN_EN } from "./eijkman";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -137,6 +139,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   windaus: WINDAUS_EN,
   richardson: RICHARDSON_EN,
   nicolle: NICOLLE_EN,
+  broglie: BROGLIE_EN,
+  eijkman: EIJKMAN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
