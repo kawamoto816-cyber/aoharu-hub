@@ -3041,4 +3041,64 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1932年 アンダーソンが実験で見つけた":
         "1932: found by Anderson in an experiment",
     },
+    "morgan-fly": {
+      "ショウジョウバエは世代が短く、たくさん卵を産み、染色体が少ないので、遺伝の研究に向いている、という図":
+        "The fruit fly has short generations, lays many eggs and has few chromosomes, so it suits research on heredity",
+      ショウジョウバエ: "Fruit fly",
+      新しい世代: "New generation",
+      およそ12日ごと: "About every 12 days",
+      "1年で": "In one year",
+      "30世代ほど": "About 30 generations",
+      メスが産む卵: "Eggs per female",
+      およそ1000こ: "About 1,000",
+      染色体の数: "Chromosomes",
+      "4つ": "4",
+      "数は授賞式のスピーチ（1933年）による":
+        "Figures from the award ceremony speech (1933)",
+    },
+    "morgan-white": {
+      "白い目のハエが見つかり、白い目の遺伝子は、性を決める染色体といっしょに伝わることがわかった、という図":
+        "A white-eyed fly was found, and the white-eye gene turned out to be inherited together with the sex-determining chromosome",
+      ふつうは赤い目: "Normally red eyes",
+      "白い目（変異）": "White eyes (mutation)",
+      性を決める染色体に: "Carried on the sex-",
+      のっている: "determining chromosome",
+      "オスとメスで、白い目の伝わり方がちがう（伴性遺伝）":
+        "White eyes are inherited differently in males and females (sex-linked inheritance)",
+    },
+    "morgan-map": {
+      "遺伝子は染色体の上に首かざりの玉のように一列にならび、染色体どうしが一部を交換する（乗換え）ので、ならび順と距離の地図が作れる、という図":
+        "Genes lie in a line on the chromosome like beads on a necklace, and chromosomes exchange parts (crossing-over), so a map of their order and distances can be drawn",
+      "遺伝子は、染色体の上に一列にならぶ":
+        "Genes are arranged in a line on the chromosome",
+      "乗換え：2本の染色体が、一部を入れかえる":
+        "Crossing-over: two chromosomes exchange parts",
+      "1本目": "First",
+      "2本目": "Second",
+      "入れかわる割合から、遺伝子のならび順の「地図」を作った":
+        "From the rate of exchange, a “map” of the order of the genes was drawn",
+      "地図は、かけ合わせの結果を数えて計算で求めた":
+        "The map was calculated by counting the results of crosses",
+    },
+    "urey-question": {
+      "水素にも、重い仲間（同位体）はあるのだろうか":
+        "Does hydrogen also have a heavy relative (isotope)?",
+      ふつうの水素: "Ordinary hydrogen",
+      "重い仲間はある？": "A heavy relative?",
+    },
+    "urey-distill": {
+      "液体の水素を少しずつ蒸発させて、重い水素を濃くする":
+        "Evaporating liquid hydrogen little by little to concentrate heavy hydrogen",
+      液体の水素: "Liquid hydrogen",
+      蒸発させる: "Evaporate",
+      "少しずつ分けて、重い水素を濃くする（1931年）":
+        "Separate little by little to concentrate heavy hydrogen (1931)",
+    },
+    "urey-deuterium": {
+      "ふつうの水素の2倍の重さの「重水素」":
+        "“Deuterium,” twice as heavy as ordinary hydrogen",
+      "水素（1）": "Hydrogen (1)",
+      "重水素（2倍）": "Deuterium (×2)",
+      "1932年 重水素をとり出した": "1932: deuterium obtained",
+    },
   };
