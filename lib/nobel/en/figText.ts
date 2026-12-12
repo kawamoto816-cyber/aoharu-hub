@@ -4331,4 +4331,38 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       ななめの粒子: "Slanting particle",
       "→ 数えない": "→ not counted",
     },
+    "pauling-question": {
+      "原子どうしは、どうやって結びついて分子になる？":
+        "How do atoms bond together to form molecules?",
+      原子: "Atom",
+      "どうやって結びつく？": "How do they bond?",
+    },
+    "pauling-bond": {
+      "2つの原子が電子を2個分けあって結びつく":
+        "Two atoms bond by sharing two electrons",
+      "電子2個を分けあう（化学結合）": "Sharing two electrons (chemical bond)",
+    },
+    "pauling-helix": {
+      "タンパク質の基本の部品「αヘリックス（らせん）」":
+        "The “alpha helix,” a basic building block of proteins",
+      "αヘリックス（らせん）・1951年に発表": "Alpha helix; published in 1951",
+    },
+    "enders-question": {
+      "ウイルスは生きた細胞の中でしかふえない。実験室でふやせる？":
+        "Viruses multiply only in living cells. Can they be grown in the laboratory?",
+      ウイルス: "Virus",
+      実験室: "Laboratory",
+      ふやせないと考えられていた: "Thought impossible to grow",
+    },
+    "enders-culture": {
+      "人の組織を育てた培養の中で、ウイルスをふやす":
+        "Growing the virus in cultures of human tissue",
+      "組織の培養（細胞）の中でふえる": "It multiplies in the tissue culture (cells)",
+    },
+    "enders-vaccine": {
+      "1949年の成功が、ポリオのワクチンへの一歩になった":
+        "The success of 1949 was a step towards a polio vaccine",
+      "1949年 培養に成功": "1949: successful culture",
+      ポリオのワクチンへ: "Towards a polio vaccine",
+    },
   };
