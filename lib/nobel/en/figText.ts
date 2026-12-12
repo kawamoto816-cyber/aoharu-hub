@@ -4291,4 +4291,44 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       酵素: "Enzyme",
       反応の大切な一歩を進める: "Carries forward a key step of the reaction",
     },
+    "born-question": {
+      "水素の原子は説明できたが、複雑な原子はまだ説明できない":
+        "The hydrogen atom was explained, but complex atoms were not yet",
+      "水素：説明できた": "Hydrogen: explained",
+      "複雑な原子：まだ": "Complex atoms: not yet",
+    },
+    "born-matrix": {
+      "数をたてと横にならべた「行列」で、原子の中のようすを表す":
+        "A “matrix” of numbers in rows and columns describes what happens in the atom",
+      "行列力学（ハイゼンベルク・ボルン・ヨルダン）":
+        "Matrix mechanics (Heisenberg, Born, Jordan)",
+    },
+    "born-probability": {
+      "電子がどこにいるかは、確率（見こみ）で予測する":
+        "Where the electron is, is predicted as a probability",
+      点が多いところ: "Where the dots are dense",
+      "＝見つかる確率が高い": "= high probability of finding it",
+      "「確実に」ではなく": "Not “with certainty”",
+      "「確率で」予測する": "but “as a probability”",
+    },
+    "bothe-counter": {
+      "計数管は、粒子が通ると電気の信号を出す":
+        "A counter tube gives an electrical signal when a particle passes",
+      "パルス（信号）": "Pulse (signal)",
+      粒子: "Particle",
+    },
+    "bothe-coincidence": {
+      "2本の計数管が同時に反応したときだけ記録する":
+        "A record is made only when both counter tubes respond together",
+      "同時？": "Together?",
+      "1つ記録": "One count",
+    },
+    "bothe-cosmic": {
+      "計数管をならべると、決まった向きに進む粒子だけを数えられる":
+        "Lined-up counter tubes count only particles travelling in a given direction",
+      まっすぐ通った粒子: "Particle passing straight through",
+      "→ 3本とも同時に反応": "→ all three respond together",
+      ななめの粒子: "Slanting particle",
+      "→ 数えない": "→ not counted",
+    },
   };

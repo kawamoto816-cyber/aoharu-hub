@@ -106,6 +106,8 @@ import { ZERNIKE_EN } from "./zernike";
 import { STAUDINGER_EN } from "./staudinger";
 import { KREBS_EN } from "./krebs";
 import { LIPMANN_EN } from "./lipmann";
+import { BORN_EN } from "./born";
+import { BOTHE_EN } from "./bothe";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -289,6 +291,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   staudinger: STAUDINGER_EN,
   krebs: KREBS_EN,
   lipmann: LIPMANN_EN,
+  born: BORN_EN,
+  bothe: BOTHE_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
