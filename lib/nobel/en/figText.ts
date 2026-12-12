@@ -2943,4 +2943,56 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1917年、表面は「チェス盤」のようだと考えた":
         "In 1917 he proposed that a surface is like a “chessboard”",
     },
+    "sherrington-question": {
+      "考えなくても体が動く「反射」は、どうおこるのか":
+        "How do “reflexes,” in which the body moves without thought, take place?",
+      しげき: "Stimulus",
+      筋肉が: "The muscle",
+      かってに動く: "moves by itself",
+      "意識しないで動く「反射」のしくみは？":
+        "How do reflexes, movements without awareness, work?",
+    },
+    "sherrington-pair": {
+      "片方の筋肉がちぢむと、反対がわの筋肉はゆるむ":
+        "When one muscle contracts, the muscle on the opposite side relaxes",
+      ちぢむ: "Contracts",
+      ゆるむ: "Relaxes",
+      "ゆるめる合図（抑制）も、反射の大切な役目":
+        "The signal to relax (inhibition) is also an important part of reflexes",
+    },
+    "sherrington-integrate": {
+      "脳とせきずいが、たくさんの反射をまとめてはたらかせる":
+        "The brain and spinal cord make many reflexes work together",
+      脳: "Brain",
+      せきずい: "Spinal cord",
+      "1906年『神経系の統合作用』にまとめた":
+        "Set out in 1906 in “The Integrative Action of the Nervous System”",
+    },
+    "adrian-question": {
+      "強いしげきのとき、神経の信号はどう変わる？":
+        "How does the nerve signal change with a strong stimulus?",
+      しげき: "Stimulus",
+      脳へ: "To the brain",
+      "1本の神経の信号は、とても小さい":
+        "The signal of a single nerve is very small",
+      "強いしげきでは、どう変わる？": "How does it change with a strong stimulus?",
+    },
+    "adrian-amp": {
+      "小さな信号を5,000倍に大きくして、1本の神経せんいを調べる":
+        "Amplifying the small signal 5,000 times to study a single nerve fibre",
+      小さな信号: "Small signal",
+      "5,000倍に": "Amplifier:",
+      大きくする装置: "5,000 times",
+      はかれる大きさ: "Measurable size",
+      "1本の神経せんいの信号を調べた":
+        "He examined the signals of a single nerve fibre",
+    },
+    "adrian-count": {
+      "信号の大きさは同じ。強いしげきでは回数がふえる":
+        "The size of the signal is the same. With a strong stimulus the number increases",
+      弱い: "Weak",
+      強い: "Strong",
+      "高さは同じ。強いと、回数がふえる（1928年）":
+        "Same height. Stronger means more signals (1928)",
+    },
   };
