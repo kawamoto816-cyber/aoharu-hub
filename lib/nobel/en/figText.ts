@@ -4034,4 +4034,48 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       間脳の場所ごとにちがう行動:
         "Different behaviour for each place in the interbrain",
     },
+    "giauque-question": {
+      "絶対温度0度で、完全な結晶のエントロピーは0になる？":
+        "At absolute zero, does the entropy of a perfect crystal become zero?",
+      完全な結晶: "Perfect crystal",
+      "0度で": "At zero:",
+      "ばらばらさ＝0？": "disorder = 0?",
+    },
+    "giauque-magnet": {
+      "磁場をかけてから外すと、温度が下がる":
+        "Applying a magnetic field and then removing it lowers the temperature",
+      磁場で向きをそろえる: "The field lines them up",
+      磁場を外すと温度が下がる: "Remove the field: temperature falls",
+    },
+    "giauque-cold": {
+      "絶対温度1度よりかなり低い温度をつくれた":
+        "Temperatures well below one degree absolute were produced",
+      "氷がとける（約273度）": "Ice melts (about 273 degrees)",
+      "1度": "1 degree",
+      "1度よりかなり低い": "Well below 1 degree",
+      絶対温度: "Absolute temperature",
+      "（目もりは目安）": "(Scale is a guide only)",
+    },
+    "powell-question": {
+      "陽子と中性子を結びつける力を伝える粒はある？":
+        "Is there a particle that carries the force binding protons and neutrons?",
+      陽子: "Proton",
+      中性子: "Neutron",
+      "中間子は本当にある？": "Does the meson really exist?",
+      湯川の予言: "Yukawa’s prediction",
+    },
+    "powell-emulsion": {
+      "乳剤の中を通った粒が、すじを残す":
+        "A particle passing through the emulsion leaves a track",
+      写真の乳剤: "Photographic emulsion",
+      "すじの長さ＝粒が進んだ道のり":
+        "Length of track = distance the particle travelled",
+    },
+    "powell-pion": {
+      "宇宙線が原子核にぶつかって、パイ中間子ができる":
+        "A cosmic ray collides with a nucleus and a pi-meson is produced",
+      宇宙線: "Cosmic ray",
+      原子核: "Nucleus",
+      "パイ中間子（1947年）": "Pi-meson (1947)",
+    },
   };
