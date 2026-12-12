@@ -5125,4 +5125,45 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       新しい量子電磁力学: "New quantum electrodynamics",
       "1948年": "1948",
     },
+    "woodward-carbon": {
+      "自然の中には、炭素をふくむ有機物がたくさんある":
+        "Nature contains a great many organic substances containing carbon",
+      "炭素（C）をふくむ有機物": "Organic substances containing carbon (C)",
+    },
+    "woodward-steps": {
+      "合成には、こみいったいくつもの段階が必要":
+        "Synthesis requires many complicated steps",
+      めざす物質: "Target substance",
+      いくつもの段階: "Many steps",
+    },
+    "woodward-list": {
+      "1950〜1960年代に合成した物質": "Substances synthesised in the 1950s–1960s",
+      キニーネ: "Quinine",
+      コレステロール: "Cholesterol",
+      コルチゾン: "Cortisone",
+      抗生物質: "Antibiotics",
+      クロロフィル: "Chlorophyll",
+      "1950〜1960年代に合成した物質の例":
+        "Examples of substances synthesised in the 1950s–1960s",
+    },
+    "rous-cell": {
+      "がんでは、細胞がふつうの決まりをこえてふえていく":
+        "In cancer, cells multiply beyond the usual rules",
+      ふつうの細胞: "Normal cells",
+      決まりをこえてふえる: "Multiplying beyond the rules",
+    },
+    "huggins-hormone": {
+      "病気の進み方が、ホルモンによって変わる":
+        "The course of the disease is changed by hormones",
+      ホルモン: "Hormones",
+      進み方が変わる: "The course changes",
+      "1940年ごろ": "Around 1940",
+    },
+    "huggins-balance": {
+      "男性ホルモンをおさえたり、女性ホルモンを加えたりすると、がんの進み方をおさえられた":
+        "Suppressing male hormones or adding female hormones held back the cancer",
+      男性ホルモンをおさえる: "Suppress male hormones",
+      女性ホルモンを加える: "Add female hormones",
+      進み方をおさえる: "Hold back the progress",
+    },
   };
