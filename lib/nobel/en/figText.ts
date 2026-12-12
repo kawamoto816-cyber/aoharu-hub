@@ -5109,4 +5109,20 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "目をさまし、新しいファージがつくられる":
         "They awaken and new phages are produced",
     },
+    "schwinger-magnet": {
+      "電子の磁気モーメントが、理論で考えたより少し大きかった":
+        "The electron’s magnetic moment was slightly larger than the theory predicted",
+      電子: "Electron",
+      理論: "Theory",
+      実験: "Experiment",
+      少し大きい: "Slightly larger",
+    },
+    "schwinger-renorm": {
+      "1948年、くりこみという方法で問題を解いた":
+        "1948: the problem was solved by renormalisation",
+      はじめの理論: "The first theory",
+      くりこみ: "Renormalisation",
+      新しい量子電磁力学: "New quantum electrodynamics",
+      "1948年": "1948",
+    },
   };
