@@ -98,6 +98,10 @@ export const GILBERT: NobelLaureate = {
       href: "/learn/nobel/sanger",
     },
     {
+      label: "ポール・バーグ（同じ年に受賞・組換え DNA）",
+      href: "/learn/nobel/berg",
+    },
+    {
       label: "アブドゥス・サラム（博士論文の先生）",
       href: "/learn/nobel/salam",
     },

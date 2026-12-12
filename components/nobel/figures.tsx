@@ -14721,6 +14721,77 @@ function EinthovenEcg() {
   );
 }
 
+function BergQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>DNA を人の手で組みかえることはできるのか</title>
+      <circle cx="90" cy="70" r="34" fill="none" stroke={BLUE} strokeWidth="5" />
+      <text x="90" y="128" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ウイルスの DNA
+      </text>
+      <rect x="200" y="62" width="110" height="16" rx="8" fill={RED} stroke={INK} strokeWidth="1.5" />
+      <text x="255" y="128" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細菌の DNA
+      </text>
+      <text x="165" y="76" textAnchor="middle" fontSize="18" fontWeight="900" fill={RED}>
+        ？
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" {...T}>
+        べつの生きものの DNA を、つなげられるか
+      </text>
+    </svg>
+  );
+}
+
+function BergJoin() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1972年、細菌の DNA をウイルスの DNA に組みこんだ</title>
+      <path d="M 180 30 A 50 50 0 1 0 229 90" fill="none" stroke={BLUE} strokeWidth="6" />
+      <path d="M 180 30 A 50 50 0 0 1 229 90" fill="none" stroke={RED} strokeWidth="6" />
+      <text x="70" y="84" textAnchor="middle" fontSize="10" fontWeight="900" fill={BLUE}>
+        ウイルスの DNA
+      </text>
+      <text x="285" y="52" textAnchor="middle" fontSize="10" fontWeight="900" fill={RED}>
+        細菌の DNA
+      </text>
+      <text x="180" y="84" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1972年
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="10" {...T}>
+        2つの生きものの部品でできた、はじめての DNA
+      </text>
+    </svg>
+  );
+}
+
+function BergUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>組換え DNA は、薬になる物質をつくる細菌への道をひらいた</title>
+      <rect x="20" y="50" width="100" height="44" rx="8" fill="#EEF1FB" stroke={BLUE} strokeWidth="1.5" />
+      <text x="70" y="76" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        組換え DNA
+      </text>
+      <path d="M 126 72 L 150 72" stroke={INK} strokeWidth="2" />
+      <path d="M 150 72 l -7 -5 v 10 z" fill={INK} />
+      <rect x="156" y="50" width="70" height="44" rx="22" fill="#FFF6D6" stroke={INK} strokeWidth="1.5" />
+      <text x="191" y="76" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細菌
+      </text>
+      <path d="M 232 72 L 256 72" stroke={INK} strokeWidth="2" />
+      <path d="M 256 72 l -7 -5 v 10 z" fill={INK} />
+      <rect x="262" y="50" width="80" height="44" rx="8" fill="#FDEDE8" stroke={RED} strokeWidth="1.5" />
+      <text x="302" y="76" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        薬になる物質
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="10" {...T}>
+        「遺伝子工学」とよばれる新しい技術が生まれた
+      </text>
+    </svg>
+  );
+}
+
 function HillQuestion() {
   return (
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
@@ -40279,6 +40350,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hill-question": HillQuestion,
   "hill-heat": HillHeat,
   "hill-phases": HillPhases,
+  "berg-question": BergQuestion,
+  "berg-join": BergJoin,
+  "berg-use": BergUse,
   "meyerhof-question": MeyerhofQuestion,
   "meyerhof-measure": MeyerhofMeasure,
   "meyerhof-cycle": MeyerhofCycle,
