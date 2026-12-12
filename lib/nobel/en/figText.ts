@@ -3291,4 +3291,44 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "レーヴィが示し、デールたちがくわしく調べた":
         "Shown by Loewi; studied in detail by Dale and colleagues",
     },
+    "davisson-question": {
+      "電子は、つぶだけでなく波としてもふるまう？":
+        "Do electrons behave not only as particles but also as waves?",
+      "電子（つぶ）": "Electron (particle)",
+      "波としても？": "Also a wave?",
+    },
+    "davisson-beam": {
+      電子の流れをニッケルの結晶にあてる:
+        "A stream of electrons is directed at a crystal of nickel",
+      電子を出す: "Electron source",
+      ニッケルの結晶: "Nickel crystal",
+      "1919年から研究、1924年からジャーマーと":
+        "Research from 1919; with Germer from 1924",
+    },
+    "davisson-pattern": {
+      "結晶から、波のような回折のもようがあらわれた":
+        "A wave-like diffraction pattern appeared from the crystal",
+      もよう: "Pattern",
+      "1927年 電子が波のように回折した":
+        "1927: electrons were diffracted like waves",
+    },
+    "gpthomson-question": {
+      "電子は、つぶなのに波のようにふるまう？":
+        "Do electrons, though particles, behave like waves?",
+      "電子（つぶ）": "Electron (particle)",
+      "波のようにも？": "Like a wave too?",
+    },
+    "gpthomson-film": {
+      "電子の流れを、とてもうすい金属の膜に通す":
+        "A stream of electrons is passed through a very thin metal film",
+      電子を出す: "Electron source",
+      うすい金属の膜: "Thin metal film",
+      もようを見る: "View the pattern",
+    },
+    "gpthomson-rings": {
+      "膜を通った電子が、回折のもようを作った":
+        "Electrons that passed through the film formed a diffraction pattern",
+      "波として説明できるもよう（回折）":
+        "A pattern explained by waves (diffraction)",
+    },
   };
