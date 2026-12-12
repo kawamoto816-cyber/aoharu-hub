@@ -5069,4 +5069,44 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       確率の計算: "Calculating probability",
       がしやすく: "made easier",
     },
+    "monod-question": {
+      "細胞の中の化学のはたらきは、DNA の遺伝子が決めている":
+        "The chemical processes in a cell are determined by the genes in DNA",
+      "DNA の遺伝子": "Genes in DNA",
+      タンパク質: "Protein",
+      "情報は、どうやって伝わる？": "How is the information passed on?",
+    },
+    "monod-messenger": {
+      "情報は「使い（メッセンジャー）」が運ぶ。それが RNA だった":
+        "The information is carried by a “messenger,” which turned out to be RNA",
+      "使い（RNA）": "Messenger (RNA)",
+      タンパク質: "Protein",
+    },
+    "monod-switch": {
+      "遺伝子がはたらくか止まるかも、遺伝子が自分で調節している":
+        "Whether a gene is on or off is also regulated by genes themselves",
+      はたらく: "On",
+      止まる: "Off",
+      "遺伝子のスイッチ（1960年代のはじめ）": "The gene switch (early 1960s)",
+    },
+    "lwoff-phage": {
+      "バクテリオファージは細菌にとりつき、遺伝子を中に入れる":
+        "A bacteriophage attaches to a bacterium and inserts its genes",
+      細菌: "Bacterium",
+      ファージ: "Phage",
+      遺伝子: "Genes",
+    },
+    "lwoff-latent": {
+      "ファージの遺伝子が細菌の遺伝子に入りこみ、ねむったままになる":
+        "The phage’s genes enter the bacterium’s genes and remain dormant",
+      "細菌の遺伝子（青）の中で、ファージの遺伝子（赤）がねむる":
+        "Phage genes (red) lie dormant within the bacterium’s genes (blue)",
+    },
+    "lwoff-uv": {
+      "紫外線がきっかけになって、新しいファージがつくられる":
+        "Triggered by ultraviolet light, new phages are produced",
+      紫外線: "Ultraviolet light",
+      "目をさまし、新しいファージがつくられる":
+        "They awaken and new phages are produced",
+    },
   };

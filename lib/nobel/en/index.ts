@@ -148,6 +148,8 @@ import { LYNEN_EN } from "./lynen";
 import { PROKHOROV_EN } from "./prokhorov";
 import { TOWNES_EN } from "./townes";
 import { FEYNMAN_EN } from "./feynman";
+import { JACOB_EN } from "./jacob";
+import { LWOFF_EN } from "./lwoff";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -373,6 +375,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   prokhorov: PROKHOROV_EN,
   townes: TOWNES_EN,
   feynman: FEYNMAN_EN,
+  jacob: JACOB_EN,
+  lwoff: LWOFF_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
