@@ -102,6 +102,8 @@ import { BLOCH_EN } from "./bloch";
 import { PURCELL_EN } from "./purcell";
 import { AMARTIN_EN } from "./amartin";
 import { WAKSMAN_EN } from "./waksman";
+import { ZERNIKE_EN } from "./zernike";
+import { STAUDINGER_EN } from "./staudinger";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -281,6 +283,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   purcell: PURCELL_EN,
   amartin: AMARTIN_EN,
   waksman: WAKSMAN_EN,
+  zernike: ZERNIKE_EN,
+  staudinger: STAUDINGER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

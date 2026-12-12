@@ -4225,4 +4225,38 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1943年、結核にきく最初の抗生物質":
         "1943: the first antibiotic effective against tuberculosis",
     },
+    "zernike-question": {
+      "すき通ったものを通ると、光の波が少しずれる":
+        "Passing through a transparent object shifts the light wave slightly",
+      すき通ったもの: "Transparent object",
+      波がずれる: "The wave shifts",
+    },
+    "zernike-phase": {
+      "2つの光を重ねると、強めあったり打ち消しあったりする":
+        "Combining the two beams makes them reinforce or cancel",
+      "2つの光を重ねる": "Combine the two beams",
+      明るく: "Brighter",
+      暗く: "Darker",
+    },
+    "zernike-cell": {
+      "すき通った細胞が、くっきり見える": "A transparent cell is seen clearly",
+      ふつうの顕微鏡: "Ordinary microscope",
+      位相差顕微鏡: "Phase contrast microscope",
+    },
+    "staudinger-question": {
+      "分子はどこまで大きくなれる？": "How large can a molecule become?",
+    },
+    "staudinger-chain": {
+      小さな分子が長い鎖のようにつながる:
+        "Small molecules link together like a long chain",
+      "長い鎖＝高分子（ポリマー）": "Long chain = macromolecule (polymer)",
+    },
+    "staudinger-plastic": {
+      "高分子の考えが、合成素材の土台になった":
+        "The idea of macromolecules became the foundation for synthetic materials",
+      プラスチック: "Plastics",
+      ゴム: "Rubber",
+      セルロース: "Cellulose",
+      どれも高分子の研究につながる: "All connected with research on macromolecules",
+    },
   };
