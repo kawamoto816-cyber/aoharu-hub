@@ -4259,4 +4259,36 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       セルロース: "Cellulose",
       どれも高分子の研究につながる: "All connected with research on macromolecules",
     },
+    "krebs-question": {
+      "栄養は細胞の中で、どうやってエネルギーになる？":
+        "How do nutrients become energy inside the cell?",
+      栄養: "Nutrients",
+      エネルギー: "Energy",
+    },
+    "krebs-cycle": {
+      "いくつもの段階をへて、ぐるっと回る回路":
+        "A cycle that goes round through a number of stages",
+      クエン酸回路: "Citric acid cycle",
+    },
+    "krebs-atp": {
+      "回路でできた物質は、最後にATPになる":
+        "Substances formed in the cycle finally become ATP",
+      回路: "Cycle",
+      "細胞の中のエネルギーのもと（1937年）":
+        "The source of energy inside the cell (1937)",
+    },
+    "lipmann-question": {
+      "回路の大切な一歩を進める物質が、まだ見つかっていない":
+        "The substance that carries forward a key step of the cycle is not yet found",
+      クエン酸回路: "Citric acid cycle",
+      足りない物質: "Missing substance",
+    },
+    "lipmann-coa": {
+      "補酵素Aとタンパク質がいっしょになって、酵素としてはたらく":
+        "Coenzyme A and a protein join to act as an enzyme",
+      補酵素A: "Coenzyme A",
+      タンパク質: "Protein",
+      酵素: "Enzyme",
+      反応の大切な一歩を進める: "Carries forward a key step of the reaction",
+    },
   };
