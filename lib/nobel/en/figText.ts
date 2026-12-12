@@ -4121,4 +4121,47 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       関節リウマチなど: "Rheumatoid arthritis etc.",
       "1940年代の終わり（ヘンチとともに）": "End of the 1940s (with Hench)",
     },
+    "cockcroft-question": {
+      "アルファ粒子では、起こせる反応が少なかった":
+        "With alpha particles, few reactions could be brought about",
+      アルファ粒子: "Alpha particle",
+      原子核: "Nucleus",
+      起こせる反応はわずか: "Only a few reactions possible",
+    },
+    "cockcroft-accel": {
+      強い電気で陽子を速くする加速器:
+        "An accelerator that speeds up protons with strong electricity",
+      強い電気の力: "Strong electric force",
+      加速器で陽子をどんどん速く:
+        "The accelerator makes protons faster and faster",
+    },
+    "cockcroft-split": {
+      "リチウムの原子核が、2つのアルファ粒子に分かれた":
+        "The lithium nucleus split into two alpha particles",
+      陽子: "Proton",
+      リチウム: "Lithium",
+      "アルファ粒子×2": "Alpha particles ×2",
+    },
+    "theiler-question": {
+      "黄熱の原因は何？": "What causes yellow fever?",
+      黄熱: "Yellow fever",
+      "原因は何？": "What is the cause?",
+      "どう防ぐ？": "How to prevent it?",
+      熱帯で多くの命をうばってきた: "It has taken many lives in the tropics",
+    },
+    "theiler-virus": {
+      "原因は細菌ではなく、とても小さなウイルス":
+        "The cause is not a bacterium but a very small virus",
+      "細菌？": "Bacterium?",
+      ウイルス: "Virus",
+      "1927年までにわかった": "Known by 1927",
+    },
+    "theiler-vaccine": {
+      "ウイルスを弱くして、ワクチン17Dに":
+        "Weakening the virus to make the vaccine 17D",
+      ウイルス: "Virus",
+      弱いウイルス: "Weakened virus",
+      "17D（もっと弱い）": "17D (still weaker)",
+      "1937年、人のワクチンへ": "1937: a vaccine for people",
+    },
   };
