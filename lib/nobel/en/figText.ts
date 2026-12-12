@@ -4947,4 +4947,37 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       陽子と中性子: "Proton and neutron",
       "＝ 同じ力": "= the same force",
     },
+    "ziegler-catalyst": {
+      "触媒は反応をはやめるが、できあがったものの一部にはならない":
+        "A catalyst speeds up the reaction but does not become part of the product",
+      アルミニウムの触媒: "Aluminium catalyst",
+      "できたくさり（触媒は入らない）": "Finished chain (no catalyst in it)",
+    },
+    "ziegler-step": {
+      "分子がくさりとアルミニウムのあいだに入りこみ、くさりが1つずつのびる":
+        "A molecule slips in between chain and aluminium; the chain grows one unit at a time",
+      "あたらしい分子が入りこむ → くさりが1つのびる":
+        "A new molecule slips in → the chain grows by one",
+    },
+    "townes-stimulated": {
+      "光のつぶが原子に当たると、同じエネルギーのつぶがもう1つ出る（誘導放出）":
+        "A photon striking an atom releases another of the same energy (stimulated emission)",
+      "光のつぶ1つ": "One photon",
+      "同じつぶが2つに": "Two identical photons",
+      原子のエネルギーの段: "Energy levels of the atom",
+    },
+    "basov-ammonia": {
+      "アンモニアの分子の流れを使って、そろったマイクロ波を出す分子発振器":
+        "A molecular oscillator giving coherent microwaves from a beam of ammonia molecules",
+      発振器: "Oscillator",
+      アンモニアの分子の流れ: "Beam of ammonia molecules",
+      そろったマイクロ波: "Coherent microwaves",
+    },
+    "basov-semiconductor": {
+      "ガリウムヒ素の結晶に電流を流して、光を出す半導体のレーザー":
+        "A semiconductor laser: current through a gallium arsenide crystal gives light",
+      ガリウムヒ素: "Gallium arsenide",
+      電流: "Current",
+      "そろった光（レーザー）": "Coherent light (laser)",
+    },
   };

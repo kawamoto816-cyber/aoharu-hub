@@ -140,6 +140,8 @@ import { GOEPPERTMAYER_EN } from "./goeppertmayer";
 import { JENSEN_EN } from "./jensen";
 import { NATTA_EN } from "./natta";
 import { WIGNER_EN } from "./wigner";
+import { ZIEGLER_EN } from "./ziegler";
+import { BASOV_EN } from "./basov";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -357,6 +359,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   jensen: JENSEN_EN,
   natta: NATTA_EN,
   wigner: WIGNER_EN,
+  ziegler: ZIEGLER_EN,
+  basov: BASOV_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
