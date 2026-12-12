@@ -74,6 +74,8 @@ import { DOISY_EN } from "./doisy";
 import { ERLANGER_EN } from "./erlanger";
 import { GASSER_EN } from "./gasser";
 import { PAULI_EN } from "./pauli";
+import { VIRTANEN_EN } from "./virtanen";
+import { FLEMING_EN } from "./fleming";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -225,6 +227,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   erlanger: ERLANGER_EN,
   gasser: GASSER_EN,
   pauli: PAULI_EN,
+  virtanen: VIRTANEN_EN,
+  fleming: FLEMING_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

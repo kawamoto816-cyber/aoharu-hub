@@ -3653,4 +3653,66 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "原子核の中の陽子・中性子にもあてはまる":
         "It also applies to the protons and neutrons in the nucleus",
     },
+    "virtanen-question": {
+      "夏の牧草の栄養を、冬までどう守る？":
+        "How can the nutrients of summer grass be kept until winter?",
+      夏の牧草: "Summer grass",
+      冬: "Winter",
+      "栄養は守れる？": "Can the nutrients be kept?",
+    },
+    "virtanen-acid": {
+      "酸を加えて、牧草の中の変化をおさえる":
+        "Adding acid checks the changes in the fodder grass",
+      "塩酸・硫酸": "Hydrochloric / sulphuric acid",
+      タンパク質: "Proteins",
+      ビタミン: "Vitamins",
+      のこる: "are kept",
+      "AIV法（1932年）": "AIV method (1932)",
+    },
+    "virtanen-milk": {
+      "保存した牧草で、一年じゅう栄養のある牛乳":
+        "With preserved fodder, nutritious milk all year round",
+      春: "Spring",
+      夏: "Summer",
+      秋: "Autumn",
+      冬: "Winter",
+      冬でも栄養のある牛乳: "Nutritious milk even in winter",
+    },
+    "fleming-plate": {
+      "細菌を育てている丸い皿にカビが生え、カビのまわりだけ細菌が消えている、という図":
+        "A mould has grown on a round dish of bacteria, and the bacteria have vanished only around the mould",
+      たまたま生えたカビ: "A mould that grew by chance",
+      まわりだけ: "Only around it",
+      細菌が消えている: "the bacteria are gone",
+      細菌のかたまり: "Colonies of bacteria",
+      細菌を育てている皿: "Dish for growing bacteria",
+    },
+    "fleming-dilute": {
+      "カビを育てた液を500倍から800倍にうすめても、細菌がふえるのをおさえた、という図":
+        "Even diluted 500 to 800 times, the liquid in which the mould was grown stopped bacteria from multiplying",
+      カビを育てた液: "Mould culture liquid",
+      うすめる: "Dilute",
+      "500〜800倍": "500–800 times",
+      細菌が: "Bacteria do",
+      ふえない: "not multiply",
+      "それほどうすめても、ブドウ球菌がふえるのをおさえた":
+        "Even so diluted, it stopped staphylococci from multiplying",
+    },
+    "fleming-timeline": {
+      "1922年にリゾチーム、1928年にカビに気づく、1929年に論文、1938年にオックスフォードで研究が決まる、1941年に人への使用の結果、1945年にノーベル賞、という年表":
+        "Timeline: lysozyme in 1922, the mould noticed in 1928, the paper in 1929, research decided at Oxford in 1938, results of use in humans in 1941, Nobel Prize in 1945",
+      リゾ: "Lyso-",
+      チーム: "zyme",
+      カビに: "Mould",
+      気づく: "noticed",
+      論文: "Paper",
+      オックス: "Oxford",
+      フォード: "research",
+      人への: "Use in",
+      使用の結果: "humans",
+      ノーベル: "Nobel",
+      賞: "Prize",
+      "カビに気づいてから、薬になるまで10年あまり":
+        "A little over ten years from noticing the mould to a medicine",
+    },
   };
