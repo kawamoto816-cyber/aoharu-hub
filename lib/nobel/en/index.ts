@@ -94,6 +94,8 @@ import { PMULLER_EN } from "./pmuller";
 import { WHESS_EN } from "./whess";
 import { GIAUQUE_EN } from "./giauque";
 import { POWELL_EN } from "./powell";
+import { DIELS_EN } from "./diels";
+import { KENDALL_EN } from "./kendall";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -265,6 +267,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   whess: WHESS_EN,
   giauque: GIAUQUE_EN,
   powell: POWELL_EN,
+  diels: DIELS_EN,
+  kendall: KENDALL_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

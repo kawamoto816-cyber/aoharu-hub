@@ -4078,4 +4078,47 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       原子核: "Nucleus",
       "パイ中間子（1947年）": "Pi-meson (1947)",
     },
+    "diels-question": {
+      二重結合を2つもつジエン: "A diene, with two double bonds",
+      "ジエン（二重結合が2つ）": "Diene (two double bonds)",
+      "輪にできる？": "Can it form a ring?",
+    },
+    "diels-ring": {
+      "ジエンともう1つの物質から、炭素6つの輪ができる":
+        "A diene and another substance form a ring of six carbons",
+      ジエン: "Diene",
+      もう1つの物質: "Another substance",
+      "炭素6つの輪（1928年）": "Ring of six carbons (1928)",
+    },
+    "diels-industry": {
+      ジエン合成が使われたもの: "Where the diene synthesis was used",
+      ジエン合成: "Diene synthesis",
+      プラスチック: "Plastics",
+      合成ゴム: "Synthetic rubber",
+      自然の複雑な物質: "Complicated natural substances",
+    },
+    "kendall-question": {
+      腎臓の上にある副腎: "The adrenal glands, above the kidneys",
+      副腎: "Adrenal gland",
+      腎臓: "Kidney",
+      "何を出している？": "What does it release?",
+    },
+    "kendall-isolate": {
+      "2つの場所で、別々に同じ研究":
+        "The same research, independently, in two places",
+      ケンダル: "Kendall",
+      ロチェスター: "Rochester",
+      ライヒシュタイン: "Reichstein",
+      チューリッヒ: "Zurich",
+      "副腎皮質のホルモンをとり出す（1930年代の半ば）":
+        "Isolating the hormones of the adrenal cortex (mid-1930s)",
+    },
+    "kendall-cortisone": {
+      コルチゾンが炎症の治療に使われた:
+        "Cortisone was used to treat inflammation",
+      コルチゾン: "Cortisone",
+      炎症をおさえる: "Suppresses inflammation",
+      関節リウマチなど: "Rheumatoid arthritis etc.",
+      "1940年代の終わり（ヘンチとともに）": "End of the 1940s (with Hench)",
+    },
   };
