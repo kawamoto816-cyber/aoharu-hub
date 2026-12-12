@@ -4600,4 +4600,40 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "2本のくさりと、そのつながり（1955年）・イメージ":
         "The two chains and their links (1955); illustrative",
     },
+    "heyrovsky-question": {
+      "液の中に、どんな物質がどれだけとけている？":
+        "Which substances are dissolved in the liquid, and how much?",
+      "何が、どれだけ入っている？": "What is in it, and how much?",
+    },
+    "heyrovsky-mercury": {
+      "2つの電極の1つに、水銀がしたたる電極を使う":
+        "One of the two electrodes is a dropping mercury electrode",
+      水銀がしたたる電極: "Dropping mercury electrode",
+      "もう1つの電極": "The other electrode",
+    },
+    "heyrovsky-curve": {
+      "決まった電圧で電流が急にふえ、ふえる高さが量を示す":
+        "At a fixed voltage the current rises sharply; the height shows the amount",
+      物質ごとに決まった電圧: "Voltage fixed for each substance",
+      "高さ＝量": "Height = amount",
+      電圧: "Voltage",
+      電流: "Current",
+    },
+    "kornberg-question": {
+      "DNA は、どの酵素がつくる？": "Which enzyme makes DNA?",
+      "どの酵素がつくる？": "Which enzyme makes it?",
+    },
+    "kornberg-bacteria": {
+      "細菌を調べて、酵素を取り出す": "Studying bacteria and isolating the enzyme",
+      DNAポリメラーゼ: "DNA polymerase",
+      細菌: "Bacteria",
+    },
+    "kornberg-copy": {
+      "もとの DNA を手本に、部品から写しをつくる":
+        "Using the original DNA as a template, a copy is built from the parts",
+      酵素: "Enzyme",
+      "手本の DNA": "Template DNA",
+      できていく写し: "Copy being made",
+      "部品（ヌクレオチド）": "Parts (nucleotides)",
+    },
   };
