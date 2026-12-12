@@ -2509,4 +2509,45 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "分子の重さ・大きさ・形": "Weight, size and shape of molecules",
       まじりものもわかる: "Impurities show too",
     },
+    "compton-question": {
+      "光は波なのか、つぶなのか": "Is light a wave or a particle?",
+      "波？": "Wave?",
+      "つぶ？": "Particle?",
+      "X線（目に見えない光のなかま）": "X-rays (a kind of invisible light)",
+    },
+    "compton-hit": {
+      X線を電子にあてる: "X-rays strike an electron",
+      X線: "X-rays",
+      電子: "Electron",
+      はねかえったX線: "Scattered X-rays",
+      電子もとび出す: "The electron recoils too",
+    },
+    "compton-wave": {
+      "はねかえったX線は、波長が長くなる":
+        "The scattered X-rays have a longer wavelength",
+      あてる前: "Before",
+      はねかえり: "Scattered",
+      "波長がのびた ＝ エネルギーの一部が電子にわたった":
+        "Longer wavelength = part of the energy went to the electron",
+    },
+    "ctrwilson-question": {
+      "電気をもった小さなつぶの通り道は、目に見えない":
+        "The paths of small charged particles cannot be seen",
+      "つぶが通っても、何も見えない":
+        "A particle passes, but nothing can be seen",
+    },
+    "ctrwilson-drop": {
+      "空気をふくらませると、イオンのまわりに水のつぶができる":
+        "When the air is expanded, drops of water form around ions",
+      イオン: "Ion",
+      水のつぶがつく: "Water drops form",
+      "空気と水蒸気をふくらませる（体積をふやす）":
+        "Expand the air and water vapour (increase the volume)",
+    },
+    "ctrwilson-track": {
+      "水のつぶがならんで、通り道が雲のすじとして見える":
+        "Drops of water line up, and the path appears as a trail of cloud",
+      "通り道が「雲のすじ」になって、写真にとれる":
+        "The path becomes a “trail of cloud” and can be photographed",
+    },
   };
