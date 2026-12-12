@@ -76,6 +76,8 @@ import { GASSER_EN } from "./gasser";
 import { PAULI_EN } from "./pauli";
 import { VIRTANEN_EN } from "./virtanen";
 import { FLEMING_EN } from "./fleming";
+import { FLOREY_EN } from "./florey";
+import { CHAIN_EN } from "./chain";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -229,6 +231,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   pauli: PAULI_EN,
   virtanen: VIRTANEN_EN,
   fleming: FLEMING_EN,
+  florey: FLOREY_EN,
+  chain: CHAIN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

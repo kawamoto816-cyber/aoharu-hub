@@ -3715,4 +3715,44 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "カビに気づいてから、薬になるまで10年あまり":
         "A little over ten years from noticing the mould to a medicine",
     },
+    "florey-question": {
+      "ペニシリンは本当にくすりになる？":
+        "Can penicillin really become a medicine?",
+      ペニシリン: "Penicillin",
+      くすり: "Medicine",
+      "こわれやすく、純粋につくるのがむずかしい":
+        "Breaks down easily; hard to produce pure",
+    },
+    "florey-team": {
+      "フローリーとチェインが、科学者のチームをひきいる":
+        "Florey and Chain lead a team of scientists",
+      フローリー: "Florey",
+      チェイン: "Chain",
+      "1939年 チームをひきいる": "1939: leading the team",
+    },
+    "florey-medicine": {
+      "ペニシリンが、体の中で細菌をたおす":
+        "Penicillin defeats bacteria inside the body",
+      "1940年の報告：体の中で細菌をたおすくすり":
+        "1940 report: a medicine that defeats bacteria in the body",
+    },
+    "chain-question": {
+      "ペニシリンはこわれやすく、純粋にとり出せなかった":
+        "Penicillin breaks down easily and could not be isolated pure",
+      ほかの物質とまざったまま: "Still mixed with other substances",
+      こわれやすい: "Breaks down easily",
+    },
+    "chain-purify": {
+      "まざった液から、ペニシリンだけをとり出す":
+        "Isolating penicillin alone from the mixed liquid",
+      "調べなおす（1939年〜）": "Re-investigated (from 1939)",
+      純粋なペニシリン: "Pure penicillin",
+    },
+    "chain-medicine": {
+      "くすりとして、多くの量をつくれるように":
+        "It could be produced in large quantities as a medicine",
+      少し: "A little",
+      多くの量をつくれるように: "Produced in large quantities",
+      感染症をなおすはたらき: "The power to cure infectious diseases",
+    },
   };
