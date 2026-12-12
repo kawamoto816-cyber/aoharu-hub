@@ -3423,4 +3423,44 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       呼吸: "Breathing",
       血液の成分をはかる: "Measures the composition of the blood",
     },
+    "kuhn-question": {
+      "カロテンには、いくつかの種類があるらしい":
+        "There seem to be several kinds of carotene",
+      カロテン: "Carotene",
+      ビタミンAのもと: "Precursor of vitamin A",
+      "何種類ある？": "How many kinds?",
+    },
+    "kuhn-chromatography": {
+      "まざった物質を、分けてとり出す（クロマトグラフィー）":
+        "Separating and isolating mixed substances (chromatography)",
+      まざった物質: "Mixed substances",
+      分かれて出てくる: "Come out separated",
+    },
+    "kuhn-carotenes": {
+      "3種類めのカロテンと、8種類の新しいカロテノイド":
+        "A third carotene, and eight new carotenoids",
+      "3種類めのカロテン（1933年）": "The third carotene (1933)",
+      "新しいカロテノイド8種類": "Eight new carotenoids",
+    },
+    "lawrence-question": {
+      "つぶを速くするには、とても高い電圧が必要だった":
+        "Making particles fast required a very high voltage",
+      原子核: "Nucleus",
+      速いつぶほど入りこみやすい: "Faster particles enter more easily",
+      "でも、とても高い電圧が必要": "But a very high voltage is needed",
+    },
+    "lawrence-spiral": {
+      "電気と磁石の力で、渦まきのように回しながら速くする":
+        "Electric and magnetic forces speed up particles while sending them round in a spiral",
+      磁石の力で: "Magnetic force:",
+      回る: "goes round",
+      電気の力で: "Electric force:",
+      速くなる: "speeds up",
+    },
+    "lawrence-isotopes": {
+      "速いつぶを原子にぶつけて、放射性同位体が見つかった":
+        "Radioactive isotopes were found by making fast particles strike atoms",
+      原子: "Atom",
+      放射性同位体が数百種類: "Hundreds of radioactive isotopes",
+    },
   };

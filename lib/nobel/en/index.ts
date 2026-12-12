@@ -62,6 +62,8 @@ import { HAWORTH_EN } from "./haworth";
 import { KARRER_EN } from "./karrer";
 import { SZENTGYORGYI_EN } from "./szentgyorgyi";
 import { HEYMANS_EN } from "./heymans";
+import { KUHN_EN } from "./kuhn";
+import { LAWRENCE_EN } from "./lawrence";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -201,6 +203,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   karrer: KARRER_EN,
   szentgyorgyi: SZENTGYORGYI_EN,
   heymans: HEYMANS_EN,
+  kuhn: KUHN_EN,
+  lawrence: LAWRENCE_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
