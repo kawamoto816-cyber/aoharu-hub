@@ -6426,4 +6426,53 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       合わせる: "Match",
       "腎臓の移植が うまくいきやすい": "Kidney transplant more likely to succeed",
     },
+    "laserspec-levels": {
+      "電子はエネルギーの段をうつるとき、決まった色の光を出したり吸ったりする":
+        "When electrons move between energy steps, they give off or take in light of a particular color",
+      段: "Steps",
+      決まった色の光: "Light of a set color",
+      "光を調べれば 原子のようすがわかる": "Studying light reveals the atom",
+    },
+    "laserspec-laser": {
+      "波がそろったレーザーの光で、エネルギーの段をとても正確にはかる（1960年代）":
+        "Laser light with waves in step measures energy levels very precisely (1960s)",
+      レーザー: "Laser",
+      波がそろった光: "Light with waves in step",
+      原子: "Atom",
+      とても正確にはかれる: "Very precise measurement",
+      "1960年代": "1960s",
+    },
+    "laserspec-use": {
+      "レーザー分光学は、原子や分子を細かく調べる道具になった":
+        "Laser spectroscopy became a tool for studying atoms and molecules in detail",
+      水素の研究: "Hydrogen research",
+      大切な数が正確に: "A key number, precisely",
+      エンジン: "Engines",
+      燃え方を調べる: "Studying combustion",
+      原子や分子を細かく調べる道具: "A tool for studying atoms and molecules",
+    },
+    "esca-photon": {
+      "エネルギーの大きい光が当たると、電子が原子から飛び出す（光電効果）":
+        "When light with enough energy strikes an atom, an electron flies out (the photoelectric effect)",
+      "光（X線など）": "Light (e.g. X-rays)",
+      原子: "Atom",
+      電子が飛び出す: "Electron flies out",
+      光電効果: "Photoelectric effect",
+    },
+    "esca-measure": {
+      "飛び出した電子のエネルギーをはかり、原子のエネルギーの段を正確に決めた（1950年代）":
+        "Measuring the energy of ejected electrons fixed atomic energy levels precisely (1950s)",
+      原子: "Atom",
+      電子: "Electron",
+      エネルギーを: "Instrument that",
+      細かくはかる装置: "measures energy finely",
+      "1950年代 シーグバーンたち": "1950s: Siegbahn and colleagues",
+    },
+    "esca-use": {
+      "電子のエネルギーのわずかなちがいから、原子のまわりのようすもわかる（ESCA）":
+        "Tiny differences in electron energy also reveal the atom’s surroundings (ESCA)",
+      ものの表面: "Surface of a material",
+      "どの原子が、どんなまわりにいるか": "Which atoms, in what surroundings",
+      "ESCA（化学分析のための電子分光法）": "ESCA (electron spectroscopy for chemical analysis)",
+    },
   };

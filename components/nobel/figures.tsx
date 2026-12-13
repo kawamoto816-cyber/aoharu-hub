@@ -40205,6 +40205,156 @@ function MhcMatch() {
   );
 }
 
+function LaserspecLevels() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子はエネルギーの段をうつるとき、決まった色の光を出したり吸ったりする</title>
+      <line x1="60" y1="40" x2="170" y2="40" stroke={INK} strokeWidth="2" />
+      <line x1="60" y1="75" x2="170" y2="75" stroke={INK} strokeWidth="2" />
+      <line x1="60" y1="110" x2="170" y2="110" stroke={INK} strokeWidth="2" />
+      <circle cx="115" cy="110" r="6" fill={BLUE} />
+      <line x1="115" y1="102" x2="115" y2="50" stroke={BLUE} strokeWidth="2" />
+      <polygon points="109,52 115,42 121,52" fill={BLUE} />
+      <text x="40" y="78" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        段
+      </text>
+      <path d="M190 75 q8 -10 16 0 t16 0 t16 0 t16 0" fill="none" stroke={RED} strokeWidth="2" />
+      <text x="285" y="70" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        決まった色の光
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        光を調べれば 原子のようすがわかる
+      </text>
+    </svg>
+  );
+}
+
+function LaserspecLaser() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>波がそろったレーザーの光で、エネルギーの段をとても正確にはかる（1960年代）</title>
+      <rect x="30" y="55" width="70" height="40" rx="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="65" y="79" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        レーザー
+      </text>
+      <line x1="100" y1="68" x2="230" y2="68" stroke={RED} strokeWidth="2" />
+      <line x1="100" y1="75" x2="230" y2="75" stroke={RED} strokeWidth="2" />
+      <line x1="100" y1="82" x2="230" y2="82" stroke={RED} strokeWidth="2" />
+      <text x="165" y="58" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        波がそろった光
+      </text>
+      <circle cx="265" cy="75" r="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        原子
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        とても正確にはかれる
+      </text>
+      <text x="180" y="153" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={GRAY}>
+        1960年代
+      </text>
+    </svg>
+  );
+}
+
+function LaserspecUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>レーザー分光学は、原子や分子を細かく調べる道具になった</title>
+      <rect x="25" y="40" width="140" height="56" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="64" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        水素の研究
+      </text>
+      <text x="95" y="82" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        大切な数が正確に
+      </text>
+      <rect x="195" y="40" width="140" height="56" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="64" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        エンジン
+      </text>
+      <text x="265" y="82" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        燃え方を調べる
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        原子や分子を細かく調べる道具
+      </text>
+    </svg>
+  );
+}
+
+function EscaPhoton() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>エネルギーの大きい光が当たると、電子が原子から飛び出す（光電効果）</title>
+      <path d="M30 60 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke={RED} strokeWidth="2" />
+      <text x="70" y="45" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        光（X線など）
+      </text>
+      <circle cx="170" cy="75" r="30" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="170" y="79" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        原子
+      </text>
+      <line x1="200" y1="65" x2="270" y2="40" stroke={INK} strokeWidth="2" />
+      <circle cx="280" cy="37" r="7" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="290" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電子が飛び出す
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        光電効果
+      </text>
+    </svg>
+  );
+}
+
+function EscaMeasure() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>飛び出した電子のエネルギーをはかり、原子のエネルギーの段を正確に決めた（1950年代）</title>
+      <circle cx="70" cy="75" r="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        原子
+      </text>
+      <line x1="92" y1="75" x2="170" y2="75" stroke={INK} strokeWidth="2" />
+      <polygon points="168,69 178,75 168,81" fill={INK} />
+      <text x="130" y="65" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電子
+      </text>
+      <rect x="185" y="50" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="250" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        エネルギーを
+      </text>
+      <text x="250" y="87" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細かくはかる装置
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1950年代 シーグバーンたち
+      </text>
+    </svg>
+  );
+}
+
+function EscaUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子のエネルギーのわずかなちがいから、原子のまわりのようすもわかる（ESCA）</title>
+      <rect x="40" y="90" width="280" height="22" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <text x="180" y="105" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ものの表面
+      </text>
+      <line x1="110" y1="88" x2="90" y2="45" stroke={INK} strokeWidth="1.5" />
+      <circle cx="88" cy="40" r="6" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <line x1="250" y1="88" x2="270" y2="45" stroke={INK} strokeWidth="1.5" />
+      <circle cx="272" cy="40" r="6" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <text x="180" y="55" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        どの原子が、どんなまわりにいるか
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ESCA（化学分析のための電子分光法）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -40999,6 +41149,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "mhc-reject": MhcReject,
   "mhc-tag": MhcTag,
   "mhc-match": MhcMatch,
+  "laserspec-levels": LaserspecLevels,
+  "laserspec-laser": LaserspecLaser,
+  "laserspec-use": LaserspecUse,
+  "esca-photon": EscaPhoton,
+  "esca-measure": EscaMeasure,
+  "esca-use": EscaUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
