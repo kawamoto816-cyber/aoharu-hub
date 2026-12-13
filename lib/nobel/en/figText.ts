@@ -5792,4 +5792,53 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       力がつりあう温度: "Temperature where forces balance",
       "→ とけていないときと同じくらいの長さ": "→ about the same length as undissolved",
     },
+    "hewish-antenna": {
+      "たくさんのアンテナを並べた大きな装置で、空を広く調べた（1967年に完成）":
+        "A large array of many antennas surveyed the sky widely (completed in 1967)",
+      空からとどく電波: "Radio waves from the sky",
+      たくさんのアンテナを並べた大きな装置: "A large array of many antennas",
+      "1967年に完成、7月から空の調査": "Completed 1967; sky survey from July",
+    },
+    "hewish-pulse": {
+      "電波が、短い合図のように、とても決まった間かくでとどいていた":
+        "Radio waves arrived like short signals at very regular intervals",
+      同じ間かく: "Equal intervals",
+      "電波の「パルス」（短い合図）": "Radio “pulses” (short signals)",
+      "時間 →": "Time →",
+      大学院生のジョスリン・ベルが気づいた: "Noticed by graduate student Jocelyn Bell",
+    },
+    "hewish-neutron": {
+      "パルサーの中心には、とても小さくつまった星（中性子星）がある":
+        "At the centre of a pulsar is a very small, dense star (a neutron star)",
+      パルサー: "Pulsar",
+      "中心は「中性子星」": "Centre: a “neutron star”",
+      とても小さく: "Very small,",
+      ぎゅっとつまった星: "tightly packed star",
+      本当にあると示せた: "Shown really to exist",
+    },
+    "palade-question": {
+      "タンパク質は細胞の中のどこでつくられ、どこを通るのか":
+        "Where in the cell are proteins made, and where do they go?",
+      タンパク質: "Protein",
+      どこで: "Where are",
+      "つくられる？": "they made?",
+      どこを: "Where do",
+      "通る？": "they go?",
+      細胞: "Cell",
+    },
+    "palade-ribosome": {
+      "電子顕微鏡で、細胞の中に小さなつぶがたくさんあることに気づいた":
+        "With the electron microscope he noticed many tiny particles in the cell",
+      "小さなつぶが たくさん": "Many tiny particles",
+      電子: "Electron",
+      顕微鏡で: "microscope",
+    },
+    "palade-path": {
+      "リボソームでタンパク質がつくられ、細胞の中の決まった道すじを通っていく":
+        "Proteins are made at ribosomes and follow a set route through the cell",
+      リボソーム: "Ribosome",
+      つくる場所: "Where they are made",
+      タンパク質が通っていく道すじ: "Route the proteins follow",
+      "1955年ごろ": "Around 1955",
+    },
   };

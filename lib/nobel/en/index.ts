@@ -190,6 +190,8 @@ import { WILKINSON_EN } from "./wilkinson";
 import { CLAUDE_EN } from "./claude";
 import { DEDUVE_EN } from "./deduve";
 import { FLORY_EN } from "./flory";
+import { HEWISH_EN } from "./hewish";
+import { PALADE_EN } from "./palade";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -457,6 +459,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   claude: CLAUDE_EN,
   deduve: DEDUVE_EN,
   flory: FLORY_EN,
+  hewish: HEWISH_EN,
+  palade: PALADE_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
