@@ -223,6 +223,11 @@ import { SALAM_EN } from "./salam";
 import { WEINBERG_EN } from "./weinberg";
 import { HCBROWN_EN } from "./hcbrown";
 import { HOUNSFIELD_EN } from "./hounsfield";
+import { WITTIG_EN } from "./wittig";
+import { BERG_EN } from "./berg";
+import { GILBERT_EN } from "./gilbert";
+import { CRONIN_EN } from "./cronin";
+import { FITCH_EN } from "./fitch";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -523,6 +528,11 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   weinberg: WEINBERG_EN,
   hcbrown: HCBROWN_EN,
   hounsfield: HOUNSFIELD_EN,
+  wittig: WITTIG_EN,
+  berg: BERG_EN,
+  gilbert: GILBERT_EN,
+  cronin: CRONIN_EN,
+  fitch: FITCH_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

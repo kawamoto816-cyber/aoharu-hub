@@ -6320,4 +6320,85 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       化合物C: "Compound C",
       くすりなどをつくるのに使われている: "Used in making medicines and more",
     },
+    "wittig-double": {
+      "リンと炭素の化合物を反応させると、炭素どうしの二重結合をもつ化合物ができる（1953年）":
+        "Reacting a compound of phosphorus and carbon gives a compound with a carbon–carbon double bond (1953)",
+      リンと炭素の化合物: "Phosphorus–carbon compound",
+      炭素の化合物: "Carbon compound",
+      炭素どうしの二重結合: "Carbon–carbon double bond",
+      "1953年 ウィッティヒ反応": "1953: the Wittig reaction",
+    },
+    "wittig-vitamin": {
+      "この反応で、ビタミンAのような体ではたらく物質も人の手でつくれる":
+        "With this reaction, substances that work in the body, such as vitamin A, can be made by people",
+      ウィッティヒ反応: "Wittig reaction",
+      ビタミンA: "Vitamin A",
+      "体ではたらく物質も 人の手でつくれる": "Substances that work in the body can be made",
+    },
+    "berg-question": {
+      "DNA を人の手で組みかえることはできるのか": "Can people recombine DNA?",
+      "ウイルスの DNA": "Viral DNA",
+      "細菌の DNA": "Bacterial DNA",
+      "べつの生きものの DNA を、つなげられるか": "Can DNA from different living things be joined?",
+    },
+    "berg-join": {
+      "1972年、細菌の DNA をウイルスの DNA に組みこんだ":
+        "1972: bacterial DNA was inserted into viral DNA",
+      "ウイルスの DNA": "Viral DNA",
+      "細菌の DNA": "Bacterial DNA",
+      "1972年": "1972",
+      "2つの生きものの部品でできた、はじめての DNA": "The first DNA made of parts from two living things",
+    },
+    "berg-use": {
+      "組換え DNA は、薬になる物質をつくる細菌への道をひらいた":
+        "Recombinant DNA opened the way to bacteria that make medicinal substances",
+      "組換え DNA": "Recombinant DNA",
+      細菌: "Bacteria",
+      薬になる物質: "Medicinal substance",
+      "「遺伝子工学」とよばれる新しい技術が生まれた": "A new technology called “genetic engineering” was born",
+    },
+    "cp-mirror": {
+      "左右と、物質と反物質を入れかえた「鏡の世界」でも、法則は変わらないと考えられていた":
+        "The laws were thought to stay the same even in a “mirror world” with left–right and matter–antimatter swapped",
+      鏡: "Mirror",
+      物質: "Matter",
+      反物質: "Antimatter",
+      "鏡の世界でも 法則は同じ？": "Same laws in the mirror world?",
+    },
+    "cp-kaon": {
+      "1964年、中性K中間子がこわれるようすから、物質と反物質の対称性のやぶれを見つけた":
+        "1964: from the decay of neutral K mesons, the breaking of matter–antimatter symmetry was found",
+      中性K中間子: "Neutral K meson",
+      こわれる: "Decays",
+      対称性が: "Symmetry",
+      やぶれていた: "was broken",
+      "1964年 クローニンとフィッチ": "1964: Cronin and Fitch",
+    },
+    "cp-time": {
+      "時間を逆にしても同じ、という対称性も成り立たない":
+        "The symmetry of staying the same when time is reversed does not hold either",
+      前に進める: "Run forward",
+      時間を逆にする: "Reverse time",
+      まったく同じにはならない: "Not exactly the same",
+    },
+    "seq-dna": {
+      "ゲノムは DNA の中にヌクレオチドの長い列としてしまわれている。ならび方を決める必要があった":
+        "The genome is stored in DNA as a long chain of nucleotides. Their order had to be determined",
+      "この ならび方は？": "What is this order?",
+      "DNA（ヌクレオチドの長い列）": "DNA (a long chain of nucleotides)",
+    },
+    "seq-label": {
+      "1976年、DNA の分子のはしに放射性の物質で目じるしをつけた":
+        "1976: one end of a DNA molecule was marked with a radioactive substance",
+      目じるし: "Marker",
+      "1976年 マクサムとギルバート": "1976: Maxam and Gilbert",
+      "DNA のはしに放射性の目じるし": "A radioactive marker at the end of the DNA",
+    },
+    "seq-gel": {
+      "薬で長さのちがう切れはしをつくり、電気泳動でならべるとならび方がわかる":
+        "Chemicals make fragments of different lengths; lining them up by electrophoresis reveals the order",
+      ならび方が: "The order",
+      わかる: "is revealed",
+      電気泳動: "Electrophoresis",
+    },
   };
