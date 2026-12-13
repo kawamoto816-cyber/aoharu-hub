@@ -44799,6 +44799,271 @@ function FlyUse() {
   );
 }
 
+function He3Question() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ヘリウム4は超流動になる。量子のきまりがちがうヘリウム3はどうか</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ヘリウム4
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        超流動になる
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ヘリウム3
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        なる？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        量子のきまりがちがう
+      </text>
+    </svg>
+  );
+}
+
+function He3Found() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1972年、絶対零度より約1000分の2度高い温度で、ヘリウム3も超流動になった</title>
+      <line x1="60" y1="25" x2="60" y2="125" stroke={INK} strokeWidth="2" />
+      <text x="60" y="18" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        温度
+      </text>
+      <line x1="55" y1="120" x2="65" y2="120" stroke={INK} strokeWidth="2" />
+      <text x="120" y="124" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        絶対零度
+      </text>
+      <line x1="55" y1="110" x2="65" y2="110" stroke={RED} strokeWidth="2" />
+      <text x="150" y="108" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        約1000分の2度だけ上
+      </text>
+      <rect x="220" y="45" width="120" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="280" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ヘリウム3
+      </text>
+      <text x="280" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        超流動に
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1972年 コーネル大学
+      </text>
+    </svg>
+  );
+}
+
+function He3Flow() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>超流動の液体はまさつがなく、とても小さなすきまからも流れ出る</title>
+      <rect x="60" y="30" width="120" height="60" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="120" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        超流動
+      </text>
+      <line x1="180" y1="80" x2="250" y2="80" stroke={BLUE} strokeWidth="2" strokeDasharray="3 2" />
+      <text x="240" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        小さなすきまも
+      </text>
+      <text x="260" y="105" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        まさつがない
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ひっかからずに流れる
+      </text>
+    </svg>
+  );
+}
+
+function C60Question() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>炭素だけでできたものには、ダイヤモンドや黒鉛がある。ほかの形は？</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ダイヤモンド
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        黒鉛
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        炭素だけでできた物質
+      </text>
+    </svg>
+  );
+}
+
+function C60Laser() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>黒鉛にレーザーを当てて炭素のガスにすると、60こや70この炭素のかたまりができた（1985年）</title>
+      <rect x="20" y="50" width="80" height="40" rx="8" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        黒鉛
+      </text>
+      <line x1="40" y1="20" x2="60" y2="48" stroke={RED} strokeWidth="3" />
+      <text x="30" y="18" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        レーザー
+      </text>
+      <line x1="100" y1="70" x2="142" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="140,64 150,70 140,76" fill={INK} />
+      <circle cx="170" cy="58" r="5" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="170" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="184" cy="58" r="5" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="184" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="198" cy="58" r="5" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="198" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="212" cy="58" r="5" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="212" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="170" cy="72" r="5" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="170" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="184" cy="72" r="5" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="184" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="198" cy="72" r="5" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="198" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="212" cy="72" r="5" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="212" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="230" y1="70" x2="247" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="245,64 255,70 245,76" fill={INK} />
+      <rect x="255" y="50" width="90" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="300" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        60こ・70こ
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1985年 ライス大学で11日間
+      </text>
+    </svg>
+  );
+}
+
+function C60Ball() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>60この炭素は、5角形12まいと6角形20まいのサッカーボールの形（フラーレン）</title>
+      <circle cx="110" cy="70" r="45" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <polygon points="110.0,61.0 118.6,67.2 115.3,77.3 104.7,77.3 101.4,67.2" fill={INK} />
+      <polygon points="110.0,93.0 116.7,97.8 114.1,105.7 105.9,105.7 103.3,97.8" fill={INK} />
+      <polygon points="81.5,72.3 88.1,77.1 85.6,84.9 77.4,84.9 74.8,77.1" fill={INK} />
+      <polygon points="92.4,38.7 99.0,43.6 96.5,51.4 88.3,51.4 85.7,43.6" fill={INK} />
+      <polygon points="127.6,38.7 134.3,43.6 131.7,51.4 123.5,51.4 121.0,43.6" fill={INK} />
+      <polygon points="138.5,72.3 145.2,77.1 142.6,84.9 134.4,84.9 131.9,77.1" fill={INK} />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="260" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        5角形12まい
+      </text>
+      <text x="260" y="80" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        6角形20まい
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        フラーレン（建築家フラーにちなむ名前）
+      </text>
+    </svg>
+  );
+}
+
+function TcellQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>キラーT細胞はウイルスに感染した細胞をこわす。どうやって見分ける？</title>
+      <circle cx="80" cy="70" r="24" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="80" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        T細胞
+      </text>
+      <line x1="106" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <circle cx="250" cy="70" r="30" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        感染した細胞
+      </text>
+      <text x="155" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        どう見分ける？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        免疫の細胞のしくみ
+      </text>
+    </svg>
+  );
+}
+
+function TcellBoth() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>T細胞は、ウイルスの目じるしと自分の細胞の目じるしの両方を見分けたときだけこわす（1973〜75年）</title>
+      <circle cx="250" cy="70" r="32" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <rect x="205" y="30" width="40" height="20" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="225" y="44" textAnchor="middle" fontSize="6" fontWeight="900" {...T}>
+        ウイルス
+      </text>
+      <rect x="255" y="30" width="40" height="20" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="275" y="44" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        自分
+      </text>
+      <circle cx="80" cy="70" r="24" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="80" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        T細胞
+      </text>
+      <line x1="106" y1="70" x2="207" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="205,64 215,70 205,76" fill={INK} />
+      <text x="160" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        両方を見分ける
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1973〜75年 ドハーティとツィンカーナーゲル
+      </text>
+    </svg>
+  );
+}
+
+function TcellUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>「自分」と「よそもの」を同時に見分けるしくみは、ワクチンや病気の理解に役立つ</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ワクチンづくり
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        リウマチ
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        糖尿病
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        自分とよそものを同時に見分ける
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -45758,6 +46023,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "fly-segment": FlySegment,
   "fly-hox": FlyHox,
   "fly-use": FlyUse,
+  "he3-question": He3Question,
+  "he3-found": He3Found,
+  "he3-flow": He3Flow,
+  "c60-question": C60Question,
+  "c60-laser": C60Laser,
+  "c60-ball": C60Ball,
+  "tcell-question": TcellQuestion,
+  "tcell-both": TcellBoth,
+  "tcell-use": TcellUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

@@ -90,6 +90,7 @@ export const SNELL: NobelLaureate = {
       "移植と免疫の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ドハーティ、ツィンカーナーゲル（T細胞が見分けるしくみ）", href: "/learn/nobel/doherty" },
     { label: "ジャン・ドーセ（同じ年に受賞）", href: "/learn/nobel/dausset" },
     { label: "バルフ・ベナセラフ（同じ年に受賞）", href: "/learn/nobel/benacerraf" },
     { label: "高校理科（生物・免疫）", href: "/learn/ko-rika" },

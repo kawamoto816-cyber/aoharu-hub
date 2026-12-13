@@ -318,6 +318,14 @@ import { ROWLAND_EN } from "./rowland";
 import { EBLEWIS_EN } from "./eblewis";
 import { NUSSLEINVOLHARD_EN } from "./nussleinvolhard";
 import { WIESCHAUS_EN } from "./wieschaus";
+import { DMLEE_EN } from "./dmlee";
+import { OSHEROFF_EN } from "./osheroff";
+import { RCRICHARDSON_EN } from "./rcrichardson";
+import { RCURL_EN } from "./rcurl";
+import { KROTO_EN } from "./kroto";
+import { SMALLEY_EN } from "./smalley";
+import { DOHERTY_EN } from "./doherty";
+import { ZINKERNAGEL_EN } from "./zinkernagel";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -713,6 +721,14 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   eblewis: EBLEWIS_EN,
   nussleinvolhard: NUSSLEINVOLHARD_EN,
   wieschaus: WIESCHAUS_EN,
+  dmlee: DMLEE_EN,
+  osheroff: OSHEROFF_EN,
+  rcrichardson: RCRICHARDSON_EN,
+  rcurl: RCURL_EN,
+  kroto: KROTO_EN,
+  smalley: SMALLEY_EN,
+  doherty: DOHERTY_EN,
+  zinkernagel: ZINKERNAGEL_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

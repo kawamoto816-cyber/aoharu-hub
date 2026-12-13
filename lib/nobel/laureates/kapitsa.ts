@@ -88,6 +88,7 @@ export const KAPITSA: NobelLaureate = {
       "低温物理の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "リー、オシェロフ、リチャードソン（ヘリウム3の超流動）", href: "/learn/nobel/dmlee" },
     {
       label: "アーネスト・ラザフォード（ケンブリッジでの先生）",
       href: "/learn/nobel/rutherford",
