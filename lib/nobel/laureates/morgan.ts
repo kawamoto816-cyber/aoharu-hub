@@ -113,6 +113,7 @@ export const MORGAN: NobelLaureate = {
       "この研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "エドワード・ルイス（ショウジョウバエの体づくりの遺伝子）", href: "/learn/nobel/eblewis" },
     { label: "中学理科（遺伝のきまり）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・遺伝子と染色体）", href: "/learn/ko-rika" },
     { label: "DNAの二重らせん（遺伝子の正体）", href: "/learn/nobel/dna" },

@@ -44400,6 +44400,405 @@ function GUse() {
   );
 }
 
+function LepFamily() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>物質のもとの粒子は家族のように組になる。電子の家族とミューオンの家族</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電子の家族
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ミューオンの家族
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ほかにもある？
+      </text>
+    </svg>
+  );
+}
+
+function LepTau() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子と陽電子をぶつけて、電子の約3500倍重いタウを見つけた（1974〜77年）</title>
+      <circle cx="60" cy="70" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        e−
+      </text>
+      <line x1="76" y1="70" x2="142" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="140,64 150,70 140,76" fill={INK} />
+      <circle cx="300" cy="70" r="14" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="300" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        e+
+      </text>
+      <line x1="284" y1="70" x2="218" y2="70" stroke={RED} strokeWidth="2" />
+      <polygon points="220,64 210,70 220,76" fill={RED} />
+      <circle cx="180" cy="70" r="22" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        タウ
+      </text>
+      <text x="180" y="112" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        電子の約3500倍重い
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1974〜77年 パールたち
+      </text>
+    </svg>
+  );
+}
+
+function LepThird() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>タウの発見は、3つめの家族の初めてのしるしになった</title>
+      <rect x="15" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        電子の家族
+      </text>
+      <rect x="130" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ミューオンの家族
+      </text>
+      <rect x="245" y="45" width="100" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="295" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        タウの家族
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        3つめの家族
+      </text>
+    </svg>
+  );
+}
+
+function NuobsQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>中性子が陽子にかわるとき、エネルギーが合わない。見えない粒子ニュートリノが出ているはず</title>
+      <circle cx="60" cy="70" r="18" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        中性子
+      </text>
+      <line x1="80" y1="70" x2="122" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="120,64 130,70 120,76" fill={INK} />
+      <circle cx="150" cy="70" r="18" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="150" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        陽子
+      </text>
+      <text x="230" y="55" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ＋ 電子
+      </text>
+      <text x="230" y="85" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        ＋ ？（ニュートリノ）
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ほとんど何ともぶつからない
+      </text>
+    </svg>
+  );
+}
+
+function NuobsTank() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子炉のニュートリノを水のタンクに通し、まれな反応をとらえた（1956年）</title>
+      <rect x="15" y="45" width="80" height="50" rx="8" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <text x="55" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        原子炉
+      </text>
+      <line x1="95" y1="55" x2="200" y2="55" stroke={GRAY} strokeWidth="1" strokeDasharray="3 3" />
+      <line x1="95" y1="65" x2="200" y2="65" stroke={GRAY} strokeWidth="1" strokeDasharray="3 3" />
+      <line x1="95" y1="75" x2="200" y2="75" stroke={GRAY} strokeWidth="1" strokeDasharray="3 3" />
+      <line x1="95" y1="85" x2="200" y2="85" stroke={GRAY} strokeWidth="1" strokeDasharray="3 3" />
+      <rect x="200" y="40" width="130" height="60" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        水のタンク
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        まれな反応をとらえる
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1956年 ライネスとカウワン
+      </text>
+    </svg>
+  );
+}
+
+function NuobsUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ニュートリノの検出器はどんどん大きくなり、太陽や星の爆発から来るものもさがされている</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年代
+      </text>
+      <text x="70" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        半立方メートル
+      </text>
+      <line x1="120" y1="68" x2="137" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="135,62 145,68 135,74" fill={INK} />
+      <rect x="145" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="195" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1990年代
+      </text>
+      <text x="195" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        何千立方メートル
+      </text>
+      <rect x="255" y="45" width="90" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="300" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        太陽や星
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        大きくなる検出器
+      </text>
+    </svg>
+  );
+}
+
+function OzLayer() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>オゾン層は太陽の有害な紫外線を吸いとる。おしちぢめると3ミリほど</title>
+      <rect x="20" y="50" width="320" height="16" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        オゾン層（おしちぢめると約3mm）
+      </text>
+      <line x1="60" y1="15" x2="60" y2="48" stroke={RED} strokeWidth="2" />
+      <line x1="120" y1="15" x2="120" y2="48" stroke={RED} strokeWidth="2" />
+      <line x1="180" y1="15" x2="180" y2="48" stroke={RED} strokeWidth="2" />
+      <line x1="240" y1="15" x2="240" y2="48" stroke={RED} strokeWidth="2" />
+      <line x1="300" y1="15" x2="300" y2="48" stroke={RED} strokeWidth="2" />
+      <text x="30" y="25" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        紫外線
+      </text>
+      <rect x="110" y="95" width="140" height="30" rx="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="180" y="114" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        地上の生き物
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        何がオゾンをこわす？
+      </text>
+    </svg>
+  );
+}
+
+function OzNox() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>窒素の酸化物は、オゾンがふつうの酸素にかわる反応を速める（1970年）</title>
+      <circle cx="70" cy="70" r="22" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        NOx
+      </text>
+      <text x="130" y="74" textAnchor="middle" fontSize="14" fontWeight="900" {...T}>
+        ＋
+      </text>
+      <circle cx="190" cy="70" r="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="190" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        オゾン
+      </text>
+      <line x1="215" y1="70" x2="247" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="245,64 255,70 245,76" fill={INK} />
+      <circle cx="290" cy="70" r="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        酸素
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1970年 クルッツェン
+      </text>
+    </svg>
+  );
+}
+
+function OzCfc() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>スプレーや冷蔵庫のフロンが空にのぼり、塩素を出してオゾンをこわす（1974年）</title>
+      <rect x="15" y="90" width="80" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="55" y="114" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        スプレー・冷蔵庫
+      </text>
+      <line x1="55" y1="88" x2="150" y2="40" stroke={GRAY} strokeWidth="2" strokeDasharray="4 3" />
+      <text x="110" y="55" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        フロン
+      </text>
+      <circle cx="180" cy="35" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="39" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        Cl
+      </text>
+      <line x1="196" y1="35" x2="232" y2="35" stroke={INK} strokeWidth="2" />
+      <polygon points="230,29 240,35 230,41" fill={INK} />
+      <circle cx="270" cy="35" r="18" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="270" y="39" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        オゾン
+      </text>
+      <text x="270" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        こわれる
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1974年 モリーナとローランド
+      </text>
+    </svg>
+  );
+}
+
+function OzHole() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1985年に南極のオゾンホールが見つかり、1987年にモントリオール議定書で規制された</title>
+      <circle cx="90" cy="70" r="40" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="90" cy="70" r="16" fill="#FFFFFF" stroke={RED} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="90" y="125" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        1985年 オゾンホール
+      </text>
+      <rect x="190" y="45" width="150" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1987年
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        モントリオール議定書
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        もとにもどるには 少なくとも100年
+      </text>
+    </svg>
+  );
+}
+
+function FlyQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1つの受精卵から体ができる。遺伝子はどうコントロールしている？</title>
+      <circle cx="60" cy="70" r="16" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        卵
+      </text>
+      <line x1="78" y1="70" x2="112" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="110,64 120,70 110,76" fill={INK} />
+      <circle cx="140" cy="60" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="140" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="160" cy="60" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="160" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="140" cy="80" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="140" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="160" cy="80" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="160" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="185" y1="70" x2="217" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="215,64 225,70 215,76" fill={INK} />
+      <ellipse cx="285" cy="70" rx="50" ry="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="285" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        体
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どの遺伝子が どうはたらく？
+      </text>
+    </svg>
+  );
+}
+
+function FlySegment() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ショウジョウバエの体の節をつくる15の遺伝子を見つけ、3つに分けた（1980年ごろ）</title>
+      <ellipse cx="70" cy="65" rx="16" ry="22" fill={BLUE} opacity="0.5" stroke={INK} strokeWidth="1.5" />
+      <ellipse cx="102" cy="65" rx="16" ry="22" fill={YEL} opacity="0.5" stroke={INK} strokeWidth="1.5" />
+      <ellipse cx="134" cy="65" rx="16" ry="22" fill={BLUE} opacity="0.5" stroke={INK} strokeWidth="1.5" />
+      <ellipse cx="166" cy="65" rx="16" ry="22" fill={YEL} opacity="0.5" stroke={INK} strokeWidth="1.5" />
+      <ellipse cx="198" cy="65" rx="16" ry="22" fill={BLUE} opacity="0.5" stroke={INK} strokeWidth="1.5" />
+      <ellipse cx="230" cy="65" rx="16" ry="22" fill={YEL} opacity="0.5" stroke={INK} strokeWidth="1.5" />
+      <ellipse cx="262" cy="65" rx="16" ry="22" fill={BLUE} opacity="0.5" stroke={INK} strokeWidth="1.5" />
+      <text x="180" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        体の節（体節）をつくる15の遺伝子
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1980年ごろ ニュスライン＝フォルハルトとヴィーシャウス
+      </text>
+    </svg>
+  );
+}
+
+function FlyHox() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体の部分をつくる遺伝子は、体と同じ順番で染色体にならぶ（1970年代）</title>
+      <rect x="40" y="30" width="280" height="20" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <rect x="60" y="32" width="40" height="16" fill={RED} opacity="0.6" />
+      <rect x="115" y="32" width="40" height="16" fill={YEL} opacity="0.6" />
+      <rect x="170" y="32" width="40" height="16" fill={BLUE} opacity="0.6" />
+      <rect x="225" y="32" width="40" height="16" fill={GRAY} opacity="0.6" />
+      <rect x="280" y="32" width="40" height="16" fill={RED} opacity="0.6" />
+      <text x="30" y="44" textAnchor="middle" fontSize="7" fontWeight="900" {...T} fill={BLUE}>
+        染色体
+      </text>
+      <rect x="55" y="75" width="50" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="80" y="94" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        頭
+      </text>
+      <rect x="110" y="75" width="50" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="135" y="94" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        むね
+      </text>
+      <rect x="165" y="75" width="50" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="190" y="94" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        むね
+      </text>
+      <rect x="220" y="75" width="50" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="245" y="94" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はら
+      </text>
+      <rect x="275" y="75" width="50" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="300" y="94" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はら
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        同じ順番（1970年代 ルイス）
+      </text>
+    </svg>
+  );
+}
+
+function FlyUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ハエでわかったしくみは、人をふくむほかの動物にもあてはまる</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ショウジョウバエ
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        体づくりの遺伝子
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        人や動物
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        にた遺伝子
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        体の形の異常の理解へ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -45345,6 +45744,20 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "g-three": GThree,
   "g-protein": GProtein,
   "g-use": GUse,
+  "lep-family": LepFamily,
+  "lep-tau": LepTau,
+  "lep-third": LepThird,
+  "nuobs-question": NuobsQuestion,
+  "nuobs-tank": NuobsTank,
+  "nuobs-use": NuobsUse,
+  "oz-layer": OzLayer,
+  "oz-nox": OzNox,
+  "oz-cfc": OzCfc,
+  "oz-hole": OzHole,
+  "fly-question": FlyQuestion,
+  "fly-segment": FlySegment,
+  "fly-hox": FlyHox,
+  "fly-use": FlyUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

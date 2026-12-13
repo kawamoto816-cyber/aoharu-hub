@@ -310,6 +310,14 @@ import { SHULL_EN } from "./shull";
 import { OLAH_EN } from "./olah";
 import { AGILMAN_EN } from "./agilman";
 import { RODBELL_EN } from "./rodbell";
+import { PERL_EN } from "./perl";
+import { REINES_EN } from "./reines";
+import { CRUTZEN_EN } from "./crutzen";
+import { MOLINA_EN } from "./molina";
+import { ROWLAND_EN } from "./rowland";
+import { EBLEWIS_EN } from "./eblewis";
+import { NUSSLEINVOLHARD_EN } from "./nussleinvolhard";
+import { WIESCHAUS_EN } from "./wieschaus";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -697,6 +705,14 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   olah: OLAH_EN,
   agilman: AGILMAN_EN,
   rodbell: RODBELL_EN,
+  perl: PERL_EN,
+  reines: REINES_EN,
+  crutzen: CRUTZEN_EN,
+  molina: MOLINA_EN,
+  rowland: ROWLAND_EN,
+  eblewis: EBLEWIS_EN,
+  nussleinvolhard: NUSSLEINVOLHARD_EN,
+  wieschaus: WIESCHAUS_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

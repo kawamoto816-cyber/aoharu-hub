@@ -104,6 +104,7 @@ export const PAULI: NobelLaureate = {
       "排他原理の発見の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "フレデリック・ライネス（ニュートリノをとらえた）", href: "/learn/nobel/reines" },
     { label: "高校理科（化学・原子の構造）", href: "/learn/ko-rika" },
     { label: "ボーア（原子のモデル）", href: "/learn/nobel/bohr" },
     { label: "ハイゼンベルク（量子力学）", href: "/learn/nobel/heisenberg" },
