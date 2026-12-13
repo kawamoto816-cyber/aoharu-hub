@@ -6007,4 +6007,50 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       もっていても病気にならない人もいるウイルス:
         "A virus some carriers have without falling ill",
     },
+    "lipscomb-borane": {
+      "ボランはホウ素と水素でできた物質。原子はどうつながっているのか":
+        "A borane is made of boron and hydrogen. How are its atoms connected?",
+      "ボラン（ホウ素 B と水素 H）": "Borane (boron B and hydrogen H)",
+      どう: "How are they",
+      "つながる？": "connected?",
+    },
+    "lipscomb-xray": {
+      "X線を使う方法で、ボランの形（構造）を明らかにした（1950年代から）":
+        "X-ray methods revealed the shape (structure) of boranes (from the 1950s)",
+      X線: "X-rays",
+      ボラン: "Borane",
+      形の地図: "Map of the shape",
+      "1950年代から": "From the 1950s",
+    },
+    "lipscomb-bond": {
+      "量子力学の計算もあわせて反応を予想し、原子の結びつき方の理解を深めた":
+        "With quantum-mechanical calculation, reactions were predicted and understanding of bonding deepened",
+      量子力学の: "Quantum-mechanical",
+      計算: "calculation",
+      原子がどう結びつくかの理解が深まった: "Deeper understanding of how atoms bond",
+    },
+    "richter-quarks": {
+      "たくさんの素粒子の多くは、2つか3つのクォークでできていた（1970年ごろ）":
+        "Most of the many particles were made of two or three quarks (around 1970)",
+      "3つのクォーク": "Three quarks",
+      "2つのクォーク": "Two quarks",
+      クォークは: "How many kinds",
+      "何種類？": "of quark?",
+      "1970年ごろ": "Around 1970",
+    },
+    "richter-collide": {
+      "とても大きなエネルギーで粒子をぶつける実験（1974年）":
+        "Experiments smashing particles at very high energy (1974)",
+      "とても大きなエネルギーで ぶつける": "Smashed together at very high energy",
+      "1974年 リヒターとティンが それぞれべつに": "1974: Richter and Ting, independently",
+    },
+    "richter-charm": {
+      "新しい重い素粒子 J/ψ を見つけ、4つめのクォーク（チャーム）があることを示した":
+        "The new heavy particle J/ψ showed that a fourth quark (charm) exists",
+      新しい重い素粒子: "New heavy particle",
+      チャーム: "Charm",
+      クォークの種類: "Kinds of quark",
+      "4つめのクォークがあることが 実験で示された":
+        "A fourth quark was shown to exist by experiment",
+    },
   };
