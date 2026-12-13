@@ -104,6 +104,7 @@ export const HOFSTADTER: NobelLaureate = {
       "電子の散乱の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ケンドール、テイラー（陽子の中のクォーク）", href: "/learn/nobel/hwkendall" },
     { label: "中学理科（原子と電子）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子核と素粒子）", href: "/learn/ko-rika" },
     {

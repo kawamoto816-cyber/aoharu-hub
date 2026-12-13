@@ -287,6 +287,11 @@ import { ALTMAN_EN } from "./altman";
 import { CECH_EN } from "./cech";
 import { BISHOP_EN } from "./bishop";
 import { VARMUS_EN } from "./varmus";
+import { HWKENDALL_EN } from "./hwkendall";
+import { RETAYLOR_EN } from "./retaylor";
+import { COREY_EN } from "./corey";
+import { JMURRAY_EN } from "./jmurray";
+import { EDTHOMAS_EN } from "./edthomas";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -651,6 +656,11 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   cech: CECH_EN,
   bishop: BISHOP_EN,
   varmus: VARMUS_EN,
+  hwkendall: HWKENDALL_EN,
+  retaylor: RETAYLOR_EN,
+  corey: COREY_EN,
+  jmurray: JMURRAY_EN,
+  edthomas: EDTHOMAS_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

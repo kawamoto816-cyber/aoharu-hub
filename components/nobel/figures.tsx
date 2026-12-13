@@ -42952,6 +42952,274 @@ function OncCell() {
   );
 }
 
+function DisQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>陽子や中性子は、もっと小さなクォークでできているのだろうか</title>
+      <circle cx="110" cy="70" r="34" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        陽子
+      </text>
+      <text x="230" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        中に もっと小さな
+      </text>
+      <text x="230" y="80" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        つぶがある？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        クォークの考え（1960年代のはじめ）
+      </text>
+    </svg>
+  );
+}
+
+function DisScatter() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>長い加速器で速い電子を陽子にぶつけると、思ったより多く大きくはね返った</title>
+      <rect x="20" y="62" width="150" height="16" rx="4" fill="#EEEEEE" stroke={INK} strokeWidth="1.5" />
+      <text x="95" y="56" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        約3kmの加速器
+      </text>
+      <line x1="170" y1="70" x2="217" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="215,64 225,70 215,76" fill={INK} />
+      <circle cx="250" cy="70" r="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        陽子
+      </text>
+      <line x1="262" y1="54" x2="300" y2="25" stroke={RED} strokeWidth="2" />
+      <line x1="262" y1="86" x2="300" y2="115" stroke={RED} strokeWidth="2" />
+      <text x="320" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        はね返る
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        思ったより多く 大きくはね返った
+      </text>
+    </svg>
+  );
+}
+
+function DisQuark() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>陽子の中には小さなつぶ（クォーク）があった。物質の99%以上はクォークとグルーオンでできている</title>
+      <circle cx="110" cy="70" r="40" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="95" cy="58" r="8" fill={RED} stroke={INK} strokeWidth="2" />
+      <text x="95" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="125" cy="58" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="125" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="110" cy="85" r="8" fill={BLUE} stroke={INK} strokeWidth="2" />
+      <text x="110" y="89" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="250" y="60" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={RED}>
+        クォーク
+      </text>
+      <text x="250" y="82" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        物質の99%以上
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        クォークがある初めての証拠
+      </text>
+    </svg>
+  );
+}
+
+function RetroTarget() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>複雑な分子を、かんたんな材料からつくりたい。どこから手をつける？</title>
+      <rect x="20" y="45" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="75" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        かんたんな材料
+      </text>
+      <text x="180" y="74" textAnchor="middle" fontSize="18" fontWeight="900" {...T} fill={RED}>
+        ？
+      </text>
+      <rect x="230" y="45" width="110" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="285" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        つくりたい分子
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どう組み立てればいい？
+      </text>
+    </svg>
+  );
+}
+
+function RetroBack() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>つくりたい分子から逆にたどり、小さな部分に分けていく（逆合成解析）</title>
+      <rect x="240" y="45" width="100" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="290" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        つくりたい分子
+      </text>
+      <line x1="240" y1="70" x2="182" y2="70" stroke={RED} strokeWidth="2" />
+      <polygon points="184,64 174,70 184,76" fill={RED} />
+      <rect x="120" y="45" width="55" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="147.5" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        部分
+      </text>
+      <line x1="120" y1="70" x2="82" y2="70" stroke={RED} strokeWidth="2" />
+      <polygon points="84,64 74,70 84,76" fill={RED} />
+      <rect x="20" y="45" width="55" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="47.5" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        材料
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ぎゃくにたどる（1950年代の終わりから）
+      </text>
+    </svg>
+  );
+}
+
+function RetroUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>材料から順番に組み立てる。この方法で100ほどの天然の物質がつくられた</title>
+      <rect x="20" y="45" width="80" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        材料
+      </text>
+      <line x1="100" y1="68" x2="122" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="120,62 130,68 120,74" fill={INK} />
+      <rect x="130" y="45" width="80" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="170" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        組み立て
+      </text>
+      <line x1="210" y1="68" x2="232" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="230,62 240,68 230,74" fill={INK} />
+      <rect x="240" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        100ほどの物質
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        くすりの物質も 手に入りやすく
+      </text>
+    </svg>
+  );
+}
+
+function TxReject() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ほかの人の臓器を移しても、免疫が「よそもの」として追い出してしまう</title>
+      <rect x="40" y="45" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ほかの人の臓器
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        腎臓など
+      </text>
+      <line x1="150" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <circle cx="250" cy="70" r="30" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        免疫
+      </text>
+      <text x="250" y="120" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        追い出す（拒絶）
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        移植はむずかしい？
+      </text>
+    </svg>
+  );
+}
+
+function TxKidney() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1954年、遺伝子が同じふたごのあいだで、初めて腎臓の移植に成功した</title>
+      <circle cx="80" cy="65" r="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="80" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ふたご1
+      </text>
+      <circle cx="280" cy="65" r="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="280" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ふたご2
+      </text>
+      <line x1="105" y1="65" x2="247" y2="65" stroke={INK} strokeWidth="2" />
+      <polygon points="245,59 255,65 245,71" fill={INK} />
+      <text x="180" y="55" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        腎臓
+      </text>
+      <text x="180" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        遺伝子が同じ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1954年 マレー
+      </text>
+    </svg>
+  );
+}
+
+function TxMarrow() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>病気の骨髄をこわしたあと、ほかの人の骨髄の細胞を血管から入れる</title>
+      <rect x="20" y="45" width="110" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="75" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        病気の骨髄
+      </text>
+      <text x="75" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        放射線やくすり
+      </text>
+      <line x1="130" y1="70" x2="157" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="155,64 165,70 155,76" fill={INK} />
+      <rect x="165" y="45" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="210" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        骨髄の細胞
+      </text>
+      <text x="210" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        血管から
+      </text>
+      <line x1="255" y1="70" x2="272" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="270,64 280,70 270,76" fill={INK} />
+      <rect x="280" y="45" width="65" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="312.5" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        新しい血
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年代のなかごろから トーマス
+      </text>
+    </svg>
+  );
+}
+
+function TxUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>腎臓の移植は約80%うまくいき、骨髄の移植で白血病なども治せるようになった</title>
+      <rect x="30" y="45" width="140" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        腎臓の移植
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        約80%うまくいく
+      </text>
+      <rect x="190" y="45" width="140" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="260" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        骨髄の移植
+      </text>
+      <text x="260" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        白血病なども
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        命を救う治療に
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -43846,6 +44114,16 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "onc-question": OncQuestion,
   "onc-probe": OncProbe,
   "onc-cell": OncCell,
+  "dis-question": DisQuestion,
+  "dis-scatter": DisScatter,
+  "dis-quark": DisQuark,
+  "retro-target": RetroTarget,
+  "retro-back": RetroBack,
+  "retro-use": RetroUse,
+  "tx-reject": TxReject,
+  "tx-kidney": TxKidney,
+  "tx-marrow": TxMarrow,
+  "tx-use": TxUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

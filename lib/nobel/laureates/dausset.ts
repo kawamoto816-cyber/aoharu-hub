@@ -87,6 +87,7 @@ export const DAUSSET: NobelLaureate = {
       "移植と免疫の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "マレー、トーマス（臓器や骨髄の移植）", href: "/learn/nobel/jmurray" },
     { label: "ジョージ・スネル（同じ年に受賞）", href: "/learn/nobel/snell" },
     { label: "バルフ・ベナセラフ（同じ年に受賞）", href: "/learn/nobel/benacerraf" },
     { label: "高校理科（生物・免疫）", href: "/learn/ko-rika" },
