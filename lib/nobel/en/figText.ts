@@ -8310,4 +8310,28 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "病気のモデル": "disease models",
       "医学研究の道具": "A tool for medical research",
     },
+    "gfp-colors": {
+      "GFP はいろいろな色で光るように変えられた（1990年代）": "GFP was changed to glow in many colors (1990s)",
+      "いろいろな色の目印": "Tags in many colors",
+      "1990年代 チェン": "1990s: Tsien",
+    },
+    "hiv-question": {
+      "免疫がはたらかなくなる新しい病気の原因は？": "What causes a new disease that disables the immune system?",
+      "免疫が": "Immune system",
+      "はたらかない": "not working",
+      "原因は？": "Cause?",
+      "1980年代はじめ": "Early 1980s",
+    },
+    "hiv-found": {
+      "患者さんから新しいレトロウイルス（のちの HIV）が見つかった（1983年）": "A new retrovirus (later HIV) was found in patients (1983)",
+      "1983年 バレシヌシとモンタニエ": "1983: Barré-Sinoussi and Montagnier",
+    },
+    "hiv-treat": {
+      "HIV は免疫の細胞をおそう。発見は治療を進めるのに欠かせなかった": "HIV attacks immune cells; the discovery was crucial for treatment",
+      "リンパ球を": "Attacks",
+      "おそう": "lymphocytes",
+      "治療の": "Toward better",
+      "進歩へ": "treatment",
+      "HIV の発見から": "From the discovery of HIV",
+    },
   };

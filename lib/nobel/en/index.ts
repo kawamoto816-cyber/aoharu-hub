@@ -401,6 +401,10 @@ import { ERTL_EN } from "./ertl";
 import { CAPECCHI_EN } from "./capecchi";
 import { MJEVANS_EN } from "./mjevans";
 import { SMITHIES_EN } from "./smithies";
+import { CHALFIE_EN } from "./chalfie";
+import { RTSIEN_EN } from "./rtsien";
+import { BARRESINOUSSI_EN } from "./barresinoussi";
+import { MONTAGNIER_EN } from "./montagnier";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -879,6 +883,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   capecchi: CAPECCHI_EN,
   mjevans: MJEVANS_EN,
   smithies: SMITHIES_EN,
+  chalfie: CHALFIE_EN,
+  rtsien: RTSIEN_EN,
+  barresinoussi: BARRESINOUSSI_EN,
+  montagnier: MONTAGNIER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

@@ -47761,6 +47761,114 @@ function KoUse() {
   );
 }
 
+function GfpColors() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>GFP はいろいろな色で光るように変えられた（1990年代）</title>
+      <circle cx="70" cy="65" r="20" fill="#4FC3F7" stroke={INK} strokeWidth="2" />
+      <text x="70" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="125" cy="65" r="20" fill="#66BB6A" stroke={INK} strokeWidth="2" />
+      <text x="125" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="180" cy="65" r="20" fill="#FFEB3B" stroke={INK} strokeWidth="2" />
+      <text x="180" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="235" cy="65" r="20" fill="#FFA726" stroke={INK} strokeWidth="2" />
+      <text x="235" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="290" cy="65" r="20" fill="#EF5350" stroke={INK} strokeWidth="2" />
+      <text x="290" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="105" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        いろいろな色の目印
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1990年代 チェン
+      </text>
+    </svg>
+  );
+}
+
+function HivQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>免疫がはたらかなくなる新しい病気の原因は？</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        免疫が
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はたらかない
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        原因は？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1980年代はじめ
+      </text>
+    </svg>
+  );
+}
+
+function HivFound() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>患者さんから新しいレトロウイルス（のちの HIV）が見つかった（1983年）</title>
+      <circle cx="180" cy="65" r="30" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="69" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        HIV
+      </text>
+      <line x1="210" y1="65" x2="220" y2="65" stroke={INK} strokeWidth="2" />
+      <line x1="201" y1="86" x2="208" y2="93" stroke={INK} strokeWidth="2" />
+      <line x1="180" y1="95" x2="180" y2="105" stroke={INK} strokeWidth="2" />
+      <line x1="159" y1="86" x2="152" y2="93" stroke={INK} strokeWidth="2" />
+      <line x1="150" y1="65" x2="140" y2="65" stroke={INK} strokeWidth="2" />
+      <line x1="159" y1="44" x2="152" y2="37" stroke={INK} strokeWidth="2" />
+      <line x1="180" y1="35" x2="180" y2="25" stroke={INK} strokeWidth="2" />
+      <line x1="201" y1="44" x2="208" y2="37" stroke={INK} strokeWidth="2" />
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1983年 バレシヌシとモンタニエ
+      </text>
+    </svg>
+  );
+}
+
+function HivTreat() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>HIV は免疫の細胞をおそう。発見は治療を進めるのに欠かせなかった</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        リンパ球を
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        おそう
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        治療の
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        進歩へ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        HIV の発見から
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -48827,6 +48935,10 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ko-question": KoQuestion,
   "ko-method": KoMethod,
   "ko-use": KoUse,
+  "gfp-colors": GfpColors,
+  "hiv-question": HivQuestion,
+  "hiv-found": HivFound,
+  "hiv-treat": HivTreat,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
