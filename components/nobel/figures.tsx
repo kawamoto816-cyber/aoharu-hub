@@ -48289,6 +48289,392 @@ function GrapheneUse() {
   );
 }
 
+function AccelExpand() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>宇宙は膨張している。その速さはおそくなると考えられていた</title>
+      <circle cx="180" cy="70" r="20" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="204" y1="70" x2="235" y2="70" stroke={BLUE} strokeWidth="2" />
+      <line x1="197" y1="87" x2="219" y2="102" stroke={BLUE} strokeWidth="2" />
+      <line x1="180" y1="94" x2="180" y2="115" stroke={BLUE} strokeWidth="2" />
+      <line x1="163" y1="87" x2="141" y2="102" stroke={BLUE} strokeWidth="2" />
+      <line x1="156" y1="70" x2="125" y2="70" stroke={BLUE} strokeWidth="2" />
+      <line x1="163" y1="53" x2="141" y2="38" stroke={BLUE} strokeWidth="2" />
+      <line x1="180" y1="46" x2="180" y2="25" stroke={BLUE} strokeWidth="2" />
+      <line x1="197" y1="53" x2="219" y2="38" stroke={BLUE} strokeWidth="2" />
+      <text x="300" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        おそくなる？
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        広がる宇宙
+      </text>
+    </svg>
+  );
+}
+
+function AccelSn() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>遠くの超新星は、予想より暗かった</title>
+      <circle cx="80" cy="65" r="22" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="80" y="69" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        超新星
+      </text>
+      <line x1="105" y1="65" x2="250" y2="65" stroke={GRAY} strokeWidth="2" strokeDasharray="5 3" />
+      <circle cx="275" cy="65" r="12" fill="#FFF3C4" stroke={GRAY} strokeWidth="2" />
+      <text x="275" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="275" y="95" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        予想より暗い
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1988年〜 2つのチーム
+      </text>
+    </svg>
+  );
+}
+
+function AccelDark() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>宇宙の膨張は速くなっている。ダークエネルギーが約4分の3（1998年）</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        膨張が
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        速くなる
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ダークエネルギー
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        宇宙の約4分の3
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1998年 発表
+      </text>
+    </svg>
+  );
+}
+
+function QcRepeat() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ふつうの結晶は、同じもようをくり返す</title>
+      <circle cx="110" cy="40" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="138" cy="40" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="138" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="166" cy="40" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="166" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="194" cy="40" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="194" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="222" cy="40" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="222" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="250" cy="40" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="250" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="110" cy="68" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="138" cy="68" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="138" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="166" cy="68" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="166" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="194" cy="68" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="194" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="222" cy="68" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="222" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="250" cy="68" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="250" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="110" cy="96" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="138" cy="96" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="138" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="166" cy="96" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="166" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="194" cy="96" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="194" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="222" cy="96" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="222" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="250" cy="96" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="250" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        くり返すもよう
+      </text>
+    </svg>
+  );
+}
+
+function QcFound() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>規則正しいのに、くり返さないもよう（準結晶、1982年）</title>
+      <circle cx="198.0" cy="68.0" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="198.0" y="72.0" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="194.5656752577846" cy="76.46039637028005" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="194.5656752577846" y="80.46039637028005" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="185.57321063502644" cy="81.69237623129317" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="185.57321063502644" y="85.69237623129317" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="174.45405543699613" cy="81.69945981776713" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="174.45405543699613" y="85.69945981776713" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="165.4511863091524" cy="76.47894409233625" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="165.4511863091524" y="80.47894409233625" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="162.0000228289043" cy="68.02293420199742" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="162.0000228289043" y="72.02293420199742" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="165.417500121768" cy="59.55817281195161" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="165.417500121768" y="63.55817281195161" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="174.3995374296501" cy="54.31474208650818" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="174.3995374296501" y="58.31474208650818" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="185.51866442344377" cy="54.29349134505412" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="185.51866442344377" y="58.29349134505412" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="194.5319152201911" cy="59.50252969283011" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="194.5319152201911" y="63.50252969283011" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="216.0" cy="68.0" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="216.0" y="72.0" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="209.13135051556915" cy="84.92079274056009" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="209.13135051556915" y="88.92079274056009" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="191.14642127005288" cy="95.38475246258633" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="191.14642127005288" y="99.38475246258633" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="168.90811087399229" cy="95.39891963553427" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="168.90811087399229" y="99.39891963553427" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="150.90237261830484" cy="84.9578881846725" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="150.90237261830484" y="88.9578881846725" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="144.00004565780858" cy="68.04586840399482" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="144.00004565780858" y="72.04586840399482" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="150.83500024353603" cy="51.11634562390322" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="150.83500024353603" y="55.11634562390322" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="168.79907485930025" cy="40.629484173016365" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="168.79907485930025" y="44.629484173016365" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="191.03732884688756" cy="40.58698269010824" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="191.03732884688756" y="44.58698269010824" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="209.06383044038222" cy="51.005059385660225" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="209.06383044038222" y="55.005059385660225" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="232.0" cy="68.0" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="232.0" y="72.0" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="222.07861741137768" cy="92.44114506969791" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="222.07861741137768" y="96.44114506969791" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="196.10038627896526" cy="107.55575355706915" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="196.10038627896526" y="111.55575355706915" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="163.9783823735444" cy="107.57621725132728" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="163.9783823735444" y="111.57621725132728" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="137.97009378199587" cy="92.49472737786029" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="137.97009378199587" y="96.49472737786029" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="128.00006595016794" cy="68.06625436132585" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="128.00006595016794" y="72.06625436132585" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="137.87277812955205" cy="43.61249923452687" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="137.87277812955205" y="47.61249923452687" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="163.82088590787814" cy="28.464810472134744" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="163.82088590787814" y="32.464810472134744" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="195.94280833439313" cy="28.403419441267467" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="195.94280833439313" y="32.40341944126747" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="221.98108841388543" cy="43.45175244595366" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="221.98108841388543" y="47.45175244595366" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1982年4月8日 シェヒトマン
+      </text>
+    </svg>
+  );
+}
+
+function QcUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>準結晶のもようは黄金比やモザイクと関係し、強い鋼などに使われる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        黄金比
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        モザイク模様
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        強い鋼
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        準結晶の広がり
+      </text>
+    </svg>
+  );
+}
+
+function ImmTwo() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体の守りは、自然免疫と獲得免疫の2つ</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        自然免疫
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はじめに戦う
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        獲得免疫
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        覚えてねらう
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どうつながる？
+      </text>
+    </svg>
+  );
+}
+
+function ImmSensor() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>病原体を感じるセンサー（1996・98年）と、スイッチ役の樹状細胞（1973年）</title>
+      <rect x="20" y="45" width="150" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        Toll 様受容体
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ホフマン・ボイトラー
+      </text>
+      <rect x="190" y="45" width="150" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        樹状細胞
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        スタインマン
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        免疫のスイッチ
+      </text>
+    </svg>
+  );
+}
+
+function ImmUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ワクチン、がんの治療、感染症や炎症の病気の研究に</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ワクチン
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        がんの治療
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        炎症の病気
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        免疫の研究から
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -49371,6 +49757,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "graphene-pencil": GraphenePencil,
   "graphene-tape": GrapheneTape,
   "graphene-use": GrapheneUse,
+  "accel-expand": AccelExpand,
+  "accel-sn": AccelSn,
+  "accel-dark": AccelDark,
+  "qc-repeat": QcRepeat,
+  "qc-found": QcFound,
+  "qc-use": QcUse,
+  "imm-two": ImmTwo,
+  "imm-sensor": ImmSensor,
+  "imm-use": ImmUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

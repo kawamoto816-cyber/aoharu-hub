@@ -416,6 +416,13 @@ import { SZOSTAK_EN } from "./szostak";
 import { GEIM_EN } from "./geim";
 import { NOVOSELOV_EN } from "./novoselov";
 import { HECK_EN } from "./heck";
+import { PERLMUTTER_EN } from "./perlmutter";
+import { BSCHMIDT_EN } from "./bschmidt";
+import { RIESS_EN } from "./riess";
+import { SHECHTMAN_EN } from "./shechtman";
+import { BEUTLER_EN } from "./beutler";
+import { JHOFFMANN_EN } from "./jhoffmann";
+import { STEINMAN_EN } from "./steinman";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -909,6 +916,13 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   geim: GEIM_EN,
   novoselov: NOVOSELOV_EN,
   heck: HECK_EN,
+  perlmutter: PERLMUTTER_EN,
+  bschmidt: BSCHMIDT_EN,
+  riess: RIESS_EN,
+  shechtman: SHECHTMAN_EN,
+  beutler: BEUTLER_EN,
+  jhoffmann: JHOFFMANN_EN,
+  steinman: STEINMAN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
