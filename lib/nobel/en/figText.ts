@@ -5471,4 +5471,26 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       遺伝の情報をになうのは: "What carries hereditary information:",
       "DNA（1952年）": "DNA (1952)",
     },
+    "alfven-aurora": {
+      "太陽から飛んでくる電気をおびた粒が、地球の磁場にぶつかってオーロラができる":
+        "Charged particles from the Sun strike the Earth’s magnetic field and form the aurora",
+      太陽: "Sun",
+      電気をおびた粒: "Charged particles",
+      地球: "Earth",
+      オーロラ: "Aurora",
+      地球の磁場: "Earth’s magnetic field",
+    },
+    "alfven-plasma": {
+      "プラズマは、電子とイオンでできた気体": "Plasma is a gas of electrons and ions",
+      "＋はイオン、−は電子（高い温度でできる）":
+        "+ is an ion, − is an electron (formed at high temperature)",
+    },
+    "alfven-mhd": {
+      "電磁流体力学は、プラズマの動き・電流と電場・磁場の関係をあつかう":
+        "Magnetohydrodynamics deals with plasma motion, currents and electric fields, and magnetic fields",
+      プラズマの動き: "Plasma motion",
+      電流と電場: "Currents and electric fields",
+      磁場: "Magnetic fields",
+      電磁流体力学: "Magnetohydrodynamics",
+    },
   };
