@@ -106,6 +106,7 @@ export const ONNES: NobelLaureate = {
       "低温研究や超伝導の発見の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ベドノルツ、ミュラー（焼きものの超伝導）", href: "/learn/nobel/bednorz" },
     { label: "中学理科（状態変化）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・電気抵抗）", href: "/learn/ko-rika" },
     {

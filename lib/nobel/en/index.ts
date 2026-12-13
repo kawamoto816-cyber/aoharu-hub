@@ -266,6 +266,11 @@ import { YTLEE_EN } from "./ytlee";
 import { POLANYI_EN } from "./polanyi";
 import { SCOHEN_EN } from "./scohen";
 import { LEVIMONTALCINI_EN } from "./levimontalcini";
+import { BEDNORZ_EN } from "./bednorz";
+import { KAMULLER_EN } from "./kamuller";
+import { PEDERSEN_EN } from "./pedersen";
+import { CRAM_EN } from "./cram";
+import { LEHN_EN } from "./lehn";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -609,6 +614,11 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   polanyi: POLANYI_EN,
   scohen: SCOHEN_EN,
   levimontalcini: LEVIMONTALCINI_EN,
+  bednorz: BEDNORZ_EN,
+  kamuller: KAMULLER_EN,
+  pedersen: PEDERSEN_EN,
+  cram: CRAM_EN,
+  lehn: LEHN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

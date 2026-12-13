@@ -42015,6 +42015,234 @@ function GfUse() {
   );
 }
 
+function ScHistory() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>超伝導は1911年から知られていたが、液体ヘリウム（マイナス269度）で冷やす必要があり、1973年から記録がのびなかった</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1911年
+      </text>
+      <text x="70" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        超伝導の発見
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        液体ヘリウム
+      </text>
+      <text x="180" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        マイナス269度
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="290" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1973年から
+      </text>
+      <text x="290" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        記録がのびない
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        もっと高い温度で 超伝導にできない？
+      </text>
+    </svg>
+  );
+}
+
+function ScCeramic() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1986年、銅の酸化物の焼きものが、それまでの記録より12度高い温度で超伝導になった</title>
+      <line x1="60" y1="30" x2="60" y2="125" stroke={INK} strokeWidth="2" />
+      <text x="60" y="22" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        温度
+      </text>
+      <line x1="55" y1="110" x2="65" y2="110" stroke={INK} strokeWidth="2" />
+      <text x="130" y="114" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        それまでの記録
+      </text>
+      <line x1="55" y1="70" x2="65" y2="70" stroke={RED} strokeWidth="2" />
+      <text x="130" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        12度高い
+      </text>
+      <rect x="210" y="50" width="130" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="275" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        銅の酸化物の焼きもの
+      </text>
+      <text x="275" y="83" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1986年
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1986年 ベドノルツとミュラー
+      </text>
+    </svg>
+  );
+}
+
+function ScRush() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>世界中で研究が始まり、1987年のはじめには液体窒素で冷やせる超伝導の物質が見つかった</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        何百もの研究室
+      </text>
+      <line x1="120" y1="68" x2="137" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="135,62 145,68 135,74" fill={INK} />
+      <rect x="145" y="45" width="90" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="190" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1987年のはじめ
+      </text>
+      <text x="190" y="78" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        絶対零度より90度以上
+      </text>
+      <line x1="235" y1="68" x2="252" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="250,62 260,68 250,74" fill={INK} />
+      <rect x="260" y="45" width="90" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="305" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        液体窒素で
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        強い磁石や電子の部品へ
+      </text>
+    </svg>
+  );
+}
+
+function HgRecognize() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子の中には、決まった相手だけを見分けてむすびつくものがある（かぎとかぎあなのように）</title>
+      <rect x="40" y="45" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ホストの分子
+      </text>
+      <text x="195" y="74" textAnchor="middle" fontSize="16" fontWeight="900" {...T}>
+        ＋
+      </text>
+      <circle cx="250" cy="70" r="16" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ゲスト
+      </text>
+      <circle cx="310" cy="70" r="22" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="310" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="310" y="105" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        合わない
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        決まった相手だけと むすびつく
+      </text>
+    </svg>
+  );
+}
+
+function HgCrown() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>王冠のような輪の分子が、まん中に金属のイオンをかかえこむ。穴の大きさでえらぶ（1967年）</title>
+      <circle cx="218.0" cy="70.0" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="206.9" cy="96.9" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="180.0" cy="108.0" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="153.2" cy="96.9" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="142.0" cy="70.1" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="153.1" cy="43.2" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="179.9" cy="32.0" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="206.8" cy="43.1" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="180" cy="70" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        イオン
+      </text>
+      <text x="300" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        穴の大きさで えらぶ
+      </text>
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        クラウンエーテル
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1967年 ペダーセン
+      </text>
+    </svg>
+  );
+}
+
+function HgCryptand() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>イオンをかごのように立体でつつみこむ分子「クリプタンド」（1969年）</title>
+      <ellipse cx="180" cy="70" rx="60" ry="40" fill="none" stroke={BLUE} strokeWidth="2" />
+      <ellipse cx="180" cy="70" rx="20" ry="40" fill="none" stroke={BLUE} strokeWidth="2" />
+      <circle cx="180" cy="70" r="12" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="300" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        かごのように
+      </text>
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        クリプタンド
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1969年 レーン
+      </text>
+    </svg>
+  );
+}
+
+function HgHost() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>決まった相手だけをつかまえるホストを設計。ナトリウムをリチウムより42万倍強くつかまえる</title>
+      <rect x="30" y="40" width="120" height="56" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ホストの分子
+      </text>
+      <text x="90" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        設計してつくる
+      </text>
+      <circle cx="200" cy="55" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="200" y="59" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        Na
+      </text>
+      <circle cx="200" cy="95" r="10" fill="#FFFFFF" stroke={GRAY} strokeWidth="2" />
+      <text x="200" y="99" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        Li
+      </text>
+      <text x="280" y="60" textAnchor="middle" fontSize="14" fontWeight="900" {...T} fill={RED}>
+        42万倍
+      </text>
+      <text x="280" y="80" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        強くつかまえる
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        クラムのホスト
+      </text>
+    </svg>
+  );
+}
+
+function HgUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>相手を見分ける分子は、有害な金属をとりのぞくことやセンサー、酵素をまねる分子づくりに役立つ</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        有害な金属をとる
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        イオンのセンサー
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        酵素をまねる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ホスト・ゲスト化学（超分子化学）
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -42876,6 +43104,14 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "gf-ngf": GfNgf,
   "gf-egf": GfEgf,
   "gf-use": GfUse,
+  "sc-history": ScHistory,
+  "sc-ceramic": ScCeramic,
+  "sc-rush": ScRush,
+  "hg-recognize": HgRecognize,
+  "hg-crown": HgCrown,
+  "hg-cryptand": HgCryptand,
+  "hg-host": HgHost,
+  "hg-use": HgUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

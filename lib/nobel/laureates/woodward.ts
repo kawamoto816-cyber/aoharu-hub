@@ -89,6 +89,7 @@ export const WOODWARD: NobelLaureate = {
       "有機合成の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ジャン＝マリー・レーン（ハーバードの教え子）", href: "/learn/nobel/lehn" },
     { label: "中学理科（有機物と無機物）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・有機化合物）", href: "/learn/ko-rika" },
     { label: "ロビンソン（植物の物質の研究）", href: "/learn/nobel/robinson" },
