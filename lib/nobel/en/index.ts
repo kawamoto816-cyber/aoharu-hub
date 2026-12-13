@@ -198,6 +198,8 @@ import { BALTIMORE_EN } from "./baltimore";
 import { CORNFORTH_EN } from "./cornforth";
 import { DULBECCO_EN } from "./dulbecco";
 import { MOTTELSON_EN } from "./mottelson";
+import { PRELOG_EN } from "./prelog";
+import { RAINWATER_EN } from "./rainwater";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -473,6 +475,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   cornforth: CORNFORTH_EN,
   dulbecco: DULBECCO_EN,
   mottelson: MOTTELSON_EN,
+  prelog: PRELOG_EN,
+  rainwater: RAINWATER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

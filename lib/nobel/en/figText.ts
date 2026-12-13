@@ -5960,4 +5960,23 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       細胞: "Cell",
       "ふつうではない ふえ方": "Abnormal multiplication",
     },
+    "prelog-shape": {
+      "分子のつくりと、反応のしかたには、どんなつながりがあるのか":
+        "What links a molecule’s structure and the way it reacts?",
+      分子の形: "Molecular shape",
+      反応のしかた: "Way of reacting",
+      "形がちがうと、反応のしかたも変わる": "A different shape means a different reaction",
+    },
+    "prelog-ring": {
+      "中くらいの大きさの輪の分子や、分子の中のはなれた部分どうしがふれあう反応を調べた（1940年代の終わりから）":
+        "Medium-sized ring molecules and reactions where distant parts touch were studied (from the late 1940s)",
+      中くらいの大きさの輪: "Medium-sized ring",
+      "はなれた部分どうしが ふれあう": "Distant parts come into contact",
+    },
+    "prelog-mirror": {
+      "右手と左手のように、鏡にうつした2つの形がある物質と、その反応を調べた":
+        "Substances with two mirror-image forms, like right and left hands, and their reactions were studied",
+      "鏡にうつした2つの形（右手と左手のよう）": "Two mirror-image forms (like right and left hands)",
+      鏡: "Mirror",
+    },
   };
