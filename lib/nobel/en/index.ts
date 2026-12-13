@@ -440,6 +440,10 @@ import { MOERNER_EN } from "./moerner";
 import { OKEEFE_EN } from "./okeefe";
 import { MBMOSER_EN } from "./mbmoser";
 import { EIMOSER_EN } from "./eimoser";
+import { MCDONALD_EN } from "./mcdonald";
+import { LINDAHL_EN } from "./lindahl";
+import { MODRICH_EN } from "./modrich";
+import { SANCAR_EN } from "./sancar";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -957,6 +961,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   okeefe: OKEEFE_EN,
   mbmoser: MBMOSER_EN,
   eimoser: EIMOSER_EN,
+  mcdonald: MCDONALD_EN,
+  lindahl: LINDAHL_EN,
+  modrich: MODRICH_EN,
+  sancar: SANCAR_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

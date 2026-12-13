@@ -491,6 +491,10 @@ import { MOERNER } from "./laureates/moerner";
 import { OKEEFE } from "./laureates/okeefe";
 import { MBMOSER } from "./laureates/mbmoser";
 import { EIMOSER } from "./laureates/eimoser";
+import { MCDONALD } from "./laureates/mcdonald";
+import { LINDAHL } from "./laureates/lindahl";
+import { MODRICH } from "./laureates/modrich";
+import { SANCAR } from "./laureates/sancar";
 import { GILBERT } from "./laureates/gilbert";
 import { BERG } from "./laureates/berg";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
@@ -1015,6 +1019,10 @@ export const NOBEL: NobelLaureate[] = [
   OKEEFE,
   MBMOSER,
   EIMOSER,
+  MCDONALD,
+  LINDAHL,
+  MODRICH,
+  SANCAR,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

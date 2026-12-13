@@ -49196,6 +49196,108 @@ function GpsUse() {
   );
 }
 
+function McdSun() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>太陽で生まれた電子型のニュートリノが、とちゅうで別の型に変わっていた（2000年ごろ）</title>
+      <circle cx="60" cy="65" r="28" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="60" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        太陽
+      </text>
+      <line x1="92" y1="65" x2="200" y2="65" stroke={BLUE} strokeWidth="2" strokeDasharray="5 3" />
+      <text x="145" y="55" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        電子型
+      </text>
+      <rect x="210" y="40" width="130" height="55" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="275" y="62" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        地下の検出器
+      </text>
+      <text x="275" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        別の型も見つかる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        2000年ごろ マクドナルドのチーム
+      </text>
+    </svg>
+  );
+}
+
+function DnaDamage() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>DNA は毎日、紫外線などで傷ついている</title>
+      <path d="M40 60 C80 40, 120 80, 160 60 S240 40, 280 60" fill="none" stroke={BLUE} strokeWidth="4" />
+      <path d="M40 80 C80 60, 120 100, 160 80 S240 60, 280 80" fill="none" stroke={BLUE} strokeWidth="4" />
+      <text x="160" y="40" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={RED}>
+        傷
+      </text>
+      <text x="310" y="70" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        紫外線
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        思ったよりこわれやすい（1970年代）
+      </text>
+    </svg>
+  );
+}
+
+function DnaRepair() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>3つの直すしくみ：部品の取りかえ、紫外線の傷、コピーのまちがい</title>
+      <rect x="10" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="62.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        部品の取りかえ
+      </text>
+      <text x="62.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        リンダール
+      </text>
+      <rect x="127" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="179.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        紫外線の傷
+      </text>
+      <text x="179.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        サンジャル
+      </text>
+      <rect x="244" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="296.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        コピーのまちがい
+      </text>
+      <text x="296.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        モドリッチ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        DNA の修復のしくみ
+      </text>
+    </svg>
+  );
+}
+
+function DnaUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>コピーのまちがいを約1000分の1にへらす。がんの治療の研究にも</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        まちがいを
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        約1000分の1に
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        新しいがんの
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        治療の研究
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        DNA を守るしくみ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -50306,6 +50408,10 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "gps-question": GpsQuestion,
   "gps-cells": GpsCells,
   "gps-use": GpsUse,
+  "mcd-sun": McdSun,
+  "dna-damage": DnaDamage,
+  "dna-repair": DnaRepair,
+  "dna-use": DnaUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
