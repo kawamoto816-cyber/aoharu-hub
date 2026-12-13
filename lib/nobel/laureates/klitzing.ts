@@ -84,6 +84,7 @@ export const KLITZING: NobelLaureate = {
       "物理学の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ラフリン、シュテルマー、ツイ（分数量子ホール効果）", href: "/learn/nobel/rblaughlin" },
     { label: "中学理科（電流と磁界）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・電磁気）", href: "/learn/ko-rika" },
   ],

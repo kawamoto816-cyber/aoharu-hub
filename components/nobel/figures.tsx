@@ -45368,6 +45368,270 @@ function PrionFold() {
   );
 }
 
+function FqheSetup() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても強い磁石と、とても低い温度の中の、薄い板の電子</title>
+      <rect x="20" y="40" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        強い磁石
+      </text>
+      <rect x="135" y="40" width="90" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="69" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        電子の薄い板
+      </text>
+      <rect x="250" y="40" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295" y="69" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        とても低い温度
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        電子はどうふるまう？
+      </text>
+    </svg>
+  );
+}
+
+function FqheFraction() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子の電荷の「何分の1」かをもつようにふるまうものが現れた（1982年）</title>
+      <circle cx="80" cy="70" r="26" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="80" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        電子
+      </text>
+      <line x1="110" y1="70" x2="152" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="150,64 160,70 150,76" fill={INK} />
+      <circle cx="190" cy="70" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="190" y="74" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        分数
+      </text>
+      <circle cx="235" cy="70" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="235" y="74" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        分数
+      </text>
+      <circle cx="280" cy="70" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="280" y="74" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        分数
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1982年 シュテルマーとツイ
+      </text>
+    </svg>
+  );
+}
+
+function FqheTheory() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子たちが力を合わせて、新しい「量子の液体」になる（ラフリンの理論）</title>
+      <rect x="40" y="40" width="280" height="56" rx="28" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <circle cx="75" cy="68" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="75" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="110" cy="68" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="110" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="145" cy="68" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="145" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="180" cy="68" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="215" cy="68" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="215" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="250" cy="68" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="250" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="285" cy="68" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="285" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        量子の液体（1983年 ラフリン）
+      </text>
+    </svg>
+  );
+}
+
+function DftMany() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子が多いと、1つ1つの動きを計算するのはとてもむずかしい</title>
+      <circle cx="180" cy="70" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        核
+      </text>
+      <circle cx="230.0" cy="70.0" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="230.0" y="74.0" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="215.36941345836" cy="96.85935688200391" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="215.36941345836" y="100.85935688200391" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="180.03981633553667" cy="107.99998795140971" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180.03981633553667" y="111.99998795140971" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="144.68691775899975" cy="96.90213452864042" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="144.68691775899975" y="100.90213452864042" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="130.00006341362302" cy="70.0605208108265" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="130.00006341362302" y="74.0605208108265" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="144.57434504038636" cy="43.183488894597886" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="144.57434504038636" y="47.183488894597886" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="179.88055109438594" cy="32.00010843726672" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="179.88055109438594" y="36.00010843726672" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="215.25666145042115" cy="43.05515606319576" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="215.25666145042115" y="47.05515606319576" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        電子1つ1つを追うのはたいへん
+      </text>
+    </svg>
+  );
+}
+
+function DftDensity() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子1つ1つではなく、電子の「密度」から計算する（1964年 コーン）</title>
+      <rect x="30" y="40" width="120" height="56" rx="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="90" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1つ1つを追う
+      </text>
+      <line x1="150" y1="68" x2="192" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="190,62 200,68 190,74" fill={INK} />
+      <rect x="200" y="40" width="130" height="56" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電子の密度
+      </text>
+      <text x="265" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        で計算
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1964年 コーン、1970年 ポープルのプログラム
+      </text>
+    </svg>
+  );
+}
+
+function DftUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子の計算は、くすり、宇宙の分子、オゾンの研究などに使われる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        くすり
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        宇宙の分子
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        オゾン
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        コンピュータで分子を計算
+      </text>
+    </svg>
+  );
+}
+
+function NoQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>血管の内側の細胞があるときだけ、血管がゆるむ（1980年）</title>
+      <rect x="40" y="45" width="280" height="50" rx="25" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <rect x="40" y="58" width="280" height="24" fill="#FFFFFF" stroke={YEL} strokeWidth="3" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        内側の細胞
+      </text>
+      <text x="180" y="30" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        血管
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1980年 ファーチゴット
+      </text>
+    </svg>
+  );
+}
+
+function NoGas() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>一酸化窒素という気体が、となりの細胞に合図を送る（1986年）</title>
+      <rect x="30" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="80" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <circle cx="180" cy="55" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="59" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="195" cy="75" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="195" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="170" cy="85" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="170" y="89" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="140" y1="70" x2="217" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="215,64 225,70 215,76" fill={INK} />
+      <rect x="230" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="280" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        となりの細胞
+      </text>
+      <text x="180" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        一酸化窒素（気体）
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1986年 ファーチゴットとイグナロ
+      </text>
+    </svg>
+  );
+}
+
+function NoUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>この発見は、心臓のくすり、赤ちゃんの肺の治療、ぜんそくの診断などにつながった</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        心臓のくすり
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        赤ちゃんの肺
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ぜんそくの診断
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        一酸化窒素の発見から
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -46347,6 +46611,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "prion-question": PrionQuestion,
   "prion-protein": PrionProtein,
   "prion-fold": PrionFold,
+  "fqhe-setup": FqheSetup,
+  "fqhe-fraction": FqheFraction,
+  "fqhe-theory": FqheTheory,
+  "dft-many": DftMany,
+  "dft-density": DftDensity,
+  "dft-use": DftUse,
+  "no-question": NoQuestion,
+  "no-gas": NoGas,
+  "no-use": NoUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
