@@ -5346,4 +5346,30 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       ヌクレオチドのならびをすべて決めた: "The whole nucleotide sequence determined",
       "10年かけて、1964年の終わりに完成": "Ten years’ work, completed at the end of 1964",
     },
+    "khorana-enzyme": {
+      "酵素の助けをかりて、いろいろな RNA のくさりをつくる":
+        "Building various RNA chains with the help of enzymes",
+      酵素: "Enzyme",
+      "いろいろな RNA のくさり": "Various RNA chains",
+    },
+    "khorana-protein": {
+      "つくったタンパク質のアミノ酸のならびから、のこりの暗号を解く":
+        "Solving the rest of the code from the amino acid sequences of the proteins made",
+      "つくった RNA": "RNA made",
+      アミノ酸のならび: "Amino acid sequence",
+      "→ 暗号ののこりのなぞが解ける": "→ the rest of the code is solved",
+    },
+    "nirenberg-triplet": {
+      "3つのヌクレオチドのならびが、1つのアミノ酸に対応する":
+        "A sequence of three nucleotides corresponds to one amino acid",
+      "3つのヌクレオチド": "Three nucleotides",
+      "→ 1つのアミノ酸": "→ one amino acid",
+    },
+    "nirenberg-single": {
+      "1種類のヌクレオチドの RNA から、1種類のアミノ酸のくさりができた":
+        "RNA of one kind of nucleotide produced a chain of one kind of amino acid",
+      "1種類だけの RNA": "RNA of one kind only",
+      "1種類だけのくさり": "Chain of one kind only",
+      遺伝暗号の最初のピース: "The first piece of the genetic code",
+    },
   };
