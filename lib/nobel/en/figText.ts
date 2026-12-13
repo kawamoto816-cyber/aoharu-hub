@@ -5301,4 +5301,18 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
         "Lines of light characteristic of each substance (spectrum)",
       "→ 反応の進み方を追う": "→ follow how the reaction proceeds",
     },
+    "wald-vitamin": {
+      "網膜で光を感じる物質ロドプシンには、ビタミンAが入っている":
+        "Rhodopsin, the light-sensing substance of the retina, contains vitamin A",
+      ロドプシン: "Rhodopsin",
+      ビタミンA: "Vitamin A",
+      大切な材料: "An important component",
+    },
+    "wald-change": {
+      "光がロドプシンの形を変え、それが神経の信号のもとになる":
+        "Light changes the shape of rhodopsin, which starts the nerve signal",
+      光: "Light",
+      光で形が変わる: "Shape changed by light",
+      "→ 神経の信号へ": "→ to the nerve signal",
+    },
   };
