@@ -5744,4 +5744,52 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       部品ごとに分かれる: "Separated by part",
       "部品を1つずつ くわしく調べられる": "Each part can be studied in detail",
     },
+    "deduve-parts": {
+      "電子顕微鏡と細胞を分ける方法で、細胞の中をくわしく調べる道がひらけた":
+        "The electron microscope and cell separation opened the way to examining cells in detail",
+      ほかに: "What other",
+      どんな部品が: "parts",
+      "ある？": "are there?",
+      細胞: "Cell",
+    },
+    "deduve-lysosome": {
+      "ものを分解するはたらきをもつ部品があることを見つけた":
+        "He found a part whose job is to break things down",
+      分解: "Breakdown",
+      ものを分解する: "Breaks things down",
+      部品: "Part",
+      細胞を部品ごとに分けて調べた: "Cells separated into parts and examined",
+    },
+    "deduve-digest": {
+      "リソソームは細菌や古くなった細胞の部品などを分解する（1955年に名づけた）":
+        "Lysosomes break down bacteria, worn-out cell parts and more (named in 1955)",
+      リソソーム: "Lysosome",
+      "1955年": "1955",
+      細菌: "Bacteria",
+      古い部品: "Old parts",
+      分解する: "Breaks down",
+      "のちに「ペルオキシソーム」も見つけた": "Later he also found the “peroxisome”",
+    },
+    "flory-chain": {
+      "高分子は、小さな分子が長いくさりのようにつながった大きな分子。液体にとけるとどんな形になるのか":
+        "A polymer is a large molecule of small molecules linked like a long chain. What shape does it take in a liquid?",
+      "小さな分子が長くつながった「高分子」": "A “polymer” of small molecules linked in a long chain",
+      "液体にとけると、どんな形になる？": "What shape when dissolved in a liquid?",
+    },
+    "flory-stretch": {
+      "液体にとけた高分子は、力のために少しのびて広がる。温度を下げるとちぢむ":
+        "A dissolved polymer stretches a little because of forces; it contracts when cooled",
+      "温度を下げると ちぢむ": "Contracts when cooled",
+      "液体の中で 少しのびる": "Stretches a little in liquid",
+      "高分子と液体のあいだの力による（1930年代なかば）":
+        "Due to forces between polymer and liquid (mid-1930s)",
+    },
+    "flory-balance": {
+      "力がつりあう温度では、とけていないときと同じくらいの長さになる":
+        "At the temperature where forces balance, the length is about as when undissolved",
+      ちぢむ力: "Contracting force",
+      のびる力: "Stretching force",
+      力がつりあう温度: "Temperature where forces balance",
+      "→ とけていないときと同じくらいの長さ": "→ about the same length as undissolved",
+    },
   };
