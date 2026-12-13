@@ -40125,6 +40125,86 @@ function BardeenTwice() {
   );
 }
 
+function MhcReject() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ほかの人から移植した細胞は、体から追い出されることがある。なぜ見分けられるのか</title>
+      <circle cx="90" cy="70" r="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        自分の細胞
+      </text>
+      <circle cx="250" cy="70" r="24" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        よその細胞
+      </text>
+      <line x1="280" y1="70" x2="320" y2="70" stroke={RED} strokeWidth="2" />
+      <polygon points="320,64 330,70 320,76" fill={RED} />
+      <text x="250" y="115" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        追い出される（拒絶）
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どうして見分けられる？
+      </text>
+    </svg>
+  );
+}
+
+function MhcTag() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞の表面には、遺伝子で決まる「目じるし」（組織適合抗原）がある</title>
+      <circle cx="120" cy="75" r="40" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="120" y="79" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        細胞
+      </text>
+      <circle cx="120" cy="30" r="6" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <circle cx="160" cy="62" r="6" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <circle cx="80" cy="62" r="6" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <circle cx="148" cy="108" r="6" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <circle cx="92" cy="108" r="6" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <line x1="170" y1="62" x2="215" y2="62" stroke={INK} strokeWidth="1.5" />
+      <text x="275" y="58" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        表面の目じるし
+      </text>
+      <text x="275" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={GRAY}>
+        遺伝子で決まる
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        組織適合抗原（人では HLA）
+      </text>
+    </svg>
+  );
+}
+
+function MhcMatch() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>腎臓の移植では、提供する人と受ける人の型を調べると、うまくいく見こみが高くなる</title>
+      <rect x="40" y="45" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="85" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        提供する人
+      </text>
+      <text x="85" y="82" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        型を調べる
+      </text>
+      <rect x="230" y="45" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="275" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        受ける人
+      </text>
+      <text x="275" y="82" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        型を調べる
+      </text>
+      <line x1="135" y1="70" x2="225" y2="70" stroke={INK} strokeWidth="2" strokeDasharray="4 3" />
+      <text x="180" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        合わせる
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        腎臓の移植が うまくいきやすい
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -40916,6 +40996,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "manabe-co2": ManabeCo2,
   "manabe-column": ManabeColumn,
   "manabe-share": ManabeShare,
+  "mhc-reject": MhcReject,
+  "mhc-tag": MhcTag,
+  "mhc-match": MhcMatch,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

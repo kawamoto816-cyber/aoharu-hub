@@ -6401,4 +6401,29 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       わかる: "is revealed",
       電気泳動: "Electrophoresis",
     },
+    "mhc-reject": {
+      "ほかの人から移植した細胞は、体から追い出されることがある。なぜ見分けられるのか":
+        "Cells transplanted from another person can be driven out of the body. How does the body tell them apart?",
+      自分の細胞: "Own cell",
+      よその細胞: "Foreign cell",
+      "追い出される（拒絶）": "Driven out (rejected)",
+      "どうして見分けられる？": "How can they be told apart?",
+    },
+    "mhc-tag": {
+      "細胞の表面には、遺伝子で決まる「目じるし」（組織適合抗原）がある":
+        "On the cell surface there are “markers” (histocompatibility antigens) determined by genes",
+      細胞: "Cell",
+      表面の目じるし: "Surface markers",
+      遺伝子で決まる: "Set by genes",
+      "組織適合抗原（人では HLA）": "Histocompatibility antigens (HLA in humans)",
+    },
+    "mhc-match": {
+      "腎臓の移植では、提供する人と受ける人の型を調べると、うまくいく見こみが高くなる":
+        "In kidney transplants, checking the types of donor and recipient raises the chance of success",
+      提供する人: "Donor",
+      型を調べる: "Check type",
+      受ける人: "Recipient",
+      合わせる: "Match",
+      "腎臓の移植が うまくいきやすい": "Kidney transplant more likely to succeed",
+    },
   };

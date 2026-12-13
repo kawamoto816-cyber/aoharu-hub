@@ -279,6 +279,9 @@ import { CORMACK } from "./laureates/cormack";
 import { HOUNSFIELD } from "./laureates/hounsfield";
 import { CRONIN } from "./laureates/cronin";
 import { FITCH } from "./laureates/fitch";
+import { SNELL } from "./laureates/snell";
+import { DAUSSET } from "./laureates/dausset";
+import { BENACERRAF } from "./laureates/benacerraf";
 import { GILBERT } from "./laureates/gilbert";
 import { BERG } from "./laureates/berg";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
@@ -591,6 +594,9 @@ export const NOBEL: NobelLaureate[] = [
   FITCH,
   GILBERT,
   BERG,
+  SNELL,
+  DAUSSET,
+  BENACERRAF,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

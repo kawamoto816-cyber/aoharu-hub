@@ -228,6 +228,9 @@ import { BERG_EN } from "./berg";
 import { GILBERT_EN } from "./gilbert";
 import { CRONIN_EN } from "./cronin";
 import { FITCH_EN } from "./fitch";
+import { SNELL_EN } from "./snell";
+import { DAUSSET_EN } from "./dausset";
+import { BENACERRAF_EN } from "./benacerraf";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -533,6 +536,9 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   gilbert: GILBERT_EN,
   cronin: CRONIN_EN,
   fitch: FITCH_EN,
+  snell: SNELL_EN,
+  dausset: DAUSSET_EN,
+  benacerraf: BENACERRAF_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
