@@ -5411,4 +5411,44 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       予想: "reactions",
       "環がつながった分子（ステロイドなど）": "Molecules of linked rings (steroids, etc.)",
     },
+    "delbruck-phage": {
+      "ファージが細菌にとりつき、遺伝物質を入れると、中で新しいファージがつくられる":
+        "A phage attaches to a bacterium and inserts its genetic material; new phages are made inside",
+      ファージ: "Phage",
+      細菌: "Bacterium",
+      中で新しいファージがつくられる: "New phages are made inside",
+    },
+    "delbruck-stats": {
+      "ファージの研究に、遺伝の考え方と統計の方法をもちこむ":
+        "Bringing genetics and statistical methods into phage research",
+      遺伝の考え方: "Ideas of genetics",
+      統計の方法: "Statistical methods",
+      統計で調べる: "Analysed statistically",
+    },
+    "delbruck-mutation": {
+      "細菌も、突然変異によって変わっていく": "Bacteria also change through mutation",
+      細菌にも突然変異がおこる: "Mutations occur in bacteria too",
+      突然変異: "Mutation",
+      "（1943年）": "(1943)",
+    },
+    "gellmann-many": {
+      "新しい加速器で、新しい素粒子がつぎつぎに見つかった":
+        "With new accelerators, one new particle after another was found",
+      加速器: "Accelerator",
+      "新しい粒子がたくさん。どう整理する？": "Many new particles. How to sort them?",
+    },
+    "gellmann-sort": {
+      "粒子と、粒子どうしのはたらき合いを、なかま分けする":
+        "Classifying particles and their interactions into families",
+      なかまA: "Family A",
+      なかまB: "Family B",
+      なかまC: "Family C",
+      "なかま分け（分類）": "Grouping (classification)",
+    },
+    "gellmann-quark": {
+      "粒子は、クォークという小さな部品が集まってできている":
+        "Particles are made of small building blocks called quarks",
+      見つかっている粒子: "Known particle",
+      "中は小さな部品「クォーク」": "Inside: small building blocks, “quarks”",
+    },
   };
