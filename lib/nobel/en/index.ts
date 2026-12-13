@@ -196,6 +196,8 @@ import { RYLE_EN } from "./ryle";
 import { ABOHR_EN } from "./abohr";
 import { BALTIMORE_EN } from "./baltimore";
 import { CORNFORTH_EN } from "./cornforth";
+import { DULBECCO_EN } from "./dulbecco";
+import { MOTTELSON_EN } from "./mottelson";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -469,6 +471,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   abohr: ABOHR_EN,
   baltimore: BALTIMORE_EN,
   cornforth: CORNFORTH_EN,
+  dulbecco: DULBECCO_EN,
+  mottelson: MOTTELSON_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

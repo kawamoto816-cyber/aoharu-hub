@@ -5936,4 +5936,28 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "生き物にとって大切な物質を いくつもつくれた":
         "Several substances important to living things could be made",
     },
+    "dulbecco-virus": {
+      "がんをひきおこすウイルスがある（1910年 ラウス）。どのようにして細胞をがんにするのか":
+        "There are viruses that cause cancer (Rous, 1910). How do they make cells cancerous?",
+      がんをひきおこすウイルス: "Cancer-causing virus",
+      細胞: "Cell",
+      どうやって: "How does",
+      "がんに？": "it cause cancer?",
+      "1910年 ラウスが、こうしたウイルスがあることを示した":
+        "1910: Rous showed that such viruses exist",
+    },
+    "dulbecco-insert": {
+      "ウイルスの遺伝のもと（DNA）が、細胞の遺伝子の中に入りこむ（1950年代）":
+        "The virus’s genetic material (DNA) enters the cell’s genes (1950s)",
+      ウイルス: "Virus",
+      "細胞の遺伝子（DNA）": "The cell’s genes (DNA)",
+      "ウイルスの遺伝のもとが 入りこむ": "Viral genetic material enters",
+      "1950年代 ダルベッコとなかま": "1950s: Dulbecco and colleagues",
+    },
+    "dulbecco-growth": {
+      "入りこんだウイルスの遺伝のもとは、細胞がふつうではないふえ方をするもとになる":
+        "The inserted viral genetic material causes the cell to multiply abnormally",
+      細胞: "Cell",
+      "ふつうではない ふえ方": "Abnormal multiplication",
+    },
   };
