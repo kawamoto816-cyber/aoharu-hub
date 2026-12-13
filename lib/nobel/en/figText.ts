@@ -5275,4 +5275,30 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       長い波長: "Long wavelength",
       "3種類の錐体": "Three kinds of cone",
     },
+    "hartline-network": {
+      "目の細胞の信号は、神経細胞のあみの中で処理される":
+        "Signals from the eye’s cells are processed in a network of nerve cells",
+      "細胞どうしが横でつながる「あみ」": "A “network” of cells linked side by side",
+    },
+    "hartline-contrast": {
+      "1つの細胞が強く反応すると、まわりの細胞の信号がおさえられる":
+        "When one cell responds strongly, its neighbours’ signals are suppressed",
+      "まん中が光で強く反応 → まわりの信号がおさえられる":
+        "Centre responds strongly to light → surrounding signals suppressed",
+      明るさのちがいがはっきりする: "Differences in brightness become clear",
+    },
+    "norrish-flash": {
+      "とても短い光を出す強いランプで、分子の反応を起こす":
+        "A powerful lamp giving very brief flashes sets off molecular reactions",
+      ランプ: "Lamp",
+      一瞬の光: "An instant of light",
+      分子が分かれて反応しやすくなる: "Molecules split and become reactive",
+    },
+    "norrish-spectrum": {
+      "物質ごとに決まった光のスペクトルを記録して、反応の進み方を追う":
+        "Recording each substance’s characteristic spectrum to follow the reaction",
+      "物質ごとに決まった光の線（スペクトル）":
+        "Lines of light characteristic of each substance (spectrum)",
+      "→ 反応の進み方を追う": "→ follow how the reaction proceeds",
+    },
   };

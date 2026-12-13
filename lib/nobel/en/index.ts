@@ -160,6 +160,8 @@ import { ROUS_EN } from "./rous";
 import { BETHE_EN } from "./bethe";
 import { EIGEN_EN } from "./eigen";
 import { GRANIT_EN } from "./granit";
+import { HARTLINE_EN } from "./hartline";
+import { NORRISH_EN } from "./norrish";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -397,6 +399,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   bethe: BETHE_EN,
   eigen: EIGEN_EN,
   granit: GRANIT_EN,
+  hartline: HARTLINE_EN,
+  norrish: NORRISH_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
