@@ -212,6 +212,8 @@ import { VANVLECK_EN } from "./vanvleck";
 import { YALOW_EN } from "./yalow";
 import { ARBER_EN } from "./arber";
 import { HSMITH_EN } from "./hsmith";
+import { KAPITSA_EN } from "./kapitsa";
+import { NATHANS_EN } from "./nathans";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -501,6 +503,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   yalow: YALOW_EN,
   arber: ARBER_EN,
   hsmith: HSMITH_EN,
+  kapitsa: KAPITSA_EN,
+  nathans: NATHANS_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

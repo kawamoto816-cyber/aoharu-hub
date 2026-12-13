@@ -6184,4 +6184,28 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       組みかえる: "Recombine",
       遺伝子の研究の道具になった: "A tool for gene research",
     },
+    "kapitsa-cold": {
+      "とても低い温度で物質の性質が変わる。液体ヘリウムはたくさんつくるのがむずかしかった":
+        "Materials change at very low temperatures. Liquid helium was hard to make in quantity",
+      とても低い温度: "Very low temperature",
+      液体ヘリウム: "Liquid helium",
+      たくさん: "Can’t make",
+      "つくれない？": "much of it?",
+    },
+    "kapitsa-liquefy": {
+      "1934年、液体ヘリウムを大量につくる方法を生み出した":
+        "1934: a method of producing liquid helium in quantity",
+      ヘリウムを: "Apparatus to",
+      冷やす装置: "cool helium",
+      液体ヘリウムを大量に: "Liquid helium in quantity",
+      "1934年": "1934",
+    },
+    "kapitsa-superfluid": {
+      "1937年、液体ヘリウムが少しもひっかからずに流れる「超流動」を見つけた":
+        "1937: “superfluidity,” liquid helium flowing without any friction, was found",
+      すいすい流れる: "Flows smoothly",
+      超流動: "Superfluidity",
+      少しもひっかからない: "No friction at all",
+      "1937年 とても低い温度で": "1937: at very low temperature",
+    },
   };
