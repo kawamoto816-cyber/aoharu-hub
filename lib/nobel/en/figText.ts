@@ -8553,4 +8553,42 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "中身をとどける": "Delivering cargo",
       "細胞の運送システム": "The cell’s transport system",
     },
+    "superres-limit": {
+      "光の顕微鏡では、約0.2マイクロメートルより小さいものは見分けられないとされた（1873年）": "Light microscopes were thought unable to resolve anything below ~0.2 µm (1873)",
+      "ぼやけて1つに見える": "Blurs into one",
+      "約0.2μm": "~0.2 µm",
+      "1873年 アッベの限界": "1873: Abbe’s limit",
+    },
+    "superres-method": {
+      "光る分子を使って限界をこえる（2000年 STED、2006年 1分子の方法）": "Beating the limit with glowing molecules (2000 STED; 2006 single-molecule method)",
+      "2000年 ヘル": "2000: Hell",
+      "1分子ずつ光らせる": "One molecule at a time",
+      "2006年 ベツィグ": "2006: Betzig",
+      "光る分子で小さなものを見る": "Seeing tiny things with glowing molecules",
+    },
+    "superres-use": {
+      "神経のつなぎ目、病気で集まるたんぱく質、受精卵の中などが見えるように": "Synapses, disease proteins and the inside of fertilized eggs became visible",
+      "神経のつなぎ目": "Synapses",
+      "病気のたんぱく質": "Disease proteins",
+      "受精卵の中": "Inside fertilized eggs",
+      "細胞の中の分子を見る": "Seeing molecules inside cells",
+    },
+    "gps-question": {
+      "脳は、どうやって「地図」をつくっているのか？": "How does the brain make its “map”?",
+      "いまどこ？": "Where am I?",
+      "脳の地図？": "Brain map?",
+    },
+    "gps-cells": {
+      "場所細胞（1971年）とグリッド細胞（2005年）": "Place cells (1971) and grid cells (2005)",
+      "場所細胞": "Place cells",
+      "1971年 オキーフ": "1971: O’Keefe",
+      "グリッド細胞（2005年）": "Grid cells (2005)",
+    },
+    "gps-use": {
+      "脳の中の GPS。アルツハイマー病で道がわからなくなるしくみの理解に": "The brain’s GPS helps explain getting lost in Alzheimer’s disease",
+      "脳の GPS": "Brain GPS",
+      "記憶の病気の": "Understanding",
+      "理解へ": "memory disease",
+      "記憶や考えるしくみの研究へ": "Toward research on memory and thinking",
+    },
   };

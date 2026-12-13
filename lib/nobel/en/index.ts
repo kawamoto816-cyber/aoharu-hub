@@ -434,6 +434,12 @@ import { WARSHEL_EN } from "./warshel";
 import { ROTHMAN_EN } from "./rothman";
 import { SCHEKMAN_EN } from "./schekman";
 import { SUDHOF_EN } from "./sudhof";
+import { BETZIG_EN } from "./betzig";
+import { SWHELL_EN } from "./swhell";
+import { MOERNER_EN } from "./moerner";
+import { OKEEFE_EN } from "./okeefe";
+import { MBMOSER_EN } from "./mbmoser";
+import { EIMOSER_EN } from "./eimoser";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -945,6 +951,12 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   rothman: ROTHMAN_EN,
   schekman: SCHEKMAN_EN,
   sudhof: SUDHOF_EN,
+  betzig: BETZIG_EN,
+  swhell: SWHELL_EN,
+  moerner: MOERNER_EN,
+  okeefe: OKEEFE_EN,
+  mbmoser: MBMOSER_EN,
+  eimoser: EIMOSER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

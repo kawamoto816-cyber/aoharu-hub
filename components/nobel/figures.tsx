@@ -49021,6 +49021,181 @@ function VesNerve() {
   );
 }
 
+function SuperresLimit() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光の顕微鏡では、約0.2マイクロメートルより小さいものは見分けられないとされた（1873年）</title>
+      <circle cx="150" cy="65" r="22" fill="#C5E1A5" stroke={INK} strokeWidth="2" />
+      <text x="150" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="165" cy="65" r="22" fill="#C5E1A5" stroke={INK} strokeWidth="2" />
+      <text x="165" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="157" y="105" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ぼやけて1つに見える
+      </text>
+      <text x="290" y="65" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        約0.2μm
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1873年 アッベの限界
+      </text>
+    </svg>
+  );
+}
+
+function SuperresMethod() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光る分子を使って限界をこえる（2000年 STED、2006年 1分子の方法）</title>
+      <rect x="20" y="45" width="150" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        STED
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        2000年 ヘル
+      </text>
+      <rect x="190" y="45" width="150" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1分子ずつ光らせる
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        2006年 ベツィグ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        光る分子で小さなものを見る
+      </text>
+    </svg>
+  );
+}
+
+function SuperresUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>神経のつなぎ目、病気で集まるたんぱく質、受精卵の中などが見えるように</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        神経のつなぎ目
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        病気のたんぱく質
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        受精卵の中
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞の中の分子を見る
+      </text>
+    </svg>
+  );
+}
+
+function GpsQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>脳は、どうやって「地図」をつくっているのか？</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        いまどこ？
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="120" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        脳の地図？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function GpsCells() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>場所細胞（1971年）とグリッド細胞（2005年）</title>
+      <rect x="20" y="40" width="130" height="60" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="85" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        場所細胞
+      </text>
+      <text x="85" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1971年 オキーフ
+      </text>
+      <circle cx="220" cy="50" r="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="220" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="250" cy="50" r="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="250" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="280" cy="50" r="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="280" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="235" cy="72" r="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="235" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="265" cy="72" r="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="295" cy="72" r="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="295" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="220" cy="94" r="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="220" y="98" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="250" cy="94" r="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="250" y="98" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="280" cy="94" r="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="280" y="98" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="260" y="118" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        グリッド細胞（2005年）
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function GpsUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>脳の中の GPS。アルツハイマー病で道がわからなくなるしくみの理解に</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="95" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        脳の GPS
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        記憶の病気の
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        理解へ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        記憶や考えるしくみの研究へ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -50125,6 +50300,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ves-question": VesQuestion,
   "ves-machine": VesMachine,
   "ves-nerve": VesNerve,
+  "superres-limit": SuperresLimit,
+  "superres-method": SuperresMethod,
+  "superres-use": SuperresUse,
+  "gps-question": GpsQuestion,
+  "gps-cells": GpsCells,
+  "gps-use": GpsUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
