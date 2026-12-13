@@ -475,6 +475,9 @@ import { DOUDNA_EN } from "./doudna";
 import { HALTER_EN } from "./halter";
 import { HOUGHTON_EN } from "./houghton";
 import { CMRICE_EN } from "./cmrice";
+import { BLIST_EN } from "./blist";
+import { DJULIUS_EN } from "./djulius";
+import { PATAPOUTIAN_EN } from "./patapoutian";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -1027,6 +1030,9 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   halter: HALTER_EN,
   houghton: HOUGHTON_EN,
   cmrice: CMRICE_EN,
+  blist: BLIST_EN,
+  djulius: DJULIUS_EN,
+  patapoutian: PATAPOUTIAN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

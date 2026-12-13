@@ -50200,6 +50200,148 @@ function HcvCure() {
   );
 }
 
+function OrganoTwo() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>それまで、触媒は金属と酵素の2種類だと考えられていた</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        金属の触媒
+      </text>
+      <rect x="200" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        酵素
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        触媒は2種類？
+      </text>
+    </svg>
+  );
+}
+
+function OrganoThird() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>3つめの触媒、有機触媒（2000年）</title>
+      <rect x="10" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="62.5" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        金属
+      </text>
+      <rect x="127" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="179.5" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        酵素
+      </text>
+      <rect x="244" y="45" width="105" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="296.5" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        有機触媒
+      </text>
+      <text x="296.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        2000年
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        リストとマクミラン
+      </text>
+    </svg>
+  );
+}
+
+function OrganoUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>安くて環境にやさしく、くすりや太陽電池の研究に</title>
+      <rect x="40" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="105" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        くすりの研究
+      </text>
+      <rect x="190" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="255" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        太陽電池
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        有機触媒の使いみち
+      </text>
+    </svg>
+  );
+}
+
+function SenseQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>熱やつめたさ、圧力を、神経はどう電気の信号に変える？</title>
+      <rect x="20" y="45" width="90" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="65" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        あつい
+      </text>
+      <rect x="120" y="45" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="165" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        つめたい
+      </text>
+      <rect x="220" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="280" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        押される
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        感覚のなぞ
+      </text>
+    </svg>
+  );
+}
+
+function SenseReceptor() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>熱の受容体（1990年代のおわり）、つめたさ（2002年ごろ）、圧力の PIEZO（2010年）</title>
+      <rect x="10" y="45" width="105" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="62.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        熱 TRPV1
+      </text>
+      <text x="62.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ジュリアス
+      </text>
+      <rect x="127" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="179.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        つめたさ TRPM8
+      </text>
+      <text x="179.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        2002年ごろ
+      </text>
+      <rect x="244" y="45" width="105" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="296.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        圧力 PIEZO
+      </text>
+      <text x="296.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        パタプティアン
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        体のセンサー
+      </text>
+    </svg>
+  );
+}
+
+function SenseUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体の位置の感覚、血圧や呼吸、痛みの治療の研究に</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        体の位置
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        血圧・呼吸
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        痛みの治療
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        センサーの研究から
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -51350,6 +51492,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hcv-question": HcvQuestion,
   "hcv-found": HcvFound,
   "hcv-cure": HcvCure,
+  "organo-two": OrganoTwo,
+  "organo-third": OrganoThird,
+  "organo-use": OrganoUse,
+  "sense-question": SenseQuestion,
+  "sense-receptor": SenseReceptor,
+  "sense-use": SenseUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
