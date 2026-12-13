@@ -87,6 +87,7 @@ export const PMITCHELL: NobelLaureate = {
       "生体エネルギーの研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ボイヤー、ウォーカー（ATP をつくる酵素のしくみ）", href: "/learn/nobel/pdboyer" },
     { label: "中学理科（生物の体のつくり・呼吸）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・呼吸とATP）", href: "/learn/ko-rika" },
   ],

@@ -326,6 +326,13 @@ import { KROTO_EN } from "./kroto";
 import { SMALLEY_EN } from "./smalley";
 import { DOHERTY_EN } from "./doherty";
 import { ZINKERNAGEL_EN } from "./zinkernagel";
+import { SCHU_EN } from "./schu";
+import { COHENTANNOUDJI_EN } from "./cohentannoudji";
+import { WDPHILLIPS_EN } from "./wdphillips";
+import { PDBOYER_EN } from "./pdboyer";
+import { JEWALKER_EN } from "./jewalker";
+import { SKOU_EN } from "./skou";
+import { PRUSINER_EN } from "./prusiner";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -729,6 +736,13 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   smalley: SMALLEY_EN,
   doherty: DOHERTY_EN,
   zinkernagel: ZINKERNAGEL_EN,
+  schu: SCHU_EN,
+  cohentannoudji: COHENTANNOUDJI_EN,
+  wdphillips: WDPHILLIPS_EN,
+  pdboyer: PDBOYER_EN,
+  jewalker: JEWALKER_EN,
+  skou: SKOU_EN,
+  prusiner: PRUSINER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

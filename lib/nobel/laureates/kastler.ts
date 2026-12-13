@@ -96,6 +96,7 @@ export const KASTLER: NobelLaureate = {
       "光ポンピングの研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "クロード・コーエン＝タヌージ（研究室の教え子）", href: "/learn/nobel/cohentannoudji" },
     { label: "中学理科（光の性質）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子と光）", href: "/learn/ko-rika" },
     { label: "タウンズ（メーザーとレーザー）", href: "/learn/nobel/townes" },

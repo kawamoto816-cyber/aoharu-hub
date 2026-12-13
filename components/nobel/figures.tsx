@@ -45064,6 +45064,310 @@ function TcellUse() {
   );
 }
 
+function CoolFast() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ふつうの温度では、原子は時速約4000キロメートルで動きまわる</title>
+      <circle cx="60" cy="50" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="105" cy="90" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="105" y="94" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="150" cy="50" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="150" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="195" cy="90" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="195" y="94" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="240" cy="50" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="240" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="285" cy="90" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="285" y="94" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="70" y1="50" x2="90" y2="40" stroke={RED} strokeWidth="2" />
+      <line x1="115" y1="90" x2="135" y2="80" stroke={RED} strokeWidth="2" />
+      <line x1="160" y1="50" x2="180" y2="40" stroke={RED} strokeWidth="2" />
+      <line x1="205" y1="90" x2="225" y2="80" stroke={RED} strokeWidth="2" />
+      <line x1="250" y1="50" x2="270" y2="40" stroke={RED} strokeWidth="2" />
+      <line x1="295" y1="90" x2="315" y2="80" stroke={RED} strokeWidth="2" />
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        時速約4000kmで動く原子
+      </text>
+    </svg>
+  );
+}
+
+function CoolLaser() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>6方向からレーザーの光を当てて、原子の動きをおそくし、とじこめる（1980年代）</title>
+      <circle cx="180" cy="70" r="12" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="240" y1="70" x2="200" y2="70" stroke={RED} strokeWidth="3" />
+      <line x1="210" y1="109" x2="190" y2="84" stroke={RED} strokeWidth="3" />
+      <line x1="150" y1="109" x2="170" y2="84" stroke={RED} strokeWidth="3" />
+      <line x1="120" y1="70" x2="160" y2="70" stroke={RED} strokeWidth="3" />
+      <line x1="150" y1="31" x2="170" y2="56" stroke={RED} strokeWidth="3" />
+      <line x1="210" y1="31" x2="190" y2="56" stroke={RED} strokeWidth="3" />
+      <text x="300" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        6方向から
+      </text>
+      <text x="300" y="78" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        レーザー
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        原子がおそくなる（1980年代）
+      </text>
+    </svg>
+  );
+}
+
+function CoolUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても冷やした原子は、正確な原子時計や重力の測定に役立つ</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        100万分の1度
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        原子時計
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        重力の測定
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        とても冷たい原子の使いみち
+      </text>
+    </svg>
+  );
+}
+
+function AtpRotate() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ATP をつくる酵素の一部がくるくる回り、ATP ができる（1974年ごろ ボイヤーの考え）</title>
+      <rect x="60" y="80" width="240" height="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="94" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        膜
+      </text>
+      <circle cx="180" cy="50" r="24" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        回る
+      </text>
+      <path d="M150 30 A35 35 0 0 1 210 30" fill="none" stroke={RED} strokeWidth="2" />
+      <polygon points="206,24 214,31 204,34" fill={RED} />
+      <text x="80" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        水素イオンの流れ
+      </text>
+      <text x="285" y="50" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        ATP
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1974年ごろ ボイヤー
+      </text>
+    </svg>
+  );
+}
+
+function AtpStructure() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1994年、X 線で酵素の立体の形がわかり、回るしくみが確かめられた</title>
+      <rect x="20" y="45" width="90" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="65" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        X 線
+      </text>
+      <line x1="110" y1="68" x2="132" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="130,62 140,68 130,74" fill={INK} />
+      <rect x="140" y="45" width="90" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="185" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        酵素の形
+      </text>
+      <line x1="230" y1="68" x2="247" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="245,62 255,68 245,74" fill={INK} />
+      <rect x="255" y="45" width="90" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="300" y="64" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        回るしくみ
+      </text>
+      <text x="300" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        確かめられた
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1994年 ウォーカー
+      </text>
+    </svg>
+  );
+}
+
+function PumpQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞の中はカリウムが多く、外はナトリウムが多い。そのちがいをどうたもつ？</title>
+      <rect x="80" y="30" width="200" height="80" rx="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="75" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        中：カリウムが多い
+      </text>
+      <text x="40" y="75" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        外：
+      </text>
+      <text x="40" y="92" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ナトリウム
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ちがいをどうたもつ？
+      </text>
+    </svg>
+  );
+}
+
+function PumpEnzyme() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ATP のエネルギーで、ナトリウムを外へ、カリウムを中へ運ぶポンプ（1957年）</title>
+      <rect x="20" y="60" width="320" height="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <rect x="150" y="45" width="60" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ポンプ
+      </text>
+      <line x1="140" y1="70" x2="140" y2="25" stroke={RED} strokeWidth="2" />
+      <polygon points="134,30 140,20 146,30" fill={RED} />
+      <line x1="220" y1="25" x2="220" y2="105" stroke={BLUE} strokeWidth="2" />
+      <polygon points="214,100 220,110 226,100" fill={BLUE} />
+      <text x="100" y="22" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        ナトリウム 外へ
+      </text>
+      <text x="275" y="120" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        カリウム 中へ
+      </text>
+      <text x="300" y="40" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ATP
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1957年 スコウ
+      </text>
+    </svg>
+  );
+}
+
+function PumpUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>このポンプは、休んでいるときの ATP の3分の1を使う</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        イオンの差
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ATP の3分の1
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        生きるのに欠かせないポンプ
+      </text>
+    </svg>
+  );
+}
+
+function PrionQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>脳の細胞がこわれる、うつる病気がある。何がうつしている？</title>
+      <circle cx="90" cy="70" r="32" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        脳
+      </text>
+      <text x="240" y="64" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        何がうつす？
+      </text>
+      <text x="240" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ウイルス？ 細菌？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        原因がわからない病気
+      </text>
+    </svg>
+  );
+}
+
+function PrionProtein() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>うつすもとは、DNA も RNA ももたないたんぱく質だった（1982年 プリオン）</title>
+      <rect x="40" y="45" width="130" height="50" rx="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="105" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        DNA・RNA
+      </text>
+      <text x="105" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        もっていない
+      </text>
+      <line x1="170" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たんぱく質だけ
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        プリオン
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1982年 プルシナー
+      </text>
+    </svg>
+  );
+}
+
+function PrionFold() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>形のかわったプリオンが、ふつうのプリオンの形もかえて広がる</title>
+      <circle cx="70" cy="70" r="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ふつう
+      </text>
+      <line x1="94" y1="70" x2="122" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="120,64 130,70 120,76" fill={INK} />
+      <circle cx="160" cy="70" r="22" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="160" y="74" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        かわった
+      </text>
+      <line x1="184" y1="70" x2="212" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="210,64 220,70 210,76" fill={INK} />
+      <circle cx="240" cy="70" r="12" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="240" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="270" cy="70" r="12" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="270" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="300" cy="70" r="12" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="300" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        形がうつって 広がる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -46032,6 +46336,17 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "tcell-question": TcellQuestion,
   "tcell-both": TcellBoth,
   "tcell-use": TcellUse,
+  "cool-fast": CoolFast,
+  "cool-laser": CoolLaser,
+  "cool-use": CoolUse,
+  "atp-rotate": AtpRotate,
+  "atp-structure": AtpStructure,
+  "pump-question": PumpQuestion,
+  "pump-enzyme": PumpEnzyme,
+  "pump-use": PumpUse,
+  "prion-question": PrionQuestion,
+  "prion-protein": PrionProtein,
+  "prion-fold": PrionFold,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
