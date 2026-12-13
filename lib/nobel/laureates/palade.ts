@@ -87,6 +87,7 @@ export const PALADE: NobelLaureate = {
       "細胞の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ギュンター・ブローベル（研究室の教え子）", href: "/learn/nobel/blobel" },
     { label: "アルベール・クロード（同じ年に受賞・ともに研究した）", href: "/learn/nobel/claude" },
     { label: "クリスチャン・ド・デューブ（同じ年に受賞・リソソーム）", href: "/learn/nobel/deduve" },
     { label: "中学理科（生物の体のつくり・細胞）", href: "/learn/chu-rika" },

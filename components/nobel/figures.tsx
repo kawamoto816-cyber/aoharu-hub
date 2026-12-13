@@ -45632,6 +45632,238 @@ function NoUse() {
   );
 }
 
+function EwProblem() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電磁気の力と弱い力は1つの力という理論。でも計算すると無限大が出てしまった</title>
+      <rect x="20" y="40" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電磁気の力
+      </text>
+      <rect x="20" y="95" width="100" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="114" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        弱い力
+      </text>
+      <line x1="120" y1="80" x2="152" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="150,74 160,80 150,86" fill={INK} />
+      <rect x="160" y="55" width="90" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="205" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電弱の力
+      </text>
+      <text x="310" y="84" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        計算すると ∞
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        正確に計算できない
+      </text>
+    </svg>
+  );
+}
+
+function EwMath() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>理論を数学的にしっかりした形にし、正確に計算できるようにした（1971年〜）</title>
+      <rect x="30" y="45" width="120" height="50" rx="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        無限大が出る
+      </text>
+      <line x1="150" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        正確に計算
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1970年代はじめ トホーフトとフェルトマン
+      </text>
+    </svg>
+  );
+}
+
+function EwPredict() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>計算で新しい粒子を予想できた（1983年 W・Z、1995年 トップクォーク）</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        計算で予想
+      </text>
+      <line x1="120" y1="68" x2="137" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="135,62 145,68 135,74" fill={INK} />
+      <rect x="145" y="45" width="95" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="192.5" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        W と Z
+      </text>
+      <text x="192.5" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1983年
+      </text>
+      <rect x="250" y="45" width="95" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="297.5" y="64" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        トップクォーク
+      </text>
+      <text x="297.5" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1995年
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        予想が確かめられた
+      </text>
+    </svg>
+  );
+}
+
+function FemtoQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>化学反応の途中の一瞬は、とても短くて見えなかった</title>
+      <rect x="20" y="45" width="90" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        はじめ
+      </text>
+      <line x1="110" y1="68" x2="127" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="125,62 135,68 125,74" fill={INK} />
+      <rect x="135" y="45" width="90" height="46" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        途中？
+      </text>
+      <line x1="225" y1="68" x2="242" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="240,62 250,68 240,74" fill={INK} />
+      <rect x="250" y="45" width="90" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        おわり
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        途中は一瞬
+      </text>
+    </svg>
+  );
+}
+
+function FemtoCamera() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>フェムト秒（1000兆分の1秒）のレーザーで、原子の動きを見る（1980年代のおわり）</title>
+      <rect x="20" y="40" width="110" height="56" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="75" y="64" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        レーザーの光
+      </text>
+      <text x="75" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1000兆分の1秒
+      </text>
+      <line x1="130" y1="68" x2="162" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="160,62 170,68 160,74" fill={INK} />
+      <circle cx="195" cy="68" r="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="195" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="235" cy="68" r="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="235" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="275" cy="68" r="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="275" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="315" cy="68" r="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="315" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="255" y="100" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        コマ送りで見る
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        世界一速いカメラ
+      </text>
+    </svg>
+  );
+}
+
+function FemtoUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>この方法は、触媒、分子の電子部品、くすりの研究などに役立つ</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        触媒
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        分子の電子部品
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        くすり
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        反応のしくみを知る
+      </text>
+    </svg>
+  );
+}
+
+function SignalQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>たんぱく質は、どうやって細胞の中の行き先を知るのか？</title>
+      <rect x="40" y="30" width="280" height="85" rx="30" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <circle cx="110" cy="72" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="110" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="200" y="76" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        どこへ行く？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞の中のたんぱく質
+      </text>
+    </svg>
+  );
+}
+
+function SignalTag() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>たんぱく質には、行き先を示す「住所の札」がついている（1971年 シグナル仮説）</title>
+      <rect x="40" y="50" width="90" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="85" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        住所の札
+      </text>
+      <rect x="130" y="50" width="140" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="200" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たんぱく質
+      </text>
+      <line x1="270" y1="70" x2="312" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="310,64 320,70 310,76" fill={INK} />
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1971年 ブローベル
+      </text>
+    </svg>
+  );
+}
+
+function SignalUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>この発見は、病気の理解やくすりの設計などに役立つ</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        病気の理解
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        たんぱく質の工場
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        くすりの設計
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞のしくみから
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -46620,6 +46852,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "no-question": NoQuestion,
   "no-gas": NoGas,
   "no-use": NoUse,
+  "ew-problem": EwProblem,
+  "ew-math": EwMath,
+  "ew-predict": EwPredict,
+  "femto-question": FemtoQuestion,
+  "femto-camera": FemtoCamera,
+  "femto-use": FemtoUse,
+  "signal-question": SignalQuestion,
+  "signal-tag": SignalTag,
+  "signal-use": SignalUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

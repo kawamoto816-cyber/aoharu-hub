@@ -91,6 +91,7 @@ export const WEINBERG: NobelLaureate = {
       "素粒子の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "トホーフト、フェルトマン（電弱理論を計算できる形に）", href: "/learn/nobel/thooft" },
     {
       label: "シェルドン・グラショー（同じ年に受賞・高校の友だち）",
       href: "/learn/nobel/glashow",

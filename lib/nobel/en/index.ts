@@ -341,6 +341,10 @@ import { POPLE_EN } from "./pople";
 import { FURCHGOTT_EN } from "./furchgott";
 import { IGNARRO_EN } from "./ignarro";
 import { MURAD_EN } from "./murad";
+import { THOOFT_EN } from "./thooft";
+import { VELTMAN_EN } from "./veltman";
+import { ZEWAIL_EN } from "./zewail";
+import { BLOBEL_EN } from "./blobel";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -759,6 +763,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   furchgott: FURCHGOTT_EN,
   ignarro: IGNARRO_EN,
   murad: MURAD_EN,
+  thooft: THOOFT_EN,
+  veltman: VELTMAN_EN,
+  zewail: ZEWAIL_EN,
+  blobel: BLOBEL_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
