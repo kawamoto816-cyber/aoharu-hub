@@ -6076,4 +6076,46 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       理解する考え方: "disordered solids",
       ばらばらな固体: "Disordered solid",
     },
+    "panderson-disorder": {
+      "原子の並びがばらばらな物質（合金やガラス）。その中で電子はどう動くのか":
+        "Materials with disordered atoms (alloys, glass). How do electrons move in them?",
+      きちんと並んだ結晶: "Orderly crystal",
+      "ばらばら（合金・ガラス）": "Disordered (alloys, glass)",
+      "電子はどう動く？": "How do electrons move?",
+    },
+    "panderson-local": {
+      "電子が自由に動けるときと、1か所にしばりつけられるときがある（1958年）":
+        "Sometimes electrons move freely, sometimes they are trapped in one place (1958)",
+      自由に動ける: "Moves freely",
+      "1か所にとどまる": "Stays in one place",
+      "1958年 アンダーソン": "1958: Anderson",
+    },
+    "panderson-elec": {
+      ばらばらな物質の中の電気の現象の理解が深まった:
+        "Understanding of electrical phenomena in disordered materials deepened",
+      電気の現象: "Electrical phenomena",
+      ばらばらな物質の中の電気の理解が深まった:
+        "Deeper understanding of electricity in disordered materials",
+    },
+    "prigogine-disorder": {
+      "もとにもどらない変化は、ふつうは、よりばらばらなほうへ向かう":
+        "Irreversible changes normally head towards greater disorder",
+      きちんとしている: "Ordered",
+      ばらばら: "Disordered",
+      "ふつうは ばらばらなほうへ": "Normally towards disorder",
+    },
+    "prigogine-order": {
+      "つりあいにたどりつく前に、ばらばらな状態から、きちんとした形が生まれることがある（散逸構造）":
+        "Before balance is reached, ordered forms can arise from disorder (dissipative structures)",
+      ばらばら: "Disordered",
+      きちんとした形が生まれる: "An ordered form arises",
+      散逸構造: "Dissipative structure",
+    },
+    "prigogine-use": {
+      "散逸構造の考えは、いろいろな分野で使われている":
+        "The idea of dissipative structures is used in many fields",
+      散逸構造: "Dissipative",
+      の考え: "structures",
+      いろいろな分野で使われている: "Used in many fields",
+    },
   };
