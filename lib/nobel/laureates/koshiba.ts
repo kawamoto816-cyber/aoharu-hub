@@ -134,6 +134,8 @@ export const KOSHIBA: NobelLaureate = {
       "この研究の経済効果を金額で示した公的な資料は、今回さがした範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "レイモンド・デイビス（同じ年に受賞）", href: "/learn/nobel/rdavis" },
+    { label: "リカルド・ジャコーニ（同じ年に受賞）", href: "/learn/nobel/giacconi" },
     { label: "中学理科（太陽・星と宇宙）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子と素粒子）", href: "/learn/ko-rika" },
   ],

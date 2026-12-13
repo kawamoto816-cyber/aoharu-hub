@@ -46235,6 +46235,289 @@ function CycleCancer() {
   );
 }
 
+function DavisTank() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>鉱山の地下深くに、液体を入れた大きなタンクを置いた（1960年代〜）</title>
+      <rect x="20" y="30" width="320" height="16" fill="#E8F5E9" stroke={GRAY} strokeWidth="1" />
+      <text x="180" y="42" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        地上
+      </text>
+      <rect x="20" y="46" width="320" height="70" fill="#EEEEEE" stroke={GRAY} strokeWidth="1" />
+      <rect x="130" y="70" width="100" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="94" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        液体のタンク
+      </text>
+      <text x="60" y="64" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        鉱山の地下
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1960年代〜 デイビス
+      </text>
+    </svg>
+  );
+}
+
+function DavisThird() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>つかまえたニュートリノは、予想のおよそ3分の1だった</title>
+      <rect x="40" y="40" width="120" height="60" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        予想
+      </text>
+      <rect x="200" y="80" width="120" height="20" fill={YEL} stroke={INK} strokeWidth="2" />
+      <rect x="200" y="40" width="120" height="60" fill="none" stroke={GRAY} strokeWidth="1" strokeDasharray="4 3" />
+      <text x="260" y="94" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        観測：約3分の1
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        食いちがいが、新しい研究のきっかけに
+      </text>
+    </svg>
+  );
+}
+
+function XraySky() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>宇宙からの X 線は、地球の空気にさえぎられて地上に届かない</title>
+      <circle cx="70" cy="50" r="16" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="54" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        天体
+      </text>
+      <line x1="90" y1="60" x2="170" y2="90" stroke={RED} strokeWidth="2" strokeDasharray="5 3" />
+      <rect x="20" y="92" width="320" height="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="1" />
+      <text x="260" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        空気
+      </text>
+      <text x="130" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        X 線
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        地上では見えない
+      </text>
+    </svg>
+  );
+}
+
+function XrayRocket() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ロケットにのせた装置で、宇宙からの X 線をとらえた（1962年）</title>
+      <polygon points="180,30 194,55 194,100 166,100 166,55" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        装置
+      </text>
+      <line x1="260" y1="30" x2="200" y2="60" stroke={RED} strokeWidth="2" />
+      <text x="275" y="28" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        X 線
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1962年 ロケットで観測
+      </text>
+    </svg>
+  );
+}
+
+function XrayTelescope() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>X 線をあつめる望遠鏡で、X 線を出す天体が見つかっていった</title>
+      <rect x="30" y="45" width="120" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        X 線望遠鏡
+      </text>
+      <line x1="150" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        X 線源の発見
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        X 線天文学のはじまり（1960年 望遠鏡のしくみ）
+      </text>
+    </svg>
+  );
+}
+
+function EsiSpray() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>液体を電気の力できりのようにふき出し、イオンにする（1988年 エレクトロスプレー）</title>
+      <polygon points="40,60 110,64 110,76 40,80" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <circle cx="135" cy="56" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="135" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="160" cy="70" r="7" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="160" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="185" cy="84" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="185" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="210" cy="56" r="7" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="210" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="235" cy="70" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="235" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="260" cy="84" r="7" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="260" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="285" cy="56" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="285" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="75" y="100" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        液体
+      </text>
+      <text x="240" y="40" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        電気をおびた小さなしずく
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1988年 フェン
+      </text>
+    </svg>
+  );
+}
+
+function MsUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>大きな生体の分子も、こわさずに重さをはかれるようになった</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たんぱく質
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        重さをはかる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        こわさずに質量分析
+      </text>
+    </svg>
+  );
+}
+
+function NmrProtein() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>NMR の信号から、水にとけたたんぱく質の立体の形を決める（1980年代）</title>
+      <rect x="30" y="45" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="85" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        NMR の信号
+      </text>
+      <line x1="140" y1="70" x2="182" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="180,64 190,70 180,76" fill={INK} />
+      <path d="M200 90 C215 40, 240 100, 255 55 S290 95, 320 50" fill="none" stroke={RED} strokeWidth="3" />
+      <text x="260" y="105" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        立体の形
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1984年 ヴュートリッヒ
+      </text>
+    </svg>
+  );
+}
+
+function NmrUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>結晶にしなくても、水にとけた状態で形を調べられる</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="95" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        結晶にする
+      </text>
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        または
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        水にとけたまま
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        体の中に近い状態で
+      </text>
+    </svg>
+  );
+}
+
+function WormCells() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体では毎日、たくさんの細胞がつくられ、同じくらいが決められたしくみで死ぬ</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        つくられる
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1日1兆個以上
+      </text>
+      <text x="180" y="74" textAnchor="middle" fontSize="14" fontWeight="900" {...T}>
+        ⇄
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        プログラム細胞死
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        つりあいが大切
+      </text>
+    </svg>
+  );
+}
+
+function WormLineage() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>すきとおった線虫で、細胞の分かれ方をすべてたどった（1976年）</title>
+      <path d="M40 70 C90 40, 140 100, 190 70 S290 40, 320 70" fill="none" stroke={BLUE} strokeWidth="10" strokeLinecap="round" opacity="0.35" />
+      <text x="180" y="105" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        線虫（約1ミリ）
+      </text>
+      <text x="90" y="40" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1090個つくられ
+      </text>
+      <text x="270" y="40" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        131個が細胞死
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1974年 ブレナー、1976年 サルストン
+      </text>
+    </svg>
+  );
+}
+
+function DeathGenes() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞死を決める「死の遺伝子」が見つかった（1986年）</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="100" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        死の遺伝子
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        人にもにた遺伝子
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1986年 ホロビッツ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -47244,6 +47527,18 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "cycle-phases": CyclePhases,
   "cycle-engine": CycleEngine,
   "cycle-cancer": CycleCancer,
+  "davis-tank": DavisTank,
+  "davis-third": DavisThird,
+  "xray-sky": XraySky,
+  "xray-rocket": XrayRocket,
+  "xray-telescope": XrayTelescope,
+  "esi-spray": EsiSpray,
+  "ms-use": MsUse,
+  "nmr-protein": NmrProtein,
+  "nmr-use": NmrUse,
+  "worm-cells": WormCells,
+  "worm-lineage": WormLineage,
+  "death-genes": DeathGenes,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

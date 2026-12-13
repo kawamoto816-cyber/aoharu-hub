@@ -361,6 +361,13 @@ import { SHARPLESS_EN } from "./sharpless";
 import { HARTWELL_EN } from "./hartwell";
 import { HUNT_EN } from "./hunt";
 import { NURSE_EN } from "./nurse";
+import { RDAVIS_EN } from "./rdavis";
+import { GIACCONI_EN } from "./giacconi";
+import { FENN_EN } from "./fenn";
+import { WUTHRICH_EN } from "./wuthrich";
+import { BRENNER_EN } from "./brenner";
+import { HORVITZ_EN } from "./horvitz";
+import { SULSTON_EN } from "./sulston";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -799,6 +806,13 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   hartwell: HARTWELL_EN,
   hunt: HUNT_EN,
   nurse: NURSE_EN,
+  rdavis: RDAVIS_EN,
+  giacconi: GIACCONI_EN,
+  fenn: FENN_EN,
+  wuthrich: WUTHRICH_EN,
+  brenner: BRENNER_EN,
+  horvitz: HORVITZ_EN,
+  sulston: SULSTON_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
