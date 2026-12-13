@@ -46518,6 +46518,246 @@ function DeathGenes() {
   );
 }
 
+function ScZero() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても冷やすと、電気の抵抗がゼロになる（超伝導）。ヘリウムはねばりけがゼロに（超流動）</title>
+      <rect x="30" y="45" width="140" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        超伝導
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        抵抗ゼロ
+      </text>
+      <rect x="190" y="45" width="140" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        超流動
+      </text>
+      <text x="260" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ねばりけゼロ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        とても低い温度でおこる
+      </text>
+    </svg>
+  );
+}
+
+function ScVortex() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>第2種超伝導体では、磁場がうずの形で入りこむ（1950年代）</title>
+      <rect x="80" y="30" width="200" height="85" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <circle cx="110" cy="52" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="110" y="56" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="155" cy="52" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="155" y="56" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="200" cy="52" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="200" y="56" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="245" cy="52" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="245" y="56" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="110" cy="92" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="110" y="96" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="155" cy="92" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="155" y="96" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="200" cy="92" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="200" y="96" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="245" cy="92" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="245" y="96" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="310" y="75" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        うず
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        磁場のうずが並ぶ
+      </text>
+    </svg>
+  );
+}
+
+function ScUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>超伝導の材料は、MRI や粒子加速器に使われている</title>
+      <rect x="40" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="105" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        MRI
+      </text>
+      <rect x="190" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="255" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        粒子加速器
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        超伝導の使いみち
+      </text>
+    </svg>
+  );
+}
+
+function ChMembrane() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水やイオンは、細胞の膜をどうやって出入りするのか？</title>
+      <rect x="20" y="62" width="320" height="16" fill="#FDF3D0" stroke={INK} strokeWidth="1" />
+      <text x="180" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        細胞の膜
+      </text>
+      <text x="90" y="45" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        水
+      </text>
+      <text x="270" y="45" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        イオン
+      </text>
+      <text x="180" y="105" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どこを通る？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function ChChannels() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水だけを通す水チャネル（1988年）と、カリウムだけを通すイオンチャネル（1998年）</title>
+      <rect x="20" y="62" width="320" height="16" fill="#FDF3D0" stroke={INK} strokeWidth="1" />
+      <rect x="80" y="50" width="40" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <rect x="240" y="50" width="40" height="40" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="100" y="40" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        水チャネル
+      </text>
+      <text x="260" y="40" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        カリウムチャネル
+      </text>
+      <text x="100" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1988年 アグレ
+      </text>
+      <text x="260" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1998年 マキノン
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function ChUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>この発見は、腎臓のしくみや、心臓・筋肉・神経の病気の理解に役立つ</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        腎臓
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        心臓・筋肉
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        神経
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        膜の通り道の研究から
+      </text>
+    </svg>
+  );
+}
+
+function MriCompass() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水素の原子核は、強い磁石の中で小さな方位磁針のようにふるまう</title>
+      <line x1="70" y1="85" x2="70" y2="50" stroke={RED} strokeWidth="3" />
+      <polygon points="64,55 70,42 76,55" fill={RED} />
+      <line x1="115" y1="85" x2="115" y2="50" stroke={RED} strokeWidth="3" />
+      <polygon points="109,55 115,42 121,55" fill={RED} />
+      <line x1="160" y1="85" x2="160" y2="50" stroke={RED} strokeWidth="3" />
+      <polygon points="154,55 160,42 166,55" fill={RED} />
+      <line x1="205" y1="85" x2="205" y2="50" stroke={RED} strokeWidth="3" />
+      <polygon points="199,55 205,42 211,55" fill={RED} />
+      <line x1="250" y1="85" x2="250" y2="50" stroke={RED} strokeWidth="3" />
+      <polygon points="244,55 250,42 256,55" fill={RED} />
+      <line x1="295" y1="85" x2="295" y2="50" stroke={RED} strokeWidth="3" />
+      <polygon points="289,55 295,42 301,55" fill={RED} />
+      <text x="180" y="105" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        強い磁石の中
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        核磁気共鳴（1946年）
+      </text>
+    </svg>
+  );
+}
+
+function MriGradient() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>磁場の強さに場所によって差をつけると、信号から画像がつくれる（1970年代）</title>
+      <polygon points="30,90 150,90 150,50" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="105" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        場所で強さがちがう
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="205" y="40" width="120" height="60" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        画像
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1970年代はじめ ラウターバーとマンスフィールド
+      </text>
+    </svg>
+  );
+}
+
+function MriUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>MRI は、脳や脊髄の検査、がんの診断、手術の計画などに使われる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        脳・脊髄
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        がんの診断
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        手術の計画
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        2002年 年に約6000万回の検査
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -47539,6 +47779,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "worm-cells": WormCells,
   "worm-lineage": WormLineage,
   "death-genes": DeathGenes,
+  "sc-zero": ScZero,
+  "sc-vortex": ScVortex,
+  "sc-use": ScUse,
+  "ch-membrane": ChMembrane,
+  "ch-channels": ChChannels,
+  "ch-use": ChUse,
+  "mri-compass": MriCompass,
+  "mri-gradient": MriGradient,
+  "mri-use": MriUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

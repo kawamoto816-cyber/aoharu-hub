@@ -90,6 +90,7 @@ export const LANDAU: NobelLaureate = {
       "超流動の理論の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "アブリコソフ、ギンツブルク、レゲット（超伝導と超流動の理論）", href: "/learn/nobel/abrikosov" },
     { label: "中学理科（物質のすがたと状態変化）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・量子と物質）", href: "/learn/ko-rika" },
     { label: "ボーア（コペンハーゲンでの先生）", href: "/learn/nobel/bohr" },
