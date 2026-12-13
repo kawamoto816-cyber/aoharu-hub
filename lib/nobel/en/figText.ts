@@ -8391,4 +8391,22 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "テロメラーゼが強い": "telomerase is high",
       "新しい治療の考え方へ": "Toward new treatment ideas",
     },
+    "graphene-pencil": {
+      "えんぴつの黒鉛は、炭素のうすい層が重なってできている": "Pencil graphite is made of stacked thin layers of carbon",
+      "黒鉛": "Graphite",
+      "1まいだけとり出せる？": "Can one layer be taken out?",
+    },
+    "graphene-tape": {
+      "セロハンテープで黒鉛をはがして、グラフェンをとり出した（2004年）": "Graphene was isolated by peeling graphite with adhesive tape (2004)",
+      "テープ": "Tape",
+      "原子1個分の厚さ": "One atom thick",
+      "2004年 ガイムとノボセロフ": "2004: Geim and Novoselov",
+    },
+    "graphene-use": {
+      "グラフェンは、トランジスタ、タッチパネル、軽くて強い材料などへの応用が期待される": "Graphene is expected in transistors, touch screens, light strong materials and more",
+      "トランジスタ": "Transistors",
+      "タッチパネル": "Touch screens",
+      "軽く強い材料": "Light strong materials",
+      "うすく、強く、すきとおる": "Thin, strong, transparent",
+    },
   };

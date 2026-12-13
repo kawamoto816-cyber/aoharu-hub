@@ -48220,6 +48220,75 @@ function TeloUse() {
   );
 }
 
+function GraphenePencil() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>えんぴつの黒鉛は、炭素のうすい層が重なってできている</title>
+      <rect x="110" y="35" width="140" height="8" fill="#BDBDBD" stroke={INK} strokeWidth="1" />
+      <rect x="110" y="47" width="140" height="8" fill="#BDBDBD" stroke={INK} strokeWidth="1" />
+      <rect x="110" y="59" width="140" height="8" fill="#BDBDBD" stroke={INK} strokeWidth="1" />
+      <rect x="110" y="71" width="140" height="8" fill="#BDBDBD" stroke={INK} strokeWidth="1" />
+      <rect x="110" y="83" width="140" height="8" fill="#BDBDBD" stroke={INK} strokeWidth="1" />
+      <rect x="110" y="95" width="140" height="8" fill="#BDBDBD" stroke={INK} strokeWidth="1" />
+      <text x="300" y="70" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        黒鉛
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1まいだけとり出せる？
+      </text>
+    </svg>
+  );
+}
+
+function GrapheneTape() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>セロハンテープで黒鉛をはがして、グラフェンをとり出した（2004年）</title>
+      <rect x="40" y="40" width="120" height="20" fill="#FFF3C4" stroke={INK} strokeWidth="1" />
+      <text x="100" y="54" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        テープ
+      </text>
+      <rect x="50" y="62" width="100" height="22" fill="#BDBDBD" stroke={INK} strokeWidth="1" />
+      <line x1="170" y1="70" x2="202" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="200,64 210,70 200,76" fill={INK} />
+      <polygon points="230,60 240,55 250,60 250,70 240,75 230,70" fill="none" stroke={BLUE} strokeWidth="1.5" />
+      <polygon points="250,60 260,55 270,60 270,70 260,75 250,70" fill="none" stroke={BLUE} strokeWidth="1.5" />
+      <polygon points="270,60 280,55 290,60 290,70 280,75 270,70" fill="none" stroke={BLUE} strokeWidth="1.5" />
+      <polygon points="290,60 300,55 310,60 310,70 300,75 290,70" fill="none" stroke={BLUE} strokeWidth="1.5" />
+      <polygon points="310,60 320,55 330,60 330,70 320,75 310,70" fill="none" stroke={BLUE} strokeWidth="1.5" />
+      <text x="280" y="95" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        原子1個分の厚さ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        2004年 ガイムとノボセロフ
+      </text>
+    </svg>
+  );
+}
+
+function GrapheneUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>グラフェンは、トランジスタ、タッチパネル、軽くて強い材料などへの応用が期待される</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        トランジスタ
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        タッチパネル
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        軽く強い材料
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        うすく、強く、すきとおる
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -49299,6 +49368,9 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "telo-question": TeloQuestion,
   "telo-cap": TeloCap,
   "telo-use": TeloUse,
+  "graphene-pencil": GraphenePencil,
+  "graphene-tape": GrapheneTape,
+  "graphene-use": GrapheneUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

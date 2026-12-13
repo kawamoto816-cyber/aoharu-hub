@@ -413,6 +413,9 @@ import { STEITZ_EN } from "./steitz";
 import { YONATH_EN } from "./yonath";
 import { BLACKBURN_EN } from "./blackburn";
 import { SZOSTAK_EN } from "./szostak";
+import { GEIM_EN } from "./geim";
+import { NOVOSELOV_EN } from "./novoselov";
+import { HECK_EN } from "./heck";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -903,6 +906,9 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   yonath: YONATH_EN,
   blackburn: BLACKBURN_EN,
   szostak: SZOSTAK_EN,
+  geim: GEIM_EN,
+  novoselov: NOVOSELOV_EN,
+  heck: HECK_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
