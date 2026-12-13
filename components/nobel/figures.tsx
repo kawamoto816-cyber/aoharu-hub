@@ -45864,6 +45864,195 @@ function SignalUse() {
   );
 }
 
+function IcChip() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>たくさんの部品を、1まいの半導体の板にまとめる（1959年 集積回路）</title>
+      <rect x="20" y="40" width="30" height="26" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="35" y="57" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        部品
+      </text>
+      <rect x="58" y="40" width="30" height="26" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="73" y="57" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        部品
+      </text>
+      <rect x="96" y="40" width="30" height="26" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="111" y="57" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        部品
+      </text>
+      <rect x="20" y="76" width="30" height="26" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="35" y="93" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        部品
+      </text>
+      <rect x="58" y="76" width="30" height="26" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="73" y="93" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        部品
+      </text>
+      <rect x="96" y="76" width="30" height="26" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="111" y="93" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        部品
+      </text>
+      <line x1="140" y1="70" x2="182" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="180,64 190,70 180,76" fill={INK} />
+      <rect x="195" y="35" width="140" height="70" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1まいのチップ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1959年 集積回路
+      </text>
+    </svg>
+  );
+}
+
+function HeteroLayer() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>性質のちがう半導体を、うすい層にして重ねる（ヘテロ構造）</title>
+      <rect x="100" y="30" width="160" height="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <rect x="100" y="52" width="160" height="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <rect x="100" y="66" width="160" height="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="300" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        うすい層
+      </text>
+      <text x="60" y="45" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        半導体A
+      </text>
+      <text x="60" y="82" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        半導体A
+      </text>
+      <text x="60" y="63" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        半導体B
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1957年 クレーマー、1963年 アルフョーロフ
+      </text>
+    </svg>
+  );
+}
+
+function SemiUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ヘテロ構造とチップは、光ファイバー、信号機、コンピュータなどに使われている</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        光ファイバー
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        信号機の LED
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        コンピュータ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        いまの情報社会の土台
+      </text>
+    </svg>
+  );
+}
+
+function SynQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>神経の細胞は、つなぎ目（シナプス）で化学物質を使って合図を送る</title>
+      <rect x="20" y="45" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="75" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        神経の細胞
+      </text>
+      <circle cx="150" cy="60" r="4" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="150" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="162" cy="80" r="4" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="162" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="174" cy="60" r="4" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="174" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="186" cy="80" r="4" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="186" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="198" cy="60" r="4" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="198" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <rect x="220" y="45" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="275" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        となりの細胞
+      </text>
+      <text x="175" y="35" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        シナプス
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        合図はどう伝わる？
+      </text>
+    </svg>
+  );
+}
+
+function SynSignal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ドーパミン（カールソン）、たんぱく質の変化（グリーンガード）、記憶（カンデル）</title>
+      <rect x="10" y="45" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ドーパミン
+      </text>
+      <text x="65" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        カールソン
+      </text>
+      <rect x="125" y="45" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たんぱく質
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        グリーンガード
+      </text>
+      <rect x="240" y="45" width="110" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="295" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        記憶
+      </text>
+      <text x="295" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        カンデル
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        3人の発見
+      </text>
+    </svg>
+  );
+}
+
+function SynUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>この発見は、パーキンソン病のくすりや、記憶の研究につながった</title>
+      <rect x="30" y="45" width="140" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        パーキンソン病
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        L-ドーパ
+      </text>
+      <rect x="190" y="45" width="140" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        記憶の研究
+      </text>
+      <text x="260" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        認知症のくすりへ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        脳の病気の治療へ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -46861,6 +47050,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "signal-question": SignalQuestion,
   "signal-tag": SignalTag,
   "signal-use": SignalUse,
+  "ic-chip": IcChip,
+  "hetero-layer": HeteroLayer,
+  "semi-use": SemiUse,
+  "syn-question": SynQuestion,
+  "syn-signal": SynSignal,
+  "syn-use": SynUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

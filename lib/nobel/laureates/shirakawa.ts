@@ -93,6 +93,8 @@ export const SHIRAKAWA: NobelLaureate = {
       "電気を通すポリマーの経済効果を金額で示した公的な資料は、今回さがした範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "アラン・ヒーガー（同じ年に受賞）", href: "/learn/nobel/heeger" },
+    { label: "アラン・マクダイアミッド（同じ年に受賞）", href: "/learn/nobel/macdiarmid" },
     { label: "中学理科（電流・原子とイオン）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・高分子）", href: "/learn/ko-rika" },
   ],

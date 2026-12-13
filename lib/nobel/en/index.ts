@@ -345,6 +345,14 @@ import { THOOFT_EN } from "./thooft";
 import { VELTMAN_EN } from "./veltman";
 import { ZEWAIL_EN } from "./zewail";
 import { BLOBEL_EN } from "./blobel";
+import { ALFEROV_EN } from "./alferov";
+import { KROEMER_EN } from "./kroemer";
+import { KILBY_EN } from "./kilby";
+import { HEEGER_EN } from "./heeger";
+import { MACDIARMID_EN } from "./macdiarmid";
+import { ACARLSSON_EN } from "./acarlsson";
+import { GREENGARD_EN } from "./greengard";
+import { KANDEL_EN } from "./kandel";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -767,6 +775,14 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   veltman: VELTMAN_EN,
   zewail: ZEWAIL_EN,
   blobel: BLOBEL_EN,
+  alferov: ALFEROV_EN,
+  kroemer: KROEMER_EN,
+  kilby: KILBY_EN,
+  heeger: HEEGER_EN,
+  macdiarmid: MACDIARMID_EN,
+  acarlsson: ACARLSSON_EN,
+  greengard: GREENGARD_EN,
+  kandel: KANDEL_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
