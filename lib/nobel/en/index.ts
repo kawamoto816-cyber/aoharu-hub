@@ -214,6 +214,10 @@ import { ARBER_EN } from "./arber";
 import { HSMITH_EN } from "./hsmith";
 import { KAPITSA_EN } from "./kapitsa";
 import { NATHANS_EN } from "./nathans";
+import { PENZIAS_EN } from "./penzias";
+import { PMITCHELL_EN } from "./pmitchell";
+import { RWILSON_EN } from "./rwilson";
+import { CORMACK_EN } from "./cormack";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -505,6 +509,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   hsmith: HSMITH_EN,
   kapitsa: KAPITSA_EN,
   nathans: NATHANS_EN,
+  penzias: PENZIAS_EN,
+  pmitchell: PMITCHELL_EN,
+  rwilson: RWILSON_EN,
+  cormack: CORMACK_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

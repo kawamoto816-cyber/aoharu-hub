@@ -6208,4 +6208,68 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       少しもひっかからない: "No friction at all",
       "1937年 とても低い温度で": "1937: at very low temperature",
     },
+    "cmb-weak": {
+      "宇宙からの電波は、波長が短くなるほど弱くなると考えられていた":
+        "Radio waves from space were thought to become weaker as the wavelength became shorter",
+      "波長が短い →": "Shorter wavelength →",
+      強さ: "Strength",
+      "だんだん弱くなる？": "Weaker and weaker?",
+    },
+    "cmb-antenna": {
+      "1964年、波長7cmくらいのマイクロ波が思っていたより強かった。はじめは、はかりまちがいと考えた":
+        "1964: microwaves of about 7 cm wavelength were stronger than expected. At first it was thought to be a measurement error",
+      アンテナ: "Antenna",
+      "7cmくらいの": "About 7 cm",
+      マイクロ波が強い: "Microwaves are strong",
+      "はかりまちがい？": "Measurement error?",
+      "1964年 ペンジアスとウィルソン": "1964: Penzias and Wilson",
+    },
+    "cmb-bigbang": {
+      "強いマイクロ波は本当にあった。宇宙のはじまり（ビッグバン）の名ごりと考えられている":
+        "The strong microwaves were real. They are thought to be a remnant of the beginning of the universe (the Big Bang)",
+      ビッグバン: "Big Bang",
+      いまの宇宙に: "A remnant left",
+      のこる名ごり: "in today’s universe",
+    },
+    "pmitchell-atp": {
+      "ATP がリン酸を1つはなして ADP になるとき、エネルギーが出る":
+        "When ATP gives up one phosphate and becomes ADP, energy is released",
+      リン酸: "Phosphate",
+      エネルギーが出る: "Energy released",
+      "ATP はどうつくられ、どうこわれるのか？": "How is ATP made and broken down?",
+    },
+    "pmitchell-membrane": {
+      "ミトコンドリアの膜をこえて、電子と水素イオンが流れる（1961年）":
+        "Electrons and hydrogen ions flow across the mitochondrial membrane (1961)",
+      ミトコンドリアの膜: "Mitochondrial membrane",
+      "水素イオン（H+）が 膜をこえて流れる": "Hydrogen ions (H+) flow across the membrane",
+    },
+    "pmitchell-flow": {
+      "膜の両がわの電気のちがいで流れがおこり、ATP がつくられる（化学浸透説）":
+        "The electrical difference across the membrane drives a flow, and ATP is made (chemiosmotic theory)",
+      酵素: "Enzyme",
+      "ATP ができる": "ATP is made",
+      電気のちがいで流れがおこる: "Electrical difference drives the flow",
+    },
+    "ct-xray": {
+      "1方向からのX線写真では、体の断面はわからない":
+        "An X-ray photograph from one direction cannot show a cross-section of the body",
+      X線: "X-rays",
+      フィルム: "Film",
+      "体の断面（輪切り）は": "A cross-section (slice)",
+      "わからない？": "of the body?",
+    },
+    "ct-angles": {
+      "いろいろな向きから体にX線を当てて、体を通ったX線を記録する":
+        "X-rays are sent through the body from many directions and recorded",
+      "いろいろな向きから X線を当てて記録": "X-rays from many directions, recorded",
+    },
+    "ct-image": {
+      "記録をコンピューターで計算すると、体の断面の画像ができる（CT）":
+        "Calculating the records by computer produces an image of a cross-section of the body (CT)",
+      X線の記録: "X-ray records",
+      計算: "Calculation",
+      断面の画像: "Cross-section image",
+      "CT（コンピューター断層撮影）": "CT (computed tomography)",
+    },
   };
