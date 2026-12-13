@@ -49843,6 +49843,154 @@ function EvoUse() {
   );
 }
 
+function CosmoBigbang() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>約140億年前のビッグバンから宇宙がはじまり、約40万年後の光がいまもとどく</title>
+      <circle cx="60" cy="70" r="20" fill={RED} stroke={INK} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="60" y="105" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ビッグバン
+      </text>
+      <line x1="85" y1="70" x2="152" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="150,64 160,70 150,76" fill={INK} />
+      <text x="122" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        約40万年
+      </text>
+      <circle cx="185" cy="70" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="185" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="185" y="105" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        光が進める
+      </text>
+      <line x1="205" y1="70" x2="272" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="270,64 280,70 270,76" fill={INK} />
+      <text x="310" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        いま
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        約140億年の歴史
+      </text>
+    </svg>
+  );
+}
+
+function CosmoFive() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ふつうの物質は宇宙の約5%。のこりはダークマターとダークエネルギー</title>
+      <rect x="40" y="55" width="280" height="30" fill="#424242" stroke={INK} strokeWidth="2" />
+      <rect x="40" y="55" width="14" height="30" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="47" y="48" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        約5%
+      </text>
+      <text x="190" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={"#FFFFFF"}>
+        ダークマター・ダークエネルギー
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1960年代なかばから ピーブルズの理論
+      </text>
+    </svg>
+  );
+}
+
+function ExoPlanet() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>太陽ににた星をまわる惑星（1995年）。その後4000をこえる惑星が見つかった</title>
+      <circle cx="110" cy="70" r="24" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        星
+      </text>
+      <circle cx="110" cy="70" r="55" fill="none" stroke={GRAY} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="165" cy="70" r="9" fill="#8D6E63" stroke={INK} strokeWidth="2" />
+      <text x="165" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="270" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        1995年 発見
+      </text>
+      <text x="270" y="82" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        4000をこえる惑星
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ペガスス座51番星b
+      </text>
+    </svg>
+  );
+}
+
+function O2Question() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酸素が少ないとき、細胞はどうやって気づく？</title>
+      <circle cx="110" cy="70" r="30" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <text x="230" y="64" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        酸素が少ない
+      </text>
+      <text x="230" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        どう気づく？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function O2Hif() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酸素が少ないと HIF-1α が残り、遺伝子のスイッチを入れる。酸素があるとこわされる</title>
+      <rect x="20" y="40" width="140" height="60" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="90" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        酸素が少ない
+      </text>
+      <text x="90" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        HIF-1α → スイッチ ON
+      </text>
+      <rect x="200" y="40" width="140" height="60" rx="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="270" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        酸素がある
+      </text>
+      <text x="270" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        HIF-1α はこわされる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1991〜2001年 3人の発見
+      </text>
+    </svg>
+  );
+}
+
+function O2Use() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>貧血やがんなど、多くの病気とたたかう新しい方法へ</title>
+      <rect x="40" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="105" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        貧血
+      </text>
+      <rect x="190" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="255" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        がん
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        酸素のしくみの研究から
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -50978,6 +51126,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "evo-question": EvoQuestion,
   "evo-method": EvoMethod,
   "evo-use": EvoUse,
+  "cosmo-bigbang": CosmoBigbang,
+  "cosmo-five": CosmoFive,
+  "exo-planet": ExoPlanet,
+  "o2-question": O2Question,
+  "o2-hif": O2Hif,
+  "o2-use": O2Use,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

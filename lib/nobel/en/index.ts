@@ -464,6 +464,11 @@ import { STRICKLAND_EN } from "./strickland";
 import { FARNOLD_EN } from "./farnold";
 import { GPSMITH_EN } from "./gpsmith";
 import { GWINTER_EN } from "./gwinter";
+import { PEEBLES_EN } from "./peebles";
+import { QUELOZ_EN } from "./queloz";
+import { KAELIN_EN } from "./kaelin";
+import { RATCLIFFE_EN } from "./ratcliffe";
+import { SEMENZA_EN } from "./semenza";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -1005,6 +1010,11 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   farnold: FARNOLD_EN,
   gpsmith: GPSMITH_EN,
   gwinter: GWINTER_EN,
+  peebles: PEEBLES_EN,
+  queloz: QUELOZ_EN,
+  kaelin: KAELIN_EN,
+  ratcliffe: RATCLIFFE_EN,
+  semenza: SEMENZA_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
