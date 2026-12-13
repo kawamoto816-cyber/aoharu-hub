@@ -5451,4 +5451,24 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       見つかっている粒子: "Known particle",
       "中は小さな部品「クォーク」": "Inside: small building blocks, “quarks”",
     },
+    "hassel-ring": {
+      "6つの炭素が輪になった分子（シクロヘキサン）":
+        "A molecule of six carbon atoms in a ring (cyclohexane)",
+      "6つの炭素の輪（シクロヘキサン）": "Ring of six carbon atoms (cyclohexane)",
+    },
+    "hassel-diffraction": {
+      "気体に電子線を当てて、分子のかたちを調べる（電子線回折）":
+        "Directing an electron beam at a gas to study molecular shape (electron diffraction)",
+      電子線: "Electron beam",
+      気体: "Gas",
+      電子線回折: "Electron diffraction",
+    },
+    "hershey-dna": {
+      "ファージから細菌へ、DNA がわたる": "DNA passes from the phage into the bacterium",
+      ファージ: "Phage",
+      "DNA が中へ": "DNA goes inside",
+      細菌: "Bacterium",
+      遺伝の情報をになうのは: "What carries hereditary information:",
+      "DNA（1952年）": "DNA (1952)",
+    },
   };

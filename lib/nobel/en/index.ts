@@ -172,6 +172,8 @@ import { ONSAGER_EN } from "./onsager";
 import { BARTON_EN } from "./barton";
 import { DELBRUCK_EN } from "./delbruck";
 import { GELLMANN_EN } from "./gellmann";
+import { HASSEL_EN } from "./hassel";
+import { HERSHEY_EN } from "./hershey";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -421,6 +423,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   barton: BARTON_EN,
   delbruck: DELBRUCK_EN,
   gellmann: GELLMANN_EN,
+  hassel: HASSEL_EN,
+  hershey: HERSHEY_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
