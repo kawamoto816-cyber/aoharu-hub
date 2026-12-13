@@ -479,6 +479,12 @@ import { WINELAND } from "./laureates/wineland";
 import { LEFKOWITZ } from "./laureates/lefkowitz";
 import { KOBILKA } from "./laureates/kobilka";
 import { GURDON } from "./laureates/gurdon";
+import { KARPLUS } from "./laureates/karplus";
+import { MLEVITT } from "./laureates/mlevitt";
+import { WARSHEL } from "./laureates/warshel";
+import { ROTHMAN } from "./laureates/rothman";
+import { SCHEKMAN } from "./laureates/schekman";
+import { SUDHOF } from "./laureates/sudhof";
 import { GILBERT } from "./laureates/gilbert";
 import { BERG } from "./laureates/berg";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
@@ -991,6 +997,12 @@ export const NOBEL: NobelLaureate[] = [
   LEFKOWITZ,
   KOBILKA,
   GURDON,
+  KARPLUS,
+  MLEVITT,
+  WARSHEL,
+  ROTHMAN,
+  SCHEKMAN,
+  SUDHOF,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

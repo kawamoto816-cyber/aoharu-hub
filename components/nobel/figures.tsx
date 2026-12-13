@@ -48861,6 +48861,166 @@ function GurdonFrog() {
   );
 }
 
+function MultiModel() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>玉と棒の模型から、コンピュータの計算へ</title>
+      <circle cx="70" cy="70" r="14" fill={RED} stroke={INK} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="84" y1="70" x2="116" y2="70" stroke={INK} strokeWidth="4" />
+      <circle cx="130" cy="70" r="14" fill="#EEF3FF" stroke={INK} strokeWidth="2" />
+      <text x="130" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="205" y="40" width="120" height="60" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        コンピュータ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        すべて量子で計算すると小さな分子だけ
+      </text>
+    </svg>
+  );
+}
+
+function MultiSplit() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>大事な部分は量子物理、ほかはニュートンの物理で計算する（1970年代）</title>
+      <circle cx="180" cy="70" r="50" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="180" cy="70" r="18" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        量子
+      </text>
+      <text x="180" y="14" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        ニュートンの物理
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1970年代 マルチスケールのモデル
+      </text>
+    </svg>
+  );
+}
+
+function MultiUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>くすり、触媒、光合成などの計算に</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        くすり
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        触媒
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        光合成
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        コンピュータで化学を調べる
+      </text>
+    </svg>
+  );
+}
+
+function VesQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞の中で、小さなふくろ（小胞）が物質を運ぶ</title>
+      <rect x="30" y="30" width="300" height="85" rx="25" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <circle cx="80" cy="72" r="10" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="80" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="130" cy="72" r="10" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="130" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="180" cy="72" r="10" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="230" cy="72" r="10" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="230" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="280" cy="72" r="10" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="280" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="108" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        どこへ、いつ？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function VesMachine() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>運送の遺伝子（1970年代）、膜との合体（1980〜90年代）、待機（1990年代）</title>
+      <rect x="10" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="62.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        運送の遺伝子
+      </text>
+      <text x="62.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        シェクマン
+      </text>
+      <rect x="127" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="179.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        膜と合体
+      </text>
+      <text x="179.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ロスマン
+      </text>
+      <rect x="244" y="45" width="105" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="296.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        待機する
+      </text>
+      <text x="296.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        スードフ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        小胞の運送のしくみ
+      </text>
+    </svg>
+  );
+}
+
+function VesNerve() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>小胞が正しい場所で膜と合わさり、中身をとどける</title>
+      <rect x="20" y="85" width="320" height="14" fill="#FDF3D0" stroke={INK} strokeWidth="1" />
+      <circle cx="130" cy="60" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="130" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="150" y1="70" x2="187" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="185,64 195,70 185,76" fill={INK} />
+      <path d="M210 85 Q230 60 250 85" fill="#F2B807" stroke={INK} strokeWidth="2" />
+      <text x="230" y="115" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        中身をとどける
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞の運送システム
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -49959,6 +50119,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "gpcr-found": GpcrFound,
   "gpcr-drugs": GpcrDrugs,
   "gurdon-frog": GurdonFrog,
+  "multi-model": MultiModel,
+  "multi-split": MultiSplit,
+  "multi-use": MultiUse,
+  "ves-question": VesQuestion,
+  "ves-machine": VesMachine,
+  "ves-nerve": VesNerve,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

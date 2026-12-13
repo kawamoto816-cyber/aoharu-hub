@@ -8516,4 +8516,41 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "新しいカエル": "A new frog",
       "1962年 ガードン": "1962: Gurdon",
     },
+    "multi-model": {
+      "玉と棒の模型から、コンピュータの計算へ": "From ball-and-stick models to computer calculation",
+      "コンピュータ": "Computer",
+      "すべて量子で計算すると小さな分子だけ": "All-quantum works only for small molecules",
+    },
+    "multi-split": {
+      "大事な部分は量子物理、ほかはニュートンの物理で計算する（1970年代）": "Quantum physics for key parts, Newton’s physics for the rest (1970s)",
+      "量子": "Quantum",
+      "ニュートンの物理": "Newtonian physics",
+      "1970年代 マルチスケールのモデル": "1970s: multiscale models",
+    },
+    "multi-use": {
+      "くすり、触媒、光合成などの計算に": "For computing drugs, catalysts, photosynthesis and more",
+      "くすり": "Drugs",
+      "触媒": "Catalysts",
+      "光合成": "Photosynthesis",
+      "コンピュータで化学を調べる": "Chemistry by computer",
+    },
+    "ves-question": {
+      "細胞の中で、小さなふくろ（小胞）が物質を運ぶ": "In cells, tiny bubbles (vesicles) carry substances",
+      "どこへ、いつ？": "Where and when?",
+    },
+    "ves-machine": {
+      "運送の遺伝子（1970年代）、膜との合体（1980〜90年代）、待機（1990年代）": "Transport genes (1970s), membrane fusion (1980s–90s), standby (1990s)",
+      "運送の遺伝子": "Transport genes",
+      "シェクマン": "Schekman",
+      "膜と合体": "Fusion",
+      "ロスマン": "Rothman",
+      "待機する": "Standby",
+      "スードフ": "Südhof",
+      "小胞の運送のしくみ": "How vesicle traffic works",
+    },
+    "ves-nerve": {
+      "小胞が正しい場所で膜と合わさり、中身をとどける": "Vesicles fuse with the membrane at the right place to deliver cargo",
+      "中身をとどける": "Delivering cargo",
+      "細胞の運送システム": "The cell’s transport system",
+    },
   };
