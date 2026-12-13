@@ -89,6 +89,8 @@ export const NOYORI: NobelLaureate = {
       "この研究の経済効果を金額で示した公的な資料は、今回さがした範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ウィリアム・ノールズ（同じ年に受賞）", href: "/learn/nobel/knowles" },
+    { label: "バリー・シャープレス（同じ年に受賞）", href: "/learn/nobel/sharpless" },
     { label: "中学理科（化学変化と原子・分子）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・有機化合物と触媒）", href: "/learn/ko-rika" },
     {

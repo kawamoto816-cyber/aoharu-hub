@@ -353,6 +353,14 @@ import { MACDIARMID_EN } from "./macdiarmid";
 import { ACARLSSON_EN } from "./acarlsson";
 import { GREENGARD_EN } from "./greengard";
 import { KANDEL_EN } from "./kandel";
+import { CORNELL_EN } from "./cornell";
+import { KETTERLE_EN } from "./ketterle";
+import { WIEMAN_EN } from "./wieman";
+import { KNOWLES_EN } from "./knowles";
+import { SHARPLESS_EN } from "./sharpless";
+import { HARTWELL_EN } from "./hartwell";
+import { HUNT_EN } from "./hunt";
+import { NURSE_EN } from "./nurse";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -783,6 +791,14 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   acarlsson: ACARLSSON_EN,
   greengard: GREENGARD_EN,
   kandel: KANDEL_EN,
+  cornell: CORNELL_EN,
+  ketterle: KETTERLE_EN,
+  wieman: WIEMAN_EN,
+  knowles: KNOWLES_EN,
+  sharpless: SHARPLESS_EN,
+  hartwell: HARTWELL_EN,
+  hunt: HUNT_EN,
+  nurse: NURSE_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

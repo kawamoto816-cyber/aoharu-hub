@@ -121,6 +121,7 @@ export const EINSTEIN: NobelLaureate = {
       "この研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "コーネル、ワイマン、ケターレ（1995年にボース＝アインシュタイン凝縮を実現）", href: "/learn/nobel/cornell" },
     { label: "中学理科（光・電流と電子）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・光電効果と原子）", href: "/learn/ko-rika" },
     { label: "マリー・キュリー（世界の受賞者）", href: "/learn/nobel/curie" },

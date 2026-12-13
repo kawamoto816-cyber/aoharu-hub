@@ -46053,6 +46053,188 @@ function SynUse() {
   );
 }
 
+function BecCold() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子をとても冷やすと、新しい物質の状態ができると予想された（1924年）</title>
+      <rect x="20" y="45" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="75" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ふつうの原子
+      </text>
+      <line x1="130" y1="70" x2="172" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="170,64 180,70 170,76" fill={INK} />
+      <text x="155" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        冷やす
+      </text>
+      <rect x="180" y="45" width="150" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="255" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        新しい状態？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1924年 ボースとアインシュタインの予想
+      </text>
+    </svg>
+  );
+}
+
+function BecTogether() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても冷えた原子たちが、足なみをそろえてふるまう（1995年）</title>
+      <circle cx="40" cy="50" r="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="40" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="58" cy="87" r="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="58" y="91" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="76" cy="84" r="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="76" y="88" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="94" cy="81" r="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="94" y="85" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="112" cy="78" r="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="112" y="82" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="130" cy="75" r="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="130" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="150" y1="70" x2="182" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="180,64 190,70 180,76" fill={INK} />
+      <circle cx="215" cy="70" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="215" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="237" cy="70" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="237" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="259" cy="70" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="259" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="281" cy="70" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="281" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="303" cy="70" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="303" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="325" cy="70" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="325" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1995年 ボース＝アインシュタイン凝縮
+      </text>
+    </svg>
+  );
+}
+
+function BecWave() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2つの凝縮を重ねると、波のしま模様ができた</title>
+      <rect x="100" y="40" width="10" height="60" fill={BLUE} opacity="0.7" />
+      <rect x="120" y="40" width="10" height="60" fill={BLUE} opacity="0.7" />
+      <rect x="140" y="40" width="10" height="60" fill={BLUE} opacity="0.7" />
+      <rect x="160" y="40" width="10" height="60" fill={BLUE} opacity="0.7" />
+      <rect x="180" y="40" width="10" height="60" fill={BLUE} opacity="0.7" />
+      <rect x="200" y="40" width="10" height="60" fill={BLUE} opacity="0.7" />
+      <rect x="220" y="40" width="10" height="60" fill={BLUE} opacity="0.7" />
+      <rect x="240" y="40" width="10" height="60" fill={BLUE} opacity="0.7" />
+      <text x="180" y="118" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        干渉のしま模様
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        原子がそろって波のようにふるまう
+      </text>
+    </svg>
+  );
+}
+
+function CyclePhases() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞は、大きくなる→DNAをコピー→分かれる、をくり返す</title>
+      <circle cx="180" cy="72" r="48" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="40" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        大きくなる
+      </text>
+      <text x="225" y="98" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        DNAコピー
+      </text>
+      <text x="135" y="98" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        分かれる
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞周期
+      </text>
+    </svg>
+  );
+}
+
+function CycleEngine() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>CDK はエンジン、サイクリンはギアのような役（1970〜80年代）</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        CDK
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        エンジン
+      </text>
+      <text x="180" y="74" textAnchor="middle" fontSize="14" fontWeight="900" {...T}>
+        ＋
+      </text>
+      <rect x="200" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        サイクリン
+      </text>
+      <text x="260" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ギア
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞周期を進めるしくみ
+      </text>
+    </svg>
+  );
+}
+
+function CycleCancer() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>この発見は、がんの理解や診断、新しい治療の研究につながる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        がんの理解
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        がんの診断
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        新しい治療
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞周期の研究から
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -47056,6 +47238,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "syn-question": SynQuestion,
   "syn-signal": SynSignal,
   "syn-use": SynUse,
+  "bec-cold": BecCold,
+  "bec-together": BecTogether,
+  "bec-wave": BecWave,
+  "cycle-phases": CyclePhases,
+  "cycle-engine": CycleEngine,
+  "cycle-cancer": CycleCancer,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

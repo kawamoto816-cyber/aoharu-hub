@@ -7912,4 +7912,41 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "認知症のくすりへ": "Toward dementia drugs",
       "脳の病気の治療へ": "Toward treating brain disease",
     },
+    "bec-cold": {
+      "原子をとても冷やすと、新しい物質の状態ができると予想された（1924年）": "It was predicted that very cold atoms would form a new state of matter (1924)",
+      "ふつうの原子": "Ordinary atoms",
+      "冷やす": "Cool",
+      "新しい状態？": "New state?",
+      "1924年 ボースとアインシュタインの予想": "1924: prediction by Bose and Einstein",
+    },
+    "bec-together": {
+      "とても冷えた原子たちが、足なみをそろえてふるまう（1995年）": "Very cold atoms act together in step (1995)",
+      "1995年 ボース＝アインシュタイン凝縮": "1995: Bose–Einstein condensation",
+    },
+    "bec-wave": {
+      "2つの凝縮を重ねると、波のしま模様ができた": "Overlapping two condensates made wave stripes",
+      "干渉のしま模様": "Interference stripes",
+      "原子がそろって波のようにふるまう": "Atoms act together like waves",
+    },
+    "cycle-phases": {
+      "細胞は、大きくなる→DNAをコピー→分かれる、をくり返す": "Cells repeat: grow → copy DNA → divide",
+      "大きくなる": "Grow",
+      "DNAコピー": "Copy DNA",
+      "分かれる": "Divide",
+      "細胞周期": "Cell cycle",
+    },
+    "cycle-engine": {
+      "CDK はエンジン、サイクリンはギアのような役（1970〜80年代）": "CDK acts like an engine, cyclins like gears (1970s–80s)",
+      "エンジン": "Engine",
+      "サイクリン": "Cyclin",
+      "ギア": "Gears",
+      "細胞周期を進めるしくみ": "What drives the cell cycle",
+    },
+    "cycle-cancer": {
+      "この発見は、がんの理解や診断、新しい治療の研究につながる": "The discovery helps cancer understanding, diagnosis and new treatments",
+      "がんの理解": "Understanding cancer",
+      "がんの診断": "Diagnosis",
+      "新しい治療": "New treatments",
+      "細胞周期の研究から": "From cell-cycle research",
+    },
   };
