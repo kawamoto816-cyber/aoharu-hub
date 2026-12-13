@@ -395,6 +395,12 @@ import { SMOOT_EN } from "./smoot";
 import { RDKORNBERG_EN } from "./rdkornberg";
 import { AFIRE_EN } from "./afire";
 import { MELLO_EN } from "./mello";
+import { FERT_EN } from "./fert";
+import { GRUNBERG_EN } from "./grunberg";
+import { ERTL_EN } from "./ertl";
+import { CAPECCHI_EN } from "./capecchi";
+import { MJEVANS_EN } from "./mjevans";
+import { SMITHIES_EN } from "./smithies";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -867,6 +873,12 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   rdkornberg: RDKORNBERG_EN,
   afire: AFIRE_EN,
   mello: MELLO_EN,
+  fert: FERT_EN,
+  grunberg: GRUNBERG_EN,
+  ertl: ERTL_EN,
+  capecchi: CAPECCHI_EN,
+  mjevans: MJEVANS_EN,
+  smithies: SMITHIES_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

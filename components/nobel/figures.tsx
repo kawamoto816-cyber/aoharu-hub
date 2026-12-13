@@ -47516,6 +47516,251 @@ function RnaiUse() {
   );
 }
 
+function GmrDisk() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ハードディスクは、小さな磁石の向きで情報を記録する</title>
+      <circle cx="120" cy="70" r="50" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="120" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="120" cy="70" r="10" fill="#FFFFFF" stroke={GRAY} strokeWidth="2" />
+      <text x="120" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="200" y1="60" x2="200" y2="80" stroke={BLUE} strokeWidth="4" />
+      <line x1="220" y1="60" x2="220" y2="80" stroke={BLUE} strokeWidth="4" />
+      <line x1="240" y1="60" x2="240" y2="80" stroke={BLUE} strokeWidth="4" />
+      <line x1="260" y1="60" x2="260" y2="80" stroke={BLUE} strokeWidth="4" />
+      <line x1="280" y1="60" x2="280" y2="80" stroke={BLUE} strokeWidth="4" />
+      <line x1="300" y1="60" x2="300" y2="80" stroke={BLUE} strokeWidth="4" />
+      <text x="250" y="100" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        小さな磁石
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        弱い磁気を読みとりたい
+      </text>
+    </svg>
+  );
+}
+
+function GmrLayers() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子数個分のうすい層を重ねると、わずかな磁気で抵抗が大きく変わる（1988年）</title>
+      <rect x="90" y="35" width="180" height="18" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <rect x="90" y="53" width="180" height="10" fill="#EEEEEE" stroke={GRAY} strokeWidth="1" />
+      <rect x="90" y="63" width="180" height="18" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="305" y="50" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        磁石の層
+      </text>
+      <text x="305" y="62" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        金属
+      </text>
+      <text x="305" y="76" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        磁石の層
+      </text>
+      <text x="180" y="105" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        抵抗が大きく変わる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1988年 フェールとグリュンベルク
+      </text>
+    </svg>
+  );
+}
+
+function GmrUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>GMR の読みとりヘッドで、ハードディスクが小さくなった（1997年〜）</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        GMR ヘッド
+      </text>
+      <line x1="120" y1="68" x2="137" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="135,62 145,68 135,74" fill={INK} />
+      <rect x="145" y="45" width="95" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="192.5" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ノートパソコン
+      </text>
+      <rect x="250" y="45" width="95" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="297.5" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        音楽プレーヤー
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ナノテクノロジーの初期の応用
+      </text>
+    </svg>
+  );
+}
+
+function SurfQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>多くの反応は、金属の表面で進む</title>
+      <rect x="30" y="80" width="300" height="25" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="180" y="97" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        金属の表面
+      </text>
+      <circle cx="80" cy="65" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="80" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="130" cy="65" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="130" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="180" cy="65" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="230" cy="65" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="230" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="280" cy="65" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="280" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="40" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        表面で何が起きている？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function SurfVacuum() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>空気をぬいた容器で、きれいな表面の反応を調べる（1960年代〜）</title>
+      <rect x="80" y="30" width="200" height="85" rx="20" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" strokeDasharray="5 3" />
+      <rect x="130" y="80" width="100" height="14" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="180" y="60" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        真空
+      </text>
+      <text x="180" y="108" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        きれいな金属
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        いくつもの方法を組み合わせる
+      </text>
+    </svg>
+  );
+}
+
+function SurfUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>アンモニアづくり、自動車の触媒、燃料電池などの理解に</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        アンモニア
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        自動車の触媒
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        燃料電池
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        表面の化学の使いみち
+      </text>
+    </svg>
+  );
+}
+
+function KoQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ねらった遺伝子だけを変えたマウスをつくりたい</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="100" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ねらった遺伝子
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        マウス
+      </text>
+      <text x="260" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はたらきを調べる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ほ乳類ではむずかしかった
+      </text>
+    </svg>
+  );
+}
+
+function KoMethod() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>相同組換えと ES 細胞を組み合わせる（1981〜89年）</title>
+      <rect x="10" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="62.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        相同組換え
+      </text>
+      <text x="62.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        カペッキ・スミシーズ
+      </text>
+      <text x="127" y="74" textAnchor="middle" fontSize="13" fontWeight="900" {...T}>
+        ＋
+      </text>
+      <rect x="140" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="192.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ES 細胞
+      </text>
+      <text x="192.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        エバンズ 1981年
+      </text>
+      <line x1="245" y1="70" x2="257" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="255,64 265,70 255,76" fill={INK} />
+      <rect x="265" y="45" width="85" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="307.5" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        マウス
+      </text>
+      <text x="307.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1989年
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        遺伝子をねらって変える
+      </text>
+    </svg>
+  );
+}
+
+function KoUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1万をこえる遺伝子を調べ、500種類以上の病気のモデルマウス</title>
+      <rect x="30" y="45" width="140" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1万をこえる
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        遺伝子を調べた
+      </text>
+      <rect x="190" y="45" width="140" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="260" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        500種類以上の
+      </text>
+      <text x="260" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        病気のモデル
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        医学研究の道具
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -48573,6 +48818,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "rnai-petunia": RnaiPetunia,
   "rnai-silence": RnaiSilence,
   "rnai-use": RnaiUse,
+  "gmr-disk": GmrDisk,
+  "gmr-layers": GmrLayers,
+  "gmr-use": GmrUse,
+  "surf-question": SurfQuestion,
+  "surf-vacuum": SurfVacuum,
+  "surf-use": SurfUse,
+  "ko-question": KoQuestion,
+  "ko-method": KoMethod,
+  "ko-use": KoUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

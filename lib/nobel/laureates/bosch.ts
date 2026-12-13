@@ -105,6 +105,7 @@ export const BOSCH: NobelLaureate = {
       "アンモニア工業の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ゲルハルト・エルトル（アンモニアができるしくみを解明）", href: "/learn/nobel/ertl" },
     { label: "中学理科（化学変化）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・化学平衡）", href: "/learn/ko-rika" },
     { label: "ベルギウス（石炭から油）", href: "/learn/nobel/bergius" },
