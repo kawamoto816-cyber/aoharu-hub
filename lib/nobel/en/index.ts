@@ -182,6 +182,8 @@ import { LELOIR_EN } from "./leloir";
 import { NEEL_EN } from "./neel";
 import { VONEULER_EN } from "./voneuler";
 import { GABOR_EN } from "./gabor";
+import { ANFINSEN_EN } from "./anfinsen";
+import { EOFISCHER_EN } from "./eofischer";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -441,6 +443,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   neel: NEEL_EN,
   voneuler: VONEULER_EN,
   gabor: GABOR_EN,
+  anfinsen: ANFINSEN_EN,
+  eofischer: EOFISCHER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

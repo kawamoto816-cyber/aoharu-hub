@@ -5590,4 +5590,57 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       参照光だけ: "Reference beam only",
       奥行きのある像: "Image with depth",
     },
+    "anfinsen-chain": {
+      "アミノ酸のくさりは、決まった形に折りたたまれる。その形は何で決まるのか":
+        "A chain of amino acids folds into a particular shape. What decides that shape?",
+      アミノ酸のくさり: "Chain of amino acids",
+      決まった形: "Particular shape",
+      "折りたたまれ方は、何で決まる？": "What decides how it folds?",
+    },
+    "anfinsen-rnase": {
+      "酵素リボヌクレアーゼは、RNAを小さな部品に分ける":
+        "The enzyme ribonuclease breaks RNA into small pieces",
+      リボヌク: "Ribo-",
+      レアーゼ: "nuclease",
+      "酵素（タンパク質のなかま）": "Enzyme (a kind of protein)",
+      小さな部品: "Small pieces",
+      "この酵素を使って、形の決まり方をしらべた":
+        "This enzyme was used to study how shape is determined",
+    },
+    "anfinsen-fold": {
+      "1961年、折りたたまれ方はアミノ酸のならび方だけで決まると示した":
+        "1961: folding was shown to be decided by the amino acid sequence alone",
+      アミノ酸の: "The amino acid",
+      ならび方: "sequence",
+      だけで決まる: "alone decides",
+      くさりの: "how the chain",
+      折りたたまれ方: "folds",
+      "ほかの遺伝の情報はいらない（1961年）": "No other genetic information needed (1961)",
+      ノーベル財団の説明をもとにした図: "Diagram based on the Nobel Foundation’s explanation",
+    },
+    "eofischer-question": {
+      "炭素の化合物と金属原子は、どんなふうに結びつくのか":
+        "How do carbon compounds and metal atoms bond together?",
+      炭素の化合物: "Carbon compound",
+      金属: "Metal",
+      "どんなふうに結びつく？": "How do they bond?",
+    },
+    "eofischer-new": {
+      "1952年、ウィルキンソンとは別々に、新しい種類の化合物を見つけた":
+        "1952: a new kind of compound found, independently of Wilkinson",
+      炭素の化合物: "Carbon compound",
+      "＋ 金属原子": "+ metal atom",
+      新しい種類の: "A new kind",
+      化合物: "of compound",
+      "1952年、ウィルキンソンとは別々に見つけた": "Found in 1952, independently of Wilkinson",
+    },
+    "eofischer-sandwich": {
+      "輪の形の2つの炭素の化合物が、1つの金属原子を両側からはさむ（サンドイッチ化合物）":
+        "Two ring-shaped carbon compounds hold one metal atom from both sides (sandwich compound)",
+      金属: "Metal",
+      輪の形の炭素の化合物: "Ring-shaped carbon compound",
+      "1つの金属原子": "One metal atom",
+      "両側からはさむ「サンドイッチ」。自然にはない形":
+        "A “sandwich” held from both sides; a shape not found in nature",
+    },
   };
