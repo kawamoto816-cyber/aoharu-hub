@@ -5841,4 +5841,51 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       タンパク質が通っていく道すじ: "Route the proteins follow",
       "1955年ごろ": "Around 1955",
     },
+    "ryle-radio": {
+      "天体は、目に見える光だけでなく電波も出している":
+        "Objects in space give off radio waves as well as visible light",
+      星や銀河: "Stars and galaxies",
+      電波: "Radio waves",
+      "電波をとらえて、宇宙をくわしく知るには？":
+        "How can we catch radio waves to learn about the universe?",
+    },
+    "ryle-telescope": {
+      "電波をとらえる望遠鏡と、データを読みとって処理する方法をつくった（1940年代）":
+        "Telescopes catching radio waves, and ways to read and process the data (1940s)",
+      電波望遠鏡: "Radio telescope",
+      データを読みとり: "Reading the data",
+      処理する方法: "and processing it",
+      "1940年代": "1940s",
+    },
+    "ryle-synthesis": {
+      "はなれた望遠鏡をつなぐと、そのあいだの広さぜんぶの大きさの1つの望遠鏡のようにはたらく（開口合成）":
+        "Linked distant telescopes work like one telescope as large as the area between them (aperture synthesis)",
+      "1つの大きな望遠鏡のように": "Like one large telescope",
+      何kmもはなれた望遠鏡をつなぐ: "Linking telescopes kilometres apart",
+      "星や銀河の位置を、正確に地図にできる": "Stars and galaxies can be mapped precisely",
+    },
+    "abohr-sphere": {
+      "原子核は、むかしはまるい球の形だと考えられていた":
+        "The nucleus was once thought to be a round sphere",
+      "原子核（まるい球？）": "Nucleus (a round sphere?)",
+      むかしの考え: "The old idea",
+      "でも うまく": "But some things",
+      説明できないことも: "could not be explained",
+    },
+    "abohr-deform": {
+      "外がわのつぶが動き、内がわのつぶとはたらき合って、原子核の形がゆがむことがある":
+        "Outer particles move and interact with inner ones, and the nucleus can be distorted",
+      まるい: "Round",
+      形がゆがむ: "Distorted shape",
+      "1950年 レインウォーターの考え（ボーアも べつに同じ考え）":
+        "1950: Rainwater’s idea (Bohr reached it independently)",
+    },
+    "abohr-team": {
+      "1952〜53年、モッテルソンとともに、この考えを実験で裏づけた":
+        "1952–53: with Mottelson, the idea was supported by experiment",
+      ボーア: "Bohr",
+      モッテルソン: "Mottelson",
+      実験で裏づけた: "Supported by experiment",
+      "1952〜1953年": "1952–1953",
+    },
   };
