@@ -6475,4 +6475,55 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "どの原子が、どんなまわりにいるか": "Which atoms, in what surroundings",
       "ESCA（化学分析のための電子分光法）": "ESCA (electron spectroscopy for chemical analysis)",
     },
+    "sperry-halves": {
+      "脳の右半分と左半分は、にたつくりで、神経の線でつながっている":
+        "The right and left halves of the brain have similar structure and are connected by nerve fibers",
+      左半分: "Left half",
+      右半分: "Right half",
+      "同じはたらきをしている？": "Do they do the same work?",
+    },
+    "sperry-cut": {
+      "左右のつながりを切ると、片方がおぼえたことは、もう片方につたわらない（1950年代）":
+        "When the connections are cut, what one half learns does not reach the other (1950s)",
+      おぼえた: "Learned",
+      つたわらない: "Not passed on",
+      つながりを切る: "Connections cut",
+      "1950年代 サルの研究": "1950s: research on monkeys",
+    },
+    "sperry-roles": {
+      "左半分はことばや計算、右半分は形や空間、音楽のような音が得意":
+        "The left half is good at language and calculation; the right half at shapes, space and sounds like music",
+      左半分: "Left half",
+      "ことば・計算": "Language, calculation",
+      筋道を立てる: "Logical thinking",
+      右半分: "Right half",
+      "形・空間": "Shapes, space",
+      音楽のような音: "Sounds like music",
+      "1960年代のはじめ": "Early 1960s",
+    },
+    "visual-signal": {
+      "光は網膜で信号にかわり、脳へ送られる。像はそのまま送られると考えられていた":
+        "Light becomes signals in the retina and goes to the brain. The image was thought to be sent as it is",
+      "目（網膜）": "Eye (retina)",
+      信号: "Signals",
+      脳: "Brain",
+      "スクリーンのように そのまま？": "As it is, like a screen?",
+    },
+    "visual-cells": {
+      "脳の細胞は、明るさのちがい・線の向き・動きを順番に分けて調べる（1960年代）":
+        "Brain cells analyze brightness differences, line direction and movement step by step (1960s)",
+      明るさのちがい: "Brightness",
+      線の向き: "Line direction",
+      動き: "Movement",
+      順番に分けて読みとる: "Read step by step",
+      "1960年代 ヒューベルとウィーセル": "1960s: Hubel and Wiesel",
+    },
+    "visual-early": {
+      "見たものを読みとる力は、生まれてすぐのころに育つ。小さいころに見るものが大切":
+        "The ability to interpret what we see develops right after birth. What we see when small matters",
+      生まれてすぐ: "Right after birth",
+      力が育つ時期: "When the ability grows",
+      大人: "Adult",
+      "小さいころに見るものが 見え方を決める": "Early seeing shapes later seeing",
+    },
   };

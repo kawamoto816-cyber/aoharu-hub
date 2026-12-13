@@ -40355,6 +40355,158 @@ function EscaUse() {
   );
 }
 
+function SperryHalves() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>脳の右半分と左半分は、にたつくりで、神経の線でつながっている</title>
+      <ellipse cx="140" cy="75" rx="45" ry="50" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <ellipse cx="220" cy="75" rx="45" ry="50" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="135" y="79" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        左半分
+      </text>
+      <text x="225" y="79" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        右半分
+      </text>
+      <line x1="170" y1="60" x2="190" y2="60" stroke={INK} strokeWidth="2" />
+      <line x1="170" y1="70" x2="190" y2="70" stroke={INK} strokeWidth="2" />
+      <line x1="170" y1="80" x2="190" y2="80" stroke={INK} strokeWidth="2" />
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        同じはたらきをしている？
+      </text>
+    </svg>
+  );
+}
+
+function SperryCut() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>左右のつながりを切ると、片方がおぼえたことは、もう片方につたわらない（1950年代）</title>
+      <ellipse cx="135" cy="70" rx="45" ry="48" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <ellipse cx="225" cy="70" rx="45" ry="48" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <line x1="180" y1="20" x2="180" y2="120" stroke={INK} strokeWidth="2" strokeDasharray="5 4" />
+      <text x="135" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        おぼえた
+      </text>
+      <text x="225" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        つたわらない
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        つながりを切る
+      </text>
+      <text x="180" y="153" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={GRAY}>
+        1950年代 サルの研究
+      </text>
+    </svg>
+  );
+}
+
+function SperryRoles() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>左半分はことばや計算、右半分は形や空間、音楽のような音が得意</title>
+      <rect x="30" y="30" width="140" height="80" rx="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="52" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        左半分
+      </text>
+      <text x="100" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ことば・計算
+      </text>
+      <text x="100" y="90" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        筋道を立てる
+      </text>
+      <rect x="190" y="30" width="140" height="80" rx="10" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="260" y="52" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        右半分
+      </text>
+      <text x="260" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        形・空間
+      </text>
+      <text x="260" y="90" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        音楽のような音
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1960年代のはじめ
+      </text>
+    </svg>
+  );
+}
+
+function VisualSignal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光は網膜で信号にかわり、脳へ送られる。像はそのまま送られると考えられていた</title>
+      <circle cx="80" cy="70" r="30" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <circle cx="58" cy="70" r="8" fill={INK} />
+      <text x="80" y="120" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        目（網膜）
+      </text>
+      <line x1="112" y1="70" x2="215" y2="70" stroke={BLUE} strokeWidth="2" strokeDasharray="4 3" />
+      <polygon points="213,64 223,70 213,76" fill={BLUE} />
+      <text x="165" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        信号
+      </text>
+      <ellipse cx="270" cy="70" rx="45" ry="38" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="270" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        脳
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        スクリーンのように そのまま？
+      </text>
+    </svg>
+  );
+}
+
+function VisualCells() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>脳の細胞は、明るさのちがい・線の向き・動きを順番に分けて調べる（1960年代）</title>
+      <rect x="25" y="45" width="90" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        明るさのちがい
+      </text>
+      <rect x="135" y="45" width="90" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        線の向き
+      </text>
+      <rect x="245" y="45" width="90" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        動き
+      </text>
+      <polygon points="118,61 130,67 118,73" fill={INK} />
+      <polygon points="228,61 240,67 228,73" fill={INK} />
+      <text x="180" y="125" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        順番に分けて読みとる
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={GRAY}>
+        1960年代 ヒューベルとウィーセル
+      </text>
+    </svg>
+  );
+}
+
+function VisualEarly() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>見たものを読みとる力は、生まれてすぐのころに育つ。小さいころに見るものが大切</title>
+      <line x1="40" y1="80" x2="320" y2="80" stroke={INK} strokeWidth="2" />
+      <rect x="40" y="62" width="80" height="36" rx="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="80" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        生まれてすぐ
+      </text>
+      <text x="80" y="50" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        力が育つ時期
+      </text>
+      <text x="270" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        大人
+      </text>
+      <polygon points="318,74 328,80 318,86" fill={INK} />
+      <text x="180" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        小さいころに見るものが 見え方を決める
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -41155,6 +41307,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "esca-photon": EscaPhoton,
   "esca-measure": EscaMeasure,
   "esca-use": EscaUse,
+  "sperry-halves": SperryHalves,
+  "sperry-cut": SperryCut,
+  "sperry-roles": SperryRoles,
+  "visual-signal": VisualSignal,
+  "visual-cells": VisualCells,
+  "visual-early": VisualEarly,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

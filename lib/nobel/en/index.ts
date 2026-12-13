@@ -234,6 +234,10 @@ import { BENACERRAF_EN } from "./benacerraf";
 import { BLOEMBERGEN_EN } from "./bloembergen";
 import { SCHAWLOW_EN } from "./schawlow";
 import { KAISIEGBAHN_EN } from "./kaisiegbahn";
+import { SPERRY_EN } from "./sperry";
+import { HUBEL_EN } from "./hubel";
+import { WIESEL_EN } from "./wiesel";
+import { HOFFMANN_EN } from "./hoffmann";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -545,6 +549,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   bloembergen: BLOEMBERGEN_EN,
   schawlow: SCHAWLOW_EN,
   kaisiegbahn: KAISIEGBAHN_EN,
+  sperry: SPERRY_EN,
+  hubel: HUBEL_EN,
+  wiesel: WIESEL_EN,
+  hoffmann: HOFFMANN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

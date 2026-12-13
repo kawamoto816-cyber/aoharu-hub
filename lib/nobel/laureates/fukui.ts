@@ -122,6 +122,7 @@ export const FUKUI: NobelLaureate = {
     },
   },
   related: [
+    { label: "ロアルド・ホフマン（同じ年に受賞）", href: "/learn/nobel/hoffmann" },
     { label: "中学理科（原子・分子と化学変化）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・化学結合と反応）", href: "/learn/ko-rika" },
   ],
