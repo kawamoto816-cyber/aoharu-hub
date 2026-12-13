@@ -449,6 +449,15 @@ import { KOSTERLITZ_EN } from "./kosterlitz";
 import { SAUVAGE_EN } from "./sauvage";
 import { STODDART_EN } from "./stoddart";
 import { FERINGA_EN } from "./feringa";
+import { RWEISS_EN } from "./rweiss";
+import { BARISH_EN } from "./barish";
+import { THORNE_EN } from "./thorne";
+import { DUBOCHET_EN } from "./dubochet";
+import { JFRANK_EN } from "./jfrank";
+import { RHENDERSON_EN } from "./rhenderson";
+import { JCHALL_EN } from "./jchall";
+import { ROSBASH_EN } from "./rosbash";
+import { MWYOUNG_EN } from "./mwyoung";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -975,6 +984,15 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   sauvage: SAUVAGE_EN,
   stoddart: STODDART_EN,
   feringa: FERINGA_EN,
+  rweiss: RWEISS_EN,
+  barish: BARISH_EN,
+  thorne: THORNE_EN,
+  dubochet: DUBOCHET_EN,
+  jfrank: JFRANK_EN,
+  rhenderson: RHENDERSON_EN,
+  jchall: JCHALL_EN,
+  rosbash: ROSBASH_EN,
+  mwyoung: MWYOUNG_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

@@ -49448,6 +49448,230 @@ function MmUse() {
   );
 }
 
+function GwRipple() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>重いものが動くと、時空にさざなみ（重力波）が広がる</title>
+      <circle cx="180" cy="70" r="18" fill="none" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="180" cy="70" r="32" fill="none" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="180" cy="70" r="46" fill="none" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="170" cy="70" r="6" fill={INK} stroke={INK} strokeWidth="2" />
+      <text x="170" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="190" cy="70" r="6" fill={INK} stroke={INK} strokeWidth="2" />
+      <text x="190" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        時空のさざなみ
+      </text>
+    </svg>
+  );
+}
+
+function GwLigo() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>レーザーの干渉計 LIGO は、原子核より小さいのびちぢみをはかる</title>
+      <line x1="80" y1="100" x2="300" y2="100" stroke={BLUE} strokeWidth="4" />
+      <line x1="80" y1="100" x2="80" y2="30" stroke={BLUE} strokeWidth="4" />
+      <rect x="60" y="88" width="40" height="24" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="80" y="104" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        光
+      </text>
+      <text x="200" y="50" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        原子核より小さな変化
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        LIGO（アメリカ）
+      </text>
+    </svg>
+  );
+}
+
+function GwBh() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2つのブラックホールの衝突からの重力波を初めてとらえた（2015年）</title>
+      <circle cx="80" cy="65" r="16" fill={INK} stroke={INK} strokeWidth="2" />
+      <text x="80" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="115" cy="65" r="16" fill={INK} stroke={INK} strokeWidth="2" />
+      <text x="115" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <path d="M150 40 Q160 65 150 90" fill="none" stroke={BLUE} strokeWidth="2" />
+      <path d="M170 40 Q180 65 170 90" fill="none" stroke={BLUE} strokeWidth="2" />
+      <path d="M190 40 Q200 65 190 90" fill="none" stroke={BLUE} strokeWidth="2" />
+      <path d="M210 40 Q220 65 210 90" fill="none" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="60" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        13億年
+      </text>
+      <text x="290" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        かけてとどく
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        2015年9月14日 初観測
+      </text>
+    </svg>
+  );
+}
+
+function CryoVacuum() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子顕微鏡の中は真空。水をふくむ分子はこわれてしまう</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電子顕微鏡
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        （真空）
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="120" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        分子がこわれる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        そのままの形を見るのはむずかしい
+      </text>
+    </svg>
+  );
+}
+
+function CryoMethod() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>画像を組み合わせる（1975〜86年）、ガラスのような氷（1980年代）、原子のこまかさ（1990年）</title>
+      <rect x="10" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="62.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        画像の組み合わせ
+      </text>
+      <text x="62.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        フランク
+      </text>
+      <rect x="127" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="179.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ガラスのような氷
+      </text>
+      <text x="179.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        デュボシェ
+      </text>
+      <rect x="244" y="45" width="105" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="296.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        原子のこまかさ
+      </text>
+      <text x="296.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ヘンダーソン
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        クライオ電子顕微鏡
+      </text>
+    </svg>
+  );
+}
+
+function CryoUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>生命の化学の理解と、くすりの開発に</title>
+      <rect x="40" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="105" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        生命の化学
+      </text>
+      <rect x="190" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="255" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        くすりの開発
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        2013年 原子のこまかさがふつうに
+      </text>
+    </svg>
+  );
+}
+
+function ClockQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>体の中には、昼と夜にあわせる「体内時計」がある</title>
+      <circle cx="110" cy="70" r="30" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        昼
+      </text>
+      <circle cx="250" cy="70" r="30" fill="#3949AB" stroke={INK} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        夜
+      </text>
+      <text x="180" y="74" textAnchor="middle" fontSize="14" fontWeight="900" {...T}>
+        ⇄
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        体内時計のしくみは？
+      </text>
+    </svg>
+  );
+}
+
+function ClockPer() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>period 遺伝子のたんぱく質は、夜にたまり、昼にこわされる（1984年）</title>
+      <path d="M30 100 C80 100, 100 40, 150 40 S220 100, 270 100 S320 40, 340 40" fill="none" stroke={RED} strokeWidth="3" />
+      <text x="150" y="30" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        夜にたまる
+      </text>
+      <text x="270" y="115" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        昼にこわされる
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1984年 ショウジョウバエ
+      </text>
+    </svg>
+  );
+}
+
+function ClockLoop() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>たんぱく質と遺伝子が、自分でリズムをきざむしくみをつくる</title>
+      <circle cx="180" cy="70" r="40" fill="none" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <rect x="140" y="25" width="80" height="28" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="43" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        遺伝子
+      </text>
+      <rect x="140" y="92" width="80" height="28" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        たんぱく質
+      </text>
+      <text x="270" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        くり返す
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞の中の時計
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -50568,6 +50792,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "mm-question": MmQuestion,
   "mm-parts": MmParts,
   "mm-use": MmUse,
+  "gw-ripple": GwRipple,
+  "gw-ligo": GwLigo,
+  "gw-bh": GwBh,
+  "cryo-vacuum": CryoVacuum,
+  "cryo-method": CryoMethod,
+  "cryo-use": CryoUse,
+  "clock-question": ClockQuestion,
+  "clock-per": ClockPer,
+  "clock-loop": ClockLoop,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
