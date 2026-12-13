@@ -6272,4 +6272,52 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       断面の画像: "Cross-section image",
       "CT（コンピューター断層撮影）": "CT (computed tomography)",
     },
+    "ew-forces": {
+      "自然界の4つの基本的な力。電磁気の力と弱い力は、別のものに見えていた":
+        "The four fundamental forces of nature. The electromagnetic force and the weak force seemed to be different things",
+      重力: "Gravity",
+      電磁気の力: "Electromagnetic force",
+      弱い力: "Weak force",
+      強い力: "Strong force",
+      自然界の4つの基本的な力: "The four fundamental forces of nature",
+      "電磁気の力と弱い力は 別もの？": "Are electromagnetism and the weak force different?",
+    },
+    "ew-unify": {
+      "電磁気の力と弱い力を、1つの「電弱相互作用」にまとめた（1968年ごろまでに）":
+        "The electromagnetic force and the weak force were united into one “electroweak interaction” (by around 1968)",
+      電磁気の力: "Electromagnetic force",
+      弱い力: "Weak force",
+      電弱相互作用: "Electroweak interaction",
+      "グラショー・サラム・ワインバーグ": "Glashow, Salam, Weinberg",
+    },
+    "ew-neutral": {
+      "理論が予言した「弱い中性カレント」が、のちの実験でたしかめられた":
+        "The “weak neutral current” predicted by the theory was later confirmed by experiments",
+      理論の予言: "Theory’s prediction",
+      実験でたしかめた: "Confirmed by experiment",
+      弱い中性カレント: "Weak neutral current",
+      予言が実験で正しいとわかった: "Experiments showed the prediction was right",
+    },
+    "synth-question": {
+      "化学反応で、自然にはない化合物も実験室でつくれる。ほしい炭素の化合物をどうつくるか":
+        "Chemical reactions can make compounds not found in nature. How can the carbon compounds we want be made?",
+      ほしい化合物: "Desired compound",
+      "自然にはない化合物も つくれる": "Even compounds not in nature can be made",
+    },
+    "hcbrown-boron": {
+      "ホウ素をふくむ化合物を炭素の化合物と反応させて、ほかの炭素の化合物をつくる（1950年代の終わり）":
+        "Compounds containing boron are reacted with carbon compounds to make other carbon compounds (late 1950s)",
+      ホウ素の化合物: "Boron compound",
+      炭素の化合物: "Carbon compound",
+      新しい炭素の化合物: "New carbon compound",
+      "1950年代の終わり ブラウン": "Late 1950s: Brown",
+    },
+    "hcbrown-use": {
+      "いろいろな炭素の化合物がつくれるようになり、くすりなどづくりに使われている":
+        "Many kinds of carbon compounds can now be made, and the method is used in making medicines and more",
+      化合物A: "Compound A",
+      化合物B: "Compound B",
+      化合物C: "Compound C",
+      くすりなどをつくるのに使われている: "Used in making medicines and more",
+    },
   };
