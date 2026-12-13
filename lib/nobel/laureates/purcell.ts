@@ -105,6 +105,7 @@ export const PURCELL: NobelLaureate = {
       "核磁気共鳴の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "リヒャルト・エルンスト（NMR を大きく発展）", href: "/learn/nobel/rernst" },
     { label: "高校理科（物理・磁場と電磁波）", href: "/learn/ko-rika" },
     {
       label: "ブロッホ（同じ発見を別々に・同じ年の受賞）",

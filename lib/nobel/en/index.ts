@@ -292,6 +292,10 @@ import { RETAYLOR_EN } from "./retaylor";
 import { COREY_EN } from "./corey";
 import { JMURRAY_EN } from "./jmurray";
 import { EDTHOMAS_EN } from "./edthomas";
+import { DEGENNES_EN } from "./degennes";
+import { RERNST_EN } from "./rernst";
+import { NEHER_EN } from "./neher";
+import { SAKMANN_EN } from "./sakmann";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -661,6 +665,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   corey: COREY_EN,
   jmurray: JMURRAY_EN,
   edthomas: EDTHOMAS_EN,
+  degennes: DEGENNES_EN,
+  rernst: RERNST_EN,
+  neher: NEHER_EN,
+  sakmann: SAKMANN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

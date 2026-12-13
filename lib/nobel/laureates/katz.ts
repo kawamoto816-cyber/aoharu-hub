@@ -90,6 +90,7 @@ export const KATZ: NobelLaureate = {
       "神経の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ベルト・ザクマン（ロンドンの研究室で学んだ）", href: "/learn/nobel/sakmann" },
     { label: "中学理科（刺激と反応・神経）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・神経と筋肉）", href: "/learn/ko-rika" },
     { label: "ヒル（ロンドンでの先生）", href: "/learn/nobel/hill" },

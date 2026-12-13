@@ -43220,6 +43220,238 @@ function TxUse() {
   );
 }
 
+function LcOrder() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ならびとみだれ。磁石はある温度より熱くなると向きがばらばらになる</title>
+      <rect x="30" y="40" width="130" height="56" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ならんでいる
+      </text>
+      <text x="95" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        向きがそろう
+      </text>
+      <line x1="160" y1="68" x2="192" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="190,62 200,68 190,74" fill={INK} />
+      <text x="180" y="58" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        熱くする
+      </text>
+      <rect x="200" y="40" width="130" height="56" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        みだれている
+      </text>
+      <text x="265" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        向きがばらばら
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        もっと複雑な物質では？
+      </text>
+    </svg>
+  );
+}
+
+function LcCrystal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>液晶は液体のように流れるのに、分子の向きがそろう（1970年代）</title>
+      <line x1="60" y1="45" x2="70" y2="65" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="105" y1="45" x2="115" y2="65" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="150" y1="45" x2="160" y2="65" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="195" y1="45" x2="205" y2="65" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="240" y1="45" x2="250" y2="65" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="285" y1="45" x2="295" y2="65" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="60" y1="75" x2="70" y2="95" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="105" y1="75" x2="115" y2="95" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="150" y1="75" x2="160" y2="95" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="195" y1="75" x2="205" y2="95" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="240" y1="75" x2="250" y2="95" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <line x1="285" y1="75" x2="295" y2="95" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+      <text x="180" y="125" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        流れるのに 向きがそろう
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1970年代 ド・ジェンヌ
+      </text>
+    </svg>
+  );
+}
+
+function LcPolymer() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ひもの形の分子（高分子）は、スパゲッティのようにからみ合う</title>
+      <path d="M40 80 C80 20,120 130,160 60 S240 30,280 90 S320 120,330 60" fill="none" stroke={RED} strokeWidth="3" />
+      <path d="M40 50 C90 110,140 20,190 90 S260 120,320 40" fill="none" stroke={BLUE} strokeWidth="3" />
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        高分子も 同じようなきまりにしたがう
+      </text>
+    </svg>
+  );
+}
+
+function NmrSpin() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子核は小さな磁石のよう。強い磁石の中で電波を当てると、決まった振動数で反応する</title>
+      <rect x="30" y="40" width="120" height="56" rx="8" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <text x="90" y="58" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        強い磁石の中
+      </text>
+      <circle cx="90" cy="80" r="12" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="90" y="84" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        核
+      </text>
+      <path d="M160 68 q8 -10 16 0 t16 0 t16 0 t16 0" fill="none" stroke={RED} strokeWidth="2" />
+      <text x="190" y="52" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        電波
+      </text>
+      <text x="290" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        決まった
+      </text>
+      <text x="290" y="80" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        振動数で反応
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        まわりの原子で 少しかわる
+      </text>
+    </svg>
+  );
+}
+
+function NmrPulse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>短く強い電波を何度も当て、コンピューターで計算する（1966年 フーリエ変換 NMR）</title>
+      <rect x="30" y="50" width="6" height="36" fill={RED} />
+      <rect x="48" y="50" width="6" height="36" fill={RED} />
+      <rect x="66" y="50" width="6" height="36" fill={RED} />
+      <rect x="84" y="50" width="6" height="36" fill={RED} />
+      <rect x="102" y="50" width="6" height="36" fill={RED} />
+      <text x="70" y="105" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        短い電波
+      </text>
+      <line x1="130" y1="68" x2="162" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="160,62 170,68 160,74" fill={INK} />
+      <rect x="170" y="45" width="90" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="215" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        コンピューター
+      </text>
+      <line x1="260" y1="68" x2="277" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="275,62 285,68 275,74" fill={INK} />
+      <rect x="285" y="45" width="60" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="315" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        10〜100倍
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1966年 フーリエ変換
+      </text>
+    </svg>
+  );
+}
+
+function Nmr2d() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2次元の NMR で、たんぱく質のような大きな分子も調べられるようになった（1975〜76年）</title>
+      <rect x="40" y="25" width="100" height="100" fill="#FFFFFF" stroke={INK} strokeWidth="1.5" />
+      <circle cx="55" cy="40" r="4" fill={BLUE} />
+      <circle cx="67" cy="50" r="4" fill={BLUE} />
+      <circle cx="79" cy="60" r="4" fill={BLUE} />
+      <circle cx="91" cy="70" r="4" fill={BLUE} />
+      <circle cx="103" cy="80" r="4" fill={BLUE} />
+      <circle cx="115" cy="90" r="4" fill={BLUE} />
+      <circle cx="127" cy="100" r="4" fill={BLUE} />
+      <circle cx="139" cy="110" r="4" fill={BLUE} />
+      <circle cx="70" cy="100" r="4" fill={RED} />
+      <circle cx="115" cy="50" r="4" fill={RED} />
+      <text x="250" y="60" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        大きな分子も
+      </text>
+      <text x="250" y="80" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        くわしく見える
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1975〜76年 2次元 NMR
+      </text>
+    </svg>
+  );
+}
+
+function IonCell() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞の表面では、イオンがいつも出入りしている。神経や筋肉の信号に大切</title>
+      <rect x="30" y="60" width="300" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細胞の表面
+      </text>
+      <circle cx="80" cy="110" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="80" y="114" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        +
+      </text>
+      <circle cx="130" cy="40" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="130" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        +
+      </text>
+      <circle cx="180" cy="110" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="114" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        +
+      </text>
+      <circle cx="230" cy="40" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="230" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        +
+      </text>
+      <circle cx="280" cy="110" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="280" y="114" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        +
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どこを通っている？
+      </text>
+    </svg>
+  );
+}
+
+function IonPatch() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細いガラス管を細胞におしあて、せまい部分を流れる弱い電流をはかる（パッチクランプ法）</title>
+      <polygon points="160,20 200,20 186,80 174,80" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <rect x="40" y="82" width="280" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="101" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細胞の表面
+      </text>
+      <text x="90" y="40" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ガラス管
+      </text>
+      <text x="270" y="50" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        弱い電流をはかる
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        パッチクランプ法
+      </text>
+    </svg>
+  );
+}
+
+function IonOpen() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>イオンはイオンチャネルを通る。チャネルは開いたり閉じたりする</title>
+      <polyline points="30,100 80,100 80,60 140,60 140,100 190,100 190,60 220,60 220,100 330,100" fill="none" stroke={RED} strokeWidth="2.5" />
+      <text x="110" y="50" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        開く
+      </text>
+      <text x="160" y="120" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        閉じる
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1つのチャネルの電流
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -44124,6 +44356,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "tx-kidney": TxKidney,
   "tx-marrow": TxMarrow,
   "tx-use": TxUse,
+  "lc-order": LcOrder,
+  "lc-crystal": LcCrystal,
+  "lc-polymer": LcPolymer,
+  "nmr-spin": NmrSpin,
+  "nmr-pulse": NmrPulse,
+  "nmr-2d": Nmr2d,
+  "ion-cell": IonCell,
+  "ion-patch": IonPatch,
+  "ion-open": IonOpen,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
