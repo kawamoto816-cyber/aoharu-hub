@@ -375,6 +375,13 @@ import { AGRE_EN } from "./agre";
 import { MACKINNON_EN } from "./mackinnon";
 import { LAUTERBUR_EN } from "./lauterbur";
 import { MANSFIELD_EN } from "./mansfield";
+import { DGROSS_EN } from "./dgross";
+import { WILCZEK_EN } from "./wilczek";
+import { CIECHANOVER_EN } from "./ciechanover";
+import { HERSHKO_EN } from "./hershko";
+import { IROSE_EN } from "./irose";
+import { AXEL_EN } from "./axel";
+import { LBUCK_EN } from "./lbuck";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -827,6 +834,13 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   mackinnon: MACKINNON_EN,
   lauterbur: LAUTERBUR_EN,
   mansfield: MANSFIELD_EN,
+  dgross: DGROSS_EN,
+  wilczek: WILCZEK_EN,
+  ciechanover: CIECHANOVER_EN,
+  hershko: HERSHKO_EN,
+  irose: IROSE_EN,
+  axel: AXEL_EN,
+  lbuck: LBUCK_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

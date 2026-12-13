@@ -8083,4 +8083,58 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "手術の計画": "Surgical planning",
       "2002年 年に約6000万回の検査": "2002: about 60 million exams a year",
     },
+    "qcd-quarks": {
+      "陽子や中性子は、3つのクォークでできている": "Protons and neutrons are made of three quarks",
+      "陽子": "Proton",
+      "クォーク3つ": "Three quarks",
+    },
+    "qcd-rubber": {
+      "クォークは近いと自由、はなれると力が強くなる（1973年）": "Quarks are free when close; the force grows as they separate (1973)",
+      "近い：自由": "Close: free",
+      "はなれる：力が強い": "Apart: strong force",
+      "ゴムひものような力（1973年）": "A rubber-band-like force (1973)",
+    },
+    "qcd-standard": {
+      "量子色力学（QCD）は、素粒子の標準模型の一部になった": "Quantum chromodynamics (QCD) became part of the Standard Model",
+      "量子色力学": "Quantum chromodynamics",
+      "標準模型": "Standard Model",
+      "強い力の理論": "Theory of the strong force",
+    },
+    "ub-question": {
+      "細胞は、どのたんぱく質を分解するかをどう選ぶ？": "How does a cell choose which proteins to break down?",
+      "どれを分解する？": "Which to break down?",
+    },
+    "ub-tag": {
+      "分解するたんぱく質に「ユビキチン」の札がつく（1980年代はじめ）": "Proteins to be broken down get a “ubiquitin” tag (early 1980s)",
+      "たんぱく質": "Protein",
+      "ユビキチン": "Ubiquitin",
+      "（死のキス）": "(kiss of death)",
+      "1980年代はじめ": "Early 1980s",
+    },
+    "ub-proteasome": {
+      "札のついたたんぱく質は、プロテアソームで切りきざまれる": "Tagged proteins are chopped up in the proteasome",
+      "札つき": "Tagged",
+      "プロテアソーム": "Proteasome",
+      "ばらばら": "Pieces",
+      "札は再利用": "Tag reused",
+      "細胞のごみ処理場": "The cell’s waste disposer",
+    },
+    "smell-question": {
+      "わたしたちは約1万種類のにおいをかぎ分けられる": "We can tell apart about 10,000 odors",
+      "鼻": "Nose",
+      "脳": "Brain",
+      "約1万種類のにおい": "~10,000 odors",
+      "どうやって見分ける？": "How do we tell them apart?",
+    },
+    "smell-receptor": {
+      "においの受容体の遺伝子は約1000個。細胞は1種類ずつ受容体をもつ（1991年）": "About 1,000 odorant receptor genes; each cell has one type (1991)",
+      "受容体": "Receptor",
+      "遺伝子は約1000個（遺伝子の約3%）": "~1,000 genes (~3% of our genes)",
+      "1991年 アクセルとバック": "1991: Axel and Buck",
+    },
+    "smell-pattern": {
+      "同じ受容体の細胞は、脳の同じ場所に信号を送り、においは「模様」で見分けられる": "Cells with the same receptor signal to the same spot; smells are recognized as patterns",
+      "脳の糸球体": "Glomeruli in the brain",
+      "においは信号の組み合わせ": "A smell is a combination of signals",
+    },
   };

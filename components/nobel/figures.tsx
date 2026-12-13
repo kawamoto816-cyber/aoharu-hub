@@ -46758,6 +46758,287 @@ function MriUse() {
   );
 }
 
+function QcdQuarks() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>陽子や中性子は、3つのクォークでできている</title>
+      <circle cx="110" cy="70" r="42" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="95" cy="58" r="10" fill={RED} stroke={INK} strokeWidth="2" />
+      <text x="95" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="125" cy="58" r="10" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="125" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="110" cy="85" r="10" fill="#7FA7E6" stroke={INK} strokeWidth="2" />
+      <text x="110" y="89" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="110" y="125" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        陽子
+      </text>
+      <text x="250" y="70" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        クォーク3つ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function QcdRubber() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>クォークは近いと自由、はなれると力が強くなる（1973年）</title>
+      <circle cx="60" cy="60" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="60" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="85" cy="60" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="85" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="72" y="90" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        近い：自由
+      </text>
+      <circle cx="200" cy="60" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="200" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <path d="M209 60 C230 40, 250 80, 271 60" fill="none" stroke={RED} strokeWidth="3" />
+      <circle cx="280" cy="60" r="9" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="280" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="240" y="90" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        はなれる：力が強い
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ゴムひものような力（1973年）
+      </text>
+    </svg>
+  );
+}
+
+function QcdStandard() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>量子色力学（QCD）は、素粒子の標準模型の一部になった</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        量子色力学
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        QCD
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        標準模型
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        強い力の理論
+      </text>
+    </svg>
+  );
+}
+
+function UbQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞は、どのたんぱく質を分解するかをどう選ぶ？</title>
+      <circle cx="70" cy="70" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="115" cy="70" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="115" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="160" cy="70" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="160" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="205" cy="70" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="205" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="250" cy="70" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="295" cy="70" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="110" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        どれを分解する？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function UbTag() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分解するたんぱく質に「ユビキチン」の札がつく（1980年代はじめ）</title>
+      <rect x="60" y="50" width="130" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="125" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たんぱく質
+      </text>
+      <circle cx="210" cy="55" r="12" fill={RED} stroke={INK} strokeWidth="2" />
+      <text x="210" y="59" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="260" y="58" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        ユビキチン
+      </text>
+      <text x="260" y="75" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        （死のキス）
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1980年代はじめ
+      </text>
+    </svg>
+  );
+}
+
+function UbProteasome() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>札のついたたんぱく質は、プロテアソームで切りきざまれる</title>
+      <rect x="20" y="50" width="90" height="40" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="65" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        札つき
+      </text>
+      <line x1="110" y1="70" x2="132" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="130,64 140,70 130,76" fill={INK} />
+      <rect x="140" y="40" width="90" height="60" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="185" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        プロテアソーム
+      </text>
+      <line x1="230" y1="70" x2="252" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="250,64 260,70 250,76" fill={INK} />
+      <text x="300" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ばらばら
+      </text>
+      <text x="300" y="84" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        札は再利用
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞のごみ処理場
+      </text>
+    </svg>
+  );
+}
+
+function SmellQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>わたしたちは約1万種類のにおいをかぎ分けられる</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        鼻
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        脳
+      </text>
+      <text x="180" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        約1万種類のにおい
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どうやって見分ける？
+      </text>
+    </svg>
+  );
+}
+
+function SmellReceptor() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>においの受容体の遺伝子は約1000個。細胞は1種類ずつ受容体をもつ（1991年）</title>
+      <rect x="30" y="50" width="50" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="55" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        受容体
+      </text>
+      <rect x="90" y="50" width="50" height="40" rx="8" fill={YEL} stroke={BLUE} strokeWidth="2" />
+      <text x="115" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        受容体
+      </text>
+      <rect x="150" y="50" width="50" height="40" rx="8" fill="#FDE7E1" stroke={BLUE} strokeWidth="2" />
+      <text x="175" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        受容体
+      </text>
+      <rect x="210" y="50" width="50" height="40" rx="8" fill="#E8F5E9" stroke={BLUE} strokeWidth="2" />
+      <text x="235" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        受容体
+      </text>
+      <rect x="270" y="50" width="50" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        受容体
+      </text>
+      <text x="180" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        遺伝子は約1000個（遺伝子の約3%）
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1991年 アクセルとバック
+      </text>
+    </svg>
+  );
+}
+
+function SmellPattern() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>同じ受容体の細胞は、脳の同じ場所に信号を送り、においは「模様」で見分けられる</title>
+      <circle cx="80" cy="40" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="80" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="80" cy="65" r="8" fill="#FDE7E1" stroke={INK} strokeWidth="2" />
+      <text x="80" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="80" cy="90" r="8" fill="#EEF3FF" stroke={INK} strokeWidth="2" />
+      <text x="80" y="94" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="95" y1="65" x2="172" y2="65" stroke={INK} strokeWidth="2" />
+      <polygon points="170,59 180,65 170,71" fill={INK} />
+      <circle cx="210" cy="65" r="12" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="210" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="240" cy="65" r="12" fill="#FDE7E1" stroke={INK} strokeWidth="2" />
+      <text x="240" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="270" cy="65" r="12" fill="#EEF3FF" stroke={INK} strokeWidth="2" />
+      <text x="270" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="240" y="100" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        脳の糸球体
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        においは信号の組み合わせ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -47788,6 +48069,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "mri-compass": MriCompass,
   "mri-gradient": MriGradient,
   "mri-use": MriUse,
+  "qcd-quarks": QcdQuarks,
+  "qcd-rubber": QcdRubber,
+  "qcd-standard": QcdStandard,
+  "ub-question": UbQuestion,
+  "ub-tag": UbTag,
+  "ub-proteasome": UbProteasome,
+  "smell-question": SmellQuestion,
+  "smell-receptor": SmellReceptor,
+  "smell-pattern": SmellPattern,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

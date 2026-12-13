@@ -94,6 +94,7 @@ export const GELLMANN: NobelLaureate = {
       "素粒子の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "グロス、ポリツァー、ウィルチェック（クォークの強い力）", href: "/learn/nobel/dgross" },
     { label: "ケネス・ウィルソン（博士論文の教え子）", href: "/learn/nobel/kgwilson" },
     { label: "中学理科（原子と分子）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子と原子核）", href: "/learn/ko-rika" },
