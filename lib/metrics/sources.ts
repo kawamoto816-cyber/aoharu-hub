@@ -183,6 +183,10 @@ export interface GscSummary {
   queries: { query: string; clicks: number; impressions: number; position: number }[];
   /** 記事ごとの検索語 (リライト候補を選ぶため。/guide/ のページだけ) */
   pageQueries: { page: string; query: string; clicks: number; impressions: number; position: number }[];
+  /** 図解レクチャーなど /learn/ のページごとの検索語 (検索語が見えるクリックだけ。多くは Google が伏せる) */
+  learnPageQueries?: { page: string; query: string; clicks: number; impressions: number; position: number }[];
+  /** 検索から来たページ (全ページ・クリックの多い順。検索語が伏せられたクリックも含む) */
+  pages?: { page: string; clicks: number; impressions: number; position: number }[];
 }
 
 export async function fetchSearchConsole(days: number): Promise<SourceResult<GscSummary | null>> {
@@ -205,7 +209,7 @@ export async function fetchSearchConsole(days: number): Promise<SourceResult<Gsc
       };
     };
 
-    const [byDate, byQuery, byPageQuery] = await Promise.all([
+    const [byDate, byQuery, byPageQuery, byLearnPageQuery, byPage] = await Promise.all([
       query({ startDate: start, endDate: ymd(endAdj), dimensions: ["date"], rowLimit: 100 }),
       query({ startDate: start, endDate: ymd(endAdj), dimensions: ["query"], rowLimit: 20 }),
       query({
@@ -215,7 +219,16 @@ export async function fetchSearchConsole(days: number): Promise<SourceResult<Gsc
         dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "contains", expression: "/guide/" }] }],
         rowLimit: 1000,
       }).catch(() => ({ rows: [] })),
+      query({
+        startDate: start,
+        endDate: ymd(endAdj),
+        dimensions: ["page", "query"],
+        dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "contains", expression: "/learn/" }] }],
+        rowLimit: 1000,
+      }).catch(() => ({ rows: [] })),
+      query({ startDate: start, endDate: ymd(endAdj), dimensions: ["page"], rowLimit: 100 }).catch(() => ({ rows: [] })),
     ]);
+    const pageOf = (u: string) => u.replace("https://app.bluespring.co.jp", "");
 
     return {
       ok: true,
@@ -235,6 +248,19 @@ export async function fetchSearchConsole(days: number): Promise<SourceResult<Gsc
         pageQueries: (byPageQuery.rows ?? []).map((r) => ({
           page: r.keys[0].replace("https://app.bluespring.co.jp", ""),
           query: r.keys[1],
+          clicks: r.clicks,
+          impressions: r.impressions,
+          position: Math.round(r.position * 10) / 10,
+        })),
+        learnPageQueries: (byLearnPageQuery.rows ?? []).map((r) => ({
+          page: pageOf(r.keys[0]),
+          query: r.keys[1],
+          clicks: r.clicks,
+          impressions: r.impressions,
+          position: Math.round(r.position * 10) / 10,
+        })),
+        pages: (byPage.rows ?? []).map((r) => ({
+          page: pageOf(r.keys[0]),
           clicks: r.clicks,
           impressions: r.impressions,
           position: Math.round(r.position * 10) / 10,

@@ -315,6 +315,8 @@ export default async function AdminPage({
         </div>
       </section>
 
+      <SearchPagesSection gsc={gsc} />
+
       <footer className="mt-12 text-[11px] text-slate-400">
         新規登録＝アオハルOSにログインして subscriptions 行が作られたユーザー数。結果まで到達＝テンサクン採点・メンサツ評価レポート・しぼりゆ構成案の完走回数。
       </footer>
@@ -360,6 +362,51 @@ function StartAbSection({ counts }: { counts: Awaited<ReturnType<typeof startCou
           <p className="px-3 py-2 text-xs text-slate-500">確認用の表示（?v=a など）は数えません。登録の完了は、14日以内に /start を見た端末での登録です。案ごとに表示が数百ずつになるまでは、差は偶然の範囲のことが多いです。</p>
         </div>
       )}
+    </section>
+  );
+}
+
+// 検索から来たページ (クリックの多い順) と、そのページの検索語 (/guide/ と /learn/。Google が伏せていない分だけ)
+function SearchPagesSection({ gsc }: { gsc: MetricsReport["searchConsole"]["data"] }) {
+  if (!gsc?.pages?.length) return null;
+  const qsOf = new Map<string, { q: string; c: number; imp: number }[]>();
+  for (const r of [...(gsc.pageQueries ?? []), ...(gsc.learnPageQueries ?? [])]) {
+    const a = qsOf.get(r.page) ?? [];
+    if (!a.some((x) => x.q === r.query)) a.push({ q: r.query, c: r.clicks, imp: r.impressions });
+    qsOf.set(r.page, a);
+  }
+  const n = (x: number) => x.toLocaleString("ja-JP");
+  return (
+    <section className="mt-10">
+      <h2 className="text-sm font-bold text-slate-900">検索の入口ページ（クリックの多い順・上位30）</h2>
+      <p className="mt-1 text-[11px] text-slate-500">検索語は Google が見せている分だけ（多くのクリックは検索語が伏せられます）。数字はクリック / 表示。</p>
+      <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+        <table className="w-full text-xs">
+          <thead className="bg-slate-50 text-slate-500">
+            <tr>
+              <th className="px-3 py-2 text-left font-bold">ページ</th>
+              <th className="px-3 py-2 text-right font-bold">クリック / 表示</th>
+              <th className="px-3 py-2 text-right font-bold">順位</th>
+              <th className="px-3 py-2 text-left font-bold">検索語（クリック）</th>
+            </tr>
+          </thead>
+          <tbody>
+            {gsc.pages.slice(0, 30).map((p) => {
+              const qs = (qsOf.get(p.page) ?? []).sort((a, b) => b.c - a.c || b.imp - a.imp).slice(0, 4);
+              return (
+                <tr key={p.page} className="border-t border-slate-100 align-top">
+                  <td className="max-w-[260px] truncate px-3 py-1.5 font-mono text-slate-700">{p.page}</td>
+                  <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">
+                    {n(p.clicks)} / {n(p.impressions)}
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums text-slate-500">{p.position}</td>
+                  <td className="px-3 py-1.5 text-slate-600">{qs.length ? qs.map((x) => `${x.q}（${x.c}）`).join("、") : "—"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

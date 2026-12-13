@@ -155,6 +155,24 @@ export function formatReportText(report: MetricsReport): string {
         .join("\n") || "- まだ検索流入がありません",
     );
     lines.push("");
+    // 検索から来たページと、そのページの検索語 (/guide/ と /learn/。見える分だけ)
+    const qsOf = new Map<string, { q: string; c: number; imp: number }[]>();
+    for (const r of [...(gsc.pageQueries ?? []), ...(gsc.learnPageQueries ?? [])]) {
+      const a = qsOf.get(r.page) ?? [];
+      if (!a.some((x) => x.q === r.query)) a.push({ q: r.query, c: r.clicks, imp: r.impressions });
+      qsOf.set(r.page, a);
+    }
+    lines.push("## 検索の入口ページ（クリックの多い順・検索語は見える分だけ）");
+    lines.push(
+      (gsc.pages ?? [])
+        .slice(0, 20)
+        .map((p) => {
+          const qs = (qsOf.get(p.page) ?? []).sort((a, b) => b.c - a.c || b.imp - a.imp).slice(0, 4);
+          return `- ${p.page}: クリック ${p.clicks} / 表示 ${p.impressions} / ${p.position.toFixed(1)}位${qs.length ? ` / 検索語: ${qs.map((x) => `${x.q}（${x.c}）`).join("、")}` : ""}`;
+        })
+        .join("\n") || "- なし",
+    );
+    lines.push("");
     // SEO記事エージェントが「あと少しで1ページ目」の記事を書き直すための材料
     const rewrite = new Map<string, { page: string; impressions: number; clicks: number; queries: string[]; best: number }>();
     for (const r of gsc.pageQueries ?? []) {
