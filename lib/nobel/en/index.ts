@@ -300,6 +300,11 @@ import { CHARPAK_EN } from "./charpak";
 import { MARCUS_EN } from "./marcus";
 import { EHFISCHER_EN } from "./ehfischer";
 import { EGKREBS_EN } from "./egkrebs";
+import { HULSE_EN } from "./hulse";
+import { MULLIS_EN } from "./mullis";
+import { MSMITH_EN } from "./msmith";
+import { RROBERTS_EN } from "./rroberts";
+import { PSHARP_EN } from "./psharp";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -677,6 +682,11 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   marcus: MARCUS_EN,
   ehfischer: EHFISCHER_EN,
   egkrebs: EGKREBS_EN,
+  hulse: HULSE_EN,
+  mullis: MULLIS_EN,
+  msmith: MSMITH_EN,
+  rroberts: RROBERTS_EN,
+  psharp: PSHARP_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

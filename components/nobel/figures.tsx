@@ -43706,6 +43706,344 @@ function PpUse() {
   );
 }
 
+function PsrPulsar() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>パルサーは灯台のように規則正しく電波を出す、小さく重い星</title>
+      <circle cx="110" cy="70" r="16" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <path d="M110 70 L60 30 L70 25 Z" fill={BLUE} opacity="0.5" />
+      <path d="M110 70 L160 110 L150 115 Z" fill={BLUE} opacity="0.5" />
+      <text x="250" y="60" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        規則正しい電波
+      </text>
+      <text x="250" y="80" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        小さく重い星
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        重力波はためせる？
+      </text>
+    </svg>
+  );
+}
+
+function PsrOrbit() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>パルサーともう1つの星が、たがいのまわりを8時間たらずで回る（1974年）</title>
+      <ellipse cx="180" cy="70" rx="80" ry="40" fill="none" stroke={GRAY} strokeWidth="1.5" strokeDasharray="4 3" />
+      <circle cx="110" cy="70" r="10" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="250" cy="70" r="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="110" y="98" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        パルサー
+      </text>
+      <text x="250" y="98" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        もう1つの星
+      </text>
+      <text x="180" y="22" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        8時間たらずで1周
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1974年 アレシボの電波望遠鏡
+      </text>
+    </svg>
+  );
+}
+
+function PsrShrink() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2つの星の回り方が少しずつ速くなる。重力波が出る予想とよく合った</title>
+      <path d="M60 110 Q180 60 300 30" fill="none" stroke={RED} strokeWidth="2.5" />
+      <circle cx="80" cy="108" r="4" fill={BLUE} stroke={BLUE} strokeWidth="2" />
+      <text x="80" y="112" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="125" cy="93" r="4" fill={BLUE} stroke={BLUE} strokeWidth="2" />
+      <text x="125" y="97" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="170" cy="78" r="4" fill={BLUE} stroke={BLUE} strokeWidth="2" />
+      <text x="170" y="82" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="215" cy="63" r="4" fill={BLUE} stroke={BLUE} strokeWidth="2" />
+      <text x="215" y="67" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="260" cy="48" r="4" fill={BLUE} stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="52" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="250" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        理論の予想
+      </text>
+      <text x="110" y="50" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        観測
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        重力波のしるし（1978年の終わりに発表）
+      </text>
+    </svg>
+  );
+}
+
+function PcrNeed() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>DNA を調べるには、たくさんの DNA が必要。少しの DNA をふやせないか</title>
+      <rect x="30" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        少しの DNA
+      </text>
+      <text x="180" y="74" textAnchor="middle" fontSize="14" fontWeight="900" {...T} fill={RED}>
+        → ？
+      </text>
+      <rect x="210" y="45" width="120" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="270" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たくさんの DNA
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        DNA をふやしたい
+      </text>
+    </svg>
+  );
+}
+
+function PcrCycle() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>熱で2本に分け、部品がつき、酵素が新しいくさりをつくる。くり返すたびに倍になる</title>
+      <rect x="15" y="45" width="95" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="62.5" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        熱で2本に分ける
+      </text>
+      <line x1="110" y1="70" x2="122" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="120,64 130,70 120,76" fill={INK} />
+      <rect x="130" y="45" width="95" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="177.5" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        部品がつく
+      </text>
+      <line x1="225" y1="70" x2="237" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="235,64 245,70 235,76" fill={INK} />
+      <rect x="245" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        酵素がつくる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        くり返すたびに 2倍 → 4倍 → 8倍…
+      </text>
+    </svg>
+  );
+}
+
+function PcrUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>PCR で DNA を何百万倍にもふやせ、検査や研究に使われる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ウイルスの検査
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        事件の現場の分析
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        大昔の生き物
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        何百万倍にもふやせる
+      </text>
+    </svg>
+  );
+}
+
+function SdmQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>遺伝子の決まった1か所だけをかえたら、たんぱく質のはたらきはどうかわる？</title>
+      <rect x="40" y="50" width="40" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        A
+      </text>
+      <rect x="85" y="50" width="40" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="105" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        A
+      </text>
+      <rect x="130" y="50" width="40" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="150" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        A
+      </text>
+      <rect x="175" y="50" width="40" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="195" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        A
+      </text>
+      <rect x="220" y="50" width="40" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="240" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        A
+      </text>
+      <rect x="265" y="50" width="40" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="285" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        A
+      </text>
+      <rect x="130" y="50" width="40" height="40" rx="8" fill={YEL} stroke={RED} strokeWidth="3" />
+      <text x="150" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        ここだけかえたい
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        決まった場所だけ かえられる？
+      </text>
+    </svg>
+  );
+}
+
+function SdmChange() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1か所だけちがう短い DNA をつくって遺伝子につけ、生き物の中でふやす（1978年）</title>
+      <rect x="20" y="45" width="100" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        短い DNA
+      </text>
+      <text x="70" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1か所だけちがう
+      </text>
+      <line x1="120" y1="70" x2="147" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="145,64 155,70 145,76" fill={INK} />
+      <rect x="155" y="45" width="80" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="195" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        遺伝子につける
+      </text>
+      <line x1="235" y1="70" x2="252" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="250,64 260,70 250,76" fill={INK} />
+      <rect x="260" y="45" width="85" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="302.5" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        かわった遺伝子
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1978年 スミス
+      </text>
+    </svg>
+  );
+}
+
+function SdmUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>決まったアミノ酸をかえたたんぱく質で、いろいろな研究が進んだ</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        洗剤の酵素
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        がんをねらう抗体
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        作物の研究
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        たんぱく質をつくりかえる
+      </text>
+    </svg>
+  );
+}
+
+function SplitQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>遺伝子は DNA の上にひとつながりにならんでいると考えられていた</title>
+      <rect x="40" y="50" width="280" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        遺伝子（ひとつながり？）
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        それまでの考え
+      </text>
+    </svg>
+  );
+}
+
+function SplitGene() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1つの遺伝子が、いくつかのばらばらの部分に分かれていた（1977年）</title>
+      <rect x="20" y="50" width="45" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="42.5" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        必要
+      </text>
+      <rect x="105" y="50" width="45" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="127.5" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        必要
+      </text>
+      <rect x="190" y="50" width="45" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="212.5" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        必要
+      </text>
+      <rect x="275" y="50" width="45" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="297.5" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        必要
+      </text>
+      <line x1="65" y1="70" x2="105" y2="70" stroke={GRAY} strokeWidth="4" />
+      <line x1="150" y1="70" x2="190" y2="70" stroke={GRAY} strokeWidth="4" />
+      <line x1="235" y1="70" x2="275" y2="70" stroke={GRAY} strokeWidth="4" />
+      <text x="85" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        いらない部分
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1977年 ロバーツとシャープ
+      </text>
+    </svg>
+  );
+}
+
+function SplitSplice() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>いらない部分を切りとり、必要な部分をつなぐ。つなぎ方で、ちがうたんぱく質ができる</title>
+      <rect x="30" y="45" width="38" height="30" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="49" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1
+      </text>
+      <rect x="70" y="45" width="38" height="30" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="89" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        2
+      </text>
+      <rect x="110" y="45" width="38" height="30" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="129" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        3
+      </text>
+      <text x="80" y="95" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        つなぐ
+      </text>
+      <line x1="160" y1="60" x2="182" y2="60" stroke={INK} strokeWidth="2" />
+      <polygon points="180,54 190,60 180,66" fill={INK} />
+      <rect x="200" y="30" width="140" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="270" y="49" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1-2-3 → たんぱく質A
+      </text>
+      <rect x="200" y="70" width="140" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="270" y="89" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1-3 → たんぱく質B
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        スプライシング
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -44628,6 +44966,18 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "pp-question": PpQuestion,
   "pp-switch": PpSwitch,
   "pp-use": PpUse,
+  "psr-pulsar": PsrPulsar,
+  "psr-orbit": PsrOrbit,
+  "psr-shrink": PsrShrink,
+  "pcr-need": PcrNeed,
+  "pcr-cycle": PcrCycle,
+  "pcr-use": PcrUse,
+  "sdm-question": SdmQuestion,
+  "sdm-change": SdmChange,
+  "sdm-use": SdmUse,
+  "split-question": SplitQuestion,
+  "split-gene": SplitGene,
+  "split-splice": SplitSplice,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

@@ -91,6 +91,7 @@ export const LURIA: NobelLaureate = {
       "ウイルスの遺伝の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "フィリップ・シャープ（MIT にまねかれた）", href: "/learn/nobel/psharp" },
     { label: "中学理科（遺伝のしくみ）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・遺伝情報とウイルス）", href: "/learn/ko-rika" },
     { label: "デルブリュック（同じ年に受賞）", href: "/learn/nobel/delbruck" },
