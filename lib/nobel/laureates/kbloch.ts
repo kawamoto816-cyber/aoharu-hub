@@ -94,6 +94,7 @@ export const KBLOCH: NobelLaureate = {
       "コレステロールの研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ブラウン、ゴールドスタイン（コレステロールの量のととのえ方）", href: "/learn/nobel/mbrown" },
     { label: "中学理科（消化と吸収）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・代謝）", href: "/learn/ko-rika" },
     { label: "リネン（いっしょに受賞）", href: "/learn/nobel/lynen" },

@@ -93,6 +93,7 @@ export const DHODGKIN: NobelLaureate = {
       "結晶の構造の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ハウプトマン、カール（X線から形をじかにもとめる方法）", href: "/learn/nobel/hauptman" },
     { label: "中学理科（物質のなりたち）", href: "/learn/chu-rika" },
     { label: "高校理科（化学・結晶の構造）", href: "/learn/ko-rika" },
     { label: "フレミング（ペニシリンの発見）", href: "/learn/nobel/fleming" },

@@ -253,6 +253,11 @@ import { MERRIFIELD_EN } from "./merrifield";
 import { JERNE_EN } from "./jerne";
 import { KOHLER_EN } from "./kohler";
 import { MILSTEIN_EN } from "./milstein";
+import { KLITZING_EN } from "./klitzing";
+import { HAUPTMAN_EN } from "./hauptman";
+import { KARLE_EN } from "./karle";
+import { MBROWN_EN } from "./mbrown";
+import { GOLDSTEIN_EN } from "./goldstein";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -583,6 +588,11 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   jerne: JERNE_EN,
   kohler: KOHLER_EN,
   milstein: MILSTEIN_EN,
+  klitzing: KLITZING_EN,
+  hauptman: HAUPTMAN_EN,
+  karle: KARLE_EN,
+  mbrown: MBROWN_EN,
+  goldstein: GOLDSTEIN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

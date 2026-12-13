@@ -41453,6 +41453,224 @@ function MabUse() {
   );
 }
 
+function QheHall() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>金属の板に電気を流し、直角に磁石の力をかけると、横向きに電圧が生まれる（ホール効果）</title>
+      <rect x="80" y="50" width="200" height="40" rx="4" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <line x1="90" y1="70" x2="262" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="260,64 270,70 260,76" fill={INK} />
+      <text x="180" y="45" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        電気の流れ
+      </text>
+      <text x="180" y="115" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        磁石の力（板に直角）
+      </text>
+      <text x="310" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        横に電圧
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        うすい層の電子では どうなる？
+      </text>
+    </svg>
+  );
+}
+
+function QheSteps() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>強い磁石の力をかえると、電気の流れやすさが階段のようにとびとびにかわる（1980年）</title>
+      <polyline points="60,120 110,120 110,95 170,95 170,70 230,70 230,45 290,45" fill="none" stroke={RED} strokeWidth="3" />
+      <line x1="50" y1="125" x2="310" y2="125" stroke={INK} strokeWidth="1.5" />
+      <line x1="50" y1="125" x2="50" y2="30" stroke={INK} strokeWidth="1.5" />
+      <text x="300" y="140" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        磁石の力 →
+      </text>
+      <text x="95" y="40" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        流れやすさ
+      </text>
+      <text x="180" y="155" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1980年 階段のようにかわる
+      </text>
+    </svg>
+  );
+}
+
+function QheStandard() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>階段の高さはとても正確で、電気抵抗の基準に使える</title>
+      <rect x="60" y="45" width="240" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="70" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ずれは1000万分の1より小さい
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        電気抵抗のものさしに
+      </text>
+    </svg>
+  );
+}
+
+function XtalPhase() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>X線の点の明るさははかれるが、位相ははかれない</title>
+      <circle cx="60" cy="60" r="3" fill={INK} />
+      <circle cx="85" cy="72" r="4" fill={INK} />
+      <circle cx="110" cy="84" r="5" fill={INK} />
+      <circle cx="135" cy="60" r="3" fill={INK} />
+      <circle cx="160" cy="72" r="4" fill={INK} />
+      <circle cx="185" cy="84" r="5" fill={INK} />
+      <text x="120" y="115" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        明るさ：はかれる
+      </text>
+      <text x="270" y="65" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={RED}>
+        位相：？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        原子の場所を知るには 位相も必要
+      </text>
+    </svg>
+  );
+}
+
+function XtalDirect() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>はかった明るさから、位相をもとめる式をつくった（1950年代のはじめ）</title>
+      <rect x="20" y="50" width="100" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        はかった明るさ
+      </text>
+      <line x1="120" y1="70" x2="152" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="150,64 160,70 150,76" fill={INK} />
+      <rect x="160" y="50" width="70" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="195" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        式
+      </text>
+      <line x1="230" y1="70" x2="252" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="250,64 260,70 250,76" fill={INK} />
+      <rect x="260" y="50" width="80" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="300" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        位相
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年代のはじめ ハウプトマンとカール
+      </text>
+    </svg>
+  );
+}
+
+function XtalUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>集めたデータからじかに分子の形がわかる（直接法）。コンピューターとともに広まった</title>
+      <rect x="20" y="50" width="90" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        データ
+      </text>
+      <line x1="110" y1="70" x2="127" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="125,64 135,70 125,76" fill={INK} />
+      <rect x="135" y="50" width="90" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        コンピューター
+      </text>
+      <line x1="225" y1="70" x2="242" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="240,64 250,70 240,76" fill={INK} />
+      <rect x="250" y="50" width="90" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="295" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        分子の形
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        直接法
+      </text>
+    </svg>
+  );
+}
+
+function LdlCarry() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>血の中で、コレステロールは LDL というつぶにのって運ばれる</title>
+      <rect x="20" y="45" width="320" height="50" rx="25" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <circle cx="70" cy="70" r="16" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        LDL
+      </text>
+      <circle cx="145" cy="70" r="16" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="145" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        LDL
+      </text>
+      <circle cx="220" cy="70" r="16" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="220" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        LDL
+      </text>
+      <circle cx="295" cy="70" r="16" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="295" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        LDL
+      </text>
+      <text x="180" y="40" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        血管
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞はどうとりこむ？
+      </text>
+    </svg>
+  );
+}
+
+function LdlReceptor() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞の表面の受容体が LDL をつかまえてとりこむ（1973年）</title>
+      <rect x="40" y="80" width="280" height="50" rx="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="112" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        細胞
+      </text>
+      <path d="M90 80 v-12 m-8 -8 l8 8 l8 -8" fill="none" stroke={INK} strokeWidth="2" />
+      <path d="M170 80 v-12 m-8 -8 l8 8 l8 -8" fill="none" stroke={INK} strokeWidth="2" />
+      <path d="M250 80 v-12 m-8 -8 l8 8 l8 -8" fill="none" stroke={INK} strokeWidth="2" />
+      <circle cx="170" cy="48" r="12" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="170" y="52" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        LDL
+      </text>
+      <text x="280" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        受容体
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1973年 ブラウンとゴールドスタイン
+      </text>
+    </svg>
+  );
+}
+
+function LdlUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>受容体が足りないと血の中のコレステロールがふえる。この発見がくすりのもとになった</title>
+      <rect x="20" y="45" width="150" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        受容体が足りない
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        コレステロールがふえる
+      </text>
+      <line x1="170" y1="70" x2="182" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="180,64 190,70 180,76" fill={INK} />
+      <rect x="190" y="45" width="150" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        くすり（スタチン）
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        コレステロールを下げる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        病気のしくみから くすりへ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -42292,6 +42510,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "jerne-network": JerneNetwork,
   "hybridoma": Hybridoma,
   "mab-use": MabUse,
+  "qhe-hall": QheHall,
+  "qhe-steps": QheSteps,
+  "qhe-standard": QheStandard,
+  "xtal-phase": XtalPhase,
+  "xtal-direct": XtalDirect,
+  "xtal-use": XtalUse,
+  "ldl-carry": LdlCarry,
+  "ldl-receptor": LdlReceptor,
+  "ldl-use": LdlUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
