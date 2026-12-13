@@ -194,6 +194,8 @@ import { HEWISH_EN } from "./hewish";
 import { PALADE_EN } from "./palade";
 import { RYLE_EN } from "./ryle";
 import { ABOHR_EN } from "./abohr";
+import { BALTIMORE_EN } from "./baltimore";
+import { CORNFORTH_EN } from "./cornforth";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -465,6 +467,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   palade: PALADE_EN,
   ryle: RYLE_EN,
   abohr: ABOHR_EN,
+  baltimore: BALTIMORE_EN,
+  cornforth: CORNFORTH_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

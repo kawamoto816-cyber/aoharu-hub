@@ -5888,4 +5888,52 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       実験で裏づけた: "Supported by experiment",
       "1952〜1953年": "1952–1953",
     },
+    "temin-question": {
+      "遺伝のもとが RNA のウイルスも、細胞の DNA に入りこめるのか":
+        "Can viruses whose genetic material is RNA also enter a cell’s DNA?",
+      "RNA のウイルス": "RNA virus",
+      "細胞の DNA": "The cell’s DNA",
+      "DNA のウイルスは入りこめた。では RNA のウイルスは？":
+        "DNA viruses could enter. What about RNA viruses?",
+    },
+    "temin-enzyme": {
+      "逆転写酵素のはたらきで、RNA のウイルスも細胞の DNA に入りこめる":
+        "Through reverse transcriptase, RNA viruses can also enter a cell’s DNA",
+      逆転写: "Reverse",
+      酵素: "transcriptase",
+      "ボルティモアとテミンが、それぞれべつに見つけた":
+        "Found independently by Baltimore and Temin",
+    },
+    "temin-flow": {
+      "遺伝の情報は DNA から RNA へ一方向だけと考えられていたが、RNA から DNA へもうつる":
+        "Genetic information was thought to go only from DNA to RNA, but it also passes from RNA to DNA",
+      これまでの考え: "The earlier view",
+      逆の向きもある: "The reverse also happens",
+      "一方向だけ、という考えを見なおすことになった":
+        "The one-way view had to be reconsidered",
+    },
+    "cornforth-enzyme": {
+      "酵素は反応を助けるが、できあがったものの一部にはならない。どの水素原子を入れかえるのか":
+        "An enzyme helps a reaction but is not part of the product. Which hydrogen atom does it replace?",
+      酵素: "Enzyme",
+      "どの水素（H）を": "Which hydrogen (H)",
+      "入れかえる？": "does it replace?",
+      "酵素は できあがったものの一部にはならない": "The enzyme does not become part of the product",
+    },
+    "cornforth-isotope": {
+      "重さのちがう水素（同位体）を目印にした。重さがちがうと反応の速さもちがう（1950年代なかばから）":
+        "Hydrogen of different weights (isotopes) as markers; different weight, different reaction speed (from the mid-1950s)",
+      ふつうの水素: "Ordinary hydrogen",
+      "重さのちがう水素（同位体）": "Hydrogen of a different weight (isotope)",
+      "重さのちがう水素を 目印にする": "Use hydrogen of a different weight as a marker",
+      "重さがちがうと、反応する速さもちがう": "Different weight means different reaction speed",
+    },
+    "cornforth-make": {
+      "わかったことをもとに、生き物にとって大切な物質をいくつもつくれた":
+        "Building on the findings, several substances important to life could be made",
+      わかった: "What was found:",
+      反応のしくみ: "how the reaction works",
+      "生き物にとって大切な物質を いくつもつくれた":
+        "Several substances important to living things could be made",
+    },
   };
