@@ -520,6 +520,12 @@ import { QUELOZ } from "./laureates/queloz";
 import { KAELIN } from "./laureates/kaelin";
 import { RATCLIFFE } from "./laureates/ratcliffe";
 import { SEMENZA } from "./laureates/semenza";
+import { PENROSE } from "./laureates/penrose";
+import { GENZEL } from "./laureates/genzel";
+import { DOUDNA } from "./laureates/doudna";
+import { HALTER } from "./laureates/halter";
+import { HOUGHTON } from "./laureates/houghton";
+import { CMRICE } from "./laureates/cmrice";
 import { GILBERT } from "./laureates/gilbert";
 import { BERG } from "./laureates/berg";
 import { SAKAGUCHI } from "./laureates/sakaguchi";
@@ -1073,6 +1079,12 @@ export const NOBEL: NobelLaureate[] = [
   KAELIN,
   RATCLIFFE,
   SEMENZA,
+  PENROSE,
+  GENZEL,
+  DOUDNA,
+  HALTER,
+  HOUGHTON,
+  CMRICE,
 ];
 export const getNobel = (id: string) => NOBEL.find((l) => l.id === id);
 export const nobelHref = (id: string) => `${NOBEL_HOME}/${id}`;

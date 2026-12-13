@@ -469,6 +469,12 @@ import { QUELOZ_EN } from "./queloz";
 import { KAELIN_EN } from "./kaelin";
 import { RATCLIFFE_EN } from "./ratcliffe";
 import { SEMENZA_EN } from "./semenza";
+import { PENROSE_EN } from "./penrose";
+import { GENZEL_EN } from "./genzel";
+import { DOUDNA_EN } from "./doudna";
+import { HALTER_EN } from "./halter";
+import { HOUGHTON_EN } from "./houghton";
+import { CMRICE_EN } from "./cmrice";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -1015,6 +1021,12 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   kaelin: KAELIN_EN,
   ratcliffe: RATCLIFFE_EN,
   semenza: SEMENZA_EN,
+  penrose: PENROSE_EN,
+  genzel: GENZEL_EN,
+  doudna: DOUDNA_EN,
+  halter: HALTER_EN,
+  houghton: HOUGHTON_EN,
+  cmrice: CMRICE_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

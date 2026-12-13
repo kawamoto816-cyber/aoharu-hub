@@ -49991,6 +49991,215 @@ function O2Use() {
   );
 }
 
+function BhQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光もぬけ出せないブラックホールは、本当にできる？ 銀河の中心には何が？</title>
+      <circle cx="110" cy="70" r="30" fill={INK} stroke={INK} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="110" y="115" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ブラックホール？
+      </text>
+      <circle cx="260" cy="70" r="30" fill="#FFF3C4" stroke={GRAY} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="260" y="74" textAnchor="middle" fontSize="14" fontWeight="900" {...T} fill={RED}>
+        ？
+      </text>
+      <text x="260" y="115" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        銀河の中心
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function BhTheory() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>数学でブラックホールの証明（1965年）、銀河中心の星の観測（1990年代〜）</title>
+      <rect x="20" y="45" width="150" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        数学の証明
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1965年 ペンローズ
+      </text>
+      <rect x="190" y="45" width="150" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        星の動きの観測
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1990年代〜
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        理論と観測
+      </text>
+    </svg>
+  );
+}
+
+function BhCenter() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>星が、太陽の約400万倍の重さの見えない天体のまわりを回る</title>
+      <circle cx="180" cy="70" r="8" fill={INK} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <ellipse cx="180" cy="70" rx="30" ry="14" fill="none" stroke={BLUE} strokeWidth="1.5" transform="rotate(0 180 70)" />
+      <ellipse cx="180" cy="70" rx="50" ry="22" fill="none" stroke={BLUE} strokeWidth="1.5" transform="rotate(35 180 70)" />
+      <text x="310" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        太陽の約
+      </text>
+      <text x="310" y="76" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        400万倍
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        いて座A*
+      </text>
+    </svg>
+  );
+}
+
+function CrisprBact() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細菌は、侵入したウイルスの DNA を切って身を守る</title>
+      <circle cx="120" cy="70" r="34" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="120" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細菌
+      </text>
+      <path d="M200 60 l30 0 l10 10 l-10 10 l-30 0" fill="none" stroke={RED} strokeWidth="3" />
+      <text x="260" y="105" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ウイルスの DNA を切る
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        CRISPR のしくみ
+      </text>
+    </svg>
+  );
+}
+
+function CrisprScissors() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>好きな DNA の場所を切れる「遺伝子のはさみ」（2012年）</title>
+      <path d="M40 70 L320 70" stroke={BLUE} strokeWidth="6" />
+      <line x1="170" y1="40" x2="190" y2="100" stroke={RED} strokeWidth="4" />
+      <line x1="190" y1="40" x2="170" y2="100" stroke={RED} strokeWidth="4" />
+      <text x="180" y="30" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        ねらった場所
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        2012年 CRISPR/Cas9
+      </text>
+    </svg>
+  );
+}
+
+function CrisprUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>科学の発見、よりよい作物、がんや遺伝病の治療の研究に</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        科学の発見
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        よりよい作物
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        治療の研究
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        遺伝子のはさみの使いみち
+      </text>
+    </svg>
+  );
+}
+
+function HcvQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>A 型でも B 型でもない、血液でうつる肝炎があった</title>
+      <rect x="20" y="45" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        A 型
+      </text>
+      <rect x="120" y="45" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="165" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        B 型
+      </text>
+      <rect x="220" y="45" width="120" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="280" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        どちらでもない
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        肝炎の原因は？
+      </text>
+    </svg>
+  );
+}
+
+function HcvFound() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>未知の病原体（1970年代）、ウイルスの遺伝子（1989年）、確かめる（1997年）</title>
+      <rect x="10" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="62.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        未知の病原体
+      </text>
+      <text x="62.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        オルター
+      </text>
+      <rect x="127" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="179.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        遺伝子をとり出す
+      </text>
+      <text x="179.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ホートン 1989年
+      </text>
+      <rect x="244" y="45" width="105" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="296.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        確かめる
+      </text>
+      <text x="296.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ライス 1997年
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        C 型肝炎ウイルス
+      </text>
+    </svg>
+  );
+}
+
+function HcvCure() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>感度の高い血液検査と、病気を治すくすり</title>
+      <rect x="40" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="105" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        血液検査
+      </text>
+      <rect x="190" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="255" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        治すくすり
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        輸血の肝炎がほぼなくなった
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -51132,6 +51341,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "o2-question": O2Question,
   "o2-hif": O2Hif,
   "o2-use": O2Use,
+  "bh-question": BhQuestion,
+  "bh-theory": BhTheory,
+  "bh-center": BhCenter,
+  "crispr-bact": CrisprBact,
+  "crispr-scissors": CrisprScissors,
+  "crispr-use": CrisprUse,
+  "hcv-question": HcvQuestion,
+  "hcv-found": HcvFound,
+  "hcv-cure": HcvCure,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
