@@ -40130,11 +40130,11 @@ function MhcReject() {
     <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
       <title>ほかの人から移植した細胞は、体から追い出されることがある。なぜ見分けられるのか</title>
       <circle cx="90" cy="70" r="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
-      <text x="90" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+      <text x="90" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
         自分の細胞
       </text>
       <circle cx="250" cy="70" r="24" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
-      <text x="250" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+      <text x="250" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
         よその細胞
       </text>
       <line x1="280" y1="70" x2="320" y2="70" stroke={RED} strokeWidth="2" />
@@ -40502,6 +40502,292 @@ function VisualEarly() {
       <polygon points="318,74 328,80 318,86" fill={INK} />
       <text x="180" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
         小さいころに見るものが 見え方を決める
+      </text>
+    </svg>
+  );
+}
+
+function PhaseCritical() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>臨界点のちかくでは、大きなゆらぎから小さなゆらぎまでが同時におこる</title>
+      <rect x="20" y="45" width="80" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60.0" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        液体
+      </text>
+      <line x1="100" y1="67" x2="132" y2="67" stroke={INK} strokeWidth="2" />
+      <polygon points="130,61 140,67 130,73" fill={INK} />
+      <circle cx="180" cy="67" r="26" fill={YEL} stroke={INK} strokeWidth="2" />
+      <circle cx="172" cy="60" r="8" fill="#FFFFFF" stroke={INK} strokeWidth="1" />
+      <circle cx="190" cy="74" r="4" fill="#FFFFFF" stroke={INK} strokeWidth="1" />
+      <circle cx="186" cy="56" r="2" fill="#FFFFFF" stroke={INK} strokeWidth="1" />
+      <line x1="220" y1="67" x2="252" y2="67" stroke={INK} strokeWidth="2" />
+      <polygon points="250,61 260,67 250,73" fill={INK} />
+      <rect x="260" y="45" width="80" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="300.0" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        気体
+      </text>
+      <text x="180" y="112" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        臨界点
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        大小のゆらぎが同時に。計算が無限大に？
+      </text>
+    </svg>
+  );
+}
+
+function PhaseSteps() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1971年、むずかしい問題を、かんたんな問題のならびに分けて1つずつ解いた</title>
+      <rect x="15" y="45" width="90" height="44" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="60.0" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        むずかしい問題
+      </text>
+      <line x1="105" y1="67" x2="122" y2="67" stroke={INK} strokeWidth="2" />
+      <polygon points="120,61 130,67 120,73" fill={INK} />
+      <rect x="130" y="45" width="55" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="157.5" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        問題1
+      </text>
+      <line x1="185" y1="67" x2="197" y2="67" stroke={INK} strokeWidth="2" />
+      <polygon points="195,61 205,67 195,73" fill={INK} />
+      <rect x="205" y="45" width="55" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="232.5" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        問題2
+      </text>
+      <line x1="260" y1="67" x2="272" y2="67" stroke={INK} strokeWidth="2" />
+      <polygon points="270,61 280,67 270,73" fill={INK} />
+      <rect x="280" y="45" width="60" height="44" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="310.0" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        答え
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1つずつ解く（1971年 ウィルソン）
+      </text>
+    </svg>
+  );
+}
+
+function PhaseUniversal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>液体、磁石、合金など、ちがう物質でも臨界点のちかくでは同じようにふるまう</title>
+      <rect x="20" y="35" width="90" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65.0" y="59" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        液体
+      </text>
+      <rect x="135" y="35" width="90" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180.0" y="59" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        磁石
+      </text>
+      <rect x="250" y="35" width="90" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295.0" y="59" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        合金
+      </text>
+      <line x1="65" y1="80" x2="180" y2="105" stroke={INK} strokeWidth="1.5" />
+      <line x1="180" y1="80" x2="180" y2="105" stroke={INK} strokeWidth="1.5" />
+      <line x1="295" y1="80" x2="180" y2="105" stroke={INK} strokeWidth="1.5" />
+      <text x="180" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        臨界点のちかくでは 同じふるまい
+      </text>
+    </svg>
+  );
+}
+
+function KlugProblem() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>X線で形を調べるには結晶が必要。ウイルスや染色体の材料は結晶にできなかった</title>
+      <rect x="20" y="40" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="80.0" y="61" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        X線の方法
+      </text>
+      <text x="80.0" y="76" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={GRAY}>
+        結晶が必要
+      </text>
+      <rect x="220" y="40" width="120" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="280.0" y="61" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ウイルス・染色体
+      </text>
+      <text x="280.0" y="76" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={GRAY}>
+        結晶にできない
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どうやって形を調べる？
+      </text>
+    </svg>
+  );
+}
+
+function KlugMethod() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>いくつかの向きからとった電子顕微鏡の写真を組み合わせて、立体の形をつくりなおす</title>
+      <rect x="20" y="25" width="80" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60.0" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        写真A
+      </text>
+      <rect x="20" y="65" width="80" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60.0" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        写真B
+      </text>
+      <rect x="20" y="105" width="80" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60.0" y="124" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        写真C
+      </text>
+      <line x1="100" y1="40" x2="200" y2="80" stroke={INK} strokeWidth="1.5" />
+      <line x1="100" y1="80" x2="200" y2="80" stroke={INK} strokeWidth="1.5" />
+      <line x1="100" y1="120" x2="200" y2="80" stroke={INK} strokeWidth="1.5" />
+      <rect x="210" y="55" width="120" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="270.0" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        立体の形
+      </text>
+      <text x="270.0" y="91" textAnchor="middle" fontSize="8" fontWeight="900" {...T} >
+        1960年代 クルーグ
+      </text>
+    </svg>
+  );
+}
+
+function KlugVirus() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>タバコモザイクウイルスでは、核酸のひもと同じタンパク質がたくさん集まって、らせんをつくる</title>
+      <path d="M40 70 q20 -30 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke={RED} strokeWidth="3" />
+      <circle cx="40" cy="85" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="60" cy="55" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="80" cy="85" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="100" cy="55" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="120" cy="85" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="140" cy="55" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="160" cy="85" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="180" cy="55" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="200" cy="85" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="220" cy="55" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="240" cy="85" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="260" cy="55" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="280" cy="85" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="300" cy="55" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="320" cy="85" r="7" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <text x="90" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        核酸のひも
+      </text>
+      <text x="270" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        同じタンパク質
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        タバコモザイクウイルスのらせん
+      </text>
+    </svg>
+  );
+}
+
+function PgWhat() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>プロスタグランジンは、体のはたらきをととのえるホルモンのような物質</title>
+      <rect x="30" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90.0" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        体が傷つくなど
+      </text>
+      <line x1="150" y1="70" x2="197" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="195,64 205,70 195,76" fill={INK} />
+      <rect x="205" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="270.0" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        プロスタグランジン
+      </text>
+      <text x="270.0" y="81" textAnchor="middle" fontSize="8" fontWeight="900" {...T} >
+        ホルモンのような物質
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どんなつくりで、どうできる？
+      </text>
+    </svg>
+  );
+}
+
+function PgPath() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>あぶらのなかま（不飽和脂肪酸）から、プロスタグランジンのなかまができる</title>
+      <rect x="15" y="55" width="100" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65.0" y="73" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        不飽和脂肪酸
+      </text>
+      <text x="65.0" y="88" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={GRAY}>
+        あぶらのなかま
+      </text>
+      <line x1="115" y1="77" x2="137" y2="77" stroke={INK} strokeWidth="2" />
+      <polygon points="135,71 145,77 135,83" fill={INK} />
+      <rect x="145" y="20" width="110" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="200.0" y="39" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        プロスタグランジン
+      </text>
+      <rect x="145" y="62" width="110" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="200.0" y="81" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        トロンボキサン
+      </text>
+      <rect x="145" y="104" width="110" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="200.0" y="123" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ロイコトリエン
+      </text>
+      <text x="300" y="82" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        なかまが
+      </text>
+      <text x="300" y="96" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        できる
+      </text>
+    </svg>
+  );
+}
+
+function PgAspirin() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1971年、アスピリンはプロスタグランジンができるのを止めることできくとわかった</title>
+      <rect x="15" y="50" width="100" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65.0" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        不飽和脂肪酸
+      </text>
+      <line x1="115" y1="72" x2="227" y2="72" stroke={INK} strokeWidth="2" />
+      <polygon points="225,66 235,72 225,78" fill={INK} />
+      <rect x="235" y="50" width="110" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290.0" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        プロスタグランジン
+      </text>
+      <rect x="150" y="30" width="60" height="26" rx="6" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="180" y="47" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        アスピリン
+      </text>
+      <line x1="170" y1="62" x2="190" y2="82" stroke={RED} strokeWidth="3" />
+      <line x1="190" y1="62" x2="170" y2="82" stroke={RED} strokeWidth="3" />
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        できるのを止める（1971年 ベイン）
+      </text>
+    </svg>
+  );
+}
+
+function PgUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>プロスタグランジンのなかまの研究は、いろいろなくすりにつながった</title>
+      <rect x="15" y="45" width="100" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65.0" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        胃のかいよう
+      </text>
+      <rect x="130" y="45" width="100" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180.0" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        血の流れ
+      </text>
+      <rect x="245" y="45" width="100" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295.0" y="71" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        いたみ
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        くすりづくりにつながった
       </text>
     </svg>
   );
@@ -41313,6 +41599,16 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "visual-signal": VisualSignal,
   "visual-cells": VisualCells,
   "visual-early": VisualEarly,
+  "phase-critical": PhaseCritical,
+  "phase-steps": PhaseSteps,
+  "phase-universal": PhaseUniversal,
+  "klug-problem": KlugProblem,
+  "klug-method": KlugMethod,
+  "klug-virus": KlugVirus,
+  "pg-what": PgWhat,
+  "pg-path": PgPath,
+  "pg-aspirin": PgAspirin,
+  "pg-use": PgUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

@@ -91,6 +91,7 @@ export const VONEULER: NobelLaureate = {
       "神経の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ベリストローム、サムエルソン、ベイン（プロスタグランジン）", href: "/learn/nobel/bergstrom" },
     { label: "中学理科（刺激と反応・神経）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・神経とホルモン）", href: "/learn/ko-rika" },
     { label: "カッツ（同じ年に受賞）", href: "/learn/nobel/katz" },

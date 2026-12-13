@@ -238,6 +238,11 @@ import { SPERRY_EN } from "./sperry";
 import { HUBEL_EN } from "./hubel";
 import { WIESEL_EN } from "./wiesel";
 import { HOFFMANN_EN } from "./hoffmann";
+import { KGWILSON_EN } from "./kgwilson";
+import { KLUG_EN } from "./klug";
+import { BERGSTROM_EN } from "./bergstrom";
+import { SAMUELSSON_EN } from "./samuelsson";
+import { VANE_EN } from "./vane";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -553,6 +558,11 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   hubel: HUBEL_EN,
   wiesel: WIESEL_EN,
   hoffmann: HOFFMANN_EN,
+  kgwilson: KGWILSON_EN,
+  klug: KLUG_EN,
+  bergstrom: BERGSTROM_EN,
+  samuelsson: SAMUELSSON_EN,
+  vane: VANE_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
