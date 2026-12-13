@@ -44044,6 +44044,362 @@ function SplitSplice() {
   );
 }
 
+function NeuBeam() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子炉から出た中性子を物に当て、はね返り方から原子のようすを調べる</title>
+      <rect x="15" y="45" width="80" height="50" rx="8" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <text x="55" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        原子炉
+      </text>
+      <line x1="95" y1="70" x2="142" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="140,64 150,70 140,76" fill={INK} />
+      <text x="122" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        中性子
+      </text>
+      <circle cx="170" cy="45" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="170" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="195" cy="45" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="195" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="220" cy="45" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="220" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="170" cy="70" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="170" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="195" cy="70" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="195" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="220" cy="70" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="220" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="230" y1="60" x2="300" y2="30" stroke={RED} strokeWidth="2" />
+      <text x="310" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        向きと速さ
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        はね返り方を調べる
+      </text>
+    </svg>
+  );
+}
+
+function NeuWhat() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>中性子の速さのかわり方から、原子のふるえ（フォノン）を調べる（1950年代）</title>
+      <circle cx="60" cy="60" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="95" cy="80" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="130" cy="60" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="130" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="165" cy="80" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="165" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="200" cy="60" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="200" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="235" cy="80" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="235" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="270" cy="60" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="270" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="305" cy="80" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="305" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <path d="M40 110 q20 -15 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke={RED} strokeWidth="2" />
+      <text x="180" y="30" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        原子が何をしているか
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年代 ブロックハウス
+      </text>
+    </svg>
+  );
+}
+
+function NeuWhere() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>中性子のつくるもようから、原子がどこにあるかを調べる（1946年から）</title>
+      <circle cx="70" cy="45" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="110" cy="45" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="150" cy="45" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="150" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="190" cy="45" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="190" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="70" cy="85" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="89" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="110" cy="85" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="89" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="150" cy="85" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="150" y="89" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="190" cy="85" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="190" y="89" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="90" cy="65" r="5" fill={RED} stroke={RED} strokeWidth="2" />
+      <text x="90" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="280" y="60" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        原子がどこにあるか
+      </text>
+      <text x="280" y="80" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        水素も見える
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1946年から シャル
+      </text>
+    </svg>
+  );
+}
+
+function NeuUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>中性子の方法は、超伝導の物質、触媒、ウイルスなどの研究に使われる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        超伝導の物質
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        排気ガスの触媒
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ウイルスのつくり
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どこにある？ 何をしている？
+      </text>
+    </svg>
+  );
+}
+
+function CarbShort() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>プラスの電気をもつ炭素の分子は、一瞬で消えてしまう</title>
+      <circle cx="120" cy="70" r="24" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="120" y="74" textAnchor="middle" fontSize="12" fontWeight="900" {...T}>
+        C+
+      </text>
+      <text x="250" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        100万分の1秒より
+      </text>
+      <text x="250" y="82" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        短く消える
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        じかに調べられない？
+      </text>
+    </svg>
+  );
+}
+
+function CarbSuperacid() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とても強い酸（超強酸）の中では、カルボカチオンが長もちする（1960年代のはじめ）</title>
+      <rect x="30" y="35" width="300" height="75" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="76.5" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="100" y="55" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        超強酸
+      </text>
+      <circle cx="200" cy="75" r="20" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="200" y="79" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        C+
+      </text>
+      <text x="280" y="80" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        長もち
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1960年代のはじめ オラー
+      </text>
+    </svg>
+  );
+}
+
+function CarbUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>カルボカチオンのふるまいがわかり、燃料づくりなどに役立つ</title>
+      <rect x="30" y="45" width="140" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        反応のしくみ
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        くわしくわかる
+      </text>
+      <rect x="190" y="45" width="140" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="260" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        燃料づくり
+      </text>
+      <text x="260" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        オクタン価の高い燃料
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        有機化学の大切な知識に
+      </text>
+    </svg>
+  );
+}
+
+function GSignal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ホルモンは細胞の表面の受容体にとどく。中へはどう伝わる？</title>
+      <circle cx="70" cy="40" r="12" fill={RED} stroke={RED} strokeWidth="2" />
+      <text x="70" y="44" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="70" y="22" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        ホルモン
+      </text>
+      <rect x="30" y="70" width="300" height="20" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="84" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        細胞の表面
+      </text>
+      <text x="180" y="120" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        中へ どう伝わる？
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細胞の中
+      </text>
+    </svg>
+  );
+}
+
+function GThree() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>受けとる・伝える・強める、の3つの部品。伝えるには GTP が必要（1970年ごろ）</title>
+      <rect x="15" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        受けとる
+      </text>
+      <text x="65" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        受容体
+      </text>
+      <line x1="115" y1="70" x2="122" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="120,64 130,70 120,76" fill={INK} />
+      <rect x="130" y="45" width="100" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        伝える
+      </text>
+      <text x="180" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        GTP が必要
+      </text>
+      <line x1="230" y1="70" x2="237" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="235,64 245,70 235,76" fill={INK} />
+      <rect x="245" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        強める
+      </text>
+      <text x="295" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        知らせをふやす
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1970年ごろ ロッドベル
+      </text>
+    </svg>
+  );
+}
+
+function GProtein() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>知らせを伝える部品のたんぱく質をとり出した（1980年 G たんぱく質）</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        伝える部品が
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        足りない細胞
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        G たんぱく質
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        GTP とむすびつく
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1980年 ギルマン
+      </text>
+    </svg>
+  );
+}
+
+function GUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>G たんぱく質はスイッチのよう。見る、かぐ、味わうしくみにもかかわる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        見る
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        においをかぐ
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        味わう
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        オン・オフのスイッチ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -44978,6 +45334,17 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "split-question": SplitQuestion,
   "split-gene": SplitGene,
   "split-splice": SplitSplice,
+  "neu-beam": NeuBeam,
+  "neu-what": NeuWhat,
+  "neu-where": NeuWhere,
+  "neu-use": NeuUse,
+  "carb-short": CarbShort,
+  "carb-superacid": CarbSuperacid,
+  "carb-use": CarbUse,
+  "g-signal": GSignal,
+  "g-three": GThree,
+  "g-protein": GProtein,
+  "g-use": GUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

@@ -100,6 +100,7 @@ export const ANFINSEN: NobelLaureate = {
       "タンパク質の折りたたみの研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "マーティン・ロッドベル（研究室で研究した）", href: "/learn/nobel/rodbell" },
     { label: "中学理科（からだのしくみ・消化）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・タンパク質とDNA）", href: "/learn/ko-rika" },
     {

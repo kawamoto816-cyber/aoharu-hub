@@ -87,6 +87,7 @@ export const NIRENBERG: NobelLaureate = {
       "遺伝暗号の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "アルフレッド・ギルマン（研究室で学んだ）", href: "/learn/nobel/agilman" },
     { label: "ジョセフ・ゴールドスタイン（研究所で教えた）", href: "/learn/nobel/goldstein" },
     { label: "中学理科（遺伝のしくみ）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・遺伝情報とタンパク質）", href: "/learn/ko-rika" },

@@ -305,6 +305,11 @@ import { MULLIS_EN } from "./mullis";
 import { MSMITH_EN } from "./msmith";
 import { RROBERTS_EN } from "./rroberts";
 import { PSHARP_EN } from "./psharp";
+import { BROCKHOUSE_EN } from "./brockhouse";
+import { SHULL_EN } from "./shull";
+import { OLAH_EN } from "./olah";
+import { AGILMAN_EN } from "./agilman";
+import { RODBELL_EN } from "./rodbell";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -687,6 +692,11 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   msmith: MSMITH_EN,
   rroberts: RROBERTS_EN,
   psharp: PSHARP_EN,
+  brockhouse: BROCKHOUSE_EN,
+  shull: SHULL_EN,
+  olah: OLAH_EN,
+  agilman: AGILMAN_EN,
+  rodbell: RODBELL_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
