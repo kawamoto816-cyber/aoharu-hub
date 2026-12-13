@@ -91,6 +91,7 @@ export const PENZIAS: NobelLaureate = {
       "宇宙の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "マザーとスムート（COBE で宇宙背景放射をくわしく調べた）", href: "/learn/nobel/mather" },
     {
       label: "ロバート・ウィルソン（同じ年に受賞・共同研究）",
       href: "/learn/nobel/rwilson",

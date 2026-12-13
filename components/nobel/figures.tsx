@@ -47257,6 +47257,265 @@ function PyloriCure() {
   );
 }
 
+function CmbLight() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>宇宙のはじめの光が、いまもあらゆる方向からとどいている</title>
+      <circle cx="180" cy="70" r="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        地球
+      </text>
+      <line x1="260" y1="70" x2="208" y2="70" stroke={RED} strokeWidth="2" strokeDasharray="4 3" />
+      <line x1="237" y1="105" x2="200" y2="87" stroke={RED} strokeWidth="2" strokeDasharray="4 3" />
+      <line x1="180" y1="120" x2="180" y2="94" stroke={RED} strokeWidth="2" strokeDasharray="4 3" />
+      <line x1="123" y1="105" x2="160" y2="87" stroke={RED} strokeWidth="2" strokeDasharray="4 3" />
+      <line x1="100" y1="70" x2="152" y2="70" stroke={RED} strokeWidth="2" strokeDasharray="4 3" />
+      <line x1="123" y1="35" x2="160" y2="53" stroke={RED} strokeWidth="2" strokeDasharray="4 3" />
+      <line x1="180" y1="20" x2="180" y2="46" stroke={RED} strokeWidth="2" strokeDasharray="4 3" />
+      <line x1="236" y1="35" x2="200" y2="53" stroke={RED} strokeWidth="2" strokeDasharray="4 3" />
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        宇宙マイクロ波背景放射
+      </text>
+    </svg>
+  );
+}
+
+function CmbCobe() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>COBE で、黒体放射の形と、わずかな温度のむらが見つかった（1989年打ち上げ）</title>
+      <rect x="20" y="45" width="90" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="65" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        COBE
+      </text>
+      <text x="65" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1989年
+      </text>
+      <line x1="110" y1="70" x2="132" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="130,64 140,70 130,76" fill={INK} />
+      <rect x="140" y="45" width="95" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="187.5" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        黒体放射
+      </text>
+      <text x="187.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        の形
+      </text>
+      <rect x="245" y="45" width="95" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="292.5" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        温度の
+      </text>
+      <text x="292.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        むら
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        マザーとスムートのチーム
+      </text>
+    </svg>
+  );
+}
+
+function CmbGalaxy() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>わずかなむらが、銀河や星ができる手がかりになる</title>
+      <circle cx="60" cy="45" r="6" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="60" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="113" cy="82" r="9" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="113" y="86" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="166" cy="59" r="12" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="166" y="63" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="219" cy="96" r="6" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="219" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="272" cy="73" r="9" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="272" y="77" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="85" cy="50" r="12" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="85" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="138" cy="87" r="6" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="138" y="91" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="191" cy="64" r="9" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="191" y="68" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="244" cy="101" r="12" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="244" y="105" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="300" y1="70" x2="322" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="320,64 330,70 320,76" fill={INK} />
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        むら → 銀河や星
+      </text>
+    </svg>
+  );
+}
+
+function RnapQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>DNA の情報は、メッセンジャー RNA に写しとられる（転写）</title>
+      <rect x="20" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        DNA
+      </text>
+      <line x1="120" y1="70" x2="142" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="140,64 150,70 140,76" fill={INK} />
+      <text x="135" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        転写
+      </text>
+      <rect x="150" y="45" width="100" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="200" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        RNA
+      </text>
+      <line x1="250" y1="70" x2="262" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="260,64 270,70 260,76" fill={INK} />
+      <rect x="270" y="45" width="75" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="307.5" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        たんぱく質
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        どのように写しとる？
+      </text>
+    </svg>
+  );
+}
+
+function RnapImage() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>X 線で、RNA がつくられていくようすを原子のレベルで写した（2000年以降）</title>
+      <path d="M30 80 C80 50, 130 110, 180 80 S280 50, 330 80" fill="none" stroke={BLUE} strokeWidth="6" />
+      <circle cx="180" cy="80" r="26" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <path d="M180 60 C200 40, 230 40, 250 30" fill="none" stroke={RED} strokeWidth="4" />
+      <text x="275" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        RNA
+      </text>
+      <text x="60" y="110" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        DNA
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        2000年以降 コーンバーグ
+      </text>
+    </svg>
+  );
+}
+
+function RnapUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>転写のしくみの理解は、がんや心臓病、幹細胞の研究につながる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        がん
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        心臓病
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        幹細胞
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        転写の研究から
+      </text>
+    </svg>
+  );
+}
+
+function RnaiPetunia() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ペチュニアに遺伝子を入れたら、花が白くなった（1990年ごろ）</title>
+      <circle cx="100" cy="65" r="28" fill="#E3A7D8" stroke={INK} strokeWidth="2" />
+      <text x="100" y="69" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        こい色
+      </text>
+      <line x1="135" y1="65" x2="207" y2="65" stroke={INK} strokeWidth="2" />
+      <polygon points="205,59 215,65 205,71" fill={INK} />
+      <text x="175" y="55" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        遺伝子を入れる
+      </text>
+      <circle cx="250" cy="65" r="28" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+      <text x="250" y="69" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        白
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ふしぎな結果
+      </text>
+    </svg>
+  );
+}
+
+function RnaiSilence() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2本鎖の RNA が、同じ情報のメッセンジャー RNA をこわす（1998年）</title>
+      <rect x="20" y="45" width="100" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        2本鎖 RNA
+      </text>
+      <line x1="120" y1="70" x2="152" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="150,64 160,70 150,76" fill={INK} />
+      <rect x="160" y="45" width="100" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="210" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        メッセンジャー
+      </text>
+      <text x="210" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        RNA をこわす
+      </text>
+      <line x1="260" y1="70" x2="277" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="275,64 285,70 275,76" fill={INK} />
+      <rect x="285" y="45" width="60" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="315" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        止まる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1998年 ファイアーとメロー（線虫）
+      </text>
+    </svg>
+  );
+}
+
+function RnaiUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>RNA 干渉は研究の道具になり、治療への応用も期待されている</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        研究の道具
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ウイルス感染
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        心臓・がん
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        RNA 干渉の使いみち
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -48305,6 +48564,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "pylori-stomach": PyloriStomach,
   "pylori-found": PyloriFound,
   "pylori-cure": PyloriCure,
+  "cmb-light": CmbLight,
+  "cmb-cobe": CmbCobe,
+  "cmb-galaxy": CmbGalaxy,
+  "rnap-question": RnapQuestion,
+  "rnap-image": RnapImage,
+  "rnap-use": RnapUse,
+  "rnai-petunia": RnaiPetunia,
+  "rnai-silence": RnaiSilence,
+  "rnai-use": RnaiUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
