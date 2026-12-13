@@ -10,6 +10,7 @@ import { LecturePhotoView } from "./Photo";
 import { LectureStoryView } from "./Story";
 import { MissionCard, MissionComplete } from "./Mission";
 import { MoshiLink } from "@/components/moshi/MoshiLink";
+import { StartLinks } from "./StartLinks";
 import { NazeSensei } from "@/components/naze/NazeSensei";
 import { KoeSetsumei } from "@/components/koe/KoeSetsumei";
 import { OshieruLink } from "@/components/oshieru/OshieruLink";
@@ -79,6 +80,8 @@ export function LecturePage({ lec }: { lec: Lecture }) {
           <span aria-hidden="true" className="ml-auto flex-none text-[16px] font-black">→</span>
         </Link>
       )}
+
+      <StartLinks unit={lec.unit} kids={kids} />
 
       {lec.sections.map((s, i) => (
         <section key={s.heading} id={`lec-s${i + 1}`} aria-labelledby={`lec-s${i + 1}-h`} className="mt-9 scroll-mt-4">
