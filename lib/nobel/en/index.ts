@@ -204,6 +204,8 @@ import { TEMIN_EN } from "./temin";
 import { BLUMBERG_EN } from "./blumberg";
 import { LIPSCOMB_EN } from "./lipscomb";
 import { RICHTER_EN } from "./richter";
+import { TING_EN } from "./ting";
+import { MOTT_EN } from "./mott";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -485,6 +487,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   blumberg: BLUMBERG_EN,
   lipscomb: LIPSCOMB_EN,
   richter: RICHTER_EN,
+  ting: TING_EN,
+  mott: MOTT_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

@@ -6053,4 +6053,27 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "4つめのクォークがあることが 実験で示された":
         "A fourth quark was shown to exist by experiment",
     },
+    "mott-electrons": {
+      "電気や磁石の性質は、電子が原子核やほかの電子に対してどう動くかで決まる":
+        "Electrical and magnetic properties depend on how electrons move relative to nuclei and other electrons",
+      "原子核（大きな丸）と電子（青い点）": "Nuclei (large circles) and electrons (blue dots)",
+      "電気を通すか通さないかは どう決まる？": "What decides whether it conducts electricity?",
+    },
+    "mott-switch": {
+      "電子どうしのはたらき合いで、結晶が導体と絶縁体のあいだで切りかわる（1949年）":
+        "Through electron interactions, a crystal switches between conductor and insulator (1949)",
+      導体: "Conductor",
+      電気を通す: "Conducts electricity",
+      絶縁体: "Insulator",
+      電気を通さない: "Does not conduct",
+      "電子どうしのはたらき合いで 切りかわる": "Switches through electron interactions",
+      "1949年 モット": "1949: Mott",
+    },
+    "mott-disorder": {
+      "原子の並びがばらばらな固体を理解するための考え方も出した":
+        "He also offered ways to understand solids with disordered atoms",
+      ばらばらな固体を: "Ways to understand",
+      理解する考え方: "disordered solids",
+      ばらばらな固体: "Disordered solid",
+    },
   };
