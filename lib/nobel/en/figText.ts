@@ -5695,4 +5695,53 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "「ジョセフソン効果」とよばれる": "Called the “Josephson effects”",
       ノーベル財団の説明をもとにした図: "Diagram based on the Nobel Foundation’s explanation",
     },
+    "wilkinson-question": {
+      "炭素の化合物と金属原子は、どんなふうに結びつくのか":
+        "How do carbon compounds and metal atoms bond together?",
+      炭素の化合物: "Carbon compound",
+      金属: "Metal",
+      "どんなふうに結びつく？": "How do they bond?",
+    },
+    "wilkinson-new": {
+      "1952年、フィッシャーとは別々に、新しい種類の化合物を見つけた":
+        "1952: a new kind of compound found, independently of Fischer",
+      炭素の化合物: "Carbon compound",
+      "＋ 金属原子": "+ metal atom",
+      新しい種類の: "A new kind",
+      化合物: "of compound",
+      "1952年、フィッシャーとは別々に見つけた": "Found in 1952, independently of Fischer",
+    },
+    "wilkinson-sandwich": {
+      "輪の形の2つの炭素の化合物が、1つの金属原子を両側からはさむ（サンドイッチ化合物）":
+        "Two ring-shaped carbon compounds hold one metal atom from both sides (sandwich compound)",
+      金属: "Metal",
+      輪の形の炭素の化合物: "Ring-shaped carbon compound",
+      "1つの金属原子": "One metal atom",
+      "両側からはさむ「サンドイッチ」。自然にはない形":
+        "A “sandwich” held from both sides; a shape not found in nature",
+    },
+    "claude-cell": {
+      "細胞の中には小さな部品（細胞小器官）があるが、ふつうの顕微鏡では小さすぎてよくわからなかった":
+        "Cells contain tiny parts (organelles), too small to make out with an ordinary microscope",
+      細胞: "Cell",
+      小さな部品が: "Various tiny",
+      いろいろある: "parts inside",
+      "小さすぎて よく見えない": "Too small to see well",
+    },
+    "claude-em": {
+      "できたばかりの電子顕微鏡で、それまでよりずっとくわしく見えるようになった（1945年ごろ）":
+        "The new electron microscope showed far more detail than before (around 1945)",
+      ふつうの顕微鏡: "Ordinary microscope",
+      電子顕微鏡: "Electron microscope",
+      "1945年ごろ": "Around 1945",
+    },
+    "claude-centrifuge": {
+      "細胞をくだいて、遠心分離機で回し、部品ごとに分けた":
+        "Cells were broken up and spun in a centrifuge to separate their parts",
+      細胞をくだく: "Break up cells",
+      回す: "Spin",
+      遠心分離機: "Centrifuge",
+      部品ごとに分かれる: "Separated by part",
+      "部品を1つずつ くわしく調べられる": "Each part can be studied in detail",
+    },
   };
