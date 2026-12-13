@@ -5232,4 +5232,47 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       太陽: "The Sun",
       "陽子・陽子反応": "Proton–proton reaction",
     },
+    "eigen-fast": {
+      "化学反応では、原子や分子が組みかわる。その動きはとても速いことがある":
+        "In a reaction, atoms and molecules rearrange, sometimes very quickly",
+      とても速い: "Very fast",
+      "組みかわる動きを、どうはかる？": "How can the rearrangement be measured?",
+    },
+    "eigen-sound": {
+      "高い振動数の音の波で、速い反応を起こしてはかる":
+        "Setting off and measuring fast reactions with high-frequency sound",
+      音の波: "Sound wave",
+      水にとける塩: "Salt dissolving in water",
+      速さを計算: "Calculate the speed",
+    },
+    "eigen-scale": {
+      "1秒から1ナノ秒（10億分の1秒）まで、とても速い反応をはかる":
+        "Measuring very fast reactions from 1 second to 1 nanosecond (a billionth of a second)",
+      "1秒": "1 second",
+      "1000分の1秒": "1 thousandth of a second",
+      "100万分の1秒": "1 millionth of a second",
+      "1ナノ秒": "1 nanosecond",
+      "ここまではかれるようになった（1953〜1963年）":
+        "Measurable down to here (1953–1963)",
+    },
+    "granit-eye": {
+      "光は網膜の細胞でとらえられ、信号に変わって、ものが見える":
+        "Light is caught by retinal cells and turned into signals, and we see",
+      網膜: "Retina",
+      "信号 → 見える": "Signal → seeing",
+    },
+    "granit-electrode": {
+      "細かい電極で、網膜の細胞から出る電気の信号を調べる":
+        "Studying the electrical signals of retinal cells with fine electrodes",
+      網膜の細胞: "Retinal cell",
+      電気の信号: "Electrical signal",
+    },
+    "granit-cones": {
+      "色を感じる細胞（錐体）は、3つのちがう波長の光に反応する":
+        "Colour-sensing cells (cones) respond to three different wavelengths",
+      短い波長: "Short wavelength",
+      中くらい: "Medium",
+      長い波長: "Long wavelength",
+      "3種類の錐体": "Three kinds of cone",
+    },
   };
