@@ -49672,6 +49672,177 @@ function ClockLoop() {
   );
 }
 
+function LaserTools() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>レーザーで小さなものをつかむ、強い光をつくる</title>
+      <rect x="40" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="105" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        小さなものを
+      </text>
+      <text x="105" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        つかむ
+      </text>
+      <rect x="190" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="255" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        強い光を
+      </text>
+      <text x="255" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        つくる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        むずかしかったこと
+      </text>
+    </svg>
+  );
+}
+
+function LaserTweezer() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光ピンセット（1987年）と、パルスをのばして強めてちぢめる方法（1985年）</title>
+      <polygon points="40,30 80,30 70,90 50,90" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <circle cx="60" cy="80" r="7" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="60" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="60" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        光ピンセット
+      </text>
+      <rect x="120" y="55" width="50" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="145" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        短い
+      </text>
+      <line x1="170" y1="70" x2="177" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="175,64 185,70 175,76" fill={INK} />
+      <rect x="185" y="55" width="60" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="215" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        のばす
+      </text>
+      <line x1="245" y1="70" x2="250" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="248,64 258,70 248,76" fill={INK} />
+      <rect x="258" y="55" width="40" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="278" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        強め
+      </text>
+      <line x1="298" y1="70" x2="300" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="298,64 308,70 298,76" fill={INK} />
+      <rect x="308" y="55" width="40" height="30" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="328" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        短く
+      </text>
+      <text x="234" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        チャープパルス増幅
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function LaserUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光ピンセットは生命の研究に、短いパルスは目の手術に</title>
+      <rect x="40" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="105" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        生命の研究
+      </text>
+      <rect x="190" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="255" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        目の手術
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        レーザーの使いみち
+      </text>
+    </svg>
+  );
+}
+
+function EvoQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>進化のしくみ（変化と選択）で、役に立つたんぱく質をつくれる？</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        変化と選択
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="120" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="260" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        役に立つ
+      </text>
+      <text x="260" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        たんぱく質？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function EvoMethod() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>変化と選択をくり返す（1993年 アーノルド）、ファージディスプレイ（1985年 スミス）</title>
+      <circle cx="110" cy="70" r="40" fill="none" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="110" y="55" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        変化
+      </text>
+      <text x="110" y="90" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        選択
+      </text>
+      <text x="110" y="125" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1993年 アーノルド
+      </text>
+      <rect x="210" y="40" width="120" height="60" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="270" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ファージ
+      </text>
+      <text x="270" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ディスプレイ
+      </text>
+      <text x="270" y="125" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1985年 スミス
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function EvoUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>環境にやさしいものづくり、抗体のくすり（2002年）</title>
+      <rect x="40" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="105" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        くすり・燃料
+      </text>
+      <text x="105" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        環境にやさしく
+      </text>
+      <rect x="190" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="255" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        抗体のくすり
+      </text>
+      <text x="255" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        2002年
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        進化させたたんぱく質の使いみち
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -50801,6 +50972,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "clock-question": ClockQuestion,
   "clock-per": ClockPer,
   "clock-loop": ClockLoop,
+  "laser-tools": LaserTools,
+  "laser-tweezer": LaserTweezer,
+  "laser-use": LaserUse,
+  "evo-question": EvoQuestion,
+  "evo-method": EvoMethod,
+  "evo-use": EvoUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

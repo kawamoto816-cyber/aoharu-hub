@@ -458,6 +458,12 @@ import { RHENDERSON_EN } from "./rhenderson";
 import { JCHALL_EN } from "./jchall";
 import { ROSBASH_EN } from "./rosbash";
 import { MWYOUNG_EN } from "./mwyoung";
+import { ASHKIN_EN } from "./ashkin";
+import { MOUROU_EN } from "./mourou";
+import { STRICKLAND_EN } from "./strickland";
+import { FARNOLD_EN } from "./farnold";
+import { GPSMITH_EN } from "./gpsmith";
+import { GWINTER_EN } from "./gwinter";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -993,6 +999,12 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   jchall: JCHALL_EN,
   rosbash: ROSBASH_EN,
   mwyoung: MWYOUNG_EN,
+  ashkin: ASHKIN_EN,
+  mourou: MOUROU_EN,
+  strickland: STRICKLAND_EN,
+  farnold: FARNOLD_EN,
+  gpsmith: GPSMITH_EN,
+  gwinter: GWINTER_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
