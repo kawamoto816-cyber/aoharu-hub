@@ -405,6 +405,14 @@ import { CHALFIE_EN } from "./chalfie";
 import { RTSIEN_EN } from "./rtsien";
 import { BARRESINOUSSI_EN } from "./barresinoussi";
 import { MONTAGNIER_EN } from "./montagnier";
+import { KAO_EN } from "./kao";
+import { WSBOYLE_EN } from "./wsboyle";
+import { GESMITH_EN } from "./gesmith";
+import { RAMAKRISHNAN_EN } from "./ramakrishnan";
+import { STEITZ_EN } from "./steitz";
+import { YONATH_EN } from "./yonath";
+import { BLACKBURN_EN } from "./blackburn";
+import { SZOSTAK_EN } from "./szostak";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -887,6 +895,14 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   rtsien: RTSIEN_EN,
   barresinoussi: BARRESINOUSSI_EN,
   montagnier: MONTAGNIER_EN,
+  kao: KAO_EN,
+  wsboyle: WSBOYLE_EN,
+  gesmith: GESMITH_EN,
+  ramakrishnan: RAMAKRISHNAN_EN,
+  steitz: STEITZ_EN,
+  yonath: YONATH_EN,
+  blackburn: BLACKBURN_EN,
+  szostak: SZOSTAK_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

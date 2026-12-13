@@ -85,6 +85,7 @@ export const KILBY: NobelLaureate = {
       "物理学の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "カオ、ボイル、スミス（光ファイバーと CCD）", href: "/learn/nobel/kao" },
     { label: "ジョレス・アルフョーロフ（同じ年に受賞）", href: "/learn/nobel/alferov" },
     { label: "ハーバート・クレーマー（同じ年に受賞）", href: "/learn/nobel/kroemer" },
     { label: "江崎玲於奈（半導体）", href: "/learn/nobel/esaki" },

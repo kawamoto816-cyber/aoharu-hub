@@ -47869,6 +47869,357 @@ function HivTreat() {
   );
 }
 
+function FiberQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光で情報を遠くへ送りたいが、ガラスの中で弱くなってしまう</title>
+      <rect x="30" y="58" width="300" height="20" rx="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <circle cx="60" cy="68" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="60" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="115" cy="68" r="7" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="115" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="170" cy="68" r="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="170" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="225" cy="68" r="5" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="225" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="280" cy="68" r="4" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="280" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        進むうちに弱くなる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function FiberCcd() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>純粋な光ファイバー（1966年の考え、1970年に実現）と CCD（1969年）</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        光ファイバー
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1966年 カオ
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        CCD
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1969年 ボイルとスミス
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        光を送る技術と、光をとらえる技術
+      </text>
+    </svg>
+  );
+}
+
+function FiberUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>インターネット、デジタルカメラ、医療の画像、宇宙の観測に</title>
+      <rect x="10" y="45" width="80" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="50" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        インターネット
+      </text>
+      <rect x="95" y="45" width="80" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="135" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        デジカメ
+      </text>
+      <rect x="180" y="45" width="80" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="220" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        医療の画像
+      </text>
+      <rect x="265" y="45" width="85" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="307.5" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        宇宙の観測
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        光の技術の使いみち
+      </text>
+    </svg>
+  );
+}
+
+function RiboFactory() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>リボソームは、DNA の設計図をもとにたんぱく質をつくる工場</title>
+      <rect x="20" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        設計図
+      </text>
+      <text x="70" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        （RNA）
+      </text>
+      <line x1="120" y1="70" x2="142" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="140,64 150,70 140,76" fill={INK} />
+      <circle cx="185" cy="70" r="30" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="185" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        リボソーム
+      </text>
+      <line x1="215" y1="70" x2="237" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="235,64 245,70 235,76" fill={INK} />
+      <rect x="245" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たんぱく質
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞の工場
+      </text>
+    </svg>
+  );
+}
+
+function RiboMap() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>X 線で、リボソームの何十万個もの原子の位置を調べた（2000年ごろ）</title>
+      <circle cx="120" cy="45" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="120" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="136" cy="45" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="136" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="152" cy="45" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="152" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="168" cy="45" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="168" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="184" cy="45" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="184" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="200" cy="45" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="200" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="216" cy="45" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="216" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="232" cy="45" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="232" y="49" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="120" cy="59" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="120" y="63" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="136" cy="59" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="136" y="63" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="152" cy="59" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="152" y="63" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="168" cy="59" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="168" y="63" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="184" cy="59" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="184" y="63" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="200" cy="59" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="200" y="63" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="216" cy="59" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="216" y="63" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="232" cy="59" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="232" y="63" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="120" cy="73" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="120" y="77" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="136" cy="73" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="136" y="77" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="152" cy="73" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="152" y="77" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="168" cy="73" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="168" y="77" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="184" cy="73" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="184" y="77" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="200" cy="73" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="200" y="77" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="216" cy="73" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="216" y="77" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="232" cy="73" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="232" y="77" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="120" cy="87" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="120" y="91" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="136" cy="87" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="136" y="91" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="152" cy="87" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="152" y="91" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="168" cy="87" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="168" y="91" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="184" cy="87" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="184" y="91" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="200" cy="87" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="200" y="91" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="216" cy="87" r="5" fill="#EEF3FF" stroke={GRAY} strokeWidth="2" />
+      <text x="216" y="91" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="232" cy="87" r="5" fill="#FDE7E1" stroke={GRAY} strokeWidth="2" />
+      <text x="232" y="91" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="290" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        原子の地図
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        2000年ごろ リボソームの立体の地図
+      </text>
+    </svg>
+  );
+}
+
+function RiboAntibiotic() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>多くの抗生物質は、細菌のリボソームのはたらきを止める</title>
+      <circle cx="110" cy="62" r="30" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        細菌の
+      </text>
+      <text x="110" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        リボソーム
+      </text>
+      <rect x="200" y="50" width="120" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        抗生物質
+      </text>
+      <line x1="200" y1="70" x2="145" y2="70" stroke={RED} strokeWidth="3" />
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        新しい抗生物質の開発へ
+      </text>
+    </svg>
+  );
+}
+
+function TeloQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>染色体はコピーのたびに、はしが短くなるはず。どう守られる？</title>
+      <rect x="60" y="55" width="240" height="26" rx="13" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        染色体
+      </text>
+      <text x="60" y="45" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        はし？
+      </text>
+      <text x="300" y="45" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        はし？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function TeloCap() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>染色体のはしの「テロメア」と、それをつくる「テロメラーゼ」</title>
+      <rect x="80" y="55" width="200" height="26" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <rect x="60" y="55" width="20" height="26" fill={YEL} stroke={INK} strokeWidth="2" />
+      <rect x="280" y="55" width="20" height="26" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="45" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        テロメア
+      </text>
+      <text x="290" y="45" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        テロメア
+      </text>
+      <text x="180" y="105" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1980・82年 テロメア、1984年 テロメラーゼ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function TeloUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>テロメアは細胞の老化やがんにかかわる</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        短くなると
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        細胞が老化
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        がん細胞では
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        テロメラーゼが強い
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        新しい治療の考え方へ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -48939,6 +49290,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hiv-question": HivQuestion,
   "hiv-found": HivFound,
   "hiv-treat": HivTreat,
+  "fiber-question": FiberQuestion,
+  "fiber-ccd": FiberCcd,
+  "fiber-use": FiberUse,
+  "ribo-factory": RiboFactory,
+  "ribo-map": RiboMap,
+  "ribo-antibiotic": RiboAntibiotic,
+  "telo-question": TeloQuestion,
+  "telo-cap": TeloCap,
+  "telo-use": TeloUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
