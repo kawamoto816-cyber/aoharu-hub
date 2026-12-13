@@ -84,6 +84,7 @@ export const LEHN: NobelLaureate = {
       "化学の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ジャン＝ピエール・ソヴァージュ（研究室の教え子）", href: "/learn/nobel/sauvage" },
     { label: "チャールズ・ペダーセン（同じ年に受賞）", href: "/learn/nobel/pedersen" },
     { label: "ドナルド・クラム（同じ年に受賞）", href: "/learn/nobel/cram" },
     { label: "ロバート・ウッドワード（ハーバードの先生）", href: "/learn/nobel/woodward" },

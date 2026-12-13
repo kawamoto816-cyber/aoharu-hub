@@ -49298,6 +49298,156 @@ function DnaUse() {
   );
 }
 
+function TopoThin() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>うすい層では超伝導はおこらないと考えられていた</title>
+      <rect x="60" y="62" width="240" height="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="50" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        とてもうすい層
+      </text>
+      <text x="180" y="95" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        超伝導はおこらない？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function TopoSteps() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>少しずつではなく、段のように変わる（トポロジー）</title>
+      <path d="M50 110 L110 110 L110 85 L170 85 L170 60 L230 60 L230 35 L300 35" fill="none" stroke={RED} strokeWidth="3" />
+      <text x="80" y="100" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1
+      </text>
+      <text x="140" y="75" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        2
+      </text>
+      <text x="200" y="50" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        3
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        整数の段（1980年代 サウレス、ホールデン）
+      </text>
+    </svg>
+  );
+}
+
+function TopoUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>新しい電子部品、超伝導体、量子コンピュータへの期待</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電子部品
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        超伝導体
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        量子コンピュータ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        トポロジーの物質の研究
+      </text>
+    </svg>
+  );
+}
+
+function MmQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子の大きさで、動く部品をつくれる？</title>
+      <rect x="40" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        機械の部品
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        回る・すべる
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="120" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        分子で？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function MmParts() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>くさり（1983年）、軸と輪（1991年）、モーター（1999年）</title>
+      <circle cx="50" cy="70" r="18" fill="none" stroke={BLUE} strokeWidth="2" />
+      <text x="50" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="75" cy="70" r="18" fill="none" stroke={RED} strokeWidth="2" />
+      <text x="75" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="62" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1983年
+      </text>
+      <line x1="125" y1="70" x2="235" y2="70" stroke={INK} strokeWidth="3" />
+      <circle cx="170" cy="70" r="14" fill="none" stroke={RED} strokeWidth="2" />
+      <text x="170" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1991年
+      </text>
+      <circle cx="300" cy="70" r="22" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="300" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <path d="M300 48 A22 22 0 0 1 322 70" fill="none" stroke={RED} strokeWidth="3" />
+      <text x="300" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1999年
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        分子の機械の部品
+      </text>
+    </svg>
+  );
+}
+
+function MmUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子モーターで大きなガラスの筒を回し、ナノカーも設計した</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="64" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ガラスの筒
+      </text>
+      <text x="70" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1万倍の大きさ
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ナノカー
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        新しい材料
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        分子の機械の使いみち
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -50412,6 +50562,12 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "dna-damage": DnaDamage,
   "dna-repair": DnaRepair,
   "dna-use": DnaUse,
+  "topo-thin": TopoThin,
+  "topo-steps": TopoSteps,
+  "topo-use": TopoUse,
+  "mm-question": MmQuestion,
+  "mm-parts": MmParts,
+  "mm-use": MmUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

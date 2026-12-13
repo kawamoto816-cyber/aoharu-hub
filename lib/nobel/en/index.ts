@@ -444,6 +444,11 @@ import { MCDONALD_EN } from "./mcdonald";
 import { LINDAHL_EN } from "./lindahl";
 import { MODRICH_EN } from "./modrich";
 import { SANCAR_EN } from "./sancar";
+import { HALDANE_EN } from "./haldane";
+import { KOSTERLITZ_EN } from "./kosterlitz";
+import { SAUVAGE_EN } from "./sauvage";
+import { STODDART_EN } from "./stoddart";
+import { FERINGA_EN } from "./feringa";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -965,6 +970,11 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   lindahl: LINDAHL_EN,
   modrich: MODRICH_EN,
   sancar: SANCAR_EN,
+  haldane: HALDANE_EN,
+  kosterlitz: KOSTERLITZ_EN,
+  sauvage: SAUVAGE_EN,
+  stoddart: STODDART_EN,
+  feringa: FERINGA_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

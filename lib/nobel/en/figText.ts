@@ -8623,4 +8623,41 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "治療の研究": "treatment research",
       "DNA を守るしくみ": "How DNA is protected",
     },
+    "topo-thin": {
+      "うすい層では超伝導はおこらないと考えられていた": "Superconductivity was thought impossible in thin layers",
+      "とてもうすい層": "A very thin layer",
+      "超伝導はおこらない？": "No superconductivity?",
+    },
+    "topo-steps": {
+      "少しずつではなく、段のように変わる（トポロジー）": "Changing in steps, not gradually (topology)",
+      "整数の段（1980年代 サウレス、ホールデン）": "Whole-number steps (1980s: Thouless, Haldane)",
+    },
+    "topo-use": {
+      "新しい電子部品、超伝導体、量子コンピュータへの期待": "Hopes for new electronics, superconductors and quantum computers",
+      "電子部品": "Electronics",
+      "超伝導体": "Superconductors",
+      "量子コンピュータ": "Quantum computers",
+      "トポロジーの物質の研究": "Research on topological matter",
+    },
+    "mm-question": {
+      "分子の大きさで、動く部品をつくれる？": "Can moving parts be made at molecular scale?",
+      "機械の部品": "Machine parts",
+      "回る・すべる": "Rotate, slide",
+      "分子で？": "With molecules?",
+    },
+    "mm-parts": {
+      "くさり（1983年）、軸と輪（1991年）、モーター（1999年）": "Chain (1983), axle and ring (1991), motor (1999)",
+      "1983年": "1983",
+      "1991年": "1991",
+      "1999年": "1999",
+      "分子の機械の部品": "Parts of molecular machines",
+    },
+    "mm-use": {
+      "分子モーターで大きなガラスの筒を回し、ナノカーも設計した": "Molecular motors turned a big glass cylinder; a nanocar was designed",
+      "ガラスの筒": "Glass cylinder",
+      "1万倍の大きさ": "10,000× larger",
+      "ナノカー": "Nanocar",
+      "新しい材料": "New materials",
+      "分子の機械の使いみち": "Uses of molecular machines",
+    },
   };
