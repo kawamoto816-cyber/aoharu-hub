@@ -90,6 +90,7 @@ export const BETHE: NobelLaureate = {
       "星のエネルギーの研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ウィリアム・ファウラー（星の中の元素づくり）", href: "/learn/nobel/fowler" },
     { label: "中学理科（太陽と星）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子核）", href: "/learn/ko-rika" },
     { label: "ラム（ラムシフトの発見）", href: "/learn/nobel/lamb" },

@@ -243,6 +243,10 @@ import { KLUG_EN } from "./klug";
 import { BERGSTROM_EN } from "./bergstrom";
 import { SAMUELSSON_EN } from "./samuelsson";
 import { VANE_EN } from "./vane";
+import { CHANDRASEKHAR_EN } from "./chandrasekhar";
+import { FOWLER_EN } from "./fowler";
+import { TAUBE_EN } from "./taube";
+import { MCCLINTOCK_EN } from "./mcclintock";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -563,6 +567,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   bergstrom: BERGSTROM_EN,
   samuelsson: SAMUELSSON_EN,
   vane: VANE_EN,
+  chandrasekhar: CHANDRASEKHAR_EN,
+  fowler: FOWLER_EN,
+  taube: TAUBE_EN,
+  mcclintock: MCCLINTOCK_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

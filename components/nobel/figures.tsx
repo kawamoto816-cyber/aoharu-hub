@@ -40793,6 +40793,289 @@ function PgUse() {
   );
 }
 
+function StarLife() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ガスとちりの雲がちぢんで星ができ、中心で水素がヘリウムにかわる</title>
+      <circle cx="60" cy="70" r="30" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ガスとちり
+      </text>
+      <line x1="95" y1="70" x2="132" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="130,64 140,70 130,76" fill={INK} />
+      <circle cx="185" cy="70" r="32" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="185" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        星
+      </text>
+      <line x1="222" y1="70" x2="254" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="252,64 262,70 252,76" fill={INK} />
+      <text x="305" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        水素 →
+      </text>
+      <text x="305" y="82" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ヘリウム
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        そのあと星はどうなる？
+      </text>
+    </svg>
+  );
+}
+
+function ChandraWhitedwarf() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水素が少なくなった星は、ちぢんで小さく明るい白色わい星になる（1930年代）</title>
+      <circle cx="80" cy="70" r="42" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="80" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        年をとった星
+      </text>
+      <line x1="128" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <text x="164" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        ちぢむ
+      </text>
+      <circle cx="240" cy="70" r="12" fill="#FFFFFF" stroke={BLUE} strokeWidth="2" />
+      <text x="240" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="240" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        白色わい星
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1930年代 チャンドラセカール
+      </text>
+    </svg>
+  );
+}
+
+function StarEnds() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>白色わい星の物質は1立方センチメートルで約1000キログラム。重い星はブラックホールになることもある</title>
+      <rect x="25" y="40" width="140" height="56" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        白色わい星
+      </text>
+      <text x="95" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1cm³で 約1000kg
+      </text>
+      <rect x="195" y="40" width="140" height="56" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        重い星
+      </text>
+      <text x="265" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ブラックホールにも
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        星の一生の終わり
+      </text>
+    </svg>
+  );
+}
+
+function StarElements() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>星の中心の原子核の反応で、水素からいろいろな元素ができる（1950年代）</title>
+      <rect x="20" y="50" width="70" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="55" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        水素
+      </text>
+      <line x1="90" y1="70" x2="107" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="105,64 115,70 105,76" fill={INK} />
+      <rect x="115" y="50" width="70" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="150" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ヘリウム
+      </text>
+      <line x1="185" y1="70" x2="202" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="200,64 210,70 200,76" fill={INK} />
+      <rect x="210" y="50" width="120" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="270" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        もっと重い元素
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1950年代 ファウラーたち
+      </text>
+    </svg>
+  );
+}
+
+function StarEarth() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>星でできた元素が、地球や宇宙のものの材料になった</title>
+      <circle cx="90" cy="70" r="32" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        星
+      </text>
+      <line x1="126" y1="70" x2="206" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="204,64 214,70 204,76" fill={INK} />
+      <text x="170" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        元素
+      </text>
+      <circle cx="260" cy="70" r="32" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T}>
+        地球
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        わたしたちの材料も 星から
+      </text>
+    </svg>
+  );
+}
+
+function TaubeIons() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>水の中の金属イオンは、ほかの分子とむすびついて錯体になる。電子はどううつる？</title>
+      <circle cx="90" cy="70" r="30" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        金属イオン
+      </text>
+      <circle cx="270" cy="70" r="30" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="270" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        金属イオン
+      </text>
+      <text x="180" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電子は
+      </text>
+      <text x="180" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        どううつる？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        錯体の中の電子
+      </text>
+    </svg>
+  );
+}
+
+function TaubeBridge() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子が2つの金属イオンのあいだに橋をかけ、電子が橋をわたってうつる（1950年ごろ）</title>
+      <circle cx="70" cy="75" r="28" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="79" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        金属イオン
+      </text>
+      <rect x="120" y="58" width="120" height="34" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="79" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        橋になる分子
+      </text>
+      <circle cx="290" cy="75" r="28" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="79" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        金属イオン
+      </text>
+      <text x="180" y="40" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        電子 →
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1950年ごろ タウビー
+      </text>
+    </svg>
+  );
+}
+
+function TaubeUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>タウビーの考えは、生化学などで役立ってきた。呼吸にも電子のうつりかわりがかかわる</title>
+      <rect x="25" y="45" width="140" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        生化学
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        生き物の化学
+      </text>
+      <rect x="195" y="45" width="140" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        呼吸
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        電子のうつりかわり
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        電子がうつる反応
+      </text>
+    </svg>
+  );
+}
+
+function MccKernel() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>トウモロコシのつぶに、色のこいまだらもようが出ることがあった</title>
+      <ellipse cx="70" cy="70" rx="18" ry="24" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <circle cx="64" cy="62" r="5" fill="#7A3B12" />
+      <ellipse cx="114" cy="70" rx="18" ry="24" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <circle cx="108" cy="72" r="5" fill="#7A3B12" />
+      <ellipse cx="158" cy="70" rx="18" ry="24" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <circle cx="152" cy="62" r="5" fill="#7A3B12" />
+      <ellipse cx="202" cy="70" rx="18" ry="24" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <circle cx="196" cy="72" r="5" fill="#7A3B12" />
+      <ellipse cx="246" cy="70" rx="18" ry="24" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <circle cx="240" cy="62" r="5" fill="#7A3B12" />
+      <ellipse cx="290" cy="70" rx="18" ry="24" fill={YEL} stroke={INK} strokeWidth="1.5" />
+      <circle cx="284" cy="72" r="5" fill="#7A3B12" />
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        まだらもようは なぜできる？
+      </text>
+    </svg>
+  );
+}
+
+function MccMove() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>遺伝の因子が、染色体の上で場所をかえる（1940〜50年代）</title>
+      <rect x="30" y="60" width="300" height="20" rx="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <rect x="80" y="58" width="30" height="24" rx="4" fill={RED} />
+      <rect x="230" y="58" width="30" height="24" rx="4" fill="#FFFFFF" stroke={RED} strokeWidth="2" strokeDasharray="3 2" />
+      <path d="M95 55 Q170 15 245 55" fill="none" stroke={RED} strokeWidth="2" />
+      <polygon points="239,49 247,58 236,57" fill={RED} />
+      <text x="95" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        動く因子（Ds）
+      </text>
+      <text x="170" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        場所をかえる
+      </text>
+      <text x="290" y="100" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        9番目の染色体
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1940〜50年代 マクリントック
+      </text>
+    </svg>
+  );
+}
+
+function MccSwitch() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>動く因子がとなりに来ると遺伝子ははたらかず、はなれるとまたはたらく</title>
+      <rect x="20" y="40" width="150" height="56" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="95" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        遺伝子＋動く因子
+      </text>
+      <text x="95" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はたらかない
+      </text>
+      <line x1="170" y1="68" x2="182" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="180,62 190,68 180,74" fill={INK} />
+      <rect x="190" y="40" width="150" height="56" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        動く因子がはなれる
+      </text>
+      <text x="265" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        またはたらく
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        遺伝子のスイッチ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -41609,6 +41892,17 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "pg-path": PgPath,
   "pg-aspirin": PgAspirin,
   "pg-use": PgUse,
+  "star-life": StarLife,
+  "chandra-whitedwarf": ChandraWhitedwarf,
+  "star-ends": StarEnds,
+  "star-elements": StarElements,
+  "star-earth": StarEarth,
+  "taube-ions": TaubeIons,
+  "taube-bridge": TaubeBridge,
+  "taube-use": TaubeUse,
+  "mcc-kernel": MccKernel,
+  "mcc-move": MccMove,
+  "mcc-switch": MccSwitch,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
