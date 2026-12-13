@@ -92,6 +92,7 @@ export const TOWNES: NobelLaureate = {
       "メーザー・レーザーの研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ノーマン・ラムジー（水素メーザーと原子時計）", href: "/learn/nobel/ramsey" },
     { label: "中学理科（光の性質）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・原子と光）", href: "/learn/ko-rika" },
     { label: "アインシュタイン（光のつぶ）", href: "/learn/nobel/einstein" },

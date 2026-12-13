@@ -42618,6 +42618,340 @@ function DrugList() {
   );
 }
 
+function OscQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子は決まった振動数の電波だけを吸いこむ。もっと正確にはかれないか</title>
+      <circle cx="80" cy="70" r="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="80" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        原子
+      </text>
+      <path d="M120 70 q8 -12 16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke={RED} strokeWidth="2" />
+      <text x="160" y="50" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        決まった振動数
+      </text>
+      <text x="280" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={BLUE}>
+        もっと正確に？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        原子の「時計」
+      </text>
+    </svg>
+  );
+}
+
+function OscTwo() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>原子の通り道のはなれた2か所で電波を当てると、ずっと正確にはかれる（1949年）</title>
+      <line x1="30" y1="70" x2="330" y2="70" stroke={BLUE} strokeWidth="2" strokeDasharray="4 3" />
+      <rect x="90" y="45" width="50" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="115" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電波1
+      </text>
+      <rect x="220" y="45" width="50" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="245" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電波2
+      </text>
+      <text x="45" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        原子の流れ
+      </text>
+      <line x1="140" y1="35" x2="220" y2="35" stroke={INK} strokeWidth="1.5" />
+      <text x="180" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        はなれた2か所
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1949年 ラムジー
+      </text>
+    </svg>
+  );
+}
+
+function OscClock() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>セシウム原子のふるえ91億9263万1770回を1秒とする（1967年から）</title>
+      <rect x="30" y="40" width="140" height="56" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="100" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        セシウム原子時計
+      </text>
+      <text x="100" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1秒の基準
+      </text>
+      <rect x="190" y="40" width="140" height="56" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1秒 =
+      </text>
+      <text x="260" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        91億9263万1770回のふるえ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        世界の時間の基準に
+      </text>
+    </svg>
+  );
+}
+
+function TrapQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>イオンや電子は速く動きまわる。1つだけとじこめれば正確に調べられる</title>
+      <circle cx="60" cy="60" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="95" cy="85" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="89" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="130" cy="60" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="130" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="165" cy="85" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="165" y="89" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="200" cy="60" r="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="200" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="130" y="120" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        速く動きまわる
+      </text>
+      <line x1="230" y1="70" x2="252" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="250,64 260,70 250,76" fill={INK} />
+      <circle cx="295" cy="70" r="24" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="295" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1つだけ
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1つをじっくり調べたい
+      </text>
+    </svg>
+  );
+}
+
+function TrapHold() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電気や磁石の力のわなで、イオンをせまい場所にとじこめる（1950年代）</title>
+      <ellipse cx="180" cy="70" rx="70" ry="40" fill="none" stroke={BLUE} strokeWidth="3" strokeDasharray="6 4" />
+      <circle cx="180" cy="70" r="10" fill={RED} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="20" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        電気や磁石の力のわな
+      </text>
+      <text x="300" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        とじこめる
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年代 ペニング・トラップ、パウル・トラップ
+      </text>
+    </svg>
+  );
+}
+
+function TrapSingle() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>わなの中の電子1つを見て、とても正確にはかった（1973年）</title>
+      <circle cx="120" cy="70" r="40" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="120" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        わな
+      </text>
+      <circle cx="120" cy="90" r="5" fill={RED} stroke={INK} strokeWidth="2" />
+      <text x="120" y="94" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="260" y="60" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={RED}>
+        電子1つ
+      </text>
+      <text x="260" y="82" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        10億分の数の正確さ
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1973年 デーメルト
+      </text>
+    </svg>
+  );
+}
+
+function RnaQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>酵素はすべてたんぱく質、RNA は遺伝の情報を運ぶものだと考えられていた</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        酵素
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        たんぱく質だけ？
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        RNA
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        情報を運ぶだけ？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        それまでの考え
+      </text>
+    </svg>
+  );
+}
+
+function RnaAltman() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>大腸菌の酵素は、たんぱく質と RNA でできていて、RNA だけでも切るはたらきをした（1978年から）</title>
+      <rect x="20" y="45" width="110" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="75" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たんぱく質＋RNA
+      </text>
+      <line x1="130" y1="70" x2="157" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="155,64 165,70 155,76" fill={INK} />
+      <rect x="165" y="45" width="90" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="210" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        RNA だけ
+      </text>
+      <line x1="255" y1="70" x2="272" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="270,64 280,70 270,76" fill={INK} />
+      <text x="315" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        切れた！
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1978年から アルトマン
+      </text>
+    </svg>
+  );
+}
+
+function RnaCech() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>RNA が、たんぱく質なしで自分を切ってつなぎかえた（1982年）</title>
+      <path d="M40 70 H150" stroke={BLUE} strokeWidth="4" />
+      <path d="M150 70 q30 -40 60 0" fill="none" stroke={RED} strokeWidth="4" />
+      <path d="M210 70 H320" stroke={BLUE} strokeWidth="4" />
+      <text x="180" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        自分で切りとる
+      </text>
+      <text x="180" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たんぱく質なし
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1982年 チェック
+      </text>
+    </svg>
+  );
+}
+
+function RnaUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>RNA の酵素（リボザイム）は、遺伝子のはさみや、生命のはじまりの手がかりになる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        リボザイム
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        遺伝子のはさみ
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        生命のはじまり
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        RNA も酵素になる
+      </text>
+    </svg>
+  );
+}
+
+function OncQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>がんをおこすウイルスはがん遺伝子をもつ。その遺伝子はどこから来た？</title>
+      <circle cx="90" cy="70" r="30" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ウイルス
+      </text>
+      <rect x="140" y="55" width="80" height="30" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        がん遺伝子
+      </text>
+      <text x="290" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        どこから来た？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        がん遺伝子のもと
+      </text>
+    </svg>
+  );
+}
+
+function OncProbe() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>探す道具（プローブ）で調べると、いろいろな生き物のふつうの細胞にもにた遺伝子があった</title>
+      <rect x="20" y="50" width="90" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="65" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        プローブ
+      </text>
+      <line x1="110" y1="70" x2="132" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="130,64 140,70 130,76" fill={INK} />
+      <circle cx="170" cy="70" r="18" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="170" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <circle cx="215" cy="70" r="18" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="215" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <circle cx="260" cy="70" r="18" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="260" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <circle cx="305" cy="70" r="18" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="305" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1970年代のなかごろ ふつうの細胞にもあった
+      </text>
+    </svg>
+  );
+}
+
+function OncCell() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>がん遺伝子はもとはふつうの細胞の遺伝子で、ウイルスが取りこんでいた</title>
+      <rect x="20" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="80" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ふつうの細胞の遺伝子
+      </text>
+      <line x1="140" y1="70" x2="182" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="180,64 190,70 180,76" fill={INK} />
+      <text x="165" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        取りこむ
+      </text>
+      <rect x="190" y="45" width="150" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ウイルスのがん遺伝子
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        自分の遺伝子がかわってがんになることも
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -43499,6 +43833,19 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "drug-h2": DrugH2,
   "drug-nucleic": DrugNucleic,
   "drug-list": DrugList,
+  "osc-question": OscQuestion,
+  "osc-two": OscTwo,
+  "osc-clock": OscClock,
+  "trap-question": TrapQuestion,
+  "trap-hold": TrapHold,
+  "trap-single": TrapSingle,
+  "rna-question": RnaQuestion,
+  "rna-altman": RnaAltman,
+  "rna-cech": RnaCech,
+  "rna-use": RnaUse,
+  "onc-question": OncQuestion,
+  "onc-probe": OncProbe,
+  "onc-cell": OncCell,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

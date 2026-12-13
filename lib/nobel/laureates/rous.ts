@@ -92,6 +92,7 @@ export const ROUS: NobelLaureate = {
       "がんのウイルスの研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ビショップ、ヴァーマス（がん遺伝子のもと）", href: "/learn/nobel/bishop" },
     { label: "中学理科（細胞のつくり）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・遺伝子とウイルス）", href: "/learn/ko-rika" },
     { label: "ルヴォフ（ウイルスと遺伝子）", href: "/learn/nobel/lwoff" },

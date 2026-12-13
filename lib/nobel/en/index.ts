@@ -280,6 +280,13 @@ import { HUBER_EN } from "./huber";
 import { JBLACK_EN } from "./jblack";
 import { ELION_EN } from "./elion";
 import { HITCHINGS_EN } from "./hitchings";
+import { RAMSEY_EN } from "./ramsey";
+import { DEHMELT_EN } from "./dehmelt";
+import { WPAUL_EN } from "./wpaul";
+import { ALTMAN_EN } from "./altman";
+import { CECH_EN } from "./cech";
+import { BISHOP_EN } from "./bishop";
+import { VARMUS_EN } from "./varmus";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -637,6 +644,13 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   jblack: JBLACK_EN,
   elion: ELION_EN,
   hitchings: HITCHINGS_EN,
+  ramsey: RAMSEY_EN,
+  dehmelt: DEHMELT_EN,
+  wpaul: WPAUL_EN,
+  altman: ALTMAN_EN,
+  cech: CECH_EN,
+  bishop: BISHOP_EN,
+  varmus: VARMUS_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
