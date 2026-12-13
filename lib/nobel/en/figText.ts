@@ -5563,4 +5563,31 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "フェリ磁性：反対の向きで、大きさがちがう":
         "Ferrimagnetism: opposite directions, different strengths",
     },
+    "voneuler-vesicle": {
+      "ノルアドレナリンは、小さなふくろ（小胞）の中にたくわえられている":
+        "Noradrenaline is stored inside tiny sacs (vesicles)",
+      小さなふくろ: "Tiny sac",
+      "（小胞）": "(vesicle)",
+      神経の末端の中: "Inside the nerve ending",
+    },
+    "gabor-photo": {
+      "写真にうつるのは、平らな（2次元の）像":
+        "A photograph shows a flat (two-dimensional) image",
+      奥行きのある物: "Object with depth",
+      "写真は平ら（2次元）": "The photograph is flat (2-D)",
+    },
+    "gabor-record": {
+      "物にあたった光と、参照光をいっしょにフィルムに記録する":
+        "Light from the object and the reference beam are recorded together on film",
+      光: "Light",
+      物: "Object",
+      "参照光（物にあたらない光）": "Reference beam (light not striking the object)",
+      フィルム: "Film",
+    },
+    "gabor-replay": {
+      "フィルムに参照光だけをあてると、奥行きのある像があらわれる":
+        "Shining only the reference beam on the film brings out an image with depth",
+      参照光だけ: "Reference beam only",
+      奥行きのある像: "Image with depth",
+    },
   };
