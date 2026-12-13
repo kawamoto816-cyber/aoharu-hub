@@ -42243,6 +42243,381 @@ function HgUse() {
   );
 }
 
+function NuQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ニュートリノはものにぶつかると電子を出すことがある。ニュートリノは1種類だけ？</title>
+      <circle cx="70" cy="70" r="16" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="12" fontWeight="900" {...T}>
+        ν
+      </text>
+      <line x1="88" y1="70" x2="142" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="140,64 150,70 140,76" fill={INK} />
+      <rect x="150" y="50" width="60" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        もの
+      </text>
+      <line x1="210" y1="70" x2="242" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="240,64 250,70 240,76" fill={INK} />
+      <circle cx="270" cy="70" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="270" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        電子
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ニュートリノは 1種類だけ？
+      </text>
+    </svg>
+  );
+}
+
+function NuBeam() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>加速器でニュートリノのビームをつくると、電子ではなくミューオンが出ることがあった（1962年）</title>
+      <rect x="15" y="50" width="70" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="50" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        加速器
+      </text>
+      <line x1="85" y1="70" x2="107" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="105,64 115,70 105,76" fill={INK} />
+      <circle cx="125" cy="70" r="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="125" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="143" cy="70" r="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="143" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="161" cy="70" r="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="161" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="179" cy="70" r="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="179" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="190" y1="70" x2="207" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="205,64 215,70 205,76" fill={INK} />
+      <rect x="215" y="50" width="60" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="245" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        もの
+      </text>
+      <line x1="275" y1="70" x2="287" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="285,64 295,70 285,76" fill={INK} />
+      <circle cx="318" cy="70" r="18" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="318" y="74" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        ミューオン
+      </text>
+      <text x="150" y="45" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        ニュートリノのビーム
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1962年 電子ではなくミューオンが出た
+      </text>
+    </svg>
+  );
+}
+
+function NuFamily() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>レプトンは家族のように組になる。電子と電子ニュートリノ、ミューオンとミュー・ニュートリノ</title>
+      <rect x="30" y="40" width="140" height="60" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電子の家族
+      </text>
+      <text x="100" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        電子 ＋ 電子ニュートリノ
+      </text>
+      <rect x="190" y="40" width="140" height="60" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="260" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ミューオンの家族
+      </text>
+      <text x="260" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ミューオン ＋ ミュー・ニュートリノ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        レプトンは組になっている
+      </text>
+    </svg>
+  );
+}
+
+function RcPhotosyn() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光合成は日光のエネルギーを化学のエネルギーにかえる。その中心は膜のたんぱく質</title>
+      <text x="50" y="40" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        日光
+      </text>
+      <line x1="60" y1="45" x2="140" y2="70" stroke={RED} strokeWidth="2" />
+      <rect x="40" y="70" width="280" height="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <rect x="140" y="60" width="80" height="44" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="86" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たんぱく質
+      </text>
+      <text x="280" y="62" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        膜
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        結晶にしにくく 形がわからない
+      </text>
+    </svg>
+  );
+}
+
+function RcCrystal() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1982年、膜のたんぱく質（反応中心）をきれいな結晶にした</title>
+      <rect x="110" y="40" width="24" height="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <rect x="140" y="40" width="24" height="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <rect x="170" y="40" width="24" height="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <rect x="200" y="40" width="24" height="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <rect x="110" y="70" width="24" height="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <rect x="140" y="70" width="24" height="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <rect x="170" y="70" width="24" height="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <rect x="200" y="70" width="24" height="24" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <text x="290" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={BLUE}>
+        きれいな結晶
+      </text>
+      <text x="180" y="130" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1982年 ミヒェル
+      </text>
+    </svg>
+  );
+}
+
+function RcXray() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>反応中心の結晶にX線を当てて、原子の位置を1つずつ決めた（1982〜85年）</title>
+      <rect x="20" y="50" width="80" height="40" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        X線
+      </text>
+      <line x1="100" y1="70" x2="132" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="130,64 140,70 130,76" fill={INK} />
+      <rect x="140" y="45" width="80" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        結晶
+      </text>
+      <line x1="220" y1="70" x2="242" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="240,64 250,70 240,76" fill={INK} />
+      <rect x="250" y="45" width="95" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="297.5" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        原子の位置
+      </text>
+      <text x="297.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1つずつ決める
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1982〜85年 3人の共同研究
+      </text>
+    </svg>
+  );
+}
+
+function RcStructure() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>反応中心のたんぱく質の立体のつくりがわかり、ほかの膜のたんぱく質を知る手がかりになった</title>
+      <rect x="30" y="40" width="130" height="56" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="95" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        反応中心の形
+      </text>
+      <text x="95" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        原子のレベルで
+      </text>
+      <line x1="160" y1="68" x2="192" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="190,62 200,68 190,74" fill={INK} />
+      <rect x="200" y="40" width="130" height="56" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ほかの膜のたんぱく質
+      </text>
+      <text x="265" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        イオンのポンプなど
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        膜のたんぱく質を知る手がかり
+      </text>
+    </svg>
+  );
+}
+
+function DrugReceptor() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>自然の物質をかえるだけでなく、体のしくみを知ってくすりを考える</title>
+      <rect x="20" y="45" width="140" height="50" rx="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="90" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        自然の物質
+      </text>
+      <text x="90" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        少しずつかえる
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="140" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="270" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        体のしくみから
+      </text>
+      <text x="270" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        くすりを考える
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        くすりづくりの新しい考え方
+      </text>
+    </svg>
+  );
+}
+
+function DrugBeta() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>アドレナリンの受容体をふさぐと、心臓がおちつく（1964年 ベータ遮断薬）</title>
+      <circle cx="60" cy="70" r="18" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="6" fontWeight="900" {...T}>
+        アドレナリン
+      </text>
+      <line x1="80" y1="70" x2="122" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="120,64 130,70 120,76" fill={INK} />
+      <rect x="130" y="45" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="175" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        受容体
+      </text>
+      <text x="175" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        心臓の細胞
+      </text>
+      <rect x="240" y="45" width="100" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="290" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ベータ遮断薬
+      </text>
+      <text x="290" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ふさぐ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1964年 心臓をおちつかせる
+      </text>
+    </svg>
+  );
+}
+
+function DrugH2() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>胃のヒスタミンの受容体をふさぐと胃酸がへる（1975年 シメチジン）</title>
+      <rect x="20" y="45" width="100" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ヒスタミン
+      </text>
+      <text x="70" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        H2受容体
+      </text>
+      <line x1="120" y1="70" x2="142" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="140,64 150,70 140,76" fill={INK} />
+      <rect x="150" y="45" width="90" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="195" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        胃酸
+      </text>
+      <text x="195" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        へる
+      </text>
+      <rect x="255" y="45" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="300" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        胃かいよう
+      </text>
+      <text x="300" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        手術がへった
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1975年 シメチジン
+      </text>
+    </svg>
+  );
+}
+
+function DrugNucleic() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ふつうの細胞と病気の細胞の、核酸のつくり方のちがいをねらう</title>
+      <rect x="20" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="85" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ふつうの細胞
+      </text>
+      <text x="85" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はたらきつづける
+      </text>
+      <rect x="210" y="45" width="130" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="275" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        がん・細菌・ウイルス
+      </text>
+      <text x="275" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はたらきを止める
+      </text>
+      <text x="180" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        ちがい
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        核酸のつくり方のちがいをねらう
+      </text>
+    </svg>
+  );
+}
+
+function DrugList() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>白血病、マラリア、移植、痛風、細菌、ヘルペスなどのくすりが生まれた</title>
+      <rect x="15" y="30" width="100" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65" y="46" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        白血病
+      </text>
+      <text x="65" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1950〜51年
+      </text>
+      <rect x="130" y="30" width="100" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="46" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        マラリア
+      </text>
+      <text x="180" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1950年
+      </text>
+      <rect x="245" y="30" width="100" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295" y="46" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        細菌の感染
+      </text>
+      <text x="295" y="60" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1956年
+      </text>
+      <rect x="15" y="80" width="100" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="65" y="96" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        移植
+      </text>
+      <text x="65" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1957年
+      </text>
+      <rect x="130" y="80" width="100" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="96" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        痛風
+      </text>
+      <text x="180" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1963年
+      </text>
+      <rect x="245" y="80" width="100" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="295" y="96" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ヘルペス
+      </text>
+      <text x="295" y="110" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1977年
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        たくさんのくすりが生まれた
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -43112,6 +43487,18 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "hg-cryptand": HgCryptand,
   "hg-host": HgHost,
   "hg-use": HgUse,
+  "nu-question": NuQuestion,
+  "nu-beam": NuBeam,
+  "nu-family": NuFamily,
+  "rc-photosyn": RcPhotosyn,
+  "rc-crystal": RcCrystal,
+  "rc-xray": RcXray,
+  "rc-structure": RcStructure,
+  "drug-receptor": DrugReceptor,
+  "drug-beta": DrugBeta,
+  "drug-h2": DrugH2,
+  "drug-nucleic": DrugNucleic,
+  "drug-list": DrugList,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

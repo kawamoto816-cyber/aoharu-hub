@@ -271,6 +271,15 @@ import { KAMULLER_EN } from "./kamuller";
 import { PEDERSEN_EN } from "./pedersen";
 import { CRAM_EN } from "./cram";
 import { LEHN_EN } from "./lehn";
+import { LEDERMAN_EN } from "./lederman";
+import { MSCHWARTZ_EN } from "./mschwartz";
+import { STEINBERGER_EN } from "./steinberger";
+import { HMICHEL_EN } from "./hmichel";
+import { DEISENHOFER_EN } from "./deisenhofer";
+import { HUBER_EN } from "./huber";
+import { JBLACK_EN } from "./jblack";
+import { ELION_EN } from "./elion";
+import { HITCHINGS_EN } from "./hitchings";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -619,6 +628,15 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   pedersen: PEDERSEN_EN,
   cram: CRAM_EN,
   lehn: LEHN_EN,
+  lederman: LEDERMAN_EN,
+  mschwartz: MSCHWARTZ_EN,
+  steinberger: STEINBERGER_EN,
+  hmichel: HMICHEL_EN,
+  deisenhofer: DEISENHOFER_EN,
+  huber: HUBER_EN,
+  jblack: JBLACK_EN,
+  elion: ELION_EN,
+  hitchings: HITCHINGS_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
