@@ -5493,4 +5493,40 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       磁場: "Magnetic fields",
       電磁流体力学: "Magnetohydrodynamics",
     },
+    "katz-nerve": {
+      "神経細胞から筋肉へ、つなぎ目（シナプス）で信号が伝わる":
+        "Signals pass from nerve cell to muscle at the junction (synapse)",
+      神経細胞: "Nerve cell",
+      神経の線維: "Nerve fibre",
+      筋肉: "Muscle",
+      シナプス: "Synapse",
+    },
+    "katz-measure": {
+      "電気のわずかな変化をはかって、信号が筋肉を動かすしくみを調べる":
+        "Measuring tiny electrical changes to study how signals move muscle",
+      "電気のわずかな変化をはかる（1950年代）": "Measuring tiny electrical changes (1950s)",
+    },
+    "katz-ach": {
+      "シナプスで、アセチルコリンが決まった量ずつ出される":
+        "At the synapse, acetylcholine is released in fixed amounts",
+      神経の末端: "Nerve ending",
+      筋肉: "Muscle",
+      アセチルコリンが決まった量ずつ出される: "Acetylcholine released in fixed amounts",
+    },
+    "axelrod-nor": {
+      "ノルアドレナリンは、危険なときなどに体のはたらきを高める信号を送る":
+        "Noradrenaline sends signals that heighten the body’s activity, e.g. in danger",
+      神経の末端: "Nerve ending",
+      ノルアドレナリン: "Noradrenaline",
+      はたらきを: "Heightens",
+      高める: "activity",
+    },
+    "axelrod-return": {
+      "ノルアドレナリンは、出されたあと、たくわえられていた場所へもどる":
+        "After release, noradrenaline returns to where it was stored",
+      たくわえ場所: "Store",
+      信号で出される: "Released by a signal",
+      "もとの場所へもどる（1957年）": "Returns to its store (1957)",
+      となりの細胞: "Neighbouring cell",
+    },
   };

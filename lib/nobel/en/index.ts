@@ -176,6 +176,8 @@ import { HASSEL_EN } from "./hassel";
 import { HERSHEY_EN } from "./hershey";
 import { LURIA_EN } from "./luria";
 import { ALFVEN_EN } from "./alfven";
+import { AXELROD_EN } from "./axelrod";
+import { KATZ_EN } from "./katz";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -429,6 +431,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   hershey: HERSHEY_EN,
   luria: LURIA_EN,
   alfven: ALFVEN_EN,
+  axelrod: AXELROD_EN,
+  katz: KATZ_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
