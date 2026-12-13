@@ -47039,6 +47039,224 @@ function SmellPattern() {
   );
 }
 
+function LightTwo() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光は波とつぶの両方の性質をもつ。電球とレーザーの光はどうちがう？</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#FDF3D0" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        電球の光
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ばらばら
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        レーザーの光
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        そろっている
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        光のちがいは？
+      </text>
+    </svg>
+  );
+}
+
+function FreqComb() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>くしの歯のような目盛りで、光の振動数をはかる（光周波数コム）</title>
+      <line x1="60" y1="95" x2="60" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="80" y1="95" x2="80" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="100" y1="95" x2="100" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="120" y1="95" x2="120" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="140" y1="95" x2="140" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="160" y1="95" x2="160" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="180" y1="95" x2="180" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="200" y1="95" x2="200" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="220" y1="95" x2="220" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="240" y1="95" x2="240" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="260" y1="95" x2="260" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="280" y1="95" x2="280" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="300" y1="95" x2="300" y2="45" stroke={BLUE} strokeWidth="3" />
+      <line x1="50" y1="95" x2="310" y2="95" stroke={INK} strokeWidth="2" />
+      <text x="180" y="115" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        約15けたの正確さ
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        2000年ごろ ホールとヘンシュ
+      </text>
+    </svg>
+  );
+}
+
+function CombUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>正確な時計、GPS の改良、自然の定数の研究などに役立つ</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        正確な時計
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        GPS
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        自然の定数
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        光の精密な測定から
+      </text>
+    </svg>
+  );
+}
+
+function MetaBond() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>炭素どうしの二重結合を、思いどおりに組みかえたい</title>
+      <circle cx="110" cy="70" r="16" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <line x1="126" y1="64" x2="214" y2="64" stroke={INK} strokeWidth="3" />
+      <line x1="126" y1="76" x2="214" y2="76" stroke={INK} strokeWidth="3" />
+      <circle cx="230" cy="70" r="16" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <text x="230" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C
+      </text>
+      <text x="170" y="100" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        二重結合
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function MetaDance() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>触媒の助けで、原子のグループが相手を交換する（メタセシス）</title>
+      <rect x="20" y="50" width="60" height="36" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="50" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        A＝B
+      </text>
+      <rect x="90" y="50" width="60" height="36" rx="8" fill="#FDE7E1" stroke={BLUE} strokeWidth="2" />
+      <text x="120" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        C＝D
+      </text>
+      <line x1="155" y1="68" x2="192" y2="68" stroke={INK} strokeWidth="2" />
+      <polygon points="190,62 200,68 190,74" fill={INK} />
+      <rect x="205" y="50" width="60" height="36" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="235" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        A＝C
+      </text>
+      <rect x="275" y="50" width="60" height="36" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="305" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        B＝D
+      </text>
+      <text x="178" y="45" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        触媒
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ダンスのパートナー交換（1971年 しくみの説明）
+      </text>
+    </svg>
+  );
+}
+
+function MetaUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>よくはたらく触媒（1990年）、空気で安定な触媒（1992年）で、くすりやプラスチックづくりに</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="64" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        触媒
+      </text>
+      <text x="70" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1990年 シュロック
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="64" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        触媒
+      </text>
+      <text x="180" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1992年 グラブス
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        くすり・プラスチック
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        環境にやさしいものづくり
+      </text>
+    </svg>
+  );
+}
+
+function PyloriStomach() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>胃かいようは、ストレスが原因と考えられ、くり返すことが多かった</title>
+      <path d="M100 40 C60 40, 60 110, 130 110 C220 110, 260 80, 260 50" fill="#FDE7E1" stroke={RED} strokeWidth="3" />
+      <text x="150" y="80" textAnchor="middle" fontSize="12" fontWeight="900" {...T} fill={RED}>
+        胃
+      </text>
+      <text x="290" y="40" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        強い酸
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        原因は何？
+      </text>
+    </svg>
+  );
+}
+
+function PyloriFound() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>胃にすむらせん形の細菌（ピロリ菌）が見つかった（1982年）</title>
+      <path d="M120 70 q10 -20 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke={BLUE} strokeWidth="5" />
+      <text x="180" y="105" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ヘリコバクター・ピロリ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1982年 マーシャルとウォレン
+      </text>
+    </svg>
+  );
+}
+
+function PyloriCure() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>抗生物質と胃酸をおさえるくすりで、胃かいようが治るようになった</title>
+      <rect x="20" y="45" width="140" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        抗生物質
+      </text>
+      <text x="90" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ＋胃酸をおさえるくすり
+      </text>
+      <line x1="160" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        胃かいようが治る
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ただし抗生物質の使いすぎに注意
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -48078,6 +48296,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "smell-question": SmellQuestion,
   "smell-receptor": SmellReceptor,
   "smell-pattern": SmellPattern,
+  "light-two": LightTwo,
+  "freq-comb": FreqComb,
+  "comb-use": CombUse,
+  "meta-bond": MetaBond,
+  "meta-dance": MetaDance,
+  "meta-use": MetaUse,
+  "pylori-stomach": PyloriStomach,
+  "pylori-found": PyloriFound,
+  "pylori-cure": PyloriCure,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

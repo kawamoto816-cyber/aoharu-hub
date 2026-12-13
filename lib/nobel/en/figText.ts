@@ -8137,4 +8137,58 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "脳の糸球体": "Glomeruli in the brain",
       "においは信号の組み合わせ": "A smell is a combination of signals",
     },
+    "light-two": {
+      "光は波とつぶの両方の性質をもつ。電球とレーザーの光はどうちがう？": "Light is both wave and particle. How does bulb light differ from laser light?",
+      "電球の光": "Bulb light",
+      "ばらばら": "Disordered",
+      "レーザーの光": "Laser light",
+      "そろっている": "Ordered",
+      "光のちがいは？": "What’s the difference?",
+    },
+    "freq-comb": {
+      "くしの歯のような目盛りで、光の振動数をはかる（光周波数コム）": "Measuring light frequency with comb-tooth markings (optical frequency comb)",
+      "約15けたの正確さ": "About 15-digit accuracy",
+      "2000年ごろ ホールとヘンシュ": "Around 2000: Hall and Hänsch",
+    },
+    "comb-use": {
+      "正確な時計、GPS の改良、自然の定数の研究などに役立つ": "Helps accurate clocks, better GPS and research on natural constants",
+      "正確な時計": "Accurate clocks",
+      "自然の定数": "Natural constants",
+      "光の精密な測定から": "From precise light measurement",
+    },
+    "meta-bond": {
+      "炭素どうしの二重結合を、思いどおりに組みかえたい": "Rearranging carbon–carbon double bonds at will",
+      "二重結合": "Double bond",
+    },
+    "meta-dance": {
+      "触媒の助けで、原子のグループが相手を交換する（メタセシス）": "With a catalyst, atom groups swap partners (metathesis)",
+      "触媒": "Catalyst",
+      "ダンスのパートナー交換（1971年 しくみの説明）": "Changing dance partners (1971 mechanism)",
+    },
+    "meta-use": {
+      "よくはたらく触媒（1990年）、空気で安定な触媒（1992年）で、くすりやプラスチックづくりに": "Efficient (1990) and air-stable (1992) catalysts for medicines and plastics",
+      "触媒": "Catalyst",
+      "1990年 シュロック": "1990: Schrock",
+      "1992年 グラブス": "1992: Grubbs",
+      "くすり・プラスチック": "Medicines, plastics",
+      "環境にやさしいものづくり": "Greener production",
+    },
+    "pylori-stomach": {
+      "胃かいようは、ストレスが原因と考えられ、くり返すことが多かった": "Ulcers were blamed on stress and often came back",
+      "胃": "Stomach",
+      "強い酸": "Strong acid",
+      "原因は何？": "What is the cause?",
+    },
+    "pylori-found": {
+      "胃にすむらせん形の細菌（ピロリ菌）が見つかった（1982年）": "A spiral bacterium living in the stomach (H. pylori) was found (1982)",
+      "ヘリコバクター・ピロリ": "Helicobacter pylori",
+      "1982年 マーシャルとウォレン": "1982: Marshall and Warren",
+    },
+    "pylori-cure": {
+      "抗生物質と胃酸をおさえるくすりで、胃かいようが治るようになった": "Antibiotics and acid reducers now cure ulcers",
+      "抗生物質": "Antibiotics",
+      "＋胃酸をおさえるくすり": "+ acid reducers",
+      "胃かいようが治る": "Ulcers cured",
+      "ただし抗生物質の使いすぎに注意": "But beware antibiotic overuse",
+    },
   };

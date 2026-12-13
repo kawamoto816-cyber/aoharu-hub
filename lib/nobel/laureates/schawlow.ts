@@ -87,6 +87,7 @@ export const SCHAWLOW: NobelLaureate = {
       "分光学の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "テオドール・ヘンシュ（スタンフォードの教え子）", href: "/learn/nobel/hansch" },
     { label: "ニコラス・ブルームバーゲン（同じ年に受賞）", href: "/learn/nobel/bloembergen" },
     { label: "カイ・シーグバーン（同じ年に受賞）", href: "/learn/nobel/kaisiegbahn" },
     { label: "チャールズ・タウンズ（いっしょに研究した）", href: "/learn/nobel/townes" },

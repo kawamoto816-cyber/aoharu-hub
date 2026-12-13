@@ -382,6 +382,14 @@ import { HERSHKO_EN } from "./hershko";
 import { IROSE_EN } from "./irose";
 import { AXEL_EN } from "./axel";
 import { LBUCK_EN } from "./lbuck";
+import { GLAUBER_EN } from "./glauber";
+import { JLHALL_EN } from "./jlhall";
+import { HANSCH_EN } from "./hansch";
+import { CHAUVIN_EN } from "./chauvin";
+import { GRUBBS_EN } from "./grubbs";
+import { SCHROCK_EN } from "./schrock";
+import { BMARSHALL_EN } from "./bmarshall";
+import { RWARREN_EN } from "./rwarren";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -841,6 +849,14 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   irose: IROSE_EN,
   axel: AXEL_EN,
   lbuck: LBUCK_EN,
+  glauber: GLAUBER_EN,
+  jlhall: JLHALL_EN,
+  hansch: HANSCH_EN,
+  chauvin: CHAUVIN_EN,
+  grubbs: GRUBBS_EN,
+  schrock: SCHROCK_EN,
+  bmarshall: BMARSHALL_EN,
+  rwarren: RWARREN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
