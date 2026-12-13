@@ -5643,4 +5643,56 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "両側からはさむ「サンドイッチ」。自然にはない形":
         "A “sandwich” held from both sides; a shape not found in nature",
     },
+    "giaever-wall": {
+      "古い物理学では通れないかべを、粒が通りぬけることがある（トンネル効果）":
+        "A particle can pass through a barrier older physics says it cannot (tunnel effect)",
+      かべ: "Barrier",
+      "粒（波でもある）": "Particle (also a wave)",
+      通りぬける: "Passes through",
+      "これを「トンネル効果」という": "This is called the “tunnel effect”",
+    },
+    "giaever-layer": {
+      "金属のあいだに、うすい酸化物の層をはさむ":
+        "A thin oxide layer sandwiched between metals",
+      金属: "Metal",
+      うすい酸化物の層: "Thin oxide layer",
+      "1958年から、うすい膜・トンネル効果・超伝導を研究":
+        "From 1958: research on thin films, tunnelling and superconductivity",
+      "超伝導：低い温度で、電気抵抗がまったくなくなる":
+        "Superconductivity: no electrical resistance at all at low temperature",
+    },
+    "giaever-super": {
+      "1960年、金属がふつうの状態でも超伝導の状態でも、うすい層でトンネル効果を示した":
+        "1960: tunnelling through a thin layer shown with metals both normal and superconducting",
+      ふつうの状態の金属: "Metal in normal state",
+      "トンネル効果 ○": "Tunnel effect ○",
+      超伝導の状態の金属: "Metal in superconducting state",
+      "うすい酸化物の層で示した（1960年）": "Shown with a thin oxide layer (1960)",
+      超伝導についての知識を広げた: "Broadened knowledge of superconductivity",
+      ノーベル財団の説明をもとにした図: "Diagram based on the Nobel Foundation’s explanation",
+    },
+    "josephson-tunnel": {
+      "超伝導体どうしのあいだでは、何が起きるのか":
+        "What happens between two superconductors?",
+      超伝導体: "Superconductor",
+      "あいだでは、何が起きる？": "What happens in between?",
+      電気抵抗がまったくない物質: "A material with no electrical resistance at all",
+    },
+    "josephson-sandwich": {
+      "2つの超伝導体のあいだに、うすい絶縁体をはさむ（1962年）":
+        "A thin insulator sandwiched between two superconductors (1962)",
+      超伝導体: "Superconductor",
+      うすい絶縁体: "Thin insulator",
+      "1962年、理論で考えた": "Worked out by theory in 1962",
+    },
+    "josephson-effects": {
+      "電圧なしでも電流が流れる。直流の電圧をかけると交流の電流が生まれる":
+        "Current flows with no voltage; a direct voltage produces an alternating current",
+      電圧をかけなくても: "Even with no voltage",
+      電流が流れる: "current flows",
+      直流の電圧をかけると: "Apply a direct voltage",
+      交流の電流が生まれる: "and an alternating current appears",
+      "「ジョセフソン効果」とよばれる": "Called the “Josephson effects”",
+      ノーベル財団の説明をもとにした図: "Diagram based on the Nobel Foundation’s explanation",
+    },
   };
