@@ -178,6 +178,8 @@ import { LURIA_EN } from "./luria";
 import { ALFVEN_EN } from "./alfven";
 import { AXELROD_EN } from "./axelrod";
 import { KATZ_EN } from "./katz";
+import { LELOIR_EN } from "./leloir";
+import { NEEL_EN } from "./neel";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -433,6 +435,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   alfven: ALFVEN_EN,
   axelrod: AXELROD_EN,
   katz: KATZ_EN,
+  leloir: LELOIR_EN,
+  neel: NEEL_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

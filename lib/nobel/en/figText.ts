@@ -5529,4 +5529,38 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "もとの場所へもどる（1957年）": "Returns to its store (1957)",
       となりの細胞: "Neighbouring cell",
     },
+    "leloir-carb": {
+      "炭水化物（糖やでんぷん）は、体の中でどうつくられ、変わるのか":
+        "How are carbohydrates (sugars and starch) made and changed in the body?",
+      糖: "Sugar",
+      "でんぷん・グリコーゲン": "Starch and glycogen",
+    },
+    "leloir-sugarnuc": {
+      "ヌクレオチドと糖がくっついた分子（糖ヌクレオチド）":
+        "A molecule of a nucleotide joined to a sugar (sugar nucleotide)",
+      ヌクレオチド: "Nucleotide",
+      糖: "Sugar",
+      "糖ヌクレオチド（1949年）": "Sugar nucleotide (1949)",
+    },
+    "leloir-build": {
+      "糖ヌクレオチドが、グリコーゲンやでんぷんをつくるときに糖をわたす":
+        "Sugar nucleotides donate sugar when glycogen and starch are made",
+      糖をわたす: "Donates sugar",
+      のびていく糖のくさり: "Growing sugar chain",
+      "（グリコーゲン・でんぷん）": "(glycogen, starch)",
+    },
+    "neel-ferro": {
+      "強磁性：小さな磁石がみな同じ向き":
+        "Ferromagnetism: the tiny magnets all point the same way",
+      "強磁性：みな同じ向き": "Ferromagnetism: all the same way",
+    },
+    "neel-anti": {
+      "反強磁性：となりあう小さな磁石が反対の向き":
+        "Antiferromagnetism: neighbouring tiny magnets point opposite ways",
+      "反強磁性：となりどうしが反対の向き": "Antiferromagnetism: neighbours point opposite ways",
+    },
+    "neel-ferri": {
+      "フェリ磁性：反対の向きで、大きさがちがう":
+        "Ferrimagnetism: opposite directions, different strengths",
+    },
   };
