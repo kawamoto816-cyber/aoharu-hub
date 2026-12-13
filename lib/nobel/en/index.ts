@@ -164,6 +164,8 @@ import { HARTLINE_EN } from "./hartline";
 import { NORRISH_EN } from "./norrish";
 import { PORTER_EN } from "./porter";
 import { WALD_EN } from "./wald";
+import { ALVAREZ_EN } from "./alvarez";
+import { HOLLEY_EN } from "./holley";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -405,6 +407,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   norrish: NORRISH_EN,
   porter: PORTER_EN,
   wald: WALD_EN,
+  alvarez: ALVAREZ_EN,
+  holley: HOLLEY_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

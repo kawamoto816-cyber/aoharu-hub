@@ -5315,4 +5315,35 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       光で形が変わる: "Shape changed by light",
       "→ 神経の信号へ": "→ to the nerve signal",
     },
+    "alvarez-hydrogen": {
+      "液体の水素を使った大きな泡箱から、たくさんの写真がとられた":
+        "A large liquid-hydrogen bubble chamber produced huge numbers of photographs",
+      液体の水素: "Liquid hydrogen",
+      何百万枚もの写真: "Millions of photographs",
+    },
+    "alvarez-analysis": {
+      "写真をコンピューターで調べ、新しい粒子を見つけた":
+        "Photographs examined by computer revealed new particles",
+      写真: "Photographs",
+      コンピューター: "Computer",
+      "新しい粒子（共鳴状態）": "New particles (resonance states)",
+    },
+    "nirenberg-flow": {
+      "遺伝の情報は DNA から RNA、タンパク質へと伝わる":
+        "Hereditary information passes from DNA to RNA to protein",
+      タンパク質: "Protein",
+      "1950年代にわかった、情報の流れ": "The flow of information known in the 1950s",
+    },
+    "holley-trna": {
+      "tRNA がアミノ酸をリボソームへ運ぶ": "tRNA carries amino acids to the ribosome",
+      "tRNA と アミノ酸": "tRNA and amino acid",
+      リボソーム: "Ribosome",
+      タンパク質をつくる場所: "Where proteins are made",
+    },
+    "holley-sequence": {
+      "10年かけて、tRNA のヌクレオチドのならびをすべて決めた":
+        "Over ten years, the whole nucleotide sequence of a tRNA was determined",
+      ヌクレオチドのならびをすべて決めた: "The whole nucleotide sequence determined",
+      "10年かけて、1964年の終わりに完成": "Ten years’ work, completed at the end of 1964",
+    },
   };
