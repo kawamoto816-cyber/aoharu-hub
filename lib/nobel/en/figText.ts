@@ -6163,4 +6163,25 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       ごくわずかな量もはかれる: "Even tiny amounts can be measured",
       血液の中のホルモンの量がわかる: "The amount of hormone in the blood is known",
     },
+    "rz-long": {
+      "DNA はとても長い分子。決まった場所で切る道具がほしい":
+        "DNA is a very long molecule. A tool to cut it at specific places is needed",
+      "とても長い DNA": "Very long DNA",
+      "決まった場所で切る道具は？": "A tool to cut it at specific places?",
+    },
+    "rz-cut": {
+      "制限酵素は、DNA の決まった並びのところで DNA を切る":
+        "A restriction enzyme cuts DNA where there is a particular sequence",
+      決まった並び: "Particular sequence",
+      制限酵素がここで切る: "The restriction enzyme cuts here",
+    },
+    "rz-use": {
+      "切った DNA の切れはしで、遺伝子の地図づくりや研究ができる":
+        "DNA fragments make gene mapping and research possible",
+      "DNA の切れはし": "DNA fragments",
+      遺伝子の地図: "Gene map",
+      つくりを調べる: "Study structure",
+      組みかえる: "Recombine",
+      遺伝子の研究の道具になった: "A tool for gene research",
+    },
   };
