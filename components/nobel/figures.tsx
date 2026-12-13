@@ -41671,6 +41671,350 @@ function LdlUse() {
   );
 }
 
+function EmLimit() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>光の顕微鏡では、光の波の長さ（約4000オングストローム）より小さいものは見えない</title>
+      <rect x="30" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        光の顕微鏡
+      </text>
+      <text x="90" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        約4000Åより小さいと…
+      </text>
+      <line x1="150" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <circle cx="250" cy="70" r="8" fill="#FFFFFF" stroke={GRAY} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="250" y="105" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        見えない？
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        原子や分子は どう見る？
+      </text>
+    </svg>
+  );
+}
+
+function EmLens() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>磁石のコイルが、電子の流れを集めるレンズになる（1933年 初めての電子顕微鏡）</title>
+      <line x1="30" y1="40" x2="150" y2="70" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="30" y1="100" x2="150" y2="70" stroke={BLUE} strokeWidth="1.5" />
+      <rect x="140" y="35" width="30" height="70" rx="6" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="155" y="125" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        磁石のコイル
+      </text>
+      <text x="70" y="30" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        電子の流れ
+      </text>
+      <text x="270" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        レンズになる
+      </text>
+      <text x="180" y="148" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1933年 ルスカ
+      </text>
+    </svg>
+  );
+}
+
+function EmUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子顕微鏡は1939年から売られ、生物学や医学などで使われる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1939年
+      </text>
+      <text x="70" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        売り出される
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        生物学・医学
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        約1Åまで
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        小さな世界を見る道具
+      </text>
+    </svg>
+  );
+}
+
+function StmTip() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>とがった針を表面から原子2つ分ほどはなして動かし、トンネル電流をはかる（1981年）</title>
+      <polygon points="170,20 190,20 182,78 178,78" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <circle cx="60" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="84" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="108" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="132" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="156" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="180" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="204" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="228" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="252" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="276" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <circle cx="300" cy="108" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="180" y1="80" x2="180" y2="95" stroke={RED} strokeWidth="2" strokeDasharray="2 2" />
+      <text x="255" y="50" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        トンネル電流
+      </text>
+      <text x="90" y="50" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        とがった針
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1981年 ビーニッヒとローラー
+      </text>
+    </svg>
+  );
+}
+
+function StmAtoms() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>針でなぞると、原子1つ1つのでこぼこが見える（点字を読むように）</title>
+      <path d="M30 90 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0" fill="none" stroke={RED} strokeWidth="2" />
+      <text x="180" y="45" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        原子1つ1つのでこぼこ
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        点字を読むように なぞる
+      </text>
+    </svg>
+  );
+}
+
+function RdQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子どうしがぶつかって新しい分子ができる。その瞬間に何がおきている？</title>
+      <circle cx="70" cy="70" r="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        A
+      </text>
+      <line x1="92" y1="70" x2="142" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="140,64 150,70 140,76" fill={INK} />
+      <text x="180" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        ぶつかる
+      </text>
+      <line x1="268" y1="70" x2="218" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="220,64 210,70 220,76" fill={INK} />
+      <circle cx="290" cy="70" r="20" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        B
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        その一瞬に 何がおきている？
+      </text>
+    </svg>
+  );
+}
+
+function RdBeams() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>2本の分子の流れを交わらせ、できた分子の動き・重さ・エネルギーをはかる（1960年代の終わり）</title>
+      <line x1="40" y1="30" x2="180" y2="80" stroke={BLUE} strokeWidth="3" />
+      <line x1="40" y1="130" x2="180" y2="80" stroke={BLUE} strokeWidth="3" />
+      <text x="70" y="25" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={BLUE}>
+        分子の流れ
+      </text>
+      <circle cx="180" cy="80" r="10" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="84" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="192" y1="80" x2="242" y2="80" stroke={INK} strokeWidth="2" />
+      <polygon points="240,74 250,80 240,86" fill={INK} />
+      <rect x="250" y="58" width="95" height="44" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="297.5" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        はかる
+      </text>
+      <text x="297.5" y="90" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        動き・重さ・エネルギー
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1960年代の終わり 分子線の方法
+      </text>
+    </svg>
+  );
+}
+
+function RdGlow() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>反応でできたばかりの分子は、よぶんなエネルギーをごく弱い赤外線として出す（1950年代の終わり）</title>
+      <circle cx="100" cy="70" r="26" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="100" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        新しい分子
+      </text>
+      <path d="M135 70 q8 -10 16 0 t16 0 t16 0 t16 0" fill="none" stroke={RED} strokeWidth="2" />
+      <text x="170" y="52" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        弱い赤外線
+      </text>
+      <rect x="220" y="50" width="110" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="275" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        光をはかる
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年代の終わり ポラニー
+      </text>
+    </svg>
+  );
+}
+
+function RdUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>反応の一瞬を調べる「反応動力学」は、燃える化学や大気の化学に役立つ</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        反応動力学
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        燃える化学
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        大気の化学
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        反応の一瞬を調べる
+      </text>
+    </svg>
+  );
+}
+
+function GfQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1つの細胞が分かれてふえ、いろいろな細胞になる。それを何が決める？</title>
+      <circle cx="50" cy="70" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="50" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="66" y1="70" x2="88" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="86,64 96,70 86,76" fill={INK} />
+      <circle cx="110" cy="60" r="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="110" cy="82" r="10" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="110" y="86" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="124" y1="70" x2="146" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="144,64 154,70 144,76" fill={INK} />
+      <circle cx="170" cy="50" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="170" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="192" cy="50" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="192" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="170" cy="72" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="170" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="192" cy="72" r="9" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="192" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="290" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        何が決める？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞のふえ方と 育ち方
+      </text>
+    </svg>
+  );
+}
+
+function GfNgf() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ネズミのがんの細胞が、ニワトリの胚の神経をぐんぐんのばした（1952年）</title>
+      <rect x="20" y="50" width="100" height="40" rx="8" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ネズミのがん細胞
+      </text>
+      <line x1="120" y1="70" x2="152" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="150,64 160,70 150,76" fill={INK} />
+      <line x1="205" y1="70" x2="245.0" y2="70.0" stroke={BLUE} strokeWidth="2" />
+      <line x1="205" y1="70" x2="232.86826837388662" y2="98.69424363598091" stroke={BLUE} strokeWidth="2" />
+      <line x1="205" y1="70" x2="203.83201910794844" y2="109.98294412166021" stroke={BLUE} strokeWidth="2" />
+      <line x1="205" y1="70" x2="175.50425137835018" y2="97.01852722204603" stroke={BLUE} strokeWidth="2" />
+      <line x1="205" y1="70" x2="165.0682089682099" y2="67.6650342628968" stroke={BLUE} strokeWidth="2" />
+      <line x1="205" y1="70" x2="178.85425516545553" y2="39.72790018768287" stroke={BLUE} strokeWidth="2" />
+      <line x1="205" y1="70" x2="208.49995933757785" y2="30.153415646566373" stroke={BLUE} strokeWidth="2" />
+      <line x1="205" y1="70" x2="236.02263514041" y2="44.749334485107134" stroke={BLUE} strokeWidth="2" />
+      <circle cx="205" cy="70" r="16" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="205" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        神経
+      </text>
+      <text x="300" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        ぐんぐんのびる
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1952年 神経成長因子（NGF）
+      </text>
+    </svg>
+  );
+}
+
+function GfEgf() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>だ液せんからとったものを注射すると、生まれたばかりのネズミの目が早くひらき、歯が早く生えた</title>
+      <rect x="20" y="50" width="100" height="40" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        だ液せんの物質
+      </text>
+      <line x1="120" y1="70" x2="142" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="140,64 150,70 140,76" fill={INK} />
+      <rect x="150" y="45" width="190" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="245" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        目が早くひらく・歯が早く生える
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        上皮成長因子（EGF）
+      </text>
+    </svg>
+  );
+}
+
+function GfUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>成長因子は、きずの治り、神経、がんなどの理解に役立つ</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        きずの治り
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        神経のきず
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        がん
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        細胞のふえ方をきめる物質
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -42519,6 +42863,19 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ldl-carry": LdlCarry,
   "ldl-receptor": LdlReceptor,
   "ldl-use": LdlUse,
+  "em-limit": EmLimit,
+  "em-lens": EmLens,
+  "em-use": EmUse,
+  "stm-tip": StmTip,
+  "stm-atoms": StmAtoms,
+  "rd-question": RdQuestion,
+  "rd-beams": RdBeams,
+  "rd-glow": RdGlow,
+  "rd-use": RdUse,
+  "gf-question": GfQuestion,
+  "gf-ngf": GfNgf,
+  "gf-egf": GfEgf,
+  "gf-use": GfUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

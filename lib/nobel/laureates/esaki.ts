@@ -111,6 +111,7 @@ export const ESAKI: NobelLaureate = {
       "この研究の経済効果を金額で示した公的な資料は、今回さがした範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ビーニッヒ、ローラー（トンネル効果で原子を見る顕微鏡）", href: "/learn/nobel/binnig" },
     { label: "中学理科（電流と電子）", href: "/learn/chu-rika" },
     { label: "高校理科（物理・電子と原子）", href: "/learn/ko-rika" },
     {
