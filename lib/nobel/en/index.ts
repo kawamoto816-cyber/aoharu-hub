@@ -247,6 +247,12 @@ import { CHANDRASEKHAR_EN } from "./chandrasekhar";
 import { FOWLER_EN } from "./fowler";
 import { TAUBE_EN } from "./taube";
 import { MCCLINTOCK_EN } from "./mcclintock";
+import { RUBBIA_EN } from "./rubbia";
+import { MEER_EN } from "./meer";
+import { MERRIFIELD_EN } from "./merrifield";
+import { JERNE_EN } from "./jerne";
+import { KOHLER_EN } from "./kohler";
+import { MILSTEIN_EN } from "./milstein";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -571,6 +577,12 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   fowler: FOWLER_EN,
   taube: TAUBE_EN,
   mcclintock: MCCLINTOCK_EN,
+  rubbia: RUBBIA_EN,
+  meer: MEER_EN,
+  merrifield: MERRIFIELD_EN,
+  jerne: JERNE_EN,
+  kohler: KOHLER_EN,
+  milstein: MILSTEIN_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

@@ -41076,6 +41076,383 @@ function MccSwitch() {
   );
 }
 
+function WzForces() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>自然の4つの基本的な力の1つ「弱い力」をつたえる粒子 W と Z は、まだ見つかっていなかった</title>
+      <rect x="15" y="30" width="75" height="34" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="52.5" y="51" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        重力
+      </text>
+      <rect x="100" y="30" width="75" height="34" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="137.5" y="51" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        電磁気の力
+      </text>
+      <rect x="185" y="30" width="75" height="34" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="222.5" y="51" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        弱い力
+      </text>
+      <rect x="270" y="30" width="75" height="34" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="307.5" y="51" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        強い力
+      </text>
+      <text x="222" y="90" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        W と Z は どこに？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ベータ崩壊や 太陽の中の反応
+      </text>
+    </svg>
+  );
+}
+
+function WzCollide() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>陽子と反陽子をとても速くして、正面からぶつける（1976年の提案）</title>
+      <circle cx="60" cy="70" r="18" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        陽子
+      </text>
+      <line x1="80" y1="70" x2="152" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="150,64 160,70 150,76" fill={INK} />
+      <circle cx="300" cy="70" r="18" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="300" y="74" textAnchor="middle" fontSize="7" fontWeight="900" {...T}>
+        反陽子
+      </text>
+      <line x1="280" y1="70" x2="208" y2="70" stroke={RED} strokeWidth="2" />
+      <polygon points="210,64 200,70 210,76" fill={RED} />
+      <text x="180" y="74" textAnchor="middle" fontSize="11" fontWeight="900" {...T} fill={RED}>
+        ドン
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1976年 ルビアの提案
+      </text>
+    </svg>
+  );
+}
+
+function WzCooling() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>反陽子を加速器のリングにたくさんためて、こい束にする</title>
+      <circle cx="180" cy="70" r="45" fill="none" stroke={BLUE} strokeWidth="6" />
+      <circle cx="225.0" cy="70.0" r="3" fill={RED} />
+      <circle cx="222.3" cy="85.4" r="3" fill={RED} />
+      <circle cx="214.4" cy="99.0" r="3" fill={RED} />
+      <circle cx="202.4" cy="109.0" r="3" fill={RED} />
+      <circle cx="187.6" cy="114.3" r="3" fill={RED} />
+      <circle cx="172.0" cy="114.3" r="3" fill={RED} />
+      <circle cx="157.3" cy="108.8" r="3" fill={RED} />
+      <circle cx="145.3" cy="98.7" r="3" fill={RED} />
+      <circle cx="137.6" cy="85.1" r="3" fill={RED} />
+      <circle cx="135.0" cy="69.6" r="3" fill={RED} />
+      <circle cx="137.9" cy="54.2" r="3" fill={RED} />
+      <circle cx="145.8" cy="40.7" r="3" fill={RED} />
+      <circle cx="157.9" cy="30.8" r="3" fill={RED} />
+      <circle cx="172.7" cy="25.6" r="3" fill={RED} />
+      <circle cx="188.4" cy="25.8" r="3" fill={RED} />
+      <circle cx="203.0" cy="31.3" r="3" fill={RED} />
+      <circle cx="214.9" cy="41.6" r="3" fill={RED} />
+      <circle cx="222.5" cy="55.3" r="3" fill={RED} />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        リング
+      </text>
+      <text x="300" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        反陽子を
+      </text>
+      <text x="300" y="75" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たくさんためる
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ファンデルメールの方法
+      </text>
+    </svg>
+  );
+}
+
+function WzFound() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1983年、W と Z が見つかった。10億回ほどぶつけて、やっと10個ほど</title>
+      <circle cx="110" cy="70" r="28" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="110" y="74" textAnchor="middle" fontSize="14" fontWeight="900" {...T}>
+        W
+      </text>
+      <circle cx="250" cy="70" r="28" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="250" y="74" textAnchor="middle" fontSize="14" fontWeight="900" {...T}>
+        Z
+      </text>
+      <text x="180" y="125" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1983年 発見
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        10億回ほどぶつけて やっと10個ほど
+      </text>
+    </svg>
+  );
+}
+
+function SppsProblem() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>1回ごとにまじりものを取りのぞくのが大変。90%の成功を100回くり返すと0.003%しかのこらない</title>
+      <circle cx="40" cy="60" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="40" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="85" cy="60" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="85" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="130" cy="60" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="130" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="175" cy="60" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="175" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="220" cy="60" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="220" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="265" cy="60" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="265" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="310" cy="60" r="14" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="310" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="105" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        1回90% × 100回 → 0.003%
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        まじりものを取りのぞくのが大変
+      </text>
+    </svg>
+  );
+}
+
+function SppsSolid() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>のびていくくさりを固体のつぶにつなぎ、1つ足すごとに洗い流す（1960年代のはじめ）</title>
+      <circle cx="60" cy="70" r="24" fill="#EEEEEE" stroke={INK} strokeWidth="2" />
+      <text x="60" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        固体
+      </text>
+      <circle cx="100" cy="70" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="100" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="130" cy="70" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="130" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="160" cy="70" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="160" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="190" cy="70" r="11" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="190" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="300" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1つ足して
+      </text>
+      <text x="300" y="76" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        洗い流す
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1960年代のはじめ メリフィールド
+      </text>
+    </svg>
+  );
+}
+
+function SppsUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>この方法は機械で自動でできるようになり、くすりや遺伝子の研究に使われている</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        自動の機械
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        新しいくすり
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        遺伝子の研究
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        ペプチドとタンパク質の化学をかえた
+      </text>
+    </svg>
+  );
+}
+
+function AbWhat() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>抗体は抗原にくっついてはたらきを止める。1つの細胞がつくる抗体は1種類</title>
+      <circle cx="70" cy="70" r="26" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        細胞
+      </text>
+      <line x1="98" y1="70" x2="142" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="140,64 150,70 140,76" fill={INK} />
+      <text x="195" y="66" textAnchor="middle" fontSize="22" fontWeight="900" {...T} fill={BLUE}>
+        Y
+      </text>
+      <text x="195" y="95" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={BLUE}>
+        抗体
+      </text>
+      <circle cx="290" cy="70" r="22" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="290" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        抗原
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1つの細胞 → 1種類の抗体
+      </text>
+    </svg>
+  );
+}
+
+function JerneSelect() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>抗体ははじめからいろいろでき、入ってきた抗原がいちばん合うものを選ぶ（1955年）</title>
+      <text x="60" y="70" textAnchor="middle" fontSize="20" fontWeight="900" {...T} fill={BLUE}>
+        Y
+      </text>
+      <text x="100" y="70" textAnchor="middle" fontSize="20" fontWeight="900" {...T} fill={BLUE}>
+        Y
+      </text>
+      <text x="140" y="70" textAnchor="middle" fontSize="20" fontWeight="900" {...T} fill={BLUE}>
+        Y
+      </text>
+      <text x="180" y="70" textAnchor="middle" fontSize="20" fontWeight="900" {...T} fill={BLUE}>
+        Y
+      </text>
+      <text x="220" y="70" textAnchor="middle" fontSize="20" fontWeight="900" {...T} fill={BLUE}>
+        Y
+      </text>
+      <rect x="135" y="42" width="50" height="40" rx="6" fill="none" stroke={RED} strokeWidth="2" />
+      <circle cx="300" cy="60" r="20" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="300" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        抗原
+      </text>
+      <text x="160" y="110" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        いちばん合うものを選ぶ
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1955年 イェルネの考え
+      </text>
+    </svg>
+  );
+}
+
+function JerneNetwork() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>抗体どうしもくっつき合ってつりあう。抗原が入るとつりあいがくずれる（1974年）</title>
+      <text x="90" y="60" textAnchor="middle" fontSize="20" fontWeight="900" {...T} fill={BLUE}>
+        Y
+      </text>
+      <text x="130" y="60" textAnchor="middle" fontSize="20" fontWeight="900" {...T} fill={BLUE}>
+        Y
+      </text>
+      <text x="110" y="90" textAnchor="middle" fontSize="20" fontWeight="900" {...T} fill={BLUE}>
+        Y
+      </text>
+      <line x1="98" y1="55" x2="122" y2="55" stroke={INK} strokeWidth="1.5" />
+      <line x1="98" y1="70" x2="108" y2="78" stroke={INK} strokeWidth="1.5" />
+      <text x="110" y="120" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        つりあい
+      </text>
+      <line x1="160" y1="70" x2="202" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="200,64 210,70 200,76" fill={INK} />
+      <circle cx="255" cy="70" r="22" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="255" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        抗原
+      </text>
+      <text x="255" y="115" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        くずれる → 反応
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1974年 ネットワーク説
+      </text>
+    </svg>
+  );
+}
+
+function Hybridoma() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>抗体をつくる細胞と、ふえつづけるがんの細胞をくっつけると、1種類の抗体をつくりつづける（1975年）</title>
+      <circle cx="55" cy="55" r="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="55" y="59" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        抗体を
+      </text>
+      <text x="55" y="95" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        つくる細胞
+      </text>
+      <text x="105" y="60" textAnchor="middle" fontSize="14" fontWeight="900" {...T}>
+        ＋
+      </text>
+      <circle cx="150" cy="55" r="22" fill="#FDE7E1" stroke={RED} strokeWidth="2" />
+      <text x="150" y="59" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ふえる
+      </text>
+      <text x="150" y="95" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        がんの細胞
+      </text>
+      <line x1="178" y1="55" x2="207" y2="55" stroke={INK} strokeWidth="2" />
+      <polygon points="205,49 215,55 205,61" fill={INK} />
+      <circle cx="255" cy="55" r="26" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="255" y="59" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        くっついた
+      </text>
+      <text x="255" y="100" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1種類の抗体を
+      </text>
+      <text x="255" y="112" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        つくりつづける
+      </text>
+      <text x="180" y="145" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1975年 ケーラーとミルスタイン
+      </text>
+    </svg>
+  );
+}
+
+function MabUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>モノクローナル抗体は、病気を見分けること、研究、治療などに使われる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        病気を見分ける
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        ウイルスの研究
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        治療
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        モノクローナル抗体の使いみち
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -41903,6 +42280,18 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "mcc-kernel": MccKernel,
   "mcc-move": MccMove,
   "mcc-switch": MccSwitch,
+  "wz-forces": WzForces,
+  "wz-collide": WzCollide,
+  "wz-cooling": WzCooling,
+  "wz-found": WzFound,
+  "spps-problem": SppsProblem,
+  "spps-solid": SppsSolid,
+  "spps-use": SppsUse,
+  "ab-what": AbWhat,
+  "jerne-select": JerneSelect,
+  "jerne-network": JerneNetwork,
+  "hybridoma": Hybridoma,
+  "mab-use": MabUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

@@ -105,6 +105,7 @@ export const SANGER: NobelLaureate = {
       "タンパク質の構造の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "セーサル・ミルスタイン（いっしょに研究した）", href: "/learn/nobel/milstein" },
     {
       label: "ウォルター・ギルバート（1980年に同じ賞・DNA の読み方）",
       href: "/learn/nobel/gilbert",
