@@ -6118,4 +6118,49 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       の考え: "structures",
       いろいろな分野で使われている: "Used in many fields",
     },
+    "vanvleck-impurity": {
+      "結晶の中にほかの原子を入れると、性質が変わることがある":
+        "Putting other atoms into a crystal can change its properties",
+      "結晶の中に入った ほかの原子（赤）": "Other atoms inside the crystal (red)",
+      性質が: "Do properties",
+      "変わる？": "change?",
+    },
+    "vanvleck-field": {
+      "結晶の中の電気の力（結晶場）が、入りこんだ原子にどうはたらくか（1930年代）":
+        "How the electric forces in a crystal (crystal field) act on an inserted atom (1930s)",
+      まわりからの: "Electric forces",
+      電気の力: "from around it",
+      "（結晶場）": "(crystal field)",
+      "1930年代 ヴァン・ヴレック": "1930s: Van Vleck",
+    },
+    "vanvleck-moment": {
+      "電子どうしのはたらき合いで、結晶の中のところどころに小さな磁石ができる":
+        "Electron interactions create tiny magnets here and there in the crystal",
+      小さな磁石: "Tiny magnet",
+      "（磁気モーメント）": "(magnetic moment)",
+      電子どうしのはたらき合いでできる: "Formed by interactions between electrons",
+    },
+    "yalow-tiny": {
+      "血液の中のホルモンは、とてもわずかな量しかない":
+        "Hormones are present in the blood only in tiny amounts",
+      血液: "Blood",
+      ホルモンは: "Hormones are",
+      ほんのわずか: "only a tiny amount",
+      "どうはかる？": "How to measure?",
+    },
+    "yalow-tracer": {
+      "放射線を出すヨウ素を目印にして、インスリンなどのホルモンを追いかける":
+        "Tracking hormones such as insulin with radioactive iodine as a marker",
+      ホルモン: "Hormone",
+      "ヨウ素（I）の目印をつけた ホルモン": "Hormone marked with iodine (I)",
+      目印の放射線で: "Tracked by",
+      追いかける: "the marker’s radiation",
+    },
+    "yalow-measure": {
+      "ラジオイムノアッセイで、ごくわずかな物質の量をはかれるようになった":
+        "Radioimmunoassay made it possible to measure tiny amounts of substances",
+      ラジオイムノアッセイ: "Radioimmunoassay",
+      ごくわずかな量もはかれる: "Even tiny amounts can be measured",
+      血液の中のホルモンの量がわかる: "The amount of hormone in the blood is known",
+    },
   };

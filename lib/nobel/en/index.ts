@@ -208,6 +208,8 @@ import { TING_EN } from "./ting";
 import { MOTT_EN } from "./mott";
 import { PANDERSON_EN } from "./panderson";
 import { PRIGOGINE_EN } from "./prigogine";
+import { VANVLECK_EN } from "./vanvleck";
+import { YALOW_EN } from "./yalow";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -493,6 +495,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   mott: MOTT_EN,
   panderson: PANDERSON_EN,
   prigogine: PRIGOGINE_EN,
+  vanvleck: VANVLECK_EN,
+  yalow: YALOW_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,
