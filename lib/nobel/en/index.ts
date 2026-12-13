@@ -168,6 +168,8 @@ import { ALVAREZ_EN } from "./alvarez";
 import { HOLLEY_EN } from "./holley";
 import { KHORANA_EN } from "./khorana";
 import { NIRENBERG_EN } from "./nirenberg";
+import { ONSAGER_EN } from "./onsager";
+import { BARTON_EN } from "./barton";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -413,6 +415,8 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   holley: HOLLEY_EN,
   khorana: KHORANA_EN,
   nirenberg: NIRENBERG_EN,
+  onsager: ONSAGER_EN,
+  barton: BARTON_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

@@ -5372,4 +5372,43 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "1種類だけのくさり": "Chain of one kind only",
       遺伝暗号の最初のピース: "The first piece of the genetic code",
     },
+    "onsager-heat": {
+      "熱力学は、熱がほかのエネルギーに変わることを、原子や分子の動きで表す":
+        "Thermodynamics describes heat turning into other energy through the motion of atoms and molecules",
+      "熱（分子の動き）": "Heat (molecular motion)",
+      ほかのエネルギー: "Other energy",
+    },
+    "onsager-oneway": {
+      "一方向にしか進まない変化（不可逆過程）":
+        "Changes that go in one direction only (irreversible processes)",
+      進む: "Proceeds",
+      "✕ もとにはもどらない": "✕ does not go back",
+    },
+    "onsager-relations": {
+      "不可逆過程の式のあいだのつながりを、相反定理としてまとめた":
+        "The links between equations of irreversible processes, gathered as the reciprocal relations",
+      いろいろな式: "Various equations",
+      相反定理: "Reciprocal relations",
+      "（1931年）": "(1931)",
+    },
+    "barton-flexible": {
+      "炭素の化合物のつくりは、ある程度やわらかい":
+        "The structure of carbon compounds is somewhat flexible",
+      "少し回る・まがる": "Turns and bends a little",
+      "結びつきは、完全にかたくはない": "The bonds are not completely rigid",
+    },
+    "barton-shapes": {
+      "同じ分子が、ちがうかたちをとることがある":
+        "The same molecule can take different shapes",
+      "かたち 1": "Shape 1",
+      "かたち 2": "Shape 2",
+      "かたちによって、反応のしかたが変わる": "How it reacts depends on its shape",
+    },
+    "barton-steroid": {
+      "ステロイドのような、環がつながった分子には、とりやすいかたちがある":
+        "Molecules of linked rings, such as steroids, have preferred shapes",
+      反応を: "Predict",
+      予想: "reactions",
+      "環がつながった分子（ステロイドなど）": "Molecules of linked rings (steroids, etc.)",
+    },
   };
