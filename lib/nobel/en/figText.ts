@@ -5979,4 +5979,32 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       "鏡にうつした2つの形（右手と左手のよう）": "Two mirror-image forms (like right and left hands)",
       鏡: "Mirror",
     },
+    "blumberg-liver": {
+      "黄疸は肝臓の炎症からおこる。肝炎は何によっておこり、どう広がるのか":
+        "Jaundice comes from liver inflammation. What causes hepatitis, and how does it spread?",
+      肝臓: "Liver",
+      "炎症 → 黄疸（体が黄色くなる）": "Inflammation → jaundice (the body turns yellow)",
+      "何がもと？": "What causes it?",
+      "どう広がる？": "How does it spread?",
+    },
+    "blumberg-blood": {
+      "世界のいろいろな地域の人の血液を調べるうちに、B型肝炎のもとを見つけた（1969年ごろ）":
+        "Studying blood from many parts of the world, he found the agent of hepatitis B (around 1969)",
+      "世界の いろいろな地域の血液": "Blood from many parts of the world",
+      B型肝炎: "Hepatitis B",
+      のもと: "agent",
+      "1969年ごろ 思いがけず見つけた": "Found unexpectedly, around 1969",
+    },
+    "blumberg-vaccine": {
+      "見つけたウイルスから、ワクチンと、輸血で広がるのをふせぐ検査が生まれた":
+        "From the virus came a vaccine and tests to stop spread through transfusion",
+      ウイルス: "Virus",
+      ワクチン: "Vaccine",
+      輸血の検査: "Transfusion screening",
+      病気が: "Stopping",
+      広がるのを: "the disease",
+      ふせぐ: "from spreading",
+      もっていても病気にならない人もいるウイルス:
+        "A virus some carriers have without falling ill",
+    },
   };
