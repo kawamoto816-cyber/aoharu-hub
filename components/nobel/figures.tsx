@@ -43452,6 +43452,260 @@ function IonOpen() {
   );
 }
 
+function DetQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>粒子がぶつかってとび出す。その通り道をすばやく記録したい</title>
+      <circle cx="180" cy="70" r="12" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="180" y1="70" x2="247" y2="85" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="180" y1="70" x2="205" y2="117" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="180" y1="70" x2="139" y2="110" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="180" y1="70" x2="111" y2="77" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="180" y1="70" x2="134" y2="32" stroke={BLUE} strokeWidth="1.5" />
+      <line x1="180" y1="70" x2="213" y2="26" stroke={BLUE} strokeWidth="1.5" />
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        通り道を すばやく記録したい
+      </text>
+    </svg>
+  );
+}
+
+function DetWires() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>ガスの箱にたくさんの細い線をならべ、粒子が通ると近くの線に電流が流れる（1968年）</title>
+      <rect x="40" y="30" width="200" height="80" rx="6" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <line x1="55" y1="30" x2="55" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="73" y1="30" x2="73" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="91" y1="30" x2="91" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="109" y1="30" x2="109" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="127" y1="30" x2="127" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="145" y1="30" x2="145" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="163" y1="30" x2="163" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="181" y1="30" x2="181" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="199" y1="30" x2="199" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="217" y1="30" x2="217" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="235" y1="30" x2="235" y2="110" stroke={GRAY} strokeWidth="1" />
+      <line x1="20" y1="110" x2="260" y2="30" stroke={RED} strokeWidth="2.5" />
+      <text x="300" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        線に電流
+      </text>
+      <text x="300" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        → コンピューター
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1968年 シャルパク
+      </text>
+    </svg>
+  );
+}
+
+function DetUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>記録が約1000倍速くなり、10億回に1回のできごとも見つけられる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        約1000倍速い
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="64" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        10億回に1回
+      </text>
+      <text x="180" y="78" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        めずらしいできごと
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        医学・生物学
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        粒子の検出器の進歩
+      </text>
+    </svg>
+  );
+}
+
+function EtQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>分子から分子へ電子がうつる。その速さはどう決まる？</title>
+      <circle cx="90" cy="70" r="26" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        分子A
+      </text>
+      <circle cx="270" cy="70" r="26" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="270" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        分子B
+      </text>
+      <line x1="118" y1="70" x2="234" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="232,64 242,70 232,76" fill={INK} />
+      <text x="180" y="60" textAnchor="middle" fontSize="10" fontWeight="900" {...T} fill={RED}>
+        電子
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        うつる速さは どう決まる？
+      </text>
+    </svg>
+  );
+}
+
+function EtTheory() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>電子がうつるには、まわりの分子や液体の形とエネルギーが少しかわる必要がある（1956〜65年）</title>
+      <circle cx="120" cy="70" r="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="120" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        A
+      </text>
+      <circle cx="240" cy="70" r="22" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="240" y="74" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        B
+      </text>
+      <circle cx="60" cy="118" r="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="60" y="122" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="108" cy="25" r="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="108" y="29" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="156" cy="118" r="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="156" y="122" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="204" cy="25" r="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="204" y="29" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="252" cy="118" r="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="252" y="122" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <circle cx="300" cy="25" r="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="300" y="29" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        電子
+      </text>
+      <text x="180" y="150" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        まわりも少しかわる（1956〜65年 マーカス）
+      </text>
+    </svg>
+  );
+}
+
+function EtInverted() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>押す力が大きすぎると、かえって反応がおそくなる（逆転領域）</title>
+      <path d="M50 120 Q180 0 310 120" fill="none" stroke={RED} strokeWidth="3" />
+      <line x1="40" y1="125" x2="320" y2="125" stroke={INK} strokeWidth="1.5" />
+      <text x="300" y="140" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        押す力 →
+      </text>
+      <text x="60" y="30" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        速さ
+      </text>
+      <text x="260" y="60" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        逆転領域
+      </text>
+      <text x="180" y="155" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1980年代の終わりに確かめられた
+      </text>
+    </svg>
+  );
+}
+
+function PpQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>グリコーゲンを分解する酵素は、どうやってはたらいたり休んだりする？</title>
+      <rect x="30" y="45" width="120" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="90" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        グリコーゲン
+      </text>
+      <text x="90" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        たくわえた糖
+      </text>
+      <line x1="150" y1="70" x2="192" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="190,64 200,70 190,76" fill={INK} />
+      <rect x="200" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        酵素
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はたらく？休む？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        スイッチはどこに？
+      </text>
+    </svg>
+  );
+}
+
+function PpSwitch() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>たんぱく質にリン酸がつくとはたらき、はずれると止まる（1950年代のなかごろ）</title>
+      <rect x="20" y="45" width="110" height="50" rx="8" fill="#EEEEEE" stroke={GRAY} strokeWidth="2" />
+      <text x="75" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        たんぱく質
+      </text>
+      <text x="75" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        休んでいる
+      </text>
+      <line x1="135" y1="60" x2="220" y2="60" stroke={INK} strokeWidth="2" />
+      <polygon points="212,54 222,60 212,66" fill={INK} />
+      <line x1="220" y1="82" x2="135" y2="82" stroke={INK} strokeWidth="2" />
+      <polygon points="143,76 133,82 143,88" fill={INK} />
+      <text x="178" y="52" textAnchor="middle" fontSize="8" fontWeight="900" {...T} fill={RED}>
+        リン酸をつける
+      </text>
+      <text x="178" y="100" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はずす
+      </text>
+      <rect x="225" y="45" width="115" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="282.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        たんぱく質＋リン酸
+      </text>
+      <text x="282.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        はたらく
+      </text>
+      <text x="180" y="140" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        1950年代のなかごろ フィッシャーとクレブス
+      </text>
+    </svg>
+  );
+}
+
+function PpUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>リン酸のスイッチは体のいろいろなはたらきをととのえ、くすりの開発にもかかわる</title>
+      <rect x="20" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="70" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        移植のくすり
+      </text>
+      <rect x="130" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        白血病の理解
+      </text>
+      <rect x="240" y="45" width="100" height="46" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="290" y="72" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        血圧・炎症
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        体のはたらきをととのえるスイッチ
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -44365,6 +44619,15 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "ion-cell": IonCell,
   "ion-patch": IonPatch,
   "ion-open": IonOpen,
+  "det-question": DetQuestion,
+  "det-wires": DetWires,
+  "det-use": DetUse,
+  "et-question": EtQuestion,
+  "et-theory": EtTheory,
+  "et-inverted": EtInverted,
+  "pp-question": PpQuestion,
+  "pp-switch": PpSwitch,
+  "pp-use": PpUse,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。

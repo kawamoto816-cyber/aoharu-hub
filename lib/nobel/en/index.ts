@@ -296,6 +296,10 @@ import { DEGENNES_EN } from "./degennes";
 import { RERNST_EN } from "./rernst";
 import { NEHER_EN } from "./neher";
 import { SAKMANN_EN } from "./sakmann";
+import { CHARPAK_EN } from "./charpak";
+import { MARCUS_EN } from "./marcus";
+import { EHFISCHER_EN } from "./ehfischer";
+import { EGKREBS_EN } from "./egkrebs";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -669,6 +673,10 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   rernst: RERNST_EN,
   neher: NEHER_EN,
   sakmann: SAKMANN_EN,
+  charpak: CHARPAK_EN,
+  marcus: MARCUS_EN,
+  ehfischer: EHFISCHER_EN,
+  egkrebs: EGKREBS_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

@@ -85,6 +85,7 @@ export const TAUBE: NobelLaureate = {
       "化学の研究の経済効果を金額で示した公的な資料は、今回読んだ範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ルドルフ・マーカス（電子がうつる反応の理論）", href: "/learn/nobel/marcus" },
     { label: "高校理科（化学・酸化還元）", href: "/learn/ko-rika" },
   ],
   sources: [
