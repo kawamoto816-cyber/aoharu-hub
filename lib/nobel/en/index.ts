@@ -423,6 +423,11 @@ import { SHECHTMAN_EN } from "./shechtman";
 import { BEUTLER_EN } from "./beutler";
 import { JHOFFMANN_EN } from "./jhoffmann";
 import { STEINMAN_EN } from "./steinman";
+import { HAROCHE_EN } from "./haroche";
+import { WINELAND_EN } from "./wineland";
+import { LEFKOWITZ_EN } from "./lefkowitz";
+import { KOBILKA_EN } from "./kobilka";
+import { GURDON_EN } from "./gurdon";
 import { BORDET_EN } from "./bordet";
 import { GUILLAUME_EN } from "./guillaume";
 import { BARKLA_EN } from "./barkla";
@@ -923,6 +928,11 @@ export const NOBEL_EN: Record<string, NobelEn> = {
   beutler: BEUTLER_EN,
   jhoffmann: JHOFFMANN_EN,
   steinman: STEINMAN_EN,
+  haroche: HAROCHE_EN,
+  wineland: WINELAND_EN,
+  lefkowitz: LEFKOWITZ_EN,
+  kobilka: KOBILKA_EN,
+  gurdon: GURDON_EN,
   bordet: BORDET_EN,
   guillaume: GUILLAUME_EN,
   barkla: BARKLA_EN,

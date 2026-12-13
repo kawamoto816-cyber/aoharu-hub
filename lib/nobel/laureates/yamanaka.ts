@@ -108,6 +108,7 @@ export const YAMANAKA: NobelLaureate = {
       "この研究の経済効果を金額で示した公的な資料は、今回さがした範囲では見つかりませんでした。アオハルラーンでは金額を作らず、公表されていることだけをのせています。",
   },
   related: [
+    { label: "ジョン・ガードン（同じ年に受賞）", href: "/learn/nobel/gurdon" },
     { label: "中学理科（生物の成長と細胞・遺伝）", href: "/learn/chu-rika" },
     { label: "高校理科（生物・遺伝子と細胞の分化）", href: "/learn/ko-rika" },
     { label: "利根川進（生理学・医学賞）", href: "/learn/nobel/tonegawa" },

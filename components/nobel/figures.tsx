@@ -48675,6 +48675,192 @@ function ImmUse() {
   );
 }
 
+function QsFragile() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>量子のつぶ1つは、まわりにふれると性質がすぐこわれる</title>
+      <circle cx="180" cy="70" r="14" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="180" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <line x1="202" y1="70" x2="220" y2="70" stroke={RED} strokeWidth="2" strokeDasharray="3 3" />
+      <line x1="191" y1="89" x2="200" y2="105" stroke={RED} strokeWidth="2" strokeDasharray="3 3" />
+      <line x1="169" y1="89" x2="160" y2="105" stroke={RED} strokeWidth="2" strokeDasharray="3 3" />
+      <line x1="158" y1="70" x2="140" y2="70" stroke={RED} strokeWidth="2" strokeDasharray="3 3" />
+      <line x1="169" y1="51" x2="160" y2="35" stroke={RED} strokeWidth="2" strokeDasharray="3 3" />
+      <line x1="191" y1="51" x2="200" y2="35" stroke={RED} strokeWidth="2" strokeDasharray="3 3" />
+      <text x="290" y="70" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        すぐこわれる
+      </text>
+      <text x="180" y="138" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1つだけ調べるのはむずかしい
+      </text>
+    </svg>
+  );
+}
+
+function QsTrap() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>イオンをわなにとじこめる（ワインランド）、光子を鏡の間にとじこめる（アロシュ）</title>
+      <rect x="20" y="45" width="150" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        イオンのわな
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        ワインランド
+      </text>
+      <line x1="205" y1="45" x2="205" y2="95" stroke={INK} strokeWidth="4" />
+      <line x1="325" y1="45" x2="325" y2="95" stroke={INK} strokeWidth="4" />
+      <circle cx="265" cy="70" r="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="265" y="108" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        光子と鏡（アロシュ）
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1つずつとじこめて調べる
+      </text>
+    </svg>
+  );
+}
+
+function QsUse() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>量子コンピュータや、とても正確な時計への道</title>
+      <rect x="40" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="105" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        量子コンピュータ
+      </text>
+      <rect x="190" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="255" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        正確な時計
+      </text>
+      <text x="255" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        100倍以上
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        期待される使いみち
+      </text>
+    </svg>
+  );
+}
+
+function GpcrQuestion() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>細胞は表面の受容体で合図を受けとる。アドレナリンの受容体は？</title>
+      <rect x="20" y="70" width="320" height="16" fill="#FDF3D0" stroke={INK} strokeWidth="1" />
+      <circle cx="180" cy="50" r="10" fill={RED} stroke={INK} strokeWidth="2" />
+      <text x="180" y="54" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        
+      </text>
+      <text x="240" y="45" textAnchor="middle" fontSize="9" fontWeight="900" {...T} fill={RED}>
+        アドレナリン
+      </text>
+      <text x="180" y="105" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        受容体はどこ？
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        
+      </text>
+    </svg>
+  );
+}
+
+function GpcrFound() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>受容体を見つけ（1968年〜）、遺伝子をとり出し（1980年代）、立体の像を写した（2011年）</title>
+      <rect x="10" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="62.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        受容体を見つける
+      </text>
+      <text x="62.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1968年〜
+      </text>
+      <line x1="115" y1="70" x2="120" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="118,64 128,70 118,76" fill={INK} />
+      <rect x="128" y="45" width="105" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="180.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        遺伝子
+      </text>
+      <text x="180.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        1980年代
+      </text>
+      <line x1="233" y1="70" x2="238" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="236,64 246,70 236,76" fill={INK} />
+      <rect x="246" y="45" width="105" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="298.5" y="66" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        立体の像
+      </text>
+      <text x="298.5" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        2011年
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        レフコウィッツとコビルカ
+      </text>
+    </svg>
+  );
+}
+
+function GpcrDrugs() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>受容体の遺伝子は約1000。くすりの約半分がこの受容体を通してはたらく</title>
+      <rect x="30" y="45" width="130" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="95" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        遺伝子
+      </text>
+      <text x="95" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        約1000
+      </text>
+      <rect x="200" y="45" width="130" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="265" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        くすりの
+      </text>
+      <text x="265" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        約半分
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        くすりのはたらきを知る土台
+      </text>
+    </svg>
+  );
+}
+
+function GurdonFrog() {
+  return (
+    <svg viewBox="0 0 360 160" role="img" className="block h-auto w-full">
+      <title>オタマジャクシの腸の細胞の核を卵に入れると、カエルが育った（1962年）</title>
+      <rect x="10" y="45" width="90" height="50" rx="8" fill="#EEF3FF" stroke={BLUE} strokeWidth="2" />
+      <text x="55" y="66" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        腸の細胞
+      </text>
+      <text x="55" y="80" textAnchor="middle" fontSize="8" fontWeight="900" {...T}>
+        の核
+      </text>
+      <line x1="100" y1="70" x2="122" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="120,64 130,70 120,76" fill={INK} />
+      <circle cx="160" cy="70" r="26" fill="#FFF3C4" stroke={INK} strokeWidth="2" />
+      <text x="160" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        卵
+      </text>
+      <line x1="190" y1="70" x2="212" y2="70" stroke={INK} strokeWidth="2" />
+      <polygon points="210,64 220,70 210,76" fill={INK} />
+      <rect x="225" y="45" width="120" height="50" rx="8" fill={YEL} stroke={INK} strokeWidth="2" />
+      <text x="285" y="74" textAnchor="middle" fontSize="9" fontWeight="900" {...T}>
+        新しいカエル
+      </text>
+      <text x="180" y="135" textAnchor="middle" fontSize="10" fontWeight="900" {...T}>
+        1962年 ガードン
+      </text>
+    </svg>
+  );
+}
+
 const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "yukawa-question": Question,
   "yukawa-meson": Meson,
@@ -49766,6 +49952,13 @@ const FIGS: Record<NobelFigKey, () => React.JSX.Element> = {
   "imm-two": ImmTwo,
   "imm-sensor": ImmSensor,
   "imm-use": ImmUse,
+  "qs-fragile": QsFragile,
+  "qs-trap": QsTrap,
+  "qs-use": QsUse,
+  "gpcr-question": GpcrQuestion,
+  "gpcr-found": GpcrFound,
+  "gpcr-drugs": GpcrDrugs,
+  "gurdon-frog": GurdonFrog,
 };
 
 // 英語版：図の部品をたどって、日本語の文字を lib/nobel/en/figText.ts の表で英語に置きかえる。
