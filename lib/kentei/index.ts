@@ -77,7 +77,6 @@ const kanji = (kyu: string, g: number, n: number, extra: string): KenteiLevel =>
   scope: `小学校学年別漢字配当表の第${g}学年${g > 1 ? "まで" : ""}の漢字の読み・書き。${extra}`,
   kanjiUpTo: g,
   links: [
-    ...(g >= 3 ? [{ href: "/learn/jukugo", label: "熟語", note: "熟語の組み立て・対義語・類義語" }] : []),
     ...(g >= 6 ? [{ href: "/learn/kotowaza", label: "ことわざ・四字熟語" }] : []),
   ],
 });
@@ -105,12 +104,14 @@ export const KENTEI_LEVELS: KenteiLevel[] = [
       meyasu: `${lv}（${n}字）`,
       scope,
       kanjiUpTo: 6,
-      noTest: true,
       links: [
-        { href: "/learn/jukugo", label: "熟語", note: "熟語の組み立て・対義語・類義語" },
+        { href: "/learn/kokugo-chu/j-ja-1-kanji", label: "中学国語の漢字（中1）", note: "読み・書き・部首の4択" },
+        { href: "/learn/kokugo-chu/j-ja-2-kanji", label: "中学国語の漢字（中2）" },
+        { href: "/learn/kokugo-chu/j-ja-3-kanji", label: "中学国語の漢字（中3）" },
+        ...(kyu === "j2" || kyu === "2" ? [{ href: "/learn/kokugo-ko/h-jpn-gen-kanji", label: "高校国語の漢字" }] : []),
         { href: "/learn/kotowaza", label: "ことわざ・四字熟語" },
       ],
-      gap: "小学校で習わない常用漢字の読み書きの練習は、まだこのサイトにありません。ここでは、土台になる小学校の漢字1026字と、熟語・四字熟語を練習できます。",
+      gap: "級ごとの常用漢字の一覧と、その字の一字ずつの練習は、まだこのサイトにありません。練習テストは、中学・高校国語の漢字・語句のドリルから出します。",
     }),
   ),
 

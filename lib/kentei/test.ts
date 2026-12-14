@@ -347,7 +347,48 @@ export function sugakuKoTest(l: KenteiLevel, seed: number): KenteiTestSet | null
   return { title: `数学検定${l.name.replace("数学検定", "")}の目安に合わせた練習テスト（図形・データ・証明）`, qs };
 }
 
+// ================= 漢字検定 4級〜2級（中学・高校の国語ドリルから） =================
+const KANJI_CHU: Record<string, { set: "kokugo-chu" | "kokugo-ko"; unit: string }[]> = {
+  "4": ["j-ja-1-kanji", "j-ja-1-goi", "j-ja-2-kanji", "j-ja-2-goi"].map((unit) => ({ set: "kokugo-chu" as const, unit })),
+  "3": ["j-ja-1-kanji", "j-ja-1-goi", "j-ja-2-kanji", "j-ja-2-goi", "j-ja-3-kanji", "j-ja-3-goi"].map((unit) => ({ set: "kokugo-chu" as const, unit })),
+  j2: [
+    ...["j-ja-3-kanji", "j-ja-3-goi"].map((unit) => ({ set: "kokugo-chu" as const, unit })),
+    ...["h-jpn-gen-kanji", "h-jpn-gen-goi"].map((unit) => ({ set: "kokugo-ko" as const, unit })),
+  ],
+  "2": [
+    ...["j-ja-3-kanji", "j-ja-3-goi"].map((unit) => ({ set: "kokugo-chu" as const, unit })),
+    ...["h-jpn-gen-kanji", "h-jpn-gen-goi", "h-jpn-ronri-yogo"].map((unit) => ({ set: "kokugo-ko" as const, unit })),
+  ],
+};
+export const hasKanjiChuTest = (l: KenteiLevel) => l.kind === "kanji" && !!KANJI_CHU[l.kyu];
+
+function kanjiChuTest(l: KenteiLevel, seed: number): KenteiTestSet | null {
+  const src = KANJI_CHU[l.kyu];
+  if (!src) return null;
+  const r = rng(seed);
+  const all = src.flatMap(({ set, unit }) => {
+    const u = DRILL_SETS[set].units.find((x) => x.unit === unit);
+    return (u?.qs ?? []).map((q) => ({ q, unit, set, name: DRILL_SETS[set].name }));
+  });
+  const qs: TestQ[] = shuffle(r, all)
+    .slice(0, 20)
+    .map(({ q, unit, set, name }) => {
+      const order = shuffle(r, [0, 1, 2, 3]);
+      return {
+        kind: drillUnitName(unit),
+        lead: "正しいものを選びましょう。",
+        body: q.q.replace(/___/g, "（　　）"),
+        choices: order.map((i) => q.c[i]),
+        answer: order.indexOf(q.a),
+        explain: q.ex,
+        back: { href: `/learn/${set}/${unit}`, label: `${name}「${drillUnitName(unit)}」で見直す` },
+      };
+    });
+  return { title: `漢字検定${l.name}の範囲に合わせた漢字・語句の練習テスト`, qs };
+}
+
 export function buildTest(l: KenteiLevel, seed: number): KenteiTestSet | null {
+  if (hasKanjiChuTest(l)) return kanjiChuTest(l, seed);
   if (l.kind === "kanji") return kanjiTest(l, seed);
   if (l.kind === "eigo") return eigoTest(l, seed);
   if (hasSugakuKoTest(l)) return sugakuKoTest(l, seed);
