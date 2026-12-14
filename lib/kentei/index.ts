@@ -134,3 +134,14 @@ export const kenteiLevels = (kind: KenteiKind) => KENTEI_LEVELS.filter((l) => l.
 export const findKentei = (kind: string, kyu: string) => KENTEI_LEVELS.find((l) => l.kind === kind && l.kyu === kyu);
 export const KENTEI_NOTE = (kind: KenteiKind) =>
   `${KENTEI_KINDS[kind].mark}は、${KENTEI_KINDS[kind].org}の登録商標です。このページは協会の公式の教材ではなく、協会の承認や推薦を受けたものでもありません。過去の問題は載せていません。級の目安と範囲は、協会の公式ページをもとにしています。検定の日程・内容は、かならず協会の公式ページで確かめてください。`;
+
+/** 数学検定・算数検定の「計算の練習テスト」に使う段の学年（今ある計算の段だけ）。高校の範囲の級は、まだ作らない */
+export function calcRange(l: KenteiLevel): { sansu?: number[]; math?: ("中1" | "中2" | "中3")[]; top: string } | null {
+  if (l.kind !== "sugaku") return null;
+  if (l.kyu === "7") return { sansu: [4, 5], top: "小5" };
+  if (l.kyu === "6") return { sansu: [5, 6], top: "小6" };
+  if (l.kyu === "5") return { sansu: [6], math: ["中1"], top: "中1" };
+  if (l.kyu === "4") return { math: ["中1", "中2"], top: "中2" };
+  if (l.kyu === "3") return { math: ["中1", "中2", "中3"], top: "中3" };
+  return null;
+}

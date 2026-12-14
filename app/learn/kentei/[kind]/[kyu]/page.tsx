@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LearnShell } from "@/components/learn/LearnShell";
-import { KENTEI_KINDS, KENTEI_LEVELS, KENTEI_NOTE, findKentei, kenteiLevels } from "@/lib/kentei";
+import { KENTEI_KINDS, KENTEI_LEVELS, KENTEI_NOTE, calcRange, findKentei, kenteiLevels } from "@/lib/kentei";
 import { GRADES as KANJI_GRADES } from "@/lib/kanji";
 import { STEPS as SANSU_STEPS } from "@/lib/sansu/steps";
 import { STEPS as MATH_STEPS, UNITS as MATH_UNITS } from "@/lib/math/steps";
@@ -49,11 +49,11 @@ export default async function KenteiLevelPage({ params }: P) {
       <p className="m-0 mt-2 text-[15px] font-bold">目安：{l.meyasu}</p>
       <p className="mb-0 mt-1 max-w-[720px] text-[15px] leading-relaxed text-[#3A3D55]">{l.scope}</p>
 
-      {l.kind !== "sugaku" && (
+      {(l.kind !== "sugaku" || calcRange(l)) && (
         <a href={`/learn/kentei/${l.kind}/${l.kyu}/test`} className="mt-4 flex min-h-[56px] max-w-[520px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 py-2.5 text-[16px] font-black text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]">
           <span>
-            この級の範囲の練習テスト
-            <span className="block text-[12.5px] font-bold text-[#3A3D55]">4択20問・すぐに採点。解くたびに問題が変わります</span>
+            {l.kind === "sugaku" ? "この級の目安に合わせた計算の練習テスト" : "この級の範囲の練習テスト"}
+            <span className="block text-[12.5px] font-bold text-[#3A3D55]">{l.kind === "sugaku" ? "計算20問・まとめて採点" : "4択20問・すぐに採点"}。解くたびに問題が変わります</span>
           </span>
           <span aria-hidden="true">→</span>
         </a>
