@@ -84,8 +84,7 @@
     var r = ZO.route, name = r.split('-')[0];
     var cur = r.indexOf('admin') === 0 ? r : name === 'person' ? 'admin' : name === 'session' ? 'project' : (name === 'card' || name === 'recall') ? (ZO.ui.from || 'daizen') : name;
     var links = navItems().map(function (n) { return '<a href="#' + n[0] + '"' + (n[0] === cur ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('');
-    var pj = ZO.S.project;
-    top.innerHTML = '<div class="top-in"><a class="brand" href="#' + home() + '">ゼロワンOS' + (pj ? '<small>' + esc(pj.name) + '</small>' : '') + '</a>' +
+    top.innerHTML = '<div class="top-in"><a class="brand" href="#' + home() + '">ゼロワンOS</a>' +
       '<nav class="topnav" aria-label="画面の切りかえ">' + links + '</nav><a class="who" href="#me">' + esc(ZO.S.user.name) + '</a></div>';
     tabs.innerHTML = links;
   }
