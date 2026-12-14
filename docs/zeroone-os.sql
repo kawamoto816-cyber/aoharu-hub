@@ -97,12 +97,51 @@ create table if not exists zo_project (
   data jsonb not null,
   updated_at timestamptz not null default now()
 );
+-- 自分で作るタスク（scope 'u' は本人、't' はチーム）。owner_id は、本人のid か チームのid
+create table if not exists zo_tasks (
+  id uuid primary key default gen_random_uuid(),
+  scope char(1) not null check (scope in ('u','t')),
+  owner_id uuid not null,
+  title text not null,
+  note text,
+  due date,
+  assignee uuid references zo_users(id) on delete set null,
+  card_id text,
+  done boolean not null default false,
+  done_at timestamptz,
+  done_by uuid,
+  created_by uuid,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+-- チームが週ごとに自分たちで書く「ねらい・次の一歩・聞きたいこと」。week はその週の月曜
+create table if not exists zo_team_plans (
+  team_id uuid not null references zo_teams(id) on delete cascade,
+  week date not null,
+  goal text not null default '',
+  step text not null default '',
+  ask text not null default '',
+  updated_by uuid,
+  updated_at timestamptz not null default now(),
+  primary key (team_id, week)
+);
+-- 運営への声（使いにくい所、まちがい）と、点検メモ
+create table if not exists zo_voices (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references zo_users(id) on delete set null,
+  kind text not null default 'voice' check (kind in ('voice','review')),
+  route text,
+  body text not null,
+  status text not null default 'open' check (status in ('open','done')),
+  created_at timestamptz not null default now()
+);
+create index if not exists zo_tasks_owner on zo_tasks(scope, owner_id);
 create index if not exists zo_sessions_user on zo_sessions(user_id);
 create index if not exists zo_users_team on zo_users(team_id);
 
 -- 行レベルの保護を有効にし、方針は1つも作らない（＝画面のキーでは直接読めない）
 do $$ declare t text; begin
-  foreach t in array array['zo_teams','zo_users','zo_sessions','zo_progress','zo_checks','zo_team_notes','zo_activity','zo_kudos','zo_settings','zo_project'] loop
+  foreach t in array array['zo_teams','zo_users','zo_sessions','zo_progress','zo_checks','zo_team_notes','zo_activity','zo_kudos','zo_settings','zo_project','zo_tasks','zo_team_plans','zo_voices'] loop
     execute format('alter table %I enable row level security', t);
     if exists (select 1 from pg_roles where rolname = 'anon') then execute format('revoke all on table %I from anon', t); end if;
     if exists (select 1 from pg_roles where rolname = 'authenticated') then execute format('revoke all on table %I from authenticated', t); end if;
@@ -156,8 +195,26 @@ end $$;
 create or replace function zo__p(p zo_progress) returns jsonb language sql stable set search_path = public, extensions, pg_temp as $$
   select jsonb_build_object('quizPick', p.quiz_pick, 'quizCorrect', p.quiz_correct, 'conf', p.conf,
     'answer', p.answer, 'checks', p.checks, 'submittedAt', p.submitted_at, 'review', p.review,
-    'comment', p.comment, 'lv3', p.lv3, 'recallDue', p.recall_due, 'recallStage', p.recall_stage,
+    'comment', p.comment, 'reviewedAt', p.reviewed_at, 'lv3', p.lv3, 'recallDue', p.recall_due, 'recallStage', p.recall_stage,
     'assessments', p.assessments, 'updatedAt', p.updated_at)
+$$;
+
+create or replace function zo__task(t zo_tasks) returns jsonb language sql stable set search_path = public, extensions, pg_temp as $$
+  select jsonb_build_object('id', t.id, 'scope', t.scope, 'title', t.title, 'note', t.note, 'due', t.due,
+    'assignee', t.assignee, 'assigneeName', (select name from zo_users where id = t.assignee),
+    'cardId', t.card_id, 'done', t.done, 'doneAt', t.done_at, 'doneBy', (select name from zo_users where id = t.done_by),
+    'by', (select name from zo_users where id = t.created_by), 'at', t.created_at)
+$$;
+
+-- その持ち主のタスク。まだのものは全部、終わったものは30日ぶん
+create or replace function zo__tasks(p_scope text, p_owner uuid) returns jsonb language sql stable set search_path = public, extensions, pg_temp as $$
+  select coalesce(jsonb_agg(zo__task(t) order by t.done, t.due nulls last, t.created_at), '[]'::jsonb)
+    from zo_tasks t where p_owner is not null and t.scope = p_scope and t.owner_id = p_owner and (not t.done or t.done_at > now() - interval '30 days')
+$$;
+
+create or replace function zo__plan(p zo_team_plans) returns jsonb language sql stable set search_path = public, extensions, pg_temp as $$
+  select jsonb_build_object('week', p.week, 'goal', p.goal, 'next', p.step, 'ask', p.ask, 'at', p.updated_at,
+    'by', (select name from zo_users where id = p.updated_by))
 $$;
 
 create or replace function zo__state(u zo_users) returns jsonb
@@ -166,13 +223,14 @@ declare d date := zo__today(); wk date := date_trunc('week', zo__today())::date;
 begin
   return jsonb_build_object(
     'today', d,
+    'week', wk,
     'user', jsonb_build_object('id', u.id, 'loginId', u.login_id, 'name', u.name, 'role', u.role, 'teamId', u.team_id),
     'team', (select jsonb_build_object('id', t.id, 'name', t.name) from zo_teams t where t.id = u.team_id),
     'mates', coalesce((select jsonb_agg(jsonb_build_object('id', m.id, 'name', m.name,
         'days', coalesce((select jsonb_agg(a.day order by a.day) from zo_activity a where a.user_id = m.id and a.day >= wk), '[]'::jsonb),
         'done', coalesce((select jsonb_agg(p.card_id) from zo_progress p where p.user_id = m.id and p.submitted_at is not null), '[]'::jsonb)
       ) order by m.name)
-      from zo_users m where u.team_id is not null and m.team_id = u.team_id and m.role = 'student' and m.status <> 'disabled'), '[]'::jsonb),
+      from zo_users m where u.team_id is not null and m.team_id = u.team_id and m.role <> 'client' and m.status <> 'disabled'), '[]'::jsonb),
     'project', (select data from zo_project where id = 1),
     'settings', coalesce((select jsonb_object_agg(key, value) from zo_settings), '{}'::jsonb),
     'progress', coalesce((select jsonb_object_agg(p.card_id, zo__p(p)) from zo_progress p where p.user_id = u.id), '{}'::jsonb),
@@ -184,7 +242,11 @@ begin
     'teamNotes', coalesce((select jsonb_object_agg(n.key, jsonb_build_object('body', n.body, 'at', n.updated_at,
         'by', (select name from zo_users where id = n.updated_by)))
       from zo_team_notes n where n.team_id = u.team_id), '{}'::jsonb),
-    'activity', coalesce((select jsonb_agg(a.day order by a.day) from zo_activity a where a.user_id = u.id and a.day > d - 70), '[]'::jsonb)
+    'activity', coalesce((select jsonb_agg(a.day order by a.day) from zo_activity a where a.user_id = u.id and a.day > d - 70), '[]'::jsonb),
+    'tasks', zo__tasks('u', u.id),
+    'teamTasks', zo__tasks('t', u.team_id),
+    'teamPlan', (select zo__plan(p) from zo_team_plans p where p.team_id = u.team_id and p.week = wk),
+    'teamPlanPrev', (select zo__plan(p) from zo_team_plans p where p.team_id = u.team_id and p.week < wk order by p.week desc limit 1)
   );
 end $$;
 
@@ -335,6 +397,127 @@ begin
   return jsonb_build_object('note', jsonb_build_object('body', coalesce(p_body, ''), 'at', now(), 'by', u.name));
 end $$;
 
+-- 自分で作るタスク。p_id が空なら新しく作る。p_patch = {scope, title, note, due, assignee, cardId, done}
+create or replace function zo_task_save(p_token text, p_id uuid, p_patch jsonb) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare u zo_users; t zo_tasks; sc text; o uuid; ttl text; asg uuid; dn boolean;
+begin
+  u := zo__auth(p_token);
+  if u.role = 'client' then raise exception 'ZO_FORBIDDEN'; end if;
+  if p_patch is null or jsonb_typeof(p_patch) <> 'object' then raise exception 'ZO_INPUT'; end if;
+  if p_id is null then
+    sc := coalesce(p_patch->>'scope', 'u');
+    if sc not in ('u','t') then raise exception 'ZO_INPUT'; end if;
+    if sc = 't' then
+      if u.team_id is null then raise exception 'ZO_NOTEAM'; end if;
+      o := u.team_id;
+    else
+      o := u.id;
+    end if;
+    ttl := left(trim(coalesce(p_patch->>'title', '')), 120);
+    if ttl = '' then raise exception 'ZO_INPUT'; end if;
+    if (select count(*) from zo_tasks where scope = sc and owner_id = o and not done) >= 100 then raise exception 'ZO_LIMIT'; end if;
+    insert into zo_tasks(scope, owner_id, title, created_by) values (sc, o, ttl, u.id) returning * into t;
+  else
+    select * into t from zo_tasks where id = p_id;
+    if not found then raise exception 'ZO_INPUT'; end if;
+    if not ((t.scope = 'u' and t.owner_id = u.id) or (t.scope = 't' and u.team_id is not null and t.owner_id = u.team_id)) then raise exception 'ZO_FORBIDDEN'; end if;
+    if p_patch ? 'title' then
+      ttl := left(trim(coalesce(p_patch->>'title', '')), 120);
+      if ttl = '' then raise exception 'ZO_INPUT'; end if;
+      t.title := ttl;
+    end if;
+  end if;
+  if p_patch ? 'note' then t.note := nullif(left(trim(coalesce(p_patch->>'note', '')), 2000), ''); end if;
+  if p_patch ? 'due' then
+    if coalesce(p_patch->>'due', '') = '' then t.due := null;
+    else
+      begin t.due := (p_patch->>'due')::date; exception when others then raise exception 'ZO_INPUT'; end;
+    end if;
+  end if;
+  if p_patch ? 'assignee' then
+    if t.scope <> 't' or coalesce(p_patch->>'assignee', '') = '' then t.assignee := null;
+    else
+      begin asg := (p_patch->>'assignee')::uuid; exception when others then raise exception 'ZO_INPUT'; end;
+      if not exists (select 1 from zo_users where id = asg and team_id = t.owner_id and status <> 'disabled') then raise exception 'ZO_INPUT'; end if;
+      t.assignee := asg;
+    end if;
+  end if;
+  if p_patch ? 'cardId' then
+    if coalesce(p_patch->>'cardId', '') = '' then t.card_id := null;
+    elsif (p_patch->>'cardId') ~ '^[A-Z][0-9A-Za-z-]{1,15}$' then t.card_id := p_patch->>'cardId';
+    else raise exception 'ZO_INPUT'; end if;
+  end if;
+  if p_patch ? 'done' then
+    if jsonb_typeof(p_patch->'done') <> 'boolean' then raise exception 'ZO_INPUT'; end if;
+    dn := (p_patch->>'done')::boolean;
+    if dn and not t.done then t.done_at := now(); t.done_by := u.id; end if;
+    if not dn then t.done_at := null; t.done_by := null; end if;
+    t.done := dn;
+  end if;
+  update zo_tasks set title = t.title, note = t.note, due = t.due, assignee = t.assignee, card_id = t.card_id,
+      done = t.done, done_at = t.done_at, done_by = t.done_by, updated_at = now()
+    where id = t.id returning * into t;
+  return jsonb_build_object('task', zo__task(t));
+end $$;
+
+create or replace function zo_task_delete(p_token text, p_id uuid) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare u zo_users; t zo_tasks;
+begin
+  u := zo__auth(p_token);
+  if u.role = 'client' then raise exception 'ZO_FORBIDDEN'; end if;
+  select * into t from zo_tasks where id = p_id;
+  if not found then raise exception 'ZO_INPUT'; end if;
+  if not ((t.scope = 'u' and t.owner_id = u.id) or (t.scope = 't' and u.team_id is not null and t.owner_id = u.team_id)) then raise exception 'ZO_FORBIDDEN'; end if;
+  delete from zo_tasks where id = t.id;
+  return jsonb_build_object('ok', true);
+end $$;
+
+-- チームの今週の「ねらい・次の一歩・聞きたいこと」。週はサーバが決める（その週の月曜）
+create or replace function zo_save_team_plan(p_token text, p_goal text, p_next text, p_ask text) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare u zo_users; wk date := date_trunc('week', zo__today())::date; p zo_team_plans;
+begin
+  u := zo__auth(p_token);
+  if u.role = 'client' then raise exception 'ZO_FORBIDDEN'; end if;
+  if u.team_id is null then raise exception 'ZO_NOTEAM'; end if;
+  if length(coalesce(p_goal, '')) > 2000 or length(coalesce(p_next, '')) > 2000 or length(coalesce(p_ask, '')) > 2000 then raise exception 'ZO_INPUT'; end if;
+  insert into zo_team_plans(team_id, week, goal, step, ask, updated_by, updated_at)
+    values (u.team_id, wk, trim(coalesce(p_goal, '')), trim(coalesce(p_next, '')), trim(coalesce(p_ask, '')), u.id, now())
+  on conflict (team_id, week) do update set goal = excluded.goal, step = excluded.step, ask = excluded.ask, updated_by = excluded.updated_by, updated_at = now()
+  returning * into p;
+  return jsonb_build_object('plan', zo__plan(p));
+end $$;
+
+-- 運営への声と、点検メモ。1日に50件まで
+create or replace function zo_send_voice(p_token text, p_body text, p_route text default null, p_kind text default 'voice') returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare u zo_users; b text := trim(coalesce(p_body, '')); k text := coalesce(p_kind, 'voice'); vid uuid;
+begin
+  u := zo__auth(p_token);
+  if length(b) < 1 or length(b) > 2000 then raise exception 'ZO_INPUT'; end if;
+  if k not in ('voice','review') then raise exception 'ZO_INPUT'; end if;
+  if k = 'review' and u.role not in ('admin','staff') then k := 'voice'; end if;
+  if (select count(*) from zo_voices where user_id = u.id and created_at > now() - interval '1 day') >= 50 then raise exception 'ZO_LIMIT'; end if;
+  insert into zo_voices(user_id, kind, route, body) values (u.id, k, nullif(left(coalesce(p_route, ''), 80), ''), b) returning id into vid;
+  return jsonb_build_object('id', vid);
+end $$;
+
+-- 声の一覧。管理者は全員の分、ほかの人は自分が送った分だけ
+create or replace function zo_voices(p_token text) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare u zo_users;
+begin
+  u := zo__auth(p_token);
+  return jsonb_build_object('items', coalesce((select jsonb_agg(q.o) from (
+      select jsonb_build_object('id', v.id, 'name', x.name, 'role', x.role, 'team', (select name from zo_teams where id = x.team_id),
+          'kind', v.kind, 'route', v.route, 'body', v.body, 'status', v.status, 'at', v.created_at, 'mine', v.user_id = u.id) o
+        from zo_voices v left join zo_users x on x.id = v.user_id
+       where u.role = 'admin' or v.user_id = u.id
+       order by v.created_at desc limit 300) q), '[]'::jsonb));
+end $$;
+
 create or replace function zo_peers(p_token text, p_card_id text) returns jsonb
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
 declare u zo_users; ok boolean;
@@ -350,7 +533,8 @@ begin
           'kudos', (select count(*) from zo_kudos k where k.to_user = x.id and k.card_id = p.card_id),
           'mine', exists (select 1 from zo_kudos k where k.to_user = x.id and k.card_id = p.card_id and k.from_user = u.id)) o
         from zo_progress p join zo_users x on x.id = p.user_id
-       where p.card_id = p_card_id and p.submitted_at is not null and x.id <> u.id and x.role = 'student' and x.status = 'active'
+       where p.card_id = p_card_id and p.submitted_at is not null and x.id <> u.id and x.status = 'active'
+         and (x.role = 'student' or (u.role in ('admin','staff') and x.role in ('admin','staff')))
        order by (select count(*) from zo_kudos k where k.to_user = x.id and k.card_id = p.card_id) desc, p.submitted_at desc
        limit 30) q), '[]'::jsonb));
 end $$;
@@ -384,7 +568,15 @@ begin
     'checks', coalesce((select jsonb_agg(jsonb_build_object('s', c.scope, 'o', c.owner_id, 'i', c.item_id, 'done', c.done)) from zo_checks c), '[]'::jsonb),
     'activity', coalesce((select jsonb_agg(jsonb_build_object('u', a.user_id, 'd', a.day)) from zo_activity a where a.day > d - 70), '[]'::jsonb),
     'notes', coalesce((select jsonb_agg(jsonb_build_object('t', n.team_id, 'k', n.key, 'body', n.body, 'at', n.updated_at,
-        'by', (select name from zo_users where id = n.updated_by))) from zo_team_notes n), '[]'::jsonb)
+        'by', (select name from zo_users where id = n.updated_by))) from zo_team_notes n), '[]'::jsonb),
+    'ttasks', coalesce((select jsonb_agg(zo__task(t) || jsonb_build_object('t', t.owner_id) order by t.done, t.due nulls last, t.created_at)
+        from zo_tasks t where t.scope = 't' and (not t.done or t.done_at > now() - interval '30 days')), '[]'::jsonb),
+    'utasks', coalesce((select jsonb_agg(jsonb_build_object('u', q.owner_id, 'open', q.o, 'done', q.d)) from (
+        select t.owner_id, count(*) filter (where not t.done) o, count(*) filter (where t.done) d from zo_tasks t where t.scope = 'u' group by t.owner_id) q), '[]'::jsonb),
+    'plans', coalesce((select jsonb_agg(zo__plan(p) || jsonb_build_object('t', p.team_id) order by p.week desc)
+        from zo_team_plans p where p.week > d - 28), '[]'::jsonb),
+    'week', date_trunc('week', d)::date,
+    'voices', (select count(*) from zo_voices where status = 'open')
   );
 end $$;
 
@@ -395,7 +587,7 @@ begin
   u := zo__auth(p_token);
   if u.role not in ('admin','staff') then raise exception 'ZO_FORBIDDEN'; end if;
   return jsonb_build_object('items', coalesce((select jsonb_agg(q.o) from (
-      select jsonb_build_object('uid', x.id, 'name', x.name, 'teamId', x.team_id, 'cardId', p.card_id, 'answer', p.answer,
+      select jsonb_build_object('uid', x.id, 'name', x.name, 'role', x.role, 'teamId', x.team_id, 'cardId', p.card_id, 'answer', p.answer,
           'checks', p.checks, 'submittedAt', p.submitted_at, 'review', p.review, 'comment', p.comment,
           'assessments', p.assessments) o
         from zo_progress p join zo_users x on x.id = p.user_id
@@ -413,7 +605,8 @@ begin
     'progress', coalesce((select jsonb_object_agg(p.card_id, zo__p(p)) from zo_progress p where p.user_id = p_user_id), '{}'::jsonb),
     'checks', coalesce((select jsonb_object_agg(c.item_id, jsonb_build_object('done', c.done, 'note', c.note, 'at', c.updated_at))
       from zo_checks c where c.scope = 'u' and c.owner_id = p_user_id), '{}'::jsonb),
-    'activity', coalesce((select jsonb_agg(a.day order by a.day) from zo_activity a where a.user_id = p_user_id), '[]'::jsonb));
+    'activity', coalesce((select jsonb_agg(a.day order by a.day) from zo_activity a where a.user_id = p_user_id), '[]'::jsonb),
+    'tasks', zo__tasks('u', p_user_id));
 end $$;
 
 create or replace function zo_admin_review(p_token text, p_user_id uuid, p_card_id text, p_status text, p_comment text default null) returns jsonb
@@ -550,6 +743,7 @@ begin
   u := zo__auth(p_token);
   if u.role <> 'admin' then raise exception 'ZO_FORBIDDEN'; end if;
   delete from zo_checks where scope = 't' and owner_id = p_team_id;
+  delete from zo_tasks where scope = 't' and owner_id = p_team_id;
   delete from zo_teams where id = p_team_id;
   return jsonb_build_object('ok', true);
 end $$;
@@ -560,8 +754,19 @@ declare u zo_users;
 begin
   u := zo__auth(p_token);
   if u.role <> 'admin' then raise exception 'ZO_FORBIDDEN'; end if;
-  if p_key is null or p_value is null or p_key not in ('client_members','peer_answers','notice','ai_review') or length(p_value::text) > 2000 then raise exception 'ZO_INPUT'; end if;
+  if p_key is null or p_value is null or p_key not in ('client_members','peer_answers','notice','ai_review','staff_review') or length(p_value::text) > 2000 then raise exception 'ZO_INPUT'; end if;
   insert into zo_settings(key, value) values (p_key, p_value) on conflict (key) do update set value = excluded.value;
+  return jsonb_build_object('ok', true);
+end $$;
+
+create or replace function zo_admin_voice_done(p_token text, p_id uuid, p_done boolean) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare u zo_users;
+begin
+  u := zo__auth(p_token);
+  if u.role <> 'admin' then raise exception 'ZO_FORBIDDEN'; end if;
+  update zo_voices set status = case when coalesce(p_done, true) then 'done' else 'open' end where id = p_id;
+  if not found then raise exception 'ZO_INPUT'; end if;
   return jsonb_build_object('ok', true);
 end $$;
 
@@ -608,8 +813,11 @@ begin
         'checks', coalesce((select jsonb_object_agg(q.item_id, q.n) from (
             select c.item_id, count(*) n from zo_checks c join zo_users x on x.id = c.owner_id
              where c.scope = 'u' and c.done and x.team_id = t.id and x.role = 'student' and x.status <> 'disabled' group by c.item_id) q), '{}'::jsonb),
-        'tchecks', coalesce((select jsonb_agg(c.item_id) from zo_checks c where c.scope = 't' and c.owner_id = t.id and c.done), '[]'::jsonb)
-      ) order by t.sort, t.name) from zo_teams t), '[]'::jsonb),
+        'tchecks', coalesce((select jsonb_agg(c.item_id) from zo_checks c where c.scope = 't' and c.owner_id = t.id and c.done), '[]'::jsonb),
+        'tasks', (select jsonb_build_object('open', count(*) filter (where not k.done), 'done', count(*) filter (where k.done))
+                    from zo_tasks k where k.scope = 't' and k.owner_id = t.id)
+      ) order by t.sort, t.name) from zo_teams t
+      where exists (select 1 from zo_users x where x.team_id = t.id and x.role = 'student' and x.status <> 'disabled')), '[]'::jsonb),
     'weeks', coalesce((select jsonb_agg(jsonb_build_object('w', w.wk,
         'active', (select count(distinct a.user_id) from zo_activity a join zo_users x on x.id = a.user_id
                     where x.role = 'student' and a.day >= w.wk and a.day < w.wk + 7),
@@ -640,7 +848,7 @@ begin
   return code;
 end $$;
 
-insert into zo_settings(key, value) values ('client_members', 'false'::jsonb), ('peer_answers', 'true'::jsonb), ('ai_review', 'false'::jsonb)
+insert into zo_settings(key, value) values ('client_members', 'false'::jsonb), ('peer_answers', 'true'::jsonb), ('ai_review', 'false'::jsonb), ('staff_review', 'false'::jsonb)
 on conflict (key) do nothing;
 
 -- ---------- サーバ専用の関数（AIの判定などの外部の仕組みが、service_role のキーで呼ぶ。画面からは呼べない） ----------

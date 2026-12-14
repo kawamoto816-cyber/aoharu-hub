@@ -53,6 +53,13 @@
       saveTeamNote: function (k, body) { return auth('zo_save_team_note', { p_key: k, p_body: body }); },
       peers: function (id) { return auth('zo_peers', { p_card_id: id }).then(function (r) { return r.peers; }); },
       kudos: function (id, to) { return auth('zo_kudos', { p_card_id: id, p_to: to }); },
+      // 自分で作るタスク（id が空なら新しく作る）、チームの今週の計画、運営への声
+      taskSave: function (id, patch) { return auth('zo_task_save', { p_id: id || null, p_patch: patch }).then(function (r) { return r.task; }); },
+      taskDelete: function (id) { return auth('zo_task_delete', { p_id: id }); },
+      saveTeamPlan: function (goal, next, ask) { return auth('zo_save_team_plan', { p_goal: goal || '', p_next: next || '', p_ask: ask || '' }).then(function (r) { return r.plan; }); },
+      sendVoice: function (body, route, kind) { return auth('zo_send_voice', { p_body: body, p_route: route || null, p_kind: kind || 'voice' }); },
+      voices: function () { return auth('zo_voices').then(function (r) { return r.items; }); },
+      adminVoiceDone: function (id, done) { return auth('zo_admin_voice_done', { p_id: id, p_done: !!done }); },
       adminOverview: function () { return auth('zo_admin_overview'); },
       adminQueue: function (all) { return auth('zo_admin_queue', { p_all: !!all }).then(function (r) { return r.items; }); },
       adminPerson: function (uid) { return auth('zo_admin_person', { p_user_id: uid }); },
@@ -103,7 +110,7 @@
     var nn = function (v) { return v === undefined ? null : v; };
     var pj = function (p) {
       return { quizPick: nn(p.quizPick), quizCorrect: nn(p.quizCorrect), conf: nn(p.conf), answer: nn(p.answer), checks: nn(p.checks),
-        submittedAt: nn(p.sub), review: nn(p.rev), comment: nn(p.comment), lv3: !!p.lv3, recallDue: nn(p.recallDue), recallStage: p.recallStage || 0, assessments: p.assessments || {}, updatedAt: nn(p.at) };
+        submittedAt: nn(p.sub), review: nn(p.rev), comment: nn(p.comment), reviewedAt: nn(p.revAt), lv3: !!p.lv3, recallDue: nn(p.recallDue), recallStage: p.recallStage || 0, assessments: p.assessments || {}, updatedAt: nn(p.at) };
     };
     var students = function () { return db.users.filter(function (x) { return x.role === 'student' && x.status !== 'disabled'; }); };
     var obj = function (pairs) { var o = {}; pairs.forEach(function (p) { o[p[0]] = p[1]; }); return o; };
@@ -112,13 +119,30 @@
       for (var i = 0; i < 10; i++) r += a[Math.floor(Math.random() * 32)];
       return r.slice(0, 5) + '-' + r.slice(5);
     };
+    db.tasks = db.tasks || []; db.plans = db.plans || []; db.voices = db.voices || [];
+    var nm = function (id) { var x = U(id); return x ? x.name : null; };
+    var tj = function (t) {
+      return { id: t.id, scope: t.scope, title: t.title, note: nn(t.note), due: nn(t.due), assignee: nn(t.assignee), assigneeName: t.assignee ? nm(t.assignee) : null,
+        cardId: nn(t.cardId), done: !!t.done, doneAt: nn(t.doneAt), doneBy: t.doneBy ? nm(t.doneBy) : null, by: nm(t.createdBy), at: t.at };
+    };
+    var tsort = function (a, b) { return (a.done - b.done) || ((a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : 0) || (a.at < b.at ? -1 : 1); };
+    var tasksOf = function (scope, owner) {
+      var lim = addDays(today(), -30);
+      return owner ? db.tasks.filter(function (t) { return t.scope === scope && t.o === owner && (!t.done || (t.doneAt || '').slice(0, 10) > lim); }).sort(tsort).map(tj) : [];
+    };
+    var plj = function (p) { return p ? { week: p.week, goal: p.goal, next: p.next, ask: p.ask, at: p.at, by: nm(p.by) } : null; };
+    var mine = function (u, t) { return (t.scope === 'u' && t.o === u.id) || (t.scope === 't' && !!u.teamId && t.o === u.teamId); };
     function state() {
       var u = need(), wk = monday(today());
+      var plans = db.plans.filter(function (p) { return p.t === u.teamId; }).sort(function (a, b) { return a.week < b.week ? 1 : -1; });
       return {
-        today: today(),
+        today: today(), week: wk,
+        tasks: tasksOf('u', u.id), teamTasks: tasksOf('t', u.teamId),
+        teamPlan: plj(plans.filter(function (p) { return p.week === wk; })[0]),
+        teamPlanPrev: plj(plans.filter(function (p) { return p.week < wk; })[0]),
         user: { id: u.id, loginId: u.loginId, name: u.name, role: u.role, teamId: u.teamId || null },
         team: u.teamId ? db.teams.filter(function (t) { return t.id === u.teamId; }).map(function (t) { return { id: t.id, name: t.name }; })[0] : null,
-        mates: u.teamId ? students().filter(function (m) { return m.teamId === u.teamId; }).map(function (m) {
+        mates: u.teamId ? db.users.filter(function (m) { return m.teamId === u.teamId && m.role !== 'client' && m.status !== 'disabled'; }).map(function (m) {
           return { id: m.id, name: m.name,
             days: db.activity.filter(function (a) { return a.u === m.id && a.d >= wk; }).map(function (a) { return a.d; }).sort(),
             done: db.progress.filter(function (p) { return p.u === m.id && p.sub; }).map(function (p) { return p.c; }) };
@@ -137,6 +161,7 @@
       demoLogin: function (role) {
         var u = db.users.filter(function (x) { return x.role === role && x.status === 'active'; })[0];
         if (!u) throw err('ZO_LOGIN');
+        db.settings.staff_review = role === 'staff';   // 見本：進行役で入ったときは、点検モードを入れておく
         me = u.id; return state();
       },
       join: function () { throw err('ZO_INVITE'); },
@@ -179,13 +204,83 @@
         n.body = body || ''; n.by = u.name; n.at = now();
         return { note: { body: n.body, at: n.at, by: n.by } };
       },
+      taskSave: function (id, patch) {
+        var u = need(['student', 'staff', 'admin']), t;
+        if (!patch || typeof patch !== 'object') throw err('ZO_INPUT');
+        var title = function () { var v = String(patch.title || '').trim().slice(0, 120); if (!v) throw err('ZO_INPUT'); return v; };
+        if (!id) {
+          var sc = patch.scope || 'u';
+          if (sc !== 'u' && sc !== 't') throw err('ZO_INPUT');
+          if (sc === 't' && !u.teamId) throw err('ZO_NOTEAM');
+          var o = sc === 't' ? u.teamId : u.id;
+          if (db.tasks.filter(function (x) { return x.scope === sc && x.o === o && !x.done; }).length >= 100) throw err('ZO_LIMIT');
+          t = { id: 'k' + (++seq), scope: sc, o: o, title: title(), createdBy: u.id, at: now(), done: false };
+          db.tasks.push(t);
+        } else {
+          t = db.tasks.filter(function (x) { return x.id === id; })[0];
+          if (!t) throw err('ZO_INPUT');
+          if (!mine(u, t)) throw err('ZO_FORBIDDEN');
+          if ('title' in patch) t.title = title();
+        }
+        if ('note' in patch) t.note = String(patch.note || '').trim().slice(0, 2000) || null;
+        if ('due' in patch) { if (patch.due && !/^\d{4}-\d{2}-\d{2}$/.test(patch.due)) throw err('ZO_INPUT'); t.due = patch.due || null; }
+        if ('assignee' in patch) {
+          if (t.scope !== 't' || !patch.assignee) t.assignee = null;
+          else { var a = U(patch.assignee); if (!a || a.teamId !== t.o || a.status === 'disabled') throw err('ZO_INPUT'); t.assignee = a.id; }
+        }
+        if ('cardId' in patch) { if (patch.cardId && !/^[A-Z][0-9A-Za-z-]{1,15}$/.test(patch.cardId)) throw err('ZO_INPUT'); t.cardId = patch.cardId || null; }
+        if ('done' in patch) {
+          if (typeof patch.done !== 'boolean') throw err('ZO_INPUT');
+          if (patch.done && !t.done) { t.doneAt = now(); t.doneBy = u.id; }
+          if (!patch.done) { t.doneAt = null; t.doneBy = null; }
+          t.done = patch.done;
+        }
+        return tj(t);
+      },
+      taskDelete: function (id) {
+        var u = need(['student', 'staff', 'admin']), t = db.tasks.filter(function (x) { return x.id === id; })[0];
+        if (!t) throw err('ZO_INPUT');
+        if (!mine(u, t)) throw err('ZO_FORBIDDEN');
+        db.tasks = db.tasks.filter(function (x) { return x.id !== id; });
+        return { ok: true };
+      },
+      saveTeamPlan: function (goal, next, ask) {
+        var u = need(['student', 'staff', 'admin']), wk = monday(today());
+        if (!u.teamId) throw err('ZO_NOTEAM');
+        if ([goal, next, ask].some(function (v) { return String(v || '').length > 2000; })) throw err('ZO_INPUT');
+        var p = db.plans.filter(function (x) { return x.t === u.teamId && x.week === wk; })[0];
+        if (!p) { p = { t: u.teamId, week: wk }; db.plans.push(p); }
+        p.goal = String(goal || '').trim(); p.next = String(next || '').trim(); p.ask = String(ask || '').trim(); p.by = u.id; p.at = now();
+        return plj(p);
+      },
+      sendVoice: function (body, route, kind) {
+        var u = need(), b = String(body || '').trim();
+        if (!b || b.length > 2000) throw err('ZO_INPUT');
+        if (kind && kind !== 'voice' && kind !== 'review') throw err('ZO_INPUT');
+        var v = { id: 'v' + (++seq), u: u.id, kind: (kind === 'review' && (u.role === 'admin' || u.role === 'staff')) ? 'review' : 'voice', route: route || null, body: b, status: 'open', at: now() };
+        db.voices.push(v);
+        return { id: v.id };
+      },
+      voices: function () {
+        var u = need();
+        return db.voices.filter(function (v) { return u.role === 'admin' || v.u === u.id; }).sort(function (a, b) { return a.at < b.at ? 1 : -1; }).slice(0, 300).map(function (v) {
+          var x = U(v.u) || {}, tm = db.teams.filter(function (t) { return t.id === x.teamId; })[0];
+          return { id: v.id, name: nn(x.name), role: nn(x.role), team: tm ? tm.name : null, kind: v.kind, route: nn(v.route), body: v.body, status: v.status, at: v.at, mine: v.u === u.id };
+        });
+      },
+      adminVoiceDone: function (id, done) {
+        need(['admin']);
+        var v = db.voices.filter(function (x) { return x.id === id; })[0]; if (!v) throw err('ZO_INPUT');
+        v.status = done ? 'done' : 'open'; return { ok: true };
+      },
       peers: function (id) {
         var u = need();
         if (u.role === 'client' || (u.role === 'student' && db.settings.peer_answers === false)) return [];
         var mine = prow(u.id, id);
         if (u.role === 'student' && !(mine && mine.sub)) return [];
         var cnt = function (to) { return db.kudos.filter(function (k) { return k.t === to && k.c === id; }).length; };
-        return db.progress.filter(function (p) { var x = U(p.u); return p.c === id && p.sub && p.u !== u.id && x && x.role === 'student' && x.status === 'active'; })
+        var staff = u.role === 'admin' || u.role === 'staff';
+        return db.progress.filter(function (p) { var x = U(p.u); return p.c === id && p.sub && p.u !== u.id && x && x.status === 'active' && (x.role === 'student' || (staff && (x.role === 'admin' || x.role === 'staff'))); })
           .map(function (p) { return { uid: p.u, name: U(p.u).name, answer: p.answer, kudos: cnt(p.u), mine: db.kudos.some(function (k) { return k.f === u.id && k.t === p.u && k.c === id; }) }; })
           .sort(function (a, b) { return b.kudos - a.kudos; }).slice(0, 30);
       },
@@ -204,28 +299,34 @@
           progress: db.progress.map(function (p) { return { u: p.u, c: p.c, qc: nn(p.quizCorrect), conf: nn(p.conf), sub: nn(p.sub), rev: nn(p.rev), lv3: !!p.lv3 }; }),
           checks: db.checks.map(function (c) { return { s: c.s, o: c.o, i: c.i, done: c.done }; }),
           activity: db.activity.filter(function (a) { return a.d > addDays(today(), -70); }),
-          notes: db.notes.map(function (n) { return { t: n.t, k: n.k, body: n.body, at: n.at, by: n.by }; })
+          notes: db.notes.map(function (n) { return { t: n.t, k: n.k, body: n.body, at: n.at, by: n.by }; }),
+          ttasks: db.tasks.filter(function (t) { return t.scope === 't' && (!t.done || (t.doneAt || '').slice(0, 10) > addDays(today(), -30)); }).sort(tsort).map(function (t) { var o = tj(t); o.t = t.o; return o; }),
+          utasks: db.users.map(function (x) { var a = db.tasks.filter(function (t) { return t.scope === 'u' && t.o === x.id; }); return { u: x.id, open: a.filter(function (t) { return !t.done; }).length, done: a.filter(function (t) { return t.done; }).length }; }).filter(function (r) { return r.open + r.done > 0; }),
+          plans: db.plans.filter(function (p) { return p.week > addDays(today(), -28); }).sort(function (a, b) { return a.week < b.week ? 1 : -1; }).map(function (p) { var o = plj(p); o.t = p.t; return o; }),
+          week: monday(today()),
+          voices: db.voices.filter(function (v) { return v.status === 'open'; }).length
         };
       },
       adminQueue: function (all) {
         need(['admin', 'staff']);
         return db.progress.filter(function (p) { return p.sub && (all || p.rev === 'pending'); })
           .sort(function (a, b) { return a.sub < b.sub ? 1 : -1; }).slice(0, 300)
-          .map(function (p) { var x = U(p.u); return { uid: p.u, name: x.name, teamId: x.teamId || null, cardId: p.c, answer: p.answer, checks: nn(p.checks), submittedAt: p.sub, review: p.rev, comment: nn(p.comment), assessments: p.assessments || {} }; });
+          .map(function (p) { var x = U(p.u); return { uid: p.u, name: x.name, role: x.role, teamId: x.teamId || null, cardId: p.c, answer: p.answer, checks: nn(p.checks), submittedAt: p.sub, review: p.rev, comment: nn(p.comment), assessments: p.assessments || {} }; });
       },
       adminPerson: function (uid) {
         need(['admin', 'staff']);
         return {
           progress: obj(db.progress.filter(function (p) { return p.u === uid; }).map(function (p) { return [p.c, pj(p)]; })),
           checks: obj(db.checks.filter(function (c) { return c.s === 'u' && c.o === uid; }).map(function (c) { return [c.i, { done: c.done, note: nn(c.note), at: c.at }]; })),
-          activity: db.activity.filter(function (a) { return a.u === uid; }).map(function (a) { return a.d; }).sort()
+          activity: db.activity.filter(function (a) { return a.u === uid; }).map(function (a) { return a.d; }).sort(),
+          tasks: tasksOf('u', uid)
         };
       },
       adminReview: function (uid, id, status, comment) {
         need(['admin', 'staff']);
         var p = prow(uid, id);
         if (!p || !p.sub) throw err('ZO_INPUT');
-        p.rev = status; p.comment = (comment || '').trim() || null;
+        p.rev = status; p.comment = (comment || '').trim() || null; p.revAt = now();
         return { ok: true };
       },
       adminLv3: function (uid, id, pass) { need(['admin', 'staff']); prow(uid, id, true).lv3 = !!pass; return { ok: true }; },
@@ -282,9 +383,11 @@
         db.users.forEach(function (x) { if (x.teamId === id) x.teamId = null; });
         db.notes = db.notes.filter(function (n) { return n.t !== id; });
         db.checks = db.checks.filter(function (c) { return !(c.s === 't' && c.o === id); });
+        db.tasks = db.tasks.filter(function (t) { return !(t.scope === 't' && t.o === id); });
+        db.plans = db.plans.filter(function (p) { return p.t !== id; });
         return { ok: true };
       },
-      adminSetSetting: function (k, v) { need(['admin']); if (['client_members', 'peer_answers', 'notice', 'ai_review'].indexOf(k) < 0) throw err('ZO_INPUT'); db.settings[k] = v; return { ok: true }; },
+      adminSetSetting: function (k, v) { need(['admin']); if (['client_members', 'peer_answers', 'notice', 'ai_review', 'staff_review'].indexOf(k) < 0) throw err('ZO_INPUT'); db.settings[k] = v; return { ok: true }; },
       aiReview: function () { throw err('ZO_FORBIDDEN'); },
       adminSetProject: function (p) { need(['admin']); db.project = p; return { ok: true }; },
       clientOverview: function () {
@@ -304,9 +407,11 @@
           today: d, showMembers: show,
           totals: { members: st.length, joined: st.filter(function (x) { return x.status === 'active'; }).length, active7: act7(st),
             submitted: db.progress.filter(function (p) { return ids[p.u] && p.sub; }).length },
-          teams: db.teams.map(function (t) {
+          teams: db.teams.filter(function (t) { return st.some(function (x) { return x.teamId === t.id; }); }).map(function (t) {
             var ms = st.filter(function (x) { return x.teamId === t.id; }), mid = obj(ms.map(function (x) { return [x.id, 1]; }));
+            var tk = db.tasks.filter(function (k) { return k.scope === 't' && k.o === t.id; });
             return { id: t.id, name: t.name, n: ms.length, active7: act7(ms),
+              tasks: { open: tk.filter(function (k) { return !k.done; }).length, done: tk.filter(function (k) { return k.done; }).length },
               done: count(db.progress.filter(function (p) { return mid[p.u] && p.sub; }), function (p) { return p.c; }),
               lv3: count(db.progress.filter(function (p) { return mid[p.u] && p.lv3; }), function (p) { return p.c; }),
               checks: count(db.checks.filter(function (c) { return c.s === 'u' && c.done && mid[c.o]; }), function (c) { return c.i; }),

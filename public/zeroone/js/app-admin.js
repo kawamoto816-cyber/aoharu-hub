@@ -1,4 +1,4 @@
-// ゼロワンOS 画面（3）運営・見直し・名簿・設定・個人・クライアント
+// ゼロワンOS 画面（5）運営・見直し・名簿・設定・届いた声・個人・クライアント
 (function () {
   'use strict';
   var ZO = window.ZO, H = ZO.h, esc = H.esc, fd = H.fd, store = H.store;
@@ -23,7 +23,7 @@
     });
     ov.activity.forEach(function (a) { (x.days[a.u] = x.days[a.u] || []).push(a.d); });
     x.n = function (uid, ids) { var d = x.done[uid] || {}; return ids.filter(function (id) { return d[id]; }).length; };
-    x.groups = ov.teams.map(function (t) { return { id: t.id, name: t.name, ms: x.st.filter(function (u) { return u.teamId === t.id; }) }; });
+    x.groups = ov.teams.map(function (t) { return { id: t.id, name: t.name, ms: x.st.filter(function (u) { return u.teamId === t.id; }) }; }).filter(function (g) { return g.ms.length; });
     var none = x.st.filter(function (u) { return !u.teamId || !x.team[u.teamId]; });
     if (none.length) x.groups.push({ id: '', name: 'チームなし', ms: none });
     return x;
@@ -38,6 +38,7 @@
     if (arg === 'queue') return queueView();
     if (arg === 'roster') return rosterView();
     if (arg === 'config') return ZO.S.user.role === 'admin' ? configView() : '<div class="note">設定は、管理者だけが変えられます。</div>';
+    if (arg === 'voice') return voiceView();
     var S = ZO.S, ov = getOv(), t = S.today;
     var h = '<div class="plain"><h1>運営の盤面</h1><p class="muted small">' + fd(t) + ' 時点。名前を押すと、その人の記録が開く。</p></div>';
     if (!ov) return h + H.loadingHtml(ov);
@@ -53,7 +54,9 @@
     h += '<div class="tiles"><div class="stat"><span class="l">登録した学生</span><span class="v">' + joined + '<small>/ ' + x.st.length + '人</small></span></div>' +
       '<div class="stat"><span class="l">今週、学習した人</span><span class="v">' + act + '<small>/ ' + x.st.length + '人</small></span></div>' +
       '<div class="stat"><span class="l">' + (nxCol ? esc(nx.label) + 'の事前カードを終えた人' : '次の回の事前カード') + '</span><span class="v">' + (nxCol ? full + '<small>/ ' + x.st.length + '人</small>' : '—') + '</span></div>' +
-      '<a class="stat" href="#admin-queue"><span class="l">見直し待ち</span><span class="v">' + pend + '<small>件</small></span></a></div>';
+      '<a class="stat" href="#admin-queue"><span class="l">見直し待ち</span><span class="v">' + pend + '<small>件</small></span></a>' +
+      '<div class="stat"><span class="l">チームから運営への質問（今週）</span><span class="v">' + boards(ov).filter(function (b) { return b.cur && b.pl.ask; }).length + '<small>件</small></span></div>' +
+      (S.user.role === 'admin' ? '<a class="stat" href="#admin-voice"><span class="l">届いた声・点検メモ（まだ読んでいない）</span><span class="v">' + (ov.voices || 0) + '<small>件</small></span></a>' : '') + '</div>';
     if (!x.st.length) return h + '<div class="note">まだ学生がいません。「名簿」から追加してください。</div>';
     // 絞りこみ（図の上に1行）
     h += '<div class="row wrap"><label class="small muted" for="ov-sel">見る回</label><select class="sm" id="ov-sel" data-act="ovsel">' + cs.map(function (c) {
@@ -77,6 +80,14 @@
         '<span class="chip' + (r.n === 0 ? ' red' : '') + '">あと' + (col.ids.length - r.n) + '枚</span><span class="small muted" style="width:92px;text-align:right">' + (r.u.status !== 'active' ? '未登録' : last ? '最後 ' + fd(last, true) : '学習なし') + '</span></li>';
     }).join('') + '</ul>' + (call.length > 12 ? '<p class="small muted">ほか ' + (call.length - 12) + '人</p>' : '') : '<p class="small muted">全員が終えています。</p>') + '</section>';
     h += '</div>';
+    // チームが自分で決めたこと（今週のねらい、次の一歩、運営への質問、やること）
+    h += '<section class="card"><h2>チームが自分で決めたこと</h2><p class="small muted">各チームが「チーム」の画面に書いたもの。' + fd(ov.week || wk, true) + 'の週。運営への質問には、回やチャットで答える。</p><div class="grid2">' + boards(ov).map(function (b) {
+      var late = b.open.filter(function (k) { return k.due && k.due < t; }).length;
+      return '<div class="board"><div class="row"><h3 class="grow">' + esc(b.name) + '</h3>' + (b.pl ? (b.cur ? '<span class="chip ok">今週書いた</span>' : '<span class="chip warn">' + fd(b.pl.week, true) + 'の週のまま</span>') : '<span class="chip">まだ書いていない</span>') + '</div>' +
+        (b.pl ? '<dl class="kv"><dt>ねらい</dt><dd class="pre">' + (esc(b.pl.goal) || '—') + '</dd><dt>次の一歩</dt><dd class="pre">' + (esc(b.pl.next) || '—') + '</dd>' + (b.pl.ask ? '<dt>運営に質問</dt><dd class="pre"><b>' + esc(b.pl.ask) + '</b></dd>' : '') + '</dl><p class="small muted">' + esc(b.pl.by || '') + '・' + H.fdt(b.pl.at) + '</p>' : '') +
+        '<p class="small">やること：残り <span class="num">' + b.open.length + '</span>件' + (late ? '（期限すぎ <span class="num">' + late + '</span>件）' : '') + '・終わった <span class="num">' + b.done + '</span>件</p>' +
+        (b.open.length ? '<ul class="plain small">' + b.open.slice(0, 5).map(function (k) { return '<li>・' + esc(k.title) + ' <span class="muted">' + esc(k.assigneeName || 'みんな') + (k.due ? '・' + fd(k.due, true) : '') + '</span></li>'; }).join('') + (b.open.length > 5 ? '<li class="muted">ほか ' + (b.open.length - 5) + '件</li>' : '') + '</ul>' : '') + '</div>';
+    }).join('') + '</div></section>';
     // 人 × 回
     h += '<section class="card"><h2>1人ずつの進み</h2>';
     if (ZO.ui.tbl) {
@@ -107,6 +118,14 @@
     }
     return h + '<p class="small"><a href="#client">クライアントに見える画面を確かめる</a></p>';
   };
+  // チームごとの、いちばん新しい「ねらい」と、やること
+  function boards(ov) {
+    var wk = ov.week || H.monday(ZO.S.today);
+    return ov.teams.map(function (tm) {
+      var pl = (ov.plans || []).filter(function (p) { return p.t === tm.id; })[0] || null, tk = (ov.ttasks || []).filter(function (k) { return k.t === tm.id; });
+      return { id: tm.id, name: tm.name, pl: pl, cur: !!pl && pl.week === wk, open: tk.filter(function (k) { return !k.done; }), done: tk.filter(function (k) { return k.done; }).length };
+    });
+  }
   ZO.acts.ovsel = function (el) { ZO.ui.sk = el.value; H.render(); };
   ZO.acts.tbl = function () { ZO.ui.tbl = !ZO.ui.tbl; H.render(); };
 
@@ -120,7 +139,7 @@
     var x = index(ov);
     h += items.length ? items.map(function (it) {
       var b = H.body(it.cardId), ck = it.checks || [], key = it.uid + '-' + it.cardId;
-      return '<section class="card"><div class="row wrap"><b>' + esc(it.name) + '</b><span class="small muted">' + esc(x.team[it.teamId] || '') + '</span><span class="cid">' + esc(it.cardId) + '</span><span class="grow small">' + esc(H.info(it.cardId).name) + '</span>' +
+      return '<section class="card"><div class="row wrap"><b>' + esc(it.name) + '</b>' + (it.role && it.role !== 'student' ? '<span class="chip">' + ROLE[it.role] + '（点検）</span>' : '') + '<span class="small muted">' + esc(x.team[it.teamId] || '') + '</span><span class="cid">' + esc(it.cardId) + '</span><span class="grow small">' + esc(H.info(it.cardId).name) + '</span>' +
         '<span class="small muted num">' + H.fdt(it.submittedAt) + '</span>' + H.chip({ submittedAt: it.submittedAt, review: it.review }) + '</div>' +
         (b ? '<p class="small muted">課題：' + esc(b.task.q) + '</p>' : '') + '<div class="quote">' + esc(it.answer) + '</div>' +
         (b ? '<ul class="small muted">' + b.task.checks.map(function (c, n) { return '<li>' + (ck[n] ? '✓' : '・') + ' ' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
@@ -163,6 +182,26 @@
       if (p) p.lv3 = on; else ov.progress.push({ u: uid, c: card, lv3: on });
       H.render();
     }, H.fail);
+  };
+
+  // ---------- 届いた声・点検メモ ----------
+  function voiceView() {
+    var S = ZO.S, adm = S.user.role === 'admin', all = !!ZO.ui.vall;
+    var vs = H.need('voices', function () { return store.voices(); });
+    var h = '<a class="back" href="#admin">← 運営の盤面</a><div class="plain"><h1>' + (adm ? '届いた声・点検メモ' : '自分が送った点検メモ') + '</h1><p class="muted small">' + (adm ? '学生の「運営に伝える」と、進行役の「点検メモ」。読んで手を打ったら、「読んだ」を押す。' : '全員の分は、管理者だけが読める。') + '</p></div>' +
+      (adm ? '<label class="check"><input type="checkbox" id="v-all" data-act="vall"' + (all ? ' checked' : '') + '><span>読んだものも表示する</span></label>' : '');
+    if (!vs) return h + H.loadingHtml(vs);
+    var list = vs.filter(function (v) { return all || !adm || v.status === 'open'; });
+    return h + (list.length ? list.map(function (v) {
+      return '<section class="card"><div class="row wrap"><b>' + esc(v.name || '（いない人）') + '</b><span class="small muted">' + (ROLE[v.role] || '') + (v.team ? '・' + esc(v.team) : '') + '</span>' +
+        '<span class="chip' + (v.kind === 'review' ? ' blue' : '') + '">' + (v.kind === 'review' ? '点検メモ' : '声') + '</span><span class="grow small muted">' + (v.route ? '画面：' + esc(v.route) : '') + '</span><span class="small muted num">' + H.fdt(v.at) + '</span></div>' +
+        '<div class="quote">' + esc(v.body) + '</div>' + (adm ? '<div><button class="btn sm ' + (v.status === 'done' ? 'ghost' : '') + '" data-act="vdone" data-id="' + esc(v.id) + '" data-on="' + (v.status === 'done' ? 0 : 1) + '">' + (v.status === 'done' ? '「まだ」にもどす' : '読んだ') + '</button></div>' : '') + '</section>';
+    }).join('') : '<div class="note ok">' + (adm ? 'まだ読んでいないものは、ありません。' : 'まだ送っていません。') + '</div>');
+  }
+  ZO.acts.vall = function (el) { ZO.ui.vall = el.checked; H.render(); };
+  ZO.acts.vdone = function (el) {
+    var id = el.getAttribute('data-id'), on = el.getAttribute('data-on') === '1';
+    store.adminVoiceDone(id, on).then(function () { (ZO.data.voices || []).forEach(function (v) { if (v.id === id) v.status = on ? 'done' : 'open'; }); delete ZO.data.ov; H.render(); }, H.fail);
   };
 
   // ---------- 名簿 ----------
@@ -234,9 +273,14 @@
     var h = '<div class="plain"><h1>設定</h1></div><section class="card"><h2>見せる範囲</h2>' +
       '<label class="check"><input type="checkbox" id="cf-cm" data-act="setb" data-k="client_members"' + (st.client_members === true ? ' checked' : '') + '><span>クライアントに、1人ずつの進みも見せる<br><span class="small muted">切ってあるときは、チーム単位の数だけが見える。どちらでも、答えの中身は見えない。</span></span></label>' +
       '<label class="check"><input type="checkbox" id="cf-pa" data-act="setb" data-k="peer_answers"' + (st.peer_answers !== false ? ' checked' : '') + '><span>提出した人に、仲間の答えを見せる</span></label></section>' +
+      '<section class="card"><h2>点検モード</h2><label class="check"><input type="checkbox" id="cf-rv" data-act="setb" data-k="staff_review"' + (st.staff_review === true ? ' checked' : '') + '><span>進行役は、学生と同じ画面から始める。画面の右下に「点検メモ」を出す<br><span class="small muted">公開の前に、進行役に学生の画面を点検してもらうときに入れる。届いたメモは、運営の盤面の「届いた声・点検メモ」で読める。終わったら切る。</span></span></label></section>' +
       aiSetting(st) +
       '<section class="card"><h2>お知らせ</h2><form class="stack" data-form="notice"><input type="text" id="cf-notice" name="notice" value="' + esc(typeof st.notice === 'string' ? st.notice : '') + '" placeholder="「今日」のいちばん上に出す1行（空にすると消える）"><div><button class="btn sm">保存</button></div></form></section>';
     if (!pj) return h + '<div class="note warn">案件のデータがまだ入っていません。</div>';
+    h += '<section class="card"><h2>案件の名前と、主問い</h2><p class="small muted">「案件」の画面のいちばん上に出る。会社の名前は入れない。</p><form class="stack" data-form="pjhead">' +
+      '<label class="f">案件の名前<input type="text" id="ph-name" name="name" maxlength="60" value="' + esc(pj.name || '') + '"></label>' +
+      '<label class="f">主問い<textarea id="ph-q" name="question" style="min-height:72px" maxlength="300">' + esc(pj.question || '') + '</textarea></label>' +
+      '<label class="f">説明<textarea id="ph-intro" name="intro" style="min-height:96px" maxlength="600">' + esc(pj.intro || '') + '</textarea></label><div><button class="btn sm">保存</button></div></form></section>';
     h += '<section class="card"><h2>日程</h2><form class="stack" data-form="dates"><div class="scroll"><table class="t"><thead><tr><th>回</th><th>日にち</th><th>時間</th><th>会場</th><th>事前カードの期限</th></tr></thead><tbody>' +
       pj.sessions.map(function (s, i) {
         return '<tr><td>' + esc(s.label + ' ' + s.title) + '</td><td><input class="sm" type="date" id="d-date-' + i + '" name="date' + i + '" value="' + esc(s.date || '') + '"></td>' +
@@ -259,6 +303,12 @@
   ZO.acts.setb = function (el) { var k = el.getAttribute('data-k'), v = el.checked; store.adminSetSetting(k, v).then(function () { ZO.S.settings[k] = v; H.toast('保存しました。'); }, function (e) { el.checked = !v; H.fail(e); }); };
   ZO.forms.notice = function (f) { var v = f.notice.value.trim(); store.adminSetSetting('notice', v).then(function () { ZO.S.settings.notice = v; H.toast('保存しました。'); }, H.fail); };
   function saveProject(pj) { return store.adminSetProject(pj).then(function () { ZO.S.project = pj; H.toast('保存しました。'); H.render(); }, H.fail); }
+  ZO.forms.pjhead = function (f) {
+    var pj = JSON.parse(JSON.stringify(ZO.S.project));
+    pj.name = f.name.value.trim(); pj.question = f.question.value.trim(); pj.intro = f.intro.value.trim();
+    if (!pj.name || !pj.question) { H.toast('名前と主問いを書いてください。'); return; }
+    saveProject(pj);
+  };
   ZO.forms.dates = function (f) {
     var pj = JSON.parse(JSON.stringify(ZO.S.project));
     pj.sessions.forEach(function (s, i) {
@@ -304,6 +354,10 @@
     h += '<section class="card"><h2>自分の宿題</h2><ul class="list">' + hw.map(function (z) {
       return '<li style="align-items:flex-start"><span style="width:44px;flex:none" class="small muted">' + esc(z.s.label) + '</span><span class="grow">' + esc(z.w.t) + (z.c.note ? '<br><span class="small muted" style="white-space:pre-wrap">' + esc(z.c.note) + '</span>' : '') + '</span>' + (z.c.done ? '<span class="chip ok">ずみ</span>' : '<span class="chip">まだ</span>') + '</li>';
     }).join('') + '</ul></section>';
+    var tks = pr.tasks || [];
+    h += '<section class="card"><h2>自分で決めたやること</h2>' + (tks.length ? '<ul class="list">' + tks.map(function (k) {
+      return '<li style="align-items:flex-start"><span class="grow">' + esc(k.title) + (k.note ? '<br><span class="small muted" style="white-space:pre-wrap">' + esc(k.note) + '</span>' : '') + '</span>' + (k.due ? '<span class="small muted num">' + fd(k.due, true) + '</span>' : '') + (k.done ? '<span class="chip ok">ずみ</span>' : '<span class="chip">まだ</span>') + '</li>';
+    }).join('') + '</ul>' : '<p class="small muted">まだありません。</p>') + '</section>';
     return h;
   };
   ZO.acts.popen = function (el) { var id = el.getAttribute('data-id'); ZO.ui.open = ZO.ui.open === id ? null : id; H.render(); };
@@ -338,12 +392,12 @@
     var past = pj.sessions.filter(function (s) { return s.date && s.date < t; });
     var tItems = [], uItems = [], l3 = [];
     past.forEach(function (s) { s.hw.forEach(function (w) { (w.who === 't' ? tItems : uItems).push(w.id); }); if (s.lv3) l3.push(s.lv3); });
-    h += '<section class="card"><h2>宿題とレベル3（終わった回まで）</h2>' + (past.length ? '<div class="scroll"><table class="t"><thead><tr><th>チーム</th><th class="n">人数</th><th class="n">チームの宿題</th><th class="n">自分の宿題</th><th class="n">レベル3の認定</th><th class="n">この7日に学習</th></tr></thead><tbody>' + co.teams.map(function (tm) {
+    h += '<section class="card"><h2>宿題とレベル3（終わった回まで）</h2>' + (past.length ? '<div class="scroll"><table class="t"><thead><tr><th>チーム</th><th class="n">人数</th><th class="n">チームの宿題</th><th class="n">自分の宿題</th><th class="n">レベル3の認定</th><th class="n">チームが決めたやること</th><th class="n">この7日に学習</th></tr></thead><tbody>' + co.teams.map(function (tm) {
       var td = tItems.filter(function (id) { return tm.tchecks.indexOf(id) >= 0; }).length, ud = 0, ld = 0;
       uItems.forEach(function (id) { ud += tm.checks[id] || 0; }); l3.forEach(function (id) { ld += tm.lv3[id] || 0; });
       var pct = function (a, b) { return b ? Math.round(100 * a / b) + '%' : '—'; };
-      return '<tr><td>' + esc(tm.name) + '</td><td class="n">' + tm.n + '</td><td class="n">' + td + ' / ' + tItems.length + '件</td><td class="n">' + pct(ud, tm.n * uItems.length) + '</td><td class="n">' + ld + ' / ' + tm.n * l3.length + '</td><td class="n">' + tm.active7 + ' / ' + tm.n + '人</td></tr>';
-    }).join('') + '</tbody></table></div><p class="small muted">自分の宿題は、済んだ件数の割合。レベル3は、回で作ったものを見て運営が認定した延べ人数。</p>' : '<p class="small muted">まだ、終わった回がありません。</p>') + '</section></div>';
+      return '<tr><td>' + esc(tm.name) + '</td><td class="n">' + tm.n + '</td><td class="n">' + td + ' / ' + tItems.length + '件</td><td class="n">' + pct(ud, tm.n * uItems.length) + '</td><td class="n">' + ld + ' / ' + tm.n * l3.length + '</td><td class="n">' + (tm.tasks && (tm.tasks.open + tm.tasks.done) ? tm.tasks.done + ' / ' + (tm.tasks.open + tm.tasks.done) + '件' : '—') + '</td><td class="n">' + tm.active7 + ' / ' + tm.n + '人</td></tr>';
+    }).join('') + '</tbody></table></div><p class="small muted">自分の宿題は、済んだ件数の割合。レベル3は、回で作ったものを見て運営が認定した延べ人数。「チームが決めたやること」は、チームが自分たちで書いた作業のうち、終わった数。</p>' : '<p class="small muted">まだ、終わった回がありません。</p>') + '</section></div>';
     // チーム × 回
     h += '<section class="card"><h2>事前カードの進み（チーム × 回）</h2>';
     if (ZO.ui.tbl) h += '<div class="scroll"><table class="t"><thead><tr><th>チーム</th>' + cs.map(function (c) { return '<th class="n">' + esc(c.label) + '</th>'; }).join('') + '</tr></thead><tbody>' + co.teams.map(function (tm) {
