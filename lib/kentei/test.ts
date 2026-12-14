@@ -167,7 +167,32 @@ export function kanjiTest(l: KenteiLevel, seed: number): KenteiTestSet {
     });
   }
 
-  return { title: `漢字検定${l.name}の範囲の練習テスト`, qs: [...yomi, ...kaki] };
+  // 送りがな（8級から）：訓読みの送りがなを正しく書けるか
+  const okuri: TestQ[] = [];
+  if (g >= 3) {
+    for (const e of shuffle(r, newList)) {
+      if (okuri.length >= 5) break;
+      if (usedK.has(e.k)) continue;
+      const kun = e.kun.find((x) => /^[ぁ-ん]+\([ぁ-ん]+\)$/.test(x));
+      if (!kun) continue;
+      const [, stem, ok] = kun.match(/^([ぁ-ん]+)\(([ぁ-ん]+)\)$/)!;
+      const right = e.k + ok;
+      const fakes = [e.k + stem.slice(-1) + ok, ok.length >= 2 ? e.k + ok.slice(1) : "", stem.length >= 2 ? e.k + stem.slice(-2) + ok : "", ok.length >= 2 ? e.k + ok.slice(0, -1) : ""].filter((f) => f && f !== right && f !== e.k);
+      const c = choices(r, right, fakes);
+      if (!c) continue;
+      usedK.add(e.k);
+      okuri.push({
+        kind: kids ? "おくりがな" : "送りがな",
+        lead: kids ? "【 】を かん字と おくりがなで 書くと、どれですか。" : "【 】を漢字と送りがなで書くと、どれですか。",
+        body: `【${stem}${ok}】`,
+        ...c,
+        explain: `${right}（${stem}${ok}）。「${e.k}」の訓読み：${e.kun.join("・")}`,
+        back: backOf(e.k),
+      });
+    }
+  }
+
+  return { title: `漢字検定${l.name}の範囲の練習テスト`, qs: [...yomi.slice(0, Math.max(5, 20 - kaki.length - okuri.length)), ...okuri, ...kaki] };
 }
 
 // ================= 英語 =================
