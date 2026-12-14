@@ -49,7 +49,7 @@ export default async function KenteiLevelPage({ params }: P) {
       <p className="m-0 mt-2 text-[15px] font-bold">目安：{l.meyasu}</p>
       <p className="mb-0 mt-1 max-w-[720px] text-[15px] leading-relaxed text-[#3A3D55]">{l.scope}</p>
 
-      {(l.kind !== "sugaku" || calcRange(l)) && (
+      {((l.kind !== "sugaku" && !l.noTest) || calcRange(l)) && (
         <a href={`/learn/kentei/${l.kind}/${l.kyu}/test`} className="mt-4 flex min-h-[56px] max-w-[520px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 py-2.5 text-[16px] font-black text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]">
           <span>
             {l.kind === "sugaku" ? "この級の目安に合わせた計算の練習テスト" : "この級の範囲の練習テスト"}
@@ -65,15 +65,15 @@ export default async function KenteiLevelPage({ params }: P) {
           <p className="m-0 mt-1 text-[13.5px] text-[#3A3D55]">カードで読みと言葉を見てから、4択で確かめます。覚えた字は、忘れかけたころにまた出てきます。</p>
           <ul className="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {kanjiGrades.map((x) => (
-              <li key={x.g} className={`rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3 ${x.g === l.kanjiUpTo ? "sm:col-span-2 lg:col-span-3" : ""}`}>
+              <li key={x.g} className={`rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3 ${x.g === l.kanjiUpTo && !l.noTest ? "sm:col-span-2 lg:col-span-3" : ""}`}>
                 <p className="m-0 text-[16px] font-black">
                   {x.g}年生の漢字<span className="ml-1.5 text-[13px] font-bold text-[#3A3D55]">{x.list.length}字</span>
                 </p>
-                {x.g === l.kanjiUpTo ? (
+                {x.g === l.kanjiUpTo && !l.noTest ? (
                   <p className="m-0 mt-1 text-[11.5px] font-black text-[#1533B8]">この級で新しく範囲に入る字</p>
                 ) : null}
                 <p className="m-0 mt-1 break-all font-serif text-[15px] leading-relaxed text-[#3A3D55]">
-                  {x.g === l.kanjiUpTo ? x.list.map((e) => e.k).join("") : `${x.list.slice(0, 12).map((e) => e.k).join("")}…`}
+                  {x.g === l.kanjiUpTo && !l.noTest ? x.list.map((e) => e.k).join("") : `${x.list.slice(0, 12).map((e) => e.k).join("")}…`}
                 </p>
                 <p className="m-0 mt-2 flex gap-3 text-[14px] font-black">
                   <a href={`/learn/kanji/play?g=${x.g}`} className="text-[#1533B8]">練習する</a>

@@ -9,7 +9,7 @@ import { buildTest } from "@/lib/kentei/test";
 // /learn/kentei/[kind]/[kyu]/test?seed=: 級ごとの練習テスト（4択20問）。問題はこのサイトの教材から毎回組み立てる。過去問ではない。
 
 export function generateStaticParams() {
-  return KENTEI_LEVELS.filter((l) => l.kind !== "sugaku" || calcRange(l)).map((l) => ({ kind: l.kind, kyu: l.kyu }));
+  return KENTEI_LEVELS.filter((l) => (l.kind !== "sugaku" && !l.noTest) || calcRange(l)).map((l) => ({ kind: l.kind, kyu: l.kyu }));
 }
 
 type P = { params: Promise<{ kind: string; kyu: string }>; searchParams: Promise<{ seed?: string }> };
@@ -48,6 +48,7 @@ export default async function KenteiTestPage({ params, searchParams }: P) {
       </LearnShell>
     );
   }
+  if (l.noTest) notFound();
   const seed = Number.isFinite(Number(s)) && Number(s) > 0 ? Math.floor(Number(s)) : Math.floor(Math.random() * 1e9) + 1;
   const t = buildTest(l, seed);
   if (!t || t.qs.length === 0) notFound();

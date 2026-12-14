@@ -29,6 +29,8 @@ export interface KenteiLevel {
   links: KenteiLink[];
   /** まだこのサイトに教材がない範囲 */
   gap?: string;
+  /** 級ごとの練習テストを出さない（このサイトに範囲の教材がまだ足りない級） */
+  noTest?: boolean;
 }
 
 export const KENTEI_KINDS: Record<KenteiKind, { name: string; title: string; org: string; mark: string; src: { label: string; url: string }[]; lead: string }> = {
@@ -37,8 +39,11 @@ export const KENTEI_KINDS: Record<KenteiKind, { name: string; title: string; org
     title: "漢字検定の級の範囲の練習",
     org: "公益財団法人 日本漢字能力検定協会",
     mark: "「漢検」「日本漢字能力検定」",
-    src: [{ label: "日本漢字能力検定協会「日本漢字能力検定審査基準（2020年度〜）」", url: "https://www.kanken.or.jp/kanken/topics/data/newstandardforscreening2020.pdf" }],
-    lead: "10級から5級までは、小学校の学年別漢字配当表の漢字が範囲です。級ごとに、その学年までの漢字をまとめて練習できます。",
+    src: [
+      { label: "日本漢字能力検定協会「日本漢字能力検定審査基準（2020年度〜）」", url: "https://www.kanken.or.jp/kanken/topics/data/newstandardforscreening2020.pdf" },
+      { label: "日本漢字能力検定協会「各級の概要」", url: "https://www.kanken.or.jp/kanken/grades/overview/" },
+    ],
+    lead: "10級から5級までは、小学校の学年別漢字配当表の漢字が範囲です。級ごとに、その学年までの漢字をまとめて練習できます。4級から2級は、小学校の漢字に、中学・高校で学ぶ常用漢字が加わります。",
   },
   eigo: {
     name: "英語検定",
@@ -53,8 +58,11 @@ export const KENTEI_KINDS: Record<KenteiKind, { name: string; title: string; org
     title: "数学検定・算数検定の級の目安に合わせた練習",
     org: "公益財団法人 日本数学検定協会",
     mark: "「数検」「実用数学技能検定」",
-    src: [{ label: "日本数学検定協会「各階級の概要」", url: "https://www.su-gaku.net/suken/examination/summary/3q/" }],
-    lead: "協会が示している階級の目安となる学年に合わせて、計算ドリルと単元の教材を並べました。図形や統計など、まだこのサイトに教材がない範囲は、級ごとに書いています。",
+    src: [
+      { label: "日本数学検定協会「各階級の概要」（数学検定3級）", url: "https://www.su-gaku.net/suken/examination/summary/3q/" },
+      { label: "日本数学検定協会「各階級の概要」（算数検定11級）", url: "https://www.su-gaku.net/suken/examination/summary/11q/" },
+    ],
+    lead: "協会が示している階級の目安となる学年（算数検定11級＝小学校1年程度〜数学検定2級＝高校2年程度）に合わせて、計算ドリルと単元の教材を並べました。図形や統計など、まだこのサイトに教材がない範囲は、級ごとに書いています。",
   },
 };
 
@@ -78,6 +86,30 @@ export const KENTEI_LEVELS: KenteiLevel[] = [
   kanji("7", 4, 642, "熟語の組み立て、対義語、同じ読みの漢字、部首も範囲です。"),
   kanji("6", 5, 835, "熟語の組み立て、対義語・類義語、同音・同訓の漢字も範囲です。"),
   kanji("5", 6, 1026, "四字熟語、部首の見分けも範囲です。"),
+  // 4級〜2級：協会「各級の概要」「審査基準（2020年度〜）」で確かめた程度・字数。小学校で習わない常用漢字の教材は、まだこのサイトにない
+  ...(
+    [
+      ["4", "中学校在学程度", 1339, "常用漢字のうち約1300字（小学校の漢字すべてと、その他の常用漢字約300字）の読み書き。熟字訓・当て字、対義語・類義語、同音・同訓異字、四字熟語、部首も範囲です。"],
+      ["3", "中学校卒業程度", 1623, "常用漢字のうち約1600字（小学校の漢字すべてと、その他の常用漢字約600字）の読み書き。熟字訓・当て字、対義語・類義語、同音・同訓異字、四字熟語、部首も範囲です。"],
+      ["j2", "高校在学程度", 1951, "常用漢字のうち1951字の読み書き。熟字訓・当て字、対義語・類義語、同音・同訓異字、典拠のある四字熟語、部首も範囲です。"],
+      ["2", "高校卒業・大学・一般程度", 2136, "すべての常用漢字（2136字）の読み書き。熟字訓・当て字、対義語・類義語、同音・同訓異字、典拠のある四字熟語、部首も範囲です。"],
+    ] as const
+  ).map(
+    ([kyu, lv, n, scope]): KenteiLevel => ({
+      kind: "kanji",
+      kyu,
+      name: kyu === "j2" ? "準2級" : `${kyu}級`,
+      meyasu: `${lv}（${n}字）`,
+      scope,
+      kanjiUpTo: 6,
+      noTest: true,
+      links: [
+        { href: "/learn/jukugo", label: "熟語", note: "熟語の組み立て・対義語・類義語" },
+        { href: "/learn/kotowaza", label: "ことわざ・四字熟語" },
+      ],
+      gap: "小学校で習わない常用漢字の読み書きの練習は、まだこのサイトにありません。ここでは、土台になる小学校の漢字1026字と、熟語・四字熟語を練習できます。",
+    }),
+  ),
 
   { kind: "eigo", kyu: "5", name: "5級", meyasu: "中学初級程度", scope: "中学1年の単語と文法を中心に練習します。", links: [
     { href: "/learn/chu-tango", label: "中学英単語1200", note: "中1の400語から" },
@@ -106,6 +138,19 @@ export const KENTEI_LEVELS: KenteiLevel[] = [
     { href: "/learn/eigo-ko", label: "高校英語（読む・書く）" },
   ] },
 
+  // 算数検定11〜8級：協会「各階級の概要」（summary/11q〜8q）で確かめた目安。内容は公式の検定内容の言いかえ
+  { kind: "sugaku", kyu: "11", name: "算数検定11級", meyasu: "小学校1年程度", scope: "個数や順番、整数の表し方、整数のたし算・ひき算、長さ・広さ・水の量のくらべ方、時計の見方、身の回りの形など。", sansuUpTo: 1, links: [
+    { href: "/learn/sansu-zukei", label: "小学算数（図形・文章題）" },
+  ], gap: "時計・形・くらべ方などは、計算の段には入っていません。" },
+  { kind: "sugaku", kyu: "10", name: "算数検定10級", meyasu: "小学校2年程度", scope: "百の位までのたし算・ひき算、かけ算の意味と九九、簡単な分数、三角形・四角形、長さ・水のかさの単位、時計の見方、表やグラフなど。", sansuUpTo: 2, links: [
+    { href: "/learn/sansu-zukei", label: "小学算数（図形・文章題）" },
+  ], gap: "図形・単位・時計・グラフは、計算の段には入っていません。" },
+  { kind: "sugaku", kyu: "9", name: "算数検定9級", meyasu: "小学校3年程度", scope: "整数のたし算・ひき算、2けたの数をかけるかけ算、1けたの数でわるわり算、小数・分数の意味とたし算・ひき算、長さ・重さ・時間の単位、円と球、二等辺三角形・正三角形、表や棒グラフなど。", sansuUpTo: 3, links: [
+    { href: "/learn/sansu-zukei", label: "小学算数（図形・文章題）" },
+  ], gap: "図形・単位・グラフは、計算の段には入っていません。" },
+  { kind: "sugaku", kyu: "8", name: "算数検定8級", meyasu: "小学校4年程度", scope: "整数の四則の混じった計算、小数・同じ分母の分数のたし算・ひき算、概数、長方形・正方形の面積、角の大きさ、平行・垂直、四角形、折れ線グラフ、そろばんの使い方など。", sansuUpTo: 4, links: [
+    { href: "/learn/sansu-zukei", label: "小学算数（図形・文章題）" },
+  ], gap: "図形・グラフ・そろばんは、計算の段には入っていません。" },
   { kind: "sugaku", kyu: "7", name: "算数検定7級", meyasu: "小学校5年程度", scope: "整数・小数の計算、約数・倍数、分数のたし算・ひき算、面積・体積、平均、割合など。", sansuUpTo: 5, links: [
     { href: "/learn/sansu-zukei", label: "小学算数（図形・文章題）" },
   ] },
@@ -138,6 +183,10 @@ export const KENTEI_NOTE = (kind: KenteiKind) =>
 /** 数学検定・算数検定の「計算の練習テスト」に使う段の学年（今ある計算の段だけ）。高校の範囲の級は、まだ作らない */
 export function calcRange(l: KenteiLevel): { sansu?: number[]; math?: ("中1" | "中2" | "中3")[]; top: string } | null {
   if (l.kind !== "sugaku") return null;
+  if (l.kyu === "11") return { sansu: [1], top: "小1" };
+  if (l.kyu === "10") return { sansu: [1, 2], top: "小2" };
+  if (l.kyu === "9") return { sansu: [2, 3], top: "小3" };
+  if (l.kyu === "8") return { sansu: [3, 4], top: "小4" };
   if (l.kyu === "7") return { sansu: [4, 5], top: "小5" };
   if (l.kyu === "6") return { sansu: [5, 6], top: "小6" };
   if (l.kyu === "5") return { sansu: [6], math: ["中1"], top: "中1" };
