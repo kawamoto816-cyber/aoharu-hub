@@ -50,8 +50,11 @@ export const KENTEI_KINDS: Record<KenteiKind, { name: string; title: string; org
     title: "英語検定の級の目安に合わせた練習",
     org: "公益財団法人 日本英語検定協会",
     mark: "「英検」",
-    src: [{ label: "日本英語検定協会「各級の目安」", url: "https://www.eiken.or.jp/eiken/exam/about/" }],
-    lead: "協会が示している級の目安（中学初級程度〜高校卒業程度）に合わせて、単語・文法・読解の教材を並べました。教材の並べ方は、このサイトが目安に合わせて決めたものです。",
+    src: [
+      { label: "日本英語検定協会「各級の目安」", url: "https://www.eiken.or.jp/eiken/exam/about/" },
+      { label: "日本英語検定協会「準2級プラス」", url: "https://www.eiken.or.jp/eiken/exam/grade_p2plus/" },
+    ],
+    lead: "協会が示している級の目安（5級＝中学初級程度〜準1級＝大学中級程度）に合わせて、単語・文法・読解の教材を並べました。教材の並べ方は、このサイトが目安に合わせて決めたものです。",
   },
   sugaku: {
     name: "数学検定・算数検定",
@@ -132,11 +135,20 @@ export const KENTEI_LEVELS: KenteiLevel[] = [
     { href: "/learn/eibunpo-ko", label: "高校英文法" },
     { href: "/learn/eigo-ko", label: "高校英語（読む・書く）" },
   ] },
+  { kind: "eigo", kyu: "j2p", name: "準2級プラス", meyasu: "高校上級程度", scope: "準2級と2級のあいだの級です。高校の単語を広げ、高校英文法をひととおり練習します。", links: [
+    { href: "/learn/eitango", label: "英単語2000", note: "基礎の後半から標準へ" },
+    { href: "/learn/eibunpo-ko", label: "高校英文法" },
+    { href: "/learn/eigo-ko", label: "高校英語（読む・書く）" },
+  ] },
   { kind: "eigo", kyu: "2", name: "2級", meyasu: "高校卒業程度", scope: "高校の単語と文法をひととおり練習します。", links: [
     { href: "/learn/eitango", label: "英単語2000", note: "基礎・標準のステージ" },
     { href: "/learn/eibunpo-ko", label: "高校英文法", note: "すべての単元" },
     { href: "/learn/eigo-ko", label: "高校英語（読む・書く）" },
   ] },
+  { kind: "eigo", kyu: "j1", name: "準1級", meyasu: "大学中級程度", scope: "高校で学ぶ単語のあと、発展の単語と、長めの英文の読み書きに進みます。", links: [
+    { href: "/learn/eitango", label: "英単語2000", note: "発展のステージ" },
+    { href: "/learn/eigo-ko", label: "高校英語（読む・書く）" },
+  ], gap: "大学レベルの長文・英作文・面接の練習は、まだこのサイトにありません。" },
 
   // 算数検定11〜8級：協会「各階級の概要」（summary/11q〜8q）で確かめた目安。内容は公式の検定内容の言いかえ
   { kind: "sugaku", kyu: "11", name: "算数検定11級", meyasu: "小学校1年程度", scope: "個数や順番、整数の表し方、整数のたし算・ひき算、長さ・広さ・水の量のくらべ方、時計の見方、身の回りの形など。", sansuUpTo: 1, links: [

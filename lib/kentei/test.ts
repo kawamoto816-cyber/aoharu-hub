@@ -200,6 +200,10 @@ function eigoPool(kyu: string): { main: EW[]; review: EW[] } {
       return { main: g(3), review: [...g(1), ...g(2)] };
     case "j2":
       return { main: eitangoWords(1, 6), review: g(3) };
+    case "j2p":
+      return { main: eitangoWords(5, 10), review: eitangoWords(1, 4) };
+    case "j1":
+      return { main: eitangoWords(15, 20), review: eitangoWords(7, 14) };
     default:
       return { main: eitangoWords(7, 14), review: eitangoWords(1, 6) };
   }
