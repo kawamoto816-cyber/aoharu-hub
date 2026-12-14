@@ -5,11 +5,13 @@ import { article as sogoGataSuisenChigai } from "./articles/sogo-gata-suisen-chi
 import { article as sogoGataMensetsuShitsumon } from "./articles/sogo-gata-mensetsu-shitsumon";
 import { article as shoronbunKakikata } from "./articles/shoronbun-kakikata";
 import { article as toyoKisoGakuryokuTest } from "./articles/toyo-kiso-gakuryoku-test";
+import { article as kobeGakuinKoboSuisen } from "./articles/kobe-gakuin-kobo-suisen";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  kobeGakuinKoboSuisen,
   toyoKisoGakuryokuTest,
   shiboRiyushoKakikata,
   shiboRiyushoNazeKonoDaigaku,
