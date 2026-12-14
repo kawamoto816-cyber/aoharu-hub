@@ -5805,7 +5805,7 @@ export const FIG_TEXT_EN: Partial<Record<NobelFigKey, Record<string, string>>> =
       同じ間かく: "Equal intervals",
       "電波の「パルス」（短い合図）": "Radio “pulses” (short signals)",
       "時間 →": "Time →",
-      大学院生のジョスリン・ベルが気づいた: "Noticed by graduate student Jocelyn Bell",
+      "大学院生のジョスリン・ベルが気づいた": "Noticed by graduate student Jocelyn Bell",
     },
     "hewish-neutron": {
       "パルサーの中心には、とても小さくつまった星（中性子星）がある":
