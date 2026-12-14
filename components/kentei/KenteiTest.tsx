@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import type { TestQ } from "@/lib/kentei/test";
 
 // 検定の級ごとの練習テスト（4択）。1問ずつ答えて、すぐに○×と説明。最後に点数と、まちがえた問題の見直し先。
@@ -27,11 +28,16 @@ function Body({ text }: { text: string }) {
   );
 }
 
-export function KenteiTest({ qs, kids, again, levelHref, prevHref, prevLabel }: { qs: TestQ[]; kids: boolean; again: string; levelHref: string; prevHref?: string; prevLabel?: string }) {
+export function KenteiTest({ qs, kids, again, levelHref, prevHref, prevLabel, track }: { qs: TestQ[]; kids: boolean; again: string; levelHref: string; prevHref?: string; prevLabel?: string; track?: { kind: string; kyu: string } }) {
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<(number | null)[]>(() => qs.map(() => null));
   const done = i >= qs.length;
   const score = picked.filter((p, k) => p === qs[k]?.answer).length;
+  // 解き終えたら1回だけ記録（どの級のテストが使われているかを見るため）
+  useEffect(() => {
+    if (done && track) trackEvent("kentei_test_done", { kentei_kind: track.kind, kentei_kyu: track.kyu, score, total: qs.length });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
 
   if (done) {
     const wrong = qs.map((q, k) => ({ q, p: picked[k] })).filter((x) => x.p !== x.q.answer);

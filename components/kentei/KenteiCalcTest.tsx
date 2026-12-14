@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { MathText } from "@/components/math/MathText";
 import { SansuText } from "@/components/sansu/SansuText";
 import { generate as genMath, type Problem as MathProblem } from "@/lib/math/gen";
@@ -168,7 +169,9 @@ export function KenteiCalcTest({ range, levelHref }: { range: CalcRange; levelHr
           <button
             type="button"
             onClick={() => {
-              setRes(items.map((it, i) => isOk(it, inputs[i])));
+              const r = items.map((it, i) => isOk(it, inputs[i]));
+              setRes(r);
+              trackEvent("kentei_test_done", { kentei_kind: "sugaku", kentei_kyu: levelHref.split("/").pop() ?? "", score: r.filter(Boolean).length, total: items.length });
               window.scrollTo({ top: 0 });
             }}
             className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-[#1533B8] text-[17px] font-black text-white shadow-[0_4px_0_#0B1F7A]"

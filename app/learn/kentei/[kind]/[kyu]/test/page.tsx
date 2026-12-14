@@ -73,6 +73,7 @@ export default async function KenteiTestPage({ params, searchParams }: P) {
         levelHref={levelHref}
         prevHref={prev ? `${`/learn/kentei/${prev.kind}/${prev.kyu}`}/test` : undefined}
         prevLabel={prev ? `ひとつ前の${prev.name}の練習テストへ` : undefined}
+        track={{ kind: l.kind, kyu: l.kyu }}
       />
       <p className="m-0 mt-6 max-w-[720px] text-[12px] leading-relaxed text-[#3A3D55]">{KENTEI_NOTE(l.kind)}</p>
     </LearnShell>
