@@ -285,7 +285,31 @@ export function eigoTest(l: KenteiLevel, seed: number): KenteiTestSet {
     kuusho.push({ kind: "文の空所", lead: "（　）に入る語を選びましょう。", body: `${w.ex.replace(re, "（　　）")}\n${w.exJa}`, ...c, explain: w.ex, back: w.back });
   }
 
-  return { title: `英語検定${l.name}の目安に合わせた単語の練習テスト`, qs: [...imi, ...eigo, ...kuusho] };
+  // 文法（4択ドリルから5問）：5級＝中1、4級＝中1・中2、3級＝中学すべて、準2級から＝高校英文法
+  const gset = ["5", "4", "3"].includes(l.kyu) ? DRILL_SETS["eibunpo-chu"] : DRILL_SETS["eibunpo-ko"];
+  const gpre = l.kyu === "5" ? ["j-en-1-"] : l.kyu === "4" ? ["j-en-1-", "j-en-2-"] : [""];
+  const gq = shuffle(
+    r,
+    gset.units.filter((u) => gpre.some((p) => u.unit.startsWith(p))).flatMap((u) => u.qs.map((q) => ({ u: u.unit, q, href: `/learn/${gset.key}/${u.unit}` }))),
+  ).slice(0, 5);
+  const bunpo: TestQ[] = gq.map(({ u, q, href }) => {
+    const order = shuffle(r, [0, 1, 2, 3]);
+    return {
+      kind: "文法",
+      lead: "（　）に入るものを選びましょう。",
+      body: q.q.replace(/___/g, "（　　）"),
+      choices: order.map((i) => q.c[i]),
+      answer: order.indexOf(q.a),
+      explain: q.ex,
+      back: { href, label: `${gset.name}「${drillUnitName(u)}」で見直す` },
+    };
+  });
+
+  const n = bunpo.length;
+  return {
+    title: `英語検定${l.name}の目安に合わせた単語・文法の練習テスト`,
+    qs: [...imi.slice(0, n ? 5 : 7), ...eigo.slice(0, n ? 4 : 6), ...kuusho.slice(0, n ? 6 : 7), ...bunpo],
+  };
 }
 
 // ================= 高校数学（数学検定 準2級・2級） =================
