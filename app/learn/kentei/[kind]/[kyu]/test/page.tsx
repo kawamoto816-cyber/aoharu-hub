@@ -4,12 +4,12 @@ import { LearnShell } from "@/components/learn/LearnShell";
 import { KenteiTest } from "@/components/kentei/KenteiTest";
 import { KENTEI_KINDS, KENTEI_LEVELS, KENTEI_NOTE, calcRange, findKentei, kenteiLevels } from "@/lib/kentei";
 import { KenteiCalcTestLoader } from "@/components/kentei/KenteiCalcTestLoader";
-import { buildTest } from "@/lib/kentei/test";
+import { buildTest, hasSugakuKoTest } from "@/lib/kentei/test";
 
 // /learn/kentei/[kind]/[kyu]/test?seed=: 級ごとの練習テスト（4択20問）。問題はこのサイトの教材から毎回組み立てる。過去問ではない。
 
 export function generateStaticParams() {
-  return KENTEI_LEVELS.filter((l) => (l.kind !== "sugaku" && !l.noTest) || calcRange(l)).map((l) => ({ kind: l.kind, kyu: l.kyu }));
+  return KENTEI_LEVELS.filter((l) => (l.kind !== "sugaku" && !l.noTest) || calcRange(l) || hasSugakuKoTest(l)).map((l) => ({ kind: l.kind, kyu: l.kyu }));
 }
 
 type P = { params: Promise<{ kind: string; kyu: string }>; searchParams: Promise<{ seed?: string }> };
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const K = KENTEI_KINDS[l.kind];
   const head = l.kind === "sugaku" ? l.name : `${K.name}${l.name}`;
   return {
-    title: `${head}の範囲の${l.kind === "sugaku" ? "計算の" : ""}練習テスト（無料・20問）｜アオハルOS`,
+    title: `${head}の範囲の${l.kind === "sugaku" && !hasSugakuKoTest(l) ? "計算の" : ""}練習テスト（無料・20問）｜アオハルOS`,
     description: `${head}の範囲（${l.meyasu}）に合わせた4択の練習テストです。解くたびに問題が変わります。協会の公式の問題ではありません。`,
     robots: { index: false, follow: true },
   };
@@ -32,7 +32,7 @@ export default async function KenteiTestPage({ params, searchParams }: P) {
   const { seed: s } = await searchParams;
   const l = findKentei(kind, kyu);
   if (!l) notFound();
-  if (l.kind === "sugaku") {
+  if (l.kind === "sugaku" && !hasSugakuKoTest(l)) {
     const range = calcRange(l);
     if (!range) notFound();
     const levelHref = `/learn/kentei/${l.kind}/${l.kyu}`;
@@ -53,7 +53,7 @@ export default async function KenteiTestPage({ params, searchParams }: P) {
   const t = buildTest(l, seed);
   if (!t || t.qs.length === 0) notFound();
   const K = KENTEI_KINDS[l.kind];
-  const head = `${K.name}${l.name}`;
+  const head = l.kind === "sugaku" ? l.name : `${K.name}${l.name}`;
   const kids = l.kind === "kanji" && (l.kanjiUpTo ?? 9) <= 3;
   const sib = kenteiLevels(l.kind);
   const prev = sib[sib.findIndex((x) => x.kyu === l.kyu) - 1];

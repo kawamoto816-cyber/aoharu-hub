@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
+import { hasSugakuKoTest } from "@/lib/kentei/test";
 import { KENTEI_KINDS, KENTEI_NOTE, calcRange, kenteiLevels, type KenteiKind } from "@/lib/kentei";
 
 // /learn/kentei: 検定の級の目安に合わせて、いまある教材を並べた入口。協会の公式の教材ではない。過去問は載せない。
@@ -32,7 +33,7 @@ export default function KenteiTop() {
                   <span className="block text-[17px] font-black">{l.name}の範囲</span>
                   <span className="mt-0.5 block text-[13px] text-[#3A3D55]">{l.meyasu}</span>
                 </Link>
-                {((k !== "sugaku" && !l.noTest) || calcRange(l)) && (
+                {((k !== "sugaku" && !l.noTest) || calcRange(l) || hasSugakuKoTest(l)) && (
                   <a href={`/learn/kentei/${k}/${l.kyu}/test`} className="block px-3 pb-2.5 pt-1 text-[13.5px] font-black text-[#1533B8]">
                     練習テスト（20問）→
                   </a>

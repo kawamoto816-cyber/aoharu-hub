@@ -5,6 +5,7 @@ import type { ChuWord } from "@/lib/chutango/types";
 import { STAGES } from "@/lib/eitango/stages";
 import { STAGE_DATA } from "@/lib/eitango/data";
 import type { KenteiLevel } from "./index";
+import { DRILL_SETS, drillUnitName } from "@/lib/drill";
 
 // 検定の級ごとの練習テスト（4択・20問）。問題はこのサイトの教材データから毎回組み立てる。過去問は使わない。
 // 漢字：その級で新しく範囲に入る字を中心に「読み」と「書き（文の中の同じ読みの字）」。
@@ -287,8 +288,44 @@ export function eigoTest(l: KenteiLevel, seed: number): KenteiTestSet {
   return { title: `英語検定${l.name}の目安に合わせた単語の練習テスト`, qs: [...imi, ...eigo, ...kuusho] };
 }
 
+// ================= 高校数学（数学検定 準2級・2級） =================
+/** 高校数学のドリル（4択）の単元の頭文字：準2級＝数学Ⅰ・A、2級＝数学Ⅱ・B（復習に数学Ⅰ・A） */
+const KO_PREFIX: Record<string, { main: string[]; review: string[] }> = {
+  j2: { main: ["h-math-1-", "h-math-a-"], review: [] },
+  "2": { main: ["h-math-2-", "h-math-b-"], review: ["h-math-1-", "h-math-a-"] },
+};
+export const hasSugakuKoTest = (l: KenteiLevel) => l.kind === "sugaku" && !!KO_PREFIX[l.kyu];
+
+/** 高校数学の4択の練習テスト：今ある「高校数学の図形・データ・証明」のドリルから20問 */
+export function sugakuKoTest(l: KenteiLevel, seed: number): KenteiTestSet | null {
+  const pre = KO_PREFIX[l.kyu];
+  if (!pre) return null;
+  const r = rng(seed);
+  const units = DRILL_SETS["sugaku-ko"].units;
+  const qsOf = (ps: string[]) =>
+    units.filter((u) => ps.some((p) => u.unit.startsWith(p))).flatMap((u) => u.qs.map((q) => ({ u: u.unit, q })));
+  const main = shuffle(r, qsOf(pre.main));
+  const review = shuffle(r, qsOf(pre.review));
+  const nMain = review.length ? 16 : 20;
+  const picked = [...main.slice(0, nMain), ...review.slice(0, 20 - Math.min(nMain, main.length))].slice(0, 20);
+  const qs: TestQ[] = picked.map(({ u, q }) => {
+    const order = shuffle(r, [0, 1, 2, 3]);
+    return {
+      kind: drillUnitName(u),
+      lead: "正しいものを選びましょう。",
+      body: q.q.replace(/___/g, "（　　）"),
+      choices: order.map((i) => q.c[i]),
+      answer: order.indexOf(q.a),
+      explain: q.ex,
+      back: { href: `/learn/sugaku-ko/${u}`, label: `「${drillUnitName(u)}」のポイントとドリルで見直す` },
+    };
+  });
+  return { title: `数学検定${l.name.replace("数学検定", "")}の目安に合わせた練習テスト（図形・データ・証明）`, qs };
+}
+
 export function buildTest(l: KenteiLevel, seed: number): KenteiTestSet | null {
   if (l.kind === "kanji") return kanjiTest(l, seed);
   if (l.kind === "eigo") return eigoTest(l, seed);
+  if (hasSugakuKoTest(l)) return sugakuKoTest(l, seed);
   return null;
 }
