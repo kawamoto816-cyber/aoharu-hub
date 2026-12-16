@@ -151,14 +151,14 @@ function PlanView({ grade, start, today }: { grade: HaruGrade; start: string; to
                           <span aria-hidden="true">→</span>
                         </Link>
                       </li>
-                    ) : (
+                    ) : s.kind === "moshi" ? (
                       <li key="moshi">
                         <Link href={moshiHref(s.units)} onClick={() => trackEvent("haru_moshi_open", { units: s.units.length })} className="flex min-h-[44px] items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 text-[14px] font-black text-[#15172B] no-underline">
                           <span>単元模試でまとめて解く（{s.units.length}単元）</span>
                           <span aria-hidden="true">→</span>
                         </Link>
                       </li>
-                    ),
+                    ) : null,
                   )}
                 </ul>
               </li>

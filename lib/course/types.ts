@@ -3,10 +3,12 @@
 
 export type CourseGoal = "teiki" | "nyushi" | "kentei" | "sakanobori";
 
-/** 1日にやること。unit = 単元を読む・ためす／moshi = 単元模試でまとめて解く */
+/** 1日にやること。unit = 単元を読む・ためす／moshi = 単元模試でまとめて解く／link = 教材を開く／test = 級の練習テスト */
 export type CourseStep =
   | { kind: "unit"; unit: string; name: string }
-  | { kind: "moshi"; units: string[] };
+  | { kind: "moshi"; units: string[] }
+  | { kind: "link"; href: string; label: string; note?: string }
+  | { kind: "test"; href: string };
 
 export interface CourseDay {
   /** YYYY-MM-DD（日本時間） */
