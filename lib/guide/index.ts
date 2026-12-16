@@ -7,11 +7,15 @@ import { article as shoronbunKakikata } from "./articles/shoronbun-kakikata";
 import { article as toyoKisoGakuryokuTest } from "./articles/toyo-kiso-gakuryoku-test";
 import { article as kobeGakuinKoboSuisen } from "./articles/kobe-gakuin-kobo-suisen";
 import { article as chugakuseiGakkougaiHiyou } from "./articles/chugakusei-gakkougai-hiyou";
+import { article as jukuMaeIeDekiru } from "./articles/juku-mae-ie-dekiru";
+import { article as teikiTestKeikaku } from "./articles/teiki-test-keikaku";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  teikiTestKeikaku,
+  jukuMaeIeDekiru,
   chugakuseiGakkougaiHiyou,
   kobeGakuinKoboSuisen,
   toyoKisoGakuryokuTest,

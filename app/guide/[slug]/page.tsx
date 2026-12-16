@@ -222,7 +222,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         {article.segment === "highschool" && !article.noSeasonPass && <SeasonPassOffer location={`guide_${article.slug}`} compact />}
 
         <section className="mt-10">
-          <h2 className="text-sm font-bold text-slate-500">出典・参考</h2>
+          {article.sources.length > 0 && <h2 className="text-sm font-bold text-slate-500">出典・参考</h2>}
           <ul className="mt-2 space-y-1 text-xs text-slate-500">
             {article.sources.map((s, i) => (
               <li key={i}>
@@ -232,9 +232,12 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs leading-relaxed text-slate-400">
-            入試日程・提出書類・字数などは大学・学部・年度によって異なります。出願前に必ず志望校の最新の募集要項をご確認ください。
-          </p>
+          {/* 中学生の保護者向けの記事（noSeasonPass）には、大学入試の注意書きを出さない（2026-12-16） */}
+          {!article.noSeasonPass && (
+            <p className="mt-3 text-xs leading-relaxed text-slate-400">
+              入試日程・提出書類・字数などは大学・学部・年度によって異なります。出願前に必ず志望校の最新の募集要項をご確認ください。
+            </p>
+          )}
         </section>
 
         {related.length > 0 && (
