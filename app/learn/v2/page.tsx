@@ -97,6 +97,7 @@ export default function LearnHubV2() {
           ))}
         </ul>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+          <Link href="/learn/map" className="font-bold text-[#1533B8] underline underline-offset-2">学びの地図</Link>
           <Link href="/learn/manabikata" className="font-bold text-[#1533B8] underline underline-offset-2">アオハルラーンの学び方</Link>
           <Link href="/learn/hogosha" className="font-bold text-[#1533B8] underline underline-offset-2">保護者の方へ</Link>
           <Link href="/learn" className="font-bold text-[#1533B8] underline underline-offset-2">いまの表紙</Link>
