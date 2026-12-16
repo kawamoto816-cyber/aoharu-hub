@@ -7,7 +7,11 @@
 
 const PLACEHOLDER_DOMAINS = /(^|\.)(example|sample|test|dummy|domain|yourdomain|xxx+)\.(com|jp|co\.jp|ne\.jp|org|net)$/i;
 // ※ mail@ / info@ は実在の宛先として普通に使われるので、ここには入れない
-const PLACEHOLDER_LOCAL = /^(x{2,}|sample|example|test|dummy|your[-_.]?(name|mail|email|address)|aaa+)$/i;
+const PLACEHOLDER_LOCAL = /^(x{2,}|sample|example|exsample|test|dummy|your[-_.]?(name|mail|email|address)|aaa+|abc|abcd|abcde|ex[._-][a-z]+)$/i;
+// 「info@mail.jp」「waseda@mail.co.jp」のように、ドメインがメールの汎用語だけのもの（記入例）。2026-12-16
+const PLACEHOLDER_BARE_DOMAINS = /^(mail|email|e-mail)\.(jp|co\.jp|ne\.jp|com)$/i;
+// 「、」(\u3001) などの全角記号が、エスケープの文字のまま頭についたもの（例: u3001info@…）。2026-12-16
+const ESCAPED_PREFIX = /^u30[0-9a-f]{2}/i;
 // 埋め込みのカレンダー・計測サービスなど、サイトのしくみが持っているアドレス（人に届かない）。
 // 例: japanese__ja@holiday.calendar.google.com（Googleカレンダーの祝日表示）に送っていた（2026-11-13）
 const SERVICE_DOMAINS = /(^|\.)(calendar\.google\.com|group\.calendar\.google\.com|sentry\.io|sentry-next\.wixpress\.com|wixpress\.com|googlegroups\.com)$/i;
@@ -23,6 +27,8 @@ export function isUsableEmail(email: string | null | undefined): boolean {
   if (PLACEHOLDER_DOMAINS.test(domain)) return false;
   if (SERVICE_DOMAINS.test(domain)) return false; // カレンダー埋め込みなど
   if (PLACEHOLDER_LOCAL.test(local)) return false;
+  if (PLACEHOLDER_BARE_DOMAINS.test(domain)) return false;
+  if (ESCAPED_PREFIX.test(local)) return false;
   return true;
 }
 
