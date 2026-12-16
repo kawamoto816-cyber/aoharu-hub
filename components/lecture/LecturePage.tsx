@@ -23,6 +23,8 @@ import { TeachPick } from "./v2/TeachPick";
 import { FlowResult, StepRail } from "./v2/Flow";
 import { ForAdults } from "./v2/ForAdults";
 import { KyotsuBridge } from "./v2/KyotsuBridge";
+import { Points } from "./v2/Points";
+import { pointsOf } from "@/lib/lecture/points";
 import { teachPickOf } from "@/lib/oshieru/pick";
 import { oshieruHref } from "@/lib/oshieru";
 import { needsOf } from "@/lib/sakanobori";
@@ -67,6 +69,7 @@ export function LecturePage({ lec, v2 = false }: { lec: Lecture; v2?: boolean })
         <>
           <StepRail unit={lec.unit} kids={kids} hasTeach={!!teach} />
           <TryThree unit={lec.unit} items={tryItems} kids={kids} phase="pre" back={back} />
+          {pointsOf(lec.unit) && <Points points={pointsOf(lec.unit)!} kids={kids} />}
         </>
       )}
 
