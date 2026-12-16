@@ -14,11 +14,13 @@ import { article as kateigakushuTsuzukanai } from "./articles/kateigakushu-tsuzu
 import { article as onlineJishushitsu } from "./articles/online-jishushitsu";
 import { article as sansuMachigaiWariai } from "./articles/sansu-machigai-wariai";
 import { article as sansuMachigaiShosuBunsu } from "./articles/sansu-machigai-shosu-bunsu";
+import { article as kokugoMachigaiHyoki } from "./articles/kokugo-machigai-hyoki";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  kokugoMachigaiHyoki,
   sansuMachigaiShosuBunsu,
   sansuMachigaiWariai,
   onlineJishushitsu,
