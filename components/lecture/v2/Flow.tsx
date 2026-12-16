@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useReadLog } from "@/lib/lecture/readLog";
-import { doneCount, resetFlow, useUnitFlow } from "@/lib/lecture/unitFlow";
+import { trackEvent } from "@/lib/analytics";
+import { doneCount, resetFlow, useAllFlow, useUnitFlow, type UnitFlow } from "@/lib/lecture/unitFlow";
+import { isOnJstDay, REPORT_MAX_UNITS, reportHref, todayJst, type ReportItem } from "@/lib/report/card";
 import { Rich } from "../Rich";
 
 // 単元ページの1本道の「進み具合」と「きょうの成果」（2026-12-16 戦略キュー S11・S13）。
@@ -41,6 +43,29 @@ export function StepRail({ unit, kids, hasTeach }: { unit: string; kids: boolean
   );
 }
 
+/** 進み具合から、成果カードの1単元ぶんを作る（何もしていない単元は null） */
+function toReportItem(unit: string, f: UnitFlow): ReportItem | null {
+  if (!f.pre && !f.post && !f.teach) return null;
+  return { unit, pre: f.pre ? doneCount(f.pre) : null, post: f.post ? doneCount(f.post) : null, total: (f.pre ?? f.post)?.length ?? 3, teach: f.teach ?? null };
+}
+
+/**
+ * 成果カード（家の人に見せる1枚）へのリンク（戦略キュー S20）。きょう進めた単元を、新しいものから6つまで入れる。
+ * カードの中身はリンクの中にだけ入り、サーバーには保存しない。名前などの個人の情報は入れない（lib/report/card.ts）。
+ */
+function useReportHref(unit: string): { href: string; units: number } | null {
+  const all = useAllFlow();
+  const day = todayJst();
+  const items = Object.entries(all)
+    .filter(([u, f]) => u === unit || isOnJstDay(f.at, day))
+    .sort((a, b) => (a[0] === unit ? -1 : b[0] === unit ? 1 : (b[1].at ?? 0) - (a[1].at ?? 0)))
+    .map(([u, f]) => toReportItem(u, f))
+    .filter((x): x is ReportItem => x !== null)
+    .slice(0, REPORT_MAX_UNITS);
+  if (items.length === 0) return null;
+  return { href: `${reportHref({ date: day, items })}?from=me`, units: items.length };
+}
+
 /** きょうの成果（もう一度ためす のあとに置く）。何もしていないうちは出さない */
 export function FlowResult({
   unit,
@@ -56,6 +81,7 @@ export function FlowResult({
   next?: { label: string; href: string };
 }) {
   const flow = useUnitFlow(unit);
+  const report = useReportHref(unit);
   if (!flow.pre && !flow.post && !flow.teach) return null;
   const allDone = !!flow.post && doneCount(flow.post) === total;
   return (
@@ -130,6 +156,21 @@ export function FlowResult({
           </span>
           <span aria-hidden="true">↑</span>
         </a>
+      )}
+      {report && (
+        <Link
+          href={report.href}
+          onClick={() => trackEvent("report_card_make", { unit, units: report.units })}
+          className="mt-2 flex min-h-[48px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-2 text-[15px] font-black text-[#15172B] no-underline"
+        >
+          <span>
+            <span className="block text-[12px] font-bold text-[#3A3D55]">
+              <Rich text={kids ? "名前《なまえ》は入《はい》りません" : "名前は入りません"} />
+            </span>
+            <Rich text={kids ? "家《いえ》の人《ひと》に見《み》せるカードを作《つく》る" : "家の人に見せるカードを作る"} />
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
       )}
       <button type="button" onClick={() => resetFlow(unit)} className="mt-3 min-h-[40px] bg-transparent p-0 text-[13px] font-bold text-[#3A3D55] underline underline-offset-2">
         <Rich text={kids ? "この単元《たんげん》の記録《きろく》を消《け》して、はじめからやる" : "この単元の記録を消して、はじめからやる"} />

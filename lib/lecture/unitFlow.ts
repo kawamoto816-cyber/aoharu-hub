@@ -101,5 +101,10 @@ export function useUnitFlow(unit: string): UnitFlow {
   return all[unit] ?? NONE;
 }
 
+/** 全部の単元の進み具合（成果カードを作るときに使う。サーバー描画のときは空） */
+export function useAllFlow(): Record<string, UnitFlow> {
+  return useSyncExternalStore(subscribe, snapshot, () => EMPTY);
+}
+
 /** できた数 */
 export const doneCount = (a: boolean[] | undefined) => (a ?? []).filter(Boolean).length;
