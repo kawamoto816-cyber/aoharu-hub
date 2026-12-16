@@ -219,7 +219,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
 
         <GuideCta article={article} />
         {/* 高校生向けの記事：出願・面接が終わるまでの道具として、受験シーズンパスも小さく見せる */}
-        {article.segment === "highschool" && <SeasonPassOffer location={`guide_${article.slug}`} compact />}
+        {article.segment === "highschool" && !article.noSeasonPass && <SeasonPassOffer location={`guide_${article.slug}`} compact />}
 
         <section className="mt-10">
           <h2 className="text-sm font-bold text-slate-500">出典・参考</h2>

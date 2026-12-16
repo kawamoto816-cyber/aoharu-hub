@@ -85,4 +85,6 @@ export interface GuideArticle {
   };
   /** 関連記事 slug */
   related?: string[];
+  /** 下の「受験シーズンパス」の案内を出さない（中学生の保護者向けの記事など。2026-12-16） */
+  noSeasonPass?: boolean;
 }
