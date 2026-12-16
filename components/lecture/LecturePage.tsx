@@ -17,6 +17,7 @@ import { OshieruLink } from "@/components/oshieru/OshieruLink";
 import { isLowUnit } from "@/lib/naze";
 import { BookNav } from "./BookNav";
 import { ReadMarker } from "./ReadMarker";
+import { UnitLand } from "./UnitLand";
 import { ReciteCard } from "./Recite";
 import { reciteAudio } from "@/lib/tts/recite";
 import { voiceCredit } from "@/lib/tts/manzai";
@@ -183,6 +184,7 @@ export function LecturePage({ lec }: { lec: Lecture }) {
         </ol>
       </section>
 
+      <UnitLand unit={lec.unit} />
       <ReadMarker unit={lec.unit} />
       <BookNav unit={lec.unit} kids={kids} />
       <MoshiLink unit={lec.unit} className="mt-3" />

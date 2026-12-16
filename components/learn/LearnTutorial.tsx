@@ -96,7 +96,7 @@ export function LearnTutorial({ u, links }: { u: TutorialUnit; links: { note: st
         AIが、あなただけの「いちばん近い道」をつくる。
       </h2>
       <p className="m-0 mt-2 text-[14px] leading-[1.8] text-[#3A3D55]">
-        みんなと同じ順番で、全部をやり直す必要はありません。AIがあなたの解き方を見て、どこでつまずいているかを見つけ、そこから最短で苦手をぬけ出す学び方を、一人ひとりに合わせて組み立てます。
+        みんなと同じ順番で、全部をやり直す必要はありません。AIがあなたの解き方を見て、どこでつまずいているかを見つけ、そこから苦手をぬけ出すための学び方を、一人ひとりに合わせて組み立てます。
       </p>
 
       <div className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#15172B] p-4 text-white sm:p-5">

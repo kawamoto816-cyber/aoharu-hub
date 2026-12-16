@@ -195,6 +195,7 @@ export default async function AdminPage({
       </section>
 
       <StartAbSection counts={await startCounts().catch(() => null)} />
+      <LearnFlowSection flow={ga?.learnFlow ?? null} days={days} />
 
       <div className="mt-4 space-y-3">
         {!report.ga4.ok && <SourceError name="GA4" error={report.ga4.error} />}
@@ -360,6 +361,68 @@ function StartAbSection({ counts }: { counts: Awaited<ReturnType<typeof startCou
             </tbody>
           </table>
           <p className="px-3 py-2 text-xs text-slate-500">確認用の表示（?v=a など）は数えません。登録の完了は、14日以内に /start を見た端末での登録です。案ごとに表示が数百ずつになるまでは、差は偶然の範囲のことが多いです。</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// アオハルラーンの流れ（2026-12-16 戦略キュー S02）。単元ページに着いてから、ためす・わかる・教える・報告までの回数と人数。
+// 「着いた人あたり」は、単元ページを開いた人数（unit_land）で割った割合。unit_land を数えはじめる前の日は 0 になる。
+const LEARN_FLOW_LABEL: Record<string, string> = {
+  unit_land: "単元ページに着いた",
+  unit_try_start: "3問でためす：始めた",
+  unit_try_done: "3問でためす：終えた",
+  jugyo_start: "止まる授業：始めた",
+  jugyo_complete: "止まる授業：見終えた",
+  moshi_start: "単元模試：始めた",
+  moshi_finish: "単元模試：終えた",
+  unit_teach_start: "えらんで教える：始めた",
+  unit_teach_done: "えらんで教える：終えた",
+  oshieru_ai_start: "オシエル（AI）：始めた",
+  oshieru_ai_complete: "オシエル（AI）：終えた",
+  report_card_make: "成果カード：作った",
+  report_card_send: "成果カード：送った",
+  report_view: "成果カード：開かれた（保護者の画面）",
+  gakushubin_signup: "学習便：登録",
+  tut_pain: "チュートリアル：あるあるを選んだ",
+  tut_demo_done: "チュートリアル：体験を終えた",
+  tut_declare: "チュートリアル：宣言した",
+  tut_first_unit_done: "チュートリアル：最初の1単元を終えた",
+};
+function LearnFlowSection({ flow, days }: { flow: { event: string; count: number; users: number }[] | null; days: number }) {
+  const land = flow?.find((f) => f.event === "unit_land")?.users ?? 0;
+  const pct = (a: number) => (land ? `${((a / land) * 100).toFixed(1)}%` : "—");
+  return (
+    <section className="mt-10">
+      <h2 className="text-sm font-bold text-slate-900">アオハルラーンの流れ（{days}日合計）</h2>
+      {!flow ? (
+        <p className="mt-2 text-xs text-slate-500">数を読めませんでした。</p>
+      ) : (
+        <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+          <table className="w-full text-sm">
+            <thead className="bg-slate-50 text-xs text-slate-500">
+              <tr>
+                <th className="px-3 py-2 text-left">できごと</th>
+                <th className="px-3 py-2 text-right">回数</th>
+                <th className="px-3 py-2 text-right">人数</th>
+                <th className="px-3 py-2 text-right">着いた人あたり</th>
+              </tr>
+            </thead>
+            <tbody>
+              {flow.map((f) => (
+                <tr key={f.event} className="border-t border-slate-100">
+                  <td className="px-3 py-1.5">{LEARN_FLOW_LABEL[f.event] ?? f.event}</td>
+                  <td className="px-3 py-1.5 text-right tabular-nums">{fmt(f.count)}</td>
+                  <td className="px-3 py-1.5 text-right tabular-nums">{fmt(f.users)}</td>
+                  <td className="px-3 py-1.5 text-right font-bold tabular-nums">{f.event === "unit_land" ? "—" : pct(f.users)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="px-3 py-2 text-xs text-slate-500">
+            GA4 のイベントごとの回数と人数です。「着いた人あたり」は、単元ページに着いた人数で割った割合です（同じ人を追いかけた数ではありません）。単元ページに着いた数は、2026年12月16日のパッチを本番に出した日から数えます。
+          </p>
         </div>
       )}
     </section>

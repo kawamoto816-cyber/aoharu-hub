@@ -59,6 +59,31 @@ export const FUNNEL_EVENTS = [
   "purchase",
 ] as const;
 
+// アオハルラーンの流れ（2026-12-16 戦略キュー S02）。単元ページに着いてから、ためす・わかる・教える・報告・保護者までを、回数と人数で見る。
+//   unit_land … 単元ページ（図解レクチャー）を開いた　／　unit_try_* … 3問でためす　／　unit_teach_* … えらんで教える（AIなし）
+//   report_* … 成果カード　／　tut_* … チュートリアル。jugyo_*・moshi_*・oshieru_ai_* は前からあるイベント（いまの数を並べて見るため）
+export const LEARN_FLOW_EVENTS = [
+  "unit_land",
+  "unit_try_start",
+  "unit_try_done",
+  "jugyo_start",
+  "jugyo_complete",
+  "moshi_start",
+  "moshi_finish",
+  "unit_teach_start",
+  "unit_teach_done",
+  "oshieru_ai_start",
+  "oshieru_ai_complete",
+  "report_card_make",
+  "report_card_send",
+  "report_view",
+  "gakushubin_signup",
+  "tut_pain",
+  "tut_demo_done",
+  "tut_declare",
+  "tut_first_unit_done",
+] as const;
+
 export interface Ga4Daily {
   date: string;
   sessions: number;
@@ -71,6 +96,8 @@ export interface Ga4Summary {
   daily: Ga4Daily[];
   channels: { channel: string; sessions: number }[];
   pages: { path: string; views: number }[];
+  /** ラーンの流れ（期間の合計。回数と人数）。LEARN_FLOW_EVENTS の順 */
+  learnFlow: { event: string; count: number; users: number }[];
 }
 
 export async function fetchGa4(days: number): Promise<SourceResult<Ga4Summary | null>> {
@@ -92,7 +119,7 @@ export async function fetchGa4(days: number): Promise<SourceResult<Ga4Summary | 
       };
     };
 
-    const [byDate, byEvent, byChannel, byPage] = await Promise.all([
+    const [byDate, byEvent, byChannel, byPage, byLearn] = await Promise.all([
       run({
         dateRanges: [{ startDate: start, endDate: end }],
         dimensions: [{ name: "date" }],
@@ -131,6 +158,15 @@ export async function fetchGa4(days: number): Promise<SourceResult<Ga4Summary | 
         orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
         limit: 15,
       }),
+      // ラーンの流れ：期間の合計の回数と人数（読めなくても、ほかの数字は出す）
+      run({
+        dateRanges: [{ startDate: start, endDate: end }],
+        dimensions: [{ name: "eventName" }],
+        metrics: [{ name: "eventCount" }, { name: "totalUsers" }],
+        dimensionFilter: {
+          filter: { fieldName: "eventName", inListFilter: { values: [...LEARN_FLOW_EVENTS] } },
+        },
+      }).catch(() => ({ rows: [] })),
     ]);
 
     const map = new Map<string, Ga4Daily>();
@@ -161,6 +197,10 @@ export async function fetchGa4(days: number): Promise<SourceResult<Ga4Summary | 
           path: r.dimensionValues[0].value,
           views: Number(r.metricValues[0].value),
         })),
+        learnFlow: LEARN_FLOW_EVENTS.map((event) => {
+          const row = (byLearn.rows ?? []).find((r) => r.dimensionValues[0].value === event);
+          return { event, count: row ? Number(row.metricValues[0].value) : 0, users: row ? Number(row.metricValues[1].value) : 0 };
+        }),
       },
     };
   } catch (e) {
