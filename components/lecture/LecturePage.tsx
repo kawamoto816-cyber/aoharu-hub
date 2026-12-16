@@ -21,6 +21,7 @@ import { UnitLand } from "./UnitLand";
 import { TryThree } from "./v2/TryThree";
 import { TeachPick } from "./v2/TeachPick";
 import { FlowResult, StepRail } from "./v2/Flow";
+import { ForAdults } from "./v2/ForAdults";
 import { teachPickOf } from "@/lib/oshieru/pick";
 import { oshieruHref } from "@/lib/oshieru";
 import { needsOf } from "@/lib/sakanobori";
@@ -185,6 +186,7 @@ export function LecturePage({ lec, v2 = false }: { lec: Lecture; v2?: boolean })
         <>
           <TryThree unit={lec.unit} items={tryItems} kids={kids} phase="post" />
           <FlowResult unit={lec.unit} kids={kids} total={tryItems.length} next={lec.next[0]} />
+          <ForAdults lec={lec} />
         </>
       )}
       {!v2 && (
