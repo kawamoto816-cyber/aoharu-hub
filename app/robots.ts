@@ -3,7 +3,8 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
     // 集計API (/internal/metrics) はトークン認証付きなので robots では触れない (Disallow すると定期タスクが読めなくなる)。
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/admin"] }],
+    // /learn/lecture/<単元id>/v2 は、新しい単元ページを本番で確かめるための入口（2026-12-16）。検索には出さない。
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/admin", "/learn/lecture/*/v2"] }],
     sitemap: "https://app.bluespring.co.jp/sitemap.xml",
   };
 }

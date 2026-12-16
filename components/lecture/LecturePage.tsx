@@ -18,6 +18,13 @@ import { isLowUnit } from "@/lib/naze";
 import { BookNav } from "./BookNav";
 import { ReadMarker } from "./ReadMarker";
 import { UnitLand } from "./UnitLand";
+import { TryThree } from "./v2/TryThree";
+import { TeachPick } from "./v2/TeachPick";
+import { FlowResult, StepRail } from "./v2/Flow";
+import { teachPickOf } from "@/lib/oshieru/pick";
+import { oshieruHref } from "@/lib/oshieru";
+import { needsOf } from "@/lib/sakanobori";
+import { LECTURE_V2_SUFFIX } from "@/lib/lecture/v2";
 import { ReciteCard } from "./Recite";
 import { reciteAudio } from "@/lib/tts/recite";
 import { voiceCredit } from "@/lib/tts/manzai";
@@ -25,7 +32,10 @@ import { jugyoHref, jugyoSpan } from "@/lib/jugyo";
 
 // 図解レクチャーの1単元のページ本体：導入 →（ちょっと待った授業があれば、その入口）→ 図解つきの節 → よくあるまちがい → 確認 → 次にやる教材。
 
-export function LecturePage({ lec }: { lec: Lecture }) {
+// v2 = 新しい1本道のページ（2026-12-16 戦略キュー S10〜S15）。/learn/lecture/<単元id>/v2 だけで使う。
+//   ためす（確認の問いを読む前に）→ わかる（本文）→ 教える（えらんで教える・AIなし）→ もう一度ためす → きょうの成果。
+//   v2 でないとき（いまのページ）の出力は、これまでと同じ。
+export function LecturePage({ lec, v2 = false }: { lec: Lecture; v2?: boolean }) {
   const info = lectureUnitInfo(lec.unit);
   const name = info?.name ?? lec.unit;
   // 小学校の単元は、見出しなどの決まった文言にもルビをつける
@@ -38,6 +48,12 @@ export function LecturePage({ lec }: { lec: Lecture }) {
   const kyoka = place ? findKyoka(place.kyoka) : undefined;
   let figNo = 0;
   let photoNo = 0;
+  // v2：ためす（確認の問い）・教える（えらんで教える）・1問もできなかったときの前の単元
+  const tryItems = v2 ? lec.check.slice(0, 3) : [];
+  const teach = v2 ? teachPickOf(lec.unit) : null;
+  const backNeed = v2 ? needsOf(lec.unit).find((n) => lectureUnitInfo(n.unit)) : undefined;
+  const backInfo = backNeed ? lectureUnitInfo(backNeed.unit) : undefined;
+  const back = backNeed && backInfo ? { label: `${backInfo.group}　${backInfo.name}`, href: `/learn/lecture/${backNeed.unit}${LECTURE_V2_SUFFIX}` } : undefined;
   return (
     <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, place && kyoka ? { href: `/learn/kyoka/${kyoka.key}#book-${place.level}`, label: kyoka.name } : { href: "/learn/school", label: "学校の教科" }, { label: name }]}>
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
@@ -45,6 +61,12 @@ export function LecturePage({ lec }: { lec: Lecture }) {
       </p>
       <h1 className="m-0 mt-1 text-[26px] font-black leading-tight"><Rich text={lec.nameRuby ?? name} /></h1>
       <p className="m-0 mt-2 text-[16px] font-black leading-snug text-[#3A3D55]"><Rich text={lec.title} /></p>
+      {v2 && (
+        <>
+          <StepRail unit={lec.unit} kids={kids} hasTeach={!!teach} />
+          <TryThree unit={lec.unit} items={tryItems} kids={kids} phase="pre" back={back} />
+        </>
+      )}
 
       <section aria-labelledby="lec-hook" className="mt-5 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 sm:p-5">
         <h2 id="lec-hook" className="m-0 text-[13px] font-black text-[#1533B8]">
@@ -82,7 +104,7 @@ export function LecturePage({ lec }: { lec: Lecture }) {
         </Link>
       )}
 
-      <StartLinks unit={lec.unit} kids={kids} />
+      {!v2 && <StartLinks unit={lec.unit} kids={kids} />}
 
       {lec.sections.map((s, i) => (
         <section key={s.heading} id={`lec-s${i + 1}`} aria-labelledby={`lec-s${i + 1}-h`} className="mt-9 scroll-mt-4">
@@ -158,6 +180,14 @@ export function LecturePage({ lec }: { lec: Lecture }) {
         </ul>
       </section>
 
+      {v2 && teach && <TeachPick unit={lec.unit} data={teach} kids={kids} oshieruHref={oshieruHref(lec.unit)} />}
+      {v2 && (
+        <>
+          <TryThree unit={lec.unit} items={tryItems} kids={kids} phase="post" />
+          <FlowResult unit={lec.unit} kids={kids} total={tryItems.length} next={lec.next[0]} />
+        </>
+      )}
+      {!v2 && (
       <section aria-labelledby="lec-chk" className="mt-10">
         <h2 id="lec-chk" className="m-0 text-[19px] font-black">
           <Rich text={L.check} />
@@ -183,14 +213,29 @@ export function LecturePage({ lec }: { lec: Lecture }) {
           ))}
         </ol>
       </section>
+      )}
 
-      <UnitLand unit={lec.unit} />
+      <UnitLand unit={lec.unit} v={v2 ? 2 : 1} />
       <ReadMarker unit={lec.unit} />
       <BookNav unit={lec.unit} kids={kids} />
-      <MoshiLink unit={lec.unit} className="mt-3" />
-      <NazeSensei unit={lec.unit} low={isLowUnit(lec.unit)} className="mt-3" />
-      <KoeSetsumei unit={lec.unit} low={isLowUnit(lec.unit)} className="mt-3" />
-      <OshieruLink unit={lec.unit} low={isLowUnit(lec.unit)} className="mt-3" />
+      {v2 ? (
+        <details className="mt-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-3">
+          <summary className="min-h-[32px] cursor-pointer text-[14px] font-black">
+            <Rich text={kids ? "ほかの道具《どうぐ》（模試《もし》・なぜなぜ先生《せんせい》・声《こえ》で説明《せつめい》）" : "ほかの道具（模試・なぜなぜ先生・声で説明）"} />
+          </summary>
+          <MoshiLink unit={lec.unit} className="mt-3" />
+          <NazeSensei unit={lec.unit} low={isLowUnit(lec.unit)} className="mt-3" />
+          <KoeSetsumei unit={lec.unit} low={isLowUnit(lec.unit)} className="mt-3" />
+          {!teach && <OshieruLink unit={lec.unit} low={isLowUnit(lec.unit)} className="mt-3" />}
+        </details>
+      ) : (
+        <>
+          <MoshiLink unit={lec.unit} className="mt-3" />
+          <NazeSensei unit={lec.unit} low={isLowUnit(lec.unit)} className="mt-3" />
+          <KoeSetsumei unit={lec.unit} low={isLowUnit(lec.unit)} className="mt-3" />
+          <OshieruLink unit={lec.unit} low={isLowUnit(lec.unit)} className="mt-3" />
+        </>
+      )}
 
       <section aria-labelledby="lec-next" className="mt-10 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#15172B] p-4 text-white sm:p-5">
         <h2 id="lec-next" className="m-0 text-[15px] font-black text-[#FFE45C]">
