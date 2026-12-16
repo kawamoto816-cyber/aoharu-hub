@@ -17,11 +17,13 @@ import { article as sansuMachigaiShosuBunsu } from "./articles/sansu-machigai-sh
 import { article as kokugoMachigaiHyoki } from "./articles/kokugo-machigai-hyoki";
 import { article as rikaMachigaiOmoikomi } from "./articles/rika-machigai-omoikomi";
 import { article as shakaiMachigaiOmoikomi } from "./articles/shakai-machigai-omoikomi";
+import { article as eigoMachigaiShogakko } from "./articles/eigo-machigai-shogakko";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  eigoMachigaiShogakko,
   shakaiMachigaiOmoikomi,
   rikaMachigaiOmoikomi,
   kokugoMachigaiHyoki,
