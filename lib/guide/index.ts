@@ -10,11 +10,13 @@ import { article as chugakuseiGakkougaiHiyou } from "./articles/chugakusei-gakko
 import { article as jukuMaeIeDekiru } from "./articles/juku-mae-ie-dekiru";
 import { article as teikiTestKeikaku } from "./articles/teiki-test-keikaku";
 import { article as naishinShikumi } from "./articles/naishin-shikumi";
+import { article as kateigakushuTsuzukanai } from "./articles/kateigakushu-tsuzukanai";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  kateigakushuTsuzukanai,
   naishinShikumi,
   teikiTestKeikaku,
   jukuMaeIeDekiru,
