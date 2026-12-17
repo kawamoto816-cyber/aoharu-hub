@@ -23,7 +23,7 @@ export function AccountCorner({ children }: { children: ReactNode }) {
   if (path === "/en" || path.startsWith("/en/")) return null;
   return (
     <div
-      className={`account-corner ${focus ? "absolute" : "fixed"} top-4 right-4 z-[9999] flex flex-col items-end gap-1.5`}
+      className={`account-corner ${focus ? "absolute" : "fixed"} top-4 right-4 z-[9999] flex flex-col items-end gap-1.5 print:hidden`}
     >
       {children}
     </div>
