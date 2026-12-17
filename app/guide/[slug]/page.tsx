@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuideCta, GuideStickyCta } from "@/components/GuideCta";
 import { SeasonPassOffer } from "@/components/billing/SeasonPassOffer";
+import { KyotsuBridge } from "@/components/lecture/v2/KyotsuBridge";
 import { GUIDE_ARTICLES, TOPIC_LABEL, loadGuideArticle, loadGuideArticles, pickRelated } from "@/lib/guide";
 import type { GuideBlock } from "@/lib/guide/types";
 import { SEGMENT_COPY } from "@/lib/segments";
@@ -218,6 +219,8 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         </section>
 
         <GuideCta article={article} />
+        {/* 高校生向けの記事に、共通テストの入口（無料の模試・過去問だけ）を出す（2026-12-17 じゅんさんの OK。1/15まで。中学生・小学生の保護者向け＝noSeasonPass には出さない） */}
+        {article.segment === "highschool" && !article.noSeasonPass && <KyotsuBridge unit={`guide:${article.slug}`} place="guide" />}
         {/* 高校生向けの記事：出願・面接が終わるまでの道具として、受験シーズンパスも小さく見せる */}
         {article.segment === "highschool" && !article.noSeasonPass && <SeasonPassOffer location={`guide_${article.slug}`} compact />}
 

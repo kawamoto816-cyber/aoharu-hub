@@ -222,6 +222,9 @@ export function LecturePage({ lec, v2 = false }: { lec: Lecture; v2?: boolean })
       </section>
       )}
 
+      {/* いまのページ（v1）にも、高校の単元だけ共通テストの入口を出す（2026-12-17 じゅんさんの OK。1/15まで） */}
+      {!v2 && lec.unit.startsWith("h-") && <KyotsuBridge unit={lec.unit} />}
+
       <UnitLand unit={lec.unit} v={v2 ? 2 : 1} />
       <ReadMarker unit={lec.unit} />
       <BookNav unit={lec.unit} kids={kids} />

@@ -16,7 +16,9 @@ const SHOW_UNTIL = "2027-01-15";
 const subscribe = () => () => {};
 const dayNum = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86_400_000;
 
-export function KyotsuBridge({ unit }: { unit: string }) {
+// 2026-12-17 じゅんさんの OK で、いまの高校の単元ページ（v1）と高校生向けの記事にも出す（1/15まで）。
+// 記事では unit に "guide:<slug>" を入れ、文の「この単元を読んだら」を place="guide" で言いかえる。
+export function KyotsuBridge({ unit, place = "unit" }: { unit: string; place?: "unit" | "guide" }) {
   const today = useSyncExternalStore(subscribe, () => todayJst(), () => "");
   if (!today || today > SHOW_UNTIL) return null;
   const left = dayNum(EXAM_DAY) - dayNum(today);
@@ -24,7 +26,7 @@ export function KyotsuBridge({ unit }: { unit: string }) {
   return (
     <aside aria-label="共通テストの直前の練習" className="mt-8 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#EEF2FF] p-4">
       <p className="m-0 text-[12px] font-black tracking-wider text-[#1533B8]">共通テストまで あと{left}日</p>
-      <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">本試験は 2027年1月16日（土）・17日（日）。この単元を読んだら、時間を計って解く練習へ。</p>
+      <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">本試験は 2027年1月16日（土）・17日（日）。{place === "guide" ? "時間を計って解く練習は、こちらから。" : "この単元を読んだら、時間を計って解く練習へ。"}</p>
       <div className="mt-3 grid gap-2">
         <Link
           href="/learn/kyotsu-moshi"
