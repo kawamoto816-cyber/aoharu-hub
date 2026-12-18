@@ -1,3 +1,5 @@
+import { ClassroomShare } from "@/components/season/ClassroomShare";
+import { SENSEI_LINKS } from "@/lib/season/flags";
 import Link from "next/link";
 import type { Lecture } from "@/lib/lecture/types";
 import { PrintButton } from "@/components/station/PrintButton";
@@ -52,6 +54,23 @@ export function ForAdults({ lec }: { lec: Lecture }) {
               先生向けの無料のひな形
             </Link>
           </div>
+          {SENSEI_LINKS && (
+            <ul className="m-0 mt-3 grid list-none gap-1 p-0 print:hidden">
+              <li>
+                <Link href={`/learn/worksheet/${lec.unit}`} className="inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+                  この単元のプリント（穴うめ・答えつき）を印刷する
+                </Link>
+              </li>
+              <li>
+                <Link href={`/learn/lecture/${lec.unit}/sensei`} className="inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+                  教室で1問ずつ見せる（先生向けパネル）
+                </Link>
+              </li>
+              <li>
+                <ClassroomShare path={`/learn/lecture/${lec.unit}`} place="unit" className="inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2" />
+              </li>
+            </ul>
+          )}
         </div>
       </details>
     </section>

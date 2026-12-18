@@ -1,3 +1,4 @@
+import { QrCode } from "@/components/season/QrCode";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -69,7 +70,7 @@ export default function FuyuPage() {
         </p>
       </div>
 
-      <FuyuPlanner grades={GRADES} />
+      <FuyuPlanner grades={GRADES} qr={<QrCode url={PAGE_URL} size={64} label="冬休みの学習計画メーカーの QR コード" />} />
 
       <section className="mt-10 print:hidden">
         <h2 className="m-0 text-[17px] font-black">使い方</h2>

@@ -1,3 +1,5 @@
+import { QrCode } from "@/components/season/QrCode";
+import { ClassroomShare } from "@/components/season/ClassroomShare";
 import Link from "next/link";
 import { Rich } from "@/components/lecture/Rich";
 import { PrintButton } from "@/components/station/PrintButton";
@@ -42,6 +44,7 @@ export function MatomeTest({ set, total }: { set: MatomeSet; total: number }) {
         　　月　　日　　<Rich text={T.name} />（　　　　　　　　　　　　）　　アオハルラーン　{SITE}/learn/matome/{set.id}/test
       </p>
 
+      <QrCode url={`https://${SITE}/learn/matome/${set.id}/test`} size={72} label="この一問一答の QR コード" className="absolute right-0 top-0 hidden print:block" />
       <div className="mt-4 flex flex-wrap gap-2 print:hidden">
         <PrintButton className="min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B]" />
         <Link href={matomeHref(set.id)} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
@@ -121,6 +124,7 @@ export function MatomeTest({ set, total }: { set: MatomeSet; total: number }) {
         <Link href={MATOME_HOME} className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
           まとめと一問一答の一覧（小学校・中学校・高校）
         </Link>
+        <ClassroomShare path={`/learn/matome/${set.id}/test`} place="matome_test" />
       </nav>
     </>
   );

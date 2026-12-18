@@ -1,3 +1,5 @@
+import { QrCode } from "@/components/season/QrCode";
+import { ClassroomShare } from "@/components/season/ClassroomShare";
 import Link from "next/link";
 import { Rich, noRuby } from "@/components/lecture/Rich";
 import { PrintButton } from "@/components/station/PrintButton";
@@ -149,8 +151,9 @@ export function Worksheet({
         　　月　　日　　<Rich text={T.name} />（　　　　　　　　　　　　）
       </p>
       <p className="m-0 mt-1 hidden text-[11px] text-[#3A3D55] print:block">
-        答えと図解：{SITE}/learn/lecture/{lec.unit}　（アオハルラーン・無料）
+        答えと図解：{SITE}/learn/lecture/{lec.unit}　（アオハルラーン・無料。右上の QR コードからも開けます）
       </p>
+      <QrCode url={`https://${SITE}/learn/lecture/${lec.unit}`} size={76} label="図解のページの QR コード" className="absolute right-0 top-0 hidden print:block" />
 
       <div className="mt-4 flex flex-wrap gap-2 print:hidden">
         <PrintButton className="min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B]" />
@@ -297,6 +300,7 @@ export function Worksheet({
         <Link href="/learn/worksheet" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
           プリントの一覧（小学校・中学校・高校）
         </Link>
+        <ClassroomShare path={`/learn/worksheet/${lec.unit}`} place="worksheet" />
       </nav>
     </>
   );

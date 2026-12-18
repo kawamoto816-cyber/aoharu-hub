@@ -60,7 +60,7 @@ export function LearnShell({
             ))}
           </nav>
         )}
-        <div className={`${crumbs.length > 0 ? "mt-4" : ""} ${printWide ? "print:mt-0" : ""}`}>{children}</div>
+        <div className={`${crumbs.length > 0 ? "mt-4" : ""} ${printWide ? "relative print:mt-0" : ""}`}>{children}</div>
         <p className={`mb-0 mt-12 text-center text-xs text-[#3A3D55] ${printWide ? "print:mt-6 print:text-[10px]" : ""}`}>{SUPERVISION}</p>
       </div>
     </main>

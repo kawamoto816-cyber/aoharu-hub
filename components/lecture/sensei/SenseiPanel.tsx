@@ -1,5 +1,6 @@
 "use client";
 
+import { ClassroomShare } from "@/components/season/ClassroomShare";
 import { useState } from "react";
 import { Rich } from "@/components/lecture/Rich";
 import { trackEvent } from "@/lib/analytics";
@@ -136,6 +137,9 @@ export function SenseiPanel({ unit, name, group, checks, url }: { unit: string; 
           <button type="button" onClick={copy} className="mt-3 min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black">
             リンクをコピー
           </button>
+          <p className="m-0 mt-2">
+            <ClassroomShare path={`/learn/lecture/${unit}`} place="sensei" />
+          </p>
           {copied === "ok" && <p className="m-0 mt-2 text-[13px] font-bold text-[#1533B8]">コピーしました。</p>}
           {copied === "ng" && <p className="m-0 mt-2 text-[13px] font-bold text-[#D9341F]">コピーできませんでした。上のリンクを長押しか選んでコピーしてください。</p>}
         </section>

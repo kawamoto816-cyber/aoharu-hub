@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { defaultUpto, fuyuPlan, fuyuUnits, FUYU_DAYS, type FuyuGrade, type FuyuSet } from "@/lib/course/fuyu";
 import { todayJst } from "@/lib/report/card";
 import { lectureV2Href } from "@/lib/lecture/v2";
@@ -55,14 +55,14 @@ const save = (s: Saved | null) => {
 const fmt = (d: string) => `${+d.slice(5, 7)}月${+d.slice(8, 10)}日（${"日月火水木金土"[new Date(`${d}T00:00:00Z`).getUTCDay()]}）`;
 const btn = "min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] px-3.5 text-[14px] font-black";
 
-export function FuyuPlanner({ grades }: { grades: FuyuGrade[] }) {
+export function FuyuPlanner({ grades, qr }: { grades: FuyuGrade[]; qr?: ReactNode }) {
   const raw = useSyncExternalStore(subscribe, readRaw, () => "");
   const today = useSyncExternalStore(subscribe, () => todayJst(), () => "");
   const saved = parse(raw);
   const grade = saved && grades.find((g) => g.key === saved.grade);
   const sets = grade ? grade.sets.filter((s) => saved!.sets.includes(s.id)) : [];
   if (!today) return null;
-  return saved && grade && sets.length ? <PlanView grade={grade} sets={sets} saved={saved} today={today} /> : <Setup grades={grades} today={today} />;
+  return saved && grade && sets.length ? <PlanView grade={grade} sets={sets} saved={saved} today={today} qr={qr} /> : <Setup grades={grades} today={today} />;
 }
 
 function Setup({ grades, today }: { grades: FuyuGrade[]; today: string }) {
@@ -175,7 +175,7 @@ function Setup({ grades, today }: { grades: FuyuGrade[]; today: string }) {
   );
 }
 
-function PlanView({ grade, sets, saved, today }: { grade: FuyuGrade; sets: FuyuSet[]; saved: Saved; today: string }) {
+function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: FuyuSet[]; saved: Saved; today: string; qr?: ReactNode }) {
   const flows = useAllFlow();
   const units = fuyuUnits(sets, saved.upto, grade.byGrade);
   const plan = fuyuPlan(units, saved.start);
@@ -259,7 +259,8 @@ function PlanView({ grade, sets, saved, today }: { grade: FuyuGrade; sets: FuyuS
 
       {/* 印刷のときだけ：計画表 */}
       {plan && (
-        <div className="hidden print:block">
+        <div className="relative hidden print:block">
+          {qr && <div className="absolute right-0 top-0">{qr}</div>}
           <p className="m-0 text-[11px] font-black">アオハルラーン　冬休みの学習計画</p>
           <h2 className="m-0 mt-0.5 text-[20px] font-black">
             {grade.label}　冬休みの{FUYU_DAYS}日の計画表
