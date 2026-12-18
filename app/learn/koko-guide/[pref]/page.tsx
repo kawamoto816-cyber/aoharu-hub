@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { KOKO } from "@/lib/koko";
 import { KOKO_GUIDES, findKokoGuide, type KokoGuideRow } from "@/lib/koko/guide";
+import { DaysLeft } from "@/components/season/DaysLeft";
+import { kokoExamOf } from "@/lib/season/countdown";
+import { KOKO_PUBLIC, seasonRobots } from "@/lib/season/flags";
 
 // /learn/koko-guide/<県>：公立高校入試の県別ガイド（2026-12-16 戦略キュー S31）。公式の実施要綱で確かめた項目だけ。
 // 新しい見た目のページなので、本番で目で確かめるまで検索には出さない（noindex・robots・どこからもリンクしない）。
@@ -14,14 +17,16 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 type P = { params: Promise<{ pref: string }> };
+const fmt = (d: string) => `${+d.slice(0, 4)}年${+d.slice(5, 7)}月${+d.slice(8, 10)}日`;
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const g = findKokoGuide((await params).pref);
   if (!g) return {};
-  return { title: `${g.pref}の公立高校入試 ${g.year}の日程と配点（確認用）｜アオハルラーン`, robots: { index: false, follow: false } };
+  const url = `https://app.bluespring.co.jp/learn/koko-guide/${g.id}`;
+  const title = `${g.pref}の公立高校入試 2027年（令和9年度）の日程・教科・配点｜アオハルラーン`;
+  const description = `${g.pref}の公立高校入試 ${g.year}の日程、学力検査の教科と時間、調査書と点の合わせ方を、教育委員会の実施要綱から整理しました。出典つき（${fmt(g.checked)}に確認）。`;
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url }, robots: seasonRobots(KOKO_PUBLIC) };
 }
-
-const fmt = (d: string) => `${+d.slice(0, 4)}年${+d.slice(5, 7)}月${+d.slice(8, 10)}日`;
 
 function Table({ title, rows }: { title: string; rows: KokoGuideRow[] }) {
   return (
@@ -45,8 +50,9 @@ export default async function KokoGuidePage({ params }: P) {
   const exams = KOKO.filter((e) => e.univ === g.kokoUniv);
   const latest = exams.map((e) => e.year).sort().at(-1);
   const kakomon = exams.filter((e) => e.year === latest);
+  const exam = kokoExamOf(g.id);
   return (
-    <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { href: "/learn/koko-nyushi", label: "公立高校入試" }, { label: g.pref }]}>
+    <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { href: "/learn/koko-guide", label: "公立高校入試ガイド" }, { label: g.pref }]}>
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">公立高校入試ガイド</p>
       <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">
         {g.pref}の公立高校入試
@@ -54,6 +60,14 @@ export default async function KokoGuidePage({ params }: P) {
       </h1>
       <p className="m-0 mt-3 text-[15px] leading-relaxed text-[#3A3D55]">{g.lead}</p>
       <p className="m-0 mt-2 text-[12.5px] text-[#3A3D55]">公式の資料で確かめた日：{fmt(g.checked)}</p>
+      {exam && (
+        <p className="m-0 mt-3 flex flex-wrap items-center gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2.5 text-[14px] font-black">
+          <span>
+            {exam.name}：{exam.dateText}
+          </span>
+          <DaysLeft date={exam.date} className="rounded-full border-[1.5px] border-[#15172B] bg-[#FFE45C] px-2.5 py-0.5 text-[13px]" />
+        </p>
+      )}
 
       <Table title="日程" rows={g.schedule} />
       <Table title="学力検査" rows={g.exam} />
@@ -93,6 +107,16 @@ export default async function KokoGuidePage({ params }: P) {
           <span aria-hidden="true">→</span>
         </Link>
       </section>
+
+      <nav aria-label="ほかのページ" className="mt-3 grid gap-2">
+        <Link href="/learn/matome" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 text-[14px] font-black text-[#15172B] no-underline">
+          <span>中学3年間の要点のまとめと一問一答</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+        <Link href="/learn/koko-guide" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+          ほかの都府県の日程と配点
+        </Link>
+      </nav>
 
       <section className="mt-8">
         <h2 className="m-0 text-[14px] font-black text-[#3A3D55]">出典</h2>

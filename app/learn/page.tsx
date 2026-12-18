@@ -1,3 +1,4 @@
+import { KOKO_PUBLIC, SEASON_PUBLIC } from "@/lib/season/flags";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -170,6 +171,36 @@ export default function LearnHub() {
         </Link>
 
         <LearnTutorial u={tutorialUnit()} links={{ note: "/learn/note", zukan: ZUKAN_HREF, dashboard: "/learn/gakko/dashboard", exam: "/learn/koko-moshi" }} />
+
+        {/* 6.4 冬休み・入試の前に（2026-12-19 流入づくり。じゅんさんOK。スイッチは lib/season/flags.ts） */}
+        {SEASON_PUBLIC && (
+          <section aria-labelledby="season-heading" className="mt-12 rounded-[20px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 sm:p-5">
+            <p className="m-0 text-[12px] font-black tracking-[0.1em] text-[#1533B8]">冬休み・入試の前に</p>
+            <h2 id="season-heading" className="m-0 mt-1 text-[21px] font-black">
+              まとめて復習する・紙で解く
+            </h2>
+            <ul className="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-2">
+              {[
+                { href: "/learn/fuyu", name: "冬休みの学習計画メーカー", desc: "学年と教科をえらんで、14日の復習計画を作る" },
+                { href: "/learn/matome", name: "学年・科目ごとのまとめと一問一答", desc: "全872単元の要点3行と、答えつきの一問一答テスト" },
+                { href: "/learn/worksheet", name: "単元ごとの無料プリント", desc: "穴うめ・確認の問い・まちがい直し。答えつきで印刷できる" },
+                { href: "/learn/ato-nannichi", name: "試験まであと何日", desc: "共通テスト・英検・公立高校入試の日と、のこりの日数" },
+                ...(KOKO_PUBLIC ? [{ href: "/learn/koko-guide", name: "公立高校入試の日程と配点", desc: "令和9年度・17都府県。教育委員会の実施要綱から" }] : []),
+                { href: "/learn/eiken-writing", name: "英検ライティングの語数カウント", desc: "3級の英作文・2級の英文要約を、4つの観点で自分で確かめる" },
+              ].map((x) => (
+                <li key={x.href}>
+                  <Link href={x.href} className="flex h-full min-h-[56px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2.5 text-[#15172B] no-underline">
+                    <span>
+                      <b className="block text-[15px]">{x.name}</b>
+                      <span className="text-[12.5px] font-bold leading-relaxed text-[#3A3D55]">{x.desc}</span>
+                    </span>
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* 6.5 模試 */}
         <section aria-labelledby="moshi-heading" className="mt-12 rounded-[20px] border-[1.5px] border-[#15172B] bg-[#15172B] p-4 text-white shadow-[4px_4px_0_#B42318] sm:p-5">

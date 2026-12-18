@@ -2,14 +2,20 @@ import type { Metadata } from "next";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { EikenWritingCheck } from "@/components/kentei/EikenWritingCheck";
 import { KENTEI_NOTE } from "@/lib/kentei";
+import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 
 // /learn/eiken-writing：英検ライティングの点検（AI の費用がかからない形。2026-12-16 戦略キュー S56）。
 // 語数と観点は日本英語検定協会の公式ページで確かめたもの（3級 英作文：25〜35語・4観点 各0〜4点／2級 英文要約：45〜55語、2025年度第1回から）。
 // 新しいページなので、本番で目で確かめるまで検索に出さない（noindex・robots・リンクなし）。
 
+const TITLE = "英検ライティングの語数カウントと自己採点（3級の英作文・2級の英文要約）｜無料｜アオハルラーン";
+const DESCRIPTION = "書いた英文の語数とつなぎ言葉をその場で数え、採点の4つの観点で自分で確かめられます。3級の英作文（25〜35語）と2級の英文要約（45〜55語）に対応。登録なし・無料。書いた文は送信されません。";
 export const metadata: Metadata = {
-  title: "英検ライティングの点検（確認用）｜アオハルラーン",
-  robots: { index: false, follow: false },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "https://app.bluespring.co.jp/learn/eiken-writing" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://app.bluespring.co.jp/learn/eiken-writing" },
+  robots: seasonRobots(SEASON_PUBLIC),
 };
 
 export default function EikenWritingPage() {

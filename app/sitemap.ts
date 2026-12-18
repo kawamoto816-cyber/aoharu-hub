@@ -44,6 +44,9 @@ import {
 } from "@/lib/tsumazuki";
 import { OSHIERU_HOME, OSHIERU_UNITS, oshieruHref } from "@/lib/oshieru";
 import { OSHIERU_AI_HOME } from "@/lib/oshieru/ai-lesson-home";
+import { MATOME_SETS } from "@/lib/matome/sets";
+import { KOKO_GUIDES } from "@/lib/koko/guide";
+import { KOKO_PUBLIC, SEASON_PUBLIC } from "@/lib/season/flags";
 
 // 検索エンジン向けサイトマップ。入口ページを追加したらここに足す。
 // /guide の記事は静的記事とDBの記事の両方を載せる (取り込んだ記事が当日中に見つかるように)。
@@ -533,6 +536,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),
+    // 季節の流入づくり（2026-12-19）：まとめ・一問一答・プリント・冬休みの計画・あと何日・県別ガイド・英検ライティング
+    ...(SEASON_PUBLIC
+      ? [
+          ...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing"].map((p) => ({ url: `${base}${p}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),
+          ...MATOME_SETS.flatMap((s) => [
+            { url: `${base}/learn/matome/${s.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
+            { url: `${base}/learn/matome/${s.id}/test`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 },
+          ]),
+          ...LECTURES.map((l) => ({ url: `${base}/learn/worksheet/${l.unit}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
+        ]
+      : []),
+    ...(KOKO_PUBLIC
+      ? [
+          { url: `${base}/learn/koko-guide`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 },
+          ...KOKO_GUIDES.map((g) => ({ url: `${base}/learn/koko-guide/${g.id}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),
+        ]
+      : []),
     ...UNIT_MOSHI_IDS.map((u) => ({
       url: `${base}/learn/moshi/${u}`,
       lastModified: now,

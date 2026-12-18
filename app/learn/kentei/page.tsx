@@ -1,3 +1,4 @@
+import { SEASON_PUBLIC } from "@/lib/season/flags";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -22,6 +23,15 @@ export default function KenteiTop() {
       <p className="mb-0 mt-2 max-w-[720px] text-[15px] leading-relaxed text-[#3A3D55]">
         級の目安に合わせて、このサイトの教材を並べました。どの級から始めるかを選ぶと、その級の範囲の練習に進めます。多くの級には、解くたびに問題が変わる20問の練習テストもあります。すべて無料、登録なしで使えます。
       </p>
+      {SEASON_PUBLIC && (
+        <Link href="/learn/eiken-writing" className="mt-4 flex min-h-[52px] max-w-[720px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 py-2 text-[#15172B] no-underline">
+          <span>
+            <b className="block text-[15px]">英検ライティングの語数カウントと自己採点</b>
+            <span className="text-[12.5px] font-bold">3級の英作文・2級の英文要約</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      )}
       {KINDS.map((k) => (
         <section key={k} className="mt-8">
           <h2 className="m-0 text-[20px] font-black">{KENTEI_KINDS[k].title}</h2>
