@@ -21,11 +21,13 @@ import { article as eigoMachigaiShogakko } from "./articles/eigo-machigai-shogak
 import { article as sugakuMachigaiChugaku } from "./articles/sugaku-machigai-chugaku";
 import { article as eigoMachigaiChugaku } from "./articles/eigo-machigai-chugaku";
 import { article as rikaMachigaiChugaku } from "./articles/rika-machigai-chugaku";
+import { article as shakaiMachigaiChugaku } from "./articles/shakai-machigai-chugaku";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  shakaiMachigaiChugaku,
   rikaMachigaiChugaku,
   eigoMachigaiChugaku,
   sugakuMachigaiChugaku,
