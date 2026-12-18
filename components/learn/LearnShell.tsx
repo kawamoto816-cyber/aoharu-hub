@@ -14,8 +14,8 @@ const paper =
 export function LearnShell({ crumbs: rawCrumbs, children, narrow = false, homeHref = "/learn" }: { crumbs: { href?: string; label: string }[]; children: ReactNode; narrow?: boolean; homeHref?: string }) {
   const crumbs = rawCrumbs.filter((c, i) => !(i === 0 && c.href === "/" && c.label === "アオハルOS"));
   return (
-    <main className={`${zen.className} ${paper} min-h-screen flex-1 text-[#15172B]`}>
-      <header className="border-b border-[#E4E2D8] bg-[#F7F6F1]/95">
+    <main className={`${zen.className} ${paper} min-h-screen flex-1 text-[#15172B] print:bg-white print:[background-image:none]`}>
+      <header className="border-b border-[#E4E2D8] bg-[#F7F6F1]/95 print:hidden">
         <div className="mx-auto flex max-w-[1100px] items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:pr-[230px]">
           <Link href="/" className="flex items-center gap-2 text-[#15172B] no-underline">
             <span className="flex h-[30px] w-[30px] items-center justify-center rounded-[9px] bg-[#1533B8] text-base font-black text-white">ア</span>
@@ -32,7 +32,7 @@ export function LearnShell({ crumbs: rawCrumbs, children, narrow = false, homeHr
       </header>
       <div className={`mx-auto px-4 pb-16 pt-5 sm:px-6 ${narrow ? "max-w-[560px]" : "max-w-[1100px]"}`}>
         {crumbs.length > 0 && (
-          <nav aria-label="パンくずリスト" className="-my-3 text-xs font-bold leading-none text-[#3A3D55]">
+          <nav aria-label="パンくずリスト" className="-my-3 text-xs font-bold leading-none text-[#3A3D55] print:hidden">
             {crumbs.map((c, i) => (
               <span key={c.label}>
                 {i > 0 && <span className="mx-1.5">/</span>}
