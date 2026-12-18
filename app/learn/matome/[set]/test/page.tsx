@@ -45,7 +45,7 @@ export default async function Page({ params }: { params: Promise<{ set: string }
     ],
   };
   return (
-    <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { href: "/learn/matome", label: "まとめ" }, { href: `/learn/matome/${set.id}`, label: set.name }, { label: "一問一答" }]}>
+    <LearnShell narrow printWide crumbs={[{ href: "/learn", label: "まなぶ" }, { href: "/learn/matome", label: "まとめ" }, { href: `/learn/matome/${set.id}`, label: set.name }, { label: "一問一答" }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <MatomeTest set={set} total={countOf(set)} />
     </LearnShell>

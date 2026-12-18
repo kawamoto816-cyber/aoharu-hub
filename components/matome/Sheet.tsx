@@ -21,6 +21,7 @@ export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: Matome
         test: "一問一答《いちもんいっとう》テストへ",
         miss: "まちがえやすい 所《ところ》",
         open: "図《ず》で読《よ》む・3問《もん》でためす",
+        print: "プリント（穴《あな》うめ）",
         jigakuH: "自学《じがく》ノートに まとめるなら",
         jigaku: "①単元《たんげん》の 名前《なまえ》　②要点《ようてん》を 自分《じぶん》の ことばで　③まちがえやすい 所《ところ》　④たしかめの 問《と》いと 答《こた》え。この 4つを 書《か》くと、1ページに なります。",
       }
@@ -29,6 +30,7 @@ export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: Matome
         test: "一問一答テストへ",
         miss: "まちがえやすい所",
         open: "図解で読む・3問でためす",
+        print: "プリント（穴うめ）",
         jigakuH: "",
         jigaku: "",
       };
@@ -113,10 +115,16 @@ export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: Matome
                   </p>
                 </div>
               )}
-              <Link href={`/learn/lecture/${u.id}`} className="mt-2.5 inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2 print:hidden">
-                <Rich text={T.open} />
-                <span aria-hidden="true">　→</span>
-              </Link>
+              <p className="m-0 mt-2.5 flex flex-wrap gap-x-5 gap-y-0 print:hidden">
+                <Link href={`/learn/lecture/${u.id}`} className="inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+                  <Rich text={T.open} />
+                  <span aria-hidden="true">　→</span>
+                </Link>
+                <Link href={`/learn/worksheet/${u.id}`} className="inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+                  <Rich text={T.print} />
+                  <span aria-hidden="true">　→</span>
+                </Link>
+              </p>
             </li>
           );
         })}

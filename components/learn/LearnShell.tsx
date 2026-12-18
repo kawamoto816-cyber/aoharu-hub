@@ -11,7 +11,20 @@ const paper =
   "bg-[#F7F6F1] [background-image:linear-gradient(#E4E2D8_1px,transparent_1px),linear-gradient(90deg,#E4E2D8_1px,transparent_1px)] [background-size:28px_28px]";
 
 // パンくずの先頭の「アオハルOS」はヘッダーのロゴと同じなので、ページによってあったりなかったりしないよう、ここで外してそろえる。
-export function LearnShell({ crumbs: rawCrumbs, children, narrow = false, homeHref = "/learn" }: { crumbs: { href?: string; label: string }[]; children: ReactNode; narrow?: boolean; homeHref?: string }) {
+// printWide：印刷のときだけ、紙の幅いっぱいに使う（まとめ・一問一答・プリントのように、紙に刷るためのページ）。画面は変わらない。
+export function LearnShell({
+  crumbs: rawCrumbs,
+  children,
+  narrow = false,
+  homeHref = "/learn",
+  printWide = false,
+}: {
+  crumbs: { href?: string; label: string }[];
+  children: ReactNode;
+  narrow?: boolean;
+  homeHref?: string;
+  printWide?: boolean;
+}) {
   const crumbs = rawCrumbs.filter((c, i) => !(i === 0 && c.href === "/" && c.label === "アオハルOS"));
   return (
     <main className={`${zen.className} ${paper} min-h-screen flex-1 text-[#15172B] print:bg-white print:[background-image:none]`}>
@@ -30,7 +43,7 @@ export function LearnShell({ crumbs: rawCrumbs, children, narrow = false, homeHr
           <HeaderAccount />
         </div>
       </header>
-      <div className={`mx-auto px-4 pb-16 pt-5 sm:px-6 ${narrow ? "max-w-[560px]" : "max-w-[1100px]"}`}>
+      <div className={`mx-auto px-4 pb-16 pt-5 sm:px-6 ${narrow ? "max-w-[560px]" : "max-w-[1100px]"} ${printWide ? "print:max-w-none print:px-0 print:pb-0 print:pt-0" : ""}`}>
         {crumbs.length > 0 && (
           <nav aria-label="パンくずリスト" className="-my-3 text-xs font-bold leading-none text-[#3A3D55] print:hidden">
             {crumbs.map((c, i) => (
@@ -47,8 +60,8 @@ export function LearnShell({ crumbs: rawCrumbs, children, narrow = false, homeHr
             ))}
           </nav>
         )}
-        <div className={crumbs.length > 0 ? "mt-4" : ""}>{children}</div>
-        <p className="mb-0 mt-12 text-center text-xs text-[#3A3D55]">{SUPERVISION}</p>
+        <div className={`${crumbs.length > 0 ? "mt-4" : ""} ${printWide ? "print:mt-0" : ""}`}>{children}</div>
+        <p className={`mb-0 mt-12 text-center text-xs text-[#3A3D55] ${printWide ? "print:mt-6 print:text-[10px]" : ""}`}>{SUPERVISION}</p>
       </div>
     </main>
   );
