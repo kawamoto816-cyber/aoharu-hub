@@ -1,3 +1,4 @@
+import { SeasonLand } from "@/components/season/SeasonLand";
 import { QrCode } from "@/components/season/QrCode";
 import { ClassroomShare } from "@/components/season/ClassroomShare";
 import Link from "next/link";
@@ -138,6 +139,7 @@ export function Worksheet({
 
   return (
     <>
+      <SeasonLand event="worksheet_view" id={lec.unit} />
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8] print:text-[#15172B]">
         穴うめワークシート　{label}
       </p>
@@ -156,7 +158,7 @@ export function Worksheet({
       <QrCode url={`https://${SITE}/learn/lecture/${lec.unit}`} size={76} label="図解のページの QR コード" className="absolute right-0 top-0 hidden print:block" />
 
       <div className="mt-4 flex flex-wrap gap-2 print:hidden">
-        <PrintButton className="min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B]" />
+        <PrintButton event="worksheet_print" id={lec.unit} className="min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B]" />
         <Link href={`/learn/lecture/${lec.unit}`} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
           <Rich text={T.lecture} />
           <span aria-hidden="true">　→</span>

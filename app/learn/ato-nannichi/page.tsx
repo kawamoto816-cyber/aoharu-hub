@@ -1,3 +1,4 @@
+import { SeasonLand } from "@/components/season/SeasonLand";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -39,6 +40,7 @@ export default function Page() {
   return (
     <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { label: "あと何日" }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <SeasonLand event="ato_nannichi_view" />
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">2027年の試験日</p>
       <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">共通テスト・高校入試まで、あと何日？</h1>
       <p className="m-0 mt-2 text-[15px] leading-relaxed text-[#3A3D55]">

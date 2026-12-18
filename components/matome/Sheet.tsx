@@ -1,3 +1,4 @@
+import { SeasonLand } from "@/components/season/SeasonLand";
 import { QrCode } from "@/components/season/QrCode";
 import { ClassroomShare } from "@/components/season/ClassroomShare";
 import Link from "next/link";
@@ -38,6 +39,7 @@ export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: Matome
       };
   return (
     <>
+      <SeasonLand event="matome_view" id={set.id} />
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
         まとめ　{set.levelName}・{set.subject}
       </p>
@@ -53,7 +55,7 @@ export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: Matome
       <QrCode url={`https://${SITE}/learn/matome/${set.id}`} size={72} label="このまとめの QR コード" className="absolute right-0 top-0 hidden print:block" />
 
       <div className="mt-4 flex flex-wrap gap-2 print:hidden">
-        <PrintButton className="min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B]" />
+        <PrintButton event="matome_print" id={set.id} className="min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B]" />
         <Link href={matomeTestHref(set.id)} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
           <Rich text={T.test} />
           <span aria-hidden="true">　→</span>

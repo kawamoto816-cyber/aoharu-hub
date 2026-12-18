@@ -1,3 +1,4 @@
+import { SeasonLand } from "@/components/season/SeasonLand";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -53,6 +54,7 @@ export default async function KokoGuidePage({ params }: P) {
   const exam = kokoExamOf(g.id);
   return (
     <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { href: "/learn/koko-guide", label: "公立高校入試ガイド" }, { label: g.pref }]}>
+      <SeasonLand event="koko_guide_view" id={g.id} />
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">公立高校入試ガイド</p>
       <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">
         {g.pref}の公立高校入試

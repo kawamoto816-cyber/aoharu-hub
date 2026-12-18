@@ -389,6 +389,19 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   tut_demo_done: "チュートリアル：体験を終えた",
   tut_declare: "チュートリアル：宣言した",
   tut_first_unit_done: "チュートリアル：最初の1単元を終えた",
+  matome_view: "まとめ：開いた",
+  matome_print: "まとめ：印刷をおした",
+  matome_test_view: "一問一答：開いた",
+  matome_test_print: "一問一答：印刷をおした",
+  worksheet_view: "プリント：開いた",
+  worksheet_print: "プリント：印刷をおした",
+  fuyu_plan_make: "冬休みの計画：作った",
+  fuyu_print: "冬休みの計画：印刷をおした",
+  fuyu_unit_open: "冬休みの計画：単元を開いた",
+  fuyu_test_open: "冬休みの計画：一問一答を開いた",
+  ato_nannichi_view: "あと何日：開いた",
+  koko_guide_view: "県別ガイド：開いた",
+  classroom_share_click: "Classroom で配る：おした",
 };
 function LearnFlowSection({ flow, days }: { flow: { event: string; count: number; users: number }[] | null; days: number }) {
   const land = flow?.find((f) => f.event === "unit_land")?.users ?? 0;

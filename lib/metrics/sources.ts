@@ -82,6 +82,20 @@ export const LEARN_FLOW_EVENTS = [
   "tut_demo_done",
   "tut_declare",
   "tut_first_unit_done",
+  // 季節の流入づくり（2026-12-19）：まとめ・一問一答・プリント・冬休みの計画・あと何日・県別ガイド・Classroom
+  "matome_view",
+  "matome_print",
+  "matome_test_view",
+  "matome_test_print",
+  "worksheet_view",
+  "worksheet_print",
+  "fuyu_plan_make",
+  "fuyu_print",
+  "fuyu_unit_open",
+  "fuyu_test_open",
+  "ato_nannichi_view",
+  "koko_guide_view",
+  "classroom_share_click",
 ] as const;
 
 export interface Ga4Daily {
