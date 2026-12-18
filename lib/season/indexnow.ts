@@ -1,0 +1,30 @@
+import { LECTURES } from "@/lib/lecture";
+import { MATOME_SETS } from "@/lib/matome/sets";
+import { KOKO_GUIDES } from "@/lib/koko/guide";
+import { KOKO_PUBLIC, SEASON_PUBLIC } from "./flags";
+
+// IndexNow（2026-12-19 流入づくり F9）。新しく作った・直したページの URL を、参加している検索エンジン（Bing・Yandex・Naver など）に知らせるしくみ。
+// 仕様は indexnow.org の documentation と FAQ を 12/19 に開いて確かめた：
+//   POST https://api.indexnow.org/indexnow（Content-Type: application/json; charset=utf-8）、本文 { host, key, urlList }、1回に10,000 URL まで。
+//   キーは 8〜128 文字（英数字とハイフン）。サイトのルートに <キー>.txt を置き、中身はキー。1つに送ると参加している検索エンジンに共有される。
+//   同じ URL を、中身が変わっていないのに何度も送らない。Google は参加の記載なし（Google には Search Console のサイトマップで知らせる）。
+// キーは公開してよい値（public/<キー>.txt で誰でも見られる）。秘密ではない。
+export const INDEXNOW_KEY = "a67cc782cc2c41d79b5c7de82930fe0f";
+export const INDEXNOW_HOST = "app.bluespring.co.jp";
+export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
+
+const BASE = `https://${INDEXNOW_HOST}`;
+/** 12/19 に作った記事 */
+const NEW_GUIDES = ["kyotsu-mochimono-jikanwari-2027", "kyotsu-jukenhyo-2027", "fuyuyasumi-gakushu-keikaku", "koko-nyushi-shibo-riyu"];
+
+/** 季節の流入づくりで新しく出したページの URL（スイッチがオンのものだけ） */
+export function seasonUrls(): string[] {
+  const out: string[] = [`${BASE}/learn`, ...NEW_GUIDES.map((s) => `${BASE}/guide/${s}`)];
+  if (SEASON_PUBLIC) {
+    out.push(...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing"].map((p) => BASE + p));
+    for (const s of MATOME_SETS) out.push(`${BASE}/learn/matome/${s.id}`, `${BASE}/learn/matome/${s.id}/test`);
+    for (const l of LECTURES) out.push(`${BASE}/learn/worksheet/${l.unit}`);
+  }
+  if (KOKO_PUBLIC) out.push(`${BASE}/learn/koko-guide`, ...KOKO_GUIDES.map((g) => `${BASE}/learn/koko-guide/${g.id}`));
+  return out;
+}
