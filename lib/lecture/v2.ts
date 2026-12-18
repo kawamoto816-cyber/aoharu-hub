@@ -2,8 +2,9 @@
 // いまのページ /learn/lecture/<単元id> はそのままにして、/learn/lecture/<単元id>/v2 に新しい見た目を出す。
 // 検索には出さない（noindex・robots で止める・サイトマップに入れない）。本番で目で確かめてから、いまのページと入れ替える。
 
-/** v2 のページの、いまのページからの続き（/learn/lecture/<単元id> のうしろにつける） */
-export const LECTURE_V2_SUFFIX = "/v2";
+/** v2 のページの、いまのページからの続き（/learn/lecture/<単元id> のうしろにつける）。
+ *  2026-12-19 本ページを v2 に切り替えたので空にした（リンクはすべて /learn/lecture/<単元id> へ。/v2 のルートは残す）。 */
+export const LECTURE_V2_SUFFIX = "";
 
 export const lectureV2Href = (unit: string) => `/learn/lecture/${unit}${LECTURE_V2_SUFFIX}`;
 

@@ -63,7 +63,8 @@ export default async function Page({ params }: { params: Promise<{ unit: string 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <LecturePage lec={lec} />
+      {/* 2026-12-19 じゅんさんの OK で、いまのページを新しい1本道（v2）に切り替えた。2週間、前後の数字（unit_land の v=1 と v=2）を比べる */}
+      <LecturePage lec={lec} v2 />
     </>
   );
 }
