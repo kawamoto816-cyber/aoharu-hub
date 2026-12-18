@@ -23,11 +23,19 @@ import { article as eigoMachigaiChugaku } from "./articles/eigo-machigai-chugaku
 import { article as rikaMachigaiChugaku } from "./articles/rika-machigai-chugaku";
 import { article as shakaiMachigaiChugaku } from "./articles/shakai-machigai-chugaku";
 import { article as kokugoMachigaiChugaku } from "./articles/kokugo-machigai-chugaku";
+import { article as kyotsuMochimono2027 } from "./articles/kyotsu-mochimono-jikanwari-2027";
+import { article as kyotsuJukenhyo2027 } from "./articles/kyotsu-jukenhyo-2027";
+import { article as fuyuyasumiGakushuKeikaku } from "./articles/fuyuyasumi-gakushu-keikaku";
+import { article as kokoNyushiShiboRiyu } from "./articles/koko-nyushi-shibo-riyu";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  kyotsuMochimono2027,
+  kyotsuJukenhyo2027,
+  fuyuyasumiGakushuKeikaku,
+  kokoNyushiShiboRiyu,
   kokugoMachigaiChugaku,
   shakaiMachigaiChugaku,
   rikaMachigaiChugaku,

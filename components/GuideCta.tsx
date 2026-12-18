@@ -17,6 +17,8 @@ export const CTA_HREF: Record<GuideArticle["cta"]["app"], string> = {
   parents: "/parents",
   start: "/start",
   learn: "/learn/tsumazuki",
+  matome: "/learn/matome",
+  fuyu: "/learn/fuyu",
 };
 
 /** 記事のタイトルから大学名を取り出す（例「京都産業大学 公募推薦の出願書類…」→「京都産業大学」）。なければ null */

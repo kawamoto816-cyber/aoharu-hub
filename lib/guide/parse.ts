@@ -34,7 +34,7 @@ import type { Segment } from "@/lib/segments";
 
 const SEGMENTS: Segment[] = ["highschool", "student", "career"];
 const TOPICS: GuideArticle["topic"][] = ["shibo-riyusho", "shoronbun", "mensetsu", "nyushi-seido", "es", "tenshoku", "manabinaoshi", "katei", "juku-nashi", "manabi-doko", "ai-manabi", "column"];
-const CTA_APPS: GuideCtaApp[] = ["tensakun", "shiboriyu", "mensatsu", "try", "parents", "start", "learn"];
+const CTA_APPS: GuideCtaApp[] = ["tensakun", "shiboriyu", "mensatsu", "try", "parents", "start", "learn", "matome", "fuyu"];
 
 const CTA_PRESET: Record<GuideCtaApp, { heading: string; text: string; button: string }> = {
   tensakun: {
@@ -71,6 +71,16 @@ const CTA_PRESET: Record<GuideCtaApp, { heading: string; text: string; button: s
     heading: "どこでつまずいているかを、単元ごとに確かめる",
     text: "単元ごとに、よくあるまちがいと、その原因になっている前の学年の単元をまとめています。無料の単元模試でそのまま確かめられます。",
     button: "つまずきの原因を見る",
+  },
+  matome: {
+    heading: "学年・科目ごとに、要点をまとめて確かめる",
+    text: "全単元の要点3行のまとめと、答えつきの一問一答テストがあります。無料、登録なしで使えて、印刷もできます。",
+    button: "まとめと一問一答を見る",
+  },
+  fuyu: {
+    heading: "冬休みの14日の計画を作る",
+    text: "学年と教科をえらぶと、習った単元を14日で復習する計画ができます。無料、登録なしで使えて、計画表は印刷できます。",
+    button: "学習計画を作る",
   },
 };
 

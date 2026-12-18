@@ -5,7 +5,8 @@
 import type { Segment } from "@/lib/segments";
 
 // start＝/start（はじめての方へ）・learn＝/learn/tsumazuki（つまずきの原因）。2026-11-22 教科の記事のために追加
-export type GuideCtaApp = "tensakun" | "shiboriyu" | "mensatsu" | "try" | "parents" | "start" | "learn";
+// matome＝/learn/matome（学年・科目ごとのまとめ）・fuyu＝/learn/fuyu（冬休みの学習計画）。2026-12-19 追加
+export type GuideCtaApp = "tensakun" | "shiboriyu" | "mensatsu" | "try" | "parents" | "start" | "learn" | "matome" | "fuyu";
 
 export interface GuideBlockParagraph {
   type: "p";
