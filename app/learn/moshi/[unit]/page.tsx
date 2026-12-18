@@ -6,6 +6,7 @@ import { MoshiPlay, type MoshiUnit } from "@/components/moshi/MoshiPlay";
 import { MOSHI_HOME, moshiUnitInfo } from "@/lib/moshi";
 import { buildUnitRound, getUnitMoshi, unitMoshiHref, unitMoshiOf, unitView } from "@/lib/moshi/unit";
 import { freshSeed, parseSeed } from "@/lib/moshi/rng";
+import { titleIsB } from "@/lib/season/titleTest";
 
 // /learn/moshi/<単元id>?seed=123: 単元模試。lib/moshi/data/<単元id>.ts の UnitMoshi (なければその単元の大問) から、
 // シードで1回分を組んで解く。A (生成) は数値、B (プール) は出る問題と選択肢の順が seed で変わる。seed がなければ毎回あたらしく作る。
@@ -19,7 +20,10 @@ export async function generateMetadata({ params }: { params: Promise<{ unit: str
   const name = info?.name ?? unit;
   const where = info ? `（${info.level}${info.subject}・${info.group}）` : "";
   const url = `${SITE}${unitMoshiHref(unit)}`;
-  const title = `${name}の単元模試${where}｜本番形式で解いて採点｜アオハルラーン｜アオハルOS`;
+  // 題名のテスト（lib/season/titleTest.ts）：半分の単元だけ「◯◯ テスト」で始まる B 案にする。説明文は同じ。
+  const title = titleIsB(unit)
+    ? `${name} テスト${info ? `（${info.level}${info.subject}）` : ""}｜無料・答えと解説つき｜単元模試｜アオハルラーン`
+    : `${name}の単元模試${where}｜本番形式で解いて採点｜アオハルラーン｜アオハルOS`;
   const description = `${name}の単元模試。本番と同じように最後まで解いてから採点し、まちがえた問題は解き方つきで復習できます。${getUnitMoshi(unit) ? "解くたびに新しい問題になります。" : ""}登録なし・無料。`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 }

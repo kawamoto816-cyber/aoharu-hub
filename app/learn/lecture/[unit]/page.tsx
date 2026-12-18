@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { LecturePage } from "@/components/lecture/LecturePage";
 import { plain } from "@/components/lecture/Rich";
 import { LECTURES, getLecture, lectureUnitInfo } from "@/lib/lecture";
+import { pointsOf } from "@/lib/lecture/points";
+import { titleIsB } from "@/lib/season/titleTest";
 
 // /learn/lecture/<単元id>: 図解レクチャー (なぜそうなるか・しくみを図で)。中身は lib/lecture/data。
 
@@ -21,8 +23,15 @@ export async function generateMetadata({ params }: { params: Promise<{ unit: str
   const name = info?.name ?? unit;
   const url = `${SITE}/learn/lecture/${unit}`;
   const where = info ? `（${info.level}${info.subject}・${info.group}）` : "";
-  const title = `${name}を図解で理解する${where}｜図解レクチャー｜アオハルラーン｜アオハルOS`;
-  const description = `${plain(lec.title)}。${plain(lec.hook).slice(0, 70)}…図解・よくあるまちがい・確認問題つき。登録なし・無料。`;
+  let title = `${name}を図解で理解する${where}｜図解レクチャー｜アオハルラーン｜アオハルOS`;
+  let description = `${plain(lec.title)}。${plain(lec.hook).slice(0, 70)}…図解・よくあるまちがい・確認問題つき。登録なし・無料。`;
+  // 題名のテスト（lib/season/titleTest.ts）：半分の単元だけ、探している言葉（解説・まとめ・テスト）を前に出した B 案にする。
+  if (titleIsB(unit)) {
+    const points = pointsOf(unit);
+    title = `${name}｜図でわかりやすく解説・要点まとめ・確認テスト${info ? `（${info.level}${info.subject}）` : ""}｜アオハルラーン`;
+    if (points)
+      description = `${name}の要点：${points.map((p, i) => `${"①②③④⑤"[i] ?? ""}${plain(p).replace(/\s+/g, " ").trim()}`).join(" ")}　図解・よくあるまちがい・確認テストつき。登録なし・無料。`;
+  }
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 }
 
