@@ -303,6 +303,9 @@ export function Worksheet({
           プリントの一覧（小学校・中学校・高校）
         </Link>
         <ClassroomShare path={`/learn/worksheet/${lec.unit}`} place="worksheet" />
+        <Link href="/learn/sensei#riyo" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+          授業や学級通信での使い方（無料・出典を書けば自由に使えます）
+        </Link>
       </nav>
     </>
   );

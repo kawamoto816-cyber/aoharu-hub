@@ -56,6 +56,31 @@ export default function Page() {
           </li>
         ))}
       </ul>
+      {/* 図解・まとめ・プリントの使い方（2026-12-19 じゅんさんOK の文案） */}
+      <section id="riyo" aria-labelledby="riyo-h" className="mt-10 max-w-[640px] scroll-mt-4 rounded-[16px] border-[1.5px] border-[#15172B] bg-white p-5">
+        <h2 id="riyo-h" className="m-0 text-[18px] font-black">
+          アオハルラーンの図解・まとめ・プリントの使い方
+        </h2>
+        <p className="m-0 mt-2 text-[14px] leading-[1.9]">学校・塾・家庭での授業や学習のためなら、申し込みなし・無料で、次のことができます。</p>
+        <ul className="m-0 mt-2 grid gap-1 pl-5 text-[14px] leading-[1.8]">
+          <li>印刷して、児童・生徒に配る</li>
+          <li>教室の画面やプロジェクターに映す</li>
+          <li>学級通信・授業のスライド・家庭学習のおたよりに、図やまとめをのせる</li>
+          <li>単元のページやプリントのリンク・QRコードを配る（Google Classroom など）</li>
+        </ul>
+        <p className="m-0 mt-3 text-[14px] leading-[1.9]">
+          のせるときは、近くに<b>「出典：アオハルラーン（app.bluespring.co.jp/learn）」</b>と書いてください。
+        </p>
+        <p className="m-0 mt-3 text-[14px] font-black">次のことは、できません。</p>
+        <ul className="m-0 mt-1 grid gap-1 pl-5 text-[14px] leading-[1.8]">
+          <li>売ること、有料の教材・サービスに入れること</li>
+          <li>出典を消したり、自分で作ったものとして出したりすること</li>
+          <li>ページをまとめてコピーして、別のサイトやアプリにのせること</li>
+        </ul>
+        <p className="m-0 mt-3 text-[13px] leading-[1.8] text-[#3A3D55]">
+          写真や図版のうち、別の出典が書いてあるものは、その出典の条件にしたがってください。迷ったとき・上にない使い方をしたいときは、pr@bluespring.co.jp までご相談ください。
+        </p>
+      </section>
       <p className="m-0 mt-8 text-[13px] leading-[1.8] text-[#3A3D55]">
         学校や教室でまとめて使いたい、取材したいなどのご相談は
         <Link

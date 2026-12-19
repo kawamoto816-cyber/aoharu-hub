@@ -157,6 +157,9 @@ export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: Matome
           まとめの一覧（小学校・中学校・高校）
         </Link>
         <ClassroomShare path={`/learn/matome/${set.id}`} place="matome" />
+        <Link href="/learn/sensei#riyo" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+          授業や学級通信での使い方（無料・出典を書けば自由に使えます）
+        </Link>
       </nav>
     </>
   );
