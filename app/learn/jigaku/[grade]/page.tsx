@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ grade: st
   if (!g) return {};
   const n = jigakuCount(g);
   const url = `${SITE}${jigakuHref(g.key)}`;
-  const title = `小${g.n}の自学ノートのネタ ${n}こ｜教科ごとのテーマと、まとめ方の例（無料）｜アオハルラーン`;
-  const description = `小学${g.n}年生の自学ノート（自主学習ノート）のネタを、${g.sets.map((s) => s.subject).join("・")}の単元から${n}こ集めました。テーマ・調べる問い・ノートに書く要点の例つき。図解のページとプリントへ進めます。登録なし・無料。`;
+  const title = g.kids ? `小${g.n}の自学ノートのネタ ${n}こ｜教科ごとのテーマと、まとめ方の例（無料）｜アオハルラーン` : `中${g.n}の自主学習ノートのネタ ${n}こ｜教科ごとのテーマと、まとめ方の例（無料）｜アオハルラーン`;
+  const description = `${g.kids ? `小学${g.n}年生の自学ノート（自主学習ノート）` : `中学${g.n}年生の自主学習ノート（自学ノート）`}のネタを、${[...new Set(g.sets.map((s) => s.subject))].join("・")}の単元から${n}こ集めました。テーマ・調べる問い・ノートに書く要点の例つき。図解のページとプリントへ進めます。登録なし・無料。`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("jigaku", title) }, robots: seasonRobots(SEASON_PUBLIC) };
 }
 
@@ -35,6 +35,7 @@ export default async function Page({ params }: { params: Promise<{ grade: string
   const g = getJigakuGrade((await params).grade);
   if (!g) notFound();
   const n = jigakuCount(g);
+  const k = g.kids;
   const url = `${SITE}${jigakuHref(g.key)}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -42,39 +43,39 @@ export default async function Page({ params }: { params: Promise<{ grade: string
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "まなぶ", item: `${SITE}/learn` },
       { "@type": "ListItem", position: 2, name: "自学ノートのネタ", item: `${SITE}/learn/jigaku` },
-      { "@type": "ListItem", position: 3, name: `小${g.n}の自学ノートのネタ`, item: url },
+      { "@type": "ListItem", position: 3, name: `${g.label}の自学ノートのネタ`, item: url },
     ],
   };
   return (
-    <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { href: "/learn/jigaku", label: "自学ノートのネタ" }, { label: `小${g.n}` }]}>
+    <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { href: "/learn/jigaku", label: "自学ノートのネタ" }, { label: g.label }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <SeasonLand event="jigaku_view" id={g.key} />
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
-        <Rich text="自学《じがく》ノート" />
+        <Rich text={k ? "自学《じがく》ノート" : "自主学習ノート"} />
       </p>
       <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">
-        <Rich text={`小${g.n}の 自学《じがく》ノートの ネタ ${n}こ`} />
+        <Rich text={k ? `小${g.n}の 自学《じがく》ノートの ネタ ${n}こ` : `中${g.n}の自主学習ノートのネタ ${n}こ`} />
       </h1>
       <p className="m-0 mt-2 text-[15px] leading-[2] text-[#3A3D55]">
-        <Rich text={`小${g.n}で 習《なら》う 単元《たんげん》から、自学《じがく》ノートの テーマに なる ものを 教科《きょうか》ごとに ならべました。気《き》に なる ものを 1つ えらんで、図《ず》の ページを 読《よ》んでから まとめましょう。`} />
+        <Rich text={k ? `小${g.n}で 習《なら》う 単元《たんげん》から、自学《じがく》ノートの テーマに なる ものを 教科《きょうか》ごとに ならべました。気《き》に なる ものを 1つ えらんで、図《ず》の ページを 読《よ》んでから まとめましょう。` : `中${g.n}で習う単元から、自主学習ノートのテーマになるものを教科ごとにならべました。気になるものを1つえらんで、図解のページを読んでからまとめましょう。社会は、地理・歴史・公民の全部の単元を出しています。`} />
       </p>
 
       <section className="mt-5 rounded-[16px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4">
         <h2 className="m-0 text-[15px] font-black text-[#1533B8]">
-          <Rich text="1ページの まとめ方《かた》" />
+          <Rich text={k ? "1ページの まとめ方《かた》" : "1ページのまとめ方"} />
         </h2>
         <ol className="m-0 mt-1.5 grid list-decimal gap-1 pl-5 text-[14px] leading-[2]">
-          <li><Rich text="日《ひ》づけと テーマ（単元《たんげん》の 名前《なまえ》）を 書《か》く" /></li>
-          <li><Rich text="大事《だいじ》な ことを、自分《じぶん》の ことばで 3つ 書《か》く" /></li>
-          <li><Rich text="まちがえやすい 所《ところ》を 1つ 書《か》く" /></li>
-          <li><Rich text="たしかめの 問《と》いと 答《こた》えを 書《か》いて、わかった ことを ひとことで" /></li>
+          <li><Rich text={k ? "日《ひ》づけと テーマ（単元《たんげん》の 名前《なまえ》）を 書《か》く" : "日づけとテーマ（単元の名前）を書く"} /></li>
+          <li><Rich text={k ? "大事《だいじ》な ことを、自分《じぶん》の ことばで 3つ 書《か》く" : "要点を、自分のことばで3つ書く"} /></li>
+          <li><Rich text={k ? "まちがえやすい 所《ところ》を 1つ 書《か》く" : "まちがえやすい所を1つ書く"} /></li>
+          <li><Rich text={k ? "たしかめの 問《と》いと 答《こた》えを 書《か》いて、わかった ことを ひとことで" : "確認の問いと答えを書いて、わかったことをひとことで"} /></li>
         </ol>
       </section>
 
       <nav aria-label="教科" className="mt-4 flex flex-wrap gap-x-3 text-[13.5px] font-bold">
         {g.sets.map((s) => (
           <a key={s.id} href={`#${s.id}`} className="inline-flex min-h-[40px] items-center text-[#1533B8] underline underline-offset-2">
-            {s.subject}（{s.units.length}）
+            {g.kids ? s.subject : s.name.replace(/^中学/, "")}（{s.units.length}）
           </a>
         ))}
       </nav>
@@ -100,13 +101,13 @@ export default async function Page({ params }: { params: Promise<{ grade: string
                   </p>
                   {lec.mystery && (
                     <p className="m-0 mt-1.5 rounded-[10px] bg-[#E6EAFB] px-3 py-1.5 text-[13.5px] leading-[2]">
-                      <span className="mr-1 text-[11.5px] font-black text-[#1533B8]"><Rich text="調《しら》べる 問《と》い" /></span>
+                      <span className="mr-1 text-[11.5px] font-black text-[#1533B8]"><Rich text={k ? "調《しら》べる 問《と》い" : "調べる問い"} /></span>
                       <Rich text={lec.mystery} />
                     </p>
                   )}
                   {points && (
                     <div className="mt-1.5">
-                      <p className="m-0 text-[11.5px] font-black text-[#3A3D55]"><Rich text="ノートに 書《か》く 要点《ようてん》の 例《れい》" /></p>
+                      <p className="m-0 text-[11.5px] font-black text-[#3A3D55]"><Rich text={k ? "ノートに 書《か》く 要点《ようてん》の 例《れい》" : "ノートに書く要点の例"} /></p>
                       <ol className="m-0 mt-0.5 grid list-decimal gap-0.5 pl-5 text-[14px] leading-[2]">
                         {points.map((p) => (
                           <li key={p}><Rich text={p} /></li>
@@ -116,7 +117,7 @@ export default async function Page({ params }: { params: Promise<{ grade: string
                   )}
                   <p className="m-0 mt-1.5 flex flex-wrap gap-x-5">
                     <Link href={`/learn/lecture/${u.id}`} className="inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
-                      <Rich text="図《ず》で 読《よ》む" />
+                      <Rich text={k ? "図《ず》で 読《よ》む" : "図解で読む"} />
                       <span aria-hidden="true">　→</span>
                     </Link>
                     <Link href={`/learn/worksheet/${u.id}`} className="inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
@@ -137,7 +138,7 @@ export default async function Page({ params }: { params: Promise<{ grade: string
       <nav aria-label="ほかの学年" className="mt-8 flex flex-wrap gap-2">
         {JIGAKU_GRADES.filter((x) => x.key !== g.key).map((x) => (
           <Link key={x.key} href={jigakuHref(x.key)} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 text-[14px] font-black text-[#15172B] no-underline">
-            小{x.n}のネタ
+            {x.label}のネタ
           </Link>
         ))}
       </nav>

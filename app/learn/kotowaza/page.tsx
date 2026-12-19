@@ -53,7 +53,7 @@ export default function KotowazaTop() {
         <nav aria-label="ほかの国語の教材" className="mt-10 grid max-w-[720px] gap-2 sm:grid-cols-2">
           {[
             { href: "/learn/hyakunin-isshu", label: "百人一首 一覧（100首・下の句えらび）" },
-            { href: "/learn/jigaku", label: "自学ノートのネタ（小1〜小6）" },
+            { href: "/learn/jigaku", label: "自学ノートのネタ（小1〜中3）" },
             { href: "/learn/worksheet/e-japanese-3-kotowaza", label: "ことわざ・慣用句のプリント（小3国語）" },
             { href: "/learn/matome", label: "学年・科目ごとのまとめと一問一答" },
           ].map((x) => (

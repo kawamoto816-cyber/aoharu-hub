@@ -185,7 +185,7 @@ export default function LearnHub() {
                 { href: "/learn/matome", name: "学年・科目ごとのまとめと一問一答", desc: "全872単元の要点3行と、答えつきの一問一答テスト" },
                 { href: "/learn/worksheet", name: "単元ごとの無料プリント", desc: "穴うめ・確認の問い・まちがい直し。答えつきで印刷できる" },
                 { href: "/learn/sengen", name: "2027年の宣言カード", desc: "新年の勉強の目標を4つえらんで、家の人に送る" },
-                { href: "/learn/jigaku", name: "自学ノートのネタ（小1〜小6）", desc: "学年と教科ごとのテーマと、まとめ方の例" },
+                { href: "/learn/jigaku", name: "自学ノートのネタ（小1〜中3）", desc: "学年と教科ごとのテーマと、まとめ方の例" },
                 { href: "/learn/yogo", name: "学年・科目ごとの用語集", desc: "授業に出てくる重要語の意味を、単元の順に" },
                 { href: "/learn/ato-nannichi", name: "試験まであと何日", desc: "共通テスト・英検・公立高校入試の日と、のこりの日数" },
                 ...(KOKO_PUBLIC ? [{ href: "/learn/koko-guide", name: "公立高校入試の日程と配点", desc: "令和9年度・17都府県。教育委員会の実施要綱から" }] : []),

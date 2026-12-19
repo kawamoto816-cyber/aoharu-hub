@@ -233,7 +233,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                 { href: "/learn/worksheet", label: "単元ごとの無料プリント（穴うめ・答えつき）" },
                 { href: "/learn/yogo", label: "学年・科目ごとの用語集" },
                 { href: "/learn/fuyu", label: "冬休みの学習計画メーカー" },
-                { href: "/learn/jigaku", label: "自学ノートのネタ（小1〜小6）" },
+                { href: "/learn/jigaku", label: "自学ノートのネタ（小1〜中3）" },
                 { href: "/learn/ato-nannichi", label: "試験まであと何日" },
               ].map((x) => (
                 <li key={x.href}>
