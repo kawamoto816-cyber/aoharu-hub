@@ -90,6 +90,8 @@ export const LEARN_FLOW_EVENTS = [
   "worksheet_view",
   "worksheet_print",
   "worksheet_set_view",
+  "worksheet_pack_view",
+  "worksheet_pack_print",
   "fuyu_plan_make",
   "fuyu_print",
   "fuyu_unit_open",

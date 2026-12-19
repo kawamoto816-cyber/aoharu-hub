@@ -40,6 +40,7 @@ export function Worksheet({
   set,
   prev,
   next,
+  bare = false,
 }: {
   lec: Lecture;
   /** 単元名（ルビなし） */
@@ -51,6 +52,8 @@ export function Worksheet({
   set?: MatomeSet;
   prev?: { id: string; name: string };
   next?: { id: string; name: string };
+  /** まとめて印刷のページ用：説明・ボタン・答えを開く箱・下のリンクを出さず、紙の体裁だけにする */
+  bare?: boolean;
 }) {
   const checks = lec.check.slice(0, SHEET_CHECKS);
   const mistakes = lec.mistakes.slice(0, SHEET_MISTAKES);
@@ -82,6 +85,7 @@ export function Worksheet({
   // 小学校だけ：ことばのリスト（答えを、問いの順とは関係なく並べる）
   const bank = kids ? [...cloze].sort((a, b) => noRuby(a.answer).localeCompare(noRuby(b.answer), "ja")) : [];
   const title = lec.nameRuby ?? name;
+  const H = bare ? "h2" : "h1";
 
   const answers = (
     <div className="grid gap-3 text-[13.5px] leading-relaxed print:text-[12.5px]">
@@ -138,17 +142,19 @@ export function Worksheet({
   );
 
   return (
-    <>
-      <SeasonLand event="worksheet_view" id={lec.unit} />
+    <div className={bare ? "relative mt-10 border-t-2 border-dashed border-[#C9C6B4] pt-8 first:mt-4 first:border-0 first:pt-0 print:mt-0 print:border-0 print:pt-0 [&:not(:first-child)]:print:break-before-page" : "relative"}>
+      {!bare && <SeasonLand event="worksheet_view" id={lec.unit} />}
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8] print:text-[#15172B]">
         穴うめワークシート　{label}
       </p>
-      <h1 className="m-0 mt-1 text-[26px] font-black leading-tight print:text-[20px]">
+      <H className={`m-0 mt-1 font-black leading-tight print:text-[20px] ${bare ? "text-[20px]" : "text-[26px]"}`}>
         <Rich text={`${title}のプリント`} />
-      </h1>
-      <p className="m-0 mt-2 text-[15px] leading-relaxed text-[#3A3D55] print:hidden">
-        <Rich text={T.lead} />
-      </p>
+      </H>
+      {!bare && (
+        <p className="m-0 mt-2 text-[15px] leading-relaxed text-[#3A3D55] print:hidden">
+          <Rich text={T.lead} />
+        </p>
+      )}
       <p className="m-0 mt-2 hidden text-[12px] print:block">
         　　月　　日　　<Rich text={T.name} />（　　　　　　　　　　　　）
       </p>
@@ -157,7 +163,7 @@ export function Worksheet({
       </p>
       <QrCode url={`https://${SITE}/learn/lecture/${lec.unit}`} size={76} label="図解のページの QR コード" className="absolute right-0 top-0 hidden print:block" />
 
-      <div className="mt-4 flex flex-wrap gap-2 print:hidden">
+      <div className={`mt-4 flex flex-wrap gap-2 print:hidden ${bare ? "hidden" : ""}`}>
         <PrintButton event="worksheet_print" id={lec.unit} className="min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B]" />
         <Link href={`/learn/lecture/${lec.unit}`} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
           <Rich text={T.lecture} />
@@ -243,7 +249,7 @@ export function Worksheet({
       )}
 
       {/* 画面：答えは開いて見る */}
-      <details className="mt-4 rounded-[16px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 print:hidden">
+      <details className={`mt-4 rounded-[16px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 print:hidden ${bare ? "hidden" : ""}`}>
         <summary className="inline-flex min-h-[40px] cursor-pointer list-none items-center rounded-full border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[13.5px] font-black [&::-webkit-details-marker]:hidden">
           <Rich text={T.open} />
         </summary>
@@ -265,7 +271,7 @@ export function Worksheet({
         </p>
       </section>
 
-      <nav aria-label="ほかのページ" className="mt-8 grid gap-2 print:hidden">
+      <nav aria-label="ほかのページ" className={`mt-8 grid gap-2 print:hidden ${bare ? "hidden" : ""}`}>
         <Link href={`/learn/lecture/${lec.unit}`} className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>
             <Rich text={`${title}：${T.lecture}`} />
@@ -312,6 +318,6 @@ export function Worksheet({
           授業や学級通信での使い方（無料・出典を書けば自由に使えます）
         </Link>
       </nav>
-    </>
+    </div>
   );
 }

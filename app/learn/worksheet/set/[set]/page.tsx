@@ -76,6 +76,11 @@ export default async function Page({ params }: { params: Promise<{ set: string }
         {set.name}の全{set.units.length}単元に、1枚ずつプリントがあります。重要語の穴うめ・確認の問い・まちがい直しの3つで、答えは次のページに出ます。単元をえらんで、そのまま印刷できます（無料・登録なし）。
       </p>
 
+      <Link href={`/learn/worksheet/set/${set.id}/print`} className="mt-4 flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
+        <span>全{set.units.length}枚をまとめて印刷する</span>
+        <span aria-hidden="true">→</span>
+      </Link>
+
       <ol className="m-0 mt-5 grid list-none gap-2.5 p-0">
         {rows.map(({ u, lec, first, count }, i) => (
           <li key={u.id}>
