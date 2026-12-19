@@ -569,6 +569,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ...JIGAKU_GRADES.map((g) => ({ url: `${base}/learn/jigaku/${g.key}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
           { url: `${base}/learn/yogo`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 },
           ...yogoSets().map((s) => ({ url: `${base}/learn/yogo/${s.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
+          ...yogoSets().map((s) => ({ url: `${base}/learn/yogo/${s.id}/cards`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 })),
           ...LECTURES.map((l) => ({ url: `${base}/learn/worksheet/${l.unit}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
         ]
       : []),

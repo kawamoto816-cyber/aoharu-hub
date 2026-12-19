@@ -10,6 +10,7 @@ import { getLecture } from "@/lib/lecture";
 import { getMatomeSet, matomeHref, matomeTestHref } from "@/lib/matome/sets";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 import { yogoOf, yogoSets, YOGO_MIN } from "@/lib/yogo";
+import { yogoCardsHref } from "@/lib/yogo/cards";
 
 // /learn/yogo/<set>：学年・科目ごとの用語集（2026-12-19 流入づくり 第2便 G2）。
 // 単元の本文にある「〜を◯◯といいます」の文だけを取り出して並べる（lib/yogo）。新しい説明は書かない。
@@ -80,6 +81,9 @@ export default async function Page({ params }: { params: Promise<{ set: string }
       <p className="m-0 mt-1 hidden text-[11px] text-[#3A3D55] print:block">アオハルラーン　app.bluespring.co.jp/learn/yogo/{set.id}</p>
       <div className="mt-4 flex flex-wrap gap-2 print:hidden">
         <PrintButton event="yogo_print" id={set.id} className="min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B]" />
+        <Link href={yogoCardsHref(set.id)} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+          <Rich text={kids ? "暗記《あんき》カードで おぼえる　→" : "暗記カードでおぼえる　→"} />
+        </Link>
       </div>
 
       {units.map((u) => (
@@ -108,6 +112,10 @@ export default async function Page({ params }: { params: Promise<{ set: string }
       <nav aria-label="ほかのページ" className="mt-8 grid gap-2 print:hidden">
         <Link href={matomeHref(set.id)} className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>{set.name}のまとめ（要点3行ずつ）</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+        <Link href={yogoCardsHref(set.id)} className="flex min-h-[44px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+          <span>{set.name}の暗記カード（めくって覚える・折って作るカードを印刷）</span>
           <span aria-hidden="true">→</span>
         </Link>
         <Link href={matomeTestHref(set.id)} className="flex min-h-[44px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">

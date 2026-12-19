@@ -37,6 +37,7 @@ export function seasonUrls(): string[] {
     out.push(`${BASE}${HT_HOME}`, ...HT_RANGES.map((r) => `${BASE}${htRangeHref(r.key)}`));
     out.push(`${BASE}/learn/test-maker`, ...TESTMAKER_GRADES.map((g) => `${BASE}/learn/test-maker/${g.key}`));
     out.push(`${BASE}/learn/yogo`, ...yogoSets().map((s) => `${BASE}/learn/yogo/${s.id}`));
+    out.push(...yogoSets().map((s) => `${BASE}/learn/yogo/${s.id}/cards`));
     for (const l of LECTURES) out.push(`${BASE}/learn/worksheet/${l.unit}`);
   }
   if (KOKO_PUBLIC) out.push(`${BASE}/learn/koko-guide`, ...KOKO_GUIDES.map((g) => `${BASE}/learn/koko-guide/${g.id}`));
