@@ -12,8 +12,8 @@ import { KOKO_PUBLIC, SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 const SITE = "https://app.bluespring.co.jp";
 const PAGE_URL = `${SITE}/learn/ato-nannichi`;
 const KOKO_N = COUNTDOWN.filter((c) => c.group === "koko").length;
-const TITLE = `共通テスト・高校入試まであと何日？｜2027年の試験日カウントダウン（${KOKO_N}都道県の公立高校・英検）｜アオハルラーン`;
-const DESCRIPTION = `2027年の大学入学共通テスト（1月16日・17日）、英検 第3回一次試験、${KOKO_N}都道県の公立高校入試の学力検査まで、あと何日かを一覧で確かめられます。日づけは公式の資料で確かめたものです。`;
+const TITLE = `共通テスト・高校入試まであと何日？｜2027年の試験日カウントダウン（${KOKO_N}都道府県の公立高校・英検）｜アオハルラーン`;
+const DESCRIPTION = `2027年の大学入学共通テスト（1月16日・17日）、英検 第3回一次試験、${KOKO_N}都道府県の公立高校入試の学力検査まで、あと何日かを一覧で確かめられます。日づけは公式の資料で確かめたものです。`;
 
 export const metadata: Metadata = {
   title: TITLE,
