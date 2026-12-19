@@ -82,6 +82,10 @@ export default function Page() {
 
       <section className="mt-8 grid gap-2">
         <h2 className="m-0 text-[17px] font-black">のこりの日数でやること</h2>
+        <Link href="/learn/himekuri" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+          <span>「あと何日」を日めくりにして印刷する（1日1問つき）</span>
+          <span aria-hidden="true">→</span>
+        </Link>
         <Link href="/learn/fuyu" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>冬休みの14日の計画を作る</span>
           <span aria-hidden="true">→</span>

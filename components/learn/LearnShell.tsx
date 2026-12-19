@@ -18,12 +18,15 @@ export function LearnShell({
   narrow = false,
   homeHref = "/learn",
   printWide = false,
+  printBare = false,
 }: {
   crumbs: { href?: string; label: string }[];
   children: ReactNode;
   narrow?: boolean;
   homeHref?: string;
   printWide?: boolean;
+  /** 印刷のとき、監修の1行も出さない（日めくりのように、紙いっぱいに刷るページ） */
+  printBare?: boolean;
 }) {
   const crumbs = rawCrumbs.filter((c, i) => !(i === 0 && c.href === "/" && c.label === "アオハルOS"));
   return (
@@ -61,7 +64,7 @@ export function LearnShell({
           </nav>
         )}
         <div className={`${crumbs.length > 0 ? "mt-4" : ""} ${printWide ? "relative print:mt-0" : ""}`}>{children}</div>
-        <p className={`mb-0 mt-12 text-center text-xs text-[#3A3D55] ${printWide ? "print:mt-6 print:text-[10px]" : ""}`}>{SUPERVISION}</p>
+        <p className={`mb-0 mt-12 text-center text-xs text-[#3A3D55] ${printBare ? "print:hidden" : printWide ? "print:mt-6 print:text-[10px]" : ""}`}>{SUPERVISION}</p>
       </div>
     </main>
   );

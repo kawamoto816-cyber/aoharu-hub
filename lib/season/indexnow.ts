@@ -26,7 +26,7 @@ const NEW_GUIDES = ["kyotsu-mochimono-jikanwari-2027", "kyotsu-jukenhyo-2027", "
 export function seasonUrls(): string[] {
   const out: string[] = [`${BASE}/learn`, ...NEW_GUIDES.map((s) => `${BASE}/guide/${s}`)];
   if (SEASON_PUBLIC) {
-    out.push(...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu", "/learn/hyakunin-isshu/kimariji", "/learn/sengen"].map((p) => BASE + p));
+    out.push(...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu", "/learn/hyakunin-isshu/kimariji", "/learn/himekuri", "/learn/sengen"].map((p) => BASE + p));
     for (const s of MATOME_SETS) out.push(`${BASE}/learn/matome/${s.id}`, `${BASE}/learn/matome/${s.id}/test`, `${BASE}/learn/worksheet/set/${s.id}`);
     out.push(`${BASE}/learn/kyotsu-chokuzen`, ...KYOTSU_SUBJECTS.map((s) => `${BASE}/learn/kyotsu-chokuzen/${s.key}`));
     out.push(`${BASE}/learn/nyushi-matome`, ...NYUSHI_SUBJECTS.map((s) => `${BASE}/learn/nyushi-matome/${s.key}`));

@@ -119,6 +119,8 @@ export const LEARN_FLOW_EVENTS = [
   "hyakunin_print",
   "hyakunin_quiz_start",
   "hyakunin_quiz_done",
+  "himekuri_view",
+  "himekuri_print",
   "kimariji_view",
   "kimariji_print",
   "kimariji_quiz_start",

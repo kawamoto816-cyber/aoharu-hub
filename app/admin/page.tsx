@@ -425,6 +425,8 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   hyakunin_print: "百人一首：印刷をおした",
   hyakunin_quiz_start: "百人一首 下の句えらび：始めた",
   hyakunin_quiz_done: "百人一首 下の句えらび：終えた",
+  himekuri_view: "日めくりカウントダウン：開いた",
+  himekuri_print: "日めくりカウントダウン：印刷をおした",
   kimariji_view: "百人一首の決まり字：開いた",
   kimariji_print: "百人一首の決まり字：印刷をおした",
   kimariji_quiz_start: "決まり字で札をとる：始めた",

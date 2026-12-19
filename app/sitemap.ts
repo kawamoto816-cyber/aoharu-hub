@@ -544,7 +544,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 季節の流入づくり（2026-12-19）：まとめ・一問一答・プリント・冬休みの計画・あと何日・県別ガイド・英検ライティング
     ...(SEASON_PUBLIC
       ? [
-          ...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu", "/learn/hyakunin-isshu/kimariji", "/learn/sengen"].map((p) => ({ url: `${base}${p}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),
+          ...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu", "/learn/hyakunin-isshu/kimariji", "/learn/himekuri", "/learn/sengen"].map((p) => ({ url: `${base}${p}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),
           ...MATOME_SETS.flatMap((s) => [
             { url: `${base}/learn/matome/${s.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
             { url: `${base}/learn/matome/${s.id}/test`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 },

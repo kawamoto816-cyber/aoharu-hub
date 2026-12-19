@@ -62,6 +62,7 @@ export default async function Page({ params }: { params: Promise<{ grade: string
           { href: "/learn/ato-nannichi", label: "入試まであと何日" },
         ]
       : []),
+    ...(g.key === "sho6" || g.key === "chu3" ? [{ href: "/learn/himekuri", label: k ? "卒業《そつぎょう》までの 日《ひ》めくりカウントダウン（印刷《いんさつ》できる）" : "卒業・入試までの日めくりカウントダウン（印刷できる）" }] : []),
     ...(g.key === "sho6" ? [{ href: gakunenHref("chu1"), label: "中学《ちゅうがく》1年生《ねんせい》の 単元《たんげん》を 先《さき》に 見《み》る" }] : []),
   ];
   return (
