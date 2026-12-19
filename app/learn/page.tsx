@@ -187,6 +187,7 @@ export default function LearnHub() {
                 { href: "/learn/ato-nannichi", name: "試験まであと何日", desc: "共通テスト・英検・公立高校入試の日と、のこりの日数" },
                 ...(KOKO_PUBLIC ? [{ href: "/learn/koko-guide", name: "公立高校入試の日程と配点", desc: "令和9年度・17都府県。教育委員会の実施要綱から" }] : []),
                 { href: "/learn/eiken-writing", name: "英検ライティングの語数カウント", desc: "3級の英作文・2級の英文要約を、4つの観点で自分で確かめる" },
+                { href: "/learn/hyakunin-isshu", name: "百人一首 一覧", desc: "100首の上の句・下の句・作者・読み方。下の句えらびの練習つき" },
               ].map((x) => (
                 <li key={x.href}>
                   <Link href={x.href} className="flex h-full min-h-[56px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2.5 text-[#15172B] no-underline">

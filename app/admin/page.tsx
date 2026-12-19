@@ -402,6 +402,10 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   ato_nannichi_view: "あと何日：開いた",
   koko_guide_view: "県別ガイド：開いた",
   classroom_share_click: "Classroom で配る：おした",
+  hyakunin_view: "百人一首：開いた",
+  hyakunin_print: "百人一首：印刷をおした",
+  hyakunin_quiz_start: "百人一首 下の句えらび：始めた",
+  hyakunin_quiz_done: "百人一首 下の句えらび：終えた",
 };
 function LearnFlowSection({ flow, days }: { flow: { event: string; count: number; users: number }[] | null; days: number }) {
   const land = flow?.find((f) => f.event === "unit_land")?.users ?? 0;

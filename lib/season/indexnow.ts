@@ -21,7 +21,7 @@ const NEW_GUIDES = ["kyotsu-mochimono-jikanwari-2027", "kyotsu-jukenhyo-2027", "
 export function seasonUrls(): string[] {
   const out: string[] = [`${BASE}/learn`, ...NEW_GUIDES.map((s) => `${BASE}/guide/${s}`)];
   if (SEASON_PUBLIC) {
-    out.push(...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing"].map((p) => BASE + p));
+    out.push(...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu"].map((p) => BASE + p));
     for (const s of MATOME_SETS) out.push(`${BASE}/learn/matome/${s.id}`, `${BASE}/learn/matome/${s.id}/test`);
     for (const l of LECTURES) out.push(`${BASE}/learn/worksheet/${l.unit}`);
   }

@@ -96,6 +96,10 @@ export const LEARN_FLOW_EVENTS = [
   "ato_nannichi_view",
   "koko_guide_view",
   "classroom_share_click",
+  "hyakunin_view",
+  "hyakunin_print",
+  "hyakunin_quiz_start",
+  "hyakunin_quiz_done",
 ] as const;
 
 export interface Ga4Daily {
