@@ -23,7 +23,7 @@ export function seasonUrls(): string[] {
   const out: string[] = [`${BASE}/learn`, ...NEW_GUIDES.map((s) => `${BASE}/guide/${s}`)];
   if (SEASON_PUBLIC) {
     out.push(...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu"].map((p) => BASE + p));
-    for (const s of MATOME_SETS) out.push(`${BASE}/learn/matome/${s.id}`, `${BASE}/learn/matome/${s.id}/test`);
+    for (const s of MATOME_SETS) out.push(`${BASE}/learn/matome/${s.id}`, `${BASE}/learn/matome/${s.id}/test`, `${BASE}/learn/worksheet/set/${s.id}`);
     out.push(`${BASE}/learn/yogo`, ...yogoSets().map((s) => `${BASE}/learn/yogo/${s.id}`));
     for (const l of LECTURES) out.push(`${BASE}/learn/worksheet/${l.unit}`);
   }

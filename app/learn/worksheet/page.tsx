@@ -67,6 +67,9 @@ export default function Page() {
                           ))}
                         </ol>
                         <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#E4E1D2] px-3 py-2 text-[12.5px] font-bold">
+                          <Link href={`/learn/worksheet/set/${s.id}`} className="inline-flex min-h-[36px] items-center text-[#1533B8] underline underline-offset-2">
+                            {s.name}のプリントをまとめて見る
+                          </Link>
                           <Link href={matomeHref(s.id)} className="inline-flex min-h-[36px] items-center text-[#1533B8] underline underline-offset-2">
                             {s.name}のまとめ
                           </Link>

@@ -395,6 +395,7 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   matome_test_print: "一問一答：印刷をおした",
   worksheet_view: "プリント：開いた",
   worksheet_print: "プリント：印刷をおした",
+  worksheet_set_view: "プリント集（学年・科目）：開いた",
   fuyu_plan_make: "冬休みの計画：作った",
   fuyu_print: "冬休みの計画：印刷をおした",
   fuyu_unit_open: "冬休みの計画：単元を開いた",

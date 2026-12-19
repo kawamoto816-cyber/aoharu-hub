@@ -89,6 +89,7 @@ export const LEARN_FLOW_EVENTS = [
   "matome_test_print",
   "worksheet_view",
   "worksheet_print",
+  "worksheet_set_view",
   "fuyu_plan_make",
   "fuyu_print",
   "fuyu_unit_open",

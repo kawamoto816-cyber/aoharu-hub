@@ -299,6 +299,11 @@ export function Worksheet({
             <span aria-hidden="true">→</span>
           </Link>
         )}
+        {set && (
+          <Link href={`/learn/worksheet/set/${set.id}`} className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+            {set.name}のプリント（全{set.units.length}枚）
+          </Link>
+        )}
         <Link href="/learn/worksheet" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
           プリントの一覧（小学校・中学校・高校）
         </Link>
