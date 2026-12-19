@@ -427,6 +427,8 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   hyakunin_quiz_done: "百人一首 下の句えらび：終えた",
   himekuri_view: "日めくりカウントダウン：開いた",
   himekuri_print: "日めくりカウントダウン：印刷をおした",
+  hyakunin_test_view: "百人一首テスト：開いた",
+  hyakunin_test_print: "百人一首テスト：印刷をおした",
   testmaker_view: "範囲テストメーカー：開いた",
   testmaker_make: "範囲テストメーカー：単元をえらんでテストができた",
   testmaker_print: "範囲テストメーカー：印刷をおした",

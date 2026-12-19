@@ -57,6 +57,9 @@ export default function Page() {
         <Link href="/learn/hyakunin-isshu/kimariji" className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
           決まり字 一覧　→
         </Link>
+        <Link href="/learn/hyakunin-isshu/test" className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+          暗記テストを印刷　→
+        </Link>
       </div>
       <nav aria-label="番号でとぶ" className="mt-3 flex flex-wrap gap-x-3 text-[13px] font-bold print:hidden">
         {GROUPS.map((g) => (
@@ -111,6 +114,10 @@ export default function Page() {
         <SendRow path="/learn/hyakunin-isshu" text="百人一首 一覧（100首・読み方つき・下の句えらび）" place="hyakunin" />
         <Link href="/learn/hyakunin-isshu/kimariji" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>決まり字 一覧（1字決まり〜6字決まり・音別）</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+        <Link href="/learn/hyakunin-isshu/test" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+          <span>百人一首テスト メーカー（番号の範囲をえらんで、暗記テストを印刷）</span>
           <span aria-hidden="true">→</span>
         </Link>
         <Link href="/learn/kotowaza" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">

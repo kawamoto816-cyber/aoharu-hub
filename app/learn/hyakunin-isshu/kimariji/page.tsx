@@ -160,6 +160,10 @@ export default function Page() {
           <span>上の句から下の句をえらぶ練習</span>
           <span aria-hidden="true">→</span>
         </Link>
+        <Link href="/learn/hyakunin-isshu/test" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+          <span>百人一首テスト メーカー（番号の範囲をえらんで、暗記テストを印刷）</span>
+          <span aria-hidden="true">→</span>
+        </Link>
         <Link href="/learn/kotowaza" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>ことわざ・慣用句・四字熟語</span>
           <span aria-hidden="true">→</span>
