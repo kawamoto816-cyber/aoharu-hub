@@ -26,15 +26,23 @@ export const ACTIVE_PATTERNS: readonly PatternKey[] = ["juku", "school_support",
 //   teinei: これまでの丁寧な案内
 //   shucho: 教育の考えをはっきり言い、合わない相手には最初から断ってもらう「ゼロか100か」の文面
 //   tanbun: 5行ほどの超短文
-export type Variant = "teinei" | "shucho" | "tanbun";
-export const VARIANTS: readonly Variant[] = ["teinei", "shucho", "tanbun"];
-export const VARIANT_LABEL: Record<Variant, string> = { teinei: "丁寧型", shucho: "主張型", tanbun: "超短文型" };
+//   print : 塾あてだけ。授業で配れる無料プリント（アオハルラーン）の案内 (2026-12-19 じゅんさんが文面をOK。12/21 の送信から)
+export type Variant = "teinei" | "shucho" | "tanbun" | "print";
+export const VARIANTS: readonly Variant[] = ["teinei", "shucho", "tanbun", "print"];
+export const VARIANT_LABEL: Record<Variant, string> = { teinei: "丁寧型", shucho: "主張型", tanbun: "超短文型", print: "無料プリント型（塾）" };
+// 法人名から3種類に分けるのは、これまでどおりこの3つ
+const SPLIT_VARIANTS: readonly Variant[] = ["teinei", "shucho", "tanbun"];
+
+// 塾あては、2026-12-21 の送信から「無料プリント型」に差しかえる (2026-12-19 じゅんさんの判断)。
+// false に戻すと、塾あても元の3種類に戻る。通信制サポート校・私立高校は変えない。
+export const JUKU_PRINT_ONLY = true;
 
 /** 法人名から文面の種類を決める (同じ相手にはいつも同じ種類。3種類にほぼ均等に分かれる) */
-export function pickVariant(name: string): Variant {
+export function pickVariant(name: string, patternKey?: PatternKey): Variant {
+  if (patternKey === "juku" && JUKU_PRINT_ONLY) return "print";
   let h = 0;
   for (const ch of name.normalize("NFKC")) h = (h * 31 + ch.codePointAt(0)!) >>> 0;
-  return VARIANTS[h % VARIANTS.length];
+  return SPLIT_VARIANTS[h % SPLIT_VARIANTS.length];
 }
 
 export const PATTERN_LABEL: Record<PatternKey, string> = {
@@ -235,9 +243,34 @@ ${TRY_URL}${signature()}`,
   },
 };
 
+// 無料プリント型 (塾あてだけ)。アオハルラーンのプリント・まとめ・一問一答を、塾でそのまま配れることを伝える。
+// 事実だけを書く (単元の数は LECTURES の数と同じ 872)。有料のプランは、あることを1行で伝えるだけで、価格は書かない。
+const LEARN = "https://app.bluespring.co.jp/learn";
+const PRINT_UTM = "utm_source=email&utm_medium=sales&utm_campaign=juku_print";
+export const PRINT_JUKU = {
+  subject: "授業で配れる無料プリント（小・中・高 872単元・答えつき）のご案内",
+  body: (lead: LeadForProposal) => `${lead.name} ご担当者様
+
+突然のご連絡失礼いたします。株式会社ブルースプリングの川本と申します。貴塾のホームページを拝見し、ご連絡いたしました。
+小学校から高校までの教科を図解で学べる無料の教材「アオハルラーン」に、授業でそのまま配れるプリントを足しました。
+
+・単元ごとのプリント（全872単元。重要語の穴うめ・確認の問い・まちがい直し。答えつき）
+${LEARN}/worksheet?${PRINT_UTM}
+・学年・科目ごとのまとめと一問一答テスト
+${LEARN}/matome?${PRINT_UTM}
+・高校入試の総まとめ（中学3年間・5教科）
+${LEARN}/nyushi-matome?${PRINT_UTM}
+
+登録なし・無料で、印刷して生徒さんに配っていただけます（出典の表記だけお願いしています）。
+冬期講習の確認テストや宿題にお使いください。
+
+塾・教室向けに、生徒さんの進み具合を先生が見られるプラン（有料）もございます。ご関心があれば、このメールにご返信ください。${signature()}`,
+};
+
 /** 提案文を組み立てる。variant を省くと法人名から決める (習い事教室はいつも丁寧型。ただし送信対象からは外している) */
-export function buildProposal(lead: LeadForProposal, variant: Variant = pickVariant(lead.name)): Proposal {
-  if (lead.patternKey === "club" || variant === "teinei") return { subject: SUBJECTS[lead.patternKey], body: BODIES[lead.patternKey](lead) };
+export function buildProposal(lead: LeadForProposal, variant: Variant = pickVariant(lead.name, lead.patternKey)): Proposal {
+  if (variant === "print" && lead.patternKey === "juku") return { subject: PRINT_JUKU.subject, body: PRINT_JUKU.body(lead) };
+  if (lead.patternKey === "club" || variant === "teinei" || variant === "print") return { subject: SUBJECTS[lead.patternKey], body: BODIES[lead.patternKey](lead) };
   const t = (variant === "shucho" ? SHUCHO : TANBUN)[lead.patternKey];
   return { subject: t.subject, body: t.body(lead) };
 }
@@ -245,6 +278,7 @@ export function buildProposal(lead: LeadForProposal, variant: Variant = pickVari
 /** 件名から文面の種類を当てる (ダッシュボードで種類ごとに数えるため) */
 export function variantOfSubject(subject: string | null | undefined): Variant | null {
   if (!subject) return null;
+  if (subject === PRINT_JUKU.subject) return "print";
   for (const k of Object.keys(SHUCHO) as Active[]) {
     if (SHUCHO[k].subject === subject) return "shucho";
     if (TANBUN[k].subject === subject) return "tanbun";

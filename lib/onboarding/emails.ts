@@ -9,18 +9,25 @@ import { getSetting, setSetting } from "@/lib/social/store";
 //   quota : 無料プランでテンサクンの今月の2本を使い切った人へ (その月に1回だけ)
 //   ippan : 12/1〜12/14 に、登録済みの全員へ1回だけ「一般選抜の小論文・面接にも使えます」(2026-11-15 じゅんさんの判断)。
 //           受け取る人の多くは高校生 (未成年) なので、有料プランや1通300円の添削は勧めない。無料で使えることだけを伝える。
+//   fuyu  : 2026-12-20 17時〜2027-01-06 に、登録済みの全員へ1回だけ「冬休みの学習計画と無料プリント」(2026-12-19 じゅんさんが文面をOK)。
+//           有料の案内は入れない。送るのは日本時間17〜20時台だけ。
 // どのメールにも配信停止のリンクを付ける。停止した人には二度と送らない。
 // 送信は ONBOARDING_SEND=1 のときだけ。未設定なら「送るはずだった件数」を返すだけ (dry run)。
 
 const FROM = process.env.ONBOARDING_FROM_EMAIL ?? process.env.SALES_FROM_EMAIL ?? "アオハルOS（株式会社ブルースプリング） <pr@bluespring.co.jp>";
 const BASE = "https://app.bluespring.co.jp";
 
-export type Step = "first" | "nudge" | "quota" | "ippan";
+export type Step = "first" | "nudge" | "quota" | "ippan" | "fuyu";
 
 // 一般選抜の案内を送る期間 (日本時間)。1回の実行で送る上限は IPPAN_PER_RUN 通 (まとめて送って迷惑メール扱いされないように)
 const IPPAN_FROM = "2026-12-01T00:00:00+09:00";
 const IPPAN_UNTIL = "2026-12-15T00:00:00+09:00";
 const IPPAN_PER_RUN = 40;
+
+// 冬休みのお知らせを送る期間 (日本時間)。ippan と同じく、1回の実行で送るのは FUYU_PER_RUN 通まで
+const FUYU_FROM = "2026-12-20T17:00:00+09:00";
+const FUYU_UNTIL = "2027-01-07T00:00:00+09:00";
+const FUYU_PER_RUN = 40;
 
 function jstMonth(d = new Date()): string {
   return new Date(d.getTime() + 9 * 3600_000).toISOString().slice(0, 7);
@@ -105,6 +112,29 @@ export function buildEmail(step: Step, userId: string, name: string): { subject:
         `${BASE}/learn?utm_source=email&utm_medium=onboarding&utm_campaign=ippan`,
         "",
         "名前や学校名は書かずに貼ってください。",
+        footer(userId),
+      ].join("\n"),
+    };
+  }
+  if (step === "fuyu") {
+    const utm = "utm_source=email&utm_medium=onboarding&utm_campaign=fuyu";
+    return {
+      subject: "冬休みの学習計画と、無料プリントができました",
+      text: [
+        `${hi}、アオハルOSです。ご登録いただき、ありがとうございます。`,
+        "",
+        "アオハルOSの無料の学習ページ「アオハルラーン」に、冬休みに使える教材を足しました。",
+        "",
+        "▼ 冬休みの学習計画メーカー（学年と教科をえらぶと、14日の復習計画ができます）",
+        `${BASE}/learn/fuyu?${utm}`,
+        "",
+        "▼ 単元ごとのプリント（穴うめ・答えつき・印刷できます）",
+        `${BASE}/learn/worksheet?${utm}`,
+        "",
+        "▼ 試験まであと何日（共通テスト・英検・公立高校入試）",
+        `${BASE}/learn/ato-nannichi?${utm}`,
+        "",
+        "どれも登録なし・無料で使えます。",
         footer(userId),
       ].join("\n"),
     };
@@ -253,6 +283,30 @@ export async function runOnboarding(now = new Date()): Promise<RunResult> {
           await setSetting(key, now.toISOString());
         }
         result.sent.push({ step: "ippan", userId: s.user_id });
+        n += 1;
+      } catch (e) {
+        result.errors.push(`${s.user_id}: ${e instanceof Error ? e.message : String(e)}`);
+      }
+    }
+  }
+  // 冬休みのお知らせ：期間中の17〜20時台だけ、登録済みの全員に1回ずつ
+  const hourJst = new Date(now.getTime() + 9 * 3600_000).getUTCHours();
+  if (now >= new Date(FUYU_FROM) && now < new Date(FUYU_UNTIL) && hourJst >= 17 && hourJst <= 20) {
+    const { data: all } = await supabase.from("subscriptions").select("user_id").lt("created_at", FUYU_FROM).limit(5000);
+    let n = 0;
+    for (const s of (all ?? []) as { user_id: string }[]) {
+      if (n >= FUYU_PER_RUN) break;
+      const key = `onboarding:${s.user_id}:fuyu2026`;
+      try {
+        if ((await getSetting(key)) || (await isOptedOut(s.user_id))) continue;
+        if (!dryRun) {
+          const who = await clerkEmail(s.user_id);
+          if (!who) continue;
+          const mail = buildEmail("fuyu", s.user_id, who.name);
+          await sendViaResend(who.email, mail.subject, mail.text);
+          await setSetting(key, now.toISOString());
+        }
+        result.sent.push({ step: "fuyu", userId: s.user_id });
         n += 1;
       } catch (e) {
         result.errors.push(`${s.user_id}: ${e instanceof Error ? e.message : String(e)}`);
