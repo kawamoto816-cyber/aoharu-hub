@@ -3,7 +3,6 @@ import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { GAKUNEN_GRADES, gakunenHref, gakunenName, gakunenTestCount, gakunenTestHref, gakunenUnits } from "@/lib/gakunen";
-import { seasonOgImages } from "@/lib/season/og";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 
 // /learn/gakunen：学年ごとの総復習の一覧（2026-12-20 第5便 K1）。小1〜小6・中1〜中3。
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: `${SITE}/learn/gakunen` },
-  openGraph: { title: TITLE, description: DESC, url: `${SITE}/learn/gakunen`, images: seasonOgImages("matome", TITLE) },
+  openGraph: { title: TITLE, description: DESC, url: `${SITE}/learn/gakunen` },
   robots: seasonRobots(SEASON_PUBLIC),
 };
 

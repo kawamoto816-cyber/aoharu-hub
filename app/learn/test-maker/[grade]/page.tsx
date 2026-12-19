@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ grade: st
   const subjects = [...new Set(g.sets.map((s) => s.subject))].join("・");
   const title = `${gakunenName(g)}の範囲テストメーカー｜${gakunenScope(g)}の単元をえらんで確認テストを印刷（答えつき・無料）｜アオハルラーン`;
   const description = `${gakunenName(g)}（${g.label}）の${subjects}の${units}単元から、テスト範囲の単元をえらぶと、確認テストと答えのページを A4 で印刷できます（確認の問い 全${qs}問から）。冬休み明けの課題テスト・実力テスト、学年末テストの前の確かめに。登録なし・無料。`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("matome", title) }, robots: seasonRobots(SEASON_PUBLIC) };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("test-maker", title) }, robots: seasonRobots(SEASON_PUBLIC) };
 }
 
 export default async function Page({ params }: { params: Promise<{ grade: string }> }) {

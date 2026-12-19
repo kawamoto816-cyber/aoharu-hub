@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ grade: st
     ? `${gakunenName(g)}のまとめテスト（${subjects}・全${q}問・答えつき）｜無料・印刷できる｜アオハルラーン`
     : `${gakunenName(g)}の5教科まとめテスト（全${q}問・答えつき）｜無料・印刷できる｜アオハルラーン`;
   const description = `${gakunenName(g)}（${g.label}）の${subjects}から、教科ごとに5問ずつ、全${q}問のまとめテストです。学年末や冬休みの総復習、実力テストの前の確認に。答えとわけつき。登録なし・無料で、印刷もできます。`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("matome", title) }, robots: seasonRobots(SEASON_PUBLIC) };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("gakunen", title) }, robots: seasonRobots(SEASON_PUBLIC) };
 }
 
 export default async function Page({ params }: { params: Promise<{ grade: string }> }) {

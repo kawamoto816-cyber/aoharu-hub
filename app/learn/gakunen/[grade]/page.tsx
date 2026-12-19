@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ grade: st
   const subjects = [...new Set(g.sets.map((s) => s.subject))].join("・");
   const title = `${gakunenName(g)}の総復習｜${gakunenScope(g)}のまとめ・まとめテスト・プリント（無料・印刷できる）｜アオハルラーン`;
   const description = `${gakunenName(g)}（${g.label}）の総復習に。${subjects}の全${gakunenUnits(g)}単元を、要点のまとめ・一問一答テスト・穴うめプリントでふり返れます。冬休み・学年末の復習や、テスト前の確認に。答えつき・登録なし・無料。`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("matome", title) }, robots: seasonRobots(SEASON_PUBLIC) };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("gakunen", title) }, robots: seasonRobots(SEASON_PUBLIC) };
 }
 
 export default async function Page({ params }: { params: Promise<{ grade: string }> }) {

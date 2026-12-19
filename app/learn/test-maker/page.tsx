@@ -4,7 +4,6 @@ import { LearnShell } from "@/components/learn/LearnShell";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { SendRow } from "@/components/season/SendRow";
 import { gakunenName } from "@/lib/gakunen";
-import { seasonOgImages } from "@/lib/season/og";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 import { TESTMAKER_GRADES, TESTMAKER_HOME, testMakerHref, testMakerQCount, testMakerTotals, testMakerUnitCount } from "@/lib/testmaker";
 
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: PAGE_URL },
-  openGraph: { title: TITLE, description: DESC, url: PAGE_URL, images: seasonOgImages("matome", TITLE) },
+  openGraph: { title: TITLE, description: DESC, url: PAGE_URL },
   robots: seasonRobots(SEASON_PUBLIC),
 };
 
