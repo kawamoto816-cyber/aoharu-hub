@@ -112,8 +112,8 @@ export default async function KokoGuidePage({ params }: P) {
       </section>
 
       <nav aria-label="ほかのページ" className="mt-3 grid gap-2">
-        <Link href="/learn/matome" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 text-[14px] font-black text-[#15172B] no-underline">
-          <span>中学3年間の要点のまとめと一問一答</span>
+        <Link href="/learn/nyushi-matome" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 text-[14px] font-black text-[#15172B] no-underline">
+          <span>高校入試の総まとめ（中学3年間・5教科の要点）</span>
           <span aria-hidden="true">→</span>
         </Link>
         <Link href="/learn/koko-guide" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
