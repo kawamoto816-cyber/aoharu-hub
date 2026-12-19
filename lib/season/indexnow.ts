@@ -1,5 +1,6 @@
 import { LECTURES } from "@/lib/lecture";
 import { MATOME_SETS } from "@/lib/matome/sets";
+import { yogoSets } from "@/lib/yogo";
 import { KOKO_GUIDES } from "@/lib/koko/guide";
 import { KOKO_PUBLIC, SEASON_PUBLIC } from "./flags";
 
@@ -23,6 +24,7 @@ export function seasonUrls(): string[] {
   if (SEASON_PUBLIC) {
     out.push(...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu"].map((p) => BASE + p));
     for (const s of MATOME_SETS) out.push(`${BASE}/learn/matome/${s.id}`, `${BASE}/learn/matome/${s.id}/test`);
+    out.push(`${BASE}/learn/yogo`, ...yogoSets().map((s) => `${BASE}/learn/yogo/${s.id}`));
     for (const l of LECTURES) out.push(`${BASE}/learn/worksheet/${l.unit}`);
   }
   if (KOKO_PUBLIC) out.push(`${BASE}/learn/koko-guide`, ...KOKO_GUIDES.map((g) => `${BASE}/learn/koko-guide/${g.id}`));

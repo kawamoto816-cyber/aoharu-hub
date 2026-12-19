@@ -402,6 +402,8 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   ato_nannichi_view: "あと何日：開いた",
   koko_guide_view: "県別ガイド：開いた",
   classroom_share_click: "Classroom で配る：おした",
+  yogo_view: "用語集：開いた",
+  yogo_print: "用語集：印刷をおした",
   hyakunin_view: "百人一首：開いた",
   hyakunin_print: "百人一首：印刷をおした",
   hyakunin_quiz_start: "百人一首 下の句えらび：始めた",

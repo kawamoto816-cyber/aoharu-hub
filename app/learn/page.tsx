@@ -184,6 +184,7 @@ export default function LearnHub() {
                 { href: "/learn/fuyu", name: "冬休みの学習計画メーカー", desc: "学年と教科をえらんで、14日の復習計画を作る" },
                 { href: "/learn/matome", name: "学年・科目ごとのまとめと一問一答", desc: "全872単元の要点3行と、答えつきの一問一答テスト" },
                 { href: "/learn/worksheet", name: "単元ごとの無料プリント", desc: "穴うめ・確認の問い・まちがい直し。答えつきで印刷できる" },
+                { href: "/learn/yogo", name: "学年・科目ごとの用語集", desc: "授業に出てくる重要語の意味を、単元の順に" },
                 { href: "/learn/ato-nannichi", name: "試験まであと何日", desc: "共通テスト・英検・公立高校入試の日と、のこりの日数" },
                 ...(KOKO_PUBLIC ? [{ href: "/learn/koko-guide", name: "公立高校入試の日程と配点", desc: "令和9年度・17都府県。教育委員会の実施要綱から" }] : []),
                 { href: "/learn/eiken-writing", name: "英検ライティングの語数カウント", desc: "3級の英作文・2級の英文要約を、4つの観点で自分で確かめる" },

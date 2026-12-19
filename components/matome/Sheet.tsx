@@ -1,3 +1,4 @@
+import { YOGO_MIN, yogoHref, yogoOf } from "@/lib/yogo";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { QrCode } from "@/components/season/QrCode";
 import { ClassroomShare } from "@/components/season/ClassroomShare";
@@ -150,6 +151,12 @@ export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: Matome
         {next && (
           <Link href={`/learn/matome/${next.id}`} className="flex min-h-[44px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
             <span>{next.name}のまとめ</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
+        {yogoOf(set).length >= YOGO_MIN && (
+          <Link href={yogoHref(set.id)} className="flex min-h-[44px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+            <span>{set.name}の用語集</span>
             <span aria-hidden="true">→</span>
           </Link>
         )}

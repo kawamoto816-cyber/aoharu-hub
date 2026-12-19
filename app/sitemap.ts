@@ -45,6 +45,7 @@ import {
 import { OSHIERU_HOME, OSHIERU_UNITS, oshieruHref } from "@/lib/oshieru";
 import { OSHIERU_AI_HOME } from "@/lib/oshieru/ai-lesson-home";
 import { MATOME_SETS } from "@/lib/matome/sets";
+import { yogoSets } from "@/lib/yogo";
 import { KOKO_GUIDES } from "@/lib/koko/guide";
 import { KOKO_PUBLIC, SEASON_PUBLIC } from "@/lib/season/flags";
 
@@ -544,6 +545,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             { url: `${base}/learn/matome/${s.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
             { url: `${base}/learn/matome/${s.id}/test`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 },
           ]),
+          { url: `${base}/learn/yogo`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 },
+          ...yogoSets().map((s) => ({ url: `${base}/learn/yogo/${s.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
           ...LECTURES.map((l) => ({ url: `${base}/learn/worksheet/${l.unit}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
         ]
       : []),
