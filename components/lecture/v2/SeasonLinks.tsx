@@ -1,0 +1,40 @@
+import Link from "next/link";
+import { Rich } from "../Rich";
+import { matomeHref, matomeSetOf, matomeTestHref } from "@/lib/matome/sets";
+import { SEASON_PUBLIC } from "@/lib/season/flags";
+
+// 単元ページの下の「紙で解く・まとめて見る」（2026-12-19 流入づくり 第2便 G1）。
+// 検索の入口になっている単元ページから、プリント・学年や科目のまとめ・一問一答へ行けるようにする。無料の教材へのリンクだけ（有料の案内は入れない）。
+export function SeasonLinks({ unit, kids }: { unit: string; kids: boolean }) {
+  if (!SEASON_PUBLIC) return null;
+  const set = matomeSetOf(unit);
+  const name = set ? (set.nameRuby ?? set.name) : "";
+  const items = [
+    { href: `/learn/worksheet/${unit}`, label: kids ? "この 単元《たんげん》の プリント（穴《あな》うめ・答《こた》えつき）" : "この単元のプリント（穴うめ・答えつき）", key: "ws" },
+    ...(set
+      ? [
+          { href: matomeHref(set.id), label: kids ? `${name}の まとめ（全《ぜん》${set.units.length}単元《たんげん》の 要点《ようてん》）` : `${name}のまとめ（全${set.units.length}単元の要点）`, key: "mt" },
+          { href: matomeTestHref(set.id), label: kids ? `${name} 一問一答《いちもんいっとう》テスト` : `${name} 一問一答テスト`, key: "ts" },
+        ]
+      : []),
+  ];
+  return (
+    <section aria-labelledby="season-links" className="mt-8 rounded-[16px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 print:hidden">
+      <h2 id="season-links" className="m-0 text-[15px] font-black">
+        <Rich text={kids ? "紙《かみ》で 解《と》く・まとめて 見《み》る" : "紙で解く・まとめて見る"} />
+      </h2>
+      <ul className="m-0 mt-2 grid list-none gap-2 p-0">
+        {items.map((x) => (
+          <li key={x.key}>
+            <Link href={x.href} className="flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2 text-[14px] font-black leading-snug text-[#15172B] no-underline">
+              <span>
+                <Rich text={x.label} />
+              </span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

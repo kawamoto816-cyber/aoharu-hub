@@ -22,6 +22,7 @@ import { TryThree } from "./v2/TryThree";
 import { TeachPick } from "./v2/TeachPick";
 import { FlowResult, StepRail } from "./v2/Flow";
 import { ForAdults } from "./v2/ForAdults";
+import { SeasonLinks } from "./v2/SeasonLinks";
 import { KyotsuBridge } from "./v2/KyotsuBridge";
 import { Points } from "./v2/Points";
 import { pointsOf } from "@/lib/lecture/points";
@@ -191,6 +192,7 @@ export function LecturePage({ lec, v2 = false }: { lec: Lecture; v2?: boolean })
           <TryThree unit={lec.unit} items={tryItems} kids={kids} phase="post" />
           <FlowResult unit={lec.unit} kids={kids} total={tryItems.length} next={lec.next[0]} />
           {lec.unit.startsWith("h-") && <KyotsuBridge unit={lec.unit} />}
+          <SeasonLinks unit={lec.unit} kids={kids} />
           <ForAdults lec={lec} />
         </>
       )}
