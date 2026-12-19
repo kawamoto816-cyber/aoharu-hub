@@ -7,6 +7,7 @@ import { SeasonLand } from "@/components/season/SeasonLand";
 import { SendRow } from "@/components/season/SendRow";
 import { GAKUNEN_GRADES, GAKUNEN_HOME, gakunenHref, gakunenName, gakunenScope, gakunenTestCount, gakunenTestHref, gakunenUnits, getGakunen } from "@/lib/gakunen";
 import { jigakuHref } from "@/lib/jigaku";
+import { testMakerHref } from "@/lib/testmaker";
 import { getLecture } from "@/lib/lecture";
 import { matomeHref, matomeTestHref, type MatomeSet } from "@/lib/matome/sets";
 import { seasonOgImages } from "@/lib/season/og";
@@ -53,6 +54,7 @@ export default async function Page({ params }: { params: Promise<{ grade: string
   };
   const btn = "flex min-h-[48px] items-center justify-between gap-1.5 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3 py-1.5 text-[13.5px] font-black leading-snug text-[#15172B] no-underline";
   const more = [
+    { href: testMakerHref(g.key), label: k ? "範囲《はんい》テストメーカー（テストの 範囲《はんい》の 単元《たんげん》を えらんで 印刷《いんさつ》）" : "範囲テストメーカー（テスト範囲の単元をえらんで印刷）" },
     { href: jigakuHref(g.key), label: k ? `${g.label}の 自学《じがく》ノートの ネタ` : `${g.label}の自主学習ノートのネタ` },
     { href: "/learn/fuyu", label: k ? "冬休《ふゆやす》みの 学習計画《がくしゅうけいかく》メーカー（14日《か》の 計画表《けいかくひょう》）" : "冬休みの学習計画メーカー（14日の計画表）" },
     ...(g.key === "chu3"

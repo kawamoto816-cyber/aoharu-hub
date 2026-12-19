@@ -7,6 +7,7 @@ import { SeasonLand } from "@/components/season/SeasonLand";
 import { PrintButton } from "@/components/station/PrintButton";
 import { gakunenHref, gakunenTest, gakunenTestHref, type GakunenGrade } from "@/lib/gakunen";
 import { matomeTestHref } from "@/lib/matome/sets";
+import { testMakerHref } from "@/lib/testmaker";
 
 // 学年まとめテスト（2026-12-20 第5便 K1）。/learn/gakunen/<学年>/test。
 // 教科（セット）ごとに5問ずつ、単元をまんべんなく拾う（lib/gakunen の gakunenTest）。問いは単元データの確認の問いだけ。
@@ -139,6 +140,12 @@ export function GakunenTest({ g }: { g: GakunenGrade }) {
         <Link href={gakunenHref(g.key)} className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>
             <Rich text={T.back} />
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
+        <Link href={testMakerHref(g.key)} className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+          <span>
+            <Rich text={k ? "テストの 範囲《はんい》の 単元《たんげん》だけで テストを 作《つく》る" : "テスト範囲の単元だけでテストを作る（範囲テストメーカー）"} />
           </span>
           <span aria-hidden="true">→</span>
         </Link>

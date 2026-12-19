@@ -64,6 +64,13 @@ export default function Page() {
         </section>
       ))}
       <section className="mt-7">
+        <h2 className="m-0 text-[17px] font-black">テストの範囲が決まっているときは</h2>
+        <Link href="/learn/test-maker" className="mt-2 flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2 text-[14px] font-black leading-snug text-[#15172B] no-underline">
+          <span>範囲テストメーカー（範囲の単元をえらんで、確認テストを答えつきで印刷）</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      </section>
+      <section className="mt-7">
         <h2 className="m-0 text-[17px] font-black">高校生・受験生は</h2>
         <ul className="m-0 mt-2 grid list-none gap-2 p-0">
           {[

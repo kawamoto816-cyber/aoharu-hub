@@ -3,6 +3,7 @@ import { Rich } from "../Rich";
 import { matomeHref, matomeSetOf, matomeTestHref } from "@/lib/matome/sets";
 import { SEASON_PUBLIC } from "@/lib/season/flags";
 import { gakunenHref, gakunenOfSet } from "@/lib/gakunen";
+import { TESTMAKER_HOME, testMakerUnitHref } from "@/lib/testmaker";
 
 // 単元ページの下の「紙で解く・まとめて見る」（2026-12-19 流入づくり 第2便 G1）。
 // 検索の入口になっている単元ページから、プリント・学年や科目のまとめ・一問一答へ行けるようにする。無料の教材へのリンクだけ（有料の案内は入れない）。
@@ -11,6 +12,16 @@ export function SeasonLinks({ unit, kids }: { unit: string; kids: boolean }) {
   const set = matomeSetOf(unit);
   const name = set ? (set.nameRuby ?? set.name) : "";
   const grade = set ? gakunenOfSet(set.id) : undefined;
+  // 範囲テストメーカー（小1〜中3の単元だけ）。1つの学年の単元なら、この単元をえらんだ状態で開く
+  const maker = testMakerUnitHref(unit);
+  const makerLabel =
+    maker === TESTMAKER_HOME
+      ? kids
+        ? "範囲《はんい》テストメーカー（テストの 範囲《はんい》の 単元《たんげん》を えらんで 印刷《いんさつ》）"
+        : "範囲テストメーカー（テスト範囲の単元をえらんで印刷）"
+      : kids
+        ? "この 単元《たんげん》から かくにんテストを 作《つく》る（ほかの 単元《たんげん》も 足《た》せる）"
+        : "この単元から確認テストを作る（ほかの単元も足せる）";
   const items = [
     { href: `/learn/worksheet/${unit}`, label: kids ? "この 単元《たんげん》の プリント（穴《あな》うめ・答《こた》えつき）" : "この単元のプリント（穴うめ・答えつき）", key: "ws" },
     ...(set
@@ -19,6 +30,7 @@ export function SeasonLinks({ unit, kids }: { unit: string; kids: boolean }) {
           { href: matomeTestHref(set.id), label: kids ? `${name} 一問一答《いちもんいっとう》テスト` : `${name} 一問一答テスト`, key: "ts" },
         ]
       : []),
+    ...(maker ? [{ href: maker, label: makerLabel, key: "tm" }] : []),
     ...(grade ? [{ href: gakunenHref(grade.key), label: kids ? `${grade.label}の 総復習《そうふくしゅう》（全教科《ぜんきょうか》の まとめ・まとめテスト）` : `${grade.label}の総復習（5教科のまとめ・まとめテスト）`, key: "gk" }] : []),
   ];
   return (

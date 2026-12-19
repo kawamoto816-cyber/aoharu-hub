@@ -3,6 +3,7 @@ import { MATOME_SETS } from "@/lib/matome/sets";
 import { yogoSets } from "@/lib/yogo";
 import { JIGAKU_GRADES } from "@/lib/jigaku";
 import { GAKUNEN_GRADES } from "@/lib/gakunen";
+import { TESTMAKER_GRADES } from "@/lib/testmaker";
 import { NYUSHI_SUBJECTS } from "@/lib/nyushi";
 import { KYOTSU_SUBJECTS } from "@/lib/kyotsu-chokuzen";
 import { KOKO_GUIDES } from "@/lib/koko/guide";
@@ -32,6 +33,7 @@ export function seasonUrls(): string[] {
     out.push(`${BASE}/learn/nyushi-matome`, ...NYUSHI_SUBJECTS.map((s) => `${BASE}/learn/nyushi-matome/${s.key}`));
     out.push(`${BASE}/learn/jigaku`, ...JIGAKU_GRADES.map((g) => `${BASE}/learn/jigaku/${g.key}`));
     out.push(`${BASE}/learn/gakunen`, ...GAKUNEN_GRADES.flatMap((g) => [`${BASE}/learn/gakunen/${g.key}`, `${BASE}/learn/gakunen/${g.key}/test`]));
+    out.push(`${BASE}/learn/test-maker`, ...TESTMAKER_GRADES.map((g) => `${BASE}/learn/test-maker/${g.key}`));
     out.push(`${BASE}/learn/yogo`, ...yogoSets().map((s) => `${BASE}/learn/yogo/${s.id}`));
     for (const l of LECTURES) out.push(`${BASE}/learn/worksheet/${l.unit}`);
   }
