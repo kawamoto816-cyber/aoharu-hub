@@ -1,6 +1,7 @@
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { QrCode } from "@/components/season/QrCode";
 import { ClassroomShare } from "@/components/season/ClassroomShare";
+import { SendRow } from "@/components/season/SendRow";
 import Link from "next/link";
 import { Rich, noRuby } from "@/components/lecture/Rich";
 import { PrintButton } from "@/components/station/PrintButton";
@@ -313,6 +314,7 @@ export function Worksheet({
         <Link href="/learn/worksheet" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
           プリントの一覧（小学校・中学校・高校）
         </Link>
+        <SendRow path={`/learn/worksheet/${lec.unit}`} text={`${noRuby(title)}の無料プリント（穴うめ・答えつき）`} place="worksheet" kids={kids} />
         <ClassroomShare path={`/learn/worksheet/${lec.unit}`} place="worksheet" />
         <Link href="/learn/sensei#riyo" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
           授業や学級通信での使い方（無料・出典を書けば自由に使えます）

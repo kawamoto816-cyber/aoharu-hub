@@ -1,4 +1,5 @@
 import { seasonOgImages } from "@/lib/season/og";
+import { SendRow } from "@/components/season/SendRow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -109,6 +110,7 @@ export default async function Page({ params }: { params: Promise<{ set: string }
       </ol>
 
       <nav aria-label="ほかのページ" className="mt-8 grid gap-2">
+        <SendRow path={`/learn/worksheet/set/${set.id}`} text={`${set.name}の無料プリント（${set.units.length}枚・答えつき）`} place="worksheet_set" kids={set.level === "sho"} />
         <Link href={matomeHref(set.id)} className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>{set.name}のまとめ（要点3行ずつ）</span>
           <span aria-hidden="true">→</span>

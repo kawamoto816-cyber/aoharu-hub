@@ -4,6 +4,7 @@ import { KimarijiQuiz, type KimarijiCard } from "@/components/hyakunin/KimarijiQ
 import { LearnShell } from "@/components/learn/LearnShell";
 import { QrCode } from "@/components/season/QrCode";
 import { SeasonLand } from "@/components/season/SeasonLand";
+import { SendRow } from "@/components/season/SendRow";
 import { PrintButton } from "@/components/station/PrintButton";
 import { POEMS } from "@/lib/hyakunin/data";
 import { KIMARIJI, KIMARIJI_COUNTS, kimarijiOf } from "@/lib/hyakunin/kimariji";
@@ -150,6 +151,7 @@ export default function Page() {
       </section>
 
       <nav aria-label="ほかのページ" className="mt-8 grid gap-2 print:hidden">
+        <SendRow path="/learn/hyakunin-isshu/kimariji" text="百人一首の決まり字 一覧（クイズつき）" place="kimariji" />
         <Link href="/learn/hyakunin-isshu" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>百人一首 一覧（100首の上の句・下の句・作者）</span>
           <span aria-hidden="true">→</span>

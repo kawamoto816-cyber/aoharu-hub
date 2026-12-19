@@ -1,6 +1,7 @@
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { QrCode } from "@/components/season/QrCode";
 import { ClassroomShare } from "@/components/season/ClassroomShare";
+import { SendRow } from "@/components/season/SendRow";
 import Link from "next/link";
 import { Rich } from "@/components/lecture/Rich";
 import { PrintButton } from "@/components/station/PrintButton";
@@ -126,6 +127,7 @@ export function MatomeTest({ set, total }: { set: MatomeSet; total: number }) {
         <Link href={MATOME_HOME} className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
           まとめと一問一答の一覧（小学校・中学校・高校）
         </Link>
+        <SendRow path={`/learn/matome/${set.id}/test`} text={`${set.name} 一問一答テスト（全${total}問・答えつき）`} place="matome_test" kids={kids} />
         <ClassroomShare path={`/learn/matome/${set.id}/test`} place="matome_test" />
         <Link href="/learn/sensei#riyo" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
           授業や学級通信での使い方（無料・出典を書けば自由に使えます）

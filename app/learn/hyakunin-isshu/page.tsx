@@ -5,6 +5,7 @@ import { HyakuninQuiz } from "@/components/hyakunin/Quiz";
 import { PrintButton } from "@/components/station/PrintButton";
 import { QrCode } from "@/components/season/QrCode";
 import { SeasonLand } from "@/components/season/SeasonLand";
+import { SendRow } from "@/components/season/SendRow";
 import { POEMS } from "@/lib/hyakunin/data";
 import { kimarijiOf } from "@/lib/hyakunin/kimariji";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
@@ -107,6 +108,7 @@ export default function Page() {
       </section>
 
       <nav aria-label="ほかのページ" className="mt-8 grid gap-2 print:hidden">
+        <SendRow path="/learn/hyakunin-isshu" text="百人一首 一覧（100首・読み方つき・下の句えらび）" place="hyakunin" />
         <Link href="/learn/hyakunin-isshu/kimariji" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>決まり字 一覧（1字決まり〜6字決まり・音別）</span>
           <span aria-hidden="true">→</span>

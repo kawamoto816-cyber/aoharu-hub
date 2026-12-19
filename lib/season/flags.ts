@@ -14,5 +14,8 @@ export const TITLE_TEST = true;
 /** OK 4：単元ページの「先生へ」に、先生向けパネルとワークシートへのリンクを足す */
 export const SENSEI_LINKS = true;
 
+/** 第5便 K3：先生向けページの利用の決まりに「サイトやブログからリンクするとき（リンクは自由・貼りつけ用の文）」を出す。じゅんさんの OK が出たら true（12/20 朝に確認） */
+export const LINK_GUIDE = false;
+
 /** noindex にするかどうか（Metadata の robots にそのまま渡す） */
 export const seasonRobots = (on: boolean) => (on ? undefined : { index: false, follow: false });

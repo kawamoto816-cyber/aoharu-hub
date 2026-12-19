@@ -1,4 +1,5 @@
 import { QrCode } from "@/components/season/QrCode";
+import { SendRow } from "@/components/season/SendRow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -71,6 +72,9 @@ export default function FuyuPage() {
       </div>
 
       <FuyuPlanner grades={GRADES} qr={<QrCode url={PAGE_URL} size={64} label="冬休みの学習計画メーカーの QR コード" />} />
+      <div className="mt-6">
+        <SendRow path="/learn/fuyu" text={`冬休みの学習計画メーカー（${FUYU_DAYS}日の計画表）`} place="fuyu" />
+      </div>
 
       <section className="mt-10 print:hidden">
         <h2 className="m-0 text-[17px] font-black">使い方</h2>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SendRow } from "@/components/season/SendRow";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -139,6 +140,7 @@ export default async function Page({ params }: { params: Promise<{ subject: stri
       ))}
 
       <nav aria-label="ほかのページ" className="mt-8 grid gap-2 print:hidden">
+        <SendRow path={nyushiHref(s.key)} text={`高校入試 ${s.name}の総まとめ（中学3年間の要点）`} place="nyushi_matome" />
         <p className="m-0 flex flex-wrap gap-2">
           {NYUSHI_SUBJECTS.filter((o) => o.key !== s.key).map((o) => (
             <Link key={o.key} href={nyushiHref(o.key)} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 text-[14px] font-black text-[#15172B] no-underline">

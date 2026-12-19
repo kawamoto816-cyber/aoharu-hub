@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Rich } from "@/components/lecture/Rich";
 import { ClassroomShare } from "@/components/season/ClassroomShare";
+import { SendRow } from "@/components/season/SendRow";
 import { QrCode } from "@/components/season/QrCode";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { PrintButton } from "@/components/station/PrintButton";
@@ -141,6 +142,7 @@ export function GakunenTest({ g }: { g: GakunenGrade }) {
           </span>
           <span aria-hidden="true">→</span>
         </Link>
+        <SendRow path={gakunenTestHref(g.key)} text={`${g.label}のまとめテスト（全${total}問・答えつき）`} place="gakunen_test" kids={k} />
         <ClassroomShare path={gakunenTestHref(g.key)} place="gakunen_test" />
         <Link href="/learn/sensei#riyo" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
           授業や学級通信での使い方（無料・出典を書けば自由に使えます）

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { SENSEI_DOCS, senseiHref } from "@/lib/learn/sensei";
+import { CopyBox } from "@/components/season/CopyBox";
+import { LECTURES } from "@/lib/lecture";
+import { LINK_GUIDE } from "@/lib/season/flags";
 
 // /learn/sensei: 先生・学校向けの無料のひな形 3 種の入口。
 const URL = "https://app.bluespring.co.jp/learn/sensei";
@@ -80,6 +83,19 @@ export default function Page() {
         <p className="m-0 mt-3 text-[13px] leading-[1.8] text-[#3A3D55]">
           写真や図版のうち、別の出典が書いてあるものは、その出典の条件にしたがってください。迷ったとき・上にない使い方をしたいときは、pr@bluespring.co.jp までご相談ください。
         </p>
+        {LINK_GUIDE && (
+          <div className="mt-4 border-t border-[#E4E2D8] pt-4">
+            <h3 className="m-0 text-[15px] font-black">サイトやブログからリンクするとき</h3>
+            <p className="m-0 mt-1.5 text-[14px] leading-[1.9]">
+              塾や学校のサイト、ブログ、おたよりからのリンクは自由です。連絡はいりません。下の文をコピーして、そのまま貼りつけられます。
+            </p>
+            <div className="mt-2 grid gap-2">
+              <CopyBox place="sensei" label="プリントの一覧へのリンク" text={`<a href="https://app.bluespring.co.jp/learn/worksheet">無料プリント（小・中・高 ${LECTURES.length}単元・答えつき）｜アオハルラーン</a>`} />
+              <CopyBox place="sensei" label="まとめ・一問一答へのリンク" text={`<a href="https://app.bluespring.co.jp/learn/matome">学年・科目ごとのまとめと一問一答テスト｜アオハルラーン</a>`} />
+              <CopyBox place="sensei" label="高校入試の総まとめへのリンク" text={`<a href="https://app.bluespring.co.jp/learn/nyushi-matome">高校入試の総まとめ（中学3年間・5教科）｜アオハルラーン</a>`} />
+            </div>
+          </div>
+        )}
       </section>
       <p className="m-0 mt-8 text-[13px] leading-[1.8] text-[#3A3D55]">
         学校や教室でまとめて使いたい、取材したいなどのご相談は

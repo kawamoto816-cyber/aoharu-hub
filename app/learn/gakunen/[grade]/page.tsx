@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { Rich } from "@/components/lecture/Rich";
 import { SeasonLand } from "@/components/season/SeasonLand";
+import { SendRow } from "@/components/season/SendRow";
 import { GAKUNEN_GRADES, GAKUNEN_HOME, gakunenHref, gakunenName, gakunenScope, gakunenTestCount, gakunenTestHref, gakunenUnits, getGakunen } from "@/lib/gakunen";
 import { jigakuHref } from "@/lib/jigaku";
 import { getLecture } from "@/lib/lecture";
@@ -169,7 +170,11 @@ export default async function Page({ params }: { params: Promise<{ grade: string
         </ul>
       </section>
 
-      <nav aria-label="ほかの学年" className="mt-8 flex flex-wrap gap-2">
+      <div className="mt-6">
+        <SendRow path={gakunenHref(g.key)} text={`${gakunenName(g)}の総復習（まとめ・まとめテスト・プリント）`} place="gakunen" kids={k} />
+      </div>
+
+      <nav aria-label="ほかの学年" className="mt-6 flex flex-wrap gap-2">
         {GAKUNEN_GRADES.filter((x) => x.key !== g.key).map((x) => (
           <Link key={x.key} href={gakunenHref(x.key)} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 text-[14px] font-black text-[#15172B] no-underline">
             {x.label}
