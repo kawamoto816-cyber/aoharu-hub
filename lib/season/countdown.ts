@@ -22,6 +22,10 @@ export interface CountdownItem {
 
 /** 県別ガイドの id → 学力検査の日（ガイドの「日程」に書いてある日と同じ）と、その呼び名 */
 const KOKO_EXAM: Record<string, { date: string; dateText: string; name: string }> = {
+  okinawa: { date: "2027-03-03", dateText: "2027年3月3日（水）・4日（木）", name: "一般選抜の学力検査" },
+  kumamoto: { date: "2027-03-04", dateText: "2027年3月4日（木）・5日（金）", name: "後期（一般）選抜の学力検査" },
+  fukushima: { date: "2027-03-03", dateText: "2027年3月3日（水）", name: "前期選抜の学力検査" },
+  tochigi: { date: "2027-02-24", dateText: "2027年2月24日（水）", name: "学力検査" },
   nagano: { date: "2027-03-09", dateText: "2027年3月9日（火）", name: "後期選抜の学力検査" },
   niigata: { date: "2027-02-25", dateText: "2027年2月25日（木）・26日（金）", name: "一般選抜の学力検査" },
   miyagi: { date: "2027-03-03", dateText: "2027年3月3日（水）", name: "第一次募集の学力検査" },
