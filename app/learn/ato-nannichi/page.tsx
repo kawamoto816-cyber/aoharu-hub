@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const GROUPS: { key: CountdownItem["group"]; name: string; note: string }[] = [
   { key: "daigaku", name: "大学入試", note: "" },
   { key: "kentei", name: "検定", note: "" },
-  { key: "koko", name: "公立高校入試（学力検査の日）", note: "推薦・特色・前期などの選抜は、これより早い日にあります。県ごとのページで確かめてください。" },
+  { key: "koko", name: "公立高校入試（学力検査の日）", note: "県によっては、推薦・特色などの選抜が、これより早い日にあります。県ごとのページで確かめてください。" },
 ];
 
 export default function Page() {
