@@ -1,3 +1,5 @@
+import { SEASON_PUBLIC } from "@/lib/season/flags";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { PhraseTodayLoader } from "@/components/kotowaza/PhraseLoaders";
@@ -47,6 +49,21 @@ export default function KotowazaTop() {
           </details>
         ))}
       </section>
+      {SEASON_PUBLIC && (
+        <nav aria-label="ほかの国語の教材" className="mt-10 grid max-w-[720px] gap-2 sm:grid-cols-2">
+          {[
+            { href: "/learn/hyakunin-isshu", label: "百人一首 一覧（100首・下の句えらび）" },
+            { href: "/learn/jigaku", label: "自学ノートのネタ（小1〜小6）" },
+            { href: "/learn/worksheet/e-japanese-3-kotowaza", label: "ことわざ・慣用句のプリント（小3国語）" },
+            { href: "/learn/matome", label: "学年・科目ごとのまとめと一問一答" },
+          ].map((x) => (
+            <Link key={x.href} href={x.href} className="flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 py-2 text-[14px] font-black text-[#15172B] no-underline">
+              <span>{x.label}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </nav>
+      )}
     </LearnShell>
   );
 }

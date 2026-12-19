@@ -1,3 +1,4 @@
+import { SEASON_PUBLIC } from "@/lib/season/flags";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,6 +16,9 @@ import { SEGMENT_COPY } from "@/lib/segments";
 const BASE = "https://app.bluespring.co.jp";
 
 // 静的記事はビルド時に、DBの記事は初回アクセス時に生成する (10分ごとに再検証)。
+// 教科の学び・家庭学習の記事（無料の教材への入口を出す）
+const LEARN_TOPICS = new Set<string>(["manabinaoshi", "katei", "juku-nashi", "manabi-doko", "ai-manabi"]);
+
 export const dynamicParams = true;
 export const revalidate = 600;
 
@@ -219,6 +223,29 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         </section>
 
         <GuideCta article={article} />
+        {/* 教科の記事の下に、無料の教材への入口（2026-12-19 流入づくり 第3便 H1）。有料の案内は足さない */}
+        {SEASON_PUBLIC && (LEARN_TOPICS.has(article.topic) || article.noSeasonPass) && (
+          <section aria-label="無料で使える教材" className="mt-8 rounded-2xl border border-slate-200 bg-amber-50 p-5">
+            <h2 className="text-base font-bold text-slate-900">無料で使える教材（登録なし・印刷できる）</h2>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {[
+                { href: "/learn/matome", label: "学年・科目ごとのまとめと一問一答" },
+                { href: "/learn/worksheet", label: "単元ごとの無料プリント（穴うめ・答えつき）" },
+                { href: "/learn/yogo", label: "学年・科目ごとの用語集" },
+                { href: "/learn/fuyu", label: "冬休みの学習計画メーカー" },
+                { href: "/learn/jigaku", label: "自学ノートのネタ（小1〜小6）" },
+                { href: "/learn/ato-nannichi", label: "試験まであと何日" },
+              ].map((x) => (
+                <li key={x.href}>
+                  <Link href={x.href} className="flex min-h-[48px] items-center justify-between gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-900 no-underline hover:border-slate-500">
+                    <span>{x.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {/* 高校生向けの記事に、共通テストの入口（無料の模試・過去問だけ）を出す（2026-12-17 じゅんさんの OK。1/15まで。中学生・小学生の保護者向け＝noSeasonPass には出さない） */}
         {article.segment === "highschool" && !article.noSeasonPass && <KyotsuBridge unit={`guide:${article.slug}`} place="guide" />}
         {/* 高校生向けの記事：出願・面接が終わるまでの道具として、受験シーズンパスも小さく見せる */}
