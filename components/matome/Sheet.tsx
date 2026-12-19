@@ -9,6 +9,7 @@ import { KyotsuBridge } from "@/components/lecture/v2/KyotsuBridge";
 import { getLecture } from "@/lib/lecture";
 import { pointsOf } from "@/lib/lecture/points";
 import { MATOME_HOME, matomeTestHref, type MatomeSet } from "@/lib/matome/sets";
+import { gakunenHref, gakunenOfSet } from "@/lib/gakunen";
 
 // 学年・科目ごとの「まとめ」（2026-12-19 流入づくり F1）。/learn/matome/<set>。
 // 中身は単元データだけ：単元の名前・ひとことの題・要点3行（lib/lecture/points.ts）・よくあるまちがいの1つめ。新しい事実は足さない。
@@ -18,6 +19,7 @@ const SITE = "app.bluespring.co.jp";
 
 export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: MatomeSet; next?: MatomeSet }) {
   const kids = set.level === "sho";
+  const grade = gakunenOfSet(set.id);
   const n = set.units.length;
   const T = kids
     ? {
@@ -161,6 +163,12 @@ export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: Matome
         {yogoOf(set).length >= YOGO_MIN && (
           <Link href={yogoHref(set.id)} className="flex min-h-[44px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
             <span>{set.name}の用語集</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
+        {grade && (
+          <Link href={gakunenHref(grade.key)} className="flex min-h-[44px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+            <span>{grade.label}の総復習（全教科のまとめ・まとめテスト）</span>
             <span aria-hidden="true">→</span>
           </Link>
         )}

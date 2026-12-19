@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Rich } from "../Rich";
 import { matomeHref, matomeSetOf, matomeTestHref } from "@/lib/matome/sets";
 import { SEASON_PUBLIC } from "@/lib/season/flags";
+import { gakunenHref, gakunenOfSet } from "@/lib/gakunen";
 
 // 単元ページの下の「紙で解く・まとめて見る」（2026-12-19 流入づくり 第2便 G1）。
 // 検索の入口になっている単元ページから、プリント・学年や科目のまとめ・一問一答へ行けるようにする。無料の教材へのリンクだけ（有料の案内は入れない）。
@@ -9,6 +10,7 @@ export function SeasonLinks({ unit, kids }: { unit: string; kids: boolean }) {
   if (!SEASON_PUBLIC) return null;
   const set = matomeSetOf(unit);
   const name = set ? (set.nameRuby ?? set.name) : "";
+  const grade = set ? gakunenOfSet(set.id) : undefined;
   const items = [
     { href: `/learn/worksheet/${unit}`, label: kids ? "この 単元《たんげん》の プリント（穴《あな》うめ・答《こた》えつき）" : "この単元のプリント（穴うめ・答えつき）", key: "ws" },
     ...(set
@@ -17,6 +19,7 @@ export function SeasonLinks({ unit, kids }: { unit: string; kids: boolean }) {
           { href: matomeTestHref(set.id), label: kids ? `${name} 一問一答《いちもんいっとう》テスト` : `${name} 一問一答テスト`, key: "ts" },
         ]
       : []),
+    ...(grade ? [{ href: gakunenHref(grade.key), label: kids ? `${grade.label}の 総復習《そうふくしゅう》（全教科《ぜんきょうか》の まとめ・まとめテスト）` : `${grade.label}の総復習（5教科のまとめ・まとめテスト）`, key: "gk" }] : []),
   ];
   return (
     <section aria-labelledby="season-links" className="mt-8 rounded-[16px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 print:hidden">

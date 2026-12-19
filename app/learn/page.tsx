@@ -182,6 +182,7 @@ export default function LearnHub() {
             <ul className="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-2">
               {[
                 { href: "/learn/fuyu", name: "冬休みの学習計画メーカー", desc: "学年と教科をえらんで、14日の復習計画を作る" },
+                { href: "/learn/gakunen", name: "学年ごとの総復習（小1〜中3）", desc: "その学年の全教科のまとめ・まとめテスト・プリントを1か所に" },
                 { href: "/learn/matome", name: "学年・科目ごとのまとめと一問一答", desc: "全872単元の要点3行と、答えつきの一問一答テスト" },
                 { href: "/learn/worksheet", name: "単元ごとの無料プリント", desc: "穴うめ・確認の問い・まちがい直し。答えつきで印刷できる" },
                 { href: "/learn/kyotsu-chokuzen", name: "共通テストの直前チェック", desc: "科目ごとの要点と、まちがえやすい所を1ページで" },

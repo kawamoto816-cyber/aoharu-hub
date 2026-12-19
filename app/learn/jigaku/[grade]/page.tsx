@@ -135,7 +135,14 @@ export default async function Page({ params }: { params: Promise<{ grade: string
         </section>
       ))}
 
-      <nav aria-label="ほかの学年" className="mt-8 flex flex-wrap gap-2">
+      <Link href={`/learn/gakunen/${g.key}`} className="mt-8 flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] px-3.5 py-2 text-[14px] font-black leading-snug text-[#15172B] no-underline">
+        <span>
+          <Rich text={k ? `${g.label}の 総復習《そうふくしゅう》（まとめ・まとめテスト・プリント）` : `${g.label}の総復習（まとめ・まとめテスト・プリント）`} />
+        </span>
+        <span aria-hidden="true">→</span>
+      </Link>
+
+      <nav aria-label="ほかの学年" className="mt-4 flex flex-wrap gap-2">
         {JIGAKU_GRADES.filter((x) => x.key !== g.key).map((x) => (
           <Link key={x.key} href={jigakuHref(x.key)} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 text-[14px] font-black text-[#15172B] no-underline">
             {x.label}のネタ

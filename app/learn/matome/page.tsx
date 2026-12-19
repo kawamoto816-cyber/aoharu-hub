@@ -31,6 +31,10 @@ export default function Page() {
       <p className="m-0 mt-2 text-[15px] leading-relaxed text-[#3A3D55]">
         全{UNITS}単元の要点を、学年・科目ごとに1枚にまとめました。一問一答テストは、答えとわけつきです。どちらも印刷できます。
       </p>
+      <Link href="/learn/gakunen" className="mt-3 flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] px-3.5 py-2 text-[14px] font-black leading-snug text-[#15172B] no-underline">
+        <span>学年ごとの総復習（小1〜中3。全教科をまとめて見る・まとめテスト）</span>
+        <span aria-hidden="true">→</span>
+      </Link>
       {LEVELS.map((l) => {
         const sets = MATOME_SETS.filter((s) => s.level === l.key);
         const subjects = [...new Set(sets.map((s) => s.subject))];

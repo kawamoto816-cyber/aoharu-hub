@@ -47,6 +47,7 @@ import { OSHIERU_AI_HOME } from "@/lib/oshieru/ai-lesson-home";
 import { MATOME_SETS } from "@/lib/matome/sets";
 import { yogoSets } from "@/lib/yogo";
 import { JIGAKU_GRADES } from "@/lib/jigaku";
+import { GAKUNEN_GRADES } from "@/lib/gakunen";
 import { NYUSHI_SUBJECTS } from "@/lib/nyushi";
 import { KYOTSU_SUBJECTS } from "@/lib/kyotsu-chokuzen";
 import { KOKO_GUIDES } from "@/lib/koko/guide";
@@ -553,6 +554,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ...KYOTSU_SUBJECTS.map((s) => ({ url: `${base}/learn/kyotsu-chokuzen/${s.key}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 })),
           { url: `${base}/learn/nyushi-matome`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
           ...NYUSHI_SUBJECTS.map((s) => ({ url: `${base}/learn/nyushi-matome/${s.key}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 })),
+          { url: `${base}/learn/gakunen`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
+          ...GAKUNEN_GRADES.flatMap((g) => [
+            { url: `${base}/learn/gakunen/${g.key}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
+            { url: `${base}/learn/gakunen/${g.key}/test`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
+          ]),
           { url: `${base}/learn/jigaku`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
           ...JIGAKU_GRADES.map((g) => ({ url: `${base}/learn/jigaku/${g.key}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
           { url: `${base}/learn/yogo`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 },
