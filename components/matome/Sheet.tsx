@@ -77,6 +77,10 @@ export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: Matome
           <p className="m-0 mt-1.5 text-[14px] leading-relaxed">
             <Rich text={T.jigaku} />
           </p>
+          <Link href="/learn/jigaku" className="mt-1 inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+            <Rich text="自学《じがく》ノートの ネタを 学年《がくねん》ごとに 見《み》る" />
+            <span aria-hidden="true">　→</span>
+          </Link>
         </section>
       )}
 
