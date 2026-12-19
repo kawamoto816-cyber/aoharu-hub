@@ -1,3 +1,4 @@
+import { seasonOgImages } from "@/lib/season/og";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ set: stri
   const url = `${SITE}/learn/matome/${set.id}/test`;
   const title = `${set.name} 一問一答テスト（全${q}問・答えつき）｜無料・印刷できる｜アオハルラーン`;
   const description = `${set.name}の確認の問い全${q}問を、単元の順に並べた一問一答テストです。答えとわけつき。登録なし・無料で、印刷もできます。`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url }, robots: seasonRobots(SEASON_PUBLIC) };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("matome", title) }, robots: seasonRobots(SEASON_PUBLIC) };
 }
 
 export default async function Page({ params }: { params: Promise<{ set: string }> }) {

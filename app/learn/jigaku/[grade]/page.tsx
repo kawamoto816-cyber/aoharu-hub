@@ -1,3 +1,4 @@
+import { seasonOgImages } from "@/lib/season/og";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ grade: st
   const url = `${SITE}${jigakuHref(g.key)}`;
   const title = `小${g.n}の自学ノートのネタ ${n}こ｜教科ごとのテーマと、まとめ方の例（無料）｜アオハルラーン`;
   const description = `小学${g.n}年生の自学ノート（自主学習ノート）のネタを、${g.sets.map((s) => s.subject).join("・")}の単元から${n}こ集めました。テーマ・調べる問い・ノートに書く要点の例つき。図解のページとプリントへ進めます。登録なし・無料。`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url }, robots: seasonRobots(SEASON_PUBLIC) };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("jigaku", title) }, robots: seasonRobots(SEASON_PUBLIC) };
 }
 
 export default async function Page({ params }: { params: Promise<{ grade: string }> }) {

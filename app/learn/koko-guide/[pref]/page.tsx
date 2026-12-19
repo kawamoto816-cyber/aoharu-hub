@@ -1,3 +1,4 @@
+import { seasonOgImages } from "@/lib/season/og";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const url = `https://app.bluespring.co.jp/learn/koko-guide/${g.id}`;
   const title = `${g.pref}の公立高校入試 2027年（令和9年度）の日程・教科・配点｜アオハルラーン`;
   const description = `${g.pref}の公立高校入試 ${g.year}の日程、学力検査の教科と時間、調査書と点の合わせ方を、教育委員会の実施要綱から整理しました。出典つき（${fmt(g.checked)}に確認）。`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url }, robots: seasonRobots(KOKO_PUBLIC) };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("koko-guide", title) }, robots: seasonRobots(KOKO_PUBLIC) };
 }
 
 function Table({ title, rows }: { title: string; rows: KokoGuideRow[] }) {

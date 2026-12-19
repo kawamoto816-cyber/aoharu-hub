@@ -1,3 +1,4 @@
+import { seasonOgImages } from "@/lib/season/og";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ set: stri
   const title = `${set.name}のまとめ｜全${n}単元${tail(set)}｜アオハルラーン`;
   const sample = set.units.slice(0, 3).map((u) => u.name).join("・");
   const description = `${set.name}の全${n}単元（${sample}など）の要点を、3行ずつにまとめました。まちがえやすい所つき。登録なし・無料で、印刷もできます。`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url }, robots: seasonRobots(SEASON_PUBLIC) };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("matome", title) }, robots: seasonRobots(SEASON_PUBLIC) };
 }
 
 export default async function Page({ params }: { params: Promise<{ set: string }> }) {

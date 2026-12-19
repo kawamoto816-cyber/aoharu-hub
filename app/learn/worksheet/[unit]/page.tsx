@@ -1,3 +1,4 @@
+import { seasonOgImages } from "@/lib/season/og";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ unit: str
   const url = `${SITE}/learn/worksheet/${unit}`;
   const title = `${f.name} プリント｜${f.course}の穴うめ・確認問題（答えつき・無料で印刷）｜アオハルラーン`;
   const description = `${f.course}「${f.name}」の無料プリントです。重要語の穴うめ${f.cloze.length}問、確認の問い${f.checks}問、まちがい直し${f.mistakes}問。答えつきで、そのまま印刷できます。登録はいりません。`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url }, robots: seasonRobots(SEASON_PUBLIC) };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("worksheet", title) }, robots: seasonRobots(SEASON_PUBLIC) };
 }
 
 export default async function Page({ params }: { params: Promise<{ unit: string }> }) {

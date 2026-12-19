@@ -1,3 +1,4 @@
+import { seasonOgImages } from "@/lib/season/og";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ set: stri
   const url = `${SITE}/learn/yogo/${set.id}`;
   const title = `${set.name}の用語集｜${terms.length}語の意味を、授業の言葉でたしかめる（無料・印刷できる）｜アオハルラーン`;
   const description = `${set.name}の重要語${terms.length}語（${terms.slice(0, 4).map((t) => t.plain).join("・")}など）の意味を、単元の順にならべました。それぞれ、図解の授業のページへ進めます。登録なし・無料。`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url }, robots: seasonRobots(SEASON_PUBLIC) };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("yogo", title) }, robots: seasonRobots(SEASON_PUBLIC) };
 }
 
 export default async function Page({ params }: { params: Promise<{ set: string }> }) {
