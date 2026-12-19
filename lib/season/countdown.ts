@@ -29,6 +29,7 @@ const KOKO_EXAM: Record<string, { date: string; dateText: string; name: string }
   nara: { date: "2027-02-24", dateText: "2027年2月24日（水）", name: "検査 第1日（学力検査など）" },
   aichi: { date: "2027-02-24", dateText: "2027年2月24日（水）", name: "一般選抜の学力検査" },
   saitama: { date: "2027-02-25", dateText: "2027年2月25日（木）", name: "学力検査" },
+  hokkaido: { date: "2027-03-03", dateText: "2027年3月3日（水）", name: "学力検査" },
   shizuoka: { date: "2027-03-03", dateText: "2027年3月3日（水）", name: "学力検査" },
   gifu: { date: "2027-03-03", dateText: "2027年3月3日（水）", name: "第一次選抜の検査" },
   kagoshima: { date: "2027-03-03", dateText: "2027年3月3日（水）・4日（木）", name: "学力検査" },

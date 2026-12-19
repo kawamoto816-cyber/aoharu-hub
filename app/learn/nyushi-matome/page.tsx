@@ -46,7 +46,7 @@ export default function Page() {
           <span aria-hidden="true">→</span>
         </Link>
         <Link href="/learn/koko-guide" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
-          <span>公立高校入試の日程と配点（都府県別）</span>
+          <span>公立高校入試の日程と配点（都道府県別）</span>
           <span aria-hidden="true">→</span>
         </Link>
       </nav>

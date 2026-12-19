@@ -6,11 +6,11 @@ import { KOKO_GUIDES } from "@/lib/koko/guide";
 import { kokoExamOf } from "@/lib/season/countdown";
 import { KOKO_PUBLIC, seasonRobots } from "@/lib/season/flags";
 
-// /learn/koko-guide：公立高校入試の県別ガイドの一覧（2026-12-19 流入づくり F6）。17都府県。
+// /learn/koko-guide：公立高校入試の県別ガイドの一覧（2026-12-19 流入づくり F6）。都道府県ごと。
 const SITE = "https://app.bluespring.co.jp";
 const PAGE_URL = `${SITE}/learn/koko-guide`;
-const TITLE = `公立高校入試 2027年（令和9年度）の日程と配点｜${KOKO_GUIDES.length}都府県の一覧｜アオハルラーン`;
-const DESCRIPTION = `令和9年度（2027年4月入学）の公立高校入試の日程・学力検査の教科と時間・調査書の扱いを、${KOKO_GUIDES.length}都府県について、各教育委員会の実施要綱から整理しました。出典つき。`;
+const TITLE = `公立高校入試 2027年（令和9年度）の日程と配点｜${KOKO_GUIDES.length}都道府県の一覧｜アオハルラーン`;
+const DESCRIPTION = `令和9年度（2027年4月入学）の公立高校入試の日程・学力検査の教科と時間・調査書の扱いを、${KOKO_GUIDES.length}都道府県について、各教育委員会の実施要綱から整理しました。出典つき。`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,7 +26,7 @@ export default function Page() {
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">公立高校入試ガイド</p>
       <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">
         公立高校入試の日程と配点
-        <span className="block text-[17px]">令和9年度（2027年4月入学）・{KOKO_GUIDES.length}都府県</span>
+        <span className="block text-[17px]">令和9年度（2027年4月入学）・{KOKO_GUIDES.length}都道府県</span>
       </h1>
       <p className="m-0 mt-3 text-[15px] leading-relaxed text-[#3A3D55]">
         各教育委員会の実施要綱・要項を開いて、確かめられた項目だけを県ごとにまとめました。日程、学力検査の教科と時間、調査書と点の合わせ方がわかります。

@@ -117,7 +117,7 @@ export default async function KokoGuidePage({ params }: P) {
           <span aria-hidden="true">→</span>
         </Link>
         <Link href="/learn/koko-guide" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
-          ほかの都府県の日程と配点
+          ほかの都道府県の日程と配点
         </Link>
       </nav>
 
