@@ -43,7 +43,7 @@ const KOKO_EXAM: Record<string, { date: string; dateText: string; name: string }
 export const kokoExamOf = (guideId: string) => KOKO_EXAM[guideId];
 
 export const COUNTDOWN: CountdownItem[] = [
-  { id: "kyotsu", label: "大学入学共通テスト", date: "2027-01-16", dateText: "2027年1月16日（土）・17日（日）", href: "/learn/kyotsu-moshi", hrefLabel: "共通テスト模試を解く", group: "daigaku" },
+  { id: "kyotsu", label: "大学入学共通テスト", date: "2027-01-16", dateText: "2027年1月16日（土）・17日（日）", href: "/learn/kyotsu-chokuzen", hrefLabel: "科目ごとの直前チェック", group: "daigaku" },
   { id: "eiken3", label: "英検 2026年度第3回 一次試験（本会場）", date: "2027-01-24", dateText: "2027年1月24日（日）", href: "/learn/kentei", hrefLabel: "検定の練習", group: "kentei" },
   ...KOKO_GUIDES.filter((g) => KOKO_EXAM[g.id])
     .map((g): CountdownItem => {

@@ -403,6 +403,8 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   ato_nannichi_view: "あと何日：開いた",
   koko_guide_view: "県別ガイド：開いた",
   classroom_share_click: "Classroom で配る：おした",
+  kyotsu_chokuzen_view: "共通テストの直前チェック：開いた",
+  kyotsu_chokuzen_print: "共通テストの直前チェック：印刷をおした",
   nyushi_matome_view: "高校入試の総まとめ：開いた",
   nyushi_matome_print: "高校入試の総まとめ：印刷をおした",
   sengen_view_maker: "宣言カード：作る画面を開いた",

@@ -184,6 +184,7 @@ export default function LearnHub() {
                 { href: "/learn/fuyu", name: "冬休みの学習計画メーカー", desc: "学年と教科をえらんで、14日の復習計画を作る" },
                 { href: "/learn/matome", name: "学年・科目ごとのまとめと一問一答", desc: "全872単元の要点3行と、答えつきの一問一答テスト" },
                 { href: "/learn/worksheet", name: "単元ごとの無料プリント", desc: "穴うめ・確認の問い・まちがい直し。答えつきで印刷できる" },
+                { href: "/learn/kyotsu-chokuzen", name: "共通テストの直前チェック", desc: "科目ごとの要点と、まちがえやすい所を1ページで" },
                 { href: "/learn/nyushi-matome", name: "高校入試の総まとめ（5教科）", desc: "中学3年間の全単元の要点を、教科ごとに1ページで" },
                 { href: "/learn/sengen", name: "2027年の宣言カード", desc: "新年の勉強の目標を4つえらんで、家の人に送る" },
                 { href: "/learn/jigaku", name: "自学ノートのネタ（小1〜中3）", desc: "学年と教科ごとのテーマと、まとめ方の例" },

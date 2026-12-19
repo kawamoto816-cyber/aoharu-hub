@@ -48,6 +48,7 @@ import { MATOME_SETS } from "@/lib/matome/sets";
 import { yogoSets } from "@/lib/yogo";
 import { JIGAKU_GRADES } from "@/lib/jigaku";
 import { NYUSHI_SUBJECTS } from "@/lib/nyushi";
+import { KYOTSU_SUBJECTS } from "@/lib/kyotsu-chokuzen";
 import { KOKO_GUIDES } from "@/lib/koko/guide";
 import { KOKO_PUBLIC, SEASON_PUBLIC } from "@/lib/season/flags";
 
@@ -548,6 +549,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             { url: `${base}/learn/matome/${s.id}/test`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 },
             { url: `${base}/learn/worksheet/set/${s.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
           ]),
+          { url: `${base}/learn/kyotsu-chokuzen`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
+          ...KYOTSU_SUBJECTS.map((s) => ({ url: `${base}/learn/kyotsu-chokuzen/${s.key}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 })),
           { url: `${base}/learn/nyushi-matome`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
           ...NYUSHI_SUBJECTS.map((s) => ({ url: `${base}/learn/nyushi-matome/${s.key}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 })),
           { url: `${base}/learn/jigaku`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },

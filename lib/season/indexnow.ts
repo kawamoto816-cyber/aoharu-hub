@@ -3,6 +3,7 @@ import { MATOME_SETS } from "@/lib/matome/sets";
 import { yogoSets } from "@/lib/yogo";
 import { JIGAKU_GRADES } from "@/lib/jigaku";
 import { NYUSHI_SUBJECTS } from "@/lib/nyushi";
+import { KYOTSU_SUBJECTS } from "@/lib/kyotsu-chokuzen";
 import { KOKO_GUIDES } from "@/lib/koko/guide";
 import { KOKO_PUBLIC, SEASON_PUBLIC } from "./flags";
 
@@ -26,6 +27,7 @@ export function seasonUrls(): string[] {
   if (SEASON_PUBLIC) {
     out.push(...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu", "/learn/sengen"].map((p) => BASE + p));
     for (const s of MATOME_SETS) out.push(`${BASE}/learn/matome/${s.id}`, `${BASE}/learn/matome/${s.id}/test`, `${BASE}/learn/worksheet/set/${s.id}`);
+    out.push(`${BASE}/learn/kyotsu-chokuzen`, ...KYOTSU_SUBJECTS.map((s) => `${BASE}/learn/kyotsu-chokuzen/${s.key}`));
     out.push(`${BASE}/learn/nyushi-matome`, ...NYUSHI_SUBJECTS.map((s) => `${BASE}/learn/nyushi-matome/${s.key}`));
     out.push(`${BASE}/learn/jigaku`, ...JIGAKU_GRADES.map((g) => `${BASE}/learn/jigaku/${g.key}`));
     out.push(`${BASE}/learn/yogo`, ...yogoSets().map((s) => `${BASE}/learn/yogo/${s.id}`));

@@ -97,6 +97,8 @@ export const LEARN_FLOW_EVENTS = [
   "ato_nannichi_view",
   "koko_guide_view",
   "classroom_share_click",
+  "kyotsu_chokuzen_view",
+  "kyotsu_chokuzen_print",
   "nyushi_matome_view",
   "nyushi_matome_print",
   "sengen_view_maker",
