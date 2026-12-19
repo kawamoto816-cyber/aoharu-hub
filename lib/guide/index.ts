@@ -27,11 +27,13 @@ import { article as kyotsuMochimono2027 } from "./articles/kyotsu-mochimono-jika
 import { article as kyotsuJukenhyo2027 } from "./articles/kyotsu-jukenhyo-2027";
 import { article as fuyuyasumiGakushuKeikaku } from "./articles/fuyuyasumi-gakushu-keikaku";
 import { article as kokoNyushiShiboRiyu } from "./articles/koko-nyushi-shibo-riyu";
+import { article as fuyuyasumiAkeTest } from "./articles/fuyuyasumi-ake-test";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  fuyuyasumiAkeTest,
   kyotsuMochimono2027,
   kyotsuJukenhyo2027,
   fuyuyasumiGakushuKeikaku,

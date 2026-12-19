@@ -34,7 +34,7 @@ import type { Segment } from "@/lib/segments";
 
 const SEGMENTS: Segment[] = ["highschool", "student", "career"];
 const TOPICS: GuideArticle["topic"][] = ["shibo-riyusho", "shoronbun", "mensetsu", "nyushi-seido", "es", "tenshoku", "manabinaoshi", "katei", "juku-nashi", "manabi-doko", "ai-manabi", "column"];
-const CTA_APPS: GuideCtaApp[] = ["tensakun", "shiboriyu", "mensatsu", "try", "parents", "start", "learn", "matome", "fuyu"];
+const CTA_APPS: GuideCtaApp[] = ["tensakun", "shiboriyu", "mensatsu", "try", "parents", "start", "learn", "matome", "fuyu", "testmaker"];
 
 const CTA_PRESET: Record<GuideCtaApp, { heading: string; text: string; button: string }> = {
   tensakun: {
@@ -81,6 +81,11 @@ const CTA_PRESET: Record<GuideCtaApp, { heading: string; text: string; button: s
     heading: "冬休みの14日の計画を作る",
     text: "学年と教科をえらぶと、習った単元を14日で復習する計画ができます。無料、登録なしで使えて、計画表は印刷できます。",
     button: "学習計画を作る",
+  },
+  testmaker: {
+    heading: "テスト範囲の単元で、確認テストを作る",
+    text: "学年をえらんで、範囲表と同じ単元にチェックを入れると、確認テストと答えのページができます。無料、登録なしで、印刷もできます。",
+    button: "範囲テストメーカーを開く",
   },
 };
 

@@ -19,7 +19,12 @@ export const CTA_HREF: Record<GuideArticle["cta"]["app"], string> = {
   learn: "/learn/tsumazuki",
   matome: "/learn/matome",
   fuyu: "/learn/fuyu",
+  testmaker: "/learn/test-maker",
 };
+
+/** 登録なしで使える無料の教材へ送る案内（まとめ・冬休みの計画・範囲テストメーカー）。「登録は無料」ではなく「登録なし」と書く */
+const NO_SIGNUP = new Set<GuideArticle["cta"]["app"]>(["matome", "fuyu", "testmaker"]);
+const noSignup = (article: GuideArticle, href: string) => NO_SIGNUP.has(article.cta.app) && href === CTA_HREF[article.cta.app];
 
 /** 記事のタイトルから大学名を取り出す（例「京都産業大学 公募推薦の出願書類…」→「京都産業大学」）。なければ null */
 function universityOf(article: GuideArticle): string | null {
@@ -112,7 +117,7 @@ export function GuideCta({ article, variant = "end" }: { article: GuideArticle; 
         >
           {c.button} →
         </TrackedLink>
-        <span className="text-xs text-slate-500">登録は無料・クレジットカード不要・いつでも解約できます</span>
+        <span className="text-xs text-slate-500">{noSignup(article, c.href) ? "登録なし・無料で使えます" : "登録は無料・クレジットカード不要・いつでも解約できます"}</span>
       </div>
     </aside>
   );
@@ -130,7 +135,7 @@ export function GuideStickyCta({ article }: { article: GuideArticle }) {
         params={{ slug: article.slug, app: cta.app, segment: article.segment, place: "sticky" }}
         className="flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white"
       >
-        {c.button}（無料・カード不要）→
+        {c.button}（{noSignup(article, c.href) ? "無料・登録なし" : "無料・カード不要"}）→
       </TrackedLink>
     </div>
   );

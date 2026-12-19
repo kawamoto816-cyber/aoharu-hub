@@ -232,6 +232,8 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                 { href: "/learn/matome", label: "学年・科目ごとのまとめと一問一答" },
                 { href: "/learn/worksheet", label: "単元ごとの無料プリント（穴うめ・答えつき）" },
                 { href: "/learn/yogo", label: "学年・科目ごとの用語集" },
+                { href: "/learn/test-maker", label: "範囲テストメーカー（範囲の単元で確認テストを印刷）" },
+                { href: "/learn/gakunen", label: "学年ごとの総復習（小1〜中3）" },
                 { href: "/learn/fuyu", label: "冬休みの学習計画メーカー" },
                 { href: "/learn/jigaku", label: "自学ノートのネタ（小1〜中3）" },
                 { href: "/learn/ato-nannichi", label: "試験まであと何日" },
