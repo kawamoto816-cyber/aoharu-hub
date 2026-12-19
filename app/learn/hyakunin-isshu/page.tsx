@@ -6,6 +6,7 @@ import { PrintButton } from "@/components/station/PrintButton";
 import { QrCode } from "@/components/season/QrCode";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { POEMS } from "@/lib/hyakunin/data";
+import { kimarijiOf } from "@/lib/hyakunin/kimariji";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 
 // /learn/hyakunin-isshu：小倉百人一首 100首の一覧（番号・作者・上の句・下の句・かな）と「下の句えらび」（2026-12-19 流入づくり F12）。
@@ -52,6 +53,9 @@ export default function Page() {
         <a href="#quiz" className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
           下の句えらびへ　↓
         </a>
+        <Link href="/learn/hyakunin-isshu/kimariji" className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+          決まり字 一覧　→
+        </Link>
       </div>
       <nav aria-label="番号でとぶ" className="mt-3 flex flex-wrap gap-x-3 text-[13px] font-bold print:hidden">
         {GROUPS.map((g) => (
@@ -72,6 +76,9 @@ export default function Page() {
                 <p className="m-0 text-[12px] font-black text-[#1533B8] print:text-[10px] print:text-[#15172B]">
                   {p.n}　{p.poet}
                   <span className="ml-1 font-bold text-[#3A3D55]">（{p.poetYomi}）</span>
+                  <span className="ml-2 font-bold text-[#3A3D55]">
+                    決まり字 <b className="text-[#15172B]">{kimarijiOf(p.n).ji}</b>
+                  </span>
                 </p>
                 <p className="m-0 mt-0.5 text-[16px] font-black leading-relaxed print:text-[12px] print:leading-snug">
                   {p.kami}
@@ -100,6 +107,10 @@ export default function Page() {
       </section>
 
       <nav aria-label="ほかのページ" className="mt-8 grid gap-2 print:hidden">
+        <Link href="/learn/hyakunin-isshu/kimariji" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+          <span>決まり字 一覧（1字決まり〜6字決まり・音別）</span>
+          <span aria-hidden="true">→</span>
+        </Link>
         <Link href="/learn/kotowaza" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>ことわざ・慣用句・四字熟語</span>
           <span aria-hidden="true">→</span>

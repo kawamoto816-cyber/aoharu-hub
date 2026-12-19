@@ -423,6 +423,10 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   hyakunin_print: "百人一首：印刷をおした",
   hyakunin_quiz_start: "百人一首 下の句えらび：始めた",
   hyakunin_quiz_done: "百人一首 下の句えらび：終えた",
+  kimariji_view: "百人一首の決まり字：開いた",
+  kimariji_print: "百人一首の決まり字：印刷をおした",
+  kimariji_quiz_start: "決まり字で札をとる：始めた",
+  kimariji_quiz_done: "決まり字で札をとる：終えた",
 };
 function LearnFlowSection({ flow, days }: { flow: { event: string; count: number; users: number }[] | null; days: number }) {
   const land = flow?.find((f) => f.event === "unit_land")?.users ?? 0;

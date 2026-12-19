@@ -117,6 +117,10 @@ export const LEARN_FLOW_EVENTS = [
   "hyakunin_print",
   "hyakunin_quiz_start",
   "hyakunin_quiz_done",
+  "kimariji_view",
+  "kimariji_print",
+  "kimariji_quiz_start",
+  "kimariji_quiz_done",
 ] as const;
 
 export interface Ga4Daily {
