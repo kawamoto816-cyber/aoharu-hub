@@ -9,6 +9,7 @@ import { QrCode } from "@/components/season/QrCode";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { KYOTSU_SOURCE, KYOTSU_SUBJECTS, getKyotsuSubject, kyotsuChokuzenHref, kyotsuUnits } from "@/lib/kyotsu-chokuzen";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
+import { TESTMAKER_HOME, testMakerHrefOfSet } from "@/lib/testmaker";
 import { seasonOgImages } from "@/lib/season/og";
 
 // /learn/kyotsu-chokuzen/<科目>：共通テストの直前チェック（2026-12-19 流入づくり 第4便 I2）。
@@ -36,6 +37,9 @@ export default async function Page({ params }: { params: Promise<{ subject: stri
   if (!s) notFound();
   const n = kyotsuUnits(s);
   const url = `${SITE}${kyotsuChokuzenHref(s.key)}`;
+  // その教科の範囲テストメーカー（科目が2つの教科にまたがるとき＝地理総合/歴史総合/公共 は、入口へ）
+  const makers = [...new Set(s.sets.map((x) => testMakerHrefOfSet(x.id)).filter((x): x is string => !!x))];
+  const makerHref = makers.length === 1 ? makers[0] : makers.length > 1 ? TESTMAKER_HOME : undefined;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -66,6 +70,11 @@ export default async function Page({ params }: { params: Promise<{ subject: stri
         <Link href="/learn/kyotsu-moshi" className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
           共通テスト模試を解く　→
         </Link>
+        {makerHref && (
+          <Link href={makerHref} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+            単元をえらんで確認テストを作る　→
+          </Link>
+        )}
       </div>
       {s.sets.length > 1 && (
         <nav aria-label="科目" className="mt-3 flex flex-wrap gap-x-3 text-[13.5px] font-bold print:hidden">

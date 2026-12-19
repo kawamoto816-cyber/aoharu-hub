@@ -116,6 +116,14 @@ export default async function KokoGuidePage({ params }: P) {
           <span>高校入試の総まとめ（中学3年間・5教科の要点）</span>
           <span aria-hidden="true">→</span>
         </Link>
+        <Link href="/learn/test-maker/chu3" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 text-[14px] font-black text-[#15172B] no-underline">
+          <span>中3の範囲テストメーカー（単元をえらんで確認テストを印刷）</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+        <Link href="/learn/gakunen/chu3" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 text-[14px] font-black text-[#15172B] no-underline">
+          <span>中3の総復習（5教科のまとめ・まとめテスト・プリント）</span>
+          <span aria-hidden="true">→</span>
+        </Link>
         <Link href="/learn/koko-guide" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
           ほかの都道府県の日程と配点
         </Link>

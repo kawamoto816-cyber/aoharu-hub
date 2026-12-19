@@ -75,6 +75,17 @@ export default function FuyuPage() {
       <div className="mt-6">
         <SendRow path="/learn/fuyu" text={`冬休みの学習計画メーカー（${FUYU_DAYS}日の計画表）`} place="fuyu" />
       </div>
+      {/* 冬休みのあとのテストへの入口（2026-12-20 第5便 N3） */}
+      <nav aria-label="冬休みのあとのテストに" className="mt-3 grid gap-2 print:hidden">
+        <Link href="/guide/fuyuyasumi-ake-test" className="flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2 text-[14px] font-black leading-snug text-[#15172B] no-underline">
+          <span>冬休み明けのテスト（課題テスト・実力テスト）の前にやること</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+        <Link href="/learn/test-maker" className="flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2 text-[14px] font-black leading-snug text-[#15172B] no-underline">
+          <span>範囲テストメーカー（テスト範囲の単元で確認テストを印刷）</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      </nav>
 
       <section className="mt-10 print:hidden">
         <h2 className="m-0 text-[17px] font-black">使い方</h2>

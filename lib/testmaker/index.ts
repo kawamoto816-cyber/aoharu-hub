@@ -108,3 +108,13 @@ export function testMakerUnitHref(unitId: string): string | undefined {
   UNIT_HREF.set(unitId, href);
   return href ?? undefined;
 }
+
+/**
+ * そのセット（学年・科目）の単元をえらべる範囲テストメーカーのページ。
+ * 1つの学年・教科だけに入っているセットはそのページ、中学の社会のように複数の学年に出るセットは入口、どこにもないセットは undefined。
+ */
+export function testMakerHrefOfSet(setId: string): string | undefined {
+  const hits = [...TESTMAKER_GRADES, ...TESTMAKER_KO].filter((g) => g.sets.some((s) => s.id === setId));
+  if (hits.length === 0) return undefined;
+  return hits.length === 1 ? testMakerHref(hits[0].key) : TESTMAKER_HOME;
+}

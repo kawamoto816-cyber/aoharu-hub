@@ -7,6 +7,9 @@ import { Rich } from "@/components/lecture/Rich";
 import { PrintButton } from "@/components/station/PrintButton";
 import { getLecture } from "@/lib/lecture";
 import { MATOME_HOME, matomeHref, type MatomeSet } from "@/lib/matome/sets";
+import { testMakerHrefOfSet } from "@/lib/testmaker";
+import { YOGO_MIN, yogoOf } from "@/lib/yogo";
+import { yogoCardsHref } from "@/lib/yogo/cards";
 
 // 学年・科目ごとの「一問一答テスト」（2026-12-19 流入づくり F2）。/learn/matome/<set>/test。
 // 問いは単元データの確認の問い（lec.check）だけ。画面では「答えを見る」で開き、印刷では問いのあとに答えのページを出す。
@@ -124,6 +127,18 @@ export function MatomeTest({ set, total }: { set: MatomeSet; total: number }) {
           </span>
           <span aria-hidden="true">→</span>
         </Link>
+        {yogoOf(set).length >= YOGO_MIN && (
+          <Link href={yogoCardsHref(set.id)} className="flex min-h-[44px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+            <span>{set.name}の暗記カード（めくって覚える・印刷して折る）</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
+        {testMakerHrefOfSet(set.id) && (
+          <Link href={testMakerHrefOfSet(set.id)!} className="flex min-h-[44px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">
+            <span>範囲テストメーカー（テスト範囲の単元だけで確認テストを作る）</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
         <Link href={MATOME_HOME} className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
           まとめと一問一答の一覧（小学校・中学校・高校）
         </Link>
