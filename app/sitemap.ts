@@ -48,7 +48,7 @@ import { MATOME_SETS } from "@/lib/matome/sets";
 import { yogoSets } from "@/lib/yogo";
 import { JIGAKU_GRADES } from "@/lib/jigaku";
 import { GAKUNEN_GRADES } from "@/lib/gakunen";
-import { TESTMAKER_GRADES } from "@/lib/testmaker";
+import { TESTMAKER_KEYS } from "@/lib/testmaker";
 import { HT_HOME, HT_RANGES, htRangeHref } from "@/lib/hyakunin/test";
 import { NYUSHI_SUBJECTS } from "@/lib/nyushi";
 import { KYOTSU_SUBJECTS } from "@/lib/kyotsu-chokuzen";
@@ -564,7 +564,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           { url: `${base}${HT_HOME}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
           ...HT_RANGES.map((r) => ({ url: `${base}${htRangeHref(r.key)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
           { url: `${base}/learn/test-maker`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
-          ...TESTMAKER_GRADES.map((g) => ({ url: `${base}/learn/test-maker/${g.key}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
+          ...TESTMAKER_KEYS.map((key) => ({ url: `${base}/learn/test-maker/${key}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
           { url: `${base}/learn/jigaku`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
           ...JIGAKU_GRADES.map((g) => ({ url: `${base}/learn/jigaku/${g.key}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
           { url: `${base}/learn/yogo`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 },

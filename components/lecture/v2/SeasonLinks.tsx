@@ -12,7 +12,7 @@ export function SeasonLinks({ unit, kids }: { unit: string; kids: boolean }) {
   const set = matomeSetOf(unit);
   const name = set ? (set.nameRuby ?? set.name) : "";
   const grade = set ? gakunenOfSet(set.id) : undefined;
-  // 範囲テストメーカー（小1〜中3の単元だけ）。1つの学年の単元なら、この単元をえらんだ状態で開く
+  // 範囲テストメーカー（小1〜中3と高校の単元）。1つの学年・教科の単元なら、この単元をえらんだ状態で開く
   const maker = testMakerUnitHref(unit);
   const makerLabel =
     maker === TESTMAKER_HOME

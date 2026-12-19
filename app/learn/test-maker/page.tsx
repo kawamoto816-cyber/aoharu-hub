@@ -5,7 +5,7 @@ import { SeasonLand } from "@/components/season/SeasonLand";
 import { SendRow } from "@/components/season/SendRow";
 import { gakunenName } from "@/lib/gakunen";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
-import { TESTMAKER_GRADES, TESTMAKER_HOME, testMakerHref, testMakerQCount, testMakerTotals, testMakerUnitCount } from "@/lib/testmaker";
+import { TESTMAKER_GRADES, TESTMAKER_HOME, TESTMAKER_KO, testMakerHref, testMakerQCount, testMakerTotals, testMakerUnitCount } from "@/lib/testmaker";
 
 // /learn/test-maker：範囲テストメーカーの入口（2026-12-20 第5便 L2）。
 // 学校の範囲表のとおりに単元をえらんで、確認テストを印刷する。冬休み明けの課題テスト・実力テスト、学年末テストの前をねらう。
@@ -14,8 +14,8 @@ import { TESTMAKER_GRADES, TESTMAKER_HOME, testMakerHref, testMakerQCount, testM
 const SITE = "https://app.bluespring.co.jp";
 const PAGE_URL = `${SITE}${TESTMAKER_HOME}`;
 const TOTAL = testMakerTotals();
-const TITLE = "範囲テストメーカー｜単元をえらんで確認テストを印刷（小1〜中3・答えつき・無料）｜アオハルラーン";
-const DESC = `学校の範囲表のとおりに単元をえらぶと、確認テストと答えのページを A4 で印刷できます。冬休み明けの課題テスト・実力テスト、学年末テストの前の確かめに。小学1年生〜中学3年生の${TOTAL.units}単元・${TOTAL.qs}問から。同じテストをリンクで渡せます。登録なし・無料。`;
+const TITLE = "範囲テストメーカー｜単元をえらんで確認テストを印刷（小学校〜高校・答えつき・無料）｜アオハルラーン";
+const DESC = `学校の範囲表のとおりに単元をえらぶと、確認テストと答えのページを A4 で印刷できます。冬休み明けの課題テスト・実力テスト、学年末テストの前の確かめに。小学1年生〜高校の${TOTAL.units}単元・${TOTAL.qs.toLocaleString("ja-JP")}問から。同じテストをリンクで渡せます。登録なし・無料。`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -39,7 +39,10 @@ export default function Page() {
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: "範囲テストメーカー（学年）",
-      itemListElement: TESTMAKER_GRADES.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: `${gakunenName(g)}の範囲テストメーカー`, url: `${SITE}${testMakerHref(g.key)}` })),
+      itemListElement: [
+        ...TESTMAKER_GRADES.map((g) => ({ name: `${gakunenName(g)}の範囲テストメーカー`, url: `${SITE}${testMakerHref(g.key)}` })),
+        ...TESTMAKER_KO.map((k) => ({ name: `${k.label}の範囲テストメーカー`, url: `${SITE}${testMakerHref(k.key)}` })),
+      ].map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
     },
   ];
   const groups = [
@@ -50,13 +53,13 @@ export default function Page() {
     <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { label: "範囲テストメーカー" }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <SeasonLand event="testmaker_view" id="index" />
-      <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">テストの前の確かめ（小1〜中3）</p>
+      <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">テストの前の確かめ（小学校〜高校）</p>
       <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">範囲テストメーカー</h1>
       <p className="m-0 mt-2 text-[15px] leading-relaxed text-[#3A3D55]">
         学校の範囲表のとおりに単元をえらぶと、その範囲だけの確認テストができます。答えのページつきで印刷でき、同じテストをリンクで渡すこともできます。登録なし・無料です。
       </p>
       <ol className="m-0 mt-4 grid list-decimal gap-1.5 pl-5 text-[14.5px] leading-relaxed">
-        <li>学年をえらぶ</li>
+        <li>学年をえらぶ（高校は教科をえらぶ）</li>
         <li>範囲表と同じ単元にチェックを入れる（教科ごとに、まとめてえらぶこともできます）</li>
         <li>印刷する。または、リンクをコピーして渡す</li>
       </ol>
@@ -81,6 +84,25 @@ export default function Page() {
           </ul>
         </section>
       ))}
+
+      <section className="mt-6">
+        <h2 className="m-0 text-[17px] font-black">高校（教科ごと）</h2>
+        <ul className="m-0 mt-2 grid list-none gap-2 p-0 sm:grid-cols-2">
+          {TESTMAKER_KO.map((k) => (
+            <li key={k.key}>
+              <Link href={testMakerHref(k.key)} className="flex h-full min-h-[60px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2.5 text-[#15172B] no-underline">
+                <span>
+                  <b className="block text-[16px]">{k.label}</b>
+                  <span className="text-[12.5px] text-[#3A3D55]">
+                    {k.sets.map((s) => s.name).join("・")}　{testMakerUnitCount(k)}単元・{testMakerQCount(k)}問
+                  </span>
+                </span>
+                <span aria-hidden="true" className="font-black text-[#1533B8]">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="mt-8">
         <h2 className="m-0 text-[17px] font-black">冬休み明けのテスト・学年末テストの前に</h2>

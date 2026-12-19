@@ -59,6 +59,34 @@ export default function Page() {
           </li>
         ))}
       </ul>
+      {/* 授業・宿題・学級で使える道具（2026-12-20 第5便 M5）。どれも無料・登録なしのページへの案内だけ。使い方の決まりは、下の「使い方」のまま */}
+      <section aria-labelledby="dogu-h" className="mt-10 max-w-[640px]">
+        <h2 id="dogu-h" className="m-0 text-[18px] font-black">
+          授業・宿題・学級で使える道具
+        </h2>
+        <p className="m-0 mt-2 text-[14px] leading-[1.9]">どれも無料で、登録はいりません。印刷して配れます。</p>
+        <ul className="m-0 mt-3 grid list-none gap-2 p-0">
+          {[
+            { href: "/learn/test-maker", name: "範囲テストメーカー", desc: "テスト範囲の単元をえらんで、確認テストと答えを印刷。えらんだ範囲のまま、リンクで渡せます（小学校〜高校）" },
+            { href: "/learn/gakunen", name: "学年ごとの総復習", desc: "学年の全教科のまとめ・まとめテスト・プリントを1か所に（小1〜中3）" },
+            { href: "/learn/worksheet", name: "単元ごとのプリント", desc: "穴うめ・確認の問い・まちがい直し。答えつき" },
+            { href: "/learn/yogo", name: "用語集と暗記カード", desc: "授業に出てくる重要語の意味。カードは、画面でめくるか、印刷して折って使えます" },
+            { href: "/learn/hyakunin-isshu/test", name: "百人一首テスト メーカー", desc: "番号の範囲をえらんで、下の句・上の句・作者を書くテストを印刷" },
+            { href: "/learn/himekuri", name: "日めくりカウントダウンメーカー", desc: "卒業・入試・テストの日まで「あと何日」を、1日1問つきで掲示" },
+            { href: "/learn/fuyu", name: "冬休みの学習計画メーカー", desc: "学年と教科をえらんで、14日の復習の計画表を印刷" },
+          ].map((x) => (
+            <li key={x.href}>
+              <Link href={x.href} className="flex min-h-[56px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2.5 text-[#15172B] no-underline">
+                <span>
+                  <b className="block text-[15px]">{x.name}</b>
+                  <span className="text-[12.5px] leading-relaxed text-[#3A3D55]">{x.desc}</span>
+                </span>
+                <span aria-hidden="true" className="font-black text-[#1533B8]">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       {/* 図解・まとめ・プリントの使い方（2026-12-19 じゅんさんOK の文案） */}
       <section id="riyo" aria-labelledby="riyo-h" className="mt-10 max-w-[640px] scroll-mt-4 rounded-[16px] border-[1.5px] border-[#15172B] bg-white p-5">
         <h2 id="riyo-h" className="m-0 text-[18px] font-black">

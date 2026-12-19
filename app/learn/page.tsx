@@ -191,7 +191,7 @@ export default function LearnHub() {
                 { href: "/learn/jigaku", name: "自学ノートのネタ（小1〜中3）", desc: "学年と教科ごとのテーマと、まとめ方の例" },
                 { href: "/learn/yogo", name: "学年・科目ごとの用語集", desc: "授業に出てくる重要語の意味を、単元の順に" },
                 { href: "/learn/ato-nannichi", name: "試験まであと何日", desc: "共通テスト・英検・公立高校入試の日と、のこりの日数" },
-                { href: "/learn/test-maker", name: "範囲テストメーカー（小1〜中3）", desc: "テスト範囲の単元をえらんで、確認テストを答えつきで印刷" },
+                { href: "/learn/test-maker", name: "範囲テストメーカー（小学校〜高校）", desc: "テスト範囲の単元をえらんで、確認テストを答えつきで印刷" },
                 { href: "/learn/himekuri", name: "日めくりカウントダウンメーカー", desc: "卒業・入試まで「あと何日」を、1日1問つきの日めくりにして印刷" },
                 ...(KOKO_PUBLIC ? [{ href: "/learn/koko-guide", name: "公立高校入試の日程と配点", desc: "令和9年度。都道府県ごとに、教育委員会の実施要綱から" }] : []),
                 { href: "/learn/eiken-writing", name: "英検ライティングの語数カウント", desc: "3級の英作文・2級の英文要約を、4つの観点で自分で確かめる" },

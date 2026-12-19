@@ -31,7 +31,9 @@ const asSeed = (v: unknown): number => {
   return Number.isInteger(n) && n >= 0 && n < SEEDS ? n : 0;
 };
 
-export function TestMaker({ gradeKey, gradeLabel, kids, sets, path }: { gradeKey: string; gradeLabel: string; kids: boolean; sets: TmSet[]; path: string }) {
+export function TestMaker({ gradeKey, gradeLabel, kids, sets, path, ko = false }: { gradeKey: string; gradeLabel: string; kids: boolean; sets: TmSet[]; path: string; ko?: boolean }) {
+  // 高校のページでは、科目（数学Ⅰ・物理基礎など）が「教科」の位置に入る
+  const kyoka = ko ? "科目" : "教科";
   const total = useMemo(() => sets.reduce((a, s) => a + s.units.length, 0), [sets]);
   const starts = useMemo(() => {
     let n = 0;
@@ -169,7 +171,7 @@ export function TestMaker({ gradeKey, gradeLabel, kids, sets, path }: { gradeKey
       }
     : {
         step1: "1. 範囲の単元をえらぶ",
-        hint1: "学校の範囲表を見て、同じ単元にチェックを入れます。教科の名前をおすと、単元の一覧が開きます。",
+        hint1: `学校の範囲表を見て、同じ単元にチェックを入れます。${kyoka}の名前をおすと、単元の一覧が開きます。`,
         all: "ぜんぶえらぶ",
         none: "はずす",
         picked: "えらんだ",
@@ -178,7 +180,7 @@ export function TestMaker({ gradeKey, gradeLabel, kids, sets, path }: { gradeKey
         q: "問",
         order: "並べ方",
         orderR: "範囲の順",
-        orderM: "教科の中でまぜる",
+        orderM: `${kyoka}の中でまぜる`,
         title: "テストの題（紙に印刷されます）",
         titleNote: "題は、この端末の中にだけ残ります。",
         titleDefault: "確認テスト",
