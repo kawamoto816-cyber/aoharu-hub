@@ -22,6 +22,7 @@ export interface CountdownItem {
 
 /** 県別ガイドの id → 学力検査の日（ガイドの「日程」に書いてある日と同じ）と、その呼び名 */
 const KOKO_EXAM: Record<string, { date: string; dateText: string; name: string }> = {
+  chiba: { date: "2027-02-16", dateText: "2027年2月16日（火）・17日（水）", name: "学力検査（本検査）" },
   gunma: { date: "2027-02-16", dateText: "2027年2月16日（火）・17日（水）", name: "検査（全日制）" },
   kanagawa: { date: "2027-02-16", dateText: "2027年2月16日（火）", name: "共通検査（学力検査）" },
   tokyo: { date: "2027-02-21", dateText: "2027年2月21日（日）", name: "学力検査（第一次・分割前期）" },
