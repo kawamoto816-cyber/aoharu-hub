@@ -8,16 +8,32 @@ import type { ExamPoolSection } from "../pool/types";
 // pick で毎回ちがう組み合わせになるようにする (同じ回は同じ問題・おまかせは毎回ちがう)。
 
 export type UnivTier = "早慶上智" | "MARCH" | "国公立";
-export type UnivKamoku = "英語" | "国語" | "日本史" | "世界史" | "数学（文系）" | "数学（理系）";
+export type UnivKamoku =
+  | "英語"
+  | "国語"
+  | "日本史"
+  | "世界史"
+  | "地理"
+  | "数学（文系）"
+  | "数学（理系）"
+  | "物理"
+  | "化学"
+  | "生物"
+  | "地学";
 
 /** 科目 → 範囲 (lib/school 高校の教科 key) と模試の教科 */
-export const KAMOKU_SCOPE: Record<UnivKamoku, { subjectKey: string; subject: "eng" | "ja" | "soc" | "math" }> = {
+export const KAMOKU_SCOPE: Record<UnivKamoku, { subjectKey: string; subject: "eng" | "ja" | "soc" | "math" | "sci" }> = {
   英語: { subjectKey: "english", subject: "eng" },
   国語: { subjectKey: "kokugo", subject: "ja" },
   日本史: { subjectKey: "geohist", subject: "soc" },
   世界史: { subjectKey: "geohist", subject: "soc" },
   "数学（文系）": { subjectKey: "math", subject: "math" },
   "数学（理系）": { subjectKey: "math", subject: "math" },
+  地理: { subjectKey: "geohist", subject: "soc" },
+  物理: { subjectKey: "science", subject: "sci" },
+  化学: { subjectKey: "science", subject: "sci" },
+  生物: { subjectKey: "science", subject: "sci" },
+  地学: { subjectKey: "science", subject: "sci" },
 };
 
 export interface UnivExam {
