@@ -4,7 +4,7 @@ import type { QuestionB, Skill, SolutionStep } from "@/lib/moshi/types";
 
 // 大阪大学型 英語（国公立・2次試験）。文学部の個別学力検査の傾向を参考にした形式（英文・和文・設問はすべて書き下ろし）。
 //   105分・150点・大問4題。I 英文和訳（下線部）、II 長文総合読解（空所・語の意味・下線部和訳・内容説明（日本語）・内容一致）、
-//   III 自由英作文（70語程度）、IV 和文英訳（文学部向けの随筆調の日本文）。
+//   III 自由英作文（80語程度）、IV 和文英訳（文学部向けの随筆調の日本文）。
 //   英文の題材・登場する町や人物はすべて架空。実在の人物の発言は使っていない。
 // 参考:
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8 （令和8年度の問題。2026年度の英語（外国語学部以外）は大問4題＝和訳2・長文読解・自由英作文80語程度・和文英訳で、
@@ -597,35 +597,35 @@ Of course, a handful of volunteers cannot solve the problem of waste on their ow
 ];
 
 // =====================================================================
-// 第3問　自由英作文（70語程度で意見を述べる）
+// 第3問　自由英作文（80語程度で意見を述べる）
 // =====================================================================
 
-const ES_LEAD = "次の問いについて、あなたの考えを70語程度の英語で書け。";
+const ES_LEAD = "次の問いについて、あなたの考えを80語程度の英語で書け。";
 const esRubric = (stance: string[]): Rub => [
   ["問いに正面から答え、立場・主張がはっきりしている", 4, stance],
   ["理由・具体例で主張を支え、論理がつながっている", 5, ["because", "For example", "However"]],
   ["文法・語法・つづりの誤りが少ない", 4, []],
-  ["語数（70語程度）を守り、まとまりがある", 2, []],
+  ["語数（80語程度）を守り、まとまりがある", 2, []],
 ];
 const ES = (id: string, d: 2 | 3, q: string, model: string, stance: string[], point: string, st: St[]): QuestionB =>
-  Wr(id, d, U.jiyu, `${ES_LEAD}\n問い：${q}`, { min: 60, max: 80, unit: "語" }, model, esRubric(stance), point, st, 900);
+  Wr(id, d, U.jiyu, `${ES_LEAD}\n問い：${q}`, { min: 70, max: 95, unit: "語" }, model, esRubric(stance), point, st, 900);
 
 const P3: ExamPoolSection[] = [
   sec(3, "es-study", U.jiyu, "自由英作文（学ぶこと）", ES_LEAD, null, [
     ES("alone", 2, "Is it better for students to study alone or with friends? Explain your opinion with reasons.",
-      "I think it is better to study alone most of the time. When I study by myself, I can focus on the topics I find difficult and move at my own pace. With friends, it is easy to start chatting and waste time. However, studying with friends is useful just before a test, because we can quiz each other and explain ideas, which helps us remember them.",
+      "I think it is better to study alone most of the time. When I study by myself, I can focus on the topics I find difficult and move at my own pace. With friends, it is easy to start chatting and waste time. However, studying with friends is useful just before a test, because we can quiz each other and explain ideas, which helps us remember them. In short, I study alone to learn and with friends to check what I have learned.",
       ["I think", "better to study alone"], "立場→理由→反対側の利点で締める", [
         ["構成", "① 立場 ② 理由（{{自分のペース}}） ③ 反対側の欠点 ④ 条件つきの利点。"],
-        ["語数", "70語程度は{{4〜5文}}。理由は1〜2つにしぼる。"],
+        ["語数", "80語程度は{{5〜6文}}。理由は1〜2つにしぼる。"],
       ]),
     ES("parttime", 2, "Should high school students be allowed to have part-time jobs? Explain your opinion.",
-      "I believe high school students should be allowed to have part-time jobs, as long as the work does not interfere with their studies. Working in a shop or restaurant teaches young people how to communicate with customers and take responsibility. They also learn the value of money, because they realize how hard it is to earn. Schools could set a limit of, for example, ten hours a week.",
+      "I believe high school students should be allowed to have part-time jobs, as long as the work does not interfere with their studies. Working in a shop or restaurant teaches young people how to communicate with customers and take responsibility. They also learn the value of money, because they realize how hard it is to earn. Schools could set a limit of, for example, ten hours a week, so that work and study can both be managed.",
       ["I believe", "should be allowed"], "条件（as long as）で主張に幅をもたせる", [
         ["条件", "{{as long as}} the work does not interfere with their studies：条件つき賛成。"],
         ["具体化", "{{ten hours a week}} のように具体的な提案で締めると説得力が増す。"],
       ]),
     ES("outside", 3, "What is one important thing you have learned outside the classroom? Describe it and explain why it matters to you.",
-      "One important thing I learned outside the classroom is how to work with people who are different from me. Last summer I volunteered at a local festival, and my team included elderly residents and young children. At first we disagreed about almost everything, but by listening carefully we found a way to cooperate. This experience taught me that patience is just as important as knowledge.",
+      "One important thing I learned outside the classroom is how to work with people who are different from me. Last summer I volunteered at a local festival, and my team included elderly residents and young children. At first we disagreed about almost everything, but by listening carefully we found a way to cooperate. This experience taught me that patience is just as important as knowledge, and that lessons like this are hard to find in a textbook.",
       ["One important thing I learned"], "経験型は「何を→いつどこで→どう変わった」", [
         ["構成", "① 学んだこと ② {{具体的な経験}} ③ どう乗りこえたか ④ {{学び}}の一般化。"],
         ["時制", "経験は{{過去形}}、学びは現在形（patience {{is}} …）。"],
@@ -634,19 +634,19 @@ const P3: ExamPoolSection[] = [
 
   sec(3, "es-tech", U.jiyu, "自由英作文（技術と暮らし）", ES_LEAD, null, [
     ES("translate", 3, "Now that machine translation is improving rapidly, is it still necessary to learn foreign languages? Explain your opinion.",
-      "I think it is still necessary to learn foreign languages. Machine translation is convenient for reading signs or simple messages, but it cannot replace the experience of talking directly with someone. When we learn a language, we also learn how its speakers think and what they value. Moreover, a translation app may make mistakes that we cannot notice unless we understand the language ourselves.",
+      "I think it is still necessary to learn foreign languages. Machine translation is convenient for reading signs or simple messages, but it cannot replace the experience of talking directly with someone. When we learn a language, we also learn how its speakers think and what they value. Moreover, a translation app may make mistakes that we cannot notice unless we understand the language ourselves, which can lead to serious misunderstandings.",
       ["I think", "still necessary"], "相手の利点を認めてから反論する", [
         ["譲歩", "Machine translation is {{convenient}} …, {{but}} it cannot replace …。"],
         ["理由を2つ", "① 話し手の{{考え方}}を学べる ② 訳の{{誤りに気づける}}。Moreover でつなぐ。"],
       ]),
     ES("ebooks", 2, "Do you prefer reading paper books or electronic books? Explain why.",
-      "I prefer reading paper books. When I hold a printed book, I can easily see how much I have read and turn back to a page I want to check. I also find it easier to concentrate, because a paper book does not show notifications or tempt me to open other apps. Electronic books are light and convenient for travel, but for serious reading I choose paper.",
+      "I prefer reading paper books. When I hold a printed book, I can easily see how much I have read and turn back to a page I want to check. I also find it easier to concentrate, because a paper book does not show notifications or tempt me to open other apps. Electronic books are light and convenient for travel, but for serious reading I choose paper without hesitation, because it is the format in which I remember most.",
       ["I prefer"], "比較の問いは「選ぶ側の利点＋相手の利点」", [
         ["理由", "① {{ページを行き来しやすい}} ② {{集中しやすい}}。"],
         ["締め", "相手の利点（{{light and convenient}}）を認め、but で自分の選択にもどる。"],
       ]),
     ES("phone-age", 3, "At what age should children be given their own smartphones? Explain your opinion.",
-      "In my opinion, children should not have their own smartphones until they are about thirteen. Younger children may find it difficult to control how much time they spend on games and videos, which can affect their sleep and studies. In addition, they may not understand the risks of sharing personal information online. Until then, parents can give them a simple phone that can only make calls and send messages.",
+      "In my opinion, children should not have their own smartphones until they are about thirteen. Younger children may find it difficult to control how much time they spend on games and videos, which can affect their sleep and studies. In addition, they may not understand the risks of sharing personal information online. Until then, parents can give them a simple phone that can only make calls and send messages, which is enough for safety.",
       ["In my opinion", "until they are"], "年齢など数で答える問いは、数を最初に示す", [
         ["答え", "not … {{until they are about thirteen}}：問いに数で正面から答える。"],
         ["代案", "それまでは{{通話とメッセージだけの電話}}、と現実的な代案で締める。"],
@@ -655,19 +655,19 @@ const P3: ExamPoolSection[] = [
 
   sec(3, "es-life", U.jiyu, "自由英作文（社会と暮らし）", ES_LEAD, null, [
     ES("city", 2, "Would you rather live in a big city or in the countryside in the future? Explain why.",
-      "I would rather live in the countryside in the future. In a big city, people are always busy, and housing is expensive and small. In the countryside, I could live in a larger house, grow my own vegetables and enjoy clean air. Thanks to the internet, many jobs can now be done from anywhere, so living far from the city no longer means giving up a good career.",
+      "I would rather live in the countryside in the future. In a big city, people are always busy, and housing is expensive and small. In the countryside, I could live in a larger house, grow my own vegetables and enjoy clean air. Thanks to the internet, many jobs can now be done from anywhere, so living far from the city no longer means giving up a good career, as it once did.",
       ["I would rather"], "予想される反論（仕事）に先回りして答える", [
         ["対比", "都会の欠点（{{busy・expensive}}）と田舎の利点（{{larger house・clean air}}）。"],
         ["先回り", "「田舎では仕事がない」という反論に {{Thanks to the internet}} で答える。"],
       ]),
     ES("transport", 3, "Should public transport be free for everyone? Explain your opinion.",
-      "I do not think public transport should be completely free for everyone. Running trains and buses costs a great deal of money, and if passengers paid nothing, taxes would have to rise sharply. However, I believe fares should be free or much cheaper for children, students and elderly people, who often cannot drive. This would help those who need transport most without placing too heavy a burden on public finances.",
+      "I do not think public transport should be completely free for everyone. Running trains and buses costs a great deal of money, and if passengers paid nothing, taxes would have to rise sharply. However, I believe fares should be free or much cheaper for children, students and elderly people, who often cannot drive. This would help those who need transport most without placing too heavy a burden on public finances, which seems a fair balance.",
       ["I do not think"], "全面賛成・反対でなく「一部なら」という立場も可", [
         ["立場", "{{completely free for everyone}} には反対、しかし一部の人には賛成。"],
         ["仮定法", "if passengers {{paid}} nothing, taxes {{would have to}} rise：仮定法過去で結果を示す。"],
       ]),
     ES("company", 2, "Would you rather work for a large company or start your own business? Explain why.",
-      "I would rather work for a large company, at least at the beginning of my career. A large company can offer training, a stable income and the chance to work with experienced colleagues. These things would help me build skills and confidence. Starting a business is exciting, but it is risky for someone with little experience. After learning from others for some years, I might consider starting my own.",
+      "I would rather work for a large company, at least at the beginning of my career. A large company can offer training, a stable income and the chance to work with experienced colleagues. These things would help me build skills and confidence. Starting a business is exciting, but it is risky for someone with little experience. After learning from others for some years, I might consider starting my own company with far better preparation.",
       ["I would rather"], "時間の幅（at first / later）で立場を整理する", [
         ["立場", "{{at least at the beginning of my career}}：時期をしぼった立場。"],
         ["締め", "起業の魅力を認めつつ、{{経験を積んでから}}と将来の展望で締める。"],
@@ -676,7 +676,7 @@ const P3: ExamPoolSection[] = [
 
   sec(3, "es-values", U.jiyu, "自由英作文（ものの考え方）", ES_LEAD, null, [
     ES("friend", 2, "What makes a good friend? Explain your idea with an example.",
-      "In my view, a good friend is someone who tells you the truth even when it is hard to hear. Anyone can praise you when things go well, but a true friend will point out your mistakes kindly because they care about you. For example, when I was about to quit my club, a friend honestly told me that I would regret it. Her advice helped me stay and grow.",
+      "In my view, a good friend is someone who tells you the truth even when it is hard to hear. Anyone can praise you when things go well, but a true friend will point out your mistakes kindly because they care about you. For example, when I was about to quit my club, a friend honestly told me that I would regret it. Her advice was not easy to hear, but it helped me stay in the club and grow.",
       ["In my view", "a good friend is"], "定義の問いは「AとはBだ」を1文目で", [
         ["定義", "a good friend is {{someone who tells you the truth}}：関係詞で定義を1文に。"],
         ["例", "{{For example}}, when I was about to quit my club …：自分の経験で裏づける。"],
@@ -857,7 +857,7 @@ export const U_HANDAI_EIGO: UnivExam = {
   tier: "国公立",
   order: 112,
   basis: "文学部の傾向を参考",
-  format: "大問4題・105分・150点。英文和訳、長文総合読解（和訳・内容説明）、70語程度の自由英作文、随筆の和文英訳。",
+  format: "大問4題・105分・150点。英文和訳、長文総合読解（和訳・内容説明）、80語程度の自由英作文、随筆の和文英訳。",
   minutes: 105,
   groups: ["語彙", "文法", "技能"],
   sections: [
