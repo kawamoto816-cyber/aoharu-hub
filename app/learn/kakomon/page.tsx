@@ -147,7 +147,7 @@ export default async function KakomonHomePage({
         <Link href="/learn/niji" className="font-bold text-[#1533B8]">
           2次試験の過去問チャレンジ
         </Link>
-        （試し：京都大学 2026年度 全科目、東京大学ほか追加中）へ。
+        （試し：京都大学・東京大学 2026年度、ほかの大学も追加中）へ。
       </p>
     </LearnShell>
   );

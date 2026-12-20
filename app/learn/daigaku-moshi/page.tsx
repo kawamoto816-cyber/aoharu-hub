@@ -27,7 +27,7 @@ export default function DaigakuMoshiPage() {
         <>
           <aside aria-label="過去問チャレンジ" className="mt-6 max-w-[720px] rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4">
           <p className="m-0 text-[15px] font-black">2次試験の過去問チャレンジ</p>
-          <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">本物の2次試験（いまは京都大学 2026年度の全科目と、東京大学の一部。ほかの国公立大学も順に追加中）を、大学のページの問題で時間を計って解き、設問ごとに自己採点します。落とした点を単元と「記述の階段」の段に分けて、次にやることを出します。</p>
+          <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">本物の2次試験（いまは京都大学 2026年度の全科目と、東京大学 2026年度の英語をのぞく全科目。ほかの国公立大学も順に追加中）を、大学のページの問題で時間を計って解き、設問ごとに自己採点します。落とした点を単元と「記述の階段」の段に分けて、次にやることを出します。</p>
           <Link href="/learn/niji" className="mt-2 inline-flex min-h-[40px] items-center rounded-[10px] border-[1.5px] border-[#15172B] bg-white px-3 text-[13px] font-black text-[#15172B] no-underline">
             過去問チャレンジを開く →
           </Link>
