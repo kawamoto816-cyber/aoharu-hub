@@ -10,6 +10,7 @@ import { KYOTO_2026_MATH_RI } from "./kyoto-2026-math-ri";
 import { KYOTO_2026_NIHONSHI } from "./kyoto-2026-nihonshi";
 import { KYOTO_2026_PHY } from "./kyoto-2026-phy";
 import { KYOTO_2026_SEKAISHI } from "./kyoto-2026-sekaishi";
+import { TODAI_2026_MATH_BUN } from "./todai-2026-math-bun";
 import { TODAI_2026_MATH_RI } from "./todai-2026-math-ri";
 import type { NijiExam } from "./types";
 
@@ -27,6 +28,7 @@ export const NIJI: NijiExam[] = [
   KYOTO_2026_KOKUGO_BUN,
   KYOTO_2026_KOKUGO_RI,
   TODAI_2026_MATH_RI,
+  TODAI_2026_MATH_BUN,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */
