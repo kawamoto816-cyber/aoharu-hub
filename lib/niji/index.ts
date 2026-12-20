@@ -19,6 +19,7 @@ import { TODAI_2026_SEKAISHI } from "./todai-2026-sekaishi";
 import { TODAI_2026_CHIRI } from "./todai-2026-chiri";
 import { TODAI_2025_MATH_RI } from "./todai-2025-math-ri";
 import { TODAI_2025_MATH_BUN } from "./todai-2025-math-bun";
+import { TODAI_2025_KOKUGO_RI } from "./todai-2025-kokugo-ri";
 import { TODAI_2026_PHY } from "./todai-2026-phy";
 import { TODAI_2026_KOKUGO_RI } from "./todai-2026-kokugo-ri";
 import { TODAI_2026_MATH_BUN } from "./todai-2026-math-bun";
@@ -51,6 +52,7 @@ export const NIJI: NijiExam[] = [
   TODAI_2026_CHIRI,
   TODAI_2025_MATH_RI,
   TODAI_2025_MATH_BUN,
+  TODAI_2025_KOKUGO_RI,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */
