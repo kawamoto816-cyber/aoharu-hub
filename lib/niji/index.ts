@@ -33,6 +33,7 @@ import { HANDAI_2026_MATH_BUN } from "./handai-2026-math-bun";
 import { HANDAI_2026_PHY } from "./handai-2026-phy";
 import { HANDAI_2026_CHEM } from "./handai-2026-chem";
 import { HANDAI_2026_BIO } from "./handai-2026-bio";
+import { HANDAI_2026_KOKUGO_BUN } from "./handai-2026-kokugo-bun";
 import { TODAI_2026_PHY } from "./todai-2026-phy";
 import { TODAI_2026_KOKUGO_RI } from "./todai-2026-kokugo-ri";
 import { TODAI_2026_MATH_BUN } from "./todai-2026-math-bun";
@@ -79,6 +80,7 @@ export const NIJI: NijiExam[] = [
   HANDAI_2026_PHY,
   HANDAI_2026_CHEM,
   HANDAI_2026_BIO,
+  HANDAI_2026_KOKUGO_BUN,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */
