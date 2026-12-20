@@ -11,7 +11,8 @@ import type { Question } from "@/lib/moshi/types";
 //   漢文: 史記 項羽本紀「四面楚歌」・十八史略「臥薪嘗胆」・十八史略「蘇秦」（白文に返り点を（ ）で添え、送り仮名は省いた）
 // 字数は、解答欄の大きさの目安として「〜字以内」で示した（本番は字数指定のない問いが多い）。
 // 参考にした形式の情報（問題文・設問文・本文は使っていない）:
-//   https://jyuke-labo.com/daigakujyukentaisaku/osakadaigaku/kokugo/  （文学部：120分・150点、現代文2題（評論・小説）＋古文＋漢文、全問記述、字数制限なし）
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8  （令和8年度の問題。文学部の国語は4題＝評論・小説・古文（歌論）・漢文で、字数制限はなく解答欄の大きさに合わせる形。
+//     人間科学部・外国語学部・法学部・経済学部は3題＝評論2題＋古文で漢文がなく、こちらは字数制限つき。2026/12 に原本で確認した）
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/tjk9xo/@@download/file  （令和7年度 国語（文学部）解答例：I評論・II小説・III古文・IV漢文）
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/tvbnoe/@@download/file  （令和6年度 国語（文学部）解答例：同じく4題構成）
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/mh1euz/@@download/file  （令和6年度 国語（他学部）解答例・出題の意図：評論2題＋古文）

@@ -8,8 +8,8 @@ import type { Difficulty, NumQ, QuestionC } from "@/lib/moshi/types";
 // 問題はすべてこの型のために作ったオリジナル (過去問の文・数値・設定は使っていない)。答えはすべて sympy で検算した。
 // 参考:
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/9o1vy3/@@download/file (大阪大学 一般選抜 学生募集要項: 個別学力検査の教科・科目と配点)
-//   https://jyuke-labo.com/daigakujyukentaisaku/osakadaigaku/suugaku/ (阪大数学の傾向: 文系は90分・大問3題の記述式)
-//   https://jyuke-labo.com/daigakujyukentaisaku/osakadaigaku/kamokubetsu/ (阪大の科目別の傾向と対策)
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8 (令和8年度の問題。数学（文系）は大問3題で、冊子に配点率30%・35%・35% の記載がある。
+//     第2問は理系と共通の問題だった。2026/12 に原本で確認した)
 
 const KEY = "handai-sugaku-bun";
 const TAG = (i: number) => `${KEY}:${i}`;

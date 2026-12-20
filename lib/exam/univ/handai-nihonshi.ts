@@ -9,7 +9,8 @@ import type { QuestionC } from "@/lib/moshi/types";
 // 参考:
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/rdvbt/@@download/file (令和7年度 地理歴史 解答例・出題の意図: 日本史は大問4題・古代〜近現代)
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/ocrbub/@@download/file (令和6年度 地理歴史 解答例・出題の意図)
-//   https://jyuke-labo.com/daigakujyukentaisaku/osakadaigaku/nihonshi/ (90分・大問4題・各200字程度の論述)
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8 (令和8年度の問題。日本史は4題とも「200字程度」の論述のみで、
+//     原始・中世・近世・近現代から1題ずつ。「〜と対比して」「背景にふれて」という条件がつく。2026/12 に原本で確認した)
 
 const KEY = "handai-nihonshi";
 const TAG = (i: number) => `${KEY}:${i}`;

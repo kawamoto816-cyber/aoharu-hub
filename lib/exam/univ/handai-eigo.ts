@@ -7,8 +7,8 @@ import type { QuestionB, Skill, SolutionStep } from "@/lib/moshi/types";
 //   III 自由英作文（70語程度）、IV 和文英訳（文学部向けの随筆調の日本文）。
 //   英文の題材・登場する町や人物はすべて架空。実在の人物の発言は使っていない。
 // 参考:
-//   https://jyuke-labo.com/daigakujyukentaisaku/osakadaigaku/eigo/ （大問4題：英文和訳・長文読解・自由英作文70語程度・和文英訳。文学部は105分で和文英訳の一部が独自）
-//   https://jyuke-labo.com/daigakujyukentaisaku/osakadaigaku/bungakubu/ （文学部の個別学力検査：外国語150点・105分）
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8 （令和8年度の問題。2026年度の英語（外国語学部以外）は大問4題＝和訳2・長文読解・自由英作文80語程度・和文英訳で、
+//     和文英訳(B)は文学部の志願者とそれ以外で問題が分かれる。外国語学部は別冊子で、これにリスニングを加えた5題。2026/12 に原本で確認した）
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/UOsaka_youkou2026.pdf/@@download/file （一般選抜 学生募集要項）
 
 const U = {

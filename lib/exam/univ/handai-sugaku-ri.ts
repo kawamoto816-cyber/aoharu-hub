@@ -9,9 +9,9 @@ import type { Difficulty, NumQ, QuestionC } from "@/lib/moshi/types";
 // 問題はすべてこの型のために作ったオリジナル (過去問の文・数値・設定は使っていない)。答えはすべて sympy で検算した。
 // 参考:
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/9o1vy3/@@download/file (大阪大学 一般選抜 学生募集要項: 個別学力検査の教科・科目と配点)
-//   https://jyuke-labo.com/daigakujyukentaisaku/osakadaigaku/kamokubetsu/ (阪大の科目別の傾向: 理系数学は150分・大問5題の記述式)
-//   https://jyuke-labo.com/daigakujyukentaisaku/osakadaigaku/rigakubu/ (阪大理学部の配点と対策)
-//   https://passnavi.obunsha.co.jp/univ/0590/subject/ (大阪大学の入試科目)
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8 (令和8年度の問題。数学（理系）は大問5題で、冊子に「各配点率20%」の記載がある。
+//     2026年度の出題は 微分積分（面積の最大）・空間ベクトル・場合分けのある方程式・定積分と極限・確率 だった。
+//     複素数平面は2026年度には出ていない。2026/12 に原本で確認した)
 
 const KEY = "handai-sugaku-ri";
 const TAG = (i: number) => `${KEY}:${i}`;

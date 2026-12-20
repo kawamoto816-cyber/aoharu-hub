@@ -10,7 +10,8 @@ import type { Difficulty, QuestionB, QuestionC, Skill } from "@/lib/moshi/types"
 // 参考:
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/rdvbt/@@download/file (令和7年度 地理歴史 解答例・出題の意図: 世界史は大問3題、歴史総合を含む)
 //   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/ocrbub/@@download/file (令和6年度 地理歴史 解答例・出題の意図: 語句記述・選択・史料論述の混在)
-//   https://jyuke-labo.com/daigakujyukentaisaku/osakadaigaku/sekaishi/ (90分・選択と論述の混在・論述は40〜300字程度)
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8 (令和8年度の問題。世界史は3題で、Ⅰ・Ⅱは文学部と外国語学部で共通、Ⅲだけ学部別。
+//     論述は70字・150字・200字程度。Ⅲは史料や絵画を読み解かせる。2026/12 に原本で確認した)
 
 const K: Skill = "知識・技能";
 const T: Skill = "思考・判断・表現";
