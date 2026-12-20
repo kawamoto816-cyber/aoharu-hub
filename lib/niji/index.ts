@@ -10,6 +10,7 @@ import { KYOTO_2026_MATH_RI } from "./kyoto-2026-math-ri";
 import { KYOTO_2026_NIHONSHI } from "./kyoto-2026-nihonshi";
 import { KYOTO_2026_PHY } from "./kyoto-2026-phy";
 import { KYOTO_2026_SEKAISHI } from "./kyoto-2026-sekaishi";
+import { TODAI_2026_MATH_RI } from "./todai-2026-math-ri";
 import type { NijiExam } from "./types";
 
 export const NIJI: NijiExam[] = [
@@ -25,5 +26,33 @@ export const NIJI: NijiExam[] = [
   KYOTO_2026_EIGO,
   KYOTO_2026_KOKUGO_BUN,
   KYOTO_2026_KOKUGO_RI,
+  TODAI_2026_MATH_RI,
 ];
+
+/** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */
+export const NIJI_UNIV_ORDER = [
+  "東京大学",
+  "京都大学",
+  "大阪大学",
+  "一橋大学",
+  "東北大学",
+  "名古屋大学",
+  "九州大学",
+  "北海道大学",
+  "神戸大学",
+];
+
+/** 大学ごとにまとめた一覧（大学の順は NIJI_UNIV_ORDER、科目の順は NIJI の並び） */
+export function nijiByUniv(): { univ: string; exams: NijiExam[] }[] {
+  const order = [...NIJI_UNIV_ORDER, ...NIJI.map((e) => e.univ)];
+  const seen = new Set<string>();
+  const out: { univ: string; exams: NijiExam[] }[] = [];
+  for (const u of order) {
+    if (seen.has(u)) continue;
+    seen.add(u);
+    const exams = NIJI.filter((e) => e.univ === u);
+    if (exams.length) out.push({ univ: u, exams });
+  }
+  return out;
+}
 export const getNiji = (id: string) => NIJI.find((e) => e.id === id);

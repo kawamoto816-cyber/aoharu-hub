@@ -242,7 +242,7 @@ export default function LearnHub() {
             {[
               { href: "/learn/koko-nyushi", tag: "中3向け", name: "公立高校入試", desc: "東京都立高校 令和8年度・5教科" },
               { href: "/learn/kakomon", tag: "高校向け", name: "共通テスト", desc: "令和6〜8年度・マークシートで自動採点" },
-              { href: "/learn/niji", tag: "高校向け", name: "国公立2次", desc: "京都大学 2026年度・全科目" },
+              { href: "/learn/niji", tag: "高校向け", name: "国公立2次", desc: "京都大学 2026年度・全科目、東京大学（作成中）" },
             ].map((x) => (
               <li key={x.href}>
                 <Link href={x.href} className="flex h-full flex-col gap-1 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3 text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]">

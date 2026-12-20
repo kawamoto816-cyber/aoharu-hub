@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
-import { NIJI } from "@/lib/niji";
+import { nijiByUniv } from "@/lib/niji";
 
 // /learn/niji: 国公立2次試験の過去問チャレンジの入口。試しの公開なので、検索には出さない。
 
@@ -31,28 +31,38 @@ export default function NijiHubPage() {
       <p className="m-0 mt-2 text-[14px] leading-relaxed text-[#3A3D55]">
         志望校の本番の問題を先に解き、設問ごとに自己採点して、落とした点を単元に分けます。記述は「書けた項目」のチェック表で部分点を出し、落とした理由（方針・計算・時間）に合わせて、次にやることを出します。
       </p>
-      <ul className="m-0 mt-4 grid list-none gap-2 p-0">
-        {NIJI.map((e) => (
-          <li key={e.id}>
-            <Link
-              href={`/learn/niji/${e.id}`}
-              className="flex items-center justify-between gap-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4 text-[#15172B] no-underline"
-            >
-              <span>
-                <b className="block text-[16px]">
-                  {e.univ} {e.year}　{e.subject}
-                </b>
-                <span className="text-[12.5px] text-[#5A5D75]">
-                  {e.kind}・{e.minutes}分・大問{e.daimon.length}題
-                </span>
-              </span>
-              <span className="text-[13px] font-black text-[#1533B8]">
-                ひらく →
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {nijiByUniv().map((g) => (
+        <section key={g.univ} className="mt-5">
+          <h2 className="m-0 text-[17px] font-black text-[#15172B]">
+            {g.univ}
+            <span className="ml-2 text-[12px] font-bold text-[#5A5D75]">
+              {g.exams.length}科目
+            </span>
+          </h2>
+          <ul className="m-0 mt-2 grid list-none gap-2 p-0">
+            {g.exams.map((e) => (
+              <li key={e.id}>
+                <Link
+                  href={`/learn/niji/${e.id}`}
+                  className="flex items-center justify-between gap-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4 text-[#15172B] no-underline"
+                >
+                  <span className="min-w-0">
+                    <b className="block text-[16px]">
+                      {e.year}　{e.subject}
+                    </b>
+                    <span className="text-[12.5px] text-[#5A5D75]">
+                      {e.kind}・{e.minutes}分・大問{e.daimon.length}題
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-[13px] font-black text-[#1533B8]">
+                    ひらく →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       <p className="m-0 mt-4 rounded-[12px] border border-[#B9C3E8] bg-[#F1F4FD] p-3 text-[13px] leading-relaxed text-[#15172B]">
         国語・英語の記述や、地理・歴史の論述で点が取れないときは、
         <Link href="/learn/kijutsu" className="font-bold text-[#1533B8]">
