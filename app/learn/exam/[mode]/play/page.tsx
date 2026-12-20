@@ -8,6 +8,7 @@ import { ExamGate } from "@/components/exam/ExamGate";
 import { buildExamRound, EXAM_HOME, examPlayHref, getMode, NOTICE_COMMON, type ExamChoice, type ModeId } from "@/lib/exam";
 import { hasUnitMoshi, unitMoshiHref, unitView } from "@/lib/moshi/unit";
 import { freshSeed, parseSeed } from "@/lib/moshi/rng";
+import { getUnivExam } from "@/lib/exam/univ";
 
 // /learn/exam/<mode>/play?s=教科&l=学校&u=単元,単元&m=分&seed=123: 試験モードの本番画面。
 // 組み立て (lib/exam/build.ts) はサーバー側、解く・採点・時間切れの自動提出・結果の保存はクライアント (MoshiPlay の examMode)。
@@ -72,6 +73,9 @@ export default async function ExamPlayPage({ params, searchParams }: { params: P
   for (const u of round.exam.units) units[u] = { ...unitView(u), moshi: hasUnitMoshi(u) ? unitMoshiHref(u) : undefined };
   const kids = round.exam.units.every((u) => units[u]?.kids);
   const weighted = weak.filter((u) => round.exam.units.includes(u));
+  // 大学別型のときだけ、結果に A〜E の判定を出す（ほかのモードには合格ラインの目安がない）
+  const uex = mode === "daigaku" && choice.subject ? getUnivExam(choice.subject) : undefined;
+  const judge = uex ? { univ: uex.univ, kamoku: uex.kamoku } : undefined;
   return (
     <LearnShell narrow crumbs={crumbs}>
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">入試モード・{m.target}</p>
@@ -94,7 +98,7 @@ export default async function ExamPlayPage({ params, searchParams }: { params: P
           units={units}
           kids={kids}
           homeHref={setupHref}
-          examMode={{ mode, specId: spec.id, seed, retryBase: examPlayHref(mode, choice), setupHref, weighted }}
+          examMode={{ mode, specId: spec.id, seed, retryBase: examPlayHref(mode, choice), setupHref, weighted, judge }}
         />
       ) : (
       <ExamGate
@@ -104,7 +108,7 @@ export default async function ExamPlayPage({ params, searchParams }: { params: P
         units={units}
         kids={kids}
         homeHref={setupHref}
-        examMode={{ mode, specId: spec.id, seed, retryBase: examPlayHref(mode, choice), setupHref, weighted }}
+        examMode={{ mode, specId: spec.id, seed, retryBase: examPlayHref(mode, choice), setupHref, weighted, judge }}
       />
       )}
     </LearnShell>

@@ -29,6 +29,8 @@ import { recordStumbles } from "@/lib/zukan/store";
 import { dayNo, mdLabel, type NewMistake } from "@/lib/zukan/schedule";
 import { ZUKAN_HREF } from "@/lib/zukan/words";
 import { ExamResultPanel, type ExamResultData } from "@/components/exam/ExamResult";
+import { judge as judgeExam } from "@/lib/exam/judge";
+import type { UnivKamoku } from "@/lib/exam/univ/types";
 import { hasListen, ListenRich, listenPlain } from "./Listen";
 import { mistakeOfChoice, readMastery, recordMastery, weakUnits, type MasteryAnswer } from "@/lib/sakanobori/mastery";
 import { encodeWrong, lectureUnitOfHref, type WrongItem } from "@/lib/sakanobori/diagnose";
@@ -60,6 +62,8 @@ export interface MoshiExamMode {
   beforeStart?: () => Promise<boolean>;
   /** この回で多めに出した苦手な単元 (URL の ?w=)。結果で「苦手が直ったら、ふつうの出題にもどる」を伝える */
   weighted?: string[];
+  /** 大学別型のときだけ: 結果に A〜E の判定を出すための大学名・科目 */
+  judge?: { univ: string; kamoku: UnivKamoku };
 }
 
 type Phase = "cover" | "exam" | "self" | "result";
@@ -705,6 +709,9 @@ export function MoshiPlay({
         roots: wrongList.length ? sakanoboriHref({ w: encodeWrong(wrongList) }) : undefined,
         retune: weakNow.length ? { href: `${examMode.retryBase}${sep}w=${weakNow.join(",")}&seed=${freshSeed()}`, names: weakNow.map((u) => units[u]?.name ?? u) } : undefined,
         recovered: !!examMode.weighted?.length && weakNow.length === 0,
+        judge: examMode.judge
+          ? judgeExam({ univ: examMode.judge.univ, kamoku: examMode.judge.kamoku, score: sum.score, total: exam.total })
+          : undefined,
       });
     }
     trackEvent("moshi_finish", { exam: exam.id, score: total, total: exam.total });

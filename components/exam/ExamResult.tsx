@@ -6,6 +6,7 @@ import { canSeeTimeAnalysis, PRICING_HREF } from "@/lib/exam/access";
 import { daimonNo } from "@/lib/exam/daimon-no";
 import { useExamPlan } from "./plan-context";
 import { RootFinderLink } from "@/components/sakanobori/RootFinderLink";
+import type { JudgeResult } from "@/lib/exam/judge";
 
 // 試験モードの結果に足す部分: 時間配分 (大問ごとに画面に出していた時間と、配点から見た目安)・弱い単元 (レクチャーと単元模試へ)・これまでの記録。
 // MoshiPlay の結果画面から使う (examMode のときだけ)。
@@ -27,7 +28,18 @@ export interface ExamResultData {
   retune?: { href: string; names: string[] };
   /** 前の回は苦手に合わせて組んだが、苦手が直った (次はふつうの出題) */
   recovered?: boolean;
+  /** 大学別型のときだけ: A〜E の判定 */
+  judge?: JudgeResult;
 }
+
+/** 判定の帯の色 (A ほど濃い) */
+const RANK_BG: Record<string, string> = {
+  A: "bg-[#1533B8] text-white",
+  B: "bg-[#2E7D32] text-white",
+  C: "bg-[#E8A33D] text-[#15172B]",
+  D: "bg-[#E8E9F2] text-[#15172B]",
+  E: "bg-[#E8E9F2] text-[#15172B]",
+};
 
 const ms = (sec: number) => `${Math.floor(sec / 60)}分${String(Math.round(sec % 60)).padStart(2, "0")}秒`;
 
@@ -39,6 +51,26 @@ export function ExamResultPanel({ data }: { data: ExamResultData }) {
   const locked = plan !== null && !canSeeTimeAnalysis(plan);
   return (
     <div className="mt-4 grid gap-4">
+      {data.judge && (
+        <section aria-labelledby="ex-judge" className={`${card} min-w-0`}>
+          <h3 id="ex-judge" className="m-0 text-[15px] font-black">
+            判定（この型での目安）
+          </h3>
+          <div className="mt-2 flex items-center gap-3">
+            <span
+              aria-hidden
+              className={`grid h-12 w-12 shrink-0 place-items-center rounded-[14px] text-[24px] font-black ${RANK_BG[data.judge.rank] ?? RANK_BG.D}`}
+            >
+              {data.judge.rank}
+            </span>
+            <p className="m-0 min-w-0 text-[14px] font-bold leading-relaxed text-[#15172B]">
+              <span className="sr-only">判定 {data.judge.rank}。</span>
+              {data.judge.label}（得点率 {data.judge.percent}%）
+            </p>
+          </div>
+          <p className="m-0 mt-2 text-[11.5px] leading-relaxed text-[#5A5D73]">{data.judge.note}</p>
+        </section>
+      )}
       <section aria-labelledby="ex-time" className={`${card} min-w-0`}>
         <h3 id="ex-time" className="m-0 text-[15px] font-black">
           時間配分
