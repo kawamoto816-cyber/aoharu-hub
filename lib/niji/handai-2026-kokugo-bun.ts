@@ -32,11 +32,12 @@ export const HANDAI_2026_KOKUGO_BUN: NijiExam = {
   total: 100,
   page: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8",
   qPage: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/fa4ggi/@@download/file",
-  pageLabel: "大阪大学「令和8(2026)年度入試の問題・解答例等」（国語（L）＝文学部）",
+  pageLabel:
+    "大阪大学 令和8(2026)年度 前期日程 国語（文学部）（入学試験問題・解答例等）",
   pointsNote:
     "問題冊子に大問ごとの配点は書かれていません。4題×25点の100点満点としたのは、アオハルの目安です。",
   checked:
-    "答えは大阪大学が公表している解答例のとおりです。考え方はアオハルが書いたものです。設問に字数制限はなく、解答欄の大きさに合わせて書く形になっています。",
+    "答えは大阪大学が公表した解答例のとおりです。考え方・解説は大阪大学が公表したものではなく、アオハルが書いたものです。設問に字数制限はなく、解答欄の大きさに合わせて書く形になっています。",
   daimon: [
     {
       no: "Ⅰ",

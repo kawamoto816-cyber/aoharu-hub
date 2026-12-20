@@ -32,11 +32,12 @@ export const HANDAI_2026_NIHONSHI: NijiExam = {
   total: 100,
   page: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8",
   qPage: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/44ffjh/@@download/file",
-  pageLabel: "大阪大学「令和8(2026)年度入試の問題・解答例等」（地理歴史（L・F））",
+  pageLabel:
+    "大阪大学 令和8(2026)年度 前期日程 日本史（入学試験問題・出題の意図）",
   pointsNote:
     "問題冊子に配点は書かれていません。4題×25点の100点満点としたのは、アオハルの目安です。",
   checked:
-    "この科目について大学が公表しているのは「出題の意図」だけで、解答例は公表されていません。ここに書いた答えはアオハルが作ったもので、大学の公表した「出題の意図」に合うように書いています。4題とも200字程度で書く問題です。",
+    "大阪大学は解答例を公表していません。ここにある答えと考え方は大阪大学が公表したものではなく、アオハルが作ったものです。大阪大学が公表しているのは「出題の意図」だけで、ここの答えはそれに合うように書いています。4題とも200字程度で書く問題です。",
   daimon: [
     {
       no: "Ⅰ",

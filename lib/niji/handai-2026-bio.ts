@@ -36,11 +36,12 @@ export const HANDAI_2026_BIO: NijiExam = {
   total: 100,
   page: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8",
   qPage: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/t5tv3n/@@download/file",
-  pageLabel: "大阪大学「令和8(2026)年度入試の問題・解答例等」（理科の冊子。生物は冊子 p.37 から）",
+  pageLabel:
+    "大阪大学 令和8(2026)年度 前期日程 生物（入学試験問題・解答例等。理科の冊子 p.37 から）",
   pointsNote:
     "問題冊子に大問ごとの配点は書かれていません。4題×25点の100点満点としたのは、アオハルの目安です。満点は学部によってちがいます。",
   checked:
-    "答えは大阪大学が公表している解答例のとおりです。理由の説明はアオハルが書いたもので、数値は python で検算しました。問題は理科の冊子（物理の「問題」として公開されているPDF）の p.37 以降に入っています。",
+    "答えは大阪大学が公表した解答例のとおりです。考え方・解説は大阪大学が公表したものではなく、アオハルが書いたものです。数値は python で検算しました。問題は理科の冊子（物理の「問題」として公開されているPDF）の p.37 以降に入っています。",
   daimon: [
     {
       no: "1",

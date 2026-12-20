@@ -36,11 +36,12 @@ export const HANDAI_2026_PHY: NijiExam = {
   total: 100,
   page: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8",
   qPage: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/t5tv3n/@@download/file",
-  pageLabel: "大阪大学「令和8(2026)年度入試の問題・解答例等」",
+  pageLabel:
+    "大阪大学 令和8(2026)年度 前期日程 物理（入学試験問題・解答例等）",
   pointsNote:
     "問題冊子に大問ごとの配点は書かれていません。〔1〕35点・〔2〕35点・〔3〕30点の100点満点としたのは、アオハルの目安です。満点は学部によってちがいます。",
   checked:
-    "答えは大阪大学が公表している解答用紙（解答例）のとおりです。理由の説明はアオハルが書いたもので、数値は python で検算しました。",
+    "答えは大阪大学が公表した解答例のとおりです。考え方・解説は大阪大学が公表したものではなく、アオハルが書いたものです。数値は python で検算しました。",
   daimon: [
     {
       no: "1",
