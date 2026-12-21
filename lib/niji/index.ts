@@ -46,6 +46,9 @@ import { TODAI_2026_KOKUGO_RI } from "./todai-2026-kokugo-ri";
 import { TODAI_2026_MATH_BUN } from "./todai-2026-math-bun";
 import { TODAI_2026_MATH_RI } from "./todai-2026-math-ri";
 import { HITOTSUBASHI_2026_MATH } from "./hitotsubashi-2026-math";
+import { HITOTSUBASHI_2026_NIHONSHI } from "./hitotsubashi-2026-nihonshi";
+import { HITOTSUBASHI_2026_SEKAISHI } from "./hitotsubashi-2026-sekaishi";
+import { HITOTSUBASHI_2026_CHIRI } from "./hitotsubashi-2026-chiri";
 import type { NijiExam } from "./types";
 
 export const NIJI: NijiExam[] = [
@@ -97,6 +100,9 @@ export const NIJI: NijiExam[] = [
   HANDAI_2026_EIGO_GAIKOKUGO,
   HANDAI_2026_SEKAISHI_GAIKOKUGO,
   HITOTSUBASHI_2026_MATH,
+  HITOTSUBASHI_2026_NIHONSHI,
+  HITOTSUBASHI_2026_SEKAISHI,
+  HITOTSUBASHI_2026_CHIRI,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */
