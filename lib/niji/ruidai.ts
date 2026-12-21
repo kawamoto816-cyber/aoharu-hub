@@ -1,0 +1,109 @@
+// 過去問チャレンジの大問に、大学別模試（アオハルの書き下ろし）の問題を「類題」としてつなぐ。
+// 大問ごとに、同じ分野・同じ形式の模試の大問（プールの1節）を1つ選んで RUIDAI_MAP に書く。
+// 大問のデータに ruidai（手書きの類題）があれば、そちらを優先する。
+// 類題は出題を予想するものではない。過去問の文・数値・設定は使っていない（模試の問題はすべて書き下ろし）。
+import { UNIV_EXAMS } from "@/lib/exam/univ";
+import type { NijiExam, NijiRuidai } from "./types";
+
+/** 過去問チャレンジの id → { 大問の no → 模試のプールの節の id } */
+export const RUIDAI_MAP: Record<string, Record<string, string>> = {
+  // ---- 東京大学 ----
+  "todai-2026-phy": { "1": "todai-butsuri-1-tatekake-bo", "2": "todai-butsuri-2-rail-condenser", "3": "todai-butsuri-3-kusabi" },
+  "todai-2025-phy": { "1": "todai-butsuri-1-bane-2tai", "2": "todai-butsuri-2-yudentai", "3": "todai-butsuri-3-dannetsu" },
+  "todai-2026-chem": { "1": "tohoku-kagaku-1-nenryo", "2": "todai-kagaku-2-yokaido", "3": "todai-kagaku-3-ester-c4h8o2" },
+  "todai-2025-chem": { "1": "todai-kagaku-1-joki-atsu", "2": "todai-kagaku-2-nidan-tekitei", "3": "todai-kagaku-3-bunri" },
+  "todai-2026-bio": { "1": "todai-seibutsu-1-mrna-handaiki", "2": "todai-seibutsu-2-hardy", "3": "todai-seibutsu-3-yudo" },
+  "todai-2025-bio": { "1": "todai-seibutsu-1-operon", "2": "todai-seibutsu-2-kumikae", "3": "todai-seibutsu-3-hyoshiki" },
+  "todai-2026-earth": { "1": "todai-chigaku-1-kyori-tokyu", "2": "todai-chigaku-2-chikofu", "3": "todai-chigaku-3-chiso" },
+  "todai-2025-earth": { "1": "todai-chigaku-1-shosekisei", "2": "todai-chigaku-2-mizu-junkan", "3": "todai-chigaku-3-jishin" },
+  "todai-2026-chiri": { "1": "todai-chiri-1-kiko", "2": "todai-chiri-2-4kakoku", "3": "todai-chiri-1-kasen" },
+  "todai-2025-chiri": { "1": "todai-chiri-1-kasen", "2": "todai-chiri-2-ricchi", "3": "todai-chiri-3-jinko" },
+  "todai-2026-nihonshi": { "1": "todai-nihon-1-sekkan", "2": "todai-nihon-2-shikimoku", "3": "todai-nihon-3-kaikaku", "4": "todai-nihon-4-sengo" },
+  "todai-2025-nihonshi": { "1": "todai-nihon-1-kentoshi", "2": "todai-nihon-2-somura", "3": "todai-nihon-3-daimyo", "4": "todai-nihon-4-kenpo" },
+  "todai-2026-sekaishi": { "1": "todai-sekai-1-mongol", "2": "todai-sekai-2-chugoku", "3": "todai-sekai-3-kingendai" },
+  "todai-2025-sekaishi": { "1": "todai-sekai-1-higashiasia", "2": "todai-sekai-2-islam-teikoku", "3": "todai-sekai-3-chichukai" },
+  "todai-2026-math-ri": { "1": "todai-sugaku-ri-1-log-seki", "2": "todai-sugaku-ri-3-chuo", "3": "todai-sugaku-ri-5-kyu-kage", "4": "todai-sugaku-bun-1-sessen", "5": "todai-sugaku-ri-2-1-z", "6": "todai-sugaku-ri-4-nikoukeisu" },
+  "todai-2026-math-bun": { "1": "todai-sugaku-bun-1-hobutsusen", "2": "todai-sugaku-bun-2-sankaku-walk", "3": "todai-sugaku-bun-1-zettaichi", "4": "todai-sugaku-bun-1-sessen" },
+  "todai-2025-math-ri": { "1": "todai-sugaku-ri-6-cycloid", "2": "todai-sugaku-ri-1-teisekibun-suretsu", "3": "todai-sugaku-bun-4-suisen", "4": "todai-sugaku-ri-4-1-root2", "5": "todai-sugaku-ri-3-omote-renzoku", "6": "todai-sugaku-ri-2-1-z" },
+  "todai-2025-math-bun": { "1": "todai-sugaku-bun-1-hobutsusen", "2": "todai-sugaku-bun-4-suisen", "3": "todai-sugaku-bun-2-kotai-hiku", "4": "todai-sugaku-bun-4-koshiten" },
+  // ---- 大阪大学 ----
+  "handai-2026-phy": { "1": "handai-butsuri-1-shamen-bane", "2": "handai-butsuri-2-rail", "3": "handai-butsuri-3-cycle" },
+  "handai-2026-chem": { "1": "handai-kagaku-3-bunri", "2": "handai-kagaku-1-heiko", "3": "handai-kagaku-4-kouzou", "4": "handai-kagaku-4-houkouzoku" },
+  "handai-2026-bio": { "1": "kyodai-seibutsu-4-meneki", "2": "kyodai-seibutsu-3-hormone-jikken", "3": "handai-seibutsu-2-jinzo", "4": "handai-seibutsu-1-pcr" },
+  "handai-2026-math-ri": { "1": "todai-sugaku-bun-1-sessen", "2": "handai-sr-2-kukan-vector", "3": "handai-sr-4-tan-en", "4": "handai-sr-1-kubun", "5": "handai-sb-2-saidai-me" },
+  "handai-2026-math-bun": { "1": "handai-sb-3-kaisa-touhi", "2": "handai-sr-2-kukan-vector", "3": "handai-sb-1-haba1-sekibun" },
+  "handai-2026-nihonshi": { "Ⅰ": "handai-nihon-1-ritsuryo-chiho", "Ⅱ": "handai-nihon-2-gokenin", "Ⅲ": "handai-nihon-3-kyoho", "Ⅳ": "handai-nihon-4-joyaku-kaisei" },
+  "handai-2026-sekaishi": { "Ⅰ": "handai-sekai-1-yuboku", "Ⅱ": "handai-sekai-1-mongol", "Ⅲ": "handai-sekai-2-kaiiki" },
+  "handai-2026-sekaishi-gaikokugo": { "Ⅰ": "handai-sekai-1-yuboku", "Ⅱ": "handai-sekai-1-mongol", "Ⅲ": "handai-sekai-3-sengo-ajia" },
+  "handai-2026-chiri": { "Ⅰ": "handai-chiri-1-jinko", "Ⅱ": "handai-chiri-2-chikei" },
+  // ---- 京都大学 ----
+  "kyoto-2026-phy": { "Ⅱ": "kyodai-butsuri-2-kaiten-enban", "Ⅲ": "kyodai-butsuri-3-piston-shindo" },
+  "kyoto-2026-chem": { "Ⅰ": "kyodai-kagaku-3-denkibunkai", "Ⅱ": "kyodai-kagaku-2-kaihei", "Ⅲ": "kyodai-kagaku-4-donyubun", "Ⅳ": "kyodai-kagaku-4-kobunshi" },
+  "kyoto-2026-bio": { "Ⅰ": "kyodai-seibutsu-1-saibo-kozo", "Ⅱ": "kyodai-seibutsu-2-fukusei", "Ⅲ": "kyodai-seibutsu-3-hormone-jikken", "Ⅳ": "tohoku-seibutsu-3-keito" },
+  "kyoto-2026-earth": { "Ⅰ": "kyodai-chigaku-1-renseihoshi", "Ⅱ": "kyodai-chigaku-2-chijiki", "Ⅲ": "kyodai-chigaku-3-chikaku", "Ⅳ": "kyodai-chigaku-4-kobutsu" },
+  "kyoto-2026-math-ri": { "1": "kyodai-sri-3-kaisu", "2": "kyodai-sbun-3-tetra", "3": "kyodai-sri-5-nikou", "4": "kyodai-sbun-3-suishin", "5": "kyodai-sri-4-sinkaiten", "6": "kyodai-sbun-2-saidai" },
+  "kyoto-2026-math-bun": { "1": "kyodai-sbun-4-hosen", "2": "kyodai-sbun-3-tetra", "3": "kyodai-sbun-1-gcd", "4": "kyodai-sbun-5-zenka", "5": "kyodai-sbun-2-saidai" },
+  "kyoto-2026-nihonshi": { "Ⅰ": "kyodai-nihon-1-chusei", "Ⅱ": "kyodai-nihon-2-kahei", "Ⅲ": "kyodai-nihon-3-kaikaku", "Ⅳ": "kyodai-nihon-4-chusei" },
+  "kyoto-2026-sekaishi": { "Ⅰ": "kyodai-sekai-1-shinmatsu", "Ⅱ": "kyodai-sekai-2-hoppo", "Ⅲ": "kyodai-sekai-3-toitsu", "Ⅳ": "kyodai-sekai-4-kodai" },
+  "kyoto-2026-chiri": { "Ⅰ": "kyodai-chiri-4-minami-ajia", "Ⅱ": "todai-chiri-1-kiko", "Ⅲ": "kyodai-chiri-2-kaigan-hyoga", "Ⅳ": "kyodai-chiri-3-toshi-rekishi", "Ⅴ": "kyodai-chiri-1-chikeizu" },
+};
+
+const SECTIONS = new Map(UNIV_EXAMS.flatMap((x) => x.pool.map((p) => [p.section.id ?? "", { exam: x, sec: p.section }] as const)));
+
+/** 模試の答えを、解答例の行にする */
+function answerText(q: object): string {
+  const a = (q as { answer?: unknown }).answer as { kind?: string; model?: string; answer?: string[]; accept?: string[]; choices?: string[]; correct?: number | number[] } | undefined;
+  if (!a) return "";
+  if (a.kind === "term" && a.accept?.length) return a.accept[0];
+  if (a.kind === "written" && a.model) return a.model;
+  if (a.kind === "num" && a.answer) return a.answer.join("、");
+  if (a.kind === "choice" && a.choices && a.correct !== undefined) {
+    const cs = Array.isArray(a.correct) ? a.correct : [a.correct];
+    return cs.map((i) => a.choices![i]).join("、");
+  }
+  return "";
+}
+
+/** 模試の節を、過去問チャレンジの類題の形にする */
+export function ruidaiFromSection(secId: string, daimonNo: string): NijiRuidai | undefined {
+  const hit = SECTIONS.get(secId);
+  if (!hit) return undefined;
+  const { exam, sec } = hit;
+  const body: string[] = [];
+  for (const m of sec.material ?? []) {
+    if (m.kind === "text" || m.kind === "passage") body.push(...m.body.split("\n"));
+    else if (m.kind === "table") body.push(`【${m.caption}】`, m.head.join("｜"), ...m.rows.map((r) => r.join("｜")));
+  }
+  const answer: string[] = [];
+  sec.questions.forEach((q, i) => {
+    const label = `問${i + 1}`;
+    const p = (q as { prompt?: string }).prompt ?? "";
+    body.push(`${label}　${p}`);
+    const t = answerText(q);
+    if (t) answer.push(...t.split("\n").map((l, k) => (k === 0 ? `${label}　${l}` : l)));
+  });
+  const uniq = (xs: string[]) => {
+    const seen = new Set<string>();
+    return xs.filter((l) => l.trim() !== "" && !seen.has(l) && (seen.add(l), true));
+  };
+  return {
+    title: sec.title.replace(/^第.問　/, ""),
+    lead: `問題${daimonNo}と同じ分野の練習問題です。大学別模試「${exam.univ}型 ${exam.kamoku}」のためにアオハルが書き下ろした問題で、過去問の文や数値は使っていません。出題を予想するものではありません。`,
+    body: uniq(body),
+    answer: uniq(answer),
+  };
+}
+
+/** 類題のない大問に、RUIDAI_MAP の類題をつけた NijiExam を返す（サーバーで使う） */
+export function withRuidai(e: NijiExam): NijiExam {
+  const m = RUIDAI_MAP[e.id];
+  if (!m) return e;
+  return {
+    ...e,
+    daimon: e.daimon.map((d) => {
+      if (d.ruidai || !m[d.no]) return d;
+      const r = ruidaiFromSection(m[d.no], d.no);
+      return r ? { ...d, ruidai: r } : d;
+    }),
+  };
+}

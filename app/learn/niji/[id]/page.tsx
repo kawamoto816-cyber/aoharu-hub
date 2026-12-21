@@ -9,6 +9,7 @@ import { hasPrereq } from "@/lib/sakanobori";
 import { plain } from "@/components/lecture/Rich";
 import { getKijutsu, kijutsuHref, trackName } from "@/lib/kijutsu";
 import { getNiji, NIJI } from "@/lib/niji";
+import { withRuidai } from "@/lib/niji/ruidai";
 import { daimonPoints } from "@/lib/niji/types";
 
 // /learn/niji/<id>: 国公立2次試験の過去問チャレンジ。問題は載せず、時間・自己採点・作戦表だけ。
@@ -37,8 +38,9 @@ export default async function NijiPlayPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const e = getNiji((await params).id);
-  if (!e) notFound();
+  const e0 = getNiji((await params).id);
+  if (!e0) notFound();
+  const e = withRuidai(e0);
   const unitLinks: Record<string, UnitLink> = {};
   const lessonLinks: Record<
     string,
