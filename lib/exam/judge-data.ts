@@ -70,6 +70,55 @@ export const TODAI_R8_SCORES: TodaiScoreRow[] = [
   { karui: "理科三類", dai1: { max: 972, min: 716, avg: 864.83 }, sogo: { max: 453.6, min: 346.09, avg: 377.7881 } },
 ];
 
+/**
+ * 大阪大学が公表した令和8(2026)年度 一般選抜（前期日程）の入試成績（合格者）。
+ * 出典：「令和８年度 一般選抜入試成績（合格者）結果一覧表」
+ *   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/20260401_result.pdf/@@download/file
+ * 学部・学科ごとの 配点（総合計・共通テスト・個別学力検査等）と、合格者の最高点・最低点・平均点（それぞれ総点・共通テスト・個別学力検査等）。
+ * 経済学部は選抜方法の配点（A・B・C）ごとで、A・B配点はそれぞれの配点での上位65位以内の者の点。追加合格者は含まない。
+ * 2026/12/21 に PDF の原文（数字の文字と、表の画像）を確認して書き写しました。
+ */
+export interface HandaiScoreRow {
+  gakubu: string;
+  haiten: { total: number; kyotsu: number; kobetsu: number };
+  max: { total: number; kyotsu: number; kobetsu: number };
+  min: { total: number; kyotsu: number; kobetsu: number };
+  avg: { total: number; kyotsu: number; kobetsu: number };
+}
+
+export const HANDAI_R8_SOURCE = "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/20260401_result.pdf/@@download/file";
+
+export const HANDAI_R8_SCORES: HandaiScoreRow[] = [
+  { gakubu: "文学部", haiten: { total: 660, kyotsu: 260, kobetsu: 400 }, max: { total: 544.75, kyotsu: 240.35, kobetsu: 314.5 }, min: { total: 442.17, kyotsu: 191.55, kobetsu: 218.5 }, avg: { total: 469.21, kyotsu: 217.79, kobetsu: 251.42 } },
+  { gakubu: "人間科学部", haiten: { total: 1230, kyotsu: 630, kobetsu: 600 }, max: { total: 1038.65, kyotsu: 587.4, kobetsu: 480 }, min: { total: 891.56, kyotsu: 482.95, kobetsu: 343.33 }, avg: { total: 937.04, kyotsu: 529.74, kobetsu: 407.3 } },
+  { gakubu: "外国語学部", haiten: { total: 735, kyotsu: 235, kobetsu: 500 }, max: { total: 547.96, kyotsu: 210.07, kobetsu: 357 }, min: { total: 364.62, kyotsu: 142.6, kobetsu: 197.66 }, avg: { total: 449.4, kyotsu: 176.72, kobetsu: 272.68 } },
+  { gakubu: "法学部 法学科", haiten: { total: 1200, kyotsu: 600, kobetsu: 600 }, max: { total: 1039.63, kyotsu: 554.3, kobetsu: 498.66 }, min: { total: 855.93, kyotsu: 443.6, kobetsu: 332 }, avg: { total: 904.58, kyotsu: 501.62, kobetsu: 402.96 } },
+  { gakubu: "法学部 国際公共政策学科", haiten: { total: 1200, kyotsu: 600, kobetsu: 600 }, max: { total: 991.1, kyotsu: 544.1, kobetsu: 486 }, min: { total: 835.13, kyotsu: 440.7, kobetsu: 327.33 }, avg: { total: 892.41, kyotsu: 499.23, kobetsu: 393.18 } },
+  { gakubu: "経済学部 A配点", haiten: { total: 600, kyotsu: 540, kobetsu: 60 }, max: { total: 539.9, kyotsu: 493.4, kobetsu: 48.93 }, min: { total: 505.96, kyotsu: 457.4, kobetsu: 27.66 }, avg: { total: 517.14, kyotsu: 475.71, kobetsu: 41.43 } },
+  { gakubu: "経済学部 B配点", haiten: { total: 600, kyotsu: 60, kobetsu: 540 }, max: { total: 491.2, kyotsu: 54.75, kobetsu: 440.4 }, min: { total: 434.13, kyotsu: 38.72, kobetsu: 381 }, avg: { total: 452.81, kyotsu: 50.72, kobetsu: 402.08 } },
+  { gakubu: "経済学部 C配点", haiten: { total: 600, kyotsu: 300, kobetsu: 300 }, max: { total: 467.91, kyotsu: 262.11, kobetsu: 213 }, min: { total: 432.7, kyotsu: 227.45, kobetsu: 173.33 }, avg: { total: 446.63, kyotsu: 249.04, kobetsu: 197.59 } },
+  { gakubu: "理学部 数学科", haiten: { total: 1010, kyotsu: 310, kobetsu: 700 }, max: { total: 774.87, kyotsu: 282.4, kobetsu: 516 }, min: { total: 628.87, kyotsu: 217.02, kobetsu: 381.25 }, avg: { total: 683.82, kyotsu: 250.11, kobetsu: 433.71 } },
+  { gakubu: "理学部 物理学科", haiten: { total: 1010, kyotsu: 310, kobetsu: 700 }, max: { total: 763.37, kyotsu: 279.72, kobetsu: 518.25 }, min: { total: 641.42, kyotsu: 211.47, kobetsu: 384.25 }, avg: { total: 680.49, kyotsu: 249.41, kobetsu: 431.08 } },
+  { gakubu: "理学部 化学科", haiten: { total: 1010, kyotsu: 310, kobetsu: 700 }, max: { total: 809.45, kyotsu: 293.1, kobetsu: 528.5 }, min: { total: 618.77, kyotsu: 212.55, kobetsu: 352.5 }, avg: { total: 662.64, kyotsu: 251.96, kobetsu: 410.68 } },
+  { gakubu: "理学部 生物科学科 生物科学コース", haiten: { total: 1010, kyotsu: 310, kobetsu: 700 }, max: { total: 735.22, kyotsu: 284.85, kobetsu: 467 }, min: { total: 637.92, kyotsu: 235.55, kobetsu: 380 }, avg: { total: 674.61, kyotsu: 258.31, kobetsu: 416.3 } },
+  { gakubu: "理学部 生物科学科 生命理学コース", haiten: { total: 1010, kyotsu: 310, kobetsu: 700 }, max: { total: 718.07, kyotsu: 273.12, kobetsu: 457.75 }, min: { total: 601.87, kyotsu: 211.92, kobetsu: 341.75 }, avg: { total: 625.67, kyotsu: 240.55, kobetsu: 385.12 } },
+  { gakubu: "医学部 医学科", haiten: { total: 2000, kyotsu: 500, kobetsu: 1500 }, max: { total: 1796.25, kyotsu: 470.75, kobetsu: 1342.5 }, min: { total: 1532, kyotsu: 406, kobetsu: 1082.5 }, avg: { total: 1630.9, kyotsu: 440.54, kobetsu: 1190.36 } },
+  { gakubu: "医学部 保健学科（看護学専攻）", haiten: { total: 1025, kyotsu: 625, kobetsu: 400 }, max: { total: 857.2, kyotsu: 546.5, kobetsu: 306 }, min: { total: 638.75, kyotsu: 430.25, kobetsu: 157 }, avg: { total: 694.73, kyotsu: 477.9, kobetsu: 212.5 } },
+  { gakubu: "医学部 保健学科（放射線技術科学専攻）", haiten: { total: 1195, kyotsu: 520, kobetsu: 675 }, max: { total: 822.75, kyotsu: 433.95, kobetsu: 414 }, min: { total: 614.12, kyotsu: 352.2, kobetsu: 220.49 }, avg: { total: 687.77, kyotsu: 387.98, kobetsu: 295.49 } },
+  { gakubu: "医学部 保健学科（検査技術科学専攻）", haiten: { total: 1195, kyotsu: 520, kobetsu: 675 }, max: { total: 854.14, kyotsu: 445.65, kobetsu: 435.37 }, min: { total: 676.57, kyotsu: 367.8, kobetsu: 273.36 }, avg: { total: 738.68, kyotsu: 397.97, kobetsu: 336.25 } },
+  { gakubu: "歯学部", haiten: { total: 1670, kyotsu: 470, kobetsu: 1200 }, max: { total: 1247.35, kyotsu: 400.2, kobetsu: 862.5 }, min: { total: 1016, kyotsu: 321.4, kobetsu: 646.5 }, avg: { total: 1092.72, kyotsu: 360.85, kobetsu: 731.87 } },
+  { gakubu: "薬学部", haiten: { total: 1125, kyotsu: 425, kobetsu: 700 }, max: { total: 866.62, kyotsu: 386.87, kobetsu: 520.25 }, min: { total: 693.5, kyotsu: 319.62, kobetsu: 336.5 }, avg: { total: 756.58, kyotsu: 348.07, kobetsu: 404.09 } },
+  { gakubu: "工学部 応用自然科学科", haiten: { total: 1025, kyotsu: 325, kobetsu: 700 }, max: { total: 773.12, kyotsu: 293.87, kobetsu: 510.75 }, min: { total: 613.49, kyotsu: 225.24, kobetsu: 331.5 }, avg: { total: 664.12, kyotsu: 259.45, kobetsu: 404.66 } },
+  { gakubu: "工学部 応用理工学科", haiten: { total: 1025, kyotsu: 325, kobetsu: 700 }, max: { total: 800.24, kyotsu: 290.74, kobetsu: 519.75 }, min: { total: 611.36, kyotsu: 191.36, kobetsu: 329.75 }, avg: { total: 658.57, kyotsu: 257.55, kobetsu: 401.02 } },
+  { gakubu: "工学部 電子情報工学科", haiten: { total: 1025, kyotsu: 325, kobetsu: 700 }, max: { total: 816.87, kyotsu: 290.24, kobetsu: 537.75 }, min: { total: 628.61, kyotsu: 226.12, kobetsu: 354.75 }, avg: { total: 680.46, kyotsu: 260.26, kobetsu: 420.19 } },
+  { gakubu: "工学部 環境・エネルギー工学科", haiten: { total: 1025, kyotsu: 325, kobetsu: 700 }, max: { total: 808.87, kyotsu: 289.74, kobetsu: 529.5 }, min: { total: 619.87, kyotsu: 222.5, kobetsu: 347.25 }, avg: { total: 663.95, kyotsu: 259.1, kobetsu: 404.84 } },
+  { gakubu: "工学部 地球総合工学科", haiten: { total: 1025, kyotsu: 325, kobetsu: 700 }, max: { total: 801.5, kyotsu: 284.87, kobetsu: 531 }, min: { total: 605.49, kyotsu: 226.62, kobetsu: 341.75 }, avg: { total: 667.48, kyotsu: 258.8, kobetsu: 408.68 } },
+  { gakubu: "基礎工学部 電子物理科学科", haiten: { total: 1025, kyotsu: 325, kobetsu: 700 }, max: { total: 817.74, kyotsu: 291.62, kobetsu: 542.75 }, min: { total: 611.94, kyotsu: 200.24, kobetsu: 341.25 }, avg: { total: 658.46, kyotsu: 256.92, kobetsu: 397.23 } },
+  { gakubu: "基礎工学部 化学応用科学科", haiten: { total: 1025, kyotsu: 325, kobetsu: 700 }, max: { total: 809.9, kyotsu: 284.24, kobetsu: 540.5 }, min: { total: 599.55, kyotsu: 212.12, kobetsu: 333.25 }, avg: { total: 654.51, kyotsu: 256.83, kobetsu: 393.35 } },
+  { gakubu: "基礎工学部 システム科学科", haiten: { total: 1025, kyotsu: 325, kobetsu: 700 }, max: { total: 837.37, kyotsu: 294.12, kobetsu: 570.5 }, min: { total: 620.97, kyotsu: 221.49, kobetsu: 347.75 }, avg: { total: 676.56, kyotsu: 261.72, kobetsu: 410.5 } },
+  { gakubu: "基礎工学部 情報科学科", haiten: { total: 1025, kyotsu: 325, kobetsu: 700 }, max: { total: 819.16, kyotsu: 288.99, kobetsu: 538.25 }, min: { total: 655.97, kyotsu: 232.49, kobetsu: 376.75 }, avg: { total: 705.26, kyotsu: 267.89, kobetsu: 433.05 } },
+];
+
 /** どの大学にも使う既定の目安（2次試験は満点が取りにくいので、得点率は低めに置いてある） */
 export const DEFAULT_RATIOS: JudgeRatios = { a: 0.7, b: 0.6, c: 0.5, d: 0.4 };
 
@@ -85,6 +134,14 @@ export const JUDGE_ROWS: JudgeRow[] = [
     note: "東大の2次試験は満点が取りにくいので、ほかより低めの得点率を目安にしています。",
     reference:
       "参考：東京大学が公表した令和8(2026)年度の合格者最低点は、550点満点（共通テスト110点＋2次440点）の総合点で303〜346点（得点率55〜63%）、合格者平均点は326〜378点（59〜69%）でした。科目ごとの点数とは満点がちがうので、そのままの比べ方はできません。",
+  },
+  {
+    univ: "大阪大学",
+    ratios: { a: 0.65, b: 0.55, c: 0.45, d: 0.35 },
+    source: HANDAI_R8_SOURCE,
+    note: "大阪大学が公表した合格者の2次（個別学力検査）の得点率をもとに、ほかより低めの得点率を目安にしています。",
+    reference:
+      "参考：大阪大学が公表した令和8(2026)年度の合格者の個別学力検査（2次）の点は、配点に対して最低点が33〜72%、平均点が44〜79%でした（学部・学科で大きくちがいます。経済学部のA配点は2次の配点が60点と小さいので除いています）。科目ごとの合格最低点は公表されていないので、この判定は目安です。",
   },
   {
     univ: "京都大学",
