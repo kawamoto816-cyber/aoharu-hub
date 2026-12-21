@@ -19,7 +19,8 @@ export type UnivKamoku =
   | "物理"
   | "化学"
   | "生物"
-  | "地学";
+  | "地学"
+  | "総合問題";
 
 /** 科目 → 範囲 (lib/school 高校の教科 key) と模試の教科 */
 export const KAMOKU_SCOPE: Record<UnivKamoku, { subjectKey: string; subject: "eng" | "ja" | "soc" | "math" | "sci" }> = {
@@ -34,6 +35,7 @@ export const KAMOKU_SCOPE: Record<UnivKamoku, { subjectKey: string; subject: "en
   化学: { subjectKey: "science", subject: "sci" },
   生物: { subjectKey: "science", subject: "sci" },
   地学: { subjectKey: "science", subject: "sci" },
+  総合問題: { subjectKey: "math", subject: "math" },
 };
 
 export interface UnivExam {
