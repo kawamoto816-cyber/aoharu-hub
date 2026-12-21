@@ -144,6 +144,13 @@ export const JUDGE_ROWS: JudgeRow[] = [
       "参考：大阪大学が公表した令和8(2026)年度の合格者の個別学力検査（2次）の点は、配点に対して最低点が33〜72%、平均点が44〜79%でした（学部・学科で大きくちがいます。経済学部のA配点は2次の配点が60点と小さいので除いています）。科目ごとの合格最低点は公表されていないので、この判定は目安です。",
   },
   {
+    univ: "一橋大学",
+    ratios: DEFAULT_RATIOS,
+    source: "https://juken.hit-u.ac.jp/admission/info/data/files/tensuuR8.pdf",
+    reference:
+      "参考：一橋大学が公表した令和8(2026)年度 前期日程の、第2次試験の配点にもとづく総点（1,000点満点。共通テストをふくむ）の合格最低点は 569〜601点（57〜60%）、合格最高点は 718〜785点でした（平均点は公表されていません）。科目ごとの合格最低点は公表されていないので、この判定は目安です。",
+  },
+  {
     univ: "名古屋大学",
     ratios: DEFAULT_RATIOS,
     source: "https://www.nagoya-u.ac.jp/admissions/exam/upload/R8.tokuten.pdf",
