@@ -485,9 +485,10 @@ export default async function AdminSalesPage() {
           )}
           {formReasons.missingFields.length > 0 && (
             <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-              <h3 className="text-sm font-bold text-slate-900">答えられなかった必須項目（多い順）</h3>
+              <h3 className="text-sm font-bold text-slate-900">答えられなかった必須項目（ここ30日・多い順）</h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 上の方の項目に正しく答えられるようにすると、届く数が増える見こみです。事実でない答えは入れません（わからない項目は見送りのままにします）。
+                全期間で数えると、すでに直した項目（住所・郵便番号は12月11日から入れています）がいつまでも上位に残るので、ここ30日ぶんを出しています。
               </p>
               <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
                 {formReasons.missingFields.map((f) => (
@@ -496,6 +497,18 @@ export default async function AdminSalesPage() {
                   </li>
                 ))}
               </ul>
+              {formReasons.missingFieldsAll.length > 0 && (
+                <details className="mt-3">
+                  <summary className="cursor-pointer text-xs text-slate-600">全期間ぶんも見る（直した項目が残っているか確かめる用）</summary>
+                  <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                    {formReasons.missingFieldsAll.map((f) => (
+                      <li key={f.name} className="rounded-full bg-white/70 px-2.5 py-1 text-slate-500 ring-1 ring-amber-100">
+                        {f.name} <span className="font-bold tabular-nums">{f.count}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </div>
           )}
         </section>
