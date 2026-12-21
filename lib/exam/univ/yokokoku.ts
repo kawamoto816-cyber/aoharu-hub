@@ -61,3 +61,41 @@ export const U_YOKOKOKU_SUGAKU_RI: UnivExam = fromParts({
     { title: "第5問　複素数平面", points: 40, parts: PARTS.riComplex },
   ],
 });
+
+// 横浜国立大学型 物理（国公立・2次）。大問は旧帝大・神戸大の型と共通の部品で組んでいる。
+// 試験時間・大問の数・配点は大学の募集要項で確かめていない（理科1科目75分・大問3題・100点はアオハルの目安）。
+export const U_YOKOKOKU_BUTSURI: UnivExam = fromParts({
+  key: "yokokoku-butsuri",
+  univ: "横浜国立大学",
+  kamoku: "物理",
+  tier: "国公立",
+  order: 288,
+  basis: "前期日程の個別学力検査「物理」を想定。試験時間・大問の数・配点は確かめていないため、理科1科目ぶんの75分・大問3題・100点はアオハルの目安。大問は旧帝大・神戸大の型と共通の部品で組んでいる",
+  format: "75分・大問3題（目安）。力学・電磁気・波動または熱力学を1題ずつ、誘導にしたがって式を立てて解く記述式。",
+  minutes: 75,
+  groups: ["物理基礎", "物理"],
+  daimon: [
+    { title: "第1問　力学", points: 35, parts: PARTS.phyMech },
+    { title: "第2問　電磁気", points: 35, parts: PARTS.phyEM },
+    { title: "第3問　波動・熱力学", points: 30, parts: PARTS.phyWaveHeat },
+  ],
+});
+
+// 横浜国立大学型 化学（国公立・2次）。大問は旧帝大・神戸大の型と共通の部品で組んでいる。
+// 試験時間・大問の数・配点は大学の募集要項で確かめていない（理科1科目75分・大問3題・100点はアオハルの目安）。
+export const U_YOKOKOKU_KAGAKU: UnivExam = fromParts({
+  key: "yokokoku-kagaku",
+  univ: "横浜国立大学",
+  kamoku: "化学",
+  tier: "国公立",
+  order: 289,
+  basis: "前期日程の個別学力検査「化学」を想定。試験時間・大問の数・配点は確かめていないため、理科1科目ぶんの75分・大問3題・100点はアオハルの目安。大問は旧帝大・神戸大の型と共通の部品で組んでいる",
+  format: "75分・大問3題（目安）。理論・無機・有機を1題ずつ。計算は式も書かせる記述式。",
+  minutes: 75,
+  groups: ["化学基礎", "化学"],
+  daimon: [
+    { title: "第1問　理論", points: 35, parts: PARTS.chemTheory },
+    { title: "第2問　無機", points: 30, parts: PARTS.chemInorg },
+    { title: "第3問　有機", points: 35, parts: PARTS.chemOrg },
+  ],
+});

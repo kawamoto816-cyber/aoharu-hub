@@ -18,6 +18,14 @@ import { U_NAGOYA_SUGAKU_RI } from "./nagoya-sugaku-ri";
 import { U_KYUSHU_SUGAKU_RI } from "./kyushu-sugaku-ri";
 import { U_KOBE_SUGAKU_RI } from "./kobe-sugaku-ri";
 import { U_HANDAI_SUGAKU_RI } from "./handai-sugaku-ri";
+import { U_HOKUDAI_BUTSURI } from "./hokudai-butsuri";
+import { U_NAGOYA_BUTSURI } from "./nagoya-butsuri";
+import { U_KYUSHU_BUTSURI } from "./kyushu-butsuri";
+import { U_KOBE_BUTSURI } from "./kobe-butsuri";
+import { U_HOKUDAI_KAGAKU } from "./hokudai-kagaku";
+import { U_NAGOYA_KAGAKU } from "./nagoya-kagaku";
+import { U_KYUSHU_KAGAKU } from "./kyushu-kagaku";
+import { U_KOBE_KAGAKU } from "./kobe-kagaku";
 
 // 「型の部品」方式 (2026-11-23)。
 // 国公立の2次試験は、英語・数学とも大学ごとの差が「時間・大問の数と並び・配点・よく出る分野」にあり、
@@ -47,6 +55,14 @@ const SOURCES: UnivExam[] = [
   U_KYUSHU_SUGAKU_RI,
   U_KOBE_SUGAKU_RI,
   U_HANDAI_SUGAKU_RI,
+  U_HOKUDAI_BUTSURI,
+  U_NAGOYA_BUTSURI,
+  U_KYUSHU_BUTSURI,
+  U_KOBE_BUTSURI,
+  U_HOKUDAI_KAGAKU,
+  U_NAGOYA_KAGAKU,
+  U_KYUSHU_KAGAKU,
+  U_KOBE_KAGAKU,
 ];
 
 /** 部品の一覧 (分野 → 元の大問の poolTag)。同じ分野の部品を2つ以上並べると、回ごとにちがう大学の大問から選ばれる */
@@ -70,6 +86,14 @@ export const PARTS = {
   riSeq: ["hokudai-sugaku-ri:1", "tohoku-sugaku-ri:5"],
   riComplex: ["nagoya-sugaku-ri:3", "kyushu-sugaku-ri:3", "handai-sugaku-ri:4", "kobe-sugaku-ri:4"],
   riVector: ["tohoku-sugaku-ri:3", "kyushu-sugaku-ri:4", "hokudai-sugaku-ri:5"],
+  // 物理
+  phyMech: ["hokudai-butsuri:1", "nagoya-butsuri:1", "kyushu-butsuri:1", "kobe-butsuri:1"],
+  phyEM: ["hokudai-butsuri:2", "nagoya-butsuri:2", "kyushu-butsuri:2", "kobe-butsuri:2"],
+  phyWaveHeat: ["hokudai-butsuri:3", "nagoya-butsuri:3", "kyushu-butsuri:3", "kobe-butsuri:3"],
+  // 化学
+  chemTheory: ["hokudai-kagaku:1", "nagoya-kagaku:1", "kyushu-kagaku:1", "kobe-kagaku:1"],
+  chemInorg: ["hokudai-kagaku:2", "nagoya-kagaku:2", "kyushu-kagaku:2", "kobe-kagaku:2"],
+  chemOrg: ["hokudai-kagaku:3", "nagoya-kagaku:3", "kyushu-kagaku:3", "kobe-kagaku:3"],
 } as const;
 
 function part(tag: string): { spec: DaimonSpec; pool: ExamPoolSection[] } {
