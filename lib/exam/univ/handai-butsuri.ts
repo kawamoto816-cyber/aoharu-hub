@@ -629,7 +629,7 @@ export const U_HANDAI_BUTSURI: UnivExam = {
   basis: "一般選抜（前期日程）「物理」の傾向を参考",
   format:
     "大問3題・100点（35・35・30はアオハルの目安）。力学・電磁気・熱力学または波動を1題ずつ。小問が多く、誘導が長く続く記述式。",
-  minutes: 90,
+  minutes: 75,
   groups: ["物理基礎", "物理"],
   sections: [
     { title: "第1問　力学", lead: LEAD, count: [4, 4], mix: MIX, points: 35, prefer: "material", poolTag: TAG(1) },

@@ -1,3 +1,6 @@
+// 試験時間の出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項（令和7年11月発行）の「試験時間割」
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/UOsaka_youkou2026.pdf/@@download/file
+//   2026/12/21 に PDF の原文を読んで確かめました。
 import type { NijiExam } from "./types";
 
 // 大阪大学 令和8年度 (2026) 一般選抜（前期日程）「数学」理系（問題冊子 B）。設問の並びと、アオハルが解いて書いた解答例。
@@ -23,7 +26,8 @@ export const HANDAI_2026_MATH_RI: NijiExam = {
   kind: "一般選抜（前期日程）",
   subject: "数学（理系）",
   minutes: 150,
-  timeNote: "試験時間は問題冊子に書かれていません。150分を目安にしています。学部によってちがうので募集要項で確かめてください。",
+  timeNote:
+    "理系の数学は150分です（令和8年度前期日程は9時00分〜11時30分。理学部・医学部医学科・医学部保健学科の放射線技術科学専攻と検査技術科学専攻・歯学部・薬学部・工学部・基礎工学部）。医学部保健学科の看護学専攻だけ90分です。出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項の「試験時間割」。",
   total: 100,
   page: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8",
   qPage: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/xq7bkl/@@download/file",

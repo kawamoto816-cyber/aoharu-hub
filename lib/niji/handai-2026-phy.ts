@@ -1,3 +1,6 @@
+// 試験時間の出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項（令和7年11月発行）の「試験時間割」
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/UOsaka_youkou2026.pdf/@@download/file
+//   2026/12/21 に PDF の原文を読んで確かめました。
 import type { NijiExam, NijiItem } from "./types";
 
 // 大阪大学 令和8年度 (2026) 一般選抜（前期日程）「物理」。設問の並びと答え。
@@ -30,9 +33,9 @@ export const HANDAI_2026_PHY: NijiExam = {
   year: "2026年度",
   kind: "一般選抜（前期日程）",
   subject: "物理",
-  minutes: 90,
+  minutes: 75,
   timeNote:
-    "理科は2科目で解答する学部が多く、試験時間は学部によってちがいます。1科目90分を目安にしています。募集要項で確かめてください。",
+    "理科は2科目あわせて150分です（令和8年度前期日程は15時30分〜18時00分）。1科目ぶんとして75分にしています。医学部保健学科の看護学専攻だけ、理科1科目で75分です。出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項の「試験時間割」。",
   total: 100,
   page: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8",
   qPage: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/t5tv3n/@@download/file",
@@ -46,7 +49,7 @@ export const HANDAI_2026_PHY: NijiExam = {
     {
       no: "1",
       theme: "ばねでつるした小球の単振動と、静電気力が加わったときの周期",
-      minutes: 30,
+      minutes: 25,
       blocks: [
         {
           title: "Ⅰ　ばねと小球",
@@ -113,7 +116,7 @@ export const HANDAI_2026_PHY: NijiExam = {
     {
       no: "2",
       theme: "ホール効果を使った磁場の測定",
-      minutes: 30,
+      minutes: 25,
       blocks: [
         {
           title: "Ⅰ　半導体の基本特性",
@@ -155,7 +158,7 @@ export const HANDAI_2026_PHY: NijiExam = {
     {
       no: "3",
       theme: "A 単原子分子理想気体のサイクル／B 球面レンズの焦点距離と虚像",
-      minutes: 30,
+      minutes: 25,
       blocks: [
         {
           title: "A　気体のサイクル（A→B→C→A）",

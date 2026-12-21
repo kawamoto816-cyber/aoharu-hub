@@ -1,3 +1,6 @@
+// 試験時間の出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項（令和7年11月発行）の「試験時間割」
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/UOsaka_youkou2026.pdf/@@download/file
+//   2026/12/21 に PDF の原文を読んで確かめました。
 import type { NijiExam, NijiItem } from "./types";
 
 // 大阪大学 令和8年度 (2026) 一般選抜（前期日程）「地理歴史（文学部）」のうち
@@ -26,7 +29,7 @@ export const HANDAI_2026_CHIRI: NijiExam = {
   subject: "地理（文学部）",
   minutes: 90,
   timeNote:
-    "試験時間は問題冊子に書かれていません。90分はアオハルの目安です。募集要項で確かめてください。地理歴史は日本史探究・世界史探究・地理探究から一つを選んで解答します。",
+    "文学部の地理歴史は90分です（令和8年度前期日程は10時00分〜11時30分）。地理歴史は日本史探究・世界史探究・地理探究から一つを選んで解答します。出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項の「試験時間割」。",
   style: "kijutsu",
   total: 100,
   page: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8",

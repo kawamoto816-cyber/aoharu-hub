@@ -789,7 +789,7 @@ export const U_HANDAI_SEIBUTSU: UnivExam = {
   order: 244,
   basis: "一般選抜（前期日程）「生物」の傾向を参考",
   format: "大問4題×25点・100点（配点はアオハルの目安）。分子生物・代謝と生理・遺伝と進化・生態。実験文を読んで考察を書く問いが中心。",
-  minutes: 90,
+  minutes: 75,
   groups: ["生物基礎", "生物"],
   sections: [
     { title: "第1問　分子生物", lead: LEAD, count: [4, 4], mix: MIX, points: 25, prefer: "material", poolTag: TAG(1) },

@@ -1,3 +1,6 @@
+// 試験時間の出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項（令和7年11月発行）の「試験時間割」
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/UOsaka_youkou2026.pdf/@@download/file
+//   2026/12/21 に PDF の原文を読んで確かめました。
 import type { NijiExam, NijiItem } from "./types";
 
 // 大阪大学 令和8年度 (2026) 一般選抜（前期日程）「国語（L）」＝文学部。設問の並びと答え。
@@ -27,7 +30,7 @@ export const HANDAI_2026_KOKUGO_BUN: NijiExam = {
   subject: "国語（文学部）",
   minutes: 120,
   timeNote:
-    "試験時間は問題冊子に書かれていません。文学部の国語は120分を目安にしています。募集要項で確かめてください。",
+    "文学部の国語は120分です（令和8年度前期日程は15時45分〜17時45分）。出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項の「試験時間割」。",
   style: "kijutsu",
   total: 100,
   page: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8",

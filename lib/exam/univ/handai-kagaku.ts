@@ -801,7 +801,7 @@ export const U_HANDAI_KAGAKU: UnivExam = {
   order: 243,
   basis: "一般選抜（前期日程）「化学」の傾向を参考",
   format: "大問4題×25点・100点（配点はアオハルの目安）。理論2題・無機と分析1題・有機1題。小問が多い誘導式の記述。",
-  minutes: 90,
+  minutes: 75,
   groups: ["化学基礎", "化学"],
   sections: [
     { title: "第1問　理論（気体・状態・平衡）", lead: LEAD, count: [4, 4], mix: MIX, points: 25, prefer: "material", poolTag: TAG(1) },

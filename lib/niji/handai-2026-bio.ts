@@ -1,3 +1,6 @@
+// 試験時間の出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項（令和7年11月発行）の「試験時間割」
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/UOsaka_youkou2026.pdf/@@download/file
+//   2026/12/21 に PDF の原文を読んで確かめました。
 import type { NijiExam, NijiItem } from "./types";
 
 // 大阪大学 令和8年度 (2026) 一般選抜（前期日程）「生物」。設問の並びと答え。
@@ -30,9 +33,9 @@ export const HANDAI_2026_BIO: NijiExam = {
   year: "2026年度",
   kind: "一般選抜（前期日程）",
   subject: "生物",
-  minutes: 90,
+  minutes: 75,
   timeNote:
-    "理科は2科目で解答する学部が多く、試験時間は学部によってちがいます。1科目90分を目安にしています。募集要項で確かめてください。",
+    "理科は2科目あわせて150分です（令和8年度前期日程は15時30分〜18時00分）。1科目ぶんとして75分にしています。問題は理科の冊子の p.37 以降です。出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項の「試験時間割」。",
   total: 100,
   page: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8",
   qPage: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/t5tv3n/@@download/file",
@@ -46,7 +49,7 @@ export const HANDAI_2026_BIO: NijiExam = {
     {
       no: "1",
       theme: "免疫と食物アレルギー（経口投与による制御性T細胞の誘導）",
-      minutes: 22,
+      minutes: 19,
       blocks: [
         {
           title: "【A】免疫の制御",
@@ -104,7 +107,7 @@ export const HANDAI_2026_BIO: NijiExam = {
     {
       no: "2",
       theme: "頂芽優勢と接ぎ木実験（植物ホルモンXと受容体Y）",
-      minutes: 23,
+      minutes: 19,
       blocks: [
         {
           title: "問1〜問7",
@@ -137,7 +140,7 @@ export const HANDAI_2026_BIO: NijiExam = {
     {
       no: "3",
       theme: "ホルモンと神経伝達／パラトルモンと骨の代謝",
-      minutes: 22,
+      minutes: 18,
       blocks: [
         {
           title: "【A】ホルモンと神経伝達物質",
@@ -188,7 +191,7 @@ export const HANDAI_2026_BIO: NijiExam = {
     {
       no: "4",
       theme: "ゲノム編集（CRISPR-Cas9）とノックアウトマウスの解析",
-      minutes: 23,
+      minutes: 19,
       blocks: [
         {
           title: "問1〜問5",

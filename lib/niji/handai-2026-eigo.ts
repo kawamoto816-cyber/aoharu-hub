@@ -1,3 +1,6 @@
+// 試験時間の出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項（令和7年11月発行）の「試験時間割」
+//   https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/UOsaka_youkou2026.pdf/@@download/file
+//   2026/12/21 に PDF の原文を読んで確かめました。
 import type { NijiExam, NijiItem } from "./types";
 
 // 大阪大学 令和8年度 (2026) 一般選抜（前期日程）「英語（A）」＝外国語学部以外の全学部。
@@ -30,7 +33,7 @@ export const HANDAI_2026_EIGO: NijiExam = {
   subject: "英語（外国語学部以外）",
   minutes: 90,
   timeNote:
-    "試験時間は問題冊子に書かれていません。90分はアオハルの目安です。募集要項で確かめてください。Ⅳ(B)は、文学部の志願者は(イ)、それ以外の学部の志願者は(ロ)を選んで答えます。",
+    "外国語は、文学部だけ105分（令和8年度前期日程は13時00分〜14時45分）で、人間科学部・法学部・経済学部・理学部・医学部・歯学部・薬学部・工学部・基礎工学部は90分（13時00分〜14時30分）です。ここでは90分にしています。Ⅳ(B)は、文学部の志願者は(イ)、それ以外の学部の志願者は(ロ)を選んで答えます。出典：令和8年度 大阪大学 一般選抜（前期日程）学生募集要項の「試験時間割」。",
   style: "kijutsu",
   total: 100,
   page: "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/pastexam-answer/r8",
