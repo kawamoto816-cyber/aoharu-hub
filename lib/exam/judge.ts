@@ -20,6 +20,8 @@ export interface JudgeResult {
   note: string;
   /** 大学が公表した合格最低点を使えたか（いまはどの大学も false） */
   official: boolean;
+  /** 大学が公表した数字の参考（しきい値には使っていない）。無いときは undefined */
+  reference?: string;
 }
 
 const LABELS: Record<JudgeRank, string> = {
@@ -72,5 +74,5 @@ export function judge({
             ? "D"
             : "E";
   const note = [official ? NOTE_OFFICIAL : NOTE_RATIO, row?.note].filter(Boolean).join(" ");
-  return { rank, label: LABELS[rank], ratio, percent: Math.round(ratio * 100), note, official };
+  return { rank, label: LABELS[rank], ratio, percent: Math.round(ratio * 100), note, official, reference: row?.reference };
 }

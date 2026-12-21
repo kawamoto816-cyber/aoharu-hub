@@ -69,6 +69,9 @@ export function ExamResultPanel({ data }: { data: ExamResultData }) {
             </p>
           </div>
           <p className="m-0 mt-2 text-[11.5px] leading-relaxed text-[#5A5D73]">{data.judge.note}</p>
+          {data.judge.reference && (
+            <p className="m-0 mt-1.5 text-[11.5px] leading-relaxed text-[#5A5D73]">{data.judge.reference}</p>
+          )}
         </section>
       )}
       <section aria-labelledby="ex-time" className={`${card} min-w-0`}>
