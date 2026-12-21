@@ -99,3 +99,22 @@ export const U_YOKOKOKU_KAGAKU: UnivExam = fromParts({
     { title: "第3問　有機", points: 35, parts: PARTS.chemOrg },
   ],
 });
+
+// 横浜国立大学型 生物（国公立・2次）。大問は旧帝大・神戸大の型と共通の部品で組んでいる。
+// 試験時間・大問の数・配点は大学の募集要項で確かめていない（理科1科目75分・大問3題・100点はアオハルの目安）。
+export const U_YOKOKOKU_SEIBUTSU: UnivExam = fromParts({
+  key: "yokokoku-seibutsu",
+  univ: "横浜国立大学",
+  kamoku: "生物",
+  tier: "国公立",
+  order: 297,
+  basis: "前期日程の個別学力検査「生物」を想定。試験時間・大問の数・配点は確かめていないため、理科1科目ぶんの75分・大問3題・100点はアオハルの目安。大問は旧帝大・神戸大の型と共通の部品で組んでいる",
+  format: "75分・大問3題（目安）。細胞と代謝・遺伝と発生・体のはたらきと生態を1題ずつ。実験の結果を読み、理由を文で説明させる。",
+  minutes: 75,
+  groups: ["生物基礎", "生物"],
+  daimon: [
+    { title: "第1問　細胞と代謝", points: 35, parts: PARTS.bioCell },
+    { title: "第2問　遺伝と発生", points: 30, parts: PARTS.bioGene },
+    { title: "第3問　体のはたらきと生態", points: 35, parts: PARTS.bioBodyEco },
+  ],
+});

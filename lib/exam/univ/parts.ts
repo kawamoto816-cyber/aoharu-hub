@@ -26,6 +26,10 @@ import { U_HOKUDAI_KAGAKU } from "./hokudai-kagaku";
 import { U_NAGOYA_KAGAKU } from "./nagoya-kagaku";
 import { U_KYUSHU_KAGAKU } from "./kyushu-kagaku";
 import { U_KOBE_KAGAKU } from "./kobe-kagaku";
+import { U_HOKUDAI_SEIBUTSU } from "./hokudai-seibutsu";
+import { U_NAGOYA_SEIBUTSU } from "./nagoya-seibutsu";
+import { U_KYUSHU_SEIBUTSU } from "./kyushu-seibutsu";
+import { U_KOBE_SEIBUTSU } from "./kobe-seibutsu";
 
 // 「型の部品」方式 (2026-11-23)。
 // 国公立の2次試験は、英語・数学とも大学ごとの差が「時間・大問の数と並び・配点・よく出る分野」にあり、
@@ -63,6 +67,10 @@ const SOURCES: UnivExam[] = [
   U_NAGOYA_KAGAKU,
   U_KYUSHU_KAGAKU,
   U_KOBE_KAGAKU,
+  U_HOKUDAI_SEIBUTSU,
+  U_NAGOYA_SEIBUTSU,
+  U_KYUSHU_SEIBUTSU,
+  U_KOBE_SEIBUTSU,
 ];
 
 /** 部品の一覧 (分野 → 元の大問の poolTag)。同じ分野の部品を2つ以上並べると、回ごとにちがう大学の大問から選ばれる */
@@ -94,6 +102,10 @@ export const PARTS = {
   chemTheory: ["hokudai-kagaku:1", "nagoya-kagaku:1", "kyushu-kagaku:1", "kobe-kagaku:1"],
   chemInorg: ["hokudai-kagaku:2", "nagoya-kagaku:2", "kyushu-kagaku:2", "kobe-kagaku:2"],
   chemOrg: ["hokudai-kagaku:3", "nagoya-kagaku:3", "kyushu-kagaku:3", "kobe-kagaku:3"],
+  // 生物
+  bioCell: ["hokudai-seibutsu:1", "nagoya-seibutsu:1", "kyushu-seibutsu:1"],
+  bioGene: ["nagoya-seibutsu:2", "kyushu-seibutsu:2", "kobe-seibutsu:2"],
+  bioBodyEco: ["hokudai-seibutsu:2", "hokudai-seibutsu:3", "nagoya-seibutsu:3", "kobe-seibutsu:1", "kobe-seibutsu:4"],
 } as const;
 
 function part(tag: string): { spec: DaimonSpec; pool: ExamPoolSection[] } {
