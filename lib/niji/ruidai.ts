@@ -46,6 +46,18 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "kyoto-2026-nihonshi": { "Ⅰ": "kyodai-nihon-1-chusei", "Ⅱ": "kyodai-nihon-2-kahei", "Ⅲ": "kyodai-nihon-3-kaikaku", "Ⅳ": "kyodai-nihon-4-chusei" },
   "kyoto-2026-sekaishi": { "Ⅰ": "kyodai-sekai-1-shinmatsu", "Ⅱ": "kyodai-sekai-2-hoppo", "Ⅲ": "kyodai-sekai-3-toitsu", "Ⅳ": "kyodai-sekai-4-kodai" },
   "kyoto-2026-chiri": { "Ⅰ": "kyodai-chiri-4-minami-ajia", "Ⅱ": "todai-chiri-1-kiko", "Ⅲ": "kyodai-chiri-2-kaigan-hyoga", "Ⅳ": "kyodai-chiri-3-toshi-rekishi", "Ⅴ": "kyodai-chiri-1-chikeizu" },
+  // ---- 国語・英語 ----
+  "todai-2026-kokugo-bun": { "一": "tdk-1-shinrai", "二": "tdk-2-wakamurasaki", "三": "tdk-3-kasei", "四": "tdk-4-tokei" },
+  "todai-2026-kokugo-ri": { "一": "tdkr-1-hakaru", "二": "tdkr-2-kikui", "三": "tdkr-3-dasoku" },
+  "todai-2025-kokugo-bun": { "二": "tdk-2-kagero", "三": "tdk-3-kanpo", "四": "tdk-4-furuhon" },
+  "todai-2025-kokugo-ri": { "二": "tdkr-2-azuma", "三": "tdkr-3-saiou" },
+  "handai-2026-kokugo-bun": { "Ⅰ": "hdk-kata", "Ⅱ": "hdk-tokei", "Ⅲ": "hdk-tsutsui", "Ⅳ": "hdk-shimen" },
+  "handai-2026-kokugo-ri": { "Ⅰ": "hkh-toukei", "Ⅱ": "hkh-tokumei", "Ⅲ": "hkh-tsurezure" },
+  "handai-2026-eigo": { "Ⅰ": "handai-en-jt-photo", "Ⅱ": "handai-en-lr-quiet", "Ⅲ": "handai-en-es-study", "Ⅳ": "handai-en-tr-reading" },
+  "handai-2026-eigo-gaikokugo": { "Ⅰ": "handai-eng-f-jt-map", "Ⅱ": "handai-eng-f-lr-names", "Ⅲ": "handai-eng-f-es-news", "Ⅳ": "handai-eng-f-tr-ichiba" },
+  "kyoto-2026-kokugo-bun": { "一": "kyk-tsukurou", "二": "kyk-mohou", "三": "kyk-obasute" },
+  "kyoto-2026-kokugo-ri": { "一": "kyk-kurasa", "二": "kyk-wakaru", "三": "kyk-tadanori" },
+  "kyoto-2026-eigo": { "Ⅰ": "kyodai-en-lucky-accident", "Ⅱ": "kyodai-en-translation", "Ⅲ": "kyodai-en-tr-travel", "Ⅳ": "kyodai-en-es-university" },
 };
 
 const SECTIONS = new Map(UNIV_EXAMS.flatMap((x) => x.pool.map((p) => [p.section.id ?? "", { exam: x, sec: p.section }] as const)));
