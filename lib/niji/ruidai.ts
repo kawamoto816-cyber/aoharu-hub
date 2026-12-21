@@ -46,6 +46,8 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "kyoto-2026-nihonshi": { "Ⅰ": "kyodai-nihon-1-chusei", "Ⅱ": "kyodai-nihon-2-kahei", "Ⅲ": "kyodai-nihon-3-kaikaku", "Ⅳ": "kyodai-nihon-4-chusei" },
   "kyoto-2026-sekaishi": { "Ⅰ": "kyodai-sekai-1-shinmatsu", "Ⅱ": "kyodai-sekai-2-hoppo", "Ⅲ": "kyodai-sekai-3-toitsu", "Ⅳ": "kyodai-sekai-4-kodai" },
   "kyoto-2026-chiri": { "Ⅰ": "kyodai-chiri-4-minami-ajia", "Ⅱ": "todai-chiri-1-kiko", "Ⅲ": "kyodai-chiri-2-kaigan-hyoga", "Ⅳ": "kyodai-chiri-3-toshi-rekishi", "Ⅴ": "kyodai-chiri-1-chikeizu" },
+  // ---- 一橋大学 ----
+  "hitotsubashi-2026-math": { "1": "hitotsu-math-1-futei", "2": "hitotsu-math-1-keta", "3": "hitotsu-math-3-sanji", "4": "hitotsu-math-4-heimen", "5": "hitotsu-math-5-heya" },
   // ---- 国語・英語 ----
   "todai-2026-kokugo-bun": { "一": "tdk-1-shinrai", "二": "tdk-2-wakamurasaki", "三": "tdk-3-kasei", "四": "tdk-4-tokei" },
   "todai-2026-kokugo-ri": { "一": "tdkr-1-hakaru", "二": "tdkr-2-kikui", "三": "tdkr-3-dasoku" },
