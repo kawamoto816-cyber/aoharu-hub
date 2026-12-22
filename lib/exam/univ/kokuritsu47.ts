@@ -19,11 +19,12 @@ import { PARTS, fromParts, type PartDaimon } from "./parts";
 //   弘前・秋田・群馬・滋賀・愛媛は、じゅけラボのページに時間が無かったが、募集要項で時間が確かめられたので型にした。
 //
 // まだ作っていないもの：
-//   福島・埼玉・新潟（大問数が分からない）、愛媛の英語、筑波の数学、千葉の数学（理系）、金沢の英語、
+//   福島の数学・小論文、愛媛の英語、筑波の数学、千葉の数学（理系）、金沢の英語、
 //   岡山・徳島・高知・長崎・香川・山口の数学（理系）の一部、岐阜の英語（全50問の選択式で、記述の部品では組めない）など。
 
 type E = "R" | "E" | "T" | "K";
 type B = "calc" | "prob" | "seq" | "vector" | "coord";
+type S = "phyMech" | "phyEM" | "phyWaveHeat" | "chemTheory" | "chemInorg" | "chemOrg" | "bioCell" | "bioGene" | "bioBodyEco";
 type R = "diff" | "int" | "limit" | "prob" | "seq" | "complex" | "vector";
 
 const E_PARTS: Record<E, readonly string[]> = { R: PARTS.eigoRead, E: PARTS.eigoEssay, T: PARTS.eigoTranslate, K: PARTS.eigoTalk };
@@ -54,6 +55,12 @@ interface Sub<K> {
   guess?: boolean;
   /** 部品が無くて入れていない大問 */
   omit?: string;
+  /** 大問の数も公開情報で確かめられず、目安で置いたもの（guess とあわせて使う） */
+  countGuess?: boolean;
+  /** 形式の参考にした資料（省略＝受験情報サイトの公開情報） */
+  src?: string;
+  /** 試験時間の確かめ方が official で書けないとき、その説明の文 */
+  timeNote?: string;
   /** 試験時間を大学公式の学生募集要項で確かめた（その資料の年度。「令和8年度」） */
   official?: string;
 }
@@ -64,7 +71,12 @@ interface Univ {
   eigo?: Sub<E>;
   bun?: Sub<B>;
   ri?: Sub<R>;
+  butsuri?: Sub<S>;
+  kagaku?: Sub<S>;
+  seibutsu?: Sub<S>;
 }
+
+const S_PARTS: Record<S, readonly string[]> = { phyMech: PARTS.phyMech, phyEM: PARTS.phyEM, phyWaveHeat: PARTS.phyWaveHeat, chemTheory: PARTS.chemTheory, chemInorg: PARTS.chemInorg, chemOrg: PARTS.chemOrg, bioCell: PARTS.bioCell, bioGene: PARTS.bioGene, bioBodyEco: PARTS.bioBodyEco };
 
 const U: Univ[] = [
   {
@@ -95,6 +107,23 @@ const U: Univ[] = [
     eigo: { minutes: 90, official: "令和8年度", who: "人文社会科学部・教育学部・医学部", d: [["R", "意見記事の読解（1本目）"], ["R", "意見記事の読解（2本目）と自分の意見"]] },
     bun: { minutes: 90, official: "令和8年度", who: "人文社会科学部", d: [["prob", "確率"], ["calc", "放物線と接線・面積"], ["vector", "ベクトル"]] },
     ri: { minutes: 120, official: "令和8年度", who: "理学部・医学部医学科", d: [["prob", "確率"], ["vector", "ベクトル"], ["seq", "数列"], ["int", "数学Ⅲの極限・微分・積分"]] },
+  },
+  // 福島・埼玉・新潟（2026-12-22）：試験時間は募集要項で確かめた。大問の数と分野は公開情報で確かめられなかったので目安
+  {
+    slug: "fukushima", univ: "福島大学", order: 303,
+    eigo: { minutes: 70, official: "令和8年度", who: "経済経営学類", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
+  },
+  {
+    slug: "saitama", univ: "埼玉大学", order: 303,
+    eigo: { minutes: 90, official: "令和8年度", who: "教養学部・経済学部・教育学部", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
+    bun: { minutes: 90, official: "令和8年度", who: "経済学部・教育学部など", guess: true, countGuess: true, d: [["calc", "微分・積分"], ["prob", "場合の数・確率"], ["seq", "数列"], ["vector", "ベクトル"]] },
+    ri: { minutes: 120, timeNote: "試験時間は受験情報サイトの記載（2026年度前期 120分）で、募集要項ではまだ確かめていない。", who: "工学部・理学部数学科", guess: true, countGuess: true, d: [["diff", "微分法"], ["int", "積分法"], ["prob", "場合の数・確率"], ["vector", "ベクトル"]] },
+  },
+  {
+    slug: "niigata", univ: "新潟大学", order: 303,
+    eigo: { minutes: 90, official: "令和8年度", who: "人文学部・教育学部・法学部・理学部・医学部・歯学部・工学部・農学部", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
+    bun: { minutes: 90, official: "令和8年度", who: "人文学部・経済科学部・教育学部など", guess: true, countGuess: true, d: [["calc", "微分・積分"], ["prob", "場合の数・確率"], ["vector", "ベクトル"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "理学部（理数重点選抜）・工学部", guess: true, countGuess: true, d: [["vector", "ベクトル"], ["prob", "場合の数・確率"], ["limit", "極限"], ["int", "積分法と面積"]] },
   },
   {
     slug: "utsunomiya", univ: "宇都宮大学", order: 303,
@@ -232,6 +261,22 @@ const U: Univ[] = [
     bun: { minutes: 60, official: "令和8年度", who: "農学部・国際地域創造学部ほか（数学乙）", d: [["seq", "整数・式の計算"], ["calc", "3次関数の極値と接線"]] },
     ri: { minutes: 120, official: "令和8年度", who: "医学部・工学部・理学部ほか（数学甲）", d: [["seq", "数列"], ["int", "数学Ⅲの積分"], ["vector", "空間ベクトル"], ["prob", "条件付き確率"]] },
   },
+  // ---- 公立大学（2026-12-22〜） ----
+  {
+    slug: "toritsu", univ: "東京都立大学", order: 330,
+    eigo: { minutes: 60, official: "2026年度", who: "法学部・経済経営学部・理学部・都市環境学部・システムデザイン学部", d: [["R", "長文読解"], ["R", "長文読解"]] },
+    bun: { minutes: 90, official: "2026年度", who: "人文社会学部・法学部・経済経営学部（一般区分）・都市環境学部（都市政策科学科の文系区分）", d: [["prob", "確率と数列"], ["coord", "対数関数と方程式"], ["vector", "空間ベクトル"], ["calc", "放物線と微分・積分"]] },
+    ri: { minutes: 75, official: "2026年度", who: "理学部・都市環境学部・システムデザイン学部など（理系の共通問題）", d: [["diff", "微分法と極限・方程式"], ["int", "積分法と数列・極限"], ["vector", "空間ベクトルと図形"]] },
+    butsuri: { minutes: 75, official: "2026年度", who: "都市環境学部・システムデザイン学部など（理科1科目）", guess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動"]] },
+    kagaku: { minutes: 75, official: "2026年度", who: "都市環境学部・システムデザイン学部など（理科1科目）", guess: true, d: [["chemInorg", "無機"], ["chemOrg", "有機"], ["chemTheory", "理論"]] },
+    seibutsu: { minutes: 75, official: "2026年度", who: "都市環境学部など（理科1科目）", guess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "omu", univ: "大阪公立大学", order: 331,
+    eigo: { minutes: 100, src: "大学が公表した2026年度の解答例・出題の意図", timeNote: "試験時間は大学の2023年度の募集要項のもので、今年度の要項ではまだ確かめていない。", who: "全学部共通", d: [["R", "英文の読解（内容説明・指示語）"], ["R", "英文の読解（因果関係・並べ替え）"], ["T", "日本語の文章を英語で表す"]] },
+    bun: { minutes: 90, src: "大学が公表した2026年度の出題の意図", timeNote: "試験時間は大学の2023年度の募集要項のもので、今年度の要項ではまだ確かめていない。", who: "経済学部・商学部・看護学部・生活科学部など", d: [["prob", "確率"], ["vector", "空間図形（図形と計量・ベクトル）"], ["seq", "数列と不等式の証明"], ["coord", "二次関数と接線"]] },
+    ri: { minutes: 120, src: "大学が公表した2026年度の出題の意図", timeNote: "試験時間は大学の2023年度の募集要項のもので、今年度の要項ではまだ確かめていない。", who: "理学部・工学部・農学部・獣医学部・医学部医学科など", d: [["int", "回転体の体積"], ["prob", "条件付き確率"], ["vector", "平面図形とベクトルの内積"], ["limit", "級数とはさみうちの原理"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
@@ -243,8 +288,8 @@ function build<K extends string>(u: Univ, kamoku: UnivExam["kamoku"], key: strin
   const chunks = split(s.d.map(([k]) => k), parts);
   // 長文読解は、部品によって小問が5問の節と6問の節があるので、5問にそろえる（そろえないと、6問を求める大問に5問の節が当たって組めない）
   const daimon: PartDaimon[] = s.d.map(([k, title], i) => ({ title: `第${i + 1}問　${title}`, points: points(k), parts: chunks[i], ...(k === "R" ? { count: [5, 5] as [number, number] } : {}) }));
-  const official = s.official ? `試験時間は大学の${s.official}一般選抜の学生募集要項で確かめた。` : "試験時間は大学の募集要項ではまだ確かめていない。";
-  const guess = s.guess ? "大問ごとの分野は公開情報で確かめられなかったので、よく出る構成にしている。" : "";
+  const official = s.timeNote ? s.timeNote : s.official ? `試験時間は大学の${s.official}一般選抜の学生募集要項で確かめた。` : "試験時間は大学の募集要項ではまだ確かめていない。";
+  const guess = s.countGuess ? "大問の数と分野は公開情報で確かめられなかったので、よく出る構成の目安にしている。" : s.guess ? "大問ごとの分野は公開情報で確かめられなかったので、よく出る構成にしている。" : "";
   const omit = s.omit ? `${s.omit}は、この型では出していない。` : "";
   return fromParts({
     key,
@@ -252,8 +297,8 @@ function build<K extends string>(u: Univ, kamoku: UnivExam["kamoku"], key: strin
     kamoku,
     tier: "国公立",
     order,
-    basis: `前期日程の個別学力検査「${label}」（${s.who}。${s.minutes}分・大問${s.d.length + (s.omit ? 1 : 0)}題）の傾向を、受験情報サイトの公開情報から参考にした。${official}${guess}${omit}大問の中身は旧帝大・神戸大の型と共通の部品で、難しさは実際よりやや高めのことがある。満点はこの型のための目安。${NOTE}`,
-    format: `${s.minutes}分・大問${s.d.length}題。${s.d.map(([, t]) => t.replace(/（.*?）/g, "")).join("、")}。${s.omit ? `（${s.omit}はふくまない）` : ""}`,
+    basis: `前期日程の個別学力検査「${label}」（${s.who}。${s.minutes}分・大問${s.d.length + (s.omit ? 1 : 0)}題${s.countGuess ? "は目安" : ""}）${s.countGuess ? "を想定した型。" : `の傾向を、${s.src ?? "受験情報サイトの公開情報"}から参考にした。`}${official}${guess}${omit}大問の中身は旧帝大・神戸大の型と共通の部品で、難しさは実際よりやや高めのことがある。満点はこの型のための目安。${NOTE}`,
+    format: `${s.minutes}分・大問${s.d.length}題${s.countGuess ? "（大問の数は目安）" : ""}。${s.d.map(([, t]) => t.replace(/（.*?）/g, "")).join("、")}。${s.omit ? `（${s.omit}はふくまない）` : ""}`,
     minutes: s.minutes,
     groups,
     daimon,
@@ -266,5 +311,9 @@ export const KOKURITSU47_EXAMS: UnivExam[] = U.flatMap((u) => {
   if (u.eigo) out.push(build(u, "英語", `${u.slug}-eigo`, u.order, u.eigo, E_PARTS, (k) => E_POINTS[k], ["語彙", "文法", "技能"], "英語"));
   if (u.bun) out.push(build(u, "数学（文系）", `${u.slug}-sugaku-bun`, u.order + 100, u.bun, B_PARTS, () => 50, ["数学Ⅰ", "数学A", "数学Ⅱ", "数学B", "数学C"], "数学（数学Ⅲをふくまない）"));
   if (u.ri) out.push(build(u, "数学（理系）", `${u.slug}-sugaku-ri`, u.order + 200, u.ri, R_PARTS, () => 50, ["数学Ⅰ", "数学A", "数学Ⅱ", "数学B", "数学Ⅲ", "数学C"], "数学（数学Ⅲをふくむ）"));
+  const SCI_POINTS = (k: S) => (k === "phyWaveHeat" || k === "chemInorg" || k === "bioGene" ? 30 : 35);
+  if (u.butsuri) out.push(build(u, "物理", `${u.slug}-butsuri`, u.order + 300, u.butsuri, S_PARTS, SCI_POINTS, ["物理基礎", "物理"], "物理"));
+  if (u.kagaku) out.push(build(u, "化学", `${u.slug}-kagaku`, u.order + 300, u.kagaku, S_PARTS, SCI_POINTS, ["化学基礎", "化学"], "化学"));
+  if (u.seibutsu) out.push(build(u, "生物", `${u.slug}-seibutsu`, u.order + 300, u.seibutsu, S_PARTS, SCI_POINTS, ["生物基礎", "生物"], "生物"));
   return out;
 });
