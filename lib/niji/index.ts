@@ -58,6 +58,9 @@ import { NAGOYA_2026_BIO } from "./nagoya-2026-bio";
 import { NAGOYA_2026_EARTH } from "./nagoya-2026-earth";
 import { NAGOYA_2026_NIHONSHI } from "./nagoya-2026-nihonshi";
 import { NAGOYA_2026_SEKAISHI } from "./nagoya-2026-sekaishi";
+import { NAGOYA_2026_CHIRI } from "./nagoya-2026-chiri";
+import { NAGOYA_2026_KOKUGO } from "./nagoya-2026-kokugo";
+import { NAGOYA_2026_EIGO } from "./nagoya-2026-eigo";
 import type { NijiExam } from "./types";
 
 export const NIJI: NijiExam[] = [
@@ -121,6 +124,9 @@ export const NIJI: NijiExam[] = [
   NAGOYA_2026_EARTH,
   NAGOYA_2026_NIHONSHI,
   NAGOYA_2026_SEKAISHI,
+  NAGOYA_2026_CHIRI,
+  NAGOYA_2026_KOKUGO,
+  NAGOYA_2026_EIGO,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */
