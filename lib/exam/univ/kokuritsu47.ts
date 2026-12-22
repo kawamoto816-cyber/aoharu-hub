@@ -660,6 +660,24 @@ const U: Univ[] = [
     kagaku: { minutes: 75, official: "令和9年度", who: "医学部医学科。2科目150分の1科目分", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機・高分子"]] },
     seibutsu: { minutes: 75, official: "令和9年度", who: "医学部医学科。2科目150分の1科目分", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
+  // 商科・教育の国立（大問の構成は公開情報で確かめられず目安）
+  {
+    slug: "otaru", univ: "小樽商科大学", order: 397,
+    eigo: { minutes: 100, official: "令和8年度", who: "商学部昼間コース", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解（英語による説明）"], ["K", "対話文"], ["E", "グラフを使った英作文"]] },
+    bun: { minutes: 100, official: "令和8年度", who: "商学部昼間コース。試験のときに選ぶ第一群", guess: true, countGuess: true, d: [["calc", "微分・積分"], ["seq", "数列"], ["vector", "ベクトル"], ["prob", "確率"]] },
+    ri: { minutes: 100, official: "令和8年度", who: "商学部昼間コース。試験のときに選ぶ第二群", guess: true, countGuess: true, d: [["int", "数学Ⅲの積分法"], ["diff", "微分法"], ["limit", "極限"], ["vector", "ベクトル"]] },
+  },
+  {
+    slug: "aichikyoiku", univ: "愛知教育大学", order: 399,
+    eigo: { minutes: 120, official: "令和8年度", who: "英語専修", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "算数・数学専修、数学専修、ICT活用支援専修", guess: true, countGuess: true, d: [["int", "数学Ⅲの微分・積分"], ["prob", "確率"], ["vector", "ベクトル"], ["complex", "複素数平面"]] },
+    butsuri: { minutes: 120, official: "令和8年度", who: "理科専修", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動"]] },
+  },
+  {
+    slug: "osakakyoiku", univ: "大阪教育大学", order: 399,
+    eigo: { minutes: 120, official: "令和8年度", who: "国際協働英語コース", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "数学教育コース", guess: true, countGuess: true, d: [["int", "数学Ⅲの微分・積分"], ["prob", "確率"], ["vector", "ベクトル"], ["complex", "複素数平面"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
