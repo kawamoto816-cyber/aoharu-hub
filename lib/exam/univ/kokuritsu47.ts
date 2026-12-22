@@ -57,6 +57,8 @@ interface Sub<K> {
   omit?: string;
   /** 大問の数も公開情報で確かめられず、目安で置いたもの（guess とあわせて使う） */
   countGuess?: boolean;
+  /** 日程（省略＝前期日程） */
+  nittei?: string;
   /** 形式の参考にした資料（省略＝受験情報サイトの公開情報） */
   src?: string;
   /** 試験時間の確かめ方が official で書けないとき、その説明の文 */
@@ -277,6 +279,22 @@ const U: Univ[] = [
     bun: { minutes: 90, src: "大学が公表した2026年度の出題の意図", timeNote: "試験時間は大学の2023年度の募集要項のもので、今年度の要項ではまだ確かめていない。", who: "経済学部・商学部・看護学部・生活科学部など", d: [["prob", "確率"], ["vector", "空間図形（図形と計量・ベクトル）"], ["seq", "数列と不等式の証明"], ["coord", "二次関数と接線"]] },
     ri: { minutes: 120, src: "大学が公表した2026年度の出題の意図", timeNote: "試験時間は大学の2023年度の募集要項のもので、今年度の要項ではまだ確かめていない。", who: "理学部・工学部・農学部・獣医学部・医学部医学科など", d: [["int", "回転体の体積"], ["prob", "条件付き確率"], ["vector", "平面図形とベクトルの内積"], ["limit", "級数とはさみうちの原理"]] },
   },
+  {
+    slug: "yokoichi", univ: "横浜市立大学", order: 332,
+    eigo: { minutes: 90, timeNote: "試験時間は大学の2027年度入学者選抜要項で確かめた。大問の数は2025年度の出題による。", who: "国際教養学部・理学部・データサイエンス学部・医学部医学科", d: [["R", "長文読解"], ["R", "長文読解"]] },
+    ri: { minutes: 120, timeNote: "試験時間は大学の2027年度入学者選抜要項で確かめた。大問の数は2025年度の理学部の出題による。", who: "理学部・医学部医学科", guess: true, d: [["int", "微分・積分"], ["prob", "場合の数・確率"], ["complex", "複素数平面"], ["vector", "ベクトル"]] },
+    butsuri: { minutes: 90, timeNote: "試験時間は理科2科目で180分（大学の2027年度入学者選抜要項で確かめた）なので、1科目90分は目安。", who: "理学部・医学部医学科", guess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 90, timeNote: "試験時間は理科2科目で180分（大学の2027年度入学者選抜要項で確かめた）なので、1科目90分は目安。", who: "理学部・医学部医学科", guess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 90, timeNote: "試験時間は理科2科目で180分（大学の2027年度入学者選抜要項で確かめた）なので、1科目90分は目安。", who: "理学部・医学部医学科", guess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "nagoyashi", univ: "名古屋市立大学", order: 333,
+    eigo: { minutes: 120, official: "令和8年度", who: "医学部・経済学部・人文社会学部・芸術工学部・データサイエンス学部（共通問題）", d: [["R", "長文読解（情報と知識）"], ["R", "長文読解（生命科学）"], ["R", "長文読解（社会科学）"]] },
+    bun: { minutes: 120, official: "令和8年度", who: "経済学部・芸術工学部など", d: [["vector", "四面体とベクトル"], ["prob", "場合の数"], ["seq", "漸化式"], ["calc", "放物線と領域"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "医学部医学科", d: [["vector", "空間図形とベクトル"], ["prob", "場合の数"], ["seq", "漸化式と整数"], ["int", "三角関数・定積分と極限"]] },
+    butsuri: { minutes: 75, timeNote: "試験時間は物理と化学を合わせて150分（大学の令和8年度の募集要項で確かめた）なので、1科目75分は目安。", who: "医学部医学科", guess: true, omit: "原子・物質波の大問", d: [["phyMech", "力学（ばね・振り子）"], ["phyEM", "磁場中の導体と電磁誘導"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 80, nittei: "中期日程", official: "令和8年度", who: "薬学部", d: [["chemInorg", "無機物質"], ["chemInorg", "金属イオンの分離"], ["chemTheory", "電池・電気化学"], ["chemOrg", "有機化合物・高分子"], ["chemOrg", "有機化合物の構造決定"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
@@ -297,7 +315,7 @@ function build<K extends string>(u: Univ, kamoku: UnivExam["kamoku"], key: strin
     kamoku,
     tier: "国公立",
     order,
-    basis: `前期日程の個別学力検査「${label}」（${s.who}。${s.minutes}分・大問${s.d.length + (s.omit ? 1 : 0)}題${s.countGuess ? "は目安" : ""}）${s.countGuess ? "を想定した型。" : `の傾向を、${s.src ?? "受験情報サイトの公開情報"}から参考にした。`}${official}${guess}${omit}大問の中身は旧帝大・神戸大の型と共通の部品で、難しさは実際よりやや高めのことがある。満点はこの型のための目安。${NOTE}`,
+    basis: `${s.nittei ?? "前期日程"}の個別学力検査「${label}」（${s.who}。${s.minutes}分・大問${s.d.length + (s.omit ? 1 : 0)}題${s.countGuess ? "は目安" : ""}）${s.countGuess ? "を想定した型。" : `の傾向を、${s.src ?? "受験情報サイトの公開情報"}から参考にした。`}${official}${guess}${omit}大問の中身は旧帝大・神戸大の型と共通の部品で、難しさは実際よりやや高めのことがある。満点はこの型のための目安。${NOTE}`,
     format: `${s.minutes}分・大問${s.d.length}題${s.countGuess ? "（大問の数は目安）" : ""}。${s.d.map(([, t]) => t.replace(/（.*?）/g, "")).join("、")}。${s.omit ? `（${s.omit}はふくまない）` : ""}`,
     minutes: s.minutes,
     groups,
