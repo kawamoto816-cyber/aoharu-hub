@@ -55,6 +55,10 @@ interface Sub<K> {
   guess?: boolean;
   /** 部品が無くて入れていない大問 */
   omit?: string;
+  /** 出していない大問の数 (省略＝1) */
+  omitN?: number;
+  /** 本番の試験時間 (一部の大問だけを取り出した型で、minutes とちがうとき) */
+  realMinutes?: number;
   /** 大問の数も公開情報で確かめられず、目安で置いたもの（guess とあわせて使う） */
   countGuess?: boolean;
   /** 日程（省略＝前期日程） */
@@ -341,6 +345,27 @@ const U: Univ[] = [
     eigo: { minutes: 90, who: "外国語学部", d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文（実際は長文読解と英作文）"]] },
     ri: { minutes: 120, who: "情報科学部", d: [["prob", "場合の数・確率（実際は小問集合）"], ["int", "積分法（実際は定積分と数列の極限）"], ["complex", "複素数平面"]] },
   },
+  {
+    slug: "ochanomizu", univ: "お茶の水女子大学", order: 341,
+    eigo: { minutes: 100, official: "令和9年度", who: "全学部共通", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文（実際は英語での要約・説明など）"]] },
+    bun: { minutes: 100, official: "令和9年度", who: "文教育学部・生活科学部・共創工学部", guess: true, countGuess: true, d: [["calc", "微分・積分"], ["prob", "場合の数・確率"], ["vector", "ベクトル"]] },
+    ri: { minutes: 100, official: "令和9年度", src: "受験情報サイトの公開情報（令和8年度の出題の記述）", who: "理学部・数学共通", d: [["prob", "確率"], ["vector", "平面図形とベクトル"], ["int", "積分と極限"]] },
+    butsuri: { minutes: 90, official: "令和9年度", who: "生活科学部 食物栄養学科", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 90, official: "令和9年度", who: "生活科学部 食物栄養学科", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 90, official: "令和9年度", who: "生活科学部 食物栄養学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "tufs", univ: "東京外国語大学", order: 342,
+    eigo: { minutes: 60, realMinutes: 120, omit: "語彙・語法（第2問）、リスニング（第3・4問）、第5問の聞き取りと英語の要約、別に行われるスピーキング試験", omitN: 3, timeNote: "本番の時間（リスニングをふくめて120分）は大学の2027年度一般選抜の学生募集要項で確かめた。この型は読解と意見論述だけを取り出したので、60分を目安にしている。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "言語文化・国際社会・国際日本の3学部共通", d: [["R", "長文読解（実際は日本語での説明）"], ["E", "意見論述"]] },
+  },
+  {
+    slug: "gakugei", univ: "東京学芸大学", order: 343,
+    eigo: { minutes: 90, timeNote: "試験時間は大学の令和8年度一般選抜の学生募集要項で、全体で約120分、うち筆記90分と確かめた。別にあるディクテーション（約10分）は、この型では出していない。", who: "英語コース", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "数学コース・情報コースなど", guess: true, countGuess: true, d: [["prob", "場合の数・確率"], ["seq", "数列"], ["complex", "複素数平面"], ["int", "積分法"]] },
+    butsuri: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", who: "B類理科コース", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", who: "B類理科コース", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", who: "B類理科コース", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
@@ -361,7 +386,7 @@ function build<K extends string>(u: Univ, kamoku: UnivExam["kamoku"], key: strin
     kamoku,
     tier: "国公立",
     order,
-    basis: `${s.nittei ?? "前期日程"}の個別学力検査「${label}」（${s.who}。${s.minutes}分・大問${s.d.length + (s.omit ? 1 : 0)}題${s.countGuess ? "は目安" : ""}）${s.countGuess ? "を想定した型。" : `の傾向を、${s.src ?? "受験情報サイトの公開情報"}から参考にした。`}${official}${guess}${omit}大問の中身は旧帝大・神戸大の型と共通の部品で、難しさは実際よりやや高めのことがある。満点はこの型のための目安。${NOTE}`,
+    basis: `${s.nittei ?? "前期日程"}の個別学力検査「${label}」（${s.who}。${s.realMinutes ?? s.minutes}分・大問${s.d.length + (s.omit ? (s.omitN ?? 1) : 0)}題${s.countGuess ? "は目安" : ""}）${s.countGuess ? "を想定した型。" : `の傾向を、${s.src ?? "受験情報サイトの公開情報"}から参考にした。`}${official}${guess}${omit}大問の中身は旧帝大・神戸大の型と共通の部品で、難しさは実際よりやや高めのことがある。満点はこの型のための目安。${NOTE}`,
     format: `${s.minutes}分・大問${s.d.length}題${s.countGuess ? "（大問の数は目安）" : ""}。${s.d.map(([, t]) => t.replace(/（.*?）/g, "")).join("、")}。${s.omit ? `（${s.omit}はふくまない）` : ""}`,
     minutes: s.minutes,
     groups,
