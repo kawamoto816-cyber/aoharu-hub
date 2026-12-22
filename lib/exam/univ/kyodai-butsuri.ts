@@ -146,7 +146,7 @@ const S1: ExamPoolSection[] = [
       }),
       wr({
         id: "enundo",
-        u: "h-sci-phy-denryu",
+        u: "h-sci-phy-jiba",
         d: 2,
         dep: "modori",
         p: "磁場に垂直に入射した陽子は等速円運動をする。その半径と周期を求めよ。また、周期が速さによらないことを示せ。",
@@ -331,7 +331,7 @@ const S2: ExamPoolSection[] = [
       }),
       wr({
         id: "jiko",
-        u: "h-sci-phy-denjiha",
+        u: "h-sci-phy-yudo",
         d: 2,
         dep: "mukisei",
         p: "コイルを含む回路でスイッチを入れた直後、電流がすぐには最大値にならない理由を説明せよ。また、スイッチを切ったときに大きな火花が飛ぶことがある理由を述べよ。",
@@ -351,7 +351,7 @@ const S2: ExamPoolSection[] = [
       }),
       wr({
         id: "henatsu",
-        u: "h-sci-phy-denjiha",
+        u: "h-sci-phy-koryu",
         d: 2,
         dep: "jiko",
         p: "変圧器のしくみを説明し、送電に高い電圧が使われる理由を述べよ。",
@@ -421,7 +421,7 @@ const S2: ExamPoolSection[] = [
       }),
       wr({
         id: "jiba-kumiawase",
-        u: "h-sci-phy-denryu",
+        u: "h-sci-phy-jiba",
         d: 3,
         dep: "zure",
         p: "この極板の間に、さらに磁場を加えて、電子がまっすぐ進むようにしたい。磁場の向きと大きさをどう選べばよいか答えよ。この装置は何に使えるか述べよ。",
@@ -472,13 +472,13 @@ const S3: ExamPoolSection[] = [
   sec(
     3,
     "piston-shindo",
-    "h-sci-phy-netsu",
+    "h-sci-phy-kitai",
     "第3問　気体の上で振動するピストン",
     "鉛直に立てた断面積 S ＝ 1.0×10⁻² m² のシリンダーに気体を閉じこめ、\nその上に質量 m ＝ 2.0 kg のなめらかに動くピストンをのせる。\nつり合っているとき、気体の体積は V ＝ 1.0×10⁻³ m³、\n圧力は p ＝ 1.0×10⁵ Pa であった。\nここでピストンを少しだけ押し下げて静かに放すと、\nピストンは上下に小さく振動した。\n気体の温度は一定に保たれるものとする。",
     [
       wr({
         id: "bibun",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-kitai",
         d: 3,
         p: "ピストンがつり合いの位置から x だけ下がったとき、気体がピストンを押し戻す力の変化を求めよ。x は十分小さいとしてよい。",
         model:
@@ -518,7 +518,7 @@ const S3: ExamPoolSection[] = [
       }),
       wr({
         id: "bunshi",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-kitai",
         d: 2,
         dep: "shuki-piston",
         p: "気体の圧力が、分子の運動によってどのように生じるか説明せよ。また、絶対温度が分子の運動とどう結びつくか述べよ。",
@@ -538,7 +538,7 @@ const S3: ExamPoolSection[] = [
       }),
       wr({
         id: "netsukikan",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-netsurikigaku",
         d: 3,
         dep: "bunshi",
         p: "高温の熱源から熱を受け取り、低温の熱源に熱を捨てて仕事をする熱機関について、熱効率の定義を述べ、効率が 1 にならない理由を説明せよ。",

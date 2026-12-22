@@ -320,6 +320,27 @@ const U: Univ[] = [
     kagaku: { minutes: 60, timeNote: "試験時間は理科2科目で120分という受験情報サイトの記載から、1科目60分を目安にした。", who: "国際環境工学部", guess: true, d: [["chemInorg", "物質の構成と無機"], ["chemTheory", "平衡・反応の速さ・熱"], ["chemOrg", "有機"]] },
     seibutsu: { minutes: 60, timeNote: "試験時間は理科2科目で120分という受験情報サイトの記載から、1科目60分を目安にした。", who: "国際環境工学部 生命工学科", d: [["bioBodyEco", "生物の集団と環境"], ["bioCell", "光合成と代謝"]] },
   },
+  {
+    slug: "shizuokakenritsu", univ: "静岡県立大学", order: 337,
+    eigo: { minutes: 120, who: "国際関係学部", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
+    bun: { minutes: 80, who: "経営情報学部・文系型", guess: true, d: [["prob", "場合の数・確率"], ["seq", "数列"], ["vector", "ベクトル"]] },
+    butsuri: { minutes: 90, nittei: "中期日程", who: "薬学部", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 120, nittei: "中期日程", who: "薬学部", guess: true, countGuess: true, d: [["chemTheory", "理論（平衡・熱など）"], ["chemTheory", "理論（酸化還元・濃度など）"], ["chemInorg", "無機"], ["chemOrg", "有機・高分子"]] },
+  },
+  {
+    slug: "tsuru", univ: "都留文科大学", order: 338,
+    eigo: { minutes: 100, nittei: "中期日程", src: "受験情報サイトの公開情報（2025年度の記述）", who: "文学部 英文学科", d: [["R", "英文の読解（実際はニュース記事）"], ["R", "英文の読解（実際は短編小説）"], ["R", "英文の読解（実際はエッセイ）"], ["E", "自由英作文"]] },
+  },
+  {
+    slug: "takasakikeizai", univ: "高崎経済大学", order: 339,
+    eigo: { minutes: 70, timeNote: "試験時間は2科目合計140分という受験情報サイトの記載から、1科目70分を目安にした。", who: "経済学部", d: [["R", "長文読解"], ["R", "英文の読解（実際は語句・語順も問う）"], ["R", "英文の内容理解"]] },
+    bun: { minutes: 70, timeNote: "試験時間は2科目合計140分という受験情報サイトの記載から、1科目70分を目安にした。", who: "経済学部・地域政策学部", guess: true, d: [["prob", "場合の数・確率"], ["seq", "数列"], ["calc", "微分・積分"], ["vector", "ベクトル"]] },
+  },
+  {
+    slug: "aichikenritsu", univ: "愛知県立大学", order: 340,
+    eigo: { minutes: 90, who: "外国語学部", d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文（実際は長文読解と英作文）"]] },
+    ri: { minutes: 120, who: "情報科学部", d: [["prob", "場合の数・確率（実際は小問集合）"], ["int", "積分法（実際は定積分と数列の極限）"], ["complex", "複素数平面"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */

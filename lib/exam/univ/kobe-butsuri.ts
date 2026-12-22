@@ -347,7 +347,7 @@ const S2: ExamPoolSection[] = [
       }),
       wr({
         id: "kyoshin",
-        u: "h-sci-phy-denjiha",
+        u: "h-sci-phy-koryu",
         d: 2,
         dep: "yudentai",
         p: "最後に、電気容量 5.0 μF のコンデンサーに蓄えた電荷を、自己インダクタンス L ＝ 0.20 H のコイルを通して放電させる回路をつくった。この回路に流れる電流の振動の周波数を求めよ。また、コンデンサーの電圧が 0 になる瞬間、エネルギーはどこにあるか答えよ。",
@@ -466,13 +466,13 @@ const S3: ExamPoolSection[] = [
   sec(
     3,
     "teiseki-teiatsu",
-    "h-sci-phy-netsu",
+    "h-sci-phy-netsurikigaku",
     "第3問　気体の定積変化と定圧変化",
     "なめらかに動くピストンのついた容器に、単原子分子の理想気体 n mol を入れる。\nはじめの圧力を p₁、体積を V₁、絶対温度を T₁ とする。\n気体定数を R とし、容器とピストンは熱を通さないが、\n底からヒーターで気体を加熱できるものとする。\nピストンの質量と摩擦は無視できる。\n次の2つの過程を考える。\n　過程1：ピストンを固定して加熱し、温度を 2T₁ にする。\n　過程2：過程1ののちピストンの固定を外し、\n　　　　 外圧と等しい圧力を保ったまま加熱して、体積を 2 倍にする。",
     [
       wr({
         id: "teiseki",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-netsurikigaku",
         d: 1,
         p: "過程1について、加熱後の圧力と、この過程で気体が吸収した熱量を求めよ。",
         model:
@@ -491,7 +491,7 @@ const S3: ExamPoolSection[] = [
       }),
       wr({
         id: "shigoto",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-netsurikigaku",
         d: 2,
         dep: "teiseki",
         p: "過程2について、気体がピストンにした仕事を n、R、T₁ で表せ。",
@@ -511,7 +511,7 @@ const S3: ExamPoolSection[] = [
       }),
       wr({
         id: "daiichi",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-netsurikigaku",
         d: 2,
         dep: "shigoto",
         p: "過程2で気体が吸収した熱量を求め、そのうち内部エネルギーの増加に使われた割合を答えよ。",
@@ -532,7 +532,7 @@ const S3: ExamPoolSection[] = [
       }),
       wr({
         id: "suchi",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-netsurikigaku",
         d: 2,
         dep: "daiichi",
         p: "n ＝ 2.0 mol、T₁ ＝ 3.0×10² K、R ＝ 8.3 J/(mol·K) として、過程1で吸収した熱量を有効数字2桁で求めよ。",
@@ -556,13 +556,13 @@ const S3: ExamPoolSection[] = [
   sec(
     3,
     "kongo",
-    "h-sci-phy-netsu",
+    "h-sci-phy-netsurikigaku",
     "第3問　気体の混合と断熱変化",
     "熱を通さない2つの容器AとBを、細い管とコックでつなぐ。\n管の体積は無視できる。\nコックを閉じた状態で、Aには体積 V、絶対温度 300 K、圧力 p の\n単原子分子の理想気体を、\nBには体積 2V、絶対温度 600 K、圧力 p の同じ気体を入れる。\n気体定数を R とする。\nのちに、この気体を断熱的に圧縮する場合も考える。",
     [
       wr({
         id: "busshitsuryo",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-kitai",
         d: 1,
         p: "A、Bそれぞれに入っている気体の物質量を p、V、R で表し、両者を比べよ。",
         model:
@@ -581,7 +581,7 @@ const S3: ExamPoolSection[] = [
       }),
       wr({
         id: "ondo",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-kitai",
         d: 3,
         dep: "busshitsuryo",
         p: "コックを開いて十分に時間がたち、全体が一様になった。このときの温度を求めよ。",
@@ -602,7 +602,7 @@ const S3: ExamPoolSection[] = [
       }),
       wr({
         id: "atsuryoku",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-kitai",
         d: 2,
         dep: "ondo",
         p: "混合後の圧力を p を使って表せ。",
@@ -623,7 +623,7 @@ const S3: ExamPoolSection[] = [
       }),
       wr({
         id: "dannetsu",
-        u: "h-sci-phy-netsu",
+        u: "h-sci-phy-netsurikigaku",
         d: 3,
         dep: "atsuryoku",
         p: "混合後の気体を、熱の出入りがないようにゆっくり圧縮して体積を 1/8 にした。温度は何倍になるか。単原子分子の理想気体の断熱変化では T V^(2/3) が一定であることを使ってよい。また、このとき気体の内部エネルギーが増える理由を説明せよ。",

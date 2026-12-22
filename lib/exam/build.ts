@@ -42,7 +42,11 @@ export function scopeUnits(scope: ExamScope, from?: DaimonSpec["from"]): string[
   const s = l?.subjects.find((x) => x.key === scope.subjectKey);
   if (!s) return [];
   const out: string[] = [];
-  for (const g of s.groups) {
+  // 指定した分野がこの教科にないときは、同じ段階のほかの教科から足す (一橋の総合問題: 数学＋情報Ⅰ)
+  const own = new Set(s.groups.map((g) => g.title));
+  const extra = (scope.groups ?? []).filter((t) => !own.has(t));
+  const groups = extra.length ? [...s.groups, ...l!.subjects.filter((x) => x !== s).flatMap((x) => x.groups.filter((g) => extra.includes(g.title)))] : s.groups;
+  for (const g of groups) {
     if (scope.groups && !scope.groups.includes(g.title)) continue;
     if (from?.groups && !from.groups.includes(g.title)) continue;
     for (const u of g.units) {

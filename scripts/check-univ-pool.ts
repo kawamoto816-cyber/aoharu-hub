@@ -4,7 +4,12 @@
 //   ② sections の poolTag に対応する節が pool にあるか
 //   ③ pool にあるのに、どの大問からも使われていない tag がないか
 //   ④ key が重複していないか
+//   ⑤ 小問の単元が、その模試の範囲 (学習単元の一覧) に入っているか（入っていないと、その小問はだまって出なくなる）
+//   ⑥ 第1回〜第6回と、おまかせ20通りが組めるか（第1回が組めないと、一覧にも出ない）
 // 使い方: npx tsx scripts/check-univ-pool.ts
+import { assemble, examSpec } from "../lib/exam";
+import { scopeUnits } from "../lib/exam/build";
+import { SERIES } from "../lib/exam/series";
 import { UNIV_EXAMS } from "../lib/exam/univ/index";
 
 let bad = 0;
@@ -32,6 +37,21 @@ for (const e of UNIV_EXAMS) {
   }
   for (const tag of counts.keys()) {
     if (!used.has(tag)) ng(`${where}：pool の tag「${tag}」は、どの大問からも使われていません`);
+  }
+
+  const spec = examSpec("daigaku", { subject: e.key });
+  if (!spec) {
+    ng(`${where}：仕様が作れません`);
+    continue;
+  }
+  const allowed = new Set(scopeUnits(spec.scope));
+  const out = new Set(e.pool.flatMap((p) => p.section.questions.map((q) => q.unit ?? p.unit)).filter((u) => !allowed.has(u)));
+  if (out.size) ng(`${where}：範囲の外の単元が使われています（${[...out].join("、")}）`);
+  const seeds = [1, 2, 3, 4, 5, 6].map((n) => SERIES.daigaku.seedOf(n)).concat(Array.from({ length: 20 }, (_, i) => 900000 + i * 37));
+  const failed = seeds.map((x) => assemble(spec, x)).filter((r) => !r.ok);
+  if (failed.length) {
+    const r = failed[0];
+    ng(`${where}：${failed.length}/${seeds.length} 通りで組めません（${r.ok ? "" : r.shortages.map((x) => `${x.title} ${x.have}/${x.need}問`).join("、")}）`);
   }
 }
 

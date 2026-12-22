@@ -89,7 +89,7 @@ function readable(w: string, d: Daimon, di: number, src: { src: string; passage:
     if (f && !f.nos.includes(no)) bad("mat", at, `${f.nos.map((x) => `(${x})`).join("・")} 用の資料「${matHead(m)}」が ${k < 0 ? "大問の頭" : `(${no}) の前`} にある`);
   }
   d.items.forEach((it, k) => {
-    if (!/(上|下|右|左|次)の表|表[0-9０-９A-ZＡ-Ｚ１-９]/.test(it.prompt)) return;
+    if (!/(上|下|右|左|次)の表|(?<!地)表[0-9０-９A-ZＡ-Ｚ１-９]/.test(it.prompt)) return;
     const before = mats.filter((x) => x.k <= k).map((x) => x.m);
     if (!before.some((m) => m.kind === "table" || m.kind === "figure") && !d.items.slice(0, k + 1).some((x) => x.figure) && !/[｜|]/.test(it.prompt)) bad("mat", at, `${it.no}「${it.prompt.slice(0, 20)}」の前に表がない`);
   });
@@ -146,7 +146,9 @@ for (const { mode, choice } of cases) {
         const u = it.unit ?? d.units[0];
         if (!allowed.has(u)) err(w, `大問${i + 1} ${it.id}: 範囲外の単元 ${u}`);
         const loc = unitLoc(u);
-        if (!loc || loc.level !== spec.scope.level || loc.subjectKey !== spec.scope.subjectKey) err(w, `大問${i + 1} ${it.id}: 教科・学校段階がちがう単元 ${u}`);
+        // 総合問題 (数学＋情報Ⅰ) は、範囲に書いたほかの教科の単元も出る (範囲の中かどうかは上で見ている)
+        const multi = spec.id === "daigaku:hitotsubashi-sogo";
+        if (!loc || loc.level !== spec.scope.level || (loc.subjectKey !== spec.scope.subjectKey && !multi)) err(w, `大問${i + 1} ${it.id}: 教科・学校段階がちがう単元 ${u}`);
         if (ds.kinds && !ds.kinds.includes(it.answer.kind)) err(w, `大問${i + 1} ${it.id}: 形式 ${it.answer.kind} は出さない`);
         if (it.points <= 0) err(w, `大問${i + 1} ${it.id}: 配点 ${it.points}`);
         const key = it.id;
