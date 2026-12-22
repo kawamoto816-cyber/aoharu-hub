@@ -295,6 +295,31 @@ const U: Univ[] = [
     butsuri: { minutes: 75, timeNote: "試験時間は物理と化学を合わせて150分（大学の令和8年度の募集要項で確かめた）なので、1科目75分は目安。", who: "医学部医学科", guess: true, omit: "原子・物質波の大問", d: [["phyMech", "力学（ばね・振り子）"], ["phyEM", "磁場中の導体と電磁誘導"], ["phyWaveHeat", "波動・熱力学"]] },
     kagaku: { minutes: 80, nittei: "中期日程", official: "令和8年度", who: "薬学部", d: [["chemInorg", "無機物質"], ["chemInorg", "金属イオンの分離"], ["chemTheory", "電池・電気化学"], ["chemOrg", "有機化合物・高分子"], ["chemOrg", "有機化合物の構造決定"]] },
   },
+  {
+    slug: "kyotofu", univ: "京都府立大学", order: 334,
+    eigo: { minutes: 90, who: "社会科学部・文学部・農学食科学部など", d: [["R", "英文の読解（実際の第1問は英文和訳）"], ["R", "英文の読解（実際の第2問は英文和訳）"], ["R", "長文読解"], ["T", "和文英訳"]] },
+    ri: { minutes: 120, who: "生命理工情報学部 理工情報学科", d: [["seq", "整数と数列（実際は図形・整数の小問集合）"], ["vector", "図形とベクトル（実際は円と直線・軌跡）"], ["limit", "数列と極限"], ["int", "方程式の解と面積"]] },
+    butsuri: { minutes: 90, who: "環境科学部 環境デザイン学科（理科1科目）など", d: [["phyMech", "力学"], ["phyWaveHeat", "熱力学・波動"], ["phyWaveHeat", "波動・熱力学"], ["phyEM", "電磁気"]] },
+    kagaku: { minutes: 90, who: "環境科学部 環境デザイン学科（理科1科目）など", guess: true, d: [["chemTheory", "平衡・電気分解"], ["chemTheory", "熱と反応の速さ"], ["chemInorg", "無機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 90, who: "環境科学部 環境デザイン学科（理科1科目）など", guess: true, countGuess: true, d: [["bioCell", "細胞膜と物質の輸送"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "hyogokenritsu", univ: "兵庫県立大学", order: 335,
+    eigo: { minutes: 120, who: "国際商経学部・環境人間学部", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
+    bun: { minutes: 120, who: "国際商経学部・環境人間学部", guess: true, countGuess: true, d: [["calc", "微分・積分"], ["prob", "場合の数・確率"], ["seq", "数列"], ["vector", "ベクトル"]] },
+    ri: { minutes: 120, who: "工学部", guess: true, countGuess: true, d: [["diff", "微分法"], ["int", "積分法"], ["prob", "場合の数・確率"], ["complex", "複素数平面"]] },
+    butsuri: { minutes: 80, who: "工学部", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 80, who: "工学部", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 100, nittei: "中期日程", who: "理学部 生命科学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "kitakyushu", univ: "北九州市立大学", order: 336,
+    eigo: { minutes: 100, who: "外国語学部", d: [["R", "英文の読解と記述"], ["R", "英文資料の読解（実際は日本語での要約）"], ["R", "英文の読解（実際は英文和訳）"], ["E", "英作文（意見を述べる）"]] },
+    bun: { minutes: 100, who: "経済学部", d: [["seq", "漸化式と数列の和"], ["calc", "関数の積分"], ["vector", "三角形と外接円"], ["prob", "確率・期待値"]] },
+    butsuri: { minutes: 60, timeNote: "試験時間は理科2科目で120分という受験情報サイトの記載から、1科目60分を目安にした。", who: "国際環境工学部", d: [["phyMech", "力学"], ["phyWaveHeat", "熱力学・波動"], ["phyEM", "電磁気"]] },
+    kagaku: { minutes: 60, timeNote: "試験時間は理科2科目で120分という受験情報サイトの記載から、1科目60分を目安にした。", who: "国際環境工学部", guess: true, d: [["chemInorg", "物質の構成と無機"], ["chemTheory", "平衡・反応の速さ・熱"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 60, timeNote: "試験時間は理科2科目で120分という受験情報サイトの記載から、1科目60分を目安にした。", who: "国際環境工学部 生命工学科", d: [["bioBodyEco", "生物の集団と環境"], ["bioCell", "光合成と代謝"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
