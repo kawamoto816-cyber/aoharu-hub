@@ -460,6 +460,35 @@ const U: Univ[] = [
     kagaku: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
     seibutsu: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
+  {
+    slug: "naraidai", univ: "奈良県立医科大学", order: 357,
+    eigo: { minutes: 105, nittei: "後期日程", official: "令和8年度", src: "受験情報サイトの公開情報（2021年の記述）", who: "医学部医学科", d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文"], ["E", "自由英作文"]] },
+    ri: { minutes: 120, nittei: "後期日程", official: "令和8年度", who: "医学部医学科", guess: true, d: [["prob", "場合の数・確率"], ["seq", "数列"], ["vector", "ベクトル"], ["int", "微分・積分"]] },
+    butsuri: { minutes: 90, nittei: "後期日程", timeNote: "試験時間は理科2科目で180分（大学の令和8年度の学生募集要項で確かめた）なので、1科目90分は目安。", src: "受験情報サイトの公開情報（2021年の記述）", who: "医学部医学科", guess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 90, nittei: "後期日程", timeNote: "試験時間は理科2科目で180分（大学の令和8年度の学生募集要項で確かめた）なので、1科目90分は目安。", src: "受験情報サイトの公開情報（2021年の記述）", who: "医学部医学科", d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 90, nittei: "後期日程", timeNote: "試験時間は理科2科目で180分（大学の令和8年度の学生募集要項で確かめた）なので、1科目90分は目安。", src: "受験情報サイトの公開情報（2021年の記述）", who: "医学部医学科", guess: true, d: [["bioCell", "細胞と代謝"], ["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "okayamakenritsu", univ: "岡山県立大学", order: 358,
+    ri: { minutes: 120, who: "情報工学部", guess: true, countGuess: true, d: [["seq", "数列"], ["vector", "ベクトル"], ["complex", "複素数平面"], ["int", "微分・積分"]] },
+    kagaku: { minutes: 120, who: "保健福祉学部 栄養学科", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 120, who: "保健福祉学部 栄養学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "hiroshimashi", univ: "広島市立大学", order: 359,
+    ri: { minutes: 120, src: "受験情報サイトの公開情報（2026年度の記述）", who: "情報科学部", d: [["limit", "極限（実際は定積分や場合の数もふくむ小問集合）"], ["vector", "ベクトル（実際は証明問題もふくむ）"], ["int", "微分・積分と面積"], ["seq", "数列（漸化式）"]] },
+  },
+  {
+    slug: "nagasakikenritsu", univ: "長崎県立大学", order: 360,
+    eigo: { minutes: 90, src: "受験情報サイトの公開情報（2025年度の記述）", who: "看護学科・経営学科・公共政策学科・実践経済学科の共通問題", d: [["R", "英文の読解"], ["R", "英文の読解"], ["R", "英文の読解"], ["E", "英作文（実際は和文英訳と自由英作文）"]] },
+  },
+  {
+    slug: "kumamotokenritsu", univ: "熊本県立大学", order: 361,
+    eigo: { minutes: 80, realMinutes: 120, omit: "文法・語法の大問（第1問）", timeNote: "本番の時間（120分）は大学の令和8年度一般選抜の学生募集要項で確かめた。この型は文法・語法の大問をのぞいたので、80分を目安にしている。", src: "受験情報サイトの公開情報（令和8年度の記述）", who: "環境共生学部", d: [["R", "英文の読解（内容一致）"], ["E", "自由英作文（実際は200語以上）"]] },
+    butsuri: { minutes: 60, official: "令和8年度", src: "受験情報サイトの公開情報（令和8年度の記述）", who: "環境共生学部（理科1科目の専攻）", d: [["phyWaveHeat", "熱・波動（実際は全分野の短い問題）"], ["phyEM", "電磁気（実際は電気回路）"], ["phyMech", "力学（実際はばね振り子）"]] },
+    kagaku: { minutes: 60, official: "令和8年度", src: "受験情報サイトの公開情報（令和8年度の記述）", who: "環境共生学部（理科1科目の専攻）", d: [["chemTheory", "理論（実際は中和滴定）"], ["chemInorg", "無機（実際はハロゲン）"], ["chemOrg", "有機・高分子（実際は糖類）"], ["chemOrg", "有機・高分子（実際は構造推定）"]] },
+    seibutsu: { minutes: 60, official: "令和8年度", src: "受験情報サイトの公開情報（令和8年度の記述）", who: "環境共生学部（理科1科目の専攻）", d: [["bioBodyEco", "体のはたらき・生態（実際は進化）"], ["bioGene", "遺伝と発生（実際はDNAの複製と発現）"], ["bioBodyEco", "体のはたらき・生態（実際は筋肉）"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
