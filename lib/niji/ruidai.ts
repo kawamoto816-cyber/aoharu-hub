@@ -71,6 +71,8 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "kyushu-2026-chem": { "1": "kyushu-kagaku-1-kihaku-yoeki", "2": "kyushu-kagaku-2-kansho", "3": "kyushu-kagaku-1-kessho", "4": "nagoya-kagaku-3-ester-kozo", "5": "kyushu-kagaku-3-amino" },
   "kyushu-2026-bio": { "1": "kyushu-seibutsu-1-saibomaku", "2": "kyushu-seibutsu-3-kettochi", "3": "kyushu-seibutsu-2-hassei", "4": "kyushu-seibutsu-2-fukusei" },
   "kyushu-2026-earth": { "1": "kyushu-chigaku-1-hendo", "3": "kyushu-chigaku-2-taifu", "4": "kyushu-chigaku-3-kosei" },
+  "kyushu-2026-chiri": { "1": "kyushu-chiri-3-kotsu", "2": "kyushu-chiri-2-shigen-boeki" },
+  "kyushu-2026-nihonshi": { "1": "kyushu-nihonshi-1-sekkan", "2": "kyushu-nihonshi-2-moko", "3": "kyushu-nihonshi-3-yotsu-no-kuchi" },
   // ---- 国語・英語 ----
   "todai-2026-kokugo-bun": { "一": "tdk-1-shinrai", "二": "tdk-2-wakamurasaki", "三": "tdk-3-kasei", "四": "tdk-4-tokei" },
   "todai-2026-kokugo-ri": { "一": "tdkr-1-hakaru", "二": "tdkr-2-kikui", "三": "tdkr-3-dasoku" },
