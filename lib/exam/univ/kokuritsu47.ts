@@ -678,6 +678,27 @@ const U: Univ[] = [
     eigo: { minutes: 120, official: "令和8年度", who: "国際協働英語コース", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文"]] },
     ri: { minutes: 120, official: "令和8年度", who: "数学教育コース", guess: true, countGuess: true, d: [["int", "数学Ⅲの微分・積分"], ["prob", "確率"], ["vector", "ベクトル"], ["complex", "複素数平面"]] },
   },
+  {
+    slug: "hokkyodai", univ: "北海道教育大学", order: 397,
+    eigo: { minutes: 90, official: "令和8年度", who: "札幌校・旭川校・釧路校の教科試験がある専攻", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文"]] },
+    bun: { minutes: 90, official: "令和8年度", who: "札幌校・旭川校・釧路校の教科試験がある専攻", guess: true, countGuess: true, d: [["calc", "数学Ⅱの微分・積分"], ["prob", "場合の数・確率"], ["vector", "ベクトル"]] },
+  },
+  {
+    slug: "kyokyo", univ: "京都教育大学", order: 399,
+    eigo: { minutes: 90, official: "令和8年度", who: "英語領域専攻", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "数学領域専攻", guess: true, countGuess: true, d: [["int", "数学Ⅲの微分・積分"], ["prob", "確率"], ["vector", "ベクトル"], ["complex", "複素数平面"]] },
+    butsuri: { minutes: 100, official: "令和8年度", who: "数学領域・理科領域・技術領域の専攻。4科目から1科目", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 100, official: "令和8年度", who: "数学領域・理科領域・技術領域の専攻。4科目から1科目", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 100, official: "令和8年度", who: "数学領域・理科領域・技術領域の専攻。4科目から1科目", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "fukkyo", univ: "福岡教育大学", order: 399,
+    eigo: { minutes: 80, realMinutes: 100, official: "令和8年度", who: "中等教育の英語専攻", guess: true, countGuess: true, omit: "リスニング", d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文"]] },
+    ri: { minutes: 120, timeNote: "大学の令和8年度の募集要項の時間割には、数学に100分と120分の枠があり、120分に合わせている（課程との対応は確かめきれていない）。", who: "中等教育の数学専攻、初等教育の理数教育プログラム", guess: true, countGuess: true, d: [["int", "数学Ⅲの微分・積分"], ["prob", "確率"], ["vector", "ベクトル"], ["complex", "複素数平面"]] },
+    butsuri: { minutes: 80, official: "令和8年度", who: "中等教育の理科専攻、初等教育の理数教育プログラム。4科目から1科目", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 80, official: "令和8年度", who: "中等教育の理科専攻、初等教育の理数教育プログラム。4科目から1科目", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 80, official: "令和8年度", who: "中等教育の理科専攻、初等教育の理数教育プログラム。4科目から1科目", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
