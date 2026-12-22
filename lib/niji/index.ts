@@ -49,6 +49,7 @@ import { HITOTSUBASHI_2026_MATH } from "./hitotsubashi-2026-math";
 import { HITOTSUBASHI_2026_NIHONSHI } from "./hitotsubashi-2026-nihonshi";
 import { HITOTSUBASHI_2026_SEKAISHI } from "./hitotsubashi-2026-sekaishi";
 import { HITOTSUBASHI_2026_CHIRI } from "./hitotsubashi-2026-chiri";
+import { HITOTSUBASHI_2026_SOGO } from "./hitotsubashi-2026-sogo";
 import type { NijiExam } from "./types";
 
 export const NIJI: NijiExam[] = [
@@ -103,6 +104,7 @@ export const NIJI: NijiExam[] = [
   HITOTSUBASHI_2026_NIHONSHI,
   HITOTSUBASHI_2026_SEKAISHI,
   HITOTSUBASHI_2026_CHIRI,
+  HITOTSUBASHI_2026_SOGO,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */

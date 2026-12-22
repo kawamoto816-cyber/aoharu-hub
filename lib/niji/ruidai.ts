@@ -51,6 +51,7 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "hitotsubashi-2026-nihonshi": { "Ⅰ": "hit-nihon-1-sou", "Ⅱ": "hit-nihon-2-kyoko", "Ⅲ": "hit-nihon-3-kodo" },
   "hitotsubashi-2026-sekaishi": { "Ⅰ": "hit-sekai-1-kaikaku", "Ⅱ": "todai-sekai-1-reisen", "Ⅲ": "hit-nihon-3-kodo" },
   "hitotsubashi-2026-chiri": { "Ⅰ": "hitotsubashi-chiri-1-kanko", "Ⅱ": "kyodai-chiri-4-minami-ajia", "Ⅲ": "hitotsubashi-chiri-3-kokka" },
+  "hitotsubashi-2026-sogo": { "1": "hitotsubashi-sogo-1-kyodai", "2": "hitotsubashi-sogo-2-app", "3": "hitotsubashi-sogo-3-nim" },
   // ---- 国語・英語 ----
   "todai-2026-kokugo-bun": { "一": "tdk-1-shinrai", "二": "tdk-2-wakamurasaki", "三": "tdk-3-kasei", "四": "tdk-4-tokei" },
   "todai-2026-kokugo-ri": { "一": "tdkr-1-hakaru", "二": "tdkr-2-kikui", "三": "tdkr-3-dasoku" },
