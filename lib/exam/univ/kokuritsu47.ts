@@ -283,7 +283,7 @@ const U: Univ[] = [
   },
   {
     slug: "tokushima", univ: "徳島大学", order: 317,
-    eigo: { minutes: 70, who: "全学部共通", d: [["R", "長文読解（科学の記事）"], ["R", "スピーチ原稿の読解と英問英答"], ["E", "英作文（80〜100語）"]] },
+    eigo: { minutes: 70, timeNote: "試験時間は受験情報サイトの記載（2026年度）で、大学の令和8年度の学生募集要項の時間割にも70分の枠がある（学部との対応は確かめきれていない）。", who: "全学部共通", d: [["R", "長文読解（科学の記事）"], ["R", "スピーチ原稿の読解と英問英答"], ["E", "英作文（80〜100語）"]] },
     bun: { minutes: 100, who: "生物資源産業学部・理工学部夜間主", d: [["calc", "関数"], ["coord", "図形"], ["seq", "数列"], ["prob", "場合の数・確率"]] },
     ri: { minutes: 120, timeNote: "大学の令和8年度の学生募集要項の時間割には120分の枠があり、それに合わせている（学部・教科との対応は確かめきれていない）。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "理工学部・医学部保健学科の一部（数学201）", d: [["vector", "図形（実際は円と直線の方程式）"], ["seq", "数列"], ["vector", "三角形とベクトル"], ["int", "数学Ⅲの微分・積分（実際は接線と面積）"]] },
     butsuri: { minutes: 90, timeNote: "試験時間は受験情報サイトの記載（2026年度）で、大学の令和8年度の学生募集要項の時間割にも90分の枠がある（学部・教科との対応は確かめきれていない）。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "歯学部歯学科・理工学部など（物理301）", d: [["phyMech", "力学（実際は斜面のばねと摩擦）"], ["phyEM", "電磁気（実際はコンデンサーと誘電体）"], ["phyWaveHeat", "熱（実際は理想気体）"]] },
@@ -432,11 +432,11 @@ const U: Univ[] = [
   },
   {
     slug: "kitakyushu", univ: "北九州市立大学", order: 336,
-    eigo: { minutes: 100, who: "外国語学部", d: [["R", "英文の読解と記述"], ["R", "英文資料の読解（実際は日本語での要約）"], ["R", "英文の読解（実際は英文和訳）"], ["E", "英作文（意見を述べる）"]] },
-    bun: { minutes: 100, who: "経済学部", d: [["seq", "漸化式と数列の和"], ["calc", "関数の積分"], ["vector", "三角形と外接円"], ["prob", "確率・期待値"]] },
-    butsuri: { minutes: 60, timeNote: "試験時間は理科2科目で120分という受験情報サイトの記載から、1科目60分を目安にした。", who: "国際環境工学部", d: [["phyMech", "力学"], ["phyWaveHeat", "熱力学・波動"], ["phyEM", "電磁気"]] },
-    kagaku: { minutes: 60, timeNote: "試験時間は理科2科目で120分という受験情報サイトの記載から、1科目60分を目安にした。", who: "国際環境工学部", guess: true, d: [["chemInorg", "物質の構成と無機"], ["chemTheory", "平衡・反応の速さ・熱"], ["chemOrg", "有機"]] },
-    seibutsu: { minutes: 60, timeNote: "試験時間は理科2科目で120分という受験情報サイトの記載から、1科目60分を目安にした。", who: "国際環境工学部 生命工学科", d: [["bioBodyEco", "生物の集団と環境"], ["bioCell", "光合成と代謝"]] },
+    eigo: { minutes: 100, official: "令和9年度", who: "外国語学部", d: [["R", "英文の読解と記述"], ["R", "英文資料の読解（実際は日本語での要約）"], ["R", "英文の読解（実際は英文和訳）"], ["E", "英作文（意見を述べる）"]] },
+    bun: { minutes: 100, official: "令和9年度", who: "経済学部", d: [["seq", "漸化式と数列の和"], ["calc", "関数の積分"], ["vector", "三角形と外接円"], ["prob", "確率・期待値"]] },
+    butsuri: { minutes: 60, timeNote: "大学の令和9年度の募集要項に理科120分の枠があり、2科目とみて1科目分の60分にしている（学科との対応は確かめきれていない）。", who: "国際環境工学部", d: [["phyMech", "力学"], ["phyWaveHeat", "熱力学・波動"], ["phyEM", "電磁気"]] },
+    kagaku: { minutes: 60, timeNote: "大学の令和9年度の募集要項に理科120分の枠があり、2科目とみて1科目分の60分にしている（学科との対応は確かめきれていない）。", who: "国際環境工学部", guess: true, d: [["chemInorg", "物質の構成と無機"], ["chemTheory", "平衡・反応の速さ・熱"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 60, timeNote: "大学の令和9年度の募集要項に理科120分の枠があり、2科目とみて1科目分の60分にしている（学科との対応は確かめきれていない）。", who: "国際環境工学部 生命工学科", d: [["bioBodyEco", "生物の集団と環境"], ["bioCell", "光合成と代謝"]] },
   },
   {
     slug: "shizuokakenritsu", univ: "静岡県立大学", order: 337,
@@ -447,7 +447,7 @@ const U: Univ[] = [
   },
   {
     slug: "tsuru", univ: "都留文科大学", order: 338,
-    eigo: { minutes: 100, nittei: "中期日程", src: "受験情報サイトの公開情報（2025年度の記述）", who: "文学部 英文学科", d: [["R", "英文の読解（実際はニュース記事）"], ["R", "英文の読解（実際は短編小説）"], ["R", "英文の読解（実際はエッセイ）"], ["E", "自由英作文"]] },
+    eigo: { minutes: 100, official: "令和9年度", nittei: "中期日程", src: "受験情報サイトの公開情報（2025年度の記述）", who: "文学部 英文学科", d: [["R", "英文の読解（実際はニュース記事）"], ["R", "英文の読解（実際は短編小説）"], ["R", "英文の読解（実際はエッセイ）"], ["E", "自由英作文"]] },
   },
   {
     slug: "takasakikeizai", univ: "高崎経済大学", order: 339,
@@ -535,20 +535,20 @@ const U: Univ[] = [
   },
   {
     slug: "ibaraki", univ: "茨城大学", order: 352,
-    eigo: { minutes: 90, src: "受験情報サイトの公開情報（2026年度の記述）", who: "人文社会科学部・工学部・農学部・地域未来共創学環", d: [["R", "長文読解（実際は説明と和訳）"], ["R", "長文読解（実際は説明と和訳）"], ["R", "英文の読解（実際は英語の問いに英語で答える）"], ["T", "和文英訳"]] },
-    bun: { minutes: 120, src: "受験情報サイトの公開情報（2026年度の記述）", who: "教育学部 数学選修・地域未来共創学環", d: [["calc", "微分・積分（実際は対数の方程式もふくむ）"], ["seq", "数列（漸化式）"], ["coord", "図形と方程式"], ["prob", "確率と期待値"]] },
-    ri: { minutes: 120, src: "受験情報サイトの公開情報（2026年度の記述）", who: "工学部", d: [["complex", "複素数平面（実際は微分・積分などの小問集合）"], ["prob", "確率（実際はベクトルもふくむ）"], ["seq", "数列と数学的帰納法"], ["int", "積分法と面積"]] },
-    butsuri: { minutes: 90, src: "受験情報サイトの公開情報（令和8年度の記述）", who: "工学部・理学部・教育学部", d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動（実際は熱力学）"]] },
-    kagaku: { minutes: 90, src: "受験情報サイトの公開情報（令和7年度の記述）", who: "理学部・教育学部など", guess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
-    seibutsu: { minutes: 90, who: "理学部", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+    eigo: { minutes: 90, official: "令和9年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "人文社会科学部・工学部・農学部・地域未来共創学環", d: [["R", "長文読解（実際は説明と和訳）"], ["R", "長文読解（実際は説明と和訳）"], ["R", "英文の読解（実際は英語の問いに英語で答える）"], ["T", "和文英訳"]] },
+    bun: { minutes: 120, official: "令和9年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "教育学部 数学選修・地域未来共創学環", d: [["calc", "微分・積分（実際は対数の方程式もふくむ）"], ["seq", "数列（漸化式）"], ["coord", "図形と方程式"], ["prob", "確率と期待値"]] },
+    ri: { minutes: 120, official: "令和9年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "工学部", d: [["complex", "複素数平面（実際は微分・積分などの小問集合）"], ["prob", "確率（実際はベクトルもふくむ）"], ["seq", "数列と数学的帰納法"], ["int", "積分法と面積"]] },
+    butsuri: { minutes: 90, official: "令和9年度", src: "受験情報サイトの公開情報（令和8年度の記述）", who: "工学部・理学部・教育学部", d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動（実際は熱力学）"]] },
+    kagaku: { minutes: 90, official: "令和9年度", src: "受験情報サイトの公開情報（令和7年度の記述）", who: "理学部・教育学部など", guess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 90, official: "令和9年度", who: "理学部", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   {
     slug: "kpum", univ: "京都府立医科大学", order: 353,
-    eigo: { minutes: 120, src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", d: [["R", "長文読解（実際は設問の指示も英語）"], ["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文（実際は200語くらい）"]] },
-    ri: { minutes: 120, who: "医学部医学科", guess: true, countGuess: true, d: [["diff", "微分法"], ["int", "積分法"], ["vector", "ベクトルと図形"], ["prob", "確率"]] },
-    butsuri: { minutes: 75, timeNote: "試験時間は理科2科目で150分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目75分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動"]] },
-    kagaku: { minutes: 75, timeNote: "試験時間は理科2科目で150分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目75分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
-    seibutsu: { minutes: 75, timeNote: "試験時間は理科2科目で150分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目75分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+    eigo: { minutes: 120, official: "令和9年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", d: [["R", "長文読解（実際は設問の指示も英語）"], ["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文（実際は200語くらい）"]] },
+    ri: { minutes: 120, official: "令和9年度", who: "医学部医学科", guess: true, countGuess: true, d: [["diff", "微分法"], ["int", "積分法"], ["vector", "ベクトルと図形"], ["prob", "確率"]] },
+    butsuri: { minutes: 75, official: "令和9年度", who: "医学部医学科。2科目150分の1科目分", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動"]] },
+    kagaku: { minutes: 75, official: "令和9年度", who: "医学部医学科。2科目150分の1科目分", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 75, official: "令和9年度", who: "医学部医学科。2科目150分の1科目分", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   {
     slug: "wakayamai", univ: "和歌山県立医科大学", order: 354,
@@ -560,11 +560,11 @@ const U: Univ[] = [
   },
   {
     slug: "sapporoi", univ: "札幌医科大学", order: 355,
-    eigo: { minutes: 80, who: "医学部医学科", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "意見論述"]] },
-    ri: { minutes: 100, src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", guess: true, d: [["prob", "場合の数・確率"], ["vector", "ベクトル"], ["diff", "微分法"], ["int", "積分法"]] },
-    butsuri: { minutes: 60, timeNote: "試験時間は理科2科目で120分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目60分は目安。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動"]] },
-    kagaku: { minutes: 60, timeNote: "試験時間は理科2科目で120分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目60分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
-    seibutsu: { minutes: 60, timeNote: "試験時間は理科2科目で120分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目60分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+    eigo: { minutes: 80, official: "令和9年度", who: "医学部医学科", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "意見論述"]] },
+    ri: { minutes: 100, official: "令和9年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", guess: true, d: [["prob", "場合の数・確率"], ["vector", "ベクトル"], ["diff", "微分法"], ["int", "積分法"]] },
+    butsuri: { minutes: 60, official: "令和9年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科。2科目120分の1科目分", d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動"]] },
+    kagaku: { minutes: 60, official: "令和9年度", who: "医学部医学科。2科目120分の1科目分", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 60, official: "令和9年度", who: "医学部医学科。2科目120分の1科目分", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   {
     slug: "fukushimai", univ: "福島県立医科大学", order: 356,
@@ -590,7 +590,7 @@ const U: Univ[] = [
   },
   {
     slug: "hiroshimashi", univ: "広島市立大学", order: 359,
-    ri: { minutes: 120, src: "受験情報サイトの公開情報（2026年度の記述）", who: "情報科学部", d: [["limit", "極限（実際は定積分や場合の数もふくむ小問集合）"], ["vector", "ベクトル（実際は証明問題もふくむ）"], ["int", "微分・積分と面積"], ["seq", "数列（漸化式）"]] },
+    ri: { minutes: 120, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "情報科学部", d: [["limit", "極限（実際は定積分や場合の数もふくむ小問集合）"], ["vector", "ベクトル（実際は証明問題もふくむ）"], ["int", "微分・積分と面積"], ["seq", "数列（漸化式）"]] },
   },
   {
     slug: "nagasakikenritsu", univ: "長崎県立大学", order: 360,
