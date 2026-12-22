@@ -366,6 +366,29 @@ const U: Univ[] = [
     kagaku: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", who: "B類理科コース", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
     seibutsu: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", who: "B類理科コース", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
+  {
+    slug: "tuat", univ: "東京農工大学", order: 344,
+    eigo: { minutes: 60, official: "令和8年度", who: "農学部", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "農学部", guess: true, countGuess: true, d: [["prob", "場合の数・確率"], ["vector", "ベクトル"], ["diff", "微分法"], ["int", "積分法"]] },
+    butsuri: { minutes: 80, timeNote: "試験時間は理科2科目で160分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目80分は目安。", who: "農学部・工学部", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 80, timeNote: "試験時間は理科2科目で160分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目80分は目安。", who: "農学部・工学部", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 80, timeNote: "試験時間は理科2科目で160分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目80分は目安。", who: "農学部・工学部", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "uec", univ: "電気通信大学", order: 345,
+    eigo: { minutes: 90, official: "2026年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "情報理工学域", d: [["R", "長文読解（実際は英語の設問に選択式で答える）"], ["R", "英文の読解（実際は日本語での要約）"], ["E", "自由英作文"]] },
+    ri: { minutes: 120, official: "2026年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "情報理工学域", d: [["int", "積分法"], ["diff", "微分法"], ["vector", "平面図形（実際は座標平面の図形）"], ["seq", "数列（実際は漸化式と極限）"]] },
+    butsuri: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の2026年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "情報理工学域", d: [["phyEM", "電磁気（実際はコンデンサー）"], ["phyMech", "力学（実際は万有引力）"], ["phyWaveHeat", "熱・波動（実際は液体と気体の圧力・振動）"]] },
+    kagaku: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の2026年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "情報理工学域", d: [["chemTheory", "理論（実際は化学結合・電気分解・沈殿平衡）"], ["chemTheory", "理論（実際は反応熱・化学平衡）"], ["chemInorg", "無機（実際は気体・電池・有機もふくむ）"]] },
+  },
+  {
+    slug: "kaiyodai", univ: "東京海洋大学", order: 346,
+    eigo: { minutes: 60, official: "令和8年度", who: "海洋工学部", guess: true, countGuess: true, d: [["T", "和文英訳"], ["T", "和文英訳"]] },
+    bun: { minutes: 120, official: "令和8年度", who: "海洋生命科学部・海洋資源環境学部", guess: true, countGuess: true, d: [["calc", "関数の微分・積分"], ["vector", "ベクトル"], ["prob", "確率"], ["seq", "数列"]] },
+    butsuri: { minutes: 120, official: "令和8年度", who: "海洋生命科学部・海洋資源環境学部（理科1科目）", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyMech", "力学"], ["phyWaveHeat", "波動・熱力学"], ["phyEM", "電磁気"]] },
+    kagaku: { minutes: 120, official: "令和8年度", who: "海洋生命科学部・海洋資源環境学部（理科1科目）", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 120, official: "令和8年度", who: "海洋生命科学部・海洋資源環境学部（理科1科目）", guess: true, countGuess: true, d: [["bioCell", "細胞"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらき・生態"], ["bioBodyEco", "体のはたらき・生態"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
