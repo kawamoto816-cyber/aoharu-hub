@@ -108,6 +108,9 @@ const U: Univ[] = [
     eigo: { minutes: 120, official: "令和8年度", who: "情報学部", d: [["R", "長文読解"], ["R", "長文読解（和訳・日本語説明）"], ["T", "和文英訳"]] },
     bun: { minutes: 120, official: "令和8年度", who: "情報学部（数学Ⅲをふくまない選択）", d: [["seq", "式の処理・数列の和・整数"], ["prob", "確率"], ["coord", "数列・三角関数と数学的帰納法"], ["vector", "空間ベクトル"], ["calc", "関数のグラフ・面積・最大値"]] },
     ri: { minutes: 120, official: "令和8年度", who: "情報学部（数学Ⅲをふくむ選択）", d: [["seq", "式の処理・数列の和・整数"], ["prob", "確率"], ["limit", "数列・三角関数と数学的帰納法"], ["vector", "空間ベクトル"], ["int", "指数関数・三角関数の微分積分と極限"]] },
+    butsuri: { minutes: 120, timeNote: "試験時間は、大学の2026年度一般選抜の学生募集要項の時間割から読み取った目安（科目との対応は確かめきれていない）。", who: "理工学部（理科1科目）", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 120, timeNote: "試験時間は、大学の2026年度一般選抜の学生募集要項の時間割から読み取った目安（科目との対応は確かめきれていない）。", who: "理工学部（理科1科目）", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 120, timeNote: "試験時間は、大学の2026年度一般選抜の学生募集要項の時間割から読み取った目安（科目との対応は確かめきれていない）。", who: "理工学部 物質・環境類（理科1科目）", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   {
     slug: "iwate", univ: "岩手大学", order: 301,
@@ -139,13 +142,17 @@ const U: Univ[] = [
     slug: "saitama", univ: "埼玉大学", order: 303,
     eigo: { minutes: 90, official: "令和8年度", who: "教養学部・経済学部・教育学部", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
     bun: { minutes: 90, official: "令和8年度", who: "経済学部・教育学部など", guess: true, countGuess: true, d: [["calc", "微分・積分"], ["prob", "場合の数・確率"], ["seq", "数列"], ["vector", "ベクトル"]] },
-    ri: { minutes: 120, timeNote: "試験時間は受験情報サイトの記載（2026年度前期 120分）で、募集要項ではまだ確かめていない。", who: "工学部・理学部数学科", guess: true, countGuess: true, d: [["diff", "微分法"], ["int", "積分法"], ["prob", "場合の数・確率"], ["vector", "ベクトル"]] },
+    ri: { minutes: 120, timeNote: "試験時間は、理学部数学科の120分を大学の令和8年度一般選抜の学生募集要項で確かめた。工学部の120分は受験情報サイトの記載。", who: "工学部・理学部数学科", guess: true, countGuess: true, d: [["diff", "微分法"], ["int", "積分法"], ["prob", "場合の数・確率"], ["vector", "ベクトル"]] },
+    seibutsu: { minutes: 120, official: "令和8年度", who: "理学部 分子生物学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   {
     slug: "niigata", univ: "新潟大学", order: 303,
     eigo: { minutes: 90, official: "令和8年度", who: "人文学部・教育学部・法学部・理学部・医学部・歯学部・工学部・農学部", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
     bun: { minutes: 90, official: "令和8年度", who: "人文学部・経済科学部・教育学部など", guess: true, countGuess: true, d: [["calc", "微分・積分"], ["prob", "場合の数・確率"], ["vector", "ベクトル"]] },
     ri: { minutes: 120, official: "令和8年度", who: "理学部（理数重点選抜）・工学部", guess: true, countGuess: true, d: [["vector", "ベクトル"], ["prob", "場合の数・確率"], ["limit", "極限"], ["int", "積分法と面積"]] },
+    butsuri: { minutes: 90, official: "令和8年度", who: "工学部・理学部・農学部など（理科1科目）", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 90, official: "令和8年度", who: "工学部・理学部・農学部など（理科1科目）", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 90, official: "令和8年度", who: "理学部・農学部など（理科1科目）", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   {
     slug: "utsunomiya", univ: "宇都宮大学", order: 303,
