@@ -73,6 +73,9 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "kyushu-2026-earth": { "1": "kyushu-chigaku-1-hendo", "3": "kyushu-chigaku-2-taifu", "4": "kyushu-chigaku-3-kosei" },
   "kyushu-2026-chiri": { "1": "kyushu-chiri-3-kotsu", "2": "kyushu-chiri-2-shigen-boeki" },
   "kyushu-2026-nihonshi": { "1": "kyushu-nihonshi-1-sekkan", "2": "kyushu-nihonshi-2-moko", "3": "kyushu-nihonshi-3-yotsu-no-kuchi" },
+  "kyushu-2026-sekaishi": { "1": "kyushu-sekaishi-2-daikokai", "3": "kyushu-sekaishi-3-sou" },
+  "kyushu-2026-kokugo": { "三": "kyk-kiritsubo", "四": "kyk-kiyu" },
+  "kyushu-2026-eigo": { "4": "kyushu-en-es-school" },
   // ---- 国語・英語 ----
   "todai-2026-kokugo-bun": { "一": "tdk-1-shinrai", "二": "tdk-2-wakamurasaki", "三": "tdk-3-kasei", "四": "tdk-4-tokei" },
   "todai-2026-kokugo-ri": { "一": "tdkr-1-hakaru", "二": "tdkr-2-kikui", "三": "tdkr-3-dasoku" },

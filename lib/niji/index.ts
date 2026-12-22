@@ -69,6 +69,9 @@ import { KYUSHU_2026_BIO } from "./kyushu-2026-bio";
 import { KYUSHU_2026_EARTH } from "./kyushu-2026-earth";
 import { KYUSHU_2026_CHIRI } from "./kyushu-2026-chiri";
 import { KYUSHU_2026_NIHONSHI } from "./kyushu-2026-nihonshi";
+import { KYUSHU_2026_SEKAISHI } from "./kyushu-2026-sekaishi";
+import { KYUSHU_2026_KOKUGO } from "./kyushu-2026-kokugo";
+import { KYUSHU_2026_EIGO } from "./kyushu-2026-eigo";
 import type { NijiExam } from "./types";
 
 export const NIJI: NijiExam[] = [
@@ -143,6 +146,9 @@ export const NIJI: NijiExam[] = [
   KYUSHU_2026_EARTH,
   KYUSHU_2026_CHIRI,
   KYUSHU_2026_NIHONSHI,
+  KYUSHU_2026_SEKAISHI,
+  KYUSHU_2026_KOKUGO,
+  KYUSHU_2026_EIGO,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */
