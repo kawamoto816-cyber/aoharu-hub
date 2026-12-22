@@ -83,7 +83,7 @@
     var all = listOf('u'), open = all.filter(function (t) { return !t.done; }), done = all.filter(function (t) { return t.done; });
     var mine = listOf('t').filter(function (t) { return !t.done && t.assignee === S.user.id; });
     var h = '<section class="card"><div class="row"><h2 class="grow">自分のやること</h2><span class="small muted">残り <span class="num">' + (open.length + mine.length) + '</span></span></div>' +
-      '<p class="small muted">カードや宿題のほかに、自分で決めて書く。大きな仕事は、2時間以下の作業に分けて書くと進む。</p>' +
+      '<p class="small muted">自分で決めて書く。大きな仕事は、2時間以下に分ける。</p>' +
       addForm('u', '例：聞き取りの相手を2人さがして、連絡する');
     if (open.length || mine.length) h += '<ul class="tasks">' + open.map(function (t) { return taskRow(t); }).join('') + mine.map(function (t) { return taskRow(t, { team: true, plain: true }); }).join('') + '</ul>';
     else h += '<p class="small muted">まだない。上の欄に、今週やることを1つ書いてみる。</p>';
@@ -101,7 +101,7 @@
   // カードのあと：この型を使う場面を、自分で決める
   P.useKata = function (id, b) {
     var S = ZO.S, linked = listOf('u').concat(listOf('t')).filter(function (t) { return t.cardId === id; }), k = 'kadd-' + id;
-    return '<section class="card"><h2>この型を、次にどこで使うか</h2><p class="small muted">学んだ型は、自分の仕事で1回使うと身につく。使う場面を、自分で決めて書く。</p>' +
+    return '<section class="card"><h2>この型を、次にどこで使うか</h2><p class="small muted">学んだ型を使う場面を、自分で決めて書く。</p>' +
       (linked.length ? '<ul class="tasks">' + linked.map(function (t) { return taskRow(t, { plain: true, team: t.scope === 't' }); }).join('') + '</ul>' : '') +
       '<form class="tadd" data-form="kadd" data-card="' + esc(id) + '"><input type="text" id="ka-title" name="title" maxlength="120" aria-label="この型を使うやること" placeholder="例：次の集まりで、「' + esc(b.kata.name) + '」を使って話す" data-input="fkeep" data-k="' + k + '" value="' + esc(H.fv(k)) + '">' +
       '<div class="row wrap"><button class="btn sm" data-scope="u">自分のやることに足す</button>' + (S.team ? '<button class="btn sm ghost" data-scope="t">チームのやることに足す</button>' : '') + '</div></form></section>';
@@ -121,7 +121,7 @@
         (H.isOps() ? '運営の「名簿」で、自分をチームに入れると、この画面を確かめられる。' : '入るチームが分からないときは、運営に聞く。') + '</div>';
     }
     var h = '<div class="plain"><span class="eyebrow">チーム</span><h1>' + esc(S.team.name) + '</h1><p class="muted small">' + S.mates.map(function (m) { return esc(m.name); }).join('、') + '</p>' +
-      '<p class="small muted">ここは、チームが自分たちで決めて書く場所。宿題とは別に、今週のねらいと、やることを、毎週書きかえる。</p></div>';
+      '<p class="small muted">今週のねらいと、やることを、チームで決めて毎週書きかえる。</p></div>';
     // 今週のねらい
     var pl = S.teamPlan, pv = S.teamPlanPrev, edit = !pl || ZO.ui.pedit, has = pl && (pl.goal || pl.next || pl.ask);
     h += '<section class="card"><div class="row"><h2 class="grow">今週の作戦</h2><span class="small muted">' + fd(wk, true) + '〜' + fd(H.addDays(wk, 6), true) + '</span></div>';
@@ -145,7 +145,7 @@
     var all = (S.teamTasks || []), mineOnly = !!ZO.keep.tmine;
     var open = all.filter(function (x) { return !x.done && (!mineOnly || x.assignee === S.user.id); }), done = all.filter(function (x) { return x.done; });
     h += '<section class="card"><div class="row"><h2 class="grow">チームのやること</h2><span class="small muted">残り <span class="num">' + all.filter(function (x) { return !x.done; }).length + '</span></span></div>' +
-      '<p class="small muted">ねらいに向けてやることを、1つずつ書く。担当と期限を決めると、進む。</p>' + addForm('t', '例：聞き取りの質問10問を作る');
+      '<p class="small muted">やることを1つずつ書き、担当と期限を決める。</p>' + addForm('t', '例：聞き取りの質問10問を作る');
     if (all.some(function (x) { return !x.done; })) {
       h += '<div class="filters"><button data-act="tkmine" data-on="0" aria-pressed="' + !mineOnly + '">全部</button><button data-act="tkmine" data-on="1" aria-pressed="' + mineOnly + '">自分の担当</button></div>' +
         (open.length ? '<ul class="tasks">' + open.map(function (x) { return taskRow(x); }).join('') + '</ul>' : '<p class="small muted">自分の担当は、今はない。</p>');
@@ -181,7 +181,7 @@
     var r = ZO.route || H.home(), n = r.split('-')[0], arg = r.slice(n.length + 1);
     var base = { today: '今日', team: 'チーム', project: '案件', daizen: '大全', me: '自分', help: '使い方', admin: '運営', client: '進み具合', person: '個人の記録' }[n] || r;
     if (n === 'card') { var u = ZO.ui.card; return 'カード ' + arg + ' ' + H.info(arg).name + (u ? '（' + ['場面', '先に解く', '型', '書く', 'くらべる'][u.step] + '）' : ''); }
-    if (n === 'recall') return '思い出す一問 ' + arg;
+    if (n === 'recall') return '復習の1問 ' + arg;
     if (n === 'session') { var s = H.sessions().filter(function (x) { return x.key === arg; })[0]; return '回 ' + (s ? s.label : arg); }
     if (n === 'admin' && arg) return '運営 ' + ({ queue: '見直し', roster: '名簿', config: '設定', voice: '届いた声' }[arg] || arg);
     if (n === 'daizen' && arg) return '大全 ' + arg;
@@ -216,7 +216,7 @@
         '<b>型</b>　3つの要点と見本を読む。今の案件での使いどころと、AIと一緒にやる方法も出る。',
         '<b>書く</b>　自分の仕事に当てはめて、20字以上で書く。3つの点を自分で確かめてから出す。書きかけは、端末に残る。',
         '<b>くらべる</b>　出すと、模範の答え、別解、仲間の答えが見られる。'])) +
-      sec('出したあと', '<ul class="plain small"><li>・運営が読んで、「確認ずみ」か「もう一歩」を返す。コメントは「今日」に出る。全部に返事がつくとは限らない。</li><li>・「もう一歩」が返ったら、コメントを読んで書き直し、もう一度出す。</li><li>・3日後に、「今日」へ「思い出す一問」が出る。何も見ないで思い出すと、身につく。</li></ul>') +
+      sec('出したあと', '<ul class="plain small"><li>・運営が読んで、「確認ずみ」か「もう一歩」を返す。コメントは「今日」に出る。全部に返事がつくとは限らない。</li><li>・「もう一歩」が返ったら、コメントを読んで書き直し、もう一度出す。</li><li>・3日後に、「今日」へ「復習の1問」が出る。何も見ないで答える。</li></ul>') +
       sec('レベル', '<dl class="kv"><dt>Lv1・Lv2</dt><dd>基本。カードで学び、自分の言葉で書いて出す。</dd><dt>Lv3</dt><dd>ひとり立ち。回で実際に作ったものを見て、運営が認定する。</dd><dt>上級</dt><dd>実際の仕事での役割と成果で確かめる（準備中）。</dd></dl>') +
       (client ? '' : sec('5つの画面', '<dl class="kv"><dt>今日</dt><dd>今やる1枚、返事、自分のやること。まず、ここを開く。</dd><dt>チーム</dt><dd>今週のねらいと、チームのやること。自分たちで決めて書く。</dd><dt>案件</dt><dd>回の流れ、宿題、守ること。</dd><dt>大全</dt><dd>144枚のスキルの地図。気になる型を、先に学んでもよい。</dd><dt>自分</dt><dd>進み、自信の目盛り、提出したカード。</dd></dl>') +
       sec('自分とチームで決める', '<ul class="plain small"><li>・「今日」の「自分のやること」に、自分で決めたやることを書く。宿題を、自分の作業に分けて書くのもよい。</li><li>・「チーム」に、今週のねらい、次の一歩、やること（担当と期限）を書く。だれが書いてもよい。</li><li>・運営に聞きたいことを「チーム」に書くと、運営の画面に出る。</li><li>・カードを出したあと、「この型を、次にどこで使うか」を1つ決めると、やることに足せる。</li></ul>')) +

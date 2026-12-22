@@ -86,7 +86,7 @@
   function submitHint(u) {
     var n = u.draft.trim().length, c = u.checks.filter(function (x) { return !x; }).length, a = [];
     if (n < 20) a.push('あと' + (20 - n) + '字');
-    if (c) a.push('確かめのチェックが、あと' + c + 'つ');
+    if (c) a.push('3点のチェックが、あと' + c + 'つ');
     return a.length ? a.join('。') + '。そろうと出せる。' : '出せる。出したあとで、模範の答えと仲間の答えが見られる。';
   }
   ZO.views.card = function (id) {
@@ -98,11 +98,11 @@
       return '<button data-act="cstep" data-k="' + k + '" class="' + (k <= u.step ? 'on ' : '') + (k === u.step ? 'cur' : '') + '"' + (k <= u.max || ro ? '' : ' disabled') + (k === u.step ? ' aria-current="step"' : '') + '>' + (k + 1) + ' ' + s + '</button>';
     }).join('') + '</div>';
     if (u.step === 0) {
-      h += '<section class="card"><span class="eyebrow">場面</span><p class="scene">' + esc(b.scene) + '</p><p class="small muted">自分なら、どうするか。少し考えてから、次へ進む。</p></section>' +
+      h += '<section class="card"><span class="eyebrow">場面</span><p class="scene">' + esc(b.scene) + '</p><p class="small muted">自分なら、どうするか。</p></section>' +
         '<button class="btn full" data-act="cstep" data-k="' + (answered ? 2 : 1) + '" data-force="1">' + (answered ? '型を見る' : '先に解いてみる') + '</button>';
     } else if (u.step === 1) {
       var q = b.quiz, show = answered && !ro, ready = show || (u.pick != null && u.conf);
-      h += '<section class="card"><span class="eyebrow">先に解く</span><p><b>' + esc(q.q) + '</b></p>' + (show ? '' : '<p class="small muted">教わる前に自分で考えると、あとで型が残りやすい。まちがえてよい。点数にはならない。</p>') + '<div class="opts">' + u.order.map(function (oi) {
+      h += '<section class="card"><span class="eyebrow">先に解く</span><p><b>' + esc(q.q) + '</b></p>' + (show ? '' : '<p class="small muted">まちがえてよい。点数にはならない。</p>') + '<div class="opts">' + u.order.map(function (oi) {
         var cls = show ? (oi === q.ans ? ' right' : oi === p.quizPick ? ' wrong' : '') : '';
         return '<button class="opt' + cls + '" data-act="cpick" data-i="' + oi + '" aria-pressed="' + (u.pick === oi) + '"' + (show ? ' disabled' : '') + '>' + esc(q.opts[oi]) + (show && oi === q.ans ? ' <span class="chip ok">答え</span>' : show && oi === p.quizPick ? ' <span class="chip red">えらんだ答え</span>' : '') + '</button>';
       }).join('') + '</div>';
@@ -115,9 +115,11 @@
         (ready ? '' : '<p class="small muted center">答えと、自信の目盛りをえらぶと押せる。</p>');
     } else if (u.step === 2) {
       var q2 = b.quiz, k = b.kata, use = S.project && S.project.use && S.project.use[id];
-      if (answered) h += '<div class="note ' + (p.quizCorrect ? 'ok' : 'red') + '"><b>' + (p.quizCorrect ? '正解。' : 'おしい。') + '</b> 答えは「' + esc(q2.opts[q2.ans]) + '」。</div>';
-      h += '<section class="card"><p>' + esc(q2.why) + '</p><div class="kata"><span class="eyebrow">型</span><h2>' + esc(k.name) + '</h2><ol>' + k.points.map(function (x) { return '<li><span>' + esc(x) + '</span></li>'; }).join('') + '</ol></div>' +
-        '<div class="plain"><span class="eyebrow">見本（作りもののパン屋）</span><p class="small">' + esc(k.ex) + '</p></div></section>';
+      if (answered) h += '<div class="result ' + (p.quizCorrect ? 'ok' : 'red') + '" role="status"><b class="verdict">' + (p.quizCorrect ? '正解' : 'おしい') + '</b>' +
+        '<div><span class="eyebrow">答え</span><p><b>' + esc(q2.opts[q2.ans]) + '</b></p></div>' +
+        '<div><span class="eyebrow">解説</span><p>' + esc(q2.why) + '</p></div></div>';
+      h += '<section class="card">' + (answered ? '' : '<p>' + esc(q2.why) + '</p>') + '<div class="kata"><span class="eyebrow">型</span><h2>' + esc(k.name) + '</h2><ol>' + k.points.map(function (x) { return '<li><span>' + esc(x) + '</span></li>'; }).join('') + '</ol></div>' +
+        '<div class="plain"><span class="eyebrow">見本（架空のパン屋）</span><p class="small">' + esc(k.ex) + '</p></div></section>';
       if (use) h += '<section class="card"><span class="eyebrow">この案件での使いどころ</span><p>' + esc(use) + '</p></section>';
       h += blocks(b, 'kata');
       h += '<section class="card"><div class="plain"><span class="eyebrow">AIと一緒にやるなら</span><p class="small">' + esc(b.ai) + '</p></div>' +
@@ -126,13 +128,14 @@
     } else if (u.step === 3) {
       var tk = b.task;
       h += '<section class="card"><span class="eyebrow">自分の言葉で書く</span><p><b>' + esc(tk.q) + '</b></p>' +
+        '<div class="todo"><span class="eyebrow">この3点を満たすように書く</span>' + tk.checks.map(function (c, n) {
+          return '<label class="check"><input type="checkbox" id="c-ck' + n + '" data-act="cck" data-i="' + n + '"' + (u.checks[n] ? ' checked' : '') + (ro ? ' disabled' : '') + '><span>' + esc(c) + '</span></label>';
+        }).join('') + (ro ? '' : '<span class="small muted">満たした点に、チェックを入れる。3つそろうと出せる。</span>') + '</div>' +
         '<details class="peek"><summary>型をもう一度見る：' + esc(b.kata.name) + '</summary><ol>' + b.kata.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></details>';
       if (ro) h += '<p class="small muted">クライアントの画面では、書きこみはできません。</p>';
       else h += (u.restored ? '<p class="small muted">前に書きかけたものを、もどしてある。</p>' : '') +
-        '<textarea id="c-draft" data-input="cdraft" placeholder="ここに書く（20字以上）。うまく書こうとしなくてよい。型の3点に沿って書く。">' + esc(u.draft) + '</textarea><div class="count"><span id="c-count" class="num">' + u.draft.trim().length + '</span> 字（書きかけは、この端末に残る）</div>';
-      h += '<div class="plain"><span class="small muted">出す前に、自分で確かめる</span>' + tk.checks.map(function (c, n) {
-        return '<label class="check"><input type="checkbox" id="c-ck' + n + '" data-act="cck" data-i="' + n + '"' + (u.checks[n] ? ' checked' : '') + (ro ? ' disabled' : '') + '><span>' + esc(c) + '</span></label>';
-      }).join('') + '</div></section>';
+        '<textarea id="c-draft" data-input="cdraft" placeholder="ここに書く（20字以上）。上の3点が入っていれば、短くてよい。">' + esc(u.draft) + '</textarea><div class="count"><span id="c-count" class="num">' + u.draft.trim().length + '</span> 字（書きかけは、この端末に残る）</div>';
+      h += '</section>';
       h += ro ? '<button class="btn full" data-act="cstep" data-k="4" data-force="1">模範の答えを見る</button>' :
         '<button class="btn full" id="c-submit" data-act="csubmit"' + (canSubmit(u) ? '' : ' disabled') + '>' + (p.submittedAt ? '出し直す' : '提出する') + '</button>' +
         '<p class="small muted center" id="c-shint">' + submitHint(u) + '</p>' +
@@ -140,7 +143,7 @@
     } else {
       var t4 = b.task;
       if (p.submittedAt) {
-        h += '<div class="note ok"><b>提出しました。</b>' + (p.recallDue ? ' ' + fd(p.recallDue) + 'に、「今日」へ思い出す一問が出ます。' : '') + '</div>';
+        h += '<div class="note ok"><b>提出しました。</b>' + (p.recallDue ? ' ' + fd(p.recallDue) + 'に、「今日」の画面に、このカードの復習の問題が1問出ます。' : '') + '</div>';
         if (p.review === 'pass' || p.review === 'retry') h += '<section class="card"><div class="row"><h2 class="grow">運営から</h2>' + H.chip(p) + '</div>' + (p.comment ? '<p>' + esc(p.comment) + '</p>' : '') +
           (p.review === 'retry' ? '<div><button class="btn sm" data-act="cstep" data-k="3" data-force="1">書き直す</button></div>' : '') + '</section>';
         h += assessHtml(p, false);
@@ -148,14 +151,14 @@
         h += '<section class="card"><span class="eyebrow">自分の答え</span><div class="quote">' + esc(p.answer) + '</div><div><button class="btn sm ghost" data-act="cstep" data-k="3" data-force="1">書き直す</button></div></section>';
       }
       h += '<section class="card"><span class="eyebrow">模範の答え</span><div class="quote">' + esc(t4.model) + '</div><span class="eyebrow">別解</span><div class="quote">' + esc(t4.alt) + '</div>' +
-        '<p class="small muted">模範は、答えの1つ。自分の答えとくらべて、足りなかった点を1つ見つける。</p></section>';
+        '<p class="small muted">自分の答えとくらべて、足りなかった点を1つ見つける。</p></section>';
       h += blocks(b, 'model');
       if (p.submittedAt && !ro) {
         var ps = H.need('peers:' + id, function () { return store.peers(id); });
         h += '<section class="card"><h2>仲間の答え</h2>';
         if (!ps) h += H.loadingHtml(ps);
         else if (!ps.length) h += '<p class="small muted">まだ、ほかの人の答えはありません。出した人から順に、ここに並びます。</p>';
-        else h += '<p class="small muted">自分とちがう考え方が見つかったら、「助かった」を押す。</p><ul class="list">' + ps.map(function (x) {
+        else h += '<p class="small muted">ちがう考え方が見つかったら、「助かった」を押す。</p><ul class="list">' + ps.map(function (x) {
           return '<li style="align-items:flex-start"><span class="grow"><b class="small">' + esc(x.name) + '</b><br><span class="small" style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(x.answer) + '</span></span>' +
             '<button class="btn sm ' + (x.mine ? '' : 'ghost') + '" data-act="ckudos" data-to="' + esc(x.uid) + '"' + (x.mine ? ' disabled' : '') + '>' + (x.mine ? '押した ' : '助かった ') + '<span class="num">' + x.kudos + '</span></button></li>';
         }).join('') + '</ul>';
@@ -241,8 +244,8 @@
   ZO.views.recall = function (id) {
     var b = H.body(id), p = ZO.S.progress[id], i = H.info(id);
     if (!b || !p) return H.backLink('today') + '<div class="note">このカードは、まだ学んでいません。</div>';
-    var h = H.backLink('today') + '<div class="plain"><span class="eyebrow">思い出す一問・' + esc(id) + '</span><h1>' + esc(i.name) + '</h1></div>' +
-      '<section class="card"><p class="scene">' + esc(b.recall.q) + '</p><p class="small muted">何も見ないで、頭の中で答えてから開く。思い出そうとすること自体が、練習になる。</p></section>';
+    var h = H.backLink('today') + '<div class="plain"><span class="eyebrow">復習の1問・' + esc(id) + '</span><h1>' + esc(i.name) + '</h1></div>' +
+      '<section class="card"><p class="scene">' + esc(b.recall.q) + '</p><p class="small muted">何も見ないで、頭の中で答えてから開く。</p></section>';
     if (!ZO.ui.rc) return h + '<button class="btn full" data-act="rcopen">答えを見る</button>';
     h += '<section class="card"><span class="eyebrow">答え</span><p>' + esc(b.recall.a) + '</p><div class="kata"><h3>' + esc(b.kata.name) + '</h3><ol>' + b.kata.points.map(function (x) { return '<li><span class="small">' + esc(x) + '</span></li>'; }).join('') + '</ol></div></section>';
     if (p.recallDue) h += '<p class="small muted center">どのくらい思い出せたかを、正直にえらぶ。あいまいなら、4日後にもう一度出る。</p><div class="stack"><button class="btn full" data-act="rcdone" data-r="1">思い出せた</button><button class="btn full ghost" data-act="rcdone" data-r="2">あいまいだった</button><button class="btn full ghost" data-act="rcdone" data-r="3">忘れていた</button></div>';

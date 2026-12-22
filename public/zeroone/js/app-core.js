@@ -63,7 +63,7 @@
     var retry = keys.filter(function (id) { return prog[id].review === 'retry' && prog[id].submittedAt && body(id); })[0];
     if (retry) return { id: retry, kind: 'retry', min: '5分', why: '運営から「もう一歩」が返っている。コメントを読んで、書き直して出す。' };
     var due = keys.filter(function (id) { return prog[id].recallDue && prog[id].recallDue <= t && body(id); })[0];
-    if (due) return { id: due, kind: 'recall', min: '1分', why: '前に学んだカード。何も見ないで、思い出してみる。' };
+    if (due) return { id: due, kind: 'recall', min: '1分', why: '前に学んだカードの復習。何も見ないで答える。' };
     if (!pj) return null;
     var id = first(pj.starter);
     if (id) return { id: id, kind: 'card', min: '7分', why: '開始セット（AIを使う前に、全員が終える4枚）' + (pj.starterDue ? '。' + dueWord(pj.starterDue, t) : '') };
@@ -144,6 +144,25 @@
     }
     return st.concat([['admin', '運営へ']]);
   }
+  // 下のタブのアイコン（線の絵。外から読みこまず、ここに持つ）
+  var ICON = {
+    today: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+    team: '<circle cx="9" cy="9" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="8" r="2.3"/><path d="M16.5 13.5c2.2.2 3.6 1.6 4 4"/>',
+    project: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3.5 13h17"/>',
+    daizen: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12v9M12 12l7.8-4.5M12 12L4.2 7.5"/>',
+    me: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+    client: '<path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/>',
+    admin: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    'admin-queue': '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l3 3 5-6"/>',
+    'admin-roster': '<path d="M9 7h11M9 12h11M9 17h11"/><circle cx="5" cy="7" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="17" r="1"/>',
+    'admin-config': '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
+    swap: '<path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"/>'
+  };
+  // 「学生の画面」「運営へ」は、行き先ではなく切りかえなので、矢印の絵にする
+  function icon(n) {
+    var k = (n[1] === '学生の画面' || n[1] === '運営へ') ? 'swap' : n[0];
+    return ICON[k] ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICON[k] + '</svg>' : '';
+  }
   function shell(on) {
     var top = $('top'), tabs = $('tabs'), fab = $('fab');
     if (!on) { top.innerHTML = ''; tabs.innerHTML = ''; fab.innerHTML = ''; return; }
@@ -151,11 +170,12 @@
     var from = (ZO.keep.back[r] || '').split('-')[0], f2 = from === 'session' ? 'project' : from;
     var cur = r === 'admin-voice' ? 'admin' : r.indexOf('admin') === 0 ? r : name === 'person' ? 'admin' : name === 'session' ? (f2 === 'team' || f2 === 'today' ? f2 : 'project') :
       (name === 'card' || name === 'recall') ? (TOPNAME[f2] ? f2 : 'daizen') : name === 'help' ? 'me' : name;
-    var links = navItems().map(function (n) { return '<a href="#' + n[0] + '"' + (n[0] === cur ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('');
+    var link = function (ic) { return function (n) { return '<a href="#' + n[0] + '"' + (n[0] === cur ? ' aria-current="page"' : '') + '>' + (ic ? icon(n) : '') + '<span>' + n[1] + '</span></a>'; }; };
+    var links = navItems().map(link(false)).join('');
     top.innerHTML = '<div class="top-in"><a class="brand" href="#' + home() + '">ゼロワンOS</a>' +
       '<nav class="topnav" aria-label="画面の切りかえ">' + links + '</nav><a class="who" href="#me">' + esc(ZO.S.user.name) + '</a></div>' +
       (review() && mode() === 'learn' ? '<div class="rvbar">点検モード：学生と同じ画面です。気づいたことは、右下の「点検メモ」から送れます。</div>' : '');
-    tabs.innerHTML = links;
+    tabs.innerHTML = navItems().map(link(true)).join('');
     fab.innerHTML = review() ? '<button class="fab" data-act="voiceOpen" data-kind="review">点検メモ</button>' : '';
   }
   function render() {
@@ -281,18 +301,18 @@
     var fresh = !Object.keys(prog).length && !(S.tasks || []).length;
     if (fresh && !ls.get('zo_onb:' + S.user.id)) {
       h += '<section class="card onb"><div class="row"><h2 class="grow">はじめての方へ</h2><button class="btn sm ghost" data-act="onbClose">とじる</button></div>' +
-        '<p class="small">ゼロワンOSは、仕事の型を、1枚7分のカードで身につける場所。やることは3つ。</p>' +
-        '<ol class="steps"><li><b>カードを1枚やる。</b>場面を読み、先に解き、型を学び、自分の言葉で書いて出す。</li>' +
-        '<li><b>回の前に、事前のカードを終える。</b>回では、その型を使って手を動かす。</li>' +
-        '<li><b>やることは、自分とチームで決める。</b>「今日」と「チーム」に、自分たちで書きこむ。</li></ol>' +
+        '<ol class="steps"><li>下の青いわくの<b>「今やる1枚」</b>を押す。1枚7分。</li>' +
+        '<li>回の前に、<b>事前のカード</b>を終える。</li>' +
+        '<li>やることは、<b>自分とチームで決めて</b>書く。</li></ol>' +
         '<div><a class="small" href="#help">くわしい使い方を読む</a></div></section>';
     }
     // 今やる1枚
     var nc = nextCard();
     if (nc) {
       var ni = info(nc.id), doing = prog[nc.id] && prog[nc.id].quizPick != null && !prog[nc.id].submittedAt;
-      h += '<a class="now1" href="#' + (nc.kind === 'recall' ? 'recall-' : 'card-') + esc(nc.id) + '"><span class="eyebrow">' + (nc.kind === 'retry' ? '直して出す1枚' : nc.kind === 'recall' ? '思い出す一問' : doing ? 'つづきの1枚' : '今やる1枚') + '</span>' +
-        '<span class="ttl">' + esc(ni.name) + '</span><span class="why">' + esc(nc.why) + '</span><span class="go"><span class="num">' + esc(nc.id) + '</span>・' + nc.min + '<b>はじめる →</b></span></a>';
+      h += '<a class="now1" href="#' + (nc.kind === 'recall' ? 'recall-' : 'card-') + esc(nc.id) + '"><span class="lead">' + (nc.kind === 'retry' ? '直して出す1枚' : nc.kind === 'recall' ? '復習の1問' : doing ? 'つづきの1枚' : '今やる1枚') + '</span>' +
+        '<span class="ttl"><span class="num">' + esc(nc.id) + '</span>' + esc(ni.name) + '</span><span class="why">' + esc(nc.why) + '</span>' +
+        '<span class="go">' + (nc.kind === 'recall' ? '答える' : doing ? 'つづける' : 'はじめる') + '（' + nc.min + '） →</span></a>';
     } else if (pj) {
       h += '<div class="note ok"><b>今日のカードは、全部終わっている。</b> 下の「自分のやること」を進めるか、<a href="#daizen">大全</a>から気になる1枚を学ぶ。</div>';
     } else {
@@ -317,7 +337,7 @@
       // 思い出す一問
       var due = Object.keys(prog).filter(function (id) { return prog[id].recallDue && prog[id].recallDue <= t && body(id); });
       if (due.length) {
-        h += '<section class="card"><h2>思い出す一問</h2><p class="small muted">学んでから3日たったカード。見ないで思い出すと、身につく。</p><div class="list">' +
+        h += '<section class="card"><h2>復習の1問</h2><p class="small muted">学んで3日たったカード。何も見ないで答える。</p><div class="list">' +
           due.map(function (id) { return '<a class="item" href="#recall-' + esc(id) + '"><span class="cid">' + esc(id) + '</span><span class="grow t">' + esc(info(id).name) + '</span><span class="chip red">1分</span></a>'; }).join('') + '</div></section>';
       }
       // 開始セット
@@ -338,7 +358,7 @@
       sessions().forEach(function (s) { if (s.date && s.date < t) s.pre.forEach(function (id) { if (!isDone(prog[id])) back.push(id); }); });
       if (back.length) {
         h += '<section class="card"><div class="row"><h2 class="grow">まだ終えていないカード</h2><span class="small muted num">' + back.length + '枚</span></div>' +
-          '<p class="small muted">終わった回の事前カード。今からでも学べる。</p><div class="list">' + back.slice(0, 6).map(function (id) { return cardRow(id, prog); }).join('') + '</div></section>';
+          '<p class="small muted">終わった回の事前カード。</p><div class="list">' + back.slice(0, 6).map(function (id) { return cardRow(id, prog); }).join('') + '</div></section>';
       }
     }
     // 自分で決めたやること、チームの今週
@@ -354,7 +374,7 @@
     // 週3日の記録
     var wk = monday(t), days = S.activity.filter(function (d) { return d >= wk; });
     h += '<section class="card"><div class="row"><h2 class="grow">今週の学習</h2><span class="small muted"><span class="num">' + days.length + '</span>日 ／ めやす3日</span></div>' + weekHtml(S.activity, t) +
-      '<p class="small muted">まとめて学ぶより、日を分けて学ぶほうが残る。週に3日、1日1枚がめやす。</p></section>';
+      '<p class="small muted">めやすは、週に3日、1日1枚。</p></section>';
     return h;
   };
   ZO.acts.onbClose = function () { ls.set('zo_onb:' + ZO.S.user.id, '1'); render(); };
