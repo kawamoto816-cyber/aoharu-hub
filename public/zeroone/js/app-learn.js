@@ -135,6 +135,7 @@
       if (ro) h += '<p class="small muted">クライアントの画面では、書きこみはできません。</p>';
       else h += (u.restored ? '<p class="small muted">前に書きかけたものを、もどしてある。</p>' : '') +
         '<textarea id="c-draft" data-input="cdraft" placeholder="ここに書く（20字以上）。上の3点が入っていれば、短くてよい。">' + esc(u.draft) + '</textarea><div class="count"><span id="c-count" class="num">' + u.draft.trim().length + '</span> 字（書きかけは、この端末に残る）</div>';
+      if (!ro && aiReady(id)) h += '<p class="small muted">出した答えは、AI（Claude）が読んで見立てを返す。名前は送らない。人の名前と、外に出せない情報は書かない。</p>';
       h += '</section>';
       h += ro ? '<button class="btn full" data-act="cstep" data-k="4" data-force="1">模範の答えを見る</button>' :
         '<button class="btn full" id="c-submit" data-act="csubmit"' + (canSubmit(u) ? '' : ' disabled') + '>' + (p.submittedAt ? '出し直す' : '提出する') + '</button>' +
@@ -231,7 +232,7 @@
     ZO.ui.aiBusy = true; H.render();
     def.run({ cardId: u.id, card: H.body(u.id), progress: S.progress[u.id], settings: S.settings || {}, config: window.ZO_CONFIG || {}, store: store })
       .then(function (r) { ZO.ui.aiBusy = false; if (r && r.progress) S.progress[u.id] = r.progress; H.render(); },
-        function (e) { ZO.ui.aiBusy = false; H.render(); H.toast('AIの見立ては、今は使えません。運営の見直しを待ってください。'); if (window.console) console.warn(e); });
+        function (e) { ZO.ui.aiBusy = false; H.render(); H.fail(e && e.code === 'ZO_NET' ? { code: 'ZO_AINET' } : e); });
   };
   ZO.acts.ckudos = function (el) {
     var u = ZO.ui.card, to = el.getAttribute('data-to');

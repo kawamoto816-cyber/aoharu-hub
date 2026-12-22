@@ -15,6 +15,7 @@ const YEN_PER_USD = Number(process.env.AI_YEN_PER_USD ?? 150);
 
 /** 100万トークンあたりの米ドル（入力・出力）。モデル名の前方一致。料金表が変わったらここを直す */
 const PRICES: [prefix: string, input: number, output: number][] = [
+  ["claude-haiku-5-5", 0.1, 0.5], // 入力10万トークンまで。前方一致なので "claude-haiku" より先に置く
   ["claude-haiku", 1, 5],
   ["claude-sonnet", 3, 15],
   ["claude-opus", 5, 25],

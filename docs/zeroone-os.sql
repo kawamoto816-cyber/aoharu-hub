@@ -878,6 +878,86 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
+-- ---------- AIの見立ての利用料（全期間の合計で 2,000円まで） ----------
+-- AIを呼ぶ前に「最大でかかる額」を先に取り置き（reserved）、合計が上限をこえるなら呼ばない。終わったら、実際の額に直す。
+-- 途中で切れて額が分からないものは、取り置いた額のまま数える（少なく数えない）。人を消しても、使った額は残す。
+create table if not exists zo_ai_usage (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references zo_users(id) on delete set null,
+  card_id text not null,
+  submitted_at timestamptz not null,
+  model text not null,
+  status text not null default 'reserved' check (status in ('reserved','done','failed')),
+  yen numeric(10,4) not null check (yen >= 0),
+  input_tokens int not null default 0,
+  output_tokens int not null default 0,
+  created_at timestamptz not null default now()
+);
+create index if not exists zo_ai_usage_user on zo_ai_usage(user_id, created_at);
+alter table zo_ai_usage enable row level security;
+do $$ declare r text; begin
+  foreach r in array array['anon','authenticated'] loop
+    if exists (select 1 from pg_roles where rolname = r) then execute format('revoke all on table zo_ai_usage from %I', r); end if;
+  end loop;
+end $$;
+
+-- 上限（円）。画面からは変えられない。変えるときは、ここの数字を直して SQL Editor で流す
+create or replace function zo__ai_cap() returns numeric language sql immutable set search_path = public, extensions, pg_temp as $$ select 2000::numeric $$;
+
+-- はじめる：本人と設定と上限を確かめ、取り置いてから、提出の本文を返す（サーバ専用）
+create or replace function zo_svc_ai_begin(p_token text, p_card_id text, p_model text, p_reserve numeric) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare u zo_users; p zo_progress; v_id uuid;
+begin
+  u := zo__auth(p_token);
+  if u.role = 'client' then raise exception 'ZO_FORBIDDEN'; end if;
+  if p_reserve is null or p_reserve <= 0 or p_reserve > 50 or p_model is null or length(p_model) > 60 then raise exception 'ZO_INPUT'; end if;
+  if not coalesce((select value = 'true'::jsonb from zo_settings where key = 'ai_review'), false) then raise exception 'ZO_AIOFF'; end if;
+  perform pg_advisory_xact_lock(hashtext('zo_ai_usage'));   -- 同時に来ても、1件ずつ数える
+  select * into p from zo_progress where user_id = u.id and card_id = p_card_id and submitted_at is not null;
+  if not found then raise exception 'ZO_INPUT'; end if;
+  if p.assessments ? 'ai' then raise exception 'ZO_AIDONE'; end if;
+  if exists (select 1 from zo_ai_usage where user_id = u.id and card_id = p_card_id and submitted_at = p.submitted_at
+             and status = 'reserved' and created_at > now() - interval '2 minutes') then raise exception 'ZO_AIBUSY'; end if;
+  -- 1人で使い切らないように：1日15回、同じカードは全部で6回まで
+  if (select count(*) from zo_ai_usage where user_id = u.id and (created_at at time zone 'Asia/Tokyo')::date = zo__today()) >= 15
+     or (select count(*) from zo_ai_usage where user_id = u.id and card_id = p_card_id) >= 6 then raise exception 'ZO_AIUSER'; end if;
+  if (select coalesce(sum(yen), 0) from zo_ai_usage) + p_reserve > zo__ai_cap() then raise exception 'ZO_AICAP'; end if;
+  insert into zo_ai_usage(user_id, card_id, submitted_at, model, yen) values (u.id, p_card_id, p.submitted_at, p_model, p_reserve) returning id into v_id;
+  return jsonb_build_object('id', v_id, 'answer', p.answer);
+end $$;
+
+-- おわる：実際の額に直し、見立てを書く。待っている間に出し直していたら、古い見立ては書かない（サーバ専用）
+create or replace function zo_svc_ai_finish(p_id uuid, p_yen numeric, p_in int, p_out int, p_result jsonb) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare a zo_ai_usage; p zo_progress;
+begin
+  select * into a from zo_ai_usage where id = p_id and status = 'reserved' for update;
+  if not found then raise exception 'ZO_INPUT'; end if;
+  if p_result is not null and (jsonb_typeof(p_result) <> 'object' or length(p_result::text) > 8000
+     or coalesce(p_result->>'verdict', '') not in ('pass','retry')) then raise exception 'ZO_INPUT'; end if;
+  update zo_ai_usage set status = case when p_result is null then 'failed' else 'done' end,
+    yen = case when p_yen is null then yen else greatest(p_yen, 0) end, input_tokens = coalesce(p_in, 0), output_tokens = coalesce(p_out, 0) where id = p_id;
+  if p_result is not null then
+    update zo_progress set assessments = assessments || jsonb_build_object('ai', p_result || jsonb_build_object('at', now())), updated_at = now()
+      where user_id = a.user_id and card_id = a.card_id and submitted_at = a.submitted_at;
+  end if;
+  select * into p from zo_progress where user_id = a.user_id and card_id = a.card_id;
+  if not found then return jsonb_build_object('ok', true); end if;
+  return jsonb_build_object('ok', true, 'progress', zo__p(p));
+end $$;
+
+-- 管理者の「設定」に出す、使った額
+create or replace function zo_admin_ai_usage(p_token text) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare u zo_users;
+begin
+  u := zo__auth(p_token);
+  if u.role <> 'admin' then raise exception 'ZO_FORBIDDEN'; end if;
+  return (select jsonb_build_object('cap', zo__ai_cap(), 'yen', round(coalesce(sum(yen), 0), 1), 'n', count(*) filter (where status = 'done'),
+    'failed', count(*) filter (where status <> 'done')) from zo_ai_usage);
+end $$;
+
 -- ---------- 権限：画面のキー（anon）には、公開する関数だけを許す ----------
 do $$ declare f record; r text; begin
   for f in select p.oid::regprocedure::text as sig, p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace

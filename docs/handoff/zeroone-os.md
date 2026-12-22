@@ -34,3 +34,11 @@
 - 点検モード（「設定」で入れる。設定の名前は `staff_review`）：進行役は、学生と同じ画面から始まり、右下の「点検メモ」で気づきを送る。運営と進行役は、上のメニューで「運営」と「学生の画面」を切りかえられる。
 - 招待コードを配るときの入口：`/zeroone/#join` を開くと、「はじめての方」の画面から始まる。
 - 関数やテーブルを足したときは、`docs/zeroone-os.sql` の全文を SQL Editor でもう一度実行する（足りない所だけ足される。学習の記録は消えない）。画面のファイルより先に、SQL を実行する。
+
+## AIの見立て（12/23）
+
+- `app/api/zeroone/ai-review/route.ts` と `lib/zeroone/`。画面からは、ログインのしるしとカードの id だけを受け取り、Claude（既定は `claude-haiku-5-5`）に、カードの問いと答えの本文だけを送る。名前・ID・チームは送らない。
+- 鍵は、アオハルOSと同じ `ANTHROPIC_API_KEY`。モデルを変えるときは `ZO_AI_MODEL`（`lib/zeroone/ai-review.ts` の料金表にあるものだけ）。
+- 利用料の上限は、全期間の合計で2,000円（`docs/zeroone-os.sql` の `zo__ai_cap`）。呼ぶ前に最大の額を取り置き、こえるなら呼ばない。使った額は `zo_ai_usage` に残り、管理者の「設定」に出る。会社全体の月のAI予算（`ai_cost_log`、app は `zeroone`）にも載る。
+- 動かすかどうかは、管理者の「設定」の「判定とスキル」で切りかえる。はじめは切ってある。
+- `lib/zeroone/ai-cards.ts` は、元の一式の `tools/build.js` が作る（`build/ai-cards.ts`）。カードを直したら写し直す。

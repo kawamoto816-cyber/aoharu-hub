@@ -5,5 +5,5 @@ window.ZO_CONFIG = {
   relay: true,
   url: "/api/zeroone",
   anonKey: "",
-  aiReviewUrl: ""   // AIの見立てを使うときだけ入れる（docs/handoff/zeroone-os.md）
+  aiReviewUrl: "/api/zeroone/ai-review"   // AIの見立て。動かすかどうかは、「設定」の「判定とスキル」で切りかえる
 };

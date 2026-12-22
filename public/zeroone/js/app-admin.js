@@ -294,10 +294,11 @@
   }
   ZO.acts.pjopen = function () { ZO.ui.pjopen = true; H.render(); };
   function aiSetting(st) {
-    var url = (window.ZO_CONFIG || {}).aiReviewUrl, packs = window.ZO_SKILLS ? window.ZO_SKILLS.packs() : [];
+    var url = (window.ZO_CONFIG || {}).aiReviewUrl, us = url ? H.need('aiusage', function () { return store.adminAiUsage(); }) : null, packs = window.ZO_SKILLS ? window.ZO_SKILLS.packs() : [];
     return '<section class="card"><h2>判定とスキル</h2>' +
       '<label class="check"><input type="checkbox" id="cf-ai" data-act="setb" data-k="ai_review"' + (st.ai_review === true ? ' checked' : '') + (url ? '' : ' disabled') + '><span>提出した答えに、AIの見立てをつける<br><span class="small muted">' +
-      (url ? 'AIの見立ては参考。運営の判定（よい・もう一歩）は変えない。利用料がかかる。' : 'AIの接続先が未設定のため、使えない（config.js の aiReviewUrl）。今は、自己点検と運営の見直しで回す。') + '</span></span></label>' +
+      (url ? 'AIの見立ては参考。運営の判定（よい・もう一歩）は変えない。利用料は、全期間の合計で上限に達すると、自動で止まる。' : 'AIの接続先が未設定のため、使えない（config.js の aiReviewUrl）。今は、自己点検と運営の見直しで回す。') + '</span></span></label>' +
+      (us && us.cap ? '<dl class="kv"><dt>AIの利用料</dt><dd><b class="num">' + esc(us.yen) + '</b>円 ／ 上限 <span class="num">' + esc(us.cap) + '</span>円（見立て <span class="num">' + esc(us.n) + '</span>回' + (us.failed ? '、失敗 <span class="num">' + esc(us.failed) + '</span>回' : '') + '）。1ドル200円で、高めに数えている。</dd></dl>' : '') +
       '<p class="small muted">読みこんでいるスキルパック：' + packs.map(function (x) { return esc(x.title) + '（' + x.count + '枚' + (x.errors.length ? '、形のちがうカード ' + x.errors.length + '枚' : '') + '）'; }).join('、') + '</p></section>';
   }
   ZO.acts.setb = function (el) { var k = el.getAttribute('data-k'), v = el.checked; store.adminSetSetting(k, v).then(function () { ZO.S.settings[k] = v; H.toast('保存しました。'); }, function (e) { el.checked = !v; H.fail(e); }); };

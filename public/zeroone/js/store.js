@@ -72,13 +72,14 @@
       adminSaveTeam: function (name, id) { return auth('zo_admin_save_team', { p_name: name, p_id: id || null }); },
       adminDeleteTeam: function (id) { return auth('zo_admin_delete_team', { p_team_id: id }); },
       adminSetSetting: function (k, v) { return auth('zo_admin_set_setting', { p_key: k, p_value: v }); },
+      adminAiUsage: function () { return auth('zo_admin_ai_usage'); },
       adminSetProject: function (p) { return auth('zo_admin_set_project', { p_project: p }); },
       clientOverview: function () { return auth('zo_client_overview'); },
       // AIの見立て：接続先（config.aiReviewUrl）に、ログインのしるしとカードのidだけを送る。答えの本文は送らない
       // （接続先が、service_role のキーで zo_svc_submission を呼んで本文を取り、zo_svc_record_assessment で結果を書く）
       aiReview: function (id) {
         if (!cfg.aiReviewUrl) return Promise.reject(err('ZO_FORBIDDEN'));
-        return fetch(cfg.aiReviewUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key },
+        return fetch(cfg.aiReviewUrl, { method: 'POST', headers: key ? { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key } : { 'Content-Type': 'application/json' },
           body: JSON.stringify({ token: tk(), cardId: id }) })
           .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { if (!res.ok) throw err((d && d.code) || 'ZO_NET'); return d; }); },
             function () { throw err('ZO_NET'); });
@@ -389,6 +390,7 @@
       },
       adminSetSetting: function (k, v) { need(['admin']); if (['client_members', 'peer_answers', 'notice', 'ai_review', 'staff_review'].indexOf(k) < 0) throw err('ZO_INPUT'); db.settings[k] = v; return { ok: true }; },
       aiReview: function () { throw err('ZO_FORBIDDEN'); },
+      adminAiUsage: function () { need(['admin']); return { cap: 2000, yen: 0, n: 0, failed: 0 }; },
       adminSetProject: function (p) { need(['admin']); db.project = p; return { ok: true }; },
       clientOverview: function () {
         var u = need(['client', 'admin', 'staff']), d = today(), st = students(), from7 = addDays(d, -7);
