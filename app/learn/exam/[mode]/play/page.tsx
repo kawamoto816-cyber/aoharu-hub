@@ -5,6 +5,7 @@ import { LearnShell } from "@/components/learn/LearnShell";
 import type { MoshiUnit } from "@/components/moshi/MoshiPlay";
 import { MoshiPlay } from "@/components/moshi/MoshiPlay";
 import { ExamGate } from "@/components/exam/ExamGate";
+import { slugOf, UNIV_LIST } from "@/lib/exam/univ/area";
 import { buildExamRound, EXAM_HOME, examPlayHref, getMode, NOTICE_COMMON, type ExamChoice, type ModeId } from "@/lib/exam";
 import { hasUnitMoshi, unitMoshiHref, unitView } from "@/lib/moshi/unit";
 import { freshSeed, parseSeed } from "@/lib/moshi/rng";
@@ -40,8 +41,12 @@ export default async function ExamPlayPage({ params, searchParams }: { params: P
   if (!choice.units?.length) delete choice.units;
   const seed = parseSeed(sp.seed) ?? freshSeed();
   const mode = m.id as ModeId;
-  const setupHref = `${EXAM_HOME}/${mode}`;
-  const crumbs = [{ href: "/learn", label: "まなぶ" }, { href: EXAM_HOME, label: "入試モード" }, { href: setupHref, label: m.name }, { label: "解く" }];
+  // 大学別型は、その大学のページ (科目と回の一覧) へもどす
+  const univ = mode === "daigaku" ? UNIV_LIST.find((u) => u.slug === slugOf(choice.subject ?? "")) : undefined;
+  const setupHref = univ ? `/learn/daigaku-moshi/${univ.slug}` : `${EXAM_HOME}/${mode}`;
+  const crumbs = univ
+    ? [{ href: "/learn", label: "まなぶ" }, { href: "/learn/daigaku-moshi", label: "大学別模試" }, { href: setupHref, label: univ.univ }, { label: "解く" }]
+    : [{ href: "/learn", label: "まなぶ" }, { href: EXAM_HOME, label: "入試モード" }, { href: setupHref, label: m.name }, { label: "解く" }];
   const weak = (one(sp.w) ?? "").split(",").map((s) => s.trim()).filter((s) => /^[a-z0-9-]{1,80}$/.test(s)).slice(0, 12);
   const b = buildExamRound(mode, choice, seed, weak.length ? { weak } : undefined);
 

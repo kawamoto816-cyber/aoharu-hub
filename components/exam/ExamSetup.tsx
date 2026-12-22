@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { examPlayHref } from "@/lib/exam/modes";
+import { examPlayHref } from "@/lib/exam/href";
 import type { ExamChoice } from "@/lib/exam/types";
 import { bigBtn, card } from "@/components/drill/DrillPlay";
 

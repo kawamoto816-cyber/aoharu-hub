@@ -6,17 +6,21 @@
 //   ④ key が重複していないか
 //   ⑤ 小問の単元が、その模試の範囲 (学習単元の一覧) に入っているか（入っていないと、その小問はだまって出なくなる）
 //   ⑥ 第1回〜第6回と、おまかせ20通りが組めるか（第1回が組めないと、一覧にも出ない）
+//   ⑦ 「大学をえらぶ」画面の地方・種別 (lib/exam/univ/area.ts) に書いてあるか
 // 使い方: npx tsx scripts/check-univ-pool.ts
 import { assemble, examSpec } from "../lib/exam";
 import { scopeUnits } from "../lib/exam/build";
 import { SERIES } from "../lib/exam/series";
 import { UNIV_EXAMS } from "../lib/exam/univ/index";
+import { UNLISTED } from "../lib/exam/univ/area";
 
 let bad = 0;
 const ng = (m: string) => {
   console.log(`✕ ${m}`);
   bad++;
 };
+
+for (const x of UNLISTED) ng(`${x}：lib/exam/univ/area.ts の AREA_OF にないので、「大学をえらぶ」画面に出ません`);
 
 const seen = new Set<string>();
 for (const e of UNIV_EXAMS) {

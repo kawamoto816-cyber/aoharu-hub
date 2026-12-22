@@ -1,3 +1,4 @@
+import { UNIV_LIST } from "@/lib/exam/univ/area";
 import { KAKOMON } from "@/lib/kakomon/data";
 import type { MetadataRoute } from "next";
 import { loadGuideArticles } from "@/lib/guide";
@@ -536,6 +537,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    })),
+    ...UNIV_LIST.map((u) => ({
+      url: `${base}/learn/daigaku-moshi/${u.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
     ...KAKOMON.map((e) => ({
       url: `${base}/learn/kakomon/${e.id}`,

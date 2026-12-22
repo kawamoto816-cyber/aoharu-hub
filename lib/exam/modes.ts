@@ -6,7 +6,7 @@ import type { DaimonSpec, ExamChoice, ExamScope, ExamSpec, ModeId, ModeInfo } fr
 // 問題そのものは lib/moshi/data の単元模試と従来の大問から、lib/exam/build.ts が集めて組む (データが増えると自動で充実する)。
 // 形式は一般的な出題の傾向を参考にした「〜型」で、実在の試験の公式な形式・問題の再現ではない。
 
-export const EXAM_HOME = "/learn/exam";
+export { EXAM_HOME, examPlayHref } from "./href";
 
 export const NOTICE_COMMON =
   "問題はすべてアオハルラーンが作ったオリジナルの予想問題です。過去問や実際の試験問題ではありません。「〜型」は一般的な出題の傾向を参考にした練習用の形式で、実在の試験の公式な形式・難易度・配点を再現するものではありません。";
@@ -474,16 +474,6 @@ export const MODES: ModeInfo[] = [
 
 export const getMode = (id: string): ModeInfo | undefined => MODES.find((m) => m.id === id);
 export const isModeId = (id: string): id is ModeId => MODES.some((m) => m.id === id);
-
-export const examPlayHref = (mode: ModeId, c: ExamChoice, seed?: number) => {
-  const q = new URLSearchParams();
-  if (c.level) q.set("l", c.level);
-  if (c.subject) q.set("s", c.subject);
-  if (c.units?.length) q.set("u", c.units.join(","));
-  if (c.minutes) q.set("m", String(c.minutes));
-  if (seed) q.set("seed", String(seed));
-  return `${EXAM_HOME}/${mode}/play?${q.toString()}`;
-};
 
 /** 定期テスト型の問題数 (時間から) */
 export const teikiCount = (minutes: number) => Math.max(5, Math.min(24, Math.round(minutes * 0.42)));

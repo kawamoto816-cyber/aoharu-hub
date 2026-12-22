@@ -5,6 +5,8 @@ import { LearnShell } from "@/components/learn/LearnShell";
 import { ExamSetup, type SetupTree } from "@/components/exam/ExamSetup";
 import { LEVELS } from "@/lib/school";
 import { assemble, CHU_SUBJECTS, EXAM_HOME, examPlayHref, examSpec, getMode, MODES, NOTICE_COMMON, questionCountByUnit, subjectOf, teikiCount, type ModeId } from "@/lib/exam";
+import { AREAS, pickList } from "@/lib/exam/univ/area";
+import { UnivPicker } from "@/components/exam/UnivPicker";
 import { daimonNo } from "@/lib/exam/daimon-no";
 
 // /learn/exam/<mode>: 試験モードの「えらぶ」画面。
@@ -56,7 +58,10 @@ export default async function ExamModePage({ params }: { params: Promise<{ mode:
   const crumbs = [{ href: "/learn", label: "まなぶ" }, { href: EXAM_HOME, label: "入試モード" }, { label: m.name }];
 
   let body;
-  if (m.pick === "subject") {
+  if (mode === "daigaku") {
+    // 大学がふえたので、ここでも大学だけを並べて、科目と回は大学ごとのページへ
+    body = <UnivPicker list={pickList()} areas={[...AREAS]} />;
+  } else if (m.pick === "subject") {
     const rows = m.subjects.map((s) => {
       const spec = examSpec(mode, { subject: s.key })!;
       return { s, spec, build: assemble(spec, 1) };

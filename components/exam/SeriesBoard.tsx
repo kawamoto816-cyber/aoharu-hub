@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { examPlayHref } from "@/lib/exam/modes";
+import { examPlayHref } from "@/lib/exam/href";
 import { readExamResults, type ExamAttempt } from "@/lib/exam/results";
 import { roundOf, SERIES, type Series } from "@/lib/exam/series";
 
@@ -132,7 +132,8 @@ export function SeriesBoard({
             {list.map((x) => (
               <li
                 key={x.key}
-                className="min-w-0 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-4 shadow-[4px_4px_0_#15172B] sm:p-5"
+                id={x.key}
+                className="min-w-0 scroll-mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-4 shadow-[4px_4px_0_#15172B] sm:p-5"
               >
                 <h3 className="m-0 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[19px] font-black">
                   {x.name}
