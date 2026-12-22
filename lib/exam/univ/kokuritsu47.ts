@@ -122,11 +122,18 @@ const U: Univ[] = [
     eigo: { minutes: 90, official: "令和8年度", who: "人文社会科学部・教育学部・医学部", d: [["R", "意見記事の読解（1本目）"], ["R", "意見記事の読解（2本目）と自分の意見"]] },
     bun: { minutes: 90, official: "令和8年度", who: "人文社会科学部", d: [["prob", "確率"], ["calc", "放物線と接線・面積"], ["vector", "ベクトル"]] },
     ri: { minutes: 120, official: "令和8年度", who: "理学部・医学部医学科", d: [["prob", "確率"], ["vector", "ベクトル"], ["seq", "数列"], ["int", "数学Ⅲの極限・微分・積分"]] },
+    butsuri: { minutes: 120, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "理学部・工学部", d: [["phyMech", "力学（実際は半円形のレールと台の運動）"], ["phyEM", "電磁気（実際はコイルと自己誘導）"], ["phyWaveHeat", "熱・波動（実際は海中のピストンと気体）"]] },
+    kagaku: { minutes: 120, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "理学部・工学部など", d: [["chemTheory", "理論（実際は電気化学・滴定・反応熱）"], ["chemTheory", "理論（実際は結合と気体）"], ["chemInorg", "無機（実際はカルシウムと硫化物の沈殿）"], ["chemOrg", "有機（実際はエステルと異性体）"], ["chemOrg", "有機・高分子（実際は芳香族化合物と高分子）"]] },
+    seibutsu: { minutes: 120, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "理学部・農学部など", d: [["bioGene", "遺伝と発生（実際は発生と誘導）"], ["bioCell", "細胞（実際は生体膜と物質の輸送）"], ["bioBodyEco", "体のはたらき・生態（実際は植物ホルモン）"], ["bioBodyEco", "体のはたらき・生態（実際は個体数の推定）"]] },
   },
   // 福島・埼玉・新潟（2026-12-22）：試験時間は募集要項で確かめた。大問の数と分野は公開情報で確かめられなかったので目安
   {
     slug: "fukushima", univ: "福島大学", order: 303,
     eigo: { minutes: 70, official: "令和8年度", who: "経済経営学類", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "共生システム理工学類・人間発達文化学類 数理自然科学コース", guess: true, countGuess: true, d: [["prob", "場合の数・確率"], ["seq", "数列"], ["vector", "ベクトル"], ["int", "微分・積分"]] },
+    butsuri: { minutes: 120, official: "令和8年度", who: "共生システム理工学類", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 120, official: "令和8年度", who: "共生システム理工学類", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 120, official: "令和8年度", who: "共生システム理工学類", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   {
     slug: "saitama", univ: "埼玉大学", order: 303,
@@ -144,6 +151,9 @@ const U: Univ[] = [
     slug: "utsunomiya", univ: "宇都宮大学", order: 303,
     eigo: { minutes: 120, official: "令和8年度", who: "国際学部", d: [["R", "長文読解（論説文）"], ["R", "長文読解（物語文）"], ["E", "英作文（意見と理由）"], ["K", "会話文"]] },
     ri: { minutes: 90, official: "令和8年度", who: "地域デザイン科学部・工学部・農学部", d: [["prob", "確率と数列"], ["diff", "三角関数・接線・面積"], ["int", "曲線と面積・積分"]] },
+    butsuri: { minutes: 120, official: "令和8年度", src: "受験情報サイトの公開情報（令和8年度の記述）", who: "工学部", omit: "単位と次元の大問", d: [["phyMech", "力学（実際は斜面と摩擦）"], ["phyWaveHeat", "熱・波動（実際は気体と熱機関）"], ["phyEM", "電磁気（実際はコンデンサーの回路）"], ["phyWaveHeat", "波動・熱（実際はX線回折と電子の波）"]] },
+    kagaku: { minutes: 120, official: "令和8年度", src: "受験情報サイトの公開情報（令和8年度の記述）", who: "工学部", d: [["chemTheory", "理論（実際は電離平衡と滴定）"], ["chemOrg", "有機・高分子（実際は油脂と芳香族化合物）"], ["chemTheory", "理論（実際は気体と反応の速さ）"]] },
+    seibutsu: { minutes: 90, official: "令和8年度", src: "受験情報サイトの公開情報（令和8年度の記述）", who: "農学部", d: [["bioCell", "細胞と代謝（実際は光合成と呼吸）"], ["bioGene", "遺伝と発生（実際は細胞周期と生殖）"], ["bioBodyEco", "体のはたらき・生態（実際は昆虫の社会と血縁）"]] },
   },
   {
     slug: "toyama", univ: "富山大学", order: 304,
