@@ -326,7 +326,9 @@ const U: Univ[] = [
   },
   {
     slug: "nagasaki", univ: "長崎大学", order: 321,
-    eigo: { minutes: 100, who: "多文化社会学部・経済学部・医学部ほか", d: [["R", "長文読解"], ["R", "長文読解（英問英答）"], ["R", "長文読解（空所補充）"], ["E", "自由英作文"]] },
+    eigo: { minutes: 100, official: "令和9年度", who: "多文化社会学部・経済学部・医学部ほか", d: [["R", "長文読解"], ["R", "長文読解（英問英答）"], ["R", "長文読解（空所補充）"], ["E", "自由英作文"]] },
+    bun: { minutes: 80, timeNote: "大学の令和9年度の募集要項の時間割には、数学に80分・110分・130分の枠があり、その中の80分に合わせている（学部との対応は確かめきれていない）。", who: "経済学部・水産学部・環境科学部など", guess: true, countGuess: true, d: [["seq", "数列"], ["coord", "図形と三角比"], ["calc", "3次関数の微分・積分"]] },
+    ri: { minutes: 110, timeNote: "大学の令和9年度の募集要項の時間割には、数学に80分・110分・130分の枠があり、その中の110分に合わせている（学部との対応は確かめきれていない）。", who: "工学部・薬学部・歯学部など", guess: true, countGuess: true, d: [["seq", "数列"], ["int", "微分・積分"], ["vector", "空間ベクトル"], ["complex", "複素数平面"]] },
     butsuri: { minutes: 80, official: "令和8年度", who: "理科1科目の学部", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
     kagaku: { minutes: 80, official: "令和8年度", who: "理科1科目の学部", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"], ["chemOrg", "有機・高分子"]] },
     seibutsu: { minutes: 80, official: "令和8年度", who: "理科1科目の学部", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"], ["bioBodyEco", "体のはたらきと生態"]] },
@@ -360,15 +362,21 @@ const U: Univ[] = [
   },
   {
     slug: "kagoshima", univ: "鹿児島大学", order: 325,
-    eigo: { minutes: 90, who: "医学部・歯学部・教育学部ほか", omit: "文法・語法の大問", d: [["R", "長文読解"], ["R", "長文読解"], ["T", "和文英訳"], ["E", "自由英作文（100〜120語）"]] },
-    bun: { minutes: 90, who: "農学部・水産学部・共同獣医学部ほか", d: [["coord", "図形と式（実際の第1問は小問集合）"], ["prob", "確率・期待値"], ["calc", "関数と図形の最大・最小"]] },
-    ri: { minutes: 120, who: "医学部・歯学部・工学部・理学部ほか", d: [["vector", "ベクトル・図形（実際の第1問は小問集合）"], ["prob", "確率・期待値"], ["diff", "曲線と接線・面積"], ["int", "数学Ⅲの定積分・極限"]] },
+    eigo: { minutes: 90, official: "令和9年度", who: "医学部・歯学部・教育学部ほか", omit: "文法・語法の大問", d: [["R", "長文読解"], ["R", "長文読解"], ["T", "和文英訳"], ["E", "自由英作文（100〜120語）"]] },
+    bun: { minutes: 90, official: "令和9年度", who: "農学部・水産学部・共同獣医学部ほか", d: [["coord", "図形と式（実際の第1問は小問集合）"], ["prob", "確率・期待値"], ["calc", "関数と図形の最大・最小"]] },
+    ri: { minutes: 120, official: "令和9年度", who: "医学部・歯学部・工学部・理学部ほか", d: [["vector", "ベクトル・図形（実際の第1問は小問集合）"], ["prob", "確率・期待値"], ["diff", "曲線と接線・面積"], ["int", "数学Ⅲの定積分・極限"]] },
+    butsuri: { minutes: 90, official: "令和9年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "工学部・理学部・歯学部・共同獣医学部など", d: [["phyMech", "力学（実際は斜面と摩擦）"], ["phyWaveHeat", "熱（実際はばね付きのピストン）"], ["phyWaveHeat", "波動（実際はニュートンリング）"], ["phyEM", "電磁気（実際は半導体とホール効果）"]] },
+    kagaku: { minutes: 90, official: "令和9年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "工学部・理学部・農学部・歯学部・共同獣医学部など", d: [["chemInorg", "無機（実際は亜鉛）"], ["chemTheory", "理論（実際は溶解度積と平衡）"], ["chemOrg", "有機（実際は構造決定）"], ["chemOrg", "有機・高分子（実際はアミノ酸とタンパク質）"]] },
+    seibutsu: { minutes: 90, official: "令和9年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "理学部・農学部・水産学部・共同獣医学部など", d: [["bioCell", "細胞と代謝（実際はシグナル伝達と細胞周期）"], ["bioGene", "遺伝と発生（実際は遺伝子の技術）"], ["bioBodyEco", "体のはたらき・生態（実際は植物ホルモン）"], ["bioBodyEco", "体のはたらき・生態（実際は窒素の循環と代謝）"]] },
   },
   {
     slug: "ryukyu", univ: "琉球大学", order: 326,
     eigo: { minutes: 100, official: "令和8年度", who: "全学部共通", omit: "語彙・表現の大問", d: [["R", "長文読解（日本語でまとめる）"], ["R", "長文読解（英文の配列）"], ["E", "図表を踏まえた英作文"]] },
     bun: { minutes: 60, official: "令和8年度", who: "農学部・国際地域創造学部ほか（数学乙）", d: [["seq", "整数・式の計算"], ["calc", "3次関数の極値と接線"]] },
     ri: { minutes: 120, official: "令和8年度", who: "医学部・工学部・理学部ほか（数学甲）", d: [["seq", "数列"], ["int", "数学Ⅲの積分"], ["vector", "空間ベクトル"], ["prob", "条件付き確率"]] },
+    butsuri: { minutes: 100, official: "令和8年度", who: "理学部・工学部・農学部・医学部保健学科", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 100, official: "令和8年度", who: "理学部・工学部・農学部・医学部保健学科", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 100, official: "令和8年度", who: "理学部・工学部・農学部・医学部保健学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   // ---- 公立大学（2026-12-22〜） ----
   {
