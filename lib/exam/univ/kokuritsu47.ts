@@ -220,6 +220,11 @@ const U: Univ[] = [
   {
     slug: "kagawa", univ: "香川大学", order: 318,
     eigo: { minutes: 90, official: "令和8年度", who: "全学部共通", d: [["R", "長文読解（英問英答）"], ["R", "長文読解（和訳・内容説明）"], ["E", "自由英作文（100〜120語）"]] },
+    bun: { minutes: 90, timeNote: "大学の令和8年度一般選抜の学生募集要項の時間割では、医学科の理科（2科目で3時間）のほかの枠はどれも90分だった。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "法学部・創造工学部Bタイプ", d: [["vector", "平面図形とベクトル"], ["coord", "図形と方程式（実際は2円の位置関係）"], ["seq", "数列（漸化式）"], ["calc", "微分・積分（接線と面積）"]] },
+    ri: { minutes: 90, timeNote: "大学の令和8年度一般選抜の学生募集要項の時間割では、医学科の理科（2科目で3時間）のほかの枠はどれも90分だった。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "創造工学部Aタイプ", d: [["vector", "平面図形とベクトル"], ["vector", "図形（実際は2円の位置関係）"], ["seq", "数列（漸化式）"], ["int", "微分・積分（実際は接線・面積・回転体の体積）"]] },
+    butsuri: { minutes: 90, timeNote: "大学の令和8年度一般選抜の学生募集要項の時間割では、医学科の理科（2科目で3時間）のほかの枠はどれも90分だった。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "創造工学部・農学部・教育学部（理科1科目）", d: [["phyMech", "力学"], ["phyEM", "電磁気（実際は直流回路）"], ["phyWaveHeat", "波動・熱力学（実際は定常波）"], ["phyWaveHeat", "波動・熱力学（実際は選択問題）"]] },
+    kagaku: { minutes: 90, timeNote: "大学の令和8年度一般選抜の学生募集要項の時間割では、医学科の理科（2科目で3時間）のほかの枠はどれも90分だった。", who: "創造工学部・農学部・教育学部（理科1科目）", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 90, timeNote: "大学の令和8年度一般選抜の学生募集要項の時間割では、医学科の理科（2科目で3時間）のほかの枠はどれも90分だった。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "農学部・教育学部（理科1科目）", guess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"], ["bioBodyEco", "体のはたらきと生態（実際は選択問題）"]] },
   },
   {
     slug: "ehime", univ: "愛媛大学", order: 318,
@@ -237,6 +242,9 @@ const U: Univ[] = [
   {
     slug: "nagasaki", univ: "長崎大学", order: 321,
     eigo: { minutes: 100, who: "多文化社会学部・経済学部・医学部ほか", d: [["R", "長文読解"], ["R", "長文読解（英問英答）"], ["R", "長文読解（空所補充）"], ["E", "自由英作文"]] },
+    butsuri: { minutes: 80, official: "令和8年度", who: "理科1科目の学部", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 80, official: "令和8年度", who: "理科1科目の学部", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 80, official: "令和8年度", who: "理科1科目の学部", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   {
     slug: "kumamoto", univ: "熊本大学", order: 322,
@@ -282,6 +290,9 @@ const U: Univ[] = [
     eigo: { minutes: 100, src: "大学が公表した2026年度の解答例・出題の意図", timeNote: "試験時間は大学の2023年度の募集要項のもので、今年度の要項ではまだ確かめていない。", who: "全学部共通", d: [["R", "英文の読解（内容説明・指示語）"], ["R", "英文の読解（因果関係・並べ替え）"], ["T", "日本語の文章を英語で表す"]] },
     bun: { minutes: 90, src: "大学が公表した2026年度の出題の意図", timeNote: "試験時間は大学の2023年度の募集要項のもので、今年度の要項ではまだ確かめていない。", who: "経済学部・商学部・看護学部・生活科学部など", d: [["prob", "確率"], ["vector", "空間図形（図形と計量・ベクトル）"], ["seq", "数列と不等式の証明"], ["coord", "二次関数と接線"]] },
     ri: { minutes: 120, src: "大学が公表した2026年度の出題の意図", timeNote: "試験時間は大学の2023年度の募集要項のもので、今年度の要項ではまだ確かめていない。", who: "理学部・工学部・農学部・獣医学部・医学部医学科など", d: [["int", "回転体の体積"], ["prob", "条件付き確率"], ["vector", "平面図形とベクトルの内積"], ["limit", "級数とはさみうちの原理"]] },
+    butsuri: { minutes: 75, timeNote: "試験時間は理科2科目で150分（受験情報サイトの記載。今年度の要項ではまだ確かめていない）なので、1科目75分は目安。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "理学部・工学部・農学部・獣医学部・医学部医学科など", d: [["phyMech", "力学（実際は単振動と衝突）"], ["phyEM", "電磁気（実際はコンデンサーをふくむ直流回路）"], ["phyWaveHeat", "熱力学・波動（実際は気体の状態変化と熱効率）"]] },
+    kagaku: { minutes: 75, timeNote: "試験時間は理科2科目で150分（受験情報サイトの記載。今年度の要項ではまだ確かめていない）なので、1科目75分は目安。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "理学部・工学部・農学部・獣医学部・医学部医学科など", d: [["chemOrg", "有機・高分子"], ["chemTheory", "理論（実際は中和滴定と電離平衡）"], ["chemTheory", "理論（実際は溶融塩電解・反応熱・気体の溶解）"]] },
+    seibutsu: { minutes: 75, timeNote: "試験時間は理科2科目で150分（受験情報サイトの記載。今年度の要項ではまだ確かめていない）なので、1科目75分は目安。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "理学部・農学部・獣医学部・医学部医学科など", d: [["bioGene", "遺伝子（実際はプラスミドと遺伝暗号）"], ["bioBodyEco", "体のはたらき・生態（実際は植物の発芽とホルモン）"], ["bioBodyEco", "体のはたらき・生態（実際は神経とホルモン）"], ["bioGene", "遺伝（実際は連鎖と組換え）"]] },
   },
   {
     slug: "yokoichi", univ: "横浜市立大学", order: 332,
@@ -301,20 +312,20 @@ const U: Univ[] = [
   },
   {
     slug: "kyotofu", univ: "京都府立大学", order: 334,
-    eigo: { minutes: 90, who: "社会科学部・文学部・農学食科学部など", d: [["R", "英文の読解（実際の第1問は英文和訳）"], ["R", "英文の読解（実際の第2問は英文和訳）"], ["R", "長文読解"], ["T", "和文英訳"]] },
-    ri: { minutes: 120, who: "生命理工情報学部 理工情報学科", d: [["seq", "整数と数列（実際は図形・整数の小問集合）"], ["vector", "図形とベクトル（実際は円と直線・軌跡）"], ["limit", "数列と極限"], ["int", "方程式の解と面積"]] },
-    butsuri: { minutes: 90, who: "環境科学部 環境デザイン学科（理科1科目）など", d: [["phyMech", "力学"], ["phyWaveHeat", "熱力学・波動"], ["phyWaveHeat", "波動・熱力学"], ["phyEM", "電磁気"]] },
-    kagaku: { minutes: 90, who: "環境科学部 環境デザイン学科（理科1科目）など", guess: true, d: [["chemTheory", "平衡・電気分解"], ["chemTheory", "熱と反応の速さ"], ["chemInorg", "無機"], ["chemOrg", "有機・高分子"]] },
-    seibutsu: { minutes: 90, who: "環境科学部 環境デザイン学科（理科1科目）など", guess: true, countGuess: true, d: [["bioCell", "細胞膜と物質の輸送"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+    eigo: { minutes: 90, official: "令和8年度", who: "社会科学部・文学部・農学食科学部など", d: [["R", "英文の読解（実際の第1問は英文和訳）"], ["R", "英文の読解（実際の第2問は英文和訳）"], ["R", "長文読解"], ["T", "和文英訳"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "生命理工情報学部 理工情報学科", d: [["seq", "整数と数列（実際は図形・整数の小問集合）"], ["vector", "図形とベクトル（実際は円と直線・軌跡）"], ["limit", "数列と極限"], ["int", "方程式の解と面積"]] },
+    butsuri: { minutes: 90, official: "令和8年度", who: "環境科学部 環境デザイン学科（理科1科目）など", d: [["phyMech", "力学"], ["phyWaveHeat", "熱力学・波動"], ["phyWaveHeat", "波動・熱力学"], ["phyEM", "電磁気"]] },
+    kagaku: { minutes: 90, official: "令和8年度", who: "環境科学部 環境デザイン学科（理科1科目）など", guess: true, d: [["chemTheory", "平衡・電気分解"], ["chemTheory", "熱と反応の速さ"], ["chemInorg", "無機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 90, official: "令和8年度", who: "環境科学部 環境デザイン学科（理科1科目）など", guess: true, countGuess: true, d: [["bioCell", "細胞膜と物質の輸送"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   {
     slug: "hyogokenritsu", univ: "兵庫県立大学", order: 335,
-    eigo: { minutes: 120, who: "国際商経学部・環境人間学部", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
-    bun: { minutes: 120, who: "国際商経学部・環境人間学部", guess: true, countGuess: true, d: [["calc", "微分・積分"], ["prob", "場合の数・確率"], ["seq", "数列"], ["vector", "ベクトル"]] },
-    ri: { minutes: 120, who: "工学部", guess: true, countGuess: true, d: [["diff", "微分法"], ["int", "積分法"], ["prob", "場合の数・確率"], ["complex", "複素数平面"]] },
-    butsuri: { minutes: 80, who: "工学部", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
-    kagaku: { minutes: 80, who: "工学部", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
-    seibutsu: { minutes: 100, nittei: "中期日程", who: "理学部 生命科学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+    eigo: { minutes: 120, official: "令和8年度", who: "国際商経学部", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
+    bun: { minutes: 120, official: "令和8年度", who: "国際商経学部", guess: true, countGuess: true, d: [["calc", "微分・積分"], ["prob", "場合の数・確率"], ["seq", "数列"], ["vector", "ベクトル"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "工学部", guess: true, countGuess: true, d: [["diff", "微分法"], ["int", "積分法"], ["prob", "場合の数・確率"], ["complex", "複素数平面"]] },
+    butsuri: { minutes: 80, official: "令和8年度", who: "工学部", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 80, official: "令和8年度", who: "工学部", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 100, official: "令和8年度", nittei: "中期日程", who: "理学部 生命科学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
   {
     slug: "kitakyushu", univ: "北九州市立大学", order: 336,
