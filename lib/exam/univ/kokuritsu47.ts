@@ -638,6 +638,28 @@ const U: Univ[] = [
     kagaku: { minutes: 100, timeNote: "大学の令和9年度の入学者選抜要項の時間割には理科1科目に100分の枠があり、それに合わせている（この学類との対応は確かめきれていない）。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "物質化学類・生命理工学類", d: [["chemInorg", "無機（実際は水素）"], ["chemOrg", "有機（実際は芳香族）"], ["chemTheory", "理論（実際は反応速度と平衡）"], ["chemInorg", "無機（実際は金属の結晶）"], ["chemOrg", "有機・高分子（実際は生体の物質）"]] },
     seibutsu: { minutes: 100, timeNote: "大学の令和9年度の入学者選抜要項の時間割には理科1科目に100分の枠があり、それに合わせている（この学類との対応は確かめきれていない）。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "生命理工学類・地球社会基盤学類", d: [["bioCell", "細胞と代謝（実際は光合成）"], ["bioBodyEco", "体のはたらき・生態（実際は消化と免疫）"], ["bioGene", "遺伝と発生（実際は卵形成と分化）"], ["bioBodyEco", "体のはたらき・生態（実際は植生）"]] },
   },
+  // 医学科だけの国立（大問の構成は公開情報で確かめられず目安）
+  {
+    slug: "asahikawai", univ: "旭川医科大学", order: 398,
+    eigo: { minutes: 90, official: "令和8年度", who: "医学部医学科", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文"]] },
+    ri: { minutes: 120, official: "令和8年度", who: "医学部医学科", guess: true, countGuess: true, d: [["int", "数学Ⅲの微分・積分"], ["prob", "確率"], ["vector", "ベクトル"], ["complex", "複素数平面"]] },
+  },
+  {
+    slug: "hamamatsui", univ: "浜松医科大学", order: 399,
+    eigo: { minutes: 90, official: "令和8年度", who: "医学部医学科", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文"]] },
+    ri: { minutes: 90, official: "令和8年度", who: "医学部医学科", guess: true, countGuess: true, d: [["int", "数学Ⅲの微分・積分"], ["prob", "確率"], ["vector", "ベクトル"], ["complex", "複素数平面"]] },
+    butsuri: { minutes: 60, official: "令和8年度", who: "医学部医学科。2科目120分の1科目分", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 60, official: "令和8年度", who: "医学部医学科。2科目120分の1科目分", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 60, official: "令和8年度", who: "医学部医学科。2科目120分の1科目分", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "shigai", univ: "滋賀医科大学", order: 399,
+    eigo: { minutes: 90, official: "令和9年度", who: "医学部医学科", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文"]] },
+    ri: { minutes: 120, official: "令和9年度", who: "医学部医学科", guess: true, countGuess: true, d: [["int", "数学Ⅲの微分・積分"], ["prob", "確率"], ["vector", "ベクトル"], ["complex", "複素数平面"]] },
+    butsuri: { minutes: 75, official: "令和9年度", who: "医学部医学科。2科目150分の1科目分", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 75, official: "令和9年度", who: "医学部医学科。2科目150分の1科目分", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 75, official: "令和9年度", who: "医学部医学科。2科目150分の1科目分", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
