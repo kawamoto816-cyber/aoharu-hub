@@ -428,6 +428,38 @@ const U: Univ[] = [
     kagaku: { minutes: 90, src: "受験情報サイトの公開情報（令和7年度の記述）", who: "理学部・教育学部など", guess: true, d: [["chemTheory", "理論"], ["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
     seibutsu: { minutes: 90, who: "理学部", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
   },
+  {
+    slug: "kpum", univ: "京都府立医科大学", order: 353,
+    eigo: { minutes: 120, src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", d: [["R", "長文読解（実際は設問の指示も英語）"], ["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文（実際は200語くらい）"]] },
+    ri: { minutes: 120, who: "医学部医学科", guess: true, countGuess: true, d: [["diff", "微分法"], ["int", "積分法"], ["vector", "ベクトルと図形"], ["prob", "確率"]] },
+    butsuri: { minutes: 75, timeNote: "試験時間は理科2科目で150分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目75分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動"]] },
+    kagaku: { minutes: 75, timeNote: "試験時間は理科2科目で150分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目75分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 75, timeNote: "試験時間は理科2科目で150分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目75分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "wakayamai", univ: "和歌山県立医科大学", order: 354,
+    eigo: { minutes: 120, timeNote: "試験時間は大学の令和6年度の学生募集要項と、2027年度入試の受験情報サイトの記載が同じことを確かめた。", who: "医学部医学科", guess: true, countGuess: true, d: [["R", "長文読解（実際は和訳が中心）"], ["R", "長文読解"], ["T", "和文英訳"]] },
+    ri: { minutes: 120, timeNote: "試験時間は大学の令和6年度の学生募集要項と、2027年度入試の受験情報サイトの記載が同じことを確かめた。", who: "医学部医学科", guess: true, countGuess: true, d: [["complex", "複素数平面"], ["seq", "数列"], ["diff", "微分法"], ["int", "積分法"]] },
+    butsuri: { minutes: 75, timeNote: "試験時間は理科2科目で150分（大学の令和6年度の学生募集要項と、2027年度入試の受験情報サイトの記載が同じ）なので、1科目75分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動"]] },
+    kagaku: { minutes: 75, timeNote: "試験時間は理科2科目で150分（大学の令和6年度の学生募集要項と、2027年度入試の受験情報サイトの記載が同じ）なので、1科目75分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 75, timeNote: "試験時間は理科2科目で150分（大学の令和6年度の学生募集要項と、2027年度入試の受験情報サイトの記載が同じ）なので、1科目75分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "sapporoi", univ: "札幌医科大学", order: 355,
+    eigo: { minutes: 80, who: "医学部医学科", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["E", "意見論述"]] },
+    ri: { minutes: 100, src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", guess: true, d: [["prob", "場合の数・確率"], ["vector", "ベクトル"], ["diff", "微分法"], ["int", "積分法"]] },
+    butsuri: { minutes: 60, timeNote: "試験時間は理科2科目で120分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目60分は目安。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動"]] },
+    kagaku: { minutes: 60, timeNote: "試験時間は理科2科目で120分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目60分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 60, timeNote: "試験時間は理科2科目で120分（受験情報サイトの記載。大学の募集要項ではまだ確かめていない）なので、1科目60分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
+  {
+    slug: "fukushimai", univ: "福島県立医科大学", order: 356,
+    eigo: { minutes: 100, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", d: [["R", "長文読解"], ["R", "長文読解"], ["E", "自由英作文（実際は長文読解と英作文）"]] },
+    ri: { minutes: 120, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", guess: true, d: [["prob", "場合の数・確率（実際は小問集合）"], ["vector", "ベクトル"], ["limit", "極限"], ["int", "微分・積分"]] },
+    butsuri: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動"]] },
+    kagaku: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", src: "受験情報サイトの公開情報（2026年度の記述）", who: "医学部医学科", d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"]] },
+    seibutsu: { minutes: 60, timeNote: "試験時間は理科2科目で120分（大学の令和8年度一般選抜の学生募集要項で確かめた）なので、1科目60分は目安。", who: "医学部医学科", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
