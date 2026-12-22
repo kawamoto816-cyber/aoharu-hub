@@ -57,6 +57,8 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "nagoya-2026-math-bun": { "1": "nagoya-sb-1-kaito-keisu", "2": "nagoya-sb-3-yakusu-sowa", "3": "kyodai-sbun-5-zenka" },
   "nagoya-2026-phy": { "Ⅰ": "nagoya-butsuri-1-daisha-shaho", "Ⅱ": "nagoya-butsuri-2-rc-juden", "Ⅲ": "nagoya-butsuri-3-kichu-kyomei" },
   "nagoya-2026-chem": { "Ⅰ": "nagoya-kagaku-1-heiko-ammonia", "Ⅱ": "nagoya-kagaku-2-yokaido-seki", "Ⅲ": "nagoya-kagaku-3-ester-kozo" },
+  "nagoya-2026-bio": { "Ⅰ": "nagoya-seibutsu-2-idenshi-hatsugen", "Ⅱ": "nagoya-seibutsu-1-kouso-sokudo", "Ⅲ": "nagoya-seibutsu-1-kogosei-sokutei" },
+  "nagoya-2026-earth": { "Ⅰ": "nagoya-chigaku-1-nihon-rekishi", "Ⅱ": "nagoya-chigaku-1-katsudanso", "Ⅲ": "nagoya-chigaku-2-mizu-junkan", "Ⅳ": "nagoya-chigaku-2-netsushushi" },
   // ---- 国語・英語 ----
   "todai-2026-kokugo-bun": { "一": "tdk-1-shinrai", "二": "tdk-2-wakamurasaki", "三": "tdk-3-kasei", "四": "tdk-4-tokei" },
   "todai-2026-kokugo-ri": { "一": "tdkr-1-hakaru", "二": "tdkr-2-kikui", "三": "tdkr-3-dasoku" },
