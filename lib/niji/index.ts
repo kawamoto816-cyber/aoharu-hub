@@ -52,6 +52,8 @@ import { HITOTSUBASHI_2026_CHIRI } from "./hitotsubashi-2026-chiri";
 import { HITOTSUBASHI_2026_SOGO } from "./hitotsubashi-2026-sogo";
 import { NAGOYA_2026_MATH_RI } from "./nagoya-2026-math-ri";
 import { NAGOYA_2026_MATH_BUN } from "./nagoya-2026-math-bun";
+import { NAGOYA_2026_PHY } from "./nagoya-2026-phy";
+import { NAGOYA_2026_CHEM } from "./nagoya-2026-chem";
 import type { NijiExam } from "./types";
 
 export const NIJI: NijiExam[] = [
@@ -109,6 +111,8 @@ export const NIJI: NijiExam[] = [
   HITOTSUBASHI_2026_SOGO,
   NAGOYA_2026_MATH_RI,
   NAGOYA_2026_MATH_BUN,
+  NAGOYA_2026_PHY,
+  NAGOYA_2026_CHEM,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */
