@@ -63,6 +63,8 @@ import { NAGOYA_2026_KOKUGO } from "./nagoya-2026-kokugo";
 import { NAGOYA_2026_EIGO } from "./nagoya-2026-eigo";
 import { KYUSHU_2026_MATH_RI } from "./kyushu-2026-math-ri";
 import { KYUSHU_2026_MATH_BUN } from "./kyushu-2026-math-bun";
+import { KYUSHU_2026_PHY } from "./kyushu-2026-phy";
+import { KYUSHU_2026_CHEM } from "./kyushu-2026-chem";
 import type { NijiExam } from "./types";
 
 export const NIJI: NijiExam[] = [
@@ -131,6 +133,8 @@ export const NIJI: NijiExam[] = [
   NAGOYA_2026_EIGO,
   KYUSHU_2026_MATH_RI,
   KYUSHU_2026_MATH_BUN,
+  KYUSHU_2026_PHY,
+  KYUSHU_2026_CHEM,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */
