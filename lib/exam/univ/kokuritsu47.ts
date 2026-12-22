@@ -389,6 +389,28 @@ const U: Univ[] = [
     kagaku: { minutes: 120, official: "令和8年度", who: "海洋生命科学部・海洋資源環境学部（理科1科目）", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"], ["chemOrg", "有機・高分子"]] },
     seibutsu: { minutes: 120, official: "令和8年度", who: "海洋生命科学部・海洋資源環境学部（理科1科目）", guess: true, countGuess: true, d: [["bioCell", "細胞"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらき・生態"], ["bioBodyEco", "体のはたらき・生態"]] },
   },
+  {
+    slug: "nitech", univ: "名古屋工業大学", order: 347,
+    eigo: { minutes: 80, official: "2026年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "工学部", omit: "文法・語彙の大問（第2問）", d: [["R", "長文読解"], ["R", "英文の読解（実際は語句の選択と内容の正誤）"], ["R", "英文の読解（情報を読みとる）"], ["E", "英作文"]] },
+    ri: { minutes: 120, official: "2026年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "工学部", d: [["diff", "微分法"], ["seq", "数列（漸化式）"], ["vector", "ベクトル"], ["int", "積分法（実際は回転体の体積など）"]] },
+    butsuri: { minutes: 100, official: "2026年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "工学部", d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "熱力学・波動（実際は熱力学）"]] },
+    kagaku: { minutes: 100, official: "2026年度", who: "工学部", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"], ["chemOrg", "有機・高分子"]] },
+  },
+  {
+    slug: "kyutech", univ: "九州工業大学", order: 349,
+    ri: { minutes: 120, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "工学部・情報工学部", d: [["limit", "極限（実際は積分と不等式もふくむ）"], ["diff", "微分法・積分法"], ["vector", "ベクトル"], ["prob", "確率（実際は数列との組み合わせ）"]] },
+    butsuri: { minutes: 100, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "工学部・情報工学部", d: [["phyMech", "力学（実際は万有引力と円運動）"], ["phyEM", "電磁気（実際はコンデンサーやコイルの回路）"], ["phyWaveHeat", "波動・熱力学（実際は光の屈折と干渉）"]] },
+    kagaku: { minutes: 100, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "工学部・情報工学部", omit: "原子・元素の知識の大問と、溶解度の大問", omitN: 2, d: [["chemInorg", "無機（実際はハロゲン）"], ["chemTheory", "理論（実際は気体の化学平衡）"], ["chemOrg", "有機（実際は芳香族化合物）"], ["chemOrg", "有機・高分子（実際は天然ゴムと高分子）"]] },
+    seibutsu: { minutes: 100, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "情報工学部", d: [["bioCell", "細胞と代謝（実際は酵素と発酵）"], ["bioBodyEco", "体のはたらき・生態（実際は免疫）"], ["bioGene", "遺伝と発生（実際は遺伝子の実験）"], ["bioBodyEco", "体のはたらき・生態（実際は生態系）"]] },
+  },
+  {
+    slug: "kit", univ: "京都工芸繊維大学", order: 348,
+    eigo: { minutes: 120, timeNote: "試験時間は大学の令和8年度一般選抜の学生募集要項の時間割から読み取った目安で、課程ごとの対応は確かめきれていない。", who: "工芸科学部", guess: true, countGuess: true, d: [["R", "長文読解"], ["R", "長文読解"], ["R", "長文読解"], ["E", "英作文"]] },
+    ri: { minutes: 120, official: "令和8年度", src: "受験情報サイトの公開情報（2026年度の記述）", who: "工芸科学部", d: [["seq", "数列（実際は方程式や整数の証明もふくむ）"], ["complex", "複素数平面"], ["int", "積分法"], ["prob", "確率"]] },
+    butsuri: { minutes: 90, timeNote: "試験時間は大学の令和8年度一般選抜の学生募集要項の時間割から読み取った目安で、課程ごとの対応は確かめきれていない。", who: "工芸科学部（理科1科目の課程）", guess: true, countGuess: true, d: [["phyMech", "力学"], ["phyEM", "電磁気"], ["phyWaveHeat", "波動・熱力学"]] },
+    kagaku: { minutes: 90, timeNote: "試験時間は大学の令和8年度一般選抜の学生募集要項の時間割から読み取った目安で、課程ごとの対応は確かめきれていない。", who: "工芸科学部 応用化学課程", guess: true, countGuess: true, d: [["chemTheory", "理論"], ["chemInorg", "無機"], ["chemOrg", "有機"], ["chemOrg", "有機・高分子"]] },
+    seibutsu: { minutes: 90, timeNote: "試験時間は理科2科目で180分（大学の令和8年度一般選抜の学生募集要項の時間割から読み取った。課程との対応は確かめきれていない）なので、1科目90分は目安。", who: "工芸科学部 応用生物学課程", guess: true, countGuess: true, d: [["bioCell", "細胞と代謝"], ["bioGene", "遺伝と発生"], ["bioBodyEco", "体のはたらきと生態"]] },
+  },
 ];
 
 /** 一覧の並び（北から南）に使う大学の名前 */
