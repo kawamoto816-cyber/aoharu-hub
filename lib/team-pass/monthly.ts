@@ -43,7 +43,7 @@ import {
 //  - きょう始める：Checkout の subscription で、その場で1回目を支払う。
 //  - 先の日に始める：Checkout の setup でカードだけ登録し、契約は「開始日までは trialing」で作る。開始日の10時に1回目を引き落とす。
 //    （Checkout の trial を使うと「無料トライアル」と表示され、無料期間があるように見えるため）
-//  - 早期スタート割は、最初の12回が別の値段（Price）。12回目の期間に入ったら、定価の Price に入れかえる。
+//  - 早期スタート割は、最初の3回が別の値段（Price）。3回目の期間に入ったら、定価の Price に入れかえる。
 //  - 契約の状態は、いつも Stripe から読み直して TeamPass に写す（syncMonthly）。Webhook と毎日の定時処理の両方から呼ぶ。
 // 保存先は app_settings（新しいテーブルは無い）：
 //   team_apply:<id> 申し込みの控え／team_pass_sub:<契約ID> → コード／team_pass_contract:<鍵> → コード／team_pass_monthlies コードの一覧
