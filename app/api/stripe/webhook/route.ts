@@ -6,6 +6,7 @@
 import { NextResponse } from "next/server";
 import { getStripe, handleStripeWebhookEvent } from "@bluespring/aoharu-entitlements";
 import { ensureTeamPassForSession, TEAM_METADATA_KIND } from "@/lib/team-pass/store";
+import { ensureMonthlyForSession, MONTHLY_KIND, sendWelcomeOnce, syncMonthlyBySubscription } from "@/lib/team-pass/monthly";
 import { grantTicketForSession, TICKET } from "@/lib/tensaku/ticket";
 import { recordReferralSale } from "@/lib/referral/store";
 import { COURSE_PASS_KIND, grantCoursePassForSession } from "@/lib/station/course-pass";
@@ -39,6 +40,19 @@ export async function POST(req: Request) {
     // 塾向けシーズンプラン（ログインなしで塾が払う）：招待コードを発行して、メールで送る
     if (event.type === "checkout.session.completed" && event.data.object.metadata?.kind === TEAM_METADATA_KIND) {
       await ensureTeamPassForSession(event.data.object.id);
+      return NextResponse.json({ received: true });
+    }
+    // 塾向けの月払いの本契約：申し込みを契約にして、控えのメールを送る。そのあとの更新・失敗・解約は、契約の状態を写す
+    if (event.type === "checkout.session.completed" && event.data.object.metadata?.kind === MONTHLY_KIND) {
+      const pass = await ensureMonthlyForSession(event.data.object.id);
+      if (pass) await sendWelcomeOnce(pass.code).catch((e) => console.error("[juku-monthly] welcome", e instanceof Error ? e.message : e));
+      return NextResponse.json({ received: true });
+    }
+    if (
+      (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") &&
+      event.data.object.metadata?.kind === MONTHLY_KIND
+    ) {
+      await syncMonthlyBySubscription(event.data.object.id);
       return NextResponse.json({ received: true });
     }
     // 1通分の添削（300円）：その人の添削の回数を2つ足す

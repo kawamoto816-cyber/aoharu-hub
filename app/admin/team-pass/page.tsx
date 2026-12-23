@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { dashboardUrl, ensureManagerKey, listTrialTeamPasses, TEACHER_SEATS, TRIAL_MAX_STUDENTS } from "@/lib/team-pass/store";
+import { isMonthlyOpen, listMonthlyPasses, nextAmount } from "@/lib/team-pass/monthly";
 import { issueTrialCodeAction } from "./actions";
 
 // /admin/team-pass: 無料お試し用の招待コードを出す（@bluespring.co.jp でログインした人だけ）。
@@ -30,6 +31,7 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
   }
   const { issued, error } = await searchParams;
   const passes = await listTrialTeamPasses();
+  const contracts = await listMonthlyPasses().catch(() => []);
   // 前に出したコードにも、先生用ダッシュボードの鍵を用意する
   for (const p of passes) await ensureManagerKey(p).catch(() => "");
   const just = issued ? passes.find((p) => p.code === issued) : undefined;
@@ -108,6 +110,47 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
           先生の分として、人数に{TEACHER_SEATS}人を足して発行します。同じ人が2回入れても1人分です。期限は最長で2027年3月31日です。
         </p>
       </form>
+
+      <h2 className="mt-8 text-lg font-bold">月払いの本契約（{contracts.length}件）</h2>
+      <p className="mt-1 text-sm text-slate-500">
+        申し込みの画面は、いま{isMonthlyOpen() ? "開いています" : "閉じています（Vercel の環境変数 JUKU_MONTHLY_CHECKOUT を on にすると開きます）"}。お金の動きは Stripe で確かめてください。
+      </p>
+      {contracts.length > 0 && (
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-300 text-xs text-slate-500">
+                <th className="py-2 pr-3">塾・教室</th>
+                <th className="py-2 pr-3">コード</th>
+                <th className="py-2 pr-3">生徒</th>
+                <th className="py-2 pr-3">状態</th>
+                <th className="py-2 pr-3">開始日</th>
+                <th className="py-2 pr-3">支払い</th>
+                <th className="py-2">次の支払い</th>
+              </tr>
+            </thead>
+            <tbody>
+              {contracts.map((p) => {
+                const next = nextAmount(p);
+                return (
+                  <tr key={p.code} className="border-b border-slate-100">
+                    <td className="py-2 pr-3 font-bold">{p.org ?? "—"}</td>
+                    <td className="py-2 pr-3 font-mono">{p.code}</td>
+                    <td className="py-2 pr-3 tabular-nums">{p.monthly!.students}人</td>
+                    <td className="py-2 pr-3">
+                      {p.monthly!.status}
+                      {p.monthly!.cancelAtPeriodEnd ? "・解約予定" : ""}
+                    </td>
+                    <td className="py-2 pr-3">{p.monthly!.startDate}</td>
+                    <td className="py-2 pr-3 tabular-nums">{p.monthly!.payments}回</td>
+                    <td className="py-2">{next === null ? "なし" : `${day(p.monthly!.periodEnd)}・${next.toLocaleString("ja-JP")}円`}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       <h2 className="mt-8 text-lg font-bold">これまでに出したコード</h2>
       {passes.length === 0 ? (

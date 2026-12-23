@@ -15,7 +15,7 @@ import {
 
 // /juku：塾・教室向けのご案内（2026-11-24 代表の方針で作り直し）。
 // いちばんの売りは ①小1〜高3・5教科の全単元（図解の授業・単元模試・さかのぼり）と ②先生用ダッシュボード。推薦対策（添削・面接練習）も残す。
-// 料金は月払い（lib/team-pass/pricing.ts。2026-12-24 の判断）。申し込みの画面ができるまで、本契約はメールで受ける。
+// 料金は月払い（lib/team-pass/pricing.ts。2026-12-24 の判断）。申し込みは /juku/moushikomi（開くまではメールで受ける。lib/team-pass/monthly.ts の isMonthlyOpen）。
 // 単元の数は lib/school の地図の数（小272・中185・高391＝848。2026-11-24 に数えた）。地図を増やしたら、ここの数字も直す。
 
 export const metadata: Metadata = {
@@ -618,15 +618,14 @@ export default function JukuPage() {
             やめるときは、次のお支払い日の前日までにご連絡ください。その後の請求はありません。
           </li>
         </ul>
-        <a
-          href="mailto:pr@bluespring.co.jp?subject=%E3%82%A2%E3%82%AA%E3%83%8F%E3%83%ABOS%20%E6%9C%AC%E5%A5%91%E7%B4%84%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF&body=%E5%A1%BE%E3%83%BB%E6%95%99%E5%AE%A4%E3%81%AE%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E7%94%9F%E5%BE%92%E3%81%AE%E4%BA%BA%E6%95%B0%EF%BC%885%E4%BA%BA%E3%81%8B%E3%82%89%EF%BC%89%EF%BC%9A%0A%E5%A7%8B%E3%82%81%E3%81%9F%E3%81%84%E6%97%A5%EF%BC%9A%0A"
+        <Link
+          href="/juku/moushikomi"
           className="mt-4 flex min-h-[52px] items-center justify-center rounded-[14px] bg-[#15172B] px-4 text-center text-[15px] font-black text-white no-underline"
         >
-          本契約をメールで申し込む
-        </a>
+          本契約を申し込む
+        </Link>
         <p className="mt-2 text-xs leading-relaxed text-[#5A5D73]">
-          メールアプリが開きます。開かないときは、塾・教室の名前、生徒さんの人数、始めたい日を
-          pr@bluespring.co.jp へお送りください。お支払い方法と招待コードをご案内します。
+          お試し中の先生は、先生用のページの「本契約に進む」からお申し込みください。いまの招待コードと生徒さんを、そのまま引きつげます。お支払いはクレジットカードです（Stripe）。
         </p>
         <div
           id="otameshi"

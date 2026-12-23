@@ -20,8 +20,8 @@ export const TEAM_METADATA_KIND = "team_pass";
 
 export type TeamPass = {
   code: string;
-  /** trial ＝ 管理画面から出した無料お試し用（支払いなし） */
-  plan: TeamPlanKey | "trial";
+  /** trial ＝ 管理画面から出した無料お試し用（支払いなし）、monthly ＝ 月払いの本契約 (lib/team-pass/monthly.ts) */
+  plan: TeamPlanKey | "trial" | "monthly";
   /** 使える人数（生徒＋指導者） */
   seats: number;
   users: string[];
@@ -37,16 +37,42 @@ export type TeamPass = {
   mgr?: string;
   /** コードを入れたときに本人が決めた、先生に見せる名前（userId → 名前） */
   names?: Record<string, string>;
+  /** 月払いの本契約（plan が monthly のときだけ） */
+  monthly?: MonthlyContract;
+};
+
+export type MonthlyContract = {
+  customerId: string;
+  subscriptionId: string;
+  /** 契約の生徒の人数（先生は入れない） */
+  students: number;
+  /** 開始日（日本時間 YYYY-MM-DD） */
+  startDate: string;
+  /** 早期スタート割の対象か */
+  early: boolean;
+  /** Stripe の契約の状態（trialing＝開始日の前） */
+  status: string;
+  /** いまの期間の終わり＝次の支払日（開始日の前は、開始日） */
+  periodEnd: string;
+  /** これまでの支払いの回数（いまの期間の分まで） */
+  payments: number;
+  cancelAtPeriodEnd: boolean;
+  /** 支払いに失敗したと、はじめて気づいた時刻 */
+  pastDueAt?: string;
+  /** 契約の確認・変更のページ (/juku/keiyaku?k=…) の鍵。申し込んだ人だけに渡す */
+  key: string;
+  /** 申し込みの控えのメールを送ったか */
+  mailed?: boolean;
 };
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 0/O・1/I を除く
 
-function newCode(): string {
+export function newCode(): string {
   const part = () => Array.from({ length: 4 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
   return `JUKU-${part()}-${part()}`;
 }
 
-function newManagerKey(): string {
+export function newManagerKey(): string {
   return Array.from({ length: 28 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
 }
 
@@ -78,7 +104,7 @@ export async function getTeamPass(code: string): Promise<TeamPass | null> {
   return v ? (JSON.parse(v) as TeamPass) : null;
 }
 
-async function saveTeamPass(p: TeamPass): Promise<void> {
+export async function saveTeamPass(p: TeamPass): Promise<void> {
   await setSetting(`team_pass:${p.code}`, JSON.stringify(p));
 }
 
@@ -172,13 +198,16 @@ export async function listTrialTeamPasses(): Promise<TeamPass[]> {
 
 export type RedeemResult =
   | { ok: true; endsAt: string; left: number }
-  | { ok: false; reason: "not_found" | "full" | "expired" | "already_paid" };
+  | {
+      ok: false;
+      reason: "not_found" | "full" | "expired" | "already_paid" | "not_started";
+    };
 
 /** 生徒（または指導者）がコードを入れたとき。同じ人が2回入れても1人分しか数えない */
 export async function redeemTeamPass(rawCode: string, userId: string, name = ""): Promise<RedeemResult> {
   const pass = await getTeamPass(normalizeCode(rawCode));
   if (!pass) return { ok: false, reason: "not_found" };
-  if (Date.parse(pass.endsAt) < Date.now()) return { ok: false, reason: "expired" };
+  if (Date.parse(pass.endsAt) < Date.now()) return { ok: false, reason: pass.monthly?.status === "trialing" ? "not_started" : "expired" };
   if (!pass.users.includes(userId)) {
     if (pass.users.length >= pass.seats) return { ok: false, reason: "full" };
     const row = await getOrCreateSubscription(userId);

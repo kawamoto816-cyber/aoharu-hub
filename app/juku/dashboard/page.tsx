@@ -8,6 +8,8 @@ import {
   PERIODS,
 } from "@/lib/team-pass/dashboard";
 import type { StudentDetail } from "@/lib/team-pass/dashboard";
+import { isEnded } from "@/lib/team-pass/monthly";
+import { dateLabel } from "@/lib/team-pass/schedule";
 import { getTeamPassByManagerKey, TEACHER_SEATS } from "@/lib/team-pass/store";
 
 // /juku/dashboard?k=<鍵>：塾・教室の先生用。招待コードを入れた生徒さんの学習状況（名前と回数）を見るページ。
@@ -78,6 +80,7 @@ export default async function JukuDashboardPage({
     month: "long",
     day: "numeric",
   });
+  const contract = !!pass.monthly && !isEnded(pass);
   const left = Math.ceil((Date.parse(pass.endsAt) - now) / 86400000);
   const stat = "rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3";
   const th =
@@ -94,9 +97,21 @@ export default async function JukuDashboardPage({
         {pass.org ? `${pass.org} ` : ""}学習ダッシュボード
       </h1>
       <p className="mt-1 text-[13px] text-[#3A3D55]">
-        招待コード <b className="font-mono">{pass.code}</b>・{ends}まで（
-        {left > 0 ? `あと${left}日` : "期限が切れています"}）
+        招待コード <b className="font-mono">{pass.code}</b>・
+        {contract
+          ? pass.monthly?.status === "trialing"
+            ? `${dateLabel(pass.monthly.periodEnd)}から本契約`
+            : "本契約でご利用中"
+          : `${ends}まで（${left > 0 ? `あと${left}日` : "期限が切れています"}）`}
       </p>
+      {!contract && (
+        <Link
+          href={`/juku/moushikomi?k=${encodeURIComponent(k!)}`}
+          className="mt-3 flex min-h-[50px] items-center justify-center rounded-[14px] bg-[#1533B8] px-4 text-center text-[14.5px] font-black text-white no-underline sm:inline-flex"
+        >
+          本契約に進む →
+        </Link>
+      )}
 
       <nav aria-label="集計する期間" className="mt-4">
         <p className="m-0 text-[12px] font-bold text-[#5A5D75]">
