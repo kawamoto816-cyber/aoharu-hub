@@ -19,7 +19,7 @@
 
 | 項目 | 表 | 注意 |
 |---|---|---|
-| 添削・面接練習・そのほかのAI | `usage_log`（app_key・created_at） | 回数だけ。点数は入っていない |
+| 添削・面接練習・そのほかのAI | `usage_log`（app_key・action・created_at） | 回数だけ。点数は入っていない。結果まで出した回（score・score_ticket・report・outline）と「とちゅう」を分けて数える（2026-12-24 から） |
 | 解いた問題・正解・単元模試 | `station_learn_log` | 端末の記録から送られる差分（`components/station/LearnLogSync.tsx`、学習便の担当）。ログインして使った端末の分だけ |
 | 覚えたカード | `learn_progress` | |
 
@@ -87,3 +87,8 @@
 - Webhook は、登録ずみの3つ（checkout.session.completed・customer.subscription.updated・customer.subscription.deleted）だけで動く。取りこぼしても、毎日の `/internal/metrics/publish` の `syncAllMonthly` が合わせる。
 - 引き落としは日本時間の10時（世界標準時と日付をそろえ、毎月の日付がずれないようにするため）。0〜10時に「きょう」を選んだときは、カードだけ登録して、その日の10時に始まる。
 - 支払いに失敗すると、7日間は使えて、メールでカードの変更を案内する。早期スタート割は、12回目の期間に入ったら定価の Price に入れかえ、メールで知らせる。
+
+## 生徒ひとりのページに、添削・面接練習を追加（2026-12-24）
+
+- 上の枠に、添削・面接練習・そのほかのAIの学習・覚えたカードを足し、下に日ごとの一覧（日付・したこと・回数）を足した。
+- 自己分析や進路のアプリは「そのほかのAI」とだけ出す。何を調べたかまでは、先生に見せない。

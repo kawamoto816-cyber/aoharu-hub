@@ -7,7 +7,7 @@ import {
   periodOf,
   PERIODS,
 } from "@/lib/team-pass/dashboard";
-import type { StudentDetail } from "@/lib/team-pass/dashboard";
+import type { AiDay, StudentDetail } from "@/lib/team-pass/dashboard";
 import { isEnded } from "@/lib/team-pass/monthly";
 import { dateLabel } from "@/lib/team-pass/schedule";
 import { getTeamPassByManagerKey, TEACHER_SEATS } from "@/lib/team-pass/store";
@@ -200,10 +200,10 @@ export default async function JukuDashboardPage({
             </section>
           )}
           <p className="m-0 mt-5 text-[13px] font-bold text-[#3A3D55]">
-            名前を押すと、その人の単元ごとの内訳（解いた数・正解の割合・単元模試と模試の得点）が開きます。
+            名前を押すと、その人の内訳（添削・面接練習、単元ごとの正解の割合、模試の得点）が開きます。
           </p>
           <div className="mt-2 overflow-x-auto rounded-[14px] border-[1.5px] border-[#15172B] bg-white">
-            <table className="w-full min-w-[700px] border-collapse">
+            <table className="w-full min-w-[780px] border-collapse">
               <thead>
                 <tr>
                   <th className={th}>名前</th>
@@ -239,8 +239,12 @@ export default async function JukuDashboardPage({
                             ? "（今日）"
                             : ""}
                       </td>
-                      <td className={td}>{r.tensaku}回</td>
-                      <td className={td}>{r.mensetsu}回</td>
+                      <td className={td}>
+                        {r.tensaku}回<Steps n={r.tensakuSteps} />
+                      </td>
+                      <td className={td}>
+                        {r.mensetsu}回<Steps n={r.mensetsuSteps} />
+                      </td>
                       <td className={td}>
                         {r.solved}問{r.units ? `・${r.units}単元` : ""}
                       </td>
@@ -269,6 +273,9 @@ export default async function JukuDashboardPage({
           ）の分です。「最後に使った日」は、期間に関係なく出します。「全期間」には、招待コードを入れる前に使った分も入ります。「単元模試」の平均は、単元ごとの最高点（得点率）をならしたもので、「全期間」のときだけ出ます。得点は、生徒さんがログインしてサイトを開いたときに届きます。「解いた問題」は、生徒さんの端末の記録から数えています（その端末でログインして使った分）。
         </p>
         <p className="m-0 mt-1">
+          「添削」と「面接練習」は、結果まで出した回数です。「とちゅう」は、ヒント・書き直し・面接の1往復など、とちゅうで使った回数です。
+        </p>
+        <p className="m-0 mt-1">
           このページに出るのは、生徒さんが自分で決めた名前と、回数・正解の割合・模試の得点・日付だけです。書いた文章の中身やメールアドレスは出ません。先生用（
           {TEACHER_SEATS}
           人分）でコードを入れた方も、表に入ります。
@@ -285,6 +292,15 @@ export default async function JukuDashboardPage({
       </section>
     </main>
   );
+}
+
+/** ヒントや面接の1往復など、とちゅうで使った回数 */
+function Steps({ n }: { n: number }) {
+  return n > 0 ? (
+    <span className="text-[12px] font-bold text-[#5A5D75]">
+      ・とちゅう{n}回
+    </span>
+  ) : null;
 }
 
 function StudentPage({
@@ -324,6 +340,23 @@ function StudentPage({
       </Link>
 
       <ul className="m-0 mt-2 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
+        {(
+          [
+            ["添削", d.tensaku, "回", d.tensakuSteps],
+            ["面接練習", d.mensetsu, "回", d.mensetsuSteps],
+            ["そのほかのAIの学習", d.otherAi, "回", 0],
+            ["覚えたカード", d.cards, "枚", 0],
+          ] as const
+        ).map(([name, n, unit, steps]) => (
+          <li key={name} className={stat}>
+            <p className="m-0 text-[12px] font-bold text-[#5A5D75]">{name}</p>
+            <p className="m-0 text-[24px] font-black tabular-nums">
+              {n}
+              <span className="text-[13px] font-bold">{unit}</span>
+              <Steps n={steps} />
+            </p>
+          </li>
+        ))}
         <li className={stat}>
           <p className="m-0 text-[12px] font-bold text-[#5A5D75]">
             勉強した単元
@@ -378,6 +411,27 @@ function StudentPage({
               .join("、")}
           </p>
         </section>
+      )}
+
+      <h2 className="mb-0 mt-6 text-[17px] font-black">
+        添削・面接練習・AI（新しい順）
+      </h2>
+      {d.aiDays.length === 0 ? (
+        <p className="mt-2 text-[14px] leading-relaxed text-[#3A3D55]">
+          まだ、記録がありません。生徒さんがログインして添削や面接練習を使うと、ここにならびます。
+        </p>
+      ) : (
+        <>
+          <AiTable rows={d.aiDays.slice(0, 10)} />
+          {d.aiDays.length > 10 && (
+            <details className="mt-1">
+              <summary className="flex min-h-[44px] cursor-pointer items-center text-[13.5px] font-black text-[#1533B8]">
+                これより前の記録も見る（{d.aiDays.length - 10}行）
+              </summary>
+              <AiTable rows={d.aiDays.slice(10)} />
+            </details>
+          )}
+        </>
       )}
 
       <h2 className="mb-0 mt-6 text-[17px] font-black">単元ごと（新しい順）</h2>
@@ -478,6 +532,9 @@ function StudentPage({
           。
         </p>
         <p className="m-0 mt-1">
+          「添削」と「面接練習」は、結果まで出した回数です。「とちゅう」は、ヒント・書き直し・面接の1往復など、とちゅうで使った回数です。
+        </p>
+        <p className="m-0 mt-1">
           別の端末や、ログインしないで解いた分は入りません。書いた文章の中身は出ません。
         </p>
         {d.missing.length > 0 && (
@@ -488,5 +545,45 @@ function StudentPage({
         )}
       </section>
     </main>
+  );
+}
+
+function AiTable({ rows }: { rows: AiDay[] }) {
+  const cell = "border-b border-[#E4E2D8] px-2 py-2 text-[13.5px] tabular-nums";
+  const head =
+    "whitespace-nowrap border-b-[1.5px] border-[#15172B] px-2 py-2 text-left text-[12px] font-black";
+  return (
+    <div className="mt-2 overflow-x-auto rounded-[14px] border-[1.5px] border-[#15172B] bg-white">
+      <table className="w-full border-collapse">
+        <thead>
+          <tr>
+            <th className={head}>日付</th>
+            <th className={head}>したこと</th>
+            <th className={head}>回数</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={`${r.date}-${r.label}`}>
+              <td className={`${cell} whitespace-nowrap`}>
+                {r.date.split("-").map(Number).join("/")}
+              </td>
+              <td className={`${cell} font-black`}>{r.label}</td>
+              <td className={`${cell} whitespace-nowrap`}>
+                {r.done === null ? (
+                  `${r.steps}回`
+                ) : r.done > 0 ? (
+                  <>
+                    {r.done}回<Steps n={r.steps} />
+                  </>
+                ) : (
+                  `とちゅう${r.steps}回`
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

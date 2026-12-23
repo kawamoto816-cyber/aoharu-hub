@@ -14,8 +14,13 @@ export interface StudentRow {
   /** 表での並び（コードを入れた順） */
   no: number;
   name: string;
+  /** 添削の結果まで出した回数（志望理由書の構成案をふくむ） */
   tensaku: number;
+  /** 評価レポートまで進んだ面接練習の回数 */
   mensetsu: number;
+  /** ヒント・書き直し・面接の1往復など、とちゅうの利用 */
+  tensakuSteps: number;
+  mensetsuSteps: number;
   otherAi: number;
   solved: number;
   correct: number;
@@ -47,8 +52,23 @@ export interface Dashboard {
   missing: string[];
 }
 
-const TENSAKU = new Set(["tensakun", "shiboriyu"]);
-const MENSETSU = new Set(["mensatsu"]);
+// usage_log には、結果を出した1回（score・report・outline）と、とちゅうの1回（ヒント・面接の1往復など）が、同じ1行で入る。
+// 「添削◯回・面接練習◯回」には結果まで出した回だけを数え、とちゅうの分は分けて出す（決まりは config/plans.ts の FREE_TIER_POLICY）。
+const DONE_ACTIONS = new Set(["score", "score_ticket", "report", "outline"]);
+const AI_KIND: Record<string, { group: "tensaku" | "mensetsu"; label: string }> = {
+  tensakun: { group: "tensaku", label: "文章の添削（小論文・志望理由書など）" },
+  shiboriyu: { group: "tensaku", label: "志望理由書づくり" },
+  mensatsu: { group: "mensetsu", label: "面接練習" },
+};
+/** 勉強に使うAIだけ、名前を出す。自己分析などは「そのほかのAI」とだけ書く（何を調べたかまでは先生に見せない） */
+const STUDY_AI: Record<string, string> = {
+  naze: "なぜなぜ先生",
+  oshieru: "オシエル（AIに教える）",
+  tsukkomi: "ツッコミAI",
+  koe: "声で説明",
+};
+const aiLabel = (app: string) =>
+  AI_KIND[app]?.label ?? STUDY_AI[app] ?? "そのほかのAI";
 const DAY = 86400000;
 
 /** サーバーが1回に返す行数には上限があるので、続きを読みながら最大 20,000 行まで集める */
@@ -84,6 +104,8 @@ export async function loadDashboard(
         name: pass.names?.[u] || `${i + 1}人目`,
         tensaku: 0,
         mensetsu: 0,
+        tensakuSteps: 0,
+        mensetsuSteps: 0,
         otherAi: 0,
         solved: 0,
         correct: 0,
@@ -112,11 +134,12 @@ export async function loadDashboard(
     const log = await readAll<{
       user_id: string;
       app_key: string;
+      action: string;
       created_at: string;
     }>((from, to) =>
       db
         .from("usage_log")
-        .select("user_id,app_key,created_at")
+        .select("user_id,app_key,action,created_at")
         .in("user_id", users)
         .order("created_at", { ascending: false })
         .order("user_id")
@@ -125,8 +148,10 @@ export async function loadDashboard(
     for (const x of log) {
       const r = rows.get(x.user_id);
       if (!r || !touch(r, x.created_at)) continue;
-      if (TENSAKU.has(x.app_key)) r.tensaku++;
-      else if (MENSETSU.has(x.app_key)) r.mensetsu++;
+      const group = AI_KIND[x.app_key]?.group;
+      const done = DONE_ACTIONS.has(x.action);
+      if (group === "tensaku") r[done ? "tensaku" : "tensakuSteps"]++;
+      else if (group === "mensetsu") r[done ? "mensetsu" : "mensetsuSteps"]++;
       else r.otherAi++;
     }
   } catch {
@@ -224,9 +249,28 @@ export interface UnitRow {
   last: string | null;
 }
 
+/** 添削・面接練習・AIの1日分（同じ日の同じものは1行にまとめる） */
+export interface AiDay {
+  /** 日本時間の日付 YYYY-MM-DD */
+  date: string;
+  label: string;
+  /** 結果まで出した回数。添削・面接練習だけ（ほかのAIは null） */
+  done: number | null;
+  /** とちゅうの利用（ほかのAIは、使った回数） */
+  steps: number;
+}
+
 export interface StudentDetail {
   no: number;
   name: string;
+  tensaku: number;
+  mensetsu: number;
+  tensakuSteps: number;
+  mensetsuSteps: number;
+  otherAi: number;
+  cards: number;
+  /** 新しい順 */
+  aiDays: AiDay[];
   units: UnitRow[];
   exams: ExamScore[];
   /** 得点（単元模試・模試）が端末から届いた日。まだなら null */
@@ -261,6 +305,69 @@ export async function loadStudentDetail(
   const userId = pass.users[no - 1];
   if (!userId) return null;
   const missing: string[] = [];
+  const db = getSupabaseAdmin();
+
+  const ai = {
+    tensaku: 0,
+    mensetsu: 0,
+    tensakuSteps: 0,
+    mensetsuSteps: 0,
+    otherAi: 0,
+  };
+  const days = new Map<string, AiDay>();
+  try {
+    const log = await readAll<{
+      app_key: string;
+      action: string;
+      created_at: string;
+    }>((from, to) =>
+      db
+        .from("usage_log")
+        .select("app_key,action,created_at")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .range(from, to),
+    );
+    for (const x of log) {
+      const group = AI_KIND[x.app_key]?.group;
+      const done = !!group && DONE_ACTIONS.has(x.action);
+      if (!group) ai.otherAi++;
+      else if (done) ai[group]++;
+      else ai[`${group}Steps`]++;
+      const date = new Date(Date.parse(x.created_at) + 9 * 3600000)
+        .toISOString()
+        .slice(0, 10);
+      const label = aiLabel(x.app_key);
+      const key = `${date} ${label}`;
+      const d = days.get(key) ?? {
+        date,
+        label,
+        done: group ? 0 : null,
+        steps: 0,
+      };
+      if (done) d.done = (d.done ?? 0) + 1;
+      else d.steps++;
+      days.set(key, d);
+    }
+  } catch {
+    missing.push("添削・面接練習");
+  }
+
+  let cards = 0;
+  try {
+    const log = await readAll<{ updated_at: string }>((from, to) =>
+      db
+        .from("learn_progress")
+        .select("updated_at")
+        .eq("user_id", userId)
+        .order("updated_at", { ascending: false })
+        .range(from, to),
+    );
+    cards = log.length;
+  } catch {
+    missing.push("カード");
+  }
+
   const units = new Map<string, UnitRow>();
   const row = (unit: string): UnitRow => {
     let r = units.get(unit);
@@ -284,7 +391,7 @@ export async function loadStudentDetail(
   };
 
   try {
-    const { data, error } = await getSupabaseAdmin()
+    const { data, error } = await db
       .from("station_learn_log")
       .select("at,unit,solved,correct,moshi")
       .eq("user_id", userId)
@@ -333,6 +440,9 @@ export async function loadStudentDetail(
   return {
     no,
     name: pass.names?.[userId] || `${no}人目`,
+    ...ai,
+    cards,
+    aiDays: [...days.values()].sort((a, b) => b.date.localeCompare(a.date)),
     units: list,
     exams,
     scoresAt,
