@@ -8,6 +8,7 @@ import {
   PERIODS,
 } from "@/lib/team-pass/dashboard";
 import type { AiDay, StudentDetail } from "@/lib/team-pass/dashboard";
+import { RenameForm } from "@/components/juku/RenameForm";
 import { ParentReport } from "@/components/juku/ParentReport";
 import { parentReport } from "@/lib/team-pass/report";
 import { isEnded } from "@/lib/team-pass/monthly";
@@ -222,7 +223,7 @@ export default async function JukuDashboardPage({
             </section>
           )}
           <p className="m-0 mt-5 text-[13px] font-bold text-[#3A3D55]">
-            名前を押すと、その人の内訳（添削・面接練習、単元ごとの正解の割合、模試の得点）が開きます。
+            名前を押すと、その人の内訳（添削・面接練習、単元ごとの正解の割合、模試の得点）が開きます。名前を直すのも、そこからできます。
           </p>
           <div className="mt-2 overflow-x-auto rounded-[14px] border-[1.5px] border-[#15172B] bg-white">
             <table className="w-full min-w-[780px] border-collapse">
@@ -327,7 +328,7 @@ export default async function JukuDashboardPage({
           「添削」と「面接練習」は、結果まで出した回数です。「とちゅう」は、ヒント・書き直し・面接の1往復など、とちゅうで使った回数です。
         </p>
         <p className="m-0 mt-1">
-          このページに出るのは、生徒さんが自分で決めた名前と、回数・正解の割合・模試の得点・日付だけです。書いた文章の中身やメールアドレスは出ません。先生用（
+          このページに出るのは、生徒さんか先生が決めた名前と、回数・正解の割合・模試の得点・日付だけです。書いた文章の中身やメールアドレスは出ません。先生用（
           {TEACHER_SEATS}
           人分）でコードを入れた方も、表に入ります。
         </p>
@@ -386,9 +387,10 @@ function StudentPage({
       <h1 className="mt-1 text-[24px] font-black leading-snug">
         {d.name} さんの学習
       </h1>
+      <RenameForm key={d.name} k={k} no={d.no} name={d.name} />
       <Link
         href={`/juku/dashboard?k=${encodeURIComponent(k)}&p=${p}`}
-        className="mt-1 inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8]"
+        className="flex min-h-[44px] w-fit items-center text-[13.5px] font-black text-[#1533B8]"
       >
         ← 全員の表へもどる
       </Link>

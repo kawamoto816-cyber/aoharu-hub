@@ -27,7 +27,6 @@
 
 ## まだ無いもの
 
-- 先生が生徒を表から外す・名前を直す操作。
 - 生徒ごとの「どの単元でつまずいているか」（単元の名前は出していない。`station_learn_log.unit` から出せる）。
 - 過去問チャレンジ・模試の点数（端末にしか無い）。
 
@@ -98,3 +97,8 @@
 - 生徒ひとりのページの下に「保護者への報告文（下書き）」。`lib/team-pass/report.ts`。事実だけで、合格や成績の約束は書かない。送信も保存もしない。期間は 7日・30日・90日・全期間。
 - コードを入れるページに「保護者への報告に使うことがある」と書いた。
 - 配布用のPDF：`public/docs/aoharu-os-mensetsu-sensei.pdf`（先生）、`aoharu-os-tsukaikata-seito.pdf`（生徒）。元は作業メモの juku-mensetsu-sensei.html・juku-tsukaikata-seito.html。
+
+## 名前を直す（2026-12-24）
+
+- 生徒ひとりのページの「名前を直す」→ `/api/juku/dashboard-name`。直すのは `team_pass` の names だけ。生徒の登録名には触らない。生徒がコードを入れ直すと、生徒が決めた名前で上書きされる。
+- 生徒を外すのは、月払いの契約のページ（`/juku/keiyaku`）からだけ。

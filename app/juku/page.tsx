@@ -448,8 +448,34 @@ export default function JukuPage() {
           </div>
         </div>
         <p className="mt-2 text-[12px] leading-relaxed text-[#5A5D73]">
-          上は見本で、名前と数字は説明のためのものです。実際のページに出るのは、生徒さんが自分で決めた名前と、回数・正解の割合・模試の得点・日付だけです。書いた文章の中身やメールアドレスは出ません。
+          上は見本で、名前と数字は説明のためのものです。実際のページに出るのは、生徒さんか先生が決めた名前と、回数・正解の割合・模試の得点・日付だけです。書いた文章の中身やメールアドレスは出ません。
         </p>
+        <ul className="m-0 mt-4 grid list-none gap-2 p-0 sm:grid-cols-3">
+          {[
+            [
+              "保護者への報告文の下書き",
+              "期間を選ぶと、取り組んだ回数や正解の割合から、報告文の下書きができます。先生が直して、コピーして使います。",
+            ],
+            [
+              "表を保存（CSV）",
+              "生徒さんの一覧を、Excel で開ける形で保存できます。面談の準備や記録に使えます。",
+            ],
+            [
+              "印刷して配れる1枚",
+              "先生向けの「面接練習のはじめ方」と、生徒さん向けの「添削と面接練習の使い方」を用意しています。",
+            ],
+          ].map(([t, d]) => (
+            <li
+              key={t}
+              className="rounded-xl border-[1.5px] border-[#15172B] bg-white p-3.5"
+            >
+              <b className="block text-[14.5px] font-black">{t}</b>
+              <span className="mt-1 block text-[13px] leading-relaxed text-[#3A3D55]">
+                {d}
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={sec}>

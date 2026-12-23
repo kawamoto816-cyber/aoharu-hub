@@ -203,6 +203,21 @@ export type RedeemResult =
       reason: "not_found" | "full" | "expired" | "already_paid" | "not_started";
     };
 
+const cleanName = (name: string) => name.replace(/[\u0000-\u001f]/g, "").trim().slice(0, 20);
+
+/** 先生用のページに出す名前を、先生が直す。空なら「◯人目」にもどす。一覧がずれていたら何もせず false */
+export async function renameTeamUser(pass: TeamPass, no: number, from: string, to: string): Promise<boolean> {
+  const userId = pass.users[no - 1];
+  if (!userId || (pass.names?.[userId] || `${no}人目`) !== from) return false;
+  const names = { ...(pass.names ?? {}) };
+  const shown = cleanName(to);
+  if (shown) names[userId] = shown;
+  else delete names[userId];
+  pass.names = names;
+  await saveTeamPass(pass);
+  return true;
+}
+
 /** 生徒（または指導者）がコードを入れたとき。同じ人が2回入れても1人分しか数えない */
 export async function redeemTeamPass(rawCode: string, userId: string, name = ""): Promise<RedeemResult> {
   const pass = await getTeamPass(normalizeCode(rawCode));
@@ -217,7 +232,7 @@ export async function redeemTeamPass(rawCode: string, userId: string, name = "")
     await saveTeamPass(pass);
   }
   // 先生に見せる名前（本人が決めたもの）。あとから入れ直したら上書きする
-  const shown = name.replace(/[\u0000-\u001f]/g, "").trim().slice(0, 20);
+  const shown = cleanName(name);
   if (shown && pass.names?.[userId] !== shown) {
     pass.names = { ...(pass.names ?? {}), [userId]: shown };
     await saveTeamPass(pass);
