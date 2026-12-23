@@ -553,13 +553,13 @@ export default function JukuPage() {
               plan: "team5" as const,
               name: "生徒5人まで",
               price: "14,800円",
-              per: "1人あたり月 約630円",
+              per: "1人あたり 2,960円",
             },
             {
               plan: "team10" as const,
               name: "生徒10人まで",
               price: "24,800円",
-              per: "1人あたり月 約530円",
+              per: "1人あたり 2,480円",
             },
           ].map((p) => (
             <div
