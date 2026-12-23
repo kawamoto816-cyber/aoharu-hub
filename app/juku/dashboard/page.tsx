@@ -304,6 +304,7 @@ export default async function JukuDashboardPage({
           {[
             ["先生へ：面接練習のはじめ方", "aoharu-os-mensetsu-sensei"],
             ["生徒さんへ：添削と面接練習の使い方", "aoharu-os-tsukaikata-seito"],
+            ["生徒さんへ：2次試験までの小論文・面接 練習メニュー", "aoharu-os-niji-menu"],
           ].map(([t, f]) => (
             <li key={f}>
               <a

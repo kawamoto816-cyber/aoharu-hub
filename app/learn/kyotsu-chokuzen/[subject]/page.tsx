@@ -7,7 +7,7 @@ import { PrintButton } from "@/components/station/PrintButton";
 import { DaysLeft } from "@/components/season/DaysLeft";
 import { QrCode } from "@/components/season/QrCode";
 import { SeasonLand } from "@/components/season/SeasonLand";
-import { KYOTSU_SOURCE, KYOTSU_SUBJECTS, getKyotsuSubject, kyotsuChokuzenHref, kyotsuUnits } from "@/lib/kyotsu-chokuzen";
+import { KYOTSU_HANI_SOURCE, KYOTSU_SOURCE, KYOTSU_SUBJECTS, getKyotsuSubject, kyotsuChokuzenHref, kyotsuUnits } from "@/lib/kyotsu-chokuzen";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 import { TESTMAKER_HOME, testMakerHrefOfSet } from "@/lib/testmaker";
 import { seasonOgImages } from "@/lib/season/og";
@@ -98,6 +98,15 @@ export default async function Page({ params }: { params: Promise<{ subject: stri
             </a>
             によります。
           </li>
+          {s.hani && (
+            <li>
+              {s.hani}試験時間と配点も、
+              <a href={KYOTSU_HANI_SOURCE.url} target="_blank" rel="noopener noreferrer" className="text-[#1533B8] underline underline-offset-2 print:text-[#3A3D55] print:no-underline">
+                {KYOTSU_HANI_SOURCE.label}
+              </a>
+              によります。
+            </li>
+          )}
           <li>単元は、アオハルラーンの高校の授業（{s.sets.map((x) => x.name).join("・")}）のものです。共通テストの出題範囲のすべてをおおうものではありません。</li>
         </ul>
       </section>

@@ -30,11 +30,13 @@ import { article as kokoNyushiShiboRiyu } from "./articles/koko-nyushi-shibo-riy
 import { article as fuyuyasumiAkeTest } from "./articles/fuyuyasumi-ake-test";
 import { article as kyotsuChokuzen4shukan } from "./articles/kyotsu-chokuzen-4shukan";
 import { article as kokoNyushiChokuzen } from "./articles/koko-nyushi-chokuzen";
+import { article as nijiShoronbunMensetsuMenu } from "./articles/niji-shoronbun-mensetsu-menu";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  nijiShoronbunMensetsuMenu,
   kyotsuChokuzen4shukan,
   kokoNyushiChokuzen,
   fuyuyasumiAkeTest,

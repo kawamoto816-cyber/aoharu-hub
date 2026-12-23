@@ -174,6 +174,16 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
             更新日 {article.updatedAt.replace(/-/g, "/")} ／ アオハルOS 編集部
           </p>
           <p className="mt-5 text-[15px] leading-8 text-slate-700">{article.lead}</p>
+          {article.pdf && (
+            <a
+              href={article.pdf.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl border border-slate-900 bg-white px-4 text-sm font-bold text-slate-900 hover:bg-slate-50"
+            >
+              {article.pdf.label}　→
+            </a>
+          )}
         </header>
 
         <nav aria-label="目次" className="mt-8 rounded-xl border border-slate-200 p-5">

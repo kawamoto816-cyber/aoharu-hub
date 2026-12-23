@@ -9,7 +9,7 @@ import { seasonOgImages } from "@/lib/season/og";
 // /learn/kyotsu-chokuzen：共通テストの直前チェックの一覧（科目をえらぶ）。2026-12-19 流入づくり 第4便 I2。
 const SITE = "https://app.bluespring.co.jp";
 const TITLE = "共通テスト2027 直前チェック｜科目ごとの要点とまちがえやすい所（無料・印刷できる）｜アオハルラーン";
-const DESCRIPTION = "2027年1月16日・17日の大学入学共通テストに向けて、地理歴史・公民・数学・理科・情報の科目ごとに、単元の要点を3行ずつにまとめました。まちがえやすい所つき。一問一答テストと無料の模試へ進めます。登録なし・無料。";
+const DESCRIPTION = "2027年1月16日・17日の大学入学共通テストに向けて、国語・英語・地理歴史・公民・数学・理科・情報の科目ごとに、単元の要点を3行ずつにまとめました。まちがえやすい所つき。一問一答テストと無料の模試へ進めます。登録なし・無料。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -50,13 +50,6 @@ export default function Page() {
           </ul>
         </section>
       ))}
-      <p className="m-0 mt-5 text-[12.5px] leading-relaxed text-[#3A3D55]">
-        国語と外国語（英語）は、単元と出題範囲の対応を確かめていないので、ここにはのせていません。高校の国語・英語の要点は
-        <Link href="/learn/matome" className="font-bold text-[#1533B8] underline underline-offset-2">
-          学年・科目ごとのまとめ
-        </Link>
-        から見られます。
-      </p>
       <nav aria-label="ほかのページ" className="mt-5 grid gap-2">
         <Link href="/learn/kyotsu-moshi" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>共通テスト模試（無料・マーク式）</span>

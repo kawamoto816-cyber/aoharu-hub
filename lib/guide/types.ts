@@ -74,6 +74,8 @@ export interface GuideArticle {
   keywords: string[];
   publishedAt: string; // YYYY-MM-DD
   updatedAt: string; // YYYY-MM-DD
+  /** 印刷用の PDF（public/docs）。導入文の下にボタンを出す */
+  pdf?: { label: string; href: string };
   /** 導入文 (H1直下) */
   lead: string;
   sections: GuideSection[];
