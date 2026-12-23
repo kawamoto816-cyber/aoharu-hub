@@ -24,11 +24,22 @@ export interface StudentRow {
   cards: number;
   /** 単元模試の最高点の平均（%）。得点がまだ届いていなければ null */
   moshiAvg: number | null;
-  /** 直近7日の、添削＋面接＋解いた問題 */
-  week: number;
-  /** いちばん新しい利用（ISO）。まだ無ければ null */
+  /** 選んだ期間に、1度でも使ったか */
+  used: boolean;
+  /** いちばん新しい利用（ISO。期間に関係なく）。まだ無ければ null */
   last: string | null;
 }
+
+/** 先生が選べる期間。回数はこの期間の分だけを数える（最後に使った日は、いつも全部から出す） */
+export const PERIODS = [
+  { key: "7", label: "7日間", days: 7 },
+  { key: "30", label: "30日間", days: 30 },
+  { key: "90", label: "90日間", days: 90 },
+  { key: "all", label: "全期間", days: null },
+] as const;
+export type Period = (typeof PERIODS)[number];
+export const periodOf = (key?: string): Period =>
+  PERIODS.find((p) => p.key === key) ?? PERIODS[1];
 
 export interface Dashboard {
   rows: StudentRow[];
@@ -38,11 +49,31 @@ export interface Dashboard {
 
 const TENSAKU = new Set(["tensakun", "shiboriyu"]);
 const MENSETSU = new Set(["mensatsu"]);
-const WEEK = 7 * 86400000;
+const DAY = 86400000;
+
+/** サーバーが1回に返す行数には上限があるので、続きを読みながら最大 20,000 行まで集める */
+async function readAll<T>(
+  page: (
+    from: number,
+    to: number,
+  ) => PromiseLike<{ data: unknown; error: unknown }>,
+  max = 20000,
+): Promise<T[]> {
+  const out: T[] = [];
+  while (out.length < max) {
+    const { data, error } = await page(out.length, out.length + 999);
+    if (error) throw error;
+    const rows = (data ?? []) as T[];
+    out.push(...rows);
+    if (!rows.length) break;
+  }
+  return out;
+}
 
 export async function loadDashboard(
   pass: TeamPass,
   now = Date.now(),
+  period: Period = PERIODS[3],
 ): Promise<Dashboard> {
   const users = pass.users.slice(0, 200);
   const rows = new Map<string, StudentRow>(
@@ -60,69 +91,76 @@ export async function loadDashboard(
         units: 0,
         cards: 0,
         moshiAvg: null,
-        week: 0,
+        used: false,
         last: null,
       },
     ]),
   );
   const missing: string[] = [];
   if (!users.length) return { rows: [], missing };
-  const touch = (r: StudentRow, at: string, n: number) => {
+  const since = period.days === null ? 0 : now - period.days * DAY;
+  /** 最後に使った日を更新し、選んだ期間の中の記録なら true */
+  const touch = (r: StudentRow, at: string): boolean => {
     if (!r.last || at > r.last) r.last = at;
-    if (now - Date.parse(at) < WEEK) r.week += n;
+    const inside = Date.parse(at) >= since;
+    if (inside) r.used = true;
+    return inside;
   };
   const db = getSupabaseAdmin();
 
   try {
-    const { data, error } = await db
-      .from("usage_log")
-      .select("user_id,app_key,created_at")
-      .in("user_id", users)
-      .order("created_at", { ascending: false })
-      .limit(20000);
-    if (error) throw error;
-    for (const x of (data ?? []) as {
+    const log = await readAll<{
       user_id: string;
       app_key: string;
       created_at: string;
-    }[]) {
+    }>((from, to) =>
+      db
+        .from("usage_log")
+        .select("user_id,app_key,created_at")
+        .in("user_id", users)
+        .order("created_at", { ascending: false })
+        .order("user_id")
+        .range(from, to),
+    );
+    for (const x of log) {
       const r = rows.get(x.user_id);
-      if (!r) continue;
+      if (!r || !touch(r, x.created_at)) continue;
       if (TENSAKU.has(x.app_key)) r.tensaku++;
       else if (MENSETSU.has(x.app_key)) r.mensetsu++;
       else r.otherAi++;
-      touch(r, x.created_at, 1);
     }
   } catch {
     missing.push("AIの利用");
   }
 
   try {
-    const { data, error } = await db
-      .from("station_learn_log")
-      .select("user_id,at,unit,solved,correct,moshi")
-      .in("user_id", users)
-      .order("at", { ascending: false })
-      .limit(20000);
-    if (error) throw error;
-    const unitSet = new Map<string, Set<string>>();
-    for (const x of (data ?? []) as {
+    const log = await readAll<{
       user_id: string;
       at: string;
       unit: string;
       solved: number;
       correct: number;
       moshi: number;
-    }[]) {
+    }>((from, to) =>
+      db
+        .from("station_learn_log")
+        .select("user_id,at,unit,solved,correct,moshi")
+        .in("user_id", users)
+        .order("at", { ascending: false })
+        .order("user_id")
+        .order("unit")
+        .range(from, to),
+    );
+    const unitSet = new Map<string, Set<string>>();
+    for (const x of log) {
       const r = rows.get(x.user_id);
-      if (!r) continue;
+      if (!r || !touch(r, x.at)) continue;
       r.solved += x.solved;
       r.correct += x.correct;
       r.moshi += x.moshi;
       const set = unitSet.get(x.user_id) ?? new Set<string>();
       set.add(x.unit);
       unitSet.set(x.user_id, set);
-      touch(r, x.at, x.solved);
     }
     for (const [u, set] of unitSet) rows.get(u)!.units = set.size;
   } catch {
@@ -130,24 +168,28 @@ export async function loadDashboard(
   }
 
   try {
-    const { data, error } = await db
-      .from("learn_progress")
-      .select("user_id,updated_at")
-      .in("user_id", users)
-      .limit(20000);
-    if (error) throw error;
-    for (const x of (data ?? []) as { user_id: string; updated_at: string }[]) {
+    const log = await readAll<{ user_id: string; updated_at: string }>(
+      (from, to) =>
+        db
+          .from("learn_progress")
+          .select("user_id,updated_at")
+          .in("user_id", users)
+          .order("updated_at", { ascending: false })
+          .order("user_id")
+          .range(from, to),
+    );
+    for (const x of log) {
       const r = rows.get(x.user_id);
-      if (!r) continue;
-      r.cards++;
-      touch(r, x.updated_at, 0);
+      if (r && touch(r, x.updated_at)) r.cards++;
     }
   } catch {
     missing.push("カード");
   }
 
+  // 単元模試の最高点は「いつの点か」が分からない（端末のまとめだけが届く）ので、全期間のときだけ出す
   try {
-    for (const [u, snap] of await loadScores(users)) {
+    const snaps = period.days === null ? await loadScores(users) : [];
+    for (const [u, snap] of snaps) {
       const r = rows.get(u);
       const bests = Object.values(snap.moshi).map((m) => m.best);
       if (!r || !bests.length) continue;

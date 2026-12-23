@@ -4,6 +4,8 @@ import {
   isWeak,
   loadDashboard,
   loadStudentDetail,
+  periodOf,
+  PERIODS,
 } from "@/lib/team-pass/dashboard";
 import type { StudentDetail } from "@/lib/team-pass/dashboard";
 import { getTeamPassByManagerKey, TEACHER_SEATS } from "@/lib/team-pass/store";
@@ -33,9 +35,10 @@ const nowMs = () => Date.now();
 export default async function JukuDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ k?: string; s?: string }>;
+  searchParams: Promise<{ k?: string; s?: string; p?: string }>;
 }) {
-  const { k, s } = await searchParams;
+  const { k, s, p } = await searchParams;
+  const period = periodOf(p);
   const pass = k ? await getTeamPassByManagerKey(k).catch(() => null) : null;
   if (!pass) {
     return (
@@ -60,11 +63,11 @@ export default async function JukuDashboardPage({
   const no = s && /^\d{1,3}$/.test(s) ? Number(s) : 0;
   if (no) {
     const detail = await loadStudentDetail(pass, no);
-    if (detail) return <StudentPage k={k!} org={pass.org} d={detail} />;
+    if (detail) return <StudentPage k={k!} p={period.key} org={pass.org} d={detail} />;
   }
   const now = nowMs();
-  const { rows, missing } = await loadDashboard(pass, now);
-  const active = rows.filter((r) => r.week > 0).length;
+  const { rows, missing } = await loadDashboard(pass, now, period);
+  const active = rows.filter((r) => r.used).length;
   const quiet = rows.filter((r) => {
     const d = daysAgo(r.last, now);
     return d === null || d >= 7;
@@ -95,6 +98,29 @@ export default async function JukuDashboardPage({
         {left > 0 ? `あと${left}日` : "期限が切れています"}）
       </p>
 
+      <nav aria-label="集計する期間" className="mt-4">
+        <p className="m-0 text-[12px] font-bold text-[#5A5D75]">
+          集計する期間
+        </p>
+        <div className="mt-1 grid grid-cols-4 gap-1.5 sm:max-w-md">
+          {PERIODS.map((x) => (
+            <Link
+              key={x.key}
+              href={`/juku/dashboard?k=${encodeURIComponent(k!)}&p=${x.key}`}
+              aria-current={x.key === period.key ? "page" : undefined}
+              scroll={false}
+              className={`flex min-h-[44px] items-center justify-center rounded-xl border-[1.5px] border-[#15172B] text-[13.5px] font-black no-underline ${
+                x.key === period.key
+                  ? "bg-[#1533B8] text-white"
+                  : "bg-white text-[#15172B]"
+              }`}
+            >
+              {x.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+
       <ul className="m-0 mt-4 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
         <li className={stat}>
           <p className="m-0 text-[12px] font-bold text-[#5A5D75]">
@@ -107,7 +133,7 @@ export default async function JukuDashboardPage({
         </li>
         <li className={stat}>
           <p className="m-0 text-[12px] font-bold text-[#5A5D75]">
-            この7日に使った人
+            使った人（{period.label}）
           </p>
           <p className="m-0 text-[24px] font-black tabular-nums">
             {active}
@@ -116,7 +142,7 @@ export default async function JukuDashboardPage({
         </li>
         <li className={stat}>
           <p className="m-0 text-[12px] font-bold text-[#5A5D75]">
-            添削・面接練習（合計）
+            添削・面接練習（{period.label}）
           </p>
           <p className="m-0 text-[24px] font-black tabular-nums">
             {rows.reduce((a, r) => a + r.tensaku + r.mensetsu, 0)}
@@ -125,7 +151,7 @@ export default async function JukuDashboardPage({
         </li>
         <li className={stat}>
           <p className="m-0 text-[12px] font-bold text-[#5A5D75]">
-            解いた問題（合計）
+            解いた問題（{period.label}）
           </p>
           <p className="m-0 text-[24px] font-black tabular-nums">
             {rows.reduce((a, r) => a + r.solved, 0)}
@@ -167,7 +193,6 @@ export default async function JukuDashboardPage({
                 <tr>
                   <th className={th}>名前</th>
                   <th className={th}>最後に使った日</th>
-                  <th className={th}>この7日</th>
                   <th className={th}>添削</th>
                   <th className={th}>面接練習</th>
                   <th className={th}>解いた問題</th>
@@ -183,7 +208,7 @@ export default async function JukuDashboardPage({
                     <tr key={r.no}>
                       <td className={`${td} font-black`}>
                         <Link
-                          href={`/juku/dashboard?k=${encodeURIComponent(k!)}&s=${r.no}`}
+                          href={`/juku/dashboard?k=${encodeURIComponent(k!)}&s=${r.no}&p=${period.key}`}
                           className="text-[#1533B8] underline underline-offset-2"
                         >
                           {r.name}
@@ -199,7 +224,6 @@ export default async function JukuDashboardPage({
                             ? "（今日）"
                             : ""}
                       </td>
-                      <td className={td}>{r.week}</td>
                       <td className={td}>{r.tensaku}回</td>
                       <td className={td}>{r.mensetsu}回</td>
                       <td className={td}>
@@ -226,7 +250,8 @@ export default async function JukuDashboardPage({
 
       <section className="mt-6 text-[12.5px] leading-relaxed text-[#5A5D75]">
         <p className="m-0">
-          「単元模試」の平均は、単元ごとの最高点（得点率）をならしたものです。得点は、生徒さんがログインしてサイトを開いたときに届きます。「この7日」は、直近7日間の添削・面接練習の回数と、解いた問題の数を足したものです。「解いた問題」は、生徒さんの端末の記録から数えています（その端末でログインして使った分）。
+          回数と正解の割合は、選んだ期間（いまは{period.label}
+          ）の分です。「最後に使った日」は、期間に関係なく出します。「全期間」には、招待コードを入れる前に使った分も入ります。「単元模試」の平均は、単元ごとの最高点（得点率）をならしたもので、「全期間」のときだけ出ます。得点は、生徒さんがログインしてサイトを開いたときに届きます。「解いた問題」は、生徒さんの端末の記録から数えています（その端末でログインして使った分）。
         </p>
         <p className="m-0 mt-1">
           このページに出るのは、生徒さんが自分で決めた名前と、回数・正解の割合・模試の得点・日付だけです。書いた文章の中身やメールアドレスは出ません。先生用（
@@ -249,10 +274,12 @@ export default async function JukuDashboardPage({
 
 function StudentPage({
   k,
+  p,
   org,
   d,
 }: {
   k: string;
+  p: string;
   org?: string;
   d: StudentDetail;
 }) {
@@ -275,7 +302,7 @@ function StudentPage({
         {d.name} さんの学習
       </h1>
       <Link
-        href={`/juku/dashboard?k=${encodeURIComponent(k)}`}
+        href={`/juku/dashboard?k=${encodeURIComponent(k)}&p=${p}`}
         className="mt-1 inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8]"
       >
         ← 全員の表へもどる
@@ -429,7 +456,7 @@ function StudentPage({
 
       <section className="mt-6 text-[12.5px] leading-relaxed text-[#5A5D75]">
         <p className="m-0">
-          「解いた問題」と「正解の割合」は、練習問題の記録です。「単元模試」の最高点・最後の点と「模試」の得点は、生徒さんの端末にある記録が、ログインしてサイトを開いたときに届きます
+          このページは、全期間の記録です。「解いた問題」と「正解の割合」は、練習問題の記録です。「単元模試」の最高点・最後の点と「模試」の得点は、生徒さんの端末にある記録が、ログインしてサイトを開いたときに届きます
           {d.scoresAt
             ? `（最後に届いた日：${day(d.scoresAt)}）`
             : "（まだ届いていません）"}

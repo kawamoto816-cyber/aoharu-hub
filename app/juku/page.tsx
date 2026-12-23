@@ -86,7 +86,6 @@ const DEMO: {
   name: string;
   last: string;
   quiet?: boolean;
-  week: string;
   tensaku: string;
   mensetsu: string;
   solved: string;
@@ -96,7 +95,6 @@ const DEMO: {
   {
     name: "たなか",
     last: "11/24（今日）",
-    week: "42",
     tensaku: "6回",
     mensetsu: "2回",
     solved: "180問・9単元",
@@ -106,7 +104,6 @@ const DEMO: {
   {
     name: "ゆうき",
     last: "11/23（1日前）",
-    week: "25",
     tensaku: "3回",
     mensetsu: "1回",
     solved: "96問・5単元",
@@ -117,7 +114,6 @@ const DEMO: {
     name: "さとう",
     last: "11/12（12日前）",
     quiet: true,
-    week: "0",
     tensaku: "1回",
     mensetsu: "0回",
     solved: "20問・2単元",
@@ -143,7 +139,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "先生用のページには、何が出ますか？",
-    a: "コードを入れた生徒さんごとに、最後に使った日、直近7日の利用、添削・面接練習の回数、解いた問題の数と正解の割合、単元模試の回数が出ます。名前を押すと、単元ごとの内訳（解いた数・正解の割合・単元模試と模試の得点）も見られます。書いた文章の中身やメールアドレスは出ません。",
+    a: "コードを入れた生徒さんごとに、最後に使った日、添削・面接練習の回数、解いた問題の数と正解の割合、単元模試の回数が出ます。回数は、7日間・30日間・90日間・全期間から選べます。名前を押すと、単元ごとの内訳（解いた数・正解の割合・単元模試と模試の得点）も見られます。書いた文章の中身やメールアドレスは出ません。",
   },
   {
     q: "学年のちがう生徒が、同じ教室にいます",
@@ -331,7 +327,7 @@ export default function JukuPage() {
         <div className="mt-4 overflow-hidden rounded-2xl border-[1.5px] border-[#15172B] bg-white shadow-[4px_4px_0_#1533B8]">
           <p className="m-0 flex flex-wrap justify-between gap-x-3 bg-[#15172B] px-3 py-2 text-[12px] font-black text-white">
             <span>○○学習塾　学習ダッシュボード（見本）</span>
-            <span>コードを入れた人 8 / 11人</span>
+            <span>30日間・コードを入れた人 8 / 11人</span>
           </p>
           <p className="m-0 border-b border-[#E4E2D8] bg-[#FFF8E1] px-3 py-2 text-[13px]">
             声をかけたい人（7日以上、使っていない）：
@@ -344,7 +340,6 @@ export default function JukuPage() {
                   {[
                     "名前",
                     "最後に使った日",
-                    "この7日",
                     "添削",
                     "面接練習",
                     "解いた問題",
@@ -372,7 +367,6 @@ export default function JukuPage() {
                       {r.last}
                     </td>
                     {[
-                      r.week,
                       r.tensaku,
                       r.mensetsu,
                       r.solved,
