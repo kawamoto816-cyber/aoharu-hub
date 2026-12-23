@@ -1,17 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TeamBuyButtons } from "@/components/billing/TeamBuyButtons";
+import {
+  EARLY_NAME,
+  EARLY_PER_STUDENT,
+  EARLY_PAYMENTS,
+  EARLY_UNTIL,
+  earlyMonthlyPrice,
+  MIN_STUDENTS,
+  MONTHLY_PER_STUDENT,
+  MONTHLY_PER_STUDENT_OVER10,
+  monthlyPrice,
+  yen,
+} from "@/lib/team-pass/pricing";
 
 // /juku：塾・教室向けのご案内（2026-11-24 代表の方針で作り直し）。
 // いちばんの売りは ①小1〜高3・5教科の全単元（図解の授業・単元模試・さかのぼり）と ②先生用ダッシュボード。推薦対策（添削・面接練習）も残す。
-// 料金は 2026-11-10 の判断のまま：生徒5人 14,800円／10人 24,800円・指導者1人つき・買い切り。払うのは塾・教室なのでログインは要らない。
+// 料金は月払い（lib/team-pass/pricing.ts。2026-12-24 の判断）。申し込みの画面ができるまで、本契約はメールで受ける。
 // 単元の数は lib/school の地図の数（小272・中185・高391＝848。2026-11-24 に数えた）。地図を増やしたら、ここの数字も直す。
 
 export const metadata: Metadata = {
   title:
     "塾・教室向け｜5教科の全単元と、生徒の学習が一覧で見える先生用ダッシュボード｜アオハルOS",
   description:
-    "小学校から高校まで5教科・848単元の図解の授業と単元模試、公立高校入試・共通テストの模試と過去問、志望理由書・小論文の添削と面接練習。招待コードを配るだけで、生徒ごとの利用状況が先生用のページで見られます。生徒5人まで14,800円・10人まで24,800円（2027年3月31日まで・1回払い）。",
+    "小学校から高校まで5教科・848単元の図解の授業と単元模試、公立高校入試・共通テストの模試と過去問、志望理由書・小論文の添削と面接練習。招待コードを配るだけで、生徒ごとの利用状況が先生用のページで見られます。生徒1人 月980円（税込・5人から・先生は無料）。30日間の無料お試しができます。",
   alternates: { canonical: "https://app.bluespring.co.jp/juku" },
 };
 
@@ -146,16 +157,20 @@ const FAQ: { q: string; a: string }[] = [
     a: "生徒さんは、それぞれ自分の学年・単元をえらんで進めます。小学生から高校生まで、同じ招待コードで使えます。",
   },
   {
-    q: "自動で更新されますか？",
-    a: "されません。1回払いで、2027年3月31日まで使えます。期限後の請求はありません。",
+    q: "お試しのあと、自動で本契約になりますか？",
+    a: "なりません。お試しは30日で終わり、請求もありません。続けて使いたいときに、あらためて本契約をお申し込みください。",
   },
   {
-    q: "領収書・請求書は出ますか？",
-    a: "お支払い後、Stripe（決済サービス）から領収書と請求書がメールで届きます。宛名はお支払い画面で入力できます。",
+    q: "お支払いはいつですか？",
+    a: "本契約の開始日と、その後の毎月同じ日です。本契約は1か月ごとに自動で続き、次のお支払い日の前日までにご連絡いただければ、いつでもやめられます。",
   },
   {
-    q: "人数が足りなくなったら？",
-    a: "もう1つプランをお申し込みいただくと、別の招待コードが発行されます。11人以上でまとめてご利用の場合は、pr@bluespring.co.jp までご相談ください。",
+    q: `「${EARLY_NAME}」とは何ですか？`,
+    a: `${EARLY_UNTIL}までに本契約を始めた塾・教室は、最初の${EARLY_PAYMENTS}回のお支払いが、生徒1人 月${EARLY_PER_STUDENT}円になります。${EARLY_PAYMENTS + 1}回目からは定価（1人 月${MONTHLY_PER_STUDENT}円、11人目から${MONTHLY_PER_STUDENT_OVER10}円）です。とちゅうで人数が変わっても、${EARLY_PAYMENTS}回目までは1人 月${EARLY_PER_STUDENT}円のままです。`,
+  },
+  {
+    q: "2027年3月末までの1回払いのプランを申し込んでいます",
+    a: "招待コードは、そのまま2027年3月31日までお使いいただけます。1回払いのプランの新しいお申し込みは、受け付けを終わりました。",
   },
 ];
 
@@ -539,40 +554,79 @@ export default function JukuPage() {
       <section id="ryokin" className={`${sec} scroll-mt-4`}>
         <h2 className={h2}>料金</h2>
         <p className={lead}>
-          1回払いで、生徒さんと先生が2027年3月31日まで、アオハルOSの全機能を使えます。自動更新はありません。
+          月払いです。生徒さんと先生が、アオハルOSの全機能を使えます。先生は無料です。
         </p>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {[
-            {
-              plan: "team5" as const,
-              name: "生徒5人まで",
-              price: "14,800円",
-              per: "1人あたり 2,960円",
-            },
-            {
-              plan: "team10" as const,
-              name: "生徒10人まで",
-              price: "24,800円",
-              per: "1人あたり 2,480円",
-            },
-          ].map((p) => (
-            <div
-              key={p.plan}
-              className="rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-5 shadow-[4px_4px_0_#15172B]"
-            >
-              <p className="m-0 text-sm font-bold">{p.name}＋指導者1人</p>
-              <p className="m-0 mt-1 text-3xl font-black">{p.price}</p>
-              <p className="m-0 mt-1 text-xs text-[#5A5D73]">
-                税込・1回払い・2027年3月31日まで・{p.per}
-              </p>
-              <TeamBuyButtons plan={p.plan} />
-            </div>
-          ))}
+        <div className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-5 shadow-[4px_4px_0_#15172B]">
+          <p className="m-0 text-sm font-bold">生徒1人（{MIN_STUDENTS}人から）</p>
+          <p className="m-0 mt-1 text-3xl font-black">
+            月{MONTHLY_PER_STUDENT}円
+          </p>
+          <p className="m-0 mt-1 text-xs text-[#5A5D73]">
+            税込・11人目からは1人 月{MONTHLY_PER_STUDENT_OVER10}
+            円・いつでも解約できます
+          </p>
         </div>
-        <p className="mt-3 text-xs text-[#5A5D73]">
-          お支払いはクレジットカード・PayPay
-          など（Stripe）。お支払い後すぐに、招待コードと先生用のページのURLが表示され、メールでも届きます。11人以上でのご利用は、pr@bluespring.co.jp
-          までご相談ください。
+        <div className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#1533B8] p-5 text-white shadow-[4px_4px_0_#15172B]">
+          <p className="m-0 inline-block rounded-full bg-[#FFE45C] px-3 py-1 text-[12.5px] font-black text-[#15172B]">
+            {EARLY_UNTIL}までに開始
+          </p>
+          <p className="m-0 mt-2 text-[24px] font-black leading-snug">
+            {EARLY_NAME}
+          </p>
+          <p className="m-0 mt-1 text-[15px] font-bold leading-relaxed">
+            最初の{EARLY_PAYMENTS}回のお支払いが、生徒1人{" "}
+            <span className="whitespace-nowrap text-[20px] text-[#FFE45C]">
+              月{EARLY_PER_STUDENT}円
+            </span>
+            になります。
+          </p>
+        </div>
+
+        <div className="mt-5 overflow-hidden rounded-2xl border-[1.5px] border-[#15172B] bg-white">
+          <table className="w-full border-collapse text-left text-[14px] tabular-nums">
+            <thead>
+              <tr className="border-b-[1.5px] border-[#15172B] text-[12px]">
+                <th className="px-3 py-2">生徒</th>
+                <th className="px-3 py-2">定価（月）</th>
+                <th className="bg-[#FFF8E1] px-3 py-2">{EARLY_NAME}（月）</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[5, 10, 20, 30].map((n) => (
+                <tr
+                  key={n}
+                  className="border-b border-[#E4E2D8] last:border-0"
+                >
+                  <td className="px-3 py-2 font-black">{n}人</td>
+                  <td className="px-3 py-2">{yen(monthlyPrice(n))}</td>
+                  <td className="bg-[#FFF8E1] px-3 py-2 font-black text-[#1533B8]">
+                    {yen(earlyMonthlyPrice(n))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul className="m-0 mt-3 list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-[#3A3D55]">
+          <li>
+            開始日は自由に選べます。お支払いは開始日と、その後の毎月同じ日です（例：1月8日に始めると、毎月8日）。その日がない月は、月末日になります。
+          </li>
+          <li>
+            生徒さんを増やすときは、すぐに使えて、料金は次のお支払い日から変わります。減らすときも、次のお支払い日からです。
+          </li>
+          <li>
+            やめるときは、次のお支払い日の前日までにご連絡ください。その後の請求はありません。
+          </li>
+        </ul>
+        <a
+          href="mailto:pr@bluespring.co.jp?subject=%E3%82%A2%E3%82%AA%E3%83%8F%E3%83%ABOS%20%E6%9C%AC%E5%A5%91%E7%B4%84%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF&body=%E5%A1%BE%E3%83%BB%E6%95%99%E5%AE%A4%E3%81%AE%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E7%94%9F%E5%BE%92%E3%81%AE%E4%BA%BA%E6%95%B0%EF%BC%885%E4%BA%BA%E3%81%8B%E3%82%89%EF%BC%89%EF%BC%9A%0A%E5%A7%8B%E3%82%81%E3%81%9F%E3%81%84%E6%97%A5%EF%BC%9A%0A"
+          className="mt-4 flex min-h-[52px] items-center justify-center rounded-[14px] bg-[#15172B] px-4 text-center text-[15px] font-black text-white no-underline"
+        >
+          本契約をメールで申し込む
+        </a>
+        <p className="mt-2 text-xs leading-relaxed text-[#5A5D73]">
+          メールアプリが開きます。開かないときは、塾・教室の名前、生徒さんの人数、始めたい日を
+          pr@bluespring.co.jp へお送りください。お支払い方法と招待コードをご案内します。
         </p>
         <div
           id="otameshi"

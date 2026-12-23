@@ -188,7 +188,7 @@ export function ShindanForm() {
           </table>
           <p className="mb-0 mt-3 text-xs text-[#5A5D73]">点数の低い順です。生徒が自分のスマホで「直す → もう一度添削」を何度でもくり返せるのが、塾向けプランです。</p>
           <a href="/juku" className="mt-4 flex min-h-[48px] items-center justify-center rounded-xl bg-[#FFE45C] text-sm font-black text-[#15172B] no-underline shadow-[0_3px_0_#15172B]">
-            塾向けプラン（生徒5人 14,800円〜）を見る
+            塾向けプラン（生徒1人 月980円）を見る
           </a>
         </div>
       )}
