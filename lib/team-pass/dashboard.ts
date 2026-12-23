@@ -301,9 +301,12 @@ export const isWeak = (u: UnitRow) =>
 export async function loadStudentDetail(
   pass: TeamPass,
   no: number,
+  /** これより新しい記録だけを数える（報告文の期間）。0 なら全期間 */
+  since = 0,
 ): Promise<StudentDetail | null> {
   const userId = pass.users[no - 1];
   if (!userId) return null;
+  const inside = (at: string) => Date.parse(at) >= since;
   const missing: string[] = [];
   const db = getSupabaseAdmin();
 
@@ -329,6 +332,7 @@ export async function loadStudentDetail(
         .range(from, to),
     );
     for (const x of log) {
+      if (!inside(x.created_at)) continue;
       const group = AI_KIND[x.app_key]?.group;
       const done = !!group && DONE_ACTIONS.has(x.action);
       if (!group) ai.otherAi++;
@@ -363,7 +367,7 @@ export async function loadStudentDetail(
         .order("updated_at", { ascending: false })
         .range(from, to),
     );
-    cards = log.length;
+    cards = log.filter((x) => inside(x.updated_at)).length;
   } catch {
     missing.push("カード");
   }
@@ -405,6 +409,7 @@ export async function loadStudentDetail(
       correct: number;
       moshi: number;
     }[]) {
+      if (!inside(x.at)) continue;
       const r = row(x.unit);
       r.solved += x.solved;
       r.correct += x.correct;
@@ -421,8 +426,9 @@ export async function loadStudentDetail(
     const snap = (await loadScores([userId])).get(userId);
     if (snap) {
       scoresAt = snap.at || null;
-      exams = [...snap.exams].sort((a, b) => (a.at < b.at ? 1 : -1));
-      for (const [unit, m] of Object.entries(snap.moshi)) {
+      exams = snap.exams.filter((e) => inside(e.at)).sort((a, b) => (a.at < b.at ? 1 : -1));
+      // 単元模試の最高点は、いつの点か分からないので、全期間のときだけ使う
+      for (const [unit, m] of since ? [] : Object.entries(snap.moshi)) {
         const r = row(unit);
         r.moshi = Math.max(r.moshi, m.c);
         r.best = m.best;
