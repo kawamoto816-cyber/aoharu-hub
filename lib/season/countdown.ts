@@ -4,7 +4,7 @@ import { KOKO_GUIDES } from "@/lib/koko/guide";
 // 日づけは、公式の資料で確かめたものだけ：
 //  ・大学入学共通テスト 2027年1月16日・17日（文部科学省の実施要項。12/16 確認）
 //  ・英検 2026年度第3回 一次試験（本会場）2027年1月24日（日本英語検定協会。12/19 確認）
-//  ・公立高校の学力検査：県別ガイド（lib/koko/guide.ts。各教育委員会の実施要綱を 12/16 に確認）の日程から書き写したもの。
+//  ・公立高校の学力検査：県別ガイド（lib/koko/guide.ts。各教育委員会の実施要綱を 12/16・12/20・12/24 に確認）の日程から書き写したもの。
 //    大阪府の一般入学者選抜の学力検査の日は確かめていないので、入れない。
 
 export interface CountdownItem {
@@ -22,6 +22,18 @@ export interface CountdownItem {
 
 /** 県別ガイドの id → 学力検査の日（ガイドの「日程」に書いてある日と同じ）と、その呼び名 */
 const KOKO_EXAM: Record<string, { date: string; dateText: string; name: string }> = {
+  miyazaki: { date: "2027-03-03", dateText: "2027年3月3日（水）", name: "一般入学者選抜の学力検査（1日目）" },
+  oita: { date: "2027-03-03", dateText: "2027年3月3日（水）", name: "一般入学者選抜の学力検査" },
+  fukui: { date: "2027-02-18", dateText: "2027年2月18日（木）", name: "一般選抜の学力検査（1日目）" },
+  toyama: { date: "2027-03-09", dateText: "2027年3月9日（火）", name: "一般選抜の学力検査（1日目）" },
+  yamagata: { date: "2027-03-07", dateText: "2027年3月7日（日）", name: "後期（一般）選抜の学力検査" },
+  tokushima: { date: "2027-03-03", dateText: "2027年3月3日（水）", name: "一般選抜の学力検査" },
+  saga: { date: "2027-03-02", dateText: "2027年3月2日（火）", name: "一般選抜の学力検査（1日目）" },
+  kagawa: { date: "2027-03-09", dateText: "2027年3月9日（火）", name: "一般選抜の学力検査" },
+  ishikawa: { date: "2027-03-09", dateText: "2027年3月9日（火）", name: "一般入学の学力検査（1日目）" },
+  shimane: { date: "2027-03-03", dateText: "2027年3月3日（水）", name: "一般選抜の学力検査" },
+  tottori: { date: "2027-03-04", dateText: "2027年3月4日（木）", name: "一般入学者選抜の学力検査" },
+  yamanashi: { date: "2027-03-03", dateText: "2027年3月3日（水）", name: "後期募集の学力検査" },
   iwate: { date: "2027-03-04", dateText: "2027年3月4日（木）", name: "一般入学者選抜の学力検査" },
   nagasaki: { date: "2027-02-16", dateText: "2027年2月16日（火）・17日（水）", name: "一般選抜の学力検査" },
   ehime: { date: "2027-03-04", dateText: "2027年3月4日（木）・5日（金）", name: "一般入学者選抜の学力検査" },
