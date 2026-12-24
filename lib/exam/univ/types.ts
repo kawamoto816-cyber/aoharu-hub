@@ -7,7 +7,7 @@ import type { ExamPoolSection } from "../pool/types";
 // sections の各大問は poolTag `${key}:<番号>` で、同じ tag の pool の節だけから組む。tag ごとに節を2つ以上・B の問題を多めに書き、
 // pick で毎回ちがう組み合わせになるようにする (同じ回は同じ問題・おまかせは毎回ちがう)。
 
-export type UnivTier = "早慶上智" | "MARCH" | "国公立";
+export type UnivTier = "早慶上智" | "MARCH" | "関関同立" | "国公立";
 export type UnivKamoku =
   | "英語"
   | "国語"

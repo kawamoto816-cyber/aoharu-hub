@@ -49,8 +49,8 @@ export default function Page() {
         units[id] = { name: v.name, ...(hasUnitMoshi(id) ? { moshi: unitMoshiHref(id) } : {}) };
       }
   }
-  // 一覧は 国公立 → 早慶上智 → MARCH の順（2次の受験生がいちばん多く使うので国公立を先に）
-  const order = ["国公立", "早慶上智", "MARCH"];
+  // 一覧は 国公立 → 早慶上智 → MARCH → 関関同立 の順（2次の受験生がいちばん多く使うので国公立を先に）
+  const order = ["国公立", "早慶上智", "MARCH", "関関同立"];
   const univs = [...byUniv.values()].sort((a, b) => order.indexOf(a.tier ?? "") - order.indexOf(b.tier ?? ""));
   return (
     <StationShell
