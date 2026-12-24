@@ -22,7 +22,7 @@ export interface CourseSubject {
 
 export interface CourseUniv {
   univ: string;
-  /** 国公立・早慶上智・MARCH など（一覧の見出し） */
+  /** 国公立・早慶上智・MARCH・関関同立 など（一覧の見出し） */
   tier?: string;
   subjects: CourseSubject[];
 }
