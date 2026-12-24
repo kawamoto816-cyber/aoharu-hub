@@ -1,3 +1,4 @@
+import { withWinter } from "@/lib/sales/winter";
 import { FOLLOWUP, FOLLOWUP_AFTER_DAYS, FOLLOWUP_BODY, FOLLOWUP_DAILY, followupStatus, getFollowupAuto } from "@/lib/sales/campaign-followup";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -292,8 +293,8 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
           )}
           <details className="mt-3 rounded-xl border border-slate-200 bg-white p-4">
             <summary className="cursor-pointer text-sm font-bold">フォームに入れる文面</summary>
-            <p className="mt-2 text-xs text-slate-500">件名の欄があるフォームには、メールと同じ件名を入れます。</p>
-            <pre className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed">{CAMPAIGN_FORM_BODY}</pre>
+            <p className="mt-2 text-xs text-slate-500">件名の欄があるフォームには、メールと同じ件名を入れます。冬休みの宿題セットの案内は、1月6日までに送る分だけに入ります（列に並んでいる分にも、送る直前に足します）。</p>
+            <pre className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed">{withWinter(CAMPAIGN_FORM_BODY, "form")}</pre>
             <p className="mt-2 rounded-lg bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
               以前に送った塾には、2段落目（「はじめてご連絡します…」）だけを、次の文に変えます：
               <br />
@@ -308,7 +309,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
         <b>件名：</b>
         {CAMPAIGN.subject}
       </p>
-      <pre className="mt-2 whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-4 text-[13px] leading-relaxed">{CAMPAIGN_BODY}</pre>
+      <pre className="mt-2 whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-4 text-[13px] leading-relaxed">{withWinter(CAMPAIGN_BODY, "mail")}</pre>
       <p className="mt-2 rounded-lg bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
         「はじめて」の宛先には、2段落目（「以前、志望理由書の添削について…」）だけを、次の文に変えて送ります：
         <br />
@@ -401,7 +402,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
         <b>件名（案）：</b>
         {FOLLOWUP.subject}
       </p>
-      <pre className="mt-2 whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-4 text-[13px] leading-relaxed">{FOLLOWUP_BODY}</pre>
+      <pre className="mt-2 whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-4 text-[13px] leading-relaxed">{withWinter(FOLLOWUP_BODY, "followup")}</pre>
     </main>
   );
 }

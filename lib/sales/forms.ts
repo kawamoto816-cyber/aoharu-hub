@@ -1,3 +1,4 @@
+import { withWinter } from "@/lib/sales/winter";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { markLeadContacted } from "./outreach";
 import { formKey, isUsableFormUrl } from "./contact";
@@ -22,6 +23,8 @@ export interface PendingForm {
   company: string;
   subject: string;
   body: string;
+  /** 季節の案内を足す前の文（字数の上限で入らないフォームには、こちらで送る） */
+  plain?: string;
 }
 
 export type FormResultStatus = "sent" | "skipped" | "failed";
@@ -100,7 +103,9 @@ export async function listPendingForms(limit = 30): Promise<PendingForm[]> {
     }
     seen.add(formKey(r.recipient));
     if (host) hostsToday.add(host);
-    out.push({ id: r.id, url: r.recipient, company, subject: r.subject ?? "", body: r.body ?? "" });
+    const plain = r.body ?? "";
+    const body = isCampaign(r.source) ? withWinter(plain, "form") : plain;
+    out.push({ id: r.id, url: r.recipient, company, subject: r.subject ?? "", body, ...(body !== plain ? { plain } : {}) });
     if (out.length >= limit) break;
   }
   return out;

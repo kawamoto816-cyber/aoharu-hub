@@ -1,3 +1,4 @@
+import { withWinter } from "@/lib/sales/winter";
 import { addMailSkips } from "./volume";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { jstNow } from "@/lib/social/queue";
@@ -180,7 +181,7 @@ export async function runFollowupAuto(now = new Date()): Promise<{ sent: number;
       skipDead += 1;
       continue;
     }
-    const it: OutreachItem = { method: "email", to: t.email, company: t.company, subject: FOLLOWUP.subject, body: FOLLOWUP_BODY };
+    const it: OutreachItem = { method: "email", to: t.email, company: t.company, subject: FOLLOWUP.subject, body: withWinter(FOLLOWUP_BODY, "followup") };
     try {
       const r = await sendEmail(it);
       await recordOutreach({ ...it, recipient: it.to, status: "sent", external_id: r.id, source: SOURCE });

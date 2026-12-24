@@ -1,3 +1,4 @@
+import { withWinter } from "@/lib/sales/winter";
 import { addMailSkips } from "./volume";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
@@ -336,7 +337,7 @@ const item = (to: string, company: string, first = false): OutreachItem => ({
   to,
   company,
   subject: CAMPAIGN.subject,
-  body: campaignBody(first),
+  body: withWinter(campaignBody(first), "mail"),
 });
 
 export interface CampaignRun {

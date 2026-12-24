@@ -33,11 +33,11 @@ const tel = (x) => form(row("電話番号 必須", x));
 
 (async () => {
   const b = await chromium.launch();
-  const fill = async (html, body = "本文") => {
+  const fill = async (html, body = "本文", plain) => {
     const p = await b.newPage();
     await p.setContent(html);
     await p.addScriptTag({ content: FILL });
-    const r = await p.evaluate((a) => fillForm(a), { P, subject: "件名", body });
+    const r = await p.evaluate((a) => fillForm(a), { P, subject: "件名", body, plain });
     return { p, r };
   };
   const val = async (html, sel2, body) => {
@@ -65,6 +65,13 @@ const tel = (x) => form(row("電話番号 必須", x));
   {
     const { p, r } = await fill(form(row("件名", '<input name="sub">')).replace("<textarea name=b></textarea>", '<textarea name=b maxlength="200"></textarea>'), "あ".repeat(300));
     eq("文字数の上限で見送り", r.miss.some((x) => x.startsWith("本文の文字数の上限")), true);
+    await p.close();
+  }
+
+  // 冬休みの案内を足した文が入らないときは、元の文で送る（2026-12-24）
+  for (const [max, want] of [[400, 300], [250, 200], [150, 0]]) {
+    const { p, r } = await fill(form(row("件名", '<input name="sub">')).replace("<textarea name=b></textarea>", `<textarea name=b maxlength="${max}"></textarea>`), "あ".repeat(300), "い".repeat(200));
+    eq(`上限${max}字：入る文の長さ`, [(await p.inputValue("[name=b]")).length, r.miss.length > 0], [want, want === 0]);
     await p.close();
   }
 
