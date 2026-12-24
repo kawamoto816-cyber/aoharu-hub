@@ -56,6 +56,7 @@ export default async function Page({ params }: { params: Promise<{ grade: string
   const more = [
     { href: testMakerHref(g.key), label: k ? "範囲《はんい》テストメーカー（テストの 範囲《はんい》の 単元《たんげん》を えらんで 印刷《いんさつ》）" : "範囲テストメーカー（テスト範囲の単元をえらんで印刷）" },
     { href: jigakuHref(g.key), label: k ? `${g.label}の 自学《じがく》ノートの ネタ` : `${g.label}の自主学習ノートのネタ` },
+    { href: `/learn/toki-koshu/${g.key}`, label: k ? `${g.label}の 冬期講習《とうきこうしゅう》（0円《えん》・14日《か》の 時間割《じかんわり》）` : `${g.label}の冬期講習（0円・14日の時間割）` },
     { href: "/learn/fuyu", label: k ? "冬休《ふゆやす》みの 学習計画《がくしゅうけいかく》メーカー（14日《か》の 計画表《けいかくひょう》）" : "冬休みの学習計画メーカー（14日の計画表）" },
     ...(g.key === "chu3"
       ? [

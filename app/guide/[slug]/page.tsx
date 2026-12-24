@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuideCta, GuideStickyCta } from "@/components/GuideCta";
 import { SeasonPassOffer } from "@/components/billing/SeasonPassOffer";
+import { TokiBand } from "@/components/course/TokiBand";
 import { KyotsuBridge } from "@/components/lecture/v2/KyotsuBridge";
 import { GUIDE_ARTICLES, TOPIC_LABEL, loadGuideArticle, loadGuideArticles, pickRelated } from "@/lib/guide";
 import type { GuideBlock } from "@/lib/guide/types";
@@ -152,6 +153,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   return (
     <main className="flex-1">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {article.segment !== "highschool" && <TokiBand />}
       <article className="mx-auto max-w-3xl px-6 pt-12 pb-16 sm:pt-16">
         <nav aria-label="パンくず" className="text-xs text-slate-500">
           <Link href="/" className="hover:text-slate-800">

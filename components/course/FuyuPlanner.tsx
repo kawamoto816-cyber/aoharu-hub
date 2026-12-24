@@ -1,72 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
-import { defaultUpto, fuyuPlan, fuyuUnits, FUYU_DAYS, type FuyuGrade, type FuyuSet } from "@/lib/course/fuyu";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Rich } from "@/components/lecture/Rich";
+import { defaultUpto, fuyuUnits, FUYU_DAYS, type FuyuGrade, type FuyuSet } from "@/lib/course/fuyu";
+import { certHref, tokiPlan, tokiTestHref, type TokiDay, type TokiStep } from "@/lib/course/toki";
+import { patchToki, saveToki, useToki, type TokiSaved } from "@/lib/course/tokiStore";
 import { todayJst } from "@/lib/report/card";
-import { lectureV2Href } from "@/lib/lecture/v2";
 import { useAllFlow } from "@/lib/lecture/unitFlow";
 import { trackEvent } from "@/lib/analytics";
+import css from "./toki.module.css";
 
-// 冬休みの学習計画メーカーの画面（2026-12-19 流入づくり F5）。
-// えらんだ学年・教科・「ここまで習った」・始める日は、この端末だけに保存する（名前・学校は聞かない。サーバーには送らない）。
+// 冬休みの学習計画メーカー（2026-12-19 流入づくり F5）と、冬期講習の時間割（2026-12-24）の画面。
+// 時間割がまだない人には、えらぶ画面（Setup）。ある人には、きょうのコマ・出席スタンプ・時間割（PlanView）を出す。
+// えらんだ学年・教科・範囲・始める日・スタンプは、この端末だけに保存する（名前・学校は聞かない。サーバーには送らない）。
+// スタンプは「何日目」におす（日づけではない）。休んだ日があっても、つづきから始められる。
 
-interface Saved {
-  grade: string;
-  sets: string[];
-  upto: Record<string, number>;
-  start: string;
-}
-
-const KEY = "aoharu_fuyu_v1";
-const EVENT = "aoharu-fuyu";
-const subscribe = (cb: () => void) => {
-  window.addEventListener(EVENT, cb);
-  window.addEventListener("storage", cb);
-  return () => {
-    window.removeEventListener(EVENT, cb);
-    window.removeEventListener("storage", cb);
-  };
-};
-const readRaw = () => {
-  try {
-    return localStorage.getItem(KEY) ?? "";
-  } catch {
-    return "";
-  }
-};
-const parse = (raw: string): Saved | null => {
-  try {
-    const s = raw ? (JSON.parse(raw) as Saved) : null;
-    return s && typeof s.grade === "string" && typeof s.start === "string" && Array.isArray(s.sets) && s.sets.every((x) => typeof x === "string") && typeof s.upto === "object" && s.upto !== null ? s : null;
-  } catch {
-    return null;
-  }
-};
-const save = (s: Saved | null) => {
-  try {
-    if (s) localStorage.setItem(KEY, JSON.stringify(s));
-    else localStorage.removeItem(KEY);
-  } catch {
-    /* 保存できない端末では、その場だけ */
-  }
-  window.dispatchEvent(new Event(EVENT));
-};
+const noop = () => () => {};
 const fmt = (d: string) => `${+d.slice(5, 7)}月${+d.slice(8, 10)}日（${"日月火水木金土"[new Date(`${d}T00:00:00Z`).getUTCDay()]}）`;
 const btn = "min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] px-3.5 text-[14px] font-black";
 
-export function FuyuPlanner({ grades, qr }: { grades: FuyuGrade[]; qr?: ReactNode }) {
-  const raw = useSyncExternalStore(subscribe, readRaw, () => "");
-  const today = useSyncExternalStore(subscribe, () => todayJst(), () => "");
-  const saved = parse(raw);
+export function FuyuPlanner({ grades, qr, intro }: { grades: FuyuGrade[]; qr?: ReactNode; intro?: ReactNode }) {
+  const saved = useToki();
+  const today = useSyncExternalStore(noop, () => todayJst(), () => "");
   const grade = saved && grades.find((g) => g.key === saved.grade);
-  const sets = grade ? grade.sets.filter((s) => saved!.sets.includes(s.id)) : [];
-  if (!today) return null;
-  return saved && grade && sets.length ? <PlanView grade={grade} sets={sets} saved={saved} today={today} qr={qr} /> : <Setup grades={grades} today={today} />;
+  const sets = grade ? saved.sets.map((id) => grade.sets.find((s) => s.id === id)).filter((s): s is FuyuSet => !!s) : [];
+  if (today && saved && grade && sets.length) return <PlanView key={`${saved.grade}${saved.start}${saved.sets.join()}`} grade={grade} sets={sets} saved={saved} today={today} qr={qr} />;
+  return (
+    <>
+      {intro}
+      {today && <Setup grades={grades} today={today} />}
+    </>
+  );
 }
 
 function Setup({ grades, today }: { grades: FuyuGrade[]; today: string }) {
-  const [key, setKey] = useState<string | null>(null);
+  // 高校の科目えらびなど、ほかのページから ?g=<学年> で来たときは、その学年をえらんだ状態で開く
+  const [key, setKey] = useState<string | null>(() => new URLSearchParams(window.location.search).get("g"));
   const [picked, setPicked] = useState<string[]>([]);
   const [upto, setUpto] = useState<Record<string, number>>({});
   const [start, setStart] = useState(today);
@@ -156,14 +126,15 @@ function Setup({ grades, today }: { grades: FuyuGrade[]; today: string }) {
           </label>
           <input id="fuyu-start" type="date" min={today} value={start} onChange={(e) => setStart(e.target.value || today)} className="mt-2 block min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3 text-[16px]" />
           <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#3A3D55]">
-            復習する単元：{units.length}（1日 {perDay <= 1 ? "1" : `1〜${perDay}`}単元）。7日目と14日目は、一問一答テストでたしかめます。
+            復習する単元：{units.length}（1日 {perDay <= 1 ? "1" : `1〜${perDay}`}単元）。7日目と14日目は、学んだ単元だけのたしかめテストです。
           </p>
           {perDay >= 4 && <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed text-[#B42318]">1日の単元が多めです。教科をへらすか、「ここまで」を手前にすると、続けやすくなります。</p>}
           <button
             type="button"
             onClick={() => {
               trackEvent("fuyu_plan_make", { grade: g.key, sets: sets.length, units: units.length });
-              save({ grade: g.key, sets: sets.map((s) => s.id), upto: Object.fromEntries(sets.map((s) => [s.id, Math.min(s.units.length, Math.max(1, upto[s.id] ?? defaultUpto(s.units.length, g.byGrade)))])), start });
+              const range = Object.fromEntries(sets.map((s) => [s.id, Math.min(s.units.length, Math.max(1, upto[s.id] ?? defaultUpto(s.units.length, g.byGrade)))]));
+              saveToki({ grade: g.key, sets: sets.map((s) => s.id), upto: range, start, days: tokiPlan(units, start).map((d) => d.steps.map((x) => x.id)) });
             }}
             className={`${btn} mt-4 w-full bg-[#FFE45C]`}
           >
@@ -175,134 +146,228 @@ function Setup({ grades, today }: { grades: FuyuGrade[]; today: string }) {
   );
 }
 
-function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: FuyuSet[]; saved: Saved; today: string; qr?: ReactNode }) {
+const tokiKey = (g: string) => (g[0] === "e" ? `sho${g.slice(1)}` : g[0] === "j" ? `chu${g.slice(1)}` : "ko");
+
+function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: FuyuSet[]; saved: TokiSaved; today: string; qr?: ReactNode }) {
   const flows = useAllFlow();
-  const units = fuyuUnits(sets, saved.upto, grade.byGrade);
-  const plan = fuyuPlan(units, saved.start);
-  const kyokaOf = new Map(units.map((u) => [u.id, u.kyoka]));
-  const done = (unit: string) => {
-    const f = flows[unit];
-    return !!f && ((f.post?.length ?? 0) > 0 || !!f.teach);
+  const kids = grade.key[0] === "e";
+  const k = (kid: string, std: string) => <Rich text={kids ? kid : std} />;
+  const units = fuyuUnits(sets, saved.upto, grade.byGrade, saved.from);
+  const days = tokiPlan(units, saved.start);
+  const ids = days.map((d) => d.steps.map((s) => s.id));
+  const same = JSON.stringify(ids) === JSON.stringify(saved.days);
+  const [fresh, setFresh] = useState<number | null>(null);
+  const [ask, setAsk] = useState(false);
+
+  // 前からある計画（時間割の並びを保存していなかったもの）と、単元が足されて並びが変わったものを、いまの並びにそろえる
+  useEffect(() => {
+    if (!same) patchToki(() => ({ days: ids }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [same]);
+
+  const manual = new Set(saved.done ?? []);
+  const isDone = (s: TokiStep) => {
+    const f = s.unit ? flows[s.unit] : undefined;
+    return manual.has(s.id) || (s.kind === "unit" && !!f && ((f.post?.length ?? 0) > 0 || !!f.teach)) || (s.kind === "teach" && !!f?.teach);
   };
-  const start = saved.start;
-  return (
-    <div className="mt-6 print:mt-0">
-      <div className="rounded-[18px] border-[1.5px] border-[#15172B] bg-[#15172B] p-4 text-white print:hidden">
-        <p className="m-0 text-[12px] font-black tracking-wider text-[#FFE45C]">
-          {grade.label}・冬休みの{FUYU_DAYS}日
-        </p>
-        <p className="m-0 mt-1 text-[22px] font-black">{start > today ? `${fmt(start)}から` : `${fmt(start)}に始めた`}</p>
-        <p className="m-0 mt-1 text-[13px] text-white/80">
-          {sets.map((s) => s.label).join("・")}　単元：{units.length}・できた：{units.filter((u) => done(u.id)).length}
-        </p>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2 print:hidden">
+  const stamps = saved.stamps ?? {};
+  const count = days.filter((d) => stamps[d.day]).length;
+  const cur = days.find((d) => !stamps[d.day]);
+  const learned = days.flatMap((d) => d.steps).filter((s) => s.kind === "unit" && isDone(s)).length;
+  const lastStamp = Object.values(stamps).sort().at(-1) ?? today;
+
+  const press = (d: TokiDay) => {
+    patchToki((s) => ({ stamps: { ...s.stamps, [d.day]: today } }));
+    setFresh(d.day);
+    trackEvent("toki_stamp", { day: d.day });
+    if (count + 1 === 3) trackEvent("toki_stamp3");
+    if (count + 1 === days.length) trackEvent("toki_shuryo", { grade: grade.key });
+  };
+  const toggle = (s: TokiStep) => patchToki((v) => ({ done: (v.done ?? []).includes(s.id) ? (v.done ?? []).filter((x) => x !== s.id) : [...(v.done ?? []), s.id] }));
+
+  const row = (s: TokiStep) => {
+    const done = isDone(s);
+    const href = s.kind === "unit" ? `/learn/lecture/${s.unit}` : s.kind === "teach" ? `/learn/lecture/${s.unit}#lec-teach` : s.kind === "sheet" ? `/learn/worksheet/${s.unit}` : tokiTestHref(tokiKey(grade.key), s.t ?? 1);
+    const tag = s.kind === "unit" ? k("授業《じゅぎょう》", "授業") : s.kind === "teach" ? k("教《おし》える", "教える") : s.kind === "sheet" ? "プリント" : "テスト";
+    const score = s.t ? saved.scores?.[s.t] : undefined;
+    return (
+      <li key={s.id} className="flex items-stretch gap-1.5">
+        <Link
+          href={href}
+          onClick={() => trackEvent("toki_koma_open", { kind: s.kind })}
+          className={`flex min-h-[52px] flex-1 items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] px-3 py-1.5 text-[14.5px] font-black leading-snug text-[#15172B] no-underline ${s.kind === "test" ? "bg-[#FFE45C]" : "bg-white"}`}
+        >
+          <span>
+            <span className="mr-1.5 text-[11.5px] text-[#1533B8]">
+              {s.kyoka && `${s.kyoka}・`}
+              {tag}
+            </span>
+            <span className="block">{s.kind === "teach" ? k(`ハルに「${s.name}」を 教《おし》える`, `ハルに「${s.name}」を教える`) : s.name}</span>
+            {score && <span className="block text-[12px] font-bold text-[#3A3D55]">できた {score[0]}／{score[1]}</span>}
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
         <button
           type="button"
-          onClick={() => {
-            trackEvent("fuyu_print", { units: units.length });
-            window.print();
-          }}
-          className={`${btn} bg-[#FFE45C]`}
+          aria-pressed={done}
+          aria-label={`${s.name}：できた`}
+          onClick={() => toggle(s)}
+          className={`flex w-[58px] shrink-0 flex-col items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] text-[11px] font-black ${done ? "bg-[#1533B8] text-white" : "bg-white text-[#3A3D55]"}`}
         >
-          計画表を印刷する
+          <span aria-hidden="true" className="text-[17px] leading-none">{done ? "✓" : "□"}</span>
+          できた
         </button>
-        <button type="button" onClick={() => save(null)} className={`${btn} bg-white`}>
-          えらび直す
-        </button>
+      </li>
+    );
+  };
+
+  return (
+    <div className="print:mt-0">
+      <div className="print:hidden">
+        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">{k("アオハル冬期講習《とうきこうしゅう》", "アオハル冬期講習")}</p>
+        <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">
+          {grade.label}　{k("わたしの 時間割《じかんわり》", "わたしの時間割")}
+        </h1>
+        <p className="m-0 mt-1 text-[13px] font-bold text-[#3A3D55]">{sets.map((s) => s.label).join("・")}</p>
+
+        {/* 出席カード */}
+        <section aria-label="出席カード" className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-3.5 shadow-[3px_3px_0_#15172B]">
+          <p className="m-0 flex items-baseline justify-between text-[14px] font-black">
+            <span>{k("出席《しゅっせき》カード", "出席カード")}</span>
+            <span className="text-[#1533B8]">{count}／{days.length}</span>
+          </p>
+          <ol className="m-0 mt-2.5 grid list-none grid-cols-7 gap-1.5 p-0">
+            {days.map((d) => {
+              const on = stamps[d.day];
+              return (
+                <li key={d.day} className={`relative flex aspect-square items-center justify-center rounded-full border-[1.5px] ${d.day === cur?.day ? "border-[#15172B] bg-[#FFFBE6]" : on ? "border-transparent" : "border-dashed border-[#C9C6B4]"}`}>
+                  {on ? (
+                    <span className={`flex h-full w-full rotate-[-10deg] flex-col items-center justify-center rounded-full border-[2.5px] border-[#D9341F] text-[#D9341F] ${fresh === d.day ? css.pon : ""}`}>
+                      <span className="text-[12px] font-black leading-none">出席</span>
+                      <span className="mt-0.5 text-[9.5px] font-bold leading-none">{+on.slice(5, 7)}/{+on.slice(8, 10)}</span>
+                    </span>
+                  ) : (
+                    <span className="text-[13px] font-black text-[#6B6D80]">{d.day}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        {/* きょうのコマ */}
+        {cur ? (
+          <section id="kyou" aria-labelledby="kyou-h" className="mt-5 scroll-mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4">
+            <h2 id="kyou-h" className="m-0 text-[20px] font-black">
+              {cur.day}{k("日目《にちめ》の コマ", "日目のコマ")}
+            </h2>
+            <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
+              {cur.steps[0].kind === "test"
+                ? k("学《まな》んだ 単元《たんげん》だけの テストです。まちがえた 単元は、前《まえ》の 学年《がくねん》まで もどれます。", "学んだ単元だけのテストです。まちがえた単元は、前の学年までもどれます。")
+                : k("1つ できたら、スタンプが おせます。紙《かみ》で やったときは「できた」を おしてください。", "1つできたら、スタンプがおせます。紙でやったときは「できた」をおしてください。")}
+            </p>
+            <ul className="m-0 mt-3 grid list-none gap-2 p-0">{cur.steps.map(row)}</ul>
+            <button
+              type="button"
+              disabled={!cur.steps.some(isDone)}
+              onClick={() => press(cur)}
+              className="mt-3.5 min-h-[56px] w-full rounded-[14px] border-[1.5px] border-[#15172B] bg-[#D9341F] px-4 text-[17px] font-black text-white shadow-[3px_3px_0_#15172B] active:translate-y-0.5 active:shadow-none disabled:bg-[#E4E2D8] disabled:text-[#5A5D73] disabled:shadow-none"
+            >
+              {k("出席《しゅっせき》スタンプを おす", "出席スタンプをおす")}
+            </button>
+            {fresh !== null && (
+              <p role="status" className="m-0 mt-2.5 text-[13.5px] font-bold leading-relaxed">
+                {fresh}{k("日目《にちめ》の スタンプを おしました。つづきは、あしたでも いまでも だいじょうぶです。", "日目のスタンプをおしました。続きは、明日でも、いまでも大丈夫です。")}
+              </p>
+            )}
+          </section>
+        ) : (
+          <section id="kyou" aria-labelledby="kyou-h" className="mt-5 scroll-mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#15172B] p-5 text-white">
+            <p className="m-0 text-[13px] font-black text-[#FFE45C]">{days.length}{k("日ぶん、ぜんぶ", "日ぶん、ぜんぶ")}</p>
+            <h2 id="kyou-h" className="m-0 mt-1 text-[22px] font-black">{k("冬期講習《とうきこうしゅう》を 修了《しゅうりょう》しました", "冬期講習を修了しました")}</h2>
+            <Link href={`${certHref({ grade: grade.key, sets: sets.map((s) => s.id), units: learned, start: saved.start < lastStamp ? saved.start : lastStamp, end: lastStamp })}?from=me`} className="mt-4 flex min-h-[56px] items-center justify-between rounded-[14px] bg-[#FFE45C] px-4 text-[17px] font-black text-[#15172B] no-underline">
+              <span>{k("修了証《しゅうりょうしょう》を 受《う》け取《と》る", "修了証を受け取る")}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+        )}
+
+        <details className="mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-3">
+          <summary className="min-h-[32px] cursor-pointer text-[15px] font-black">
+            {days.length}{k("日《にち》の 時間割《じかんわり》を ぜんぶ 見《み》る", "日の時間割をぜんぶ見る")}
+          </summary>
+          <ol className="m-0 mt-3 grid list-none gap-4 p-0">
+            {days.map((d) => (
+              <li key={d.day}>
+                <p className="m-0 mb-1.5 text-[13px] font-black text-[#1533B8]">
+                  {d.day}日目　<span className="font-bold text-[#3A3D55]">{fmt(d.date)}のよてい{stamps[d.day] ? "・出席ずみ" : ""}</span>
+                </p>
+                <ul className="m-0 grid list-none gap-1.5 p-0">{d.steps.map(row)}</ul>
+              </li>
+            ))}
+          </ol>
+        </details>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              trackEvent("toki_print", { place: "plan" });
+              window.print();
+            }}
+            className={`${btn} bg-[#FFE45C]`}
+          >
+            {k("時間割《じかんわり》を 印刷《いんさつ》する", "時間割を印刷する")}
+          </button>
+          <button type="button" onClick={() => (count > 0 && !ask ? setAsk(true) : saveToki(null))} className={`${btn} bg-white`}>
+            {ask ? "スタンプを消して、えらび直す" : k("えらび直《なお》す", "えらび直す")}
+          </button>
+          {ask && (
+            <button type="button" onClick={() => setAsk(false)} className={`${btn} bg-white`}>
+              やめる
+            </button>
+          )}
+        </div>
+        {ask && <p role="alert" className="m-0 mt-2 text-[13px] font-bold text-[#B42318]">えらび直すと、いまのスタンプ（{count}こ）は消えます。</p>}
+        <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#3A3D55]">時間割とスタンプは、この端末のブラウザにだけ保存されます。名前や学校は入れません。範囲は12月までに習う目安なので、学校とちがうときは「えらび直す」から変えられます。</p>
       </div>
 
-      {plan && (
-        <ol className="m-0 mt-4 grid list-none gap-2.5 p-0 print:hidden">
-          {plan.days.map((d) => {
-            const isToday = d.date === today;
-            return (
-              <li key={d.date} className={`rounded-[14px] border-[1.5px] border-[#15172B] p-3.5 ${isToday ? "bg-[#FFFBE6]" : "bg-white"} ${d.date < today ? "opacity-60" : ""}`}>
-                <p className="m-0 text-[13px] font-black text-[#1533B8]">
-                  {d.day}日目　{fmt(d.date)}
-                  {isToday && "・きょう"}
-                </p>
-                <ul className="m-0 mt-1.5 grid list-none gap-1.5 p-0">
-                  {d.steps.map((s) =>
-                    s.kind === "unit" ? (
-                      <li key={s.unit} className="flex items-stretch gap-1.5">
-                        <Link href={lectureV2Href(s.unit)} onClick={() => trackEvent("fuyu_unit_open", { unit: s.unit })} className="flex min-h-[44px] flex-1 items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#15172B] bg-white px-3 text-[14px] font-black text-[#15172B] no-underline">
-                          <span>
-                            {done(s.unit) ? "✓ " : ""}
-                            <span className="mr-1.5 text-[11.5px] text-[#1533B8]">{kyokaOf.get(s.unit)}</span>
-                            {s.name}
-                          </span>
-                          <span aria-hidden="true">→</span>
-                        </Link>
-                        <Link href={`/learn/worksheet/${s.unit}`} onClick={() => trackEvent("fuyu_sheet_open", { unit: s.unit })} className="inline-flex min-h-[44px] shrink-0 items-center rounded-[10px] border-[1.5px] border-[#C9C6B4] bg-white px-2.5 text-[12px] font-black text-[#15172B] no-underline">
-                          プリント
-                        </Link>
-                      </li>
-                    ) : s.kind === "moshi" ? (
-                      sets.map((set) => (
-                        <li key={set.id}>
-                          <Link href={`/learn/matome/${set.id}/test`} onClick={() => trackEvent("fuyu_test_open", { set: set.id, day: d.day })} className="flex min-h-[44px] items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 text-[14px] font-black text-[#15172B] no-underline">
-                            <span>一問一答テストでたしかめる（{set.name}）</span>
-                            <span aria-hidden="true">→</span>
-                          </Link>
-                        </li>
-                      ))
-                    ) : null,
-                  )}
-                </ul>
-              </li>
-            );
-          })}
-        </ol>
-      )}
-      <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#3A3D55] print:hidden">計画はこの端末にだけ保存されます。名前や学校は入れません。</p>
-
-      {/* 印刷のときだけ：計画表 */}
-      {plan && (
-        <div className="relative hidden print:block">
-          {qr && <div className="absolute right-0 top-0">{qr}</div>}
-          <p className="m-0 text-[11px] font-black">アオハルラーン　冬休みの学習計画</p>
-          <h2 className="m-0 mt-0.5 text-[20px] font-black">
-            {grade.label}　冬休みの{FUYU_DAYS}日の計画表
-          </h2>
-          <p className="m-0 mt-1.5 text-[12px]">
-            名前（　　　　　　　　　　　　）　　教科：{sets.map((s) => s.label).join("・")}　　{fmt(start)}から
-          </p>
-          <table className="mt-3 w-full border-collapse text-[12px]">
-            <thead>
-              <tr>
-                <th className="w-[9%] border border-[#15172B] px-1.5 py-1 text-left">日</th>
-                <th className="w-[19%] border border-[#15172B] px-1.5 py-1 text-left">日づけ</th>
-                <th className="border border-[#15172B] px-1.5 py-1 text-left">やること</th>
-                <th className="w-[11%] border border-[#15172B] px-1.5 py-1 text-center">できた</th>
+      {/* 印刷のときだけ：時間割と出席らん */}
+      <div className="relative hidden print:block">
+        {qr && <div className="absolute right-0 top-0">{qr}</div>}
+        <p className="m-0 text-[11px] font-black">アオハルラーン　アオハル冬期講習</p>
+        <h2 className="m-0 mt-0.5 text-[20px] font-black">{grade.label}　{days.length}日の時間割</h2>
+        <p className="m-0 mt-1.5 text-[12px]">名前（　　　　　　　　　　　　）　　教科：{sets.map((s) => s.label).join("・")}</p>
+        <table className="mt-3 w-full border-collapse text-[11.5px]">
+          <thead>
+            <tr>
+              <th className="w-[8%] border border-[#15172B] px-1.5 py-1 text-left">日</th>
+              <th className="w-[18%] border border-[#15172B] px-1.5 py-1 text-left">よてい</th>
+              <th className="border border-[#15172B] px-1.5 py-1 text-left">やること</th>
+              <th className="w-[11%] border border-[#15172B] px-1.5 py-1 text-center">出席</th>
+            </tr>
+          </thead>
+          <tbody>
+            {days.map((d) => (
+              <tr key={d.day} className="break-inside-avoid">
+                <td className="border border-[#15172B] px-1.5 py-1 font-black">{d.day}</td>
+                <td className="border border-[#15172B] px-1.5 py-1">{fmt(d.date)}</td>
+                <td className="border border-[#15172B] px-1.5 py-1 leading-relaxed">
+                  {d.steps.map((s) => (
+                    <div key={s.id}>
+                      {s.kyoka && <b>{s.kyoka}　</b>}
+                      {s.name}
+                      {s.kind === "sheet" ? "（プリント）" : s.kind === "teach" ? "（ハルに教える）" : ""}
+                    </div>
+                  ))}
+                </td>
+                <td className="border border-[#15172B] px-1.5 py-1 text-center text-[18px] leading-none">{stamps[d.day] ? "●" : "○"}</td>
               </tr>
-            </thead>
-            <tbody>
-              {plan.days.map((d) => (
-                <tr key={d.date} className="break-inside-avoid">
-                  <td className="border border-[#15172B] px-1.5 py-1.5 align-top font-black">{d.day}</td>
-                  <td className="border border-[#15172B] px-1.5 py-1.5 align-top">{fmt(d.date)}</td>
-                  <td className="border border-[#15172B] px-1.5 py-1.5 align-top leading-relaxed">
-                    {d.steps.map((s) =>
-                      s.kind === "unit" ? (
-                        <div key={s.unit}>
-                          <b>{kyokaOf.get(s.unit)}</b>　{s.name}
-                        </div>
-                      ) : s.kind === "moshi" ? (
-                        <div key="test">
-                          <b>一問一答テスト</b>　{sets.map((x) => x.name).join("・")}
-                        </div>
-                      ) : null,
-                    )}
-                  </td>
-                  <td className="border border-[#15172B] px-1.5 py-1.5 text-center align-middle text-[16px]">□</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="m-0 mt-2 text-[11px] leading-relaxed">計画を作った端末で app.bluespring.co.jp/learn/fuyu を開くと、単元の図解・プリント・一問一答テストへ進めます（無料・登録なし）。</p>
-        </div>
-      )}
+            ))}
+          </tbody>
+        </table>
+        <p className="m-0 mt-2 text-[11px] leading-relaxed">時間割を作った端末で app.bluespring.co.jp/learn/fuyu を開くと、授業・プリント・テストへ進めます（無料・登録なし）。</p>
+      </div>
     </div>
   );
 }

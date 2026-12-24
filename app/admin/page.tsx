@@ -370,6 +370,20 @@ function StartAbSection({ counts }: { counts: Awaited<ReturnType<typeof startCou
 // アオハルラーンの流れ（2026-12-16 戦略キュー S02）。単元ページに着いてから、ためす・わかる・教える・報告までの回数と人数。
 // 「着いた人あたり」は、単元ページを開いた人数（unit_land）で割った割合。unit_land を数えはじめる前の日は 0 になる。
 const LEARN_FLOW_LABEL: Record<string, string> = {
+  toki_home_view: "冬期講習：入口を開いた",
+  toki_grade_view: "冬期講習：学年のページを開いた",
+  toki_band_click: "冬期講習：ページの上の案内をおした",
+  toki_start: "冬期講習：時間割を始めた（コース）",
+  toki_koma_open: "冬期講習：コマを開いた",
+  toki_stamp: "冬期講習：出席スタンプをおした",
+  toki_stamp3: "冬期講習：スタンプが3こになった",
+  toki_test_done: "冬期講習：たしかめテストを終えた",
+  toki_saka_open: "冬期講習：前の学年へさかのぼった",
+  toki_shuryo: "冬期講習：修了した",
+  toki_print: "冬期講習：時間割の印刷をおした",
+  toki_cert_print: "冬期講習：修了証の印刷をおした",
+  toki_cert_send: "冬期講習：修了証を送った",
+  toki_cert_view: "冬期講習：修了証を開かれた（送られた先）",
   unit_land: "単元ページに着いた",
   unit_try_start: "3問でためす：始めた",
   unit_try_done: "3問でためす：終えた",

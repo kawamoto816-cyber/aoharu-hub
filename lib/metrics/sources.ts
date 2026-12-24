@@ -63,6 +63,21 @@ export const FUNNEL_EVENTS = [
 //   unit_land … 単元ページ（図解レクチャー）を開いた　／　unit_try_* … 3問でためす　／　unit_teach_* … えらんで教える（AIなし）
 //   report_* … 成果カード　／　tut_* … チュートリアル。jugyo_*・moshi_*・oshieru_ai_* は前からあるイベント（いまの数を並べて見るため）
 export const LEARN_FLOW_EVENTS = [
+  // 冬期講習（2026-12-24）。いちばん上に出す
+  "toki_home_view",
+  "toki_grade_view",
+  "toki_band_click",
+  "toki_start",
+  "toki_koma_open",
+  "toki_stamp",
+  "toki_stamp3",
+  "toki_test_done",
+  "toki_saka_open",
+  "toki_shuryo",
+  "toki_print",
+  "toki_cert_print",
+  "toki_cert_send",
+  "toki_cert_view",
   "unit_land",
   "unit_try_start",
   "unit_try_done",

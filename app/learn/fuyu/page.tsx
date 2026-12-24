@@ -4,8 +4,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { FuyuPlanner } from "@/components/course/FuyuPlanner";
-import { FUYU_DAYS, type FuyuGrade, type FuyuSet } from "@/lib/course/fuyu";
-import { MATOME_SETS, matomeHref, type MatomeSet } from "@/lib/matome/sets";
+import { FUYU_DAYS } from "@/lib/course/fuyu";
+import { TOKI_HOME } from "@/lib/course/toki";
+import { FUYU_GRADES } from "@/lib/course/tokiGrades";
+import { MATOME_SETS, matomeHref } from "@/lib/matome/sets";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 
 // /learn/fuyu：冬休みの学習計画メーカー（2026-12-19 流入づくり F5）。
@@ -15,7 +17,7 @@ import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 const SITE = "https://app.bluespring.co.jp";
 const PAGE_URL = `${SITE}/learn/fuyu`;
 const TITLE = `冬休みの学習計画メーカー｜学年と教科をえらんで${FUYU_DAYS}日の復習計画（無料・印刷できる）｜アオハルラーン`;
-const DESCRIPTION = `学年と教科をえらぶと、12月までに習った単元を${FUYU_DAYS}日で復習する計画ができます。小学校・中学校・高校に対応。7日目と14日目は一問一答テスト。計画表は印刷できます。登録なし・無料。`;
+const DESCRIPTION = `学年と教科をえらぶと、12月までに習った単元を${FUYU_DAYS}日で復習する計画ができます。小学校・中学校・高校に対応。7日目と14日目はたしかめテスト。出席スタンプと修了証つき。計画表は印刷できます。登録なし・無料。`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,31 +27,27 @@ export const metadata: Metadata = {
   robots: seasonRobots(SEASON_PUBLIC),
 };
 
-const toSet = (s: MatomeSet, label: string): FuyuSet => ({ id: s.id, label, name: s.name, units: s.units });
-
-function buildGrades(): FuyuGrade[] {
-  const out: FuyuGrade[] = [];
-  const sho = MATOME_SETS.filter((s) => s.level === "sho");
-  for (let n = 1; n <= 6; n++) {
-    const sets = sho.filter((s) => s.group === `小${n}` || (s.group.includes("小3・4") && (n === 3 || n === 4)) || (s.group.includes("小5・6") && (n === 5 || n === 6)));
-    if (sets.length) out.push({ key: `e${n}`, label: `小${n}`, byGrade: true, sets: sets.map((s) => toSet(s, s.subject)) });
-  }
-  const chu = MATOME_SETS.filter((s) => s.level === "chu" && s.subjectKey !== "bijutsu");
-  for (let n = 1; n <= 3; n++) {
-    const sets = chu.filter((s) => s.group === `中${n}` || s.subjectKey === "shakai");
-    if (sets.length) out.push({ key: `j${n}`, label: `中${n}`, byGrade: true, sets: sets.map((s) => toSet(s, s.group === `中${n}` ? s.subject : s.name.replace(/^中学/, ""))) });
-  }
-  const ko = MATOME_SETS.filter((s) => s.level === "ko");
-  if (ko.length) out.push({ key: "h", label: "高校", byGrade: false, sets: ko.map((s) => toSet(s, s.name)) });
-  return out;
-}
-
-const GRADES = buildGrades();
 const LEVELS = [
   { key: "sho", name: "小学校" },
   { key: "chu", name: "中学校" },
   { key: "ko", name: "高校" },
 ] as const;
+
+function Intro() {
+  return (
+    <div className="print:hidden">
+      <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">冬休み</p>
+      <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">冬休みの学習計画メーカー</h1>
+      <p className="m-0 mt-2 text-[15px] leading-relaxed text-[#3A3D55]">
+        学年と教科をえらぶと、12月までに習った単元を{FUYU_DAYS}日で復習する計画ができます。毎日の単元は図解で読んで3問でためし、7日目と14日目はたしかめテスト。1日ごとに出席スタンプがたまり、最後に修了証が出ます。計画表は印刷できます。
+      </p>
+      <Link href={TOKI_HOME} className="mt-3 flex min-h-[52px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 py-2 text-[14.5px] font-black leading-snug text-[#15172B] no-underline">
+        <span>えらぶのがめんどうなときは：アオハル冬期講習（学年別のコース）</span>
+        <span aria-hidden="true">→</span>
+      </Link>
+    </div>
+  );
+}
 
 export default function FuyuPage() {
   const jsonLd = {
@@ -63,15 +61,11 @@ export default function FuyuPage() {
   return (
     <LearnShell narrow printWide crumbs={[{ href: "/learn", label: "まなぶ" }, { label: "冬休みの学習計画" }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <div className="print:hidden">
-        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">冬休み</p>
-        <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">冬休みの学習計画メーカー</h1>
-        <p className="m-0 mt-2 text-[15px] leading-relaxed text-[#3A3D55]">
-          学年と教科をえらぶと、12月までに習った単元を{FUYU_DAYS}日で復習する計画ができます。毎日の単元は図解で読んで3問でためし、7日目と14日目は一問一答テストでたしかめます。計画表は印刷できます。
-        </p>
-      </div>
-
-      <FuyuPlanner grades={GRADES} qr={<QrCode url={PAGE_URL} size={64} label="冬休みの学習計画メーカーの QR コード" />} />
+      <FuyuPlanner
+        grades={FUYU_GRADES}
+        qr={<QrCode key="qr" url={PAGE_URL} size={64} label="時間割のページの QR コード" />}
+        intro={<Intro key="intro" />}
+      />
       <div className="mt-6">
         <SendRow path="/learn/fuyu" text={`冬休みの学習計画メーカー（${FUYU_DAYS}日の計画表）`} place="fuyu" />
       </div>

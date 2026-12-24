@@ -1,3 +1,5 @@
+import { TOKI_HOME, tokiHref } from "@/lib/course/toki";
+import { TOKI_GRADES } from "@/lib/course/tokiGrades";
 import { UNIV_LIST } from "@/lib/exam/univ/area";
 import { KAKOMON } from "@/lib/kakomon/data";
 import type { MetadataRoute } from "next";
@@ -553,6 +555,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 季節の流入づくり（2026-12-19）：まとめ・一問一答・プリント・冬休みの計画・あと何日・県別ガイド・英検ライティング
     ...(SEASON_PUBLIC
       ? [
+          { url: `${base}${TOKI_HOME}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
+          ...TOKI_GRADES.map((g) => ({ url: `${base}${tokiHref(g.key)}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 })),
           ...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu", "/learn/hyakunin-isshu/kimariji", "/learn/himekuri", "/learn/sengen"].map((p) => ({ url: `${base}${p}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),
           ...MATOME_SETS.flatMap((s) => [
             { url: `${base}/learn/matome/${s.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },

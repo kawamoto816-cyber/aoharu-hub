@@ -6,6 +6,7 @@
 - 図解の授業（https://app.bluespring.co.jp/learn/school）：小学校・中学校・高校の全872単元。単元ごとに、図でまとめた解説・よくあるまちがい・確認の問い。登録なし・無料。URL は https://app.bluespring.co.jp/learn/lecture/<単元id>。
 - 学年・科目ごとのまとめと一問一答テスト（https://app.bluespring.co.jp/learn/matome）：75の学年・科目ごとに、全単元の要点3行と、答えつきの一問一答。印刷できる。
 - 単元ごとの無料プリント（https://app.bluespring.co.jp/learn/worksheet）：全872単元に1枚ずつ。重要語の穴うめ・確認の問い・まちがい直し。答えつきで印刷できる。
+- アオハル冬期講習（https://app.bluespring.co.jp/learn/toki-koshu）：小1〜中3は学年別、高校生は科目別の、家で受ける冬期講習。受講料0円・申込なし・登録なし。12月までの単元を復習する14日の時間割、図解の授業、プリント、たしかめテスト、出席スタンプ、修了証つき。先生のライブ授業はない（自分で進める形）。いつ始めても14日。学年別は /learn/toki-koshu/sho1〜sho6・chu1〜chu3・ko。
 - 冬休みの学習計画メーカー（https://app.bluespring.co.jp/learn/fuyu）：学年と教科をえらぶと、習った単元を14日で復習する計画表ができる。名前や学校は入れない。
 - 試験まであと何日（https://app.bluespring.co.jp/learn/ato-nannichi）：2027年の大学入学共通テスト（1月16日・17日）、英検 第3回一次試験、公立高校入試の学力検査の日（都道県ごと）。日づけは公式の資料で確かめたもの。
 - 公立高校入試の日程と配点（https://app.bluespring.co.jp/learn/koko-guide）：令和9年度（2027年4月入学）。都道府県ごとに、各教育委員会の実施要綱から整理。出典つき。
@@ -24,7 +25,7 @@
 - Pro：月980円（テンサクン・しぼりゆ・メンサツが使い放題。いつでも解約可）
 - Max：月2,980円（全アプリ使い放題）
 - 受験シーズンパス：9,800円の1回払い。2027年3月31日まで全機能。自動更新なし。https://app.bluespring.co.jp/season
-- 塾・教室向けシーズンプラン：生徒5人＋指導者1人 14,800円／生徒10人＋指導者1人 24,800円（1回払い・2027年3月31日まで）。https://app.bluespring.co.jp/juku
+- 塾・教室向け：生徒1人 月980円（税込・5人から・先生は無料・11人目から1人 月780円）。月払いで、いつでも解約可。2027年3月31日までに始めた塾は、最初の3回のお支払いが1人 月780円。30日の無料お試しあり。https://app.bluespring.co.jp/juku
 
 ## 保護者の方へ
 - https://app.bluespring.co.jp/parents

@@ -8,6 +8,7 @@ import { LoopVideo } from "./LoopVideo";
 import { DemoButton } from "./DemoButton";
 import { zen, klee } from "./fonts";
 import { HeaderAccount } from "@/components/HeaderAccount";
+import { TokiBand } from "@/components/course/TokiBand";
 
 const VIDEO_BASE = "https://bluespring.co.jp/videos";
 
@@ -53,6 +54,7 @@ export function Landing() {
           </nav>
         </div>
       </header>
+      <TokiBand />
 
       {/* ヒーロー */}
       <section className={`${paper} border-b border-[#E4E2D8]`}>

@@ -1,0 +1,125 @@
+import { interleave } from "./haru";
+
+// アオハル冬期講習（2026-12-24 じゅんさんのOK「今夜の6つを作る」）。/learn/toki-koshu。
+// 塾の冬期講習の型（募集要項・時間割・出席・修了証）を借りて、中身は無料の教材（図解の授業・プリント・確認の問い・えらんで教える）で組む。
+// 決まり：
+//   ・講習で必ず使うものは、無料・登録なしで使えるものだけ。AIを呼ぶ機能は必須にしない。
+//   ・先生のライブの授業ではない、と必ず書く。成績や合格の約束はしない。生徒の画面に有料の案内は出さない。
+//   ・時間割・スタンプはこの端末だけに保存する。名前・学校は聞かない（修了証の名前は、印刷して手で書く）。
+
+export const TOKI_NAME = "アオハル冬期講習";
+export const TOKI_HOME = "/learn/toki-koshu";
+export const tokiHref = (key: string) => `${TOKI_HOME}/${key}`;
+export const tokiTestHref = (key: string, t: 1 | 2) => `${TOKI_HOME}/${key}/test?t=${t}`;
+/** わたしの時間割（いまの学習計画メーカーと同じページ） */
+export const TOKI_PLAN = "/learn/fuyu";
+export const TOKI_DAYS = 14;
+/** ページの上の案内を出す最後の日（この日のあとは自動で消える。講習のページそのものは残る） */
+export const TOKI_BAND_UNTIL = "2027-01-07";
+
+export interface TokiUnit {
+  id: string;
+  name: string;
+  kyoka: string;
+  /** 「えらんで教える」が無い単元 */
+  noTeach?: boolean;
+}
+
+/** unit＝授業（読む→3問）／ sheet＝プリント／ teach＝ハルに教える／ test＝たしかめテスト */
+export interface TokiStep {
+  id: string;
+  kind: "unit" | "sheet" | "teach" | "test";
+  unit?: string;
+  name: string;
+  kyoka?: string;
+  /** たしかめテストの番号（1＝前半、2＝まとめ） */
+  t?: 1 | 2;
+}
+export interface TokiDay {
+  day: number;
+  date: string;
+  steps: TokiStep[];
+}
+
+const DAY = 86_400_000;
+const addDays = (d: string, n: number) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) + n * DAY).toISOString().slice(0, 10);
+
+/**
+ * 14日の時間割。6日学ぶ → たしかめ → 6日学ぶ → まとめのたしかめ＋教える日。
+ * 単元が12より少ないときは、1つの単元を「授業 → プリント → 教える」と2〜3日に分ける。
+ */
+export function tokiPlan(units: TokiUnit[], start: string): TokiDay[] {
+  if (!units.length || !/^\d{4}-\d{2}-\d{2}$/.test(start)) return [];
+  const order = interleave(units) as TokiUnit[];
+  const n = order.length;
+  const step = (kind: "unit" | "sheet" | "teach", u: TokiUnit, p: string): TokiStep => ({ id: `${p}:${u.id}`, kind, unit: u.id, name: u.name, kyoka: u.kyoka });
+  const study: TokiStep[][] = Array.from({ length: 12 }, () => []);
+  if (n >= 12) {
+    const half = Math.ceil(n / 2);
+    [order.slice(0, half), order.slice(half)].forEach((part, w) => {
+      let k = 0;
+      for (let i = 0; i < 6; i++) {
+        const m = Math.floor(part.length / 6) + (i < part.length % 6 ? 1 : 0);
+        study[w * 6 + i] = part.slice(k, k + m).map((u) => step("unit", u, "u"));
+        k += m;
+      }
+    });
+  } else {
+    const seen = new Map<string, number>();
+    for (let i = 0; i < 12; i++) {
+      const u = order[Math.floor((i * n) / 12)];
+      const c = seen.get(u.id) ?? 0;
+      seen.set(u.id, c + 1);
+      if (c === 0) study[i] = [step("unit", u, "u")];
+      else if (c === 1) study[i] = [step("sheet", u, "w")];
+      else if (c === 2 && !u.noTeach) study[i] = [step("teach", u, "h")];
+    }
+  }
+  const last = [...order].reverse().find((u) => !u.noTeach);
+  const days: TokiStep[][] = [
+    ...study.slice(0, 6),
+    [{ id: "t:1", kind: "test", name: "前半のたしかめテスト", t: 1 }],
+    ...study.slice(6),
+    [{ id: "t:2", kind: "test", name: "まとめのたしかめテスト", t: 2 }, ...(last ? [step("teach", last, "f")] : [])],
+  ];
+  return days.filter((s) => s.length).map((steps, i) => ({ day: i + 1, date: addDays(start, i), steps }));
+}
+
+/** 1回おすだけで始められるコース */
+export interface TokiCourse {
+  key: string;
+  name: string;
+  /** 学習計画メーカーの学年（e5・j2・h） */
+  grade: string;
+  sets: string[];
+  from: Record<string, number>;
+  upto: Record<string, number>;
+  /** 使う単元の数 */
+  units: number;
+  /** 1日のコマ数の目安（例：1〜2） */
+  perDay: string;
+  /** 時間割（単元idの順。保存用） */
+  days: string[][];
+}
+
+// ---- 修了証（中身はリンクの中だけ。サーバーには保存しない） ----
+export interface TokiCert {
+  grade: string;
+  sets: string[];
+  units: number;
+  start: string;
+  end: string;
+}
+const ymd = (d: string) => d.replace(/-/g, "");
+const dash = (s: string) => `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}`;
+export const encodeCert = (c: TokiCert) => `1_${c.grade}_${c.sets.join(".")}_${c.units}_${ymd(c.start)}_${ymd(c.end)}`;
+export function decodeCert(code: string): TokiCert | null {
+  const m = /^1_([ejh][1-6]?)_([a-z0-9.-]{1,300})_(\d{1,3})_(20\d{6})_(20\d{6})$/.exec(code);
+  if (!m) return null;
+  const start = dash(m[4]);
+  const end = dash(m[5]);
+  const real = (d: string) => !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+  if (!real(start) || !real(end) || end < start) return null;
+  return { grade: m[1], sets: m[2].split("."), units: +m[3], start, end };
+}
+export const certHref = (c: TokiCert) => `${TOKI_HOME}/shuryo/${encodeCert(c)}`;
