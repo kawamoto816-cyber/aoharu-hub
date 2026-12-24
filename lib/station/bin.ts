@@ -27,13 +27,11 @@ export interface Period {
 }
 export const BIN_PERIOD: Period = { from: "2027-01-13", to: "2027-02-07" };
 /**
- * 冬休みの体験便（2026-11-23 代表の判断）。本番の前に、参加が決まった家庭が無料で乗れる朝便。
+ * 体験便（いまは予定なし）。冬休みの 12/26〜28 は、申込が0件だったので 2026-12-24 に取りやめた（代表の確認）。
+ * 次の日付が決まったら、ここに "2027-03-27": "morning" のように入れる。本番の前に、参加が決まった家庭が無料で乗れる朝便。
  * 期間（BIN_PERIOD）の外だが、この日付だけは便がある。曜日の決まり（SLOTS.days）にも従わない。
  */
 export const TRIAL_BINS: Readonly<Record<string, Slot>> = {
-  "2026-12-26": "morning",
-  "2026-12-27": "morning",
-  "2026-12-28": "morning",
 };
 /** 第1週の月曜（週報の「第n週」の起点） */
 export const FIRST_MONDAY = "2027-01-11";
