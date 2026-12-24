@@ -3,6 +3,7 @@ import { SendRow } from "@/components/season/SendRow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { WinterLinks } from "@/components/course/WinterLinks";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { Rich } from "@/components/lecture/Rich";
 import { SeasonLand } from "@/components/season/SeasonLand";
@@ -141,6 +142,7 @@ export default async function Page({ params }: { params: Promise<{ set: string }
           授業や学級通信での使い方（無料・出典を書けば自由に使えます）
         </Link>
       </nav>
+      <WinterLinks unit={set.units[0]?.id} />
     </LearnShell>
   );
 }

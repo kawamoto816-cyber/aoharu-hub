@@ -1,6 +1,7 @@
 import { seasonOgImages } from "@/lib/season/og";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { WinterLinks } from "@/components/course/WinterLinks";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { MatomeTest } from "@/components/matome/Test";
 import { getLecture } from "@/lib/lecture";
@@ -49,6 +50,7 @@ export default async function Page({ params }: { params: Promise<{ set: string }
     <LearnShell narrow printWide crumbs={[{ href: "/learn", label: "まなぶ" }, { href: "/learn/matome", label: "まとめ" }, { href: `/learn/matome/${set.id}`, label: set.name }, { label: "一問一答" }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <MatomeTest set={set} total={countOf(set)} />
+      <WinterLinks unit={set.units[0]?.id} />
     </LearnShell>
   );
 }
