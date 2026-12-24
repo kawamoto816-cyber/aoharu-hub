@@ -15,7 +15,7 @@ export interface HwItem {
 
 const FIRST = 10;
 
-export function HomeworkSet({ items, gradeLabel, gradeKey, qr, focus }: { items: HwItem[]; gradeLabel: string; gradeKey: string; qr: ReactNode; /** プリントのページから来たとき：その単元は、はじめからえらんでおく */ focus?: string }) {
+export function HomeworkSet({ items, gradeLabel, gradeKey, qr, focus, title = "冬休みの宿題" }: { items: HwItem[]; gradeLabel: string; gradeKey: string; qr: ReactNode; /** プリントのページから来たとき：その単元は、はじめからえらんでおく */ focus?: string; /** 表紙の題 */ title?: string }) {
   const kyokas = [...new Set(items.map((x) => x.kyoka))];
   // はじめは、教科ごとにほぼ同じ枚数で10枚まで
   const [on, setOn] = useState<Set<string>>(() => {
@@ -68,7 +68,7 @@ export function HomeworkSet({ items, gradeLabel, gradeKey, qr, focus }: { items:
       <section className="relative hidden print:block">
         <div className="absolute right-0 top-0">{qr}</div>
         <p className="m-0 text-[12px] font-black">{gradeLabel}</p>
-        <h2 className="m-0 mt-1 text-[26px] font-black">冬休みの宿題</h2>
+        <h2 className="m-0 mt-1 text-[26px] font-black">{title}</h2>
         <p className="m-0 mt-3 text-[13px]">　　　年　　　組　　名前（　　　　　　　　　　　　　　　）</p>
         <p className="m-0 mt-2 text-[13px]">出す日：　　月　　日（　　）</p>
         <table className="mt-4 w-full border-collapse text-[12.5px]">

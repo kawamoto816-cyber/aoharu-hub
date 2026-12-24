@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Rich } from "@/components/lecture/Rich";
-import { nextDay, pressStamp, useToki } from "@/lib/course/tokiStore";
+import { nextDay, planName, pressStamp, useToki } from "@/lib/course/tokiStore";
 import { TOKI_PLAN } from "@/lib/course/toki";
 import { useUnitFlow } from "@/lib/lecture/unitFlow";
 import { todayJst } from "@/lib/report/card";
@@ -20,7 +20,7 @@ export function TokiReturn({ unit, kids, stamp = false }: { unit: string; kids: 
   const r = (kid: string, std: string) => <Rich text={kids ? kid : std} />;
   const done = (flow.post?.length ?? 0) > 0 || !!flow.teach;
   const box = "mt-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#15172B] px-4 py-3 text-white print:hidden";
-  const head = <span className="block text-[12px] font-black text-[#FFE45C]">{r(`冬期講習《とうきこうしゅう》　${d}日目《にちめ》の コマ`, `冬期講習　${d}日目のコマ`)}</span>;
+  const head = <span className="block text-[12px] font-black text-[#FFE45C]">{plan.kind === "matsu" ? r(`学年末《がくねんまつ》テスト対策《たいさく》　${d}日目《にちめ》の コマ`, `${planName(plan)}　${d}日目のコマ`) : r(`冬期講習《とうきこうしゅう》　${d}日目《にちめ》の コマ`, `冬期講習　${d}日目のコマ`)}</span>;
 
   if (stamp && plan.stamps?.[d])
     return (

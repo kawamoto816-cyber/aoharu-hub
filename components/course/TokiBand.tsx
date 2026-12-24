@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
-import { nextDay, useToki } from "@/lib/course/tokiStore";
+import { nextDay, planName, useToki } from "@/lib/course/tokiStore";
 import { TOKI_BAND_UNTIL, TOKI_HOME, TOKI_PLAN } from "@/lib/course/toki";
 import { todayJst } from "@/lib/report/card";
 import { trackEvent } from "@/lib/analytics";
@@ -46,7 +46,7 @@ export function TokiBand() {
         >
           {active ? (
             <>
-              <span className="text-[#FFE45C]">冬期講習 {day}日目</span>
+              <span className="text-[#FFE45C]">{planName(plan)} {day}日目</span>
               <span>時間割にもどる →</span>
             </>
           ) : (

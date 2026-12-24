@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { TokiTest, type TokiQ } from "@/components/course/TokiTest";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { Rich } from "@/components/lecture/Rich";
-import { TOKI_HOME, TOKI_NAME, tokiHref } from "@/lib/course/toki";
+import { TOKI_PLAN } from "@/lib/course/toki";
 import { courseUnits, getToki, TOKI_GRADES } from "@/lib/course/tokiGrades";
 import { getLecture, lectureUnitInfo } from "@/lib/lecture";
 import { needsOf } from "@/lib/sakanobori";
 
 // 冬期講習のたしかめテスト（2026-12-24）。問いの中身は学年のまとめテストと重なるので、検索には出さない。
-export const metadata: Metadata = { title: "たしかめテスト｜アオハル冬期講習", robots: { index: false, follow: true } };
+export const metadata: Metadata = { title: "たしかめテスト｜アオハルラーン", robots: { index: false, follow: true } };
 export function generateStaticParams() {
   return TOKI_GRADES.map((g) => ({ grade: g.key }));
 }
@@ -31,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ grade: string
       };
     }
   return (
-    <LearnShell narrow crumbs={[{ href: TOKI_HOME, label: TOKI_NAME }, { href: tokiHref(g.key), label: g.label }, { label: "たしかめテスト" }]}>
+    <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { href: TOKI_PLAN, label: "わたしの時間割" }, { label: "たしかめテスト" }]}>
       <h1 className="m-0 text-[24px] font-black leading-tight">
         <Rich text={g.kids ? `${g.label}　たしかめテスト` : `${g.label}　たしかめテスト`} />
       </h1>

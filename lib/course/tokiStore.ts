@@ -12,6 +12,8 @@ export interface TokiSaved {
   from?: Record<string, number>;
   /** 3＝残り3日コース */
   len?: 3;
+  /** matsu＝学年末テストの時間割（書いていなければ冬期講習） */
+  kind?: "matsu";
   /** 単元ページから始めたとき：1日目にする単元 */
   first?: string;
   /** 時間割の手順id（ほかのページから「何日目のコマか」を知るため） */
@@ -58,6 +60,7 @@ function snapshot(): TokiSaved | null {
         ...(isObj(s.from) ? { from: s.from } : {}),
         ...(s.len === 3 ? { len: 3 as const } : {}),
         ...(typeof s.first === "string" ? { first: s.first } : {}),
+        ...(s.kind === "matsu" ? { kind: "matsu" as const } : {}),
         ...(Array.isArray(s.days) && s.days.every(Array.isArray) ? { days: s.days } : {}),
         ...(isObj(s.stamps) ? { stamps: s.stamps } : {}),
         ...(Array.isArray(s.done) ? { done: s.done } : {}),
@@ -110,3 +113,6 @@ export function pressStamp(day: number, today: string, place: string) {
 }
 /** きょう（日本時間）スタンプをおしたか */
 export const stampedOn = (s: TokiSaved | null, today: string) => !!today && Object.values(s?.stamps ?? {}).includes(today);
+
+/** 時間割の名前（画面の見出しに使う） */
+export const planName = (s: Pick<TokiSaved, "kind"> | null) => (s?.kind === "matsu" ? "学年末テスト対策" : "冬期講習");

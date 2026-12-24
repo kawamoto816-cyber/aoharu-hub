@@ -182,6 +182,7 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
     setFresh(d.day);
   };
   const doneToday = stampedOn(saved, today);
+  const matsu = saved.kind === "matsu";
   const toggle = (s: TokiStep) => patchToki((v) => ({ done: (v.done ?? []).includes(s.id) ? (v.done ?? []).filter((x) => x !== s.id) : [...(v.done ?? []), s.id] }));
 
   const row = (s: TokiStep) => {
@@ -223,7 +224,7 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
   return (
     <div className="print:mt-0">
       <div className="print:hidden">
-        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">{k("アオハル冬期講習《とうきこうしゅう》", "アオハル冬期講習")}</p>
+        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">{matsu ? k("学年末《がくねんまつ》テスト対策《たいさく》", "学年末テスト対策") : k("アオハル冬期講習《とうきこうしゅう》", "アオハル冬期講習")}</p>
         <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">
           {grade.label}　{k("わたしの 時間割《じかんわり》", "わたしの時間割")}
         </h1>
@@ -285,11 +286,13 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
         ) : (
           <section id="kyou" aria-labelledby="kyou-h" className="mt-5 scroll-mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#15172B] p-5 text-white">
             <p className="m-0 text-[13px] font-black text-[#FFE45C]">{days.length}{k("日ぶん、ぜんぶ", "日ぶん、ぜんぶ")}</p>
-            <h2 id="kyou-h" className="m-0 mt-1 text-[22px] font-black">{k("冬期講習《とうきこうしゅう》を 修了《しゅうりょう》しました", "冬期講習を修了しました")}</h2>
-            <Link href={`${certHref({ grade: grade.key, sets: sets.map((s) => s.id), units: learned, start: saved.start < lastStamp ? saved.start : lastStamp, end: lastStamp })}?from=me`} className="mt-4 flex min-h-[56px] items-center justify-between rounded-[14px] bg-[#FFE45C] px-4 text-[17px] font-black text-[#15172B] no-underline">
-              <span>{k("修了証《しゅうりょうしょう》を 受《う》け取《と》る", "修了証を受け取る")}</span>
-              <span aria-hidden="true">→</span>
-            </Link>
+            <h2 id="kyou-h" className="m-0 mt-1 text-[22px] font-black">{matsu ? k("時間割《じかんわり》を、さいごまで やりました", "時間割を、最後までやりました") : k("冬期講習《とうきこうしゅう》を 修了《しゅうりょう》しました", "冬期講習を修了しました")}</h2>
+            {!matsu && (
+              <Link href={`${certHref({ grade: grade.key, sets: sets.map((s) => s.id), units: learned, start: saved.start < lastStamp ? saved.start : lastStamp, end: lastStamp })}?from=me`} className="mt-4 flex min-h-[56px] items-center justify-between rounded-[14px] bg-[#FFE45C] px-4 text-[17px] font-black text-[#15172B] no-underline">
+                <span>{k("修了証《しゅうりょうしょう》を 受《う》け取《と》る", "修了証を受け取る")}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </section>
         )}
 
@@ -330,13 +333,13 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
           )}
         </div>
         {ask && <p role="alert" className="m-0 mt-2 text-[13px] font-bold text-[#B42318]">えらび直すと、いまのスタンプ（{count}こ）は消えます。</p>}
-        <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#3A3D55]">時間割とスタンプは、この端末のブラウザにだけ保存されます。名前や学校は入れません。範囲は12月までに習う目安なので、学校とちがうときは「えらび直す」から変えられます。</p>
+        <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#3A3D55]">時間割とスタンプは、この端末のブラウザにだけ保存されます。名前や学校は入れません。{matsu ? "範囲は目安なので、学校の範囲表とちがうときは、学年末テスト対策のページでえらび直してください。" : "範囲は12月までに習う目安なので、学校とちがうときは「えらび直す」から変えられます。"}</p>
       </div>
 
       {/* 印刷のときだけ：時間割と出席らん */}
       <div className="relative hidden print:block">
         {qr && <div className="absolute right-0 top-0">{qr}</div>}
-        <p className="m-0 text-[11px] font-black">アオハルラーン　アオハル冬期講習</p>
+        <p className="m-0 text-[11px] font-black">アオハルラーン　{matsu ? "学年末テスト対策" : "アオハル冬期講習"}</p>
         <h2 className="m-0 mt-0.5 text-[20px] font-black">{grade.label}　{days.length}日の時間割</h2>
         <p className="m-0 mt-1.5 text-[12px]">名前（　　　　　　　　　　　　）　　教科：{sets.map((s) => s.label).join("・")}</p>
         <table className="mt-3 w-full border-collapse text-[11.5px]">

@@ -114,6 +114,8 @@ export interface TokiCourse {
   days: string[][];
   /** 3＝残り3日コース。ふつうは書かない（14日） */
   len?: 3;
+  /** matsu＝学年末テスト対策のコース */
+  kind?: "matsu";
 }
 
 // ---- 修了証（中身はリンクの中だけ。サーバーには保存しない） ----

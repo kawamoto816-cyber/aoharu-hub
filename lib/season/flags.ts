@@ -17,5 +17,8 @@ export const SENSEI_LINKS = true;
 /** 第5便 K3：先生向けページの利用の決まりに「サイトやブログからリンクするとき（リンクは自由・貼りつけ用の文）」を出す。じゅんさんの OK が出たら true（12/20 朝に確認） */
 export const LINK_GUIDE = false;
 
+/** 学年末テスト対策（/learn/gakunenmatsu。2026-12-25 作成）を検索に出す。じゅんさんの OK が出たら true（1月8日の切りかえの予定） */
+export const GAKUNENMATSU_PUBLIC = false;
+
 /** noindex にするかどうか（Metadata の robots にそのまま渡す） */
 export const seasonRobots = (on: boolean) => (on ? undefined : { index: false, follow: false });

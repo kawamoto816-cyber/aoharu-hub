@@ -36,7 +36,7 @@ const RANGE: Record<string, Record<string, [number, number]>> = {
   j2: { "chu2-sugaku": [0, 4], "chu-shakai-chiri": [9, 15], "chu-shakai-rekishi": [6, 11] },
   j3: { "chu3-sugaku": [0, 6], "chu-shakai-rekishi": [14, 17], "chu-shakai-komin": [0, 10] },
 };
-const rangeOf = (g: FuyuGrade, s: FuyuSet): [number, number] => RANGE[g.key]?.[s.id] ?? [0, g.byGrade ? Math.ceil(s.units.length * 0.75) : s.units.length];
+export const rangeOf = (g: FuyuGrade, s: FuyuSet): [number, number] => RANGE[g.key]?.[s.id] ?? [0, g.byGrade ? Math.ceil(s.units.length * 0.75) : s.units.length];
 
 function course(g: FuyuGrade, key: string, name: string, ids: string[], recent = false, last?: number): TokiCourse {
   const from: Record<string, number> = {};
@@ -175,4 +175,18 @@ export function tokiOfUnit(unit: string): TokiOfUnit | null {
   }
   OF_UNIT.set(unit, out);
   return out;
+}
+
+/** 範囲をじかに指定して、14日のコースを作る（学年末テスト対策 lib/course/matsu.ts が使う） */
+export function rangeCourse(g: FuyuGrade, key: string, name: string, ranges: Record<string, [number, number]>, kind?: "matsu"): TokiCourse | null {
+  const ids = Object.keys(ranges).filter((id) => g.sets.some((s) => s.id === id) && ranges[id][1] > ranges[id][0]);
+  if (!ids.length) return null;
+  const from = Object.fromEntries(ids.map((id) => [id, ranges[id][0]]));
+  const upto = Object.fromEntries(ids.map((id) => [id, ranges[id][1]]));
+  const units = courseUnits(g, { sets: ids, from, upto });
+  if (!units.length) return null;
+  const plan = tokiPlan(units, "2026-01-01");
+  const c = plan.filter((d) => d.steps[0].kind !== "test").map((d) => d.steps.length);
+  const [lo, hi] = [Math.min(...c), Math.max(...c)];
+  return { key, name, grade: g.key, sets: ids, from, upto, units: units.length, perDay: lo === hi ? `${lo}` : `${lo}〜${hi}`, days: plan.map((d) => d.steps.map((x) => x.id)), ...(kind ? { kind } : {}) };
 }
