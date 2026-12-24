@@ -10,8 +10,10 @@ export interface TokiSaved {
   upto: Record<string, number>;
   start: string;
   from?: Record<string, number>;
-  /** 3＝残り3日コース */
-  len?: 3;
+  /** 3＝残り3日コース、4〜13＝テストの日から逆算した時間割。書いていなければ14日 */
+  len?: number;
+  /** 学年末テスト対策：テストの日（入れた人だけ） */
+  exam?: string;
   /** matsu＝学年末テストの時間割（書いていなければ冬期講習） */
   kind?: "matsu";
   /** 単元ページから始めたとき：1日目にする単元 */
@@ -58,7 +60,8 @@ function snapshot(): TokiSaved | null {
         upto: s.upto,
         start: s.start,
         ...(isObj(s.from) ? { from: s.from } : {}),
-        ...(s.len === 3 ? { len: 3 as const } : {}),
+        ...(Number.isInteger(s.len) && s.len! >= 3 && s.len! < 14 ? { len: s.len } : {}),
+        ...(typeof s.exam === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.exam) ? { exam: s.exam } : {}),
         ...(typeof s.first === "string" ? { first: s.first } : {}),
         ...(s.kind === "matsu" ? { kind: "matsu" as const } : {}),
         ...(Array.isArray(s.days) && s.days.every(Array.isArray) ? { days: s.days } : {}),

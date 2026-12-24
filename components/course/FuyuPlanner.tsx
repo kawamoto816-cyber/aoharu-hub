@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Rich } from "@/components/lecture/Rich";
 import { defaultUpto, fuyuUnits, withFirst, FUYU_DAYS, type FuyuGrade, type FuyuSet } from "@/lib/course/fuyu";
-import { certHref, tokiPlan, tokiTestHref, type TokiDay, type TokiStep } from "@/lib/course/toki";
+import { certHref, daysUntil, tokiPlan, tokiTestHref, type TokiDay, type TokiStep } from "@/lib/course/toki";
 import { patchToki, pressStamp, saveToki, stampedOn, useToki, type TokiSaved } from "@/lib/course/tokiStore";
 import { CAL_TIMES, googleCalHref, icsHref } from "@/lib/course/tokiCal";
 import { todayJst } from "@/lib/report/card";
@@ -183,6 +183,7 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
   };
   const doneToday = stampedOn(saved, today);
   const matsu = saved.kind === "matsu";
+  const examLeft = saved.exam ? daysUntil(today, saved.exam) : null;
   const toggle = (s: TokiStep) => patchToki((v) => ({ done: (v.done ?? []).includes(s.id) ? (v.done ?? []).filter((x) => x !== s.id) : [...(v.done ?? []), s.id] }));
 
   const row = (s: TokiStep) => {
@@ -229,6 +230,12 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
           {grade.label}　{k("わたしの 時間割《じかんわり》", "わたしの時間割")}
         </h1>
         <p className="m-0 mt-1 text-[13px] font-bold text-[#3A3D55]">{sets.map((s) => s.label).join("・")}</p>
+        {examLeft !== null && examLeft >= 0 && (
+          <p className="m-0 mt-2 inline-block rounded-[10px] bg-[#FFE45C] px-2.5 py-1 text-[14px] font-black">
+            {examLeft === 0 ? k("きょうは テストの 日《ひ》", "きょうはテストの日") : k(`テストまで あと${examLeft}日《にち》`, `テストまであと${examLeft}日`)}
+            <span className="ml-1.5 text-[12px] font-bold">{fmt(saved.exam!)}</span>
+          </p>
+        )}
 
         {/* 出席カード */}
         <section aria-label="出席カード" className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-3.5 shadow-[3px_3px_0_#15172B]">

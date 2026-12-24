@@ -51,12 +51,12 @@ export default async function Page({ params }: P) {
         <h1 className="m-0 mt-1 text-[28px] font-black leading-tight">{r(`${g.label}の まとめを、14日《か》で`, `${g.label}の学年末テスト対策`)}</h1>
         <p className="m-0 mt-3 text-[15px] leading-[1.9] text-[#3A3D55]">
           {r(
-            "コースを おすと、きょうから 14日の 時間割《じかんわり》が できます。1コマは「図解《ずかい》で 読《よ》む → 3問《もん》で ためす」。10〜15分《ふん》くらいが めやすです。",
-            "コースをおすと、きょうから14日の時間割ができます。1コマは「図解で読む → 3問でためす」。10〜15分くらいが目安です。",
+            "テストの 日《ひ》を 入《い》れて コースを おすと、その 前《まえ》の 日《ひ》に おわる 時間割《じかんわり》が できます。入《い》れなければ、きょうから 14日《か》です。1コマは「図解《ずかい》で 読《よ》む → 3問《もん》で ためす」。10〜15分《ふん》くらいが めやすです。",
+            "テストの日を入れてコースをおすと、その前の日に終わる時間割ができます。入れなければ、きょうから14日です。1コマは「図解で読む → 3問でためす」。10〜15分くらいが目安です。",
           )}
         </p>
         <h2 className="m-0 mt-6 text-[19px] font-black">{r("コースを えらんで 始《はじ》める", "コースをえらんで始める")}</h2>
-        <TokiStart courses={m.courses} gradeKey={g.key} kids={k} />
+        <TokiStart courses={m.courses} gradeKey={g.key} kids={k} exam printHref={matsuPrintHref(g.key)} />
         <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#3A3D55]">
           {r(
             "「3学期《がっき》の 単元《たんげん》」は めやすです。学校《がっこう》や 教科書《きょうかしょ》で 順番《じゅんばん》が ちがいます。",
@@ -126,6 +126,9 @@ export default async function Page({ params }: P) {
             </li>
           ))}
         </ul>
+        <p className="m-0 mt-6 rounded-[14px] bg-[#EEF1FD] px-4 py-3 text-[13.5px] leading-relaxed">
+          <b>おうちの方へ：</b>1日10〜15分くらいです。点数より先に、「きょうは何を思い出した？」と聞いて、1つ説明してもらうと、わかっている所と、まだの所が見えてきます。
+        </p>
         <nav aria-label="ほかの学年" className="mt-6 flex flex-wrap gap-2">
           {MATSU_GRADES.filter((x) => x.g.key !== g.key).map((x) => (
             <Link key={x.g.key} href={matsuHref(x.g.key)} className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 text-[14px] font-black text-[#15172B] no-underline">
