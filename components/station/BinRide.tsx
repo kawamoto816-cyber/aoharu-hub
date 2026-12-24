@@ -172,7 +172,7 @@ export function BinRide() {
       次の便：<span className="font-bold text-slate-900">{binLabel(next)}</span>（改札は{jstHm(atMin(next, BIN_MIN.gate))}に開きます）
     </p>
   ) : (
-    <p className="text-slate-600">このあとの便はありません（試験運用の便はすべて終わりました）。</p>
+    <p className="text-slate-600">いまは便の予定がありません。次の便が決まったら、ご案内のページでお知らせします。</p>
   );
 
   if (!profileOk || editing) {

@@ -67,6 +67,8 @@ export default function Page() {
         <p className="m-0 mt-2 text-[14px] leading-[1.9]">どれも無料で、登録はいりません。印刷して配れます。</p>
         <ul className="m-0 mt-3 grid list-none gap-2 p-0">
           {[
+            { href: "/learn/toki-koshu/sho5/shukudai", name: "冬休みの宿題セット", desc: "単元をえらぶと、宿題の表・プリント・答えを1回で印刷（小1〜高校）" },
+            { href: "/learn/oshogatsu", name: "お正月の学習あそび", desc: "ことわざかるた35枚と、学年別の一問一答すごろく（印刷用）" },
             { href: "/learn/test-maker", name: "範囲テストメーカー", desc: "テスト範囲の単元をえらんで、確認テストと答えを印刷。えらんだ範囲のまま、リンクで渡せます（小学校〜高校）" },
             { href: "/learn/gakunen", name: "学年ごとの総復習", desc: "学年の全教科のまとめ・まとめテスト・プリントを1か所に（小1〜中3）" },
             { href: "/learn/worksheet", name: "単元ごとのプリント", desc: "穴うめ・確認の問い・まちがい直し。答えつき" },

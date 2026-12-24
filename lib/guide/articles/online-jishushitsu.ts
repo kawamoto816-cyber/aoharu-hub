@@ -1,10 +1,9 @@
 import type { GuideArticle } from "../types";
-import { BIN } from "@/lib/station/gakushubin";
+import { NEXT } from "@/lib/station/gakushubin";
 
 // オンライン自習室とは（2026-12-16 戦略キュー S50 の6本目）。保護者向け。
 // ラーニングトレインの説明は lib/station/gakushubin.ts の BIN と /station/gakushubin の本文と同じ内容だけ。成績の約束はしない。
 
-const yen = (n: number) => n.toLocaleString("ja-JP");
 
 export const article: GuideArticle = {
   slug: "online-jishushitsu",
@@ -45,15 +44,14 @@ export const article: GuideArticle = {
       blocks: [
         {
           type: "p",
-          text: `アオハル ラーニングトレインは、決まった時刻にオンラインの自習室に集まり、見守り役のもとで90分間学習するサービスです（いまは正式開始前の試験運用）。教材は無料の学習サービス「アオハルラーン」を使います。`,
+          text: `アオハル ラーニングトレインは、決まった時刻にオンラインの自習室に集まり、見守り役のもとで90分間学習するサービスです（いまは募集をしていません。次は春休みと新学期の予定です）。教材は無料の学習サービス「アオハルラーン」を使います。`,
         },
         {
           type: "table",
           header: ["項目", "内容"],
           rows: [
-            ["対象", `中学1〜3年生 ${BIN.seats}名`],
-            ["期間", BIN.period],
-            ["参加費", `${yen(BIN.priceJpy)}円（税込）。期間中の追加費用はありません`],
+            ["対象", "中学生"],
+            ["次の予定", `無料の体験：${NEXT.trial}／本番：${NEXT.main}`],
             ["1回の流れ", "点呼 → 「今日やること」の宣言 → 25分×2回・15分×1回の学習 → 学んだことを1分で説明"],
             ["保護者に届くもの", "学習時間・解いた問題数・正解数（終了後）。未着のときは5分後にお知らせ"],
           ],
@@ -66,7 +64,7 @@ export const article: GuideArticle = {
             "安全確認のため便を録画し、30日後に削除します。",
           ],
         },
-        { type: "note", text: "成績の向上をお約束するものではありません。お約束するのは、学習の時間とその記録をお届けすることです。お申し込みは保護者の方からお願いします。くわしくは「アオハル ラーニングトレイン」の案内ページをご覧ください。" },
+        { type: "note", text: "成績の向上をお約束するものではありません。お約束するのは、学習の時間とその記録をお届けすることです。くわしくは「アオハル ラーニングトレイン」の案内ページをご覧ください。" },
       ],
     },
   ],

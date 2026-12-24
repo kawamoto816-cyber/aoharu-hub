@@ -1,4 +1,5 @@
-import { TOKI_HOME, tokiHref } from "@/lib/course/toki";
+import { SUGOROKU_KEYS, sugorokuHref } from "@/lib/course/oshogatsu";
+import { shukudaiHref, TOKI_HOME, tokiHref } from "@/lib/course/toki";
 import { TOKI_GRADES } from "@/lib/course/tokiGrades";
 import { UNIV_LIST } from "@/lib/exam/univ/area";
 import { KAKOMON } from "@/lib/kakomon/data";
@@ -555,6 +556,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 季節の流入づくり（2026-12-19）：まとめ・一問一答・プリント・冬休みの計画・あと何日・県別ガイド・英検ライティング
     ...(SEASON_PUBLIC
       ? [
+          { url: `${base}/learn/oshogatsu`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
+          { url: `${base}/learn/hogosha`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
+          ...TOKI_GRADES.map((g) => ({ url: `${base}${shukudaiHref(g.key)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
+          ...SUGOROKU_KEYS.map((k) => ({ url: `${base}${sugorokuHref(k)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
           { url: `${base}${TOKI_HOME}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
           ...TOKI_GRADES.map((g) => ({ url: `${base}${tokiHref(g.key)}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 })),
           ...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu", "/learn/hyakunin-isshu/kimariji", "/learn/himekuri", "/learn/sengen"].map((p) => ({ url: `${base}${p}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),

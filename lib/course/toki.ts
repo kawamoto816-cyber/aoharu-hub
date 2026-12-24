@@ -123,3 +123,6 @@ export function decodeCert(code: string): TokiCert | null {
   return { grade: m[1], sets: m[2].split("."), units: +m[3], start, end };
 }
 export const certHref = (c: TokiCert) => `${TOKI_HOME}/shuryo/${encodeCert(c)}`;
+
+/** 先生・塾向けの冬休みの宿題セット */
+export const shukudaiHref = (key: string) => `${TOKI_HOME}/${key}/shukudai`;

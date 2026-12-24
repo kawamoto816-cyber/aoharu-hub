@@ -1,19 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
+import { SeasonLand } from "@/components/season/SeasonLand";
+import { SendRow } from "@/components/season/SendRow";
+import { TOKI_HOME } from "@/lib/course/toki";
 import { reportHref } from "@/lib/report/card";
-import { BIN } from "@/lib/station/gakushubin";
+import { BIN, NEXT } from "@/lib/station/gakushubin";
 import { COURSE_PRICE_JPY } from "@/lib/station/course-kinds";
 
 // /learn/hogosha：保護者の方への3画面（2026-12-16 戦略キュー S41）。
 //   ① お子さんがすること ② 届く記録 ③ 無料と有料の線。
 // 有料の案内は、保護者向けのこのページにだけ出す。値段は lib の定義（BIN・COURSE_PRICE_JPY）と /parents の表と同じものを使う。
 // まだ作っていない機能（Pro に入れる予定の計画の作り直しなど）は書かない。
-// 新しいページなので、本番で目で確かめるまで検索には出さない（noindex・robots・リンクなし）。
+// 2026-12-24 公開（冬休みの提案の8番。じゅんさんの「つづけてください」）。冬休みの見守り方を足した。
+const SITE = "https://app.bluespring.co.jp";
+const TITLE = "保護者の方へ｜冬休みの家庭学習の見守り方と、届く学習の記録｜アオハルラーン";
+const DESCRIPTION = "お子さんがアオハルラーンで何をするのか、保護者の方に何が届くのか、無料と有料の線はどこかを1ページにまとめました。冬休みの家庭学習の見守り方と、声のかけ方の例もあります。";
 
 export const metadata: Metadata = {
-  title: "保護者の方へ（確認用）｜アオハルラーン",
-  robots: { index: false, follow: false },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE}/learn/hogosha` },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE}/learn/hogosha` },
 };
 
 const yen = (n: number) => n.toLocaleString("ja-JP");
@@ -33,17 +41,18 @@ const num = "flex h-7 w-7 flex-none items-center justify-center rounded-full bg-
 export default function HogoshaPage() {
   return (
     <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { label: "保護者の方へ" }]}>
+      <SeasonLand event="hogosha_view" />
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">保護者の方へ</p>
       <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">お子さんの学び方と、届く記録</h1>
       <p className="m-0 mt-2 text-[15px] leading-relaxed text-[#3A3D55]">
-        アオハルラーンは、小学校から高校までの授業と問題を、無料で、登録しなくても使える学習サイトです。お子さんが何をして、保護者の方に何が届くのかを、3つにまとめました。
+        アオハルラーンは、小学校から高校までの授業と問題を、無料で、登録しなくても使える学習サイトです。お子さんが何をして、保護者の方に何が届くのか、冬休みはどう見守るとよいかをまとめました。
       </p>
 
       <section className={`${card} mt-6`}>
         <h2 className={h2}>
           <span className={num}>1</span>お子さんがすること
         </h2>
-        <ol className="m-0 mt-3 grid gap-1.5 pl-5 text-[14.5px] leading-relaxed">
+        <ol className="m-0 mt-3 grid list-decimal gap-1.5 pl-5 text-[14.5px] leading-relaxed">
           <li>目標を1つ決める（定期テスト・前の学年の苦手・検定など）</li>
           <li>1日1単元。読む前に、確認の問いを3問ためす</li>
           <li>図と授業で、わからなかった所を読む</li>
@@ -60,7 +69,7 @@ export default function HogoshaPage() {
         <p className="m-0 mt-3 text-[14.5px] leading-relaxed">
           お子さんが単元を終えると、「家の人に見せるカード」を作れます。LINE などで送られてくるリンクを開くと、その日に学んだ単元、読む前とあとの正解の数、ハルに教えたかどうか、つぎにやること、つまずきやすい所が見られます。
         </p>
-        <ul className="m-0 mt-2 grid gap-1 pl-5 text-[13.5px] leading-relaxed text-[#3A3D55]">
+        <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed text-[#3A3D55]">
           <li>名前・学校・メールアドレスは入りません。</li>
           <li>記録はサーバーに保存せず、リンクの中にだけ入っています。</li>
         </ul>
@@ -80,7 +89,7 @@ export default function HogoshaPage() {
         <p className="m-0 mt-4 text-[14px] font-black text-[#1533B8]">有料（必要なときだけ）</p>
         <ul className="m-0 mt-1.5 grid list-none gap-2 p-0">
           <li className="rounded-[12px] bg-[#F6F5EE] px-3.5 py-2.5 text-[14px] leading-relaxed">
-            <b>{BIN.name}</b>（中学生・{BIN.period}）参加費 {yen(BIN.priceJpy)}円
+            <b>{BIN.name}</b>（中学生）決まった時刻に、見守りつきで90分学ぶオンラインの自習便。いまは募集をしていません。次は{NEXT.season}の予定です
             <Link href="/station/gakushubin" className="ml-1 text-[#1533B8] underline underline-offset-2">くわしく</Link>
           </li>
           <li className="rounded-[12px] bg-[#F6F5EE] px-3.5 py-2.5 text-[14px] leading-relaxed">
@@ -94,6 +103,44 @@ export default function HogoshaPage() {
         </ul>
         <p className="m-0 mt-3 text-[12.5px] leading-relaxed text-[#3A3D55]">お子さんの画面には、有料の案内は出しません。</p>
       </section>
+
+      <section className={`${card} mt-4 !bg-[#FFFBE6]`}>
+        <h2 className={h2}>
+          <span className={num}>4</span>冬休みの見守り方
+        </h2>
+        <ol className="m-0 mt-3 grid list-decimal gap-3 pl-5 text-[14.5px] leading-relaxed">
+          <li>
+            <b>はじめの日だけ、いっしょに</b>
+            <br />
+            コースをえらんで、1コマめを始めるところまで横にいる。あとは本人が、1日1コマずつ進めます。
+          </li>
+          <li>
+            <b>時間より「いつやるか」を決める</b>
+            <br />
+            「朝ごはんのあと」「おふろの前」のように、毎日することの前後に置くと、始める時刻を思い出しやすくなります。1コマは10〜15分くらいが目安です。
+          </li>
+          <li>
+            <b>休んだ日を責めない</b>
+            <br />
+            時間割は、日づけがずれても続きから始められます。帰省や行事の日は休みでかまいません。
+          </li>
+        </ol>
+        <p className="m-0 mt-4 text-[14px] font-black text-[#1533B8]">声のかけ方の例</p>
+        <ul className="m-0 mt-1 grid list-disc gap-1 pl-5 text-[14px] leading-relaxed">
+          <li>「何点だった？」のかわりに「きょうは、どの単元？」</li>
+          <li>「早くやりなさい」のかわりに「何時からにする？」</li>
+          <li>「わかった？」のかわりに「1つ、教えてくれる？」</li>
+        </ul>
+        <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">合う言い方は、ご家庭でちがいます。学校の宿題があるときは、そちらを先にしてください。</p>
+        <Link href={TOKI_HOME} className="mt-3 flex min-h-[52px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 py-2 text-[15px] font-black text-[#15172B] no-underline">
+          <span>アオハル冬期講習（0円・申込なし）を見る</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      </section>
+
+      <div className="mt-5">
+        <SendRow path="/learn/hogosha" text="アオハルラーン：保護者の方へ（学び方と届く記録・冬休みの見守り方）" place="hogosha" />
+      </div>
     </LearnShell>
   );
 }

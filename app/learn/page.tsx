@@ -182,6 +182,7 @@ export default function LearnHub() {
             <ul className="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-2">
               {[
                 { href: "/learn/toki-koshu", name: "アオハル冬期講習（小1〜高校）", desc: "0円・申込なし。学年をえらぶと、14日の時間割がすぐできる。修了証つき" },
+                { href: "/learn/oshogatsu", name: "お正月の学習あそび", desc: "ことわざかるた・学年別の一問一答すごろく。印刷して家族で" },
                 { href: "/learn/fuyu", name: "冬休みの学習計画メーカー", desc: "学年と教科をえらんで、14日の復習計画を作る" },
                 { href: "/learn/gakunen", name: "学年ごとの総復習（小1〜中3）", desc: "その学年の全教科のまとめ・まとめテスト・プリントを1か所に" },
                 { href: "/learn/matome", name: "学年・科目ごとのまとめと一問一答", desc: "全872単元の要点3行と、答えつきの一問一答テスト" },

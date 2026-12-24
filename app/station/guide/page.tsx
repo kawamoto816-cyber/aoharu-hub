@@ -26,7 +26,7 @@ const STEPS: { verb: string; title: string; body: string; room: Room; href: stri
 ];
 
 const NOW: { href: string; name: string; tag: string; text: string }[] = [
-  { href: "/station/gakushubin", name: "ラーニングトレイン", tag: "有料・モニター募集中", text: "決まった時刻に集まり、見守り役のもとで90分学びます。お申し込みは保護者の方から。" },
+  { href: "/station/gakushubin", name: "ラーニングトレイン", tag: "次は春（いまは募集なし）", text: "決まった時刻に集まり、見守り役のもとで90分学びます。春休みに無料の体験を予定しています。" },
   { href: "/station/room", name: "アオハルーム", tag: "無料", text: "いつでも入れる自習室。25分の集中をくり返します。" },
   { href: "/station/passport", name: "アオハルパスポート", tag: "無料", text: "学んだ単元・乗車・集中した時間が、日ごとに残る記録のページ。" },
   { href: "/station/staff", name: "職員室", tag: "保護者・先生", text: "記録の見かたと、学校に出せる学習の記録の作り方。" },
@@ -42,7 +42,7 @@ export default function Page() {
       </p>
 
       <p className="m-0 mt-2 max-w-[760px] rounded-[10px] bg-[#FFE45C] px-3 py-2 text-[13px] font-bold leading-relaxed">
-        学びは無料。学ぶ場と時間に会費がかかる。いま実際に参加できる有料の場は「アオハル ラーニングトレイン」（試験運用・モニター募集中）です。
+        学びは無料。学ぶ場と時間に会費がかかる。有料の場「アオハル ラーニングトレイン」は、いまは募集をしていません。次は春休みと新学期の予定です。
         <Link href="/station/gakushubin" className="ml-1 font-black text-[#1533B8]">保護者の方へのご案内 →</Link>
         <span className="block font-normal">下のツアーのうち、サークルと教壇は準備中で、試作としてためせます（お金はかかりません）。</span>
       </p>
@@ -101,7 +101,7 @@ export default function Page() {
         <ul className="m-0 mt-2 grid gap-1 pl-5 text-[13.5px] leading-relaxed">
           <li>名前はニックネームだけ。個人どうしのメッセージはありません。連絡先やSNSの交換は禁止です。</li>
           <li>シェア会と授業には、運営の見守り役が同席します。問いは「人ではなく中身に」。</li>
-          <li>有料のサービス（いまは「アオハル ラーニングトレイン」の試験運用だけ）の申し込みと支払いは、保護者が行います。</li>
+          <li>有料のサービスの申し込みと支払いは、保護者が行います。</li>
           <li>ブルーコインは感謝のしるし。お金で買えず、換金もできません。</li>
         </ul>
       </section>

@@ -34,7 +34,7 @@ import type { Segment } from "@/lib/segments";
 
 const SEGMENTS: Segment[] = ["highschool", "student", "career"];
 const TOPICS: GuideArticle["topic"][] = ["shibo-riyusho", "shoronbun", "mensetsu", "nyushi-seido", "es", "tenshoku", "manabinaoshi", "katei", "juku-nashi", "manabi-doko", "ai-manabi", "column"];
-const CTA_APPS: GuideCtaApp[] = ["tensakun", "shiboriyu", "mensatsu", "try", "parents", "start", "learn", "matome", "fuyu", "testmaker"];
+const CTA_APPS: GuideCtaApp[] = ["tensakun", "shiboriyu", "mensatsu", "try", "parents", "start", "learn", "matome", "fuyu", "testmaker", "sengen"];
 
 const CTA_PRESET: Record<GuideCtaApp, { heading: string; text: string; button: string }> = {
   tensakun: {
@@ -86,6 +86,11 @@ const CTA_PRESET: Record<GuideCtaApp, { heading: string; text: string; button: s
     heading: "テスト範囲の単元で、確認テストを作る",
     text: "学年をえらんで、範囲表と同じ単元にチェックを入れると、確認テストと答えのページができます。無料、登録なしで、印刷もできます。",
     button: "範囲テストメーカーを開く",
+  },
+  sengen: {
+    heading: "目標を4つえらんで、宣言カードにする",
+    text: "4つえらぶだけで、新しい年の学習の宣言がカードになります。家の人に送れて、無料・登録なしで使えます。",
+    button: "宣言カードを作る",
   },
 };
 

@@ -9,7 +9,7 @@ import { QrCode } from "@/components/season/QrCode";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { SendRow } from "@/components/season/SendRow";
 import { PrintButton } from "@/components/station/PrintButton";
-import { TOKI_HOME, TOKI_NAME, TOKI_PLAN, tokiHref, tokiPlan } from "@/lib/course/toki";
+import { shukudaiHref, TOKI_HOME, TOKI_NAME, TOKI_PLAN, tokiHref, tokiPlan } from "@/lib/course/toki";
 import { courseUnits, getToki, TOKI_GRADES } from "@/lib/course/tokiGrades";
 import { gakunenTestHref } from "@/lib/gakunen";
 import { lectureUnitInfo } from "@/lib/lecture";
@@ -150,6 +150,7 @@ export default async function Page({ params }: P) {
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden">
           <PrintButton event="toki_print" id={g.key} className="min-h-[44px] rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B]" />
           <ClassroomShare path={tokiHref(g.key)} place="toki" />
+          <Link href={shukudaiHref(g.key)} className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">先生へ：この学年の宿題セットを印刷する</Link>
         </div>
       </section>
 

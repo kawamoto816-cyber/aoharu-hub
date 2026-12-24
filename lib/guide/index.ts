@@ -27,6 +27,7 @@ import { article as kyotsuMochimono2027 } from "./articles/kyotsu-mochimono-jika
 import { article as kyotsuJukenhyo2027 } from "./articles/kyotsu-jukenhyo-2027";
 import { article as fuyuyasumiGakushuKeikaku } from "./articles/fuyuyasumi-gakushu-keikaku";
 import { article as kokoNyushiShiboRiyu } from "./articles/koko-nyushi-shibo-riyu";
+import { article as sangakkiMeate } from "./articles/shinnen-mokuhyo-3gakki-meate";
 import { article as fuyuyasumiAkeTest } from "./articles/fuyuyasumi-ake-test";
 import { article as kyotsuChokuzen4shukan } from "./articles/kyotsu-chokuzen-4shukan";
 import { article as kokoNyushiChokuzen } from "./articles/koko-nyushi-chokuzen";
@@ -36,6 +37,7 @@ export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  sangakkiMeate,
   nijiShoronbunMensetsuMenu,
   kyotsuChokuzen4shukan,
   kokoNyushiChokuzen,

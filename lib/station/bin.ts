@@ -20,12 +20,16 @@ export const SLOTS: Record<Slot, { name: string; days: readonly number[]; start:
   morning: { name: "朝便", days: [0], start: "09:00" },
 };
 
-/** 試験運用の期間（この外の日は便が無い） */
+/** 便のある期間（この外の日は便が無い） */
 export interface Period {
   from: string;
   to: string;
 }
-export const BIN_PERIOD: Period = { from: "2027-01-13", to: "2027-02-07" };
+/**
+ * いまは便の予定なし（1/13〜2/7 は 2026-12-24 に取りやめ。from > to で「1日も無い」）。
+ * 春の日程が決まったら入れる。社内の通し練習は環境変数の期間（bin-store.ts）で動く。
+ */
+export const BIN_PERIOD: Period = { from: "2027-04-01", to: "2027-03-31" };
 /**
  * 体験便（いまは予定なし）。冬休みの 12/26〜28 は、申込が0件だったので 2026-12-24 に取りやめた（代表の確認）。
  * 次の日付が決まったら、ここに "2027-03-27": "morning" のように入れる。本番の前に、参加が決まった家庭が無料で乗れる朝便。

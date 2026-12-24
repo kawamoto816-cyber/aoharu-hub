@@ -20,10 +20,11 @@ export const CTA_HREF: Record<GuideArticle["cta"]["app"], string> = {
   matome: "/learn/matome",
   fuyu: "/learn/fuyu",
   testmaker: "/learn/test-maker",
+  sengen: "/learn/sengen",
 };
 
 /** 登録なしで使える無料の教材へ送る案内（まとめ・冬休みの計画・範囲テストメーカー）。「登録は無料」ではなく「登録なし」と書く */
-const NO_SIGNUP = new Set<GuideArticle["cta"]["app"]>(["matome", "fuyu", "testmaker"]);
+const NO_SIGNUP = new Set<GuideArticle["cta"]["app"]>(["matome", "fuyu", "testmaker", "sengen"]);
 const noSignup = (article: GuideArticle, href: string) => NO_SIGNUP.has(article.cta.app) && href === CTA_HREF[article.cta.app];
 
 /** 記事のタイトルから大学名を取り出す（例「京都産業大学 公募推薦の出願書類…」→「京都産業大学」）。なければ null */

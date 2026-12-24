@@ -43,6 +43,7 @@ export function Worksheet({
   prev,
   next,
   bare = false,
+  part,
 }: {
   lec: Lecture;
   /** 単元名（ルビなし） */
@@ -56,6 +57,8 @@ export function Worksheet({
   next?: { id: string; name: string };
   /** まとめて印刷のページ用：説明・ボタン・答えを開く箱・下のリンクを出さず、紙の体裁だけにする */
   bare?: boolean;
+  /** 宿題セット用（bare といっしょに使う）："q"＝問題の紙だけ、"a"＝答えだけ */
+  part?: "q" | "a";
 }) {
   const checks = lec.check.slice(0, SHEET_CHECKS);
   const mistakes = lec.mistakes.slice(0, SHEET_MISTAKES);
@@ -142,6 +145,16 @@ export function Worksheet({
       )}
     </div>
   );
+
+  if (part === "a")
+    return (
+      <section className="break-inside-avoid border-t border-[#C9C6B4] py-3">
+        <h3 className="m-0 text-[14px] font-black">
+          <Rich text={`${title}　${T.answers}`} />
+        </h3>
+        <div className="mt-1.5">{answers}</div>
+      </section>
+    );
 
   return (
     <div className={bare ? "relative mt-10 border-t-2 border-dashed border-[#C9C6B4] pt-8 first:mt-4 first:border-0 first:pt-0 print:mt-0 print:border-0 print:pt-0 [&:not(:first-child)]:print:break-before-page" : "relative"}>
@@ -261,7 +274,7 @@ export function Worksheet({
       </details>
 
       {/* 印刷のときだけ：答えのページ */}
-      <section className="hidden print:block print:break-before-page">
+      <section className={part === "q" ? "hidden" : "hidden print:block print:break-before-page"}>
         <h2 className="m-0 text-[16px] font-black">
           <Rich text={`${title}のプリント　${T.answers}`} />
         </h2>

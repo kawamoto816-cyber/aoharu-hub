@@ -19,12 +19,15 @@ function eq(name, got, want) {
 }
 const at = (s) => Date.parse(`${s}+09:00`);
 const brief = (x) => (x ? `${x.date} ${x.slot}` : null);
-const bins = (s, period) => {
+// 便の決まりを確かめるための期間（取りやめた回の日付を、見本として使いつづける）
+const P = { from: "2027-01-13", to: "2027-02-07" };
+const bins = (s, period = P) => {
   const r = b.findBins(at(s), period);
   return [brief(r.current), brief(r.next)];
 };
 
 // ---- 便の判定 ----
+eq("いまは便の予定なし（募集を取りやめ）", bins("2027-01-13T19:40:00", b.BIN_PERIOD), [null, null]);
 eq("12/26(土) 体験便は取りやめ → 次は初日 1/13(水) 夜便", bins("2026-12-26T08:55:00"), [null, "2027-01-13 night"]);
 eq("1/12(火) 期間前の運休日", bins("2027-01-12T19:30:00"), [null, "2027-01-13 night"]);
 eq("1/13(水) 19:24:59 改札前 → 今日の便が「次」", bins("2027-01-13T19:24:59"), [null, "2027-01-13 night"]);

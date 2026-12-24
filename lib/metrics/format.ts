@@ -16,6 +16,7 @@ const FUNNEL_LABEL: Record<(typeof FUNNEL_EVENTS)[number], string> = {
   bin_link_click: "学習便への案内をクリック",
   bin_guide_click: "学習便：入口からご案内へ",
   bin_apply_click: "学習便：申込フォームを開いた",
+  bin_free_click: "学習便：案内から無料のページへ",
   sign_up: "新規登録の完了",
   tensaku_full_result: "/tensaku での全文添削",
   tensaku_full_rescore: "書き直して2回目以上の全文添削",

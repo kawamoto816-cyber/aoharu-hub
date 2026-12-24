@@ -7,6 +7,9 @@
 - 学年・科目ごとのまとめと一問一答テスト（https://app.bluespring.co.jp/learn/matome）：75の学年・科目ごとに、全単元の要点3行と、答えつきの一問一答。印刷できる。
 - 単元ごとの無料プリント（https://app.bluespring.co.jp/learn/worksheet）：全872単元に1枚ずつ。重要語の穴うめ・確認の問い・まちがい直し。答えつきで印刷できる。
 - アオハル冬期講習（https://app.bluespring.co.jp/learn/toki-koshu）：小1〜中3は学年別、高校生は科目別の、家で受ける冬期講習。受講料0円・申込なし・登録なし。12月までの単元を復習する14日の時間割、図解の授業、プリント、たしかめテスト、出席スタンプ、修了証つき。先生のライブ授業はない（自分で進める形）。いつ始めても14日。学年別は /learn/toki-koshu/sho1〜sho6・chu1〜chu3・ko。
+- 冬休みの宿題セット（https://app.bluespring.co.jp/learn/toki-koshu/sho5/shukudai ほか小1〜高校）：先生・塾向け。単元をえらぶと、宿題の表（表紙）・プリント・答えを1回で印刷できる。授業や家庭学習のために無料で配れる（出典を書く）。
+- お正月の学習あそび（https://app.bluespring.co.jp/learn/oshogatsu）：印刷して使う、ことわざかるた35枚と、小1〜中3の学年別一問一答すごろく。
+- 保護者の方へ（https://app.bluespring.co.jp/learn/hogosha）：お子さんの学び方、届く記録、無料と有料の線、冬休みの見守り方。
 - 冬休みの学習計画メーカー（https://app.bluespring.co.jp/learn/fuyu）：学年と教科をえらぶと、習った単元を14日で復習する計画表ができる。名前や学校は入れない。
 - 試験まであと何日（https://app.bluespring.co.jp/learn/ato-nannichi）：2027年の大学入学共通テスト（1月16日・17日）、英検 第3回一次試験、公立高校入試の学力検査の日（都道県ごと）。日づけは公式の資料で確かめたもの。
 - 公立高校入試の日程と配点（https://app.bluespring.co.jp/learn/koko-guide）：令和9年度（2027年4月入学）。都道府県ごとに、各教育委員会の実施要綱から整理。出典つき。

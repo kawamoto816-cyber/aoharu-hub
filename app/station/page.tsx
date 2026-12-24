@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StationShell } from "@/components/station/StationShell";
 import { TrackedLink } from "@/components/TrackedLink";
-import { BIN, BIN_TIMETABLE } from "@/lib/station/gakushubin";
+import { BIN, BIN_TIMETABLE, NEXT } from "@/lib/station/gakushubin";
 
 // /station：アオハルステーションの入口。2026-11-29 に組み直した（代表の判断）。
 //   ・まず駅ぜんたいを見せ、のりば案内（ラーニングトレイン・アオハルーム・アオハルパスポート・職員室）から行き先をえらぶ
@@ -26,8 +26,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/og-station.png"] },
 };
-
-const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
 
 const REPORTS = [
   { label: "未着のお知らせ　19:35", lines: ["予約の夜便（19:30発）にまだ乗車していません。20:00までは途中から乗れます。"] },
@@ -56,12 +54,11 @@ const STEPS: [string, string, string][] = [
 const FAQS: [string, string][] = [
   ["分からない問題は誰が教えてくれますか", "見守り役は教科を教えません。教材のアオハルラーンと、その中のAIコーチで解決します。"],
   ["スマートフォン1台でも参加できますか", "できません。パソコンまたはタブレットをご用意ください。"],
-  ["期間が終わったあとはどうなりますか", "自動で継続になったり、課金されたりすることはありません。"],
 ];
 
 const PLATFORMS: { href: string; tag: string; name: string; text: string; hot?: boolean }[] = [
-  { href: "#train", tag: "のりば1", name: "ラーニングトレイン", text: `見守りつきの90分。保護者にLINEで報告。4週間 ${yen(BIN.priceJpy)}`, hot: true },
-  { href: "#room", tag: "のりば2", name: "アオハルーム", text: "無料の自習室。25分の集中をくり返す" },
+  { href: "#train", tag: "のりば1", name: "ラーニングトレイン", text: `見守りつきの90分。保護者にLINEで報告。次は${NEXT.season}` },
+  { href: "#room", tag: "のりば2", name: "アオハルーム", text: "無料の自習室。25分の集中をくり返す", hot: true },
   { href: "#passport", tag: "手もと（無料）", name: "アオハルパスポート", text: "学んだ記録を1か所に。学校に出せる記録も" },
   { href: "#staff", tag: "窓口", name: "職員室", text: "保護者・先生のかたはこちら" },
 ];
@@ -107,7 +104,7 @@ export default function Page() {
         <div>
           <p className="m-0 text-[13px] font-black text-[#1533B8]">のりば1　{BIN.name}（通称 {BIN.nick}）</p>
           <p className="m-0 mt-2 inline-block rounded-full bg-[#15172B] px-3 py-1 text-[12.5px] font-black text-[#FFE45C]">
-            中学生・モニター募集 {BIN.seats}名 ／ {BIN.period.split("〜")[0]} 発車
+            中学生・次の発車は{NEXT.season}（いまは募集なし）
           </p>
           <h2 className="m-0 mt-3 text-[28px] font-black leading-[1.35] sm:text-[34px]">
             「勉強しなさい」を、
@@ -117,16 +114,15 @@ export default function Page() {
             引き受けます。
           </h2>
           <p className="m-0 mt-3 text-[15.5px] leading-relaxed text-[#3A3D55]">
-            決まった時刻にオンラインの自習室に集まり、見守り役のもとで90分学ぶ列車です（「学習便」から名前を変えました。内容は同じです）。乗ったかどうか、何問解いたかを、その日のうちに保護者の方へお届けします。
+            決まった時刻にオンラインの自習室に集まり、見守り役のもとで90分学ぶ列車です（旧称：学習便）。乗ったかどうか、何問解いたかを、その日のうちに保護者の方へお届けします。
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_hero" }} className={primary}>
-              保護者の方へ：ご案内とお申し込み
+              保護者の方へ：ご案内
             </TrackedLink>
           </div>
           <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#4A4D63]">
-            4週間 {yen(BIN.priceJpy)}（税込）・{BIN.refundBy}まで全額返金・自動更新なし。
-            <Link href="/station/gakushubin/ride" className="ml-1 font-black text-[#1533B8]">参加が決まった生徒はこちら</Link>
+            無料の体験：{NEXT.trial}（予定）。
           </p>
           <p className="m-0 mt-2 text-[14px] font-black">
             <Link href="/station/room" className="text-[#1533B8]">生徒のみなさんへ：まず無料の自習室（アオハルーム）に入ってみる →</Link>
@@ -163,21 +159,21 @@ export default function Page() {
         </ol>
       </section>
 
-      {/* 時刻表と参加費 */}
+      {/* 時刻表と次の予定 */}
       <section className="mt-8">
-        <h3 className="m-0 text-[20px] font-black leading-snug">時刻表と参加費</h3>
+        <h3 className="m-0 text-[20px] font-black leading-snug">時刻表と次の予定</h3>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {BIN_TIMETABLE.map((t) => (
             <div key={t.name} className={card}>
-              <p className="m-0 text-[12px] font-black text-[#1533B8]">時刻表</p>
+              <p className="m-0 text-[12px] font-black text-[#1533B8]">時刻表（前回の案）</p>
               <p className="m-0 text-[17px] font-black">{t.name}　{t.days}</p>
               <p className="m-0 text-[14px] text-[#3A3D55]">{t.time}</p>
             </div>
           ))}
           <div className={`${card} !bg-[#FFF6C4]`}>
-            <p className="m-0 text-[12px] font-black text-[#1533B8]">参加費</p>
-            <p className="m-0 text-[17px] font-black">{yen(BIN.priceJpy)}（税込）</p>
-            <p className="m-0 text-[14px] text-[#3A3D55]">{BIN.period}に乗り放題。{BIN.refundBy}までのお申し出で全額返金。期間後の自動更新はありません。</p>
+            <p className="m-0 text-[12px] font-black text-[#1533B8]">次の予定</p>
+            <p className="m-0 text-[17px] font-black">{NEXT.season}</p>
+            <p className="m-0 text-[14px] text-[#3A3D55]">無料の体験は{NEXT.trial}、本番は{NEXT.main}の予定です。時刻と参加費は、募集を始めるときにお知らせします。</p>
           </div>
         </div>
       </section>
@@ -200,7 +196,7 @@ export default function Page() {
                 </th>
                 <th scope="col" className="rounded-t-[10px] bg-[#FFE45C] p-3 font-black">
                   {BIN.name}
-                  <span className="block text-[12.5px]">4週間 {yen(BIN.priceJpy)}（税込）</span>
+                  <span className="block text-[12.5px]">次は{NEXT.season}</span>
                 </th>
               </tr>
             </thead>
@@ -236,7 +232,7 @@ export default function Page() {
           <div className="rounded-[16px] bg-[#15172B] p-4 text-white sm:p-5">
             <p className="m-0 text-[12.5px] font-black text-[#FFE45C]">それでも続かないときは</p>
             <p className="m-0 text-[20px] font-black">時刻を決めて、見守られるラーニングトレインへ</p>
-            <p className="m-0 mt-1 text-[14px] leading-relaxed text-white/75">お申し込みは保護者の方からです。おうちの人に、このページを見せてください。</p>
+            <p className="m-0 mt-1 text-[14px] leading-relaxed text-white/75">次は春休みと新学期の予定です。それまでは、無料の自習室をどうぞ。</p>
           </div>
         </div>
       </section>
@@ -273,8 +269,8 @@ export default function Page() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className={card}>
             <h3 className="m-0 text-[16px] font-black">保護者の方</h3>
-            <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">ラーニングトレインのお申し込みと、LINEに届く報告のご案内です。</p>
-            <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_staff" }} className={`${secondary} mt-3`}>ご案内とお申し込み</TrackedLink>
+            <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">ラーニングトレインの内容と、LINEに届く報告のご案内です。</p>
+            <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_staff" }} className={`${secondary} mt-3`}>ご案内を見る</TrackedLink>
           </div>
           <div className={card}>
             <h3 className="m-0 text-[16px] font-black">塾・学校・フリースクールの先生</h3>
@@ -316,14 +312,14 @@ export default function Page() {
             </div>
           ))}
         </dl>
-        <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_faq" }} className="mt-3 inline-block text-[14px] font-black text-[#1533B8]">12問すべてを見る →</TrackedLink>
+        <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_faq" }} className="mt-3 inline-block text-[14px] font-black text-[#1533B8]">よくあるご質問をすべて見る →</TrackedLink>
       </section>
 
       {/* 申し込み */}
       <section className={`${card} mt-10 !bg-[#EEF1FF] text-center`}>
-        <p className="m-0 text-[20px] font-black">申込締切 {BIN.applyBy}・定員{BIN.seats}名</p>
-        <p className="m-0 mt-1 text-[14px] text-[#3A3D55]">お申し込みは保護者の方から。所要時間は約5分です。</p>
-        <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_bottom" }} className={`${primary} mt-4`}>保護者の方へ：ご案内とお申し込み</TrackedLink>
+        <p className="m-0 text-[20px] font-black">ラーニングトレインの次の発車は、{NEXT.season}</p>
+        <p className="m-0 mt-1 text-[14px] text-[#3A3D55]">いまは募集をしていません。春の申込は、ご案内のページで始めます。</p>
+        <TrackedLink href="/station/gakushubin" event="bin_guide_click" params={{ location: "station_bottom" }} className={`${primary} mt-4`}>保護者の方へ：ご案内</TrackedLink>
       </section>
 
       <p className="m-0 mt-8 text-[13px] leading-relaxed text-[#4A4D63]">

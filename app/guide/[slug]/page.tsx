@@ -153,7 +153,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   return (
     <main className="flex-1">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      {article.segment !== "highschool" && <TokiBand />}
+      {(article.segment !== "highschool" || article.topic === "katei") && <TokiBand />}
       <article className="mx-auto max-w-3xl px-6 pt-12 pb-16 sm:pt-16">
         <nav aria-label="パンくず" className="text-xs text-slate-500">
           <Link href="/" className="hover:text-slate-800">

@@ -189,7 +189,7 @@ export default function Page() {
           <h2 className="m-0 text-[17px] font-black">保護者の方</h2>
           <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
             決まった時刻に集まり、見守り役のもとで学ぶ「ラーニングトレイン」では、乗ったかどうかと解いた数を、その日のうちに
-            LINE でお届けします。
+            LINE でお届けします。次は春休みと新学期の予定です。
           </p>
           <TrackedLink
             href="/station/gakushubin"

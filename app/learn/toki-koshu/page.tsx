@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { SendRow } from "@/components/season/SendRow";
-import { TOKI_HOME, TOKI_NAME, tokiHref } from "@/lib/course/toki";
+import { shukudaiHref, TOKI_HOME, TOKI_NAME, tokiHref } from "@/lib/course/toki";
 import { TOKI_GRADES } from "@/lib/course/tokiGrades";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 import { seasonOgImages } from "@/lib/season/og";
@@ -133,7 +133,18 @@ export default function Page() {
         <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-[#3A3D55]">
           学年のページから、14日の時間割と出席らんを1枚に印刷できます。家にはる、クラスや教室で配る、どちらも自由です（無料）。修了証は、お子さんが自分でおうちの方に送れます。
         </p>
-        <Link href="/learn/sensei" className="mt-2 inline-flex min-h-[44px] items-center text-[14px] font-bold text-[#1533B8] underline underline-offset-2">先生向けの無料のひな形 →</Link>
+<div className="mt-3 grid gap-2">
+          {[
+            { href: "/learn/hogosha", label: "おうちの方へ：冬休みの見守り方と、届く記録" },
+            { href: shukudaiHref("sho5"), label: "先生へ：冬休みの宿題セット（表紙・プリント・答え）" },
+            { href: "/learn/oshogatsu", label: "お正月に：ことわざかるた・一問一答すごろく" },
+          ].map((x) => (
+            <Link key={x.href} href={x.href} className="flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2 text-[14px] font-black leading-snug text-[#15172B] no-underline">
+              <span>{x.label}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </div>
       </section>
       <div className="mt-5">
         <SendRow path={TOKI_HOME} text="アオハル冬期講習（0円・申込なし・14日の時間割）" place="toki" />

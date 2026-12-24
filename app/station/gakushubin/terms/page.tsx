@@ -58,7 +58,7 @@ const articles: { title: string; body?: string; items?: string[] }[] = [
 
 export default function Page() {
   return (
-    <BinDoc title="試験運用モニター参加規約" lead={`株式会社ブルースプリング（以下「当社」）が提供する「${BIN.name}」（旧称：${BIN.formerName}）試験運用（以下「本サービス」）への参加条件を定めます。`}>
+    <BinDoc title="試験運用モニター参加規約" lead={`【この回は取りやめました】2027年1月13日〜2月7日の試験運用は、募集を取りやめました。下は、その回のために用意した規約の控えです。次の回の規約は、募集を始めるときにあらためてお示しします。／株式会社ブルースプリング（以下「当社」）が提供する「${BIN.name}」（旧称：${BIN.formerName}）試験運用（以下「本サービス」）への参加条件を定めます。`}>
       {articles.map((a) => (
         <BinSection key={a.title} title={a.title}>
           {a.body ? <p>{a.body}</p> : null}
