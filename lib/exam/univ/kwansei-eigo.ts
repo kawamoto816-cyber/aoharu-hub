@@ -430,18 +430,18 @@ const T5: ExamPoolSection[] = [
   P(5, "library", KAIWA, "図書館のカウンターで", L5, "At the Library Desk",
     `Student: Excuse me. I'm looking for a book on the history of tea, but I can't find it on the shelf.
 Librarian: Let me check. Do you have the title?
-Student: (　1　) It's called "Leaves across the Sea."
+Student: ( 1 ) It's called "Leaves across the Sea."
 Librarian: I see. The computer says we have one copy, but it's checked out at the moment.
-Student: Oh, no. (　2　)
+Student: Oh, no. ( 2 )
 Librarian: It's due back next Tuesday. Would you like me to put a hold on it for you?
-Student: Yes, please. (　3　)
+Student: Yes, please. ( 3 )
 Librarian: We'll send you an e-mail as soon as it's returned. You'll have three days to pick it up.
 Student: That's perfect. By the way, is there anything else on the same subject?
-Librarian: (　4　) There are several books on the history of trade on the second floor. Some of them have chapters on tea.
+Librarian: ( 4 ) There are several books on the history of trade on the second floor. Some of them have chapters on tea.
 Student: Great. I'll take a look while I'm here.
-Librarian: (　5　) The second floor closes thirty minutes earlier than the rest of the building.
+Librarian: ( 5 ) The second floor closes thirty minutes earlier than the rest of the building.
 Student: Thanks for telling me. I'll go right now.`,
-    5,
+    6,
     [
       bl("b1", 1, "1", ["Yes, I wrote it down.", "No, I've already read it.", "Yes, I'd like to return it.", "No, it's not mine."],
         ["正しい。題名があるかと聞かれ、次に題名を言っている。", "誤り。もう読んだ本をさがすのは合わない。", "誤り。返す話ではない。", "誤り。だれの本かは聞かれていない。"],
@@ -466,19 +466,19 @@ Student: Thanks for telling me. I'll go right now.`,
 
   P(5, "club", KAIWA, "新入生歓迎のしたく", L5, "Planning the Welcome Event",
     `Emma: Hi, Daiki. Do you have a minute? I'd like to talk about the welcome event for new members.
-Daiki: Sure. (　1　)
+Daiki: Sure. ( 1 )
 Emma: Next Friday, after the fourth class. The problem is the room. The one we usually use is being repaired.
-Daiki: That's a pity. (　2　)
+Daiki: That's a pity. ( 2 )
 Emma: I already did. They said the music room is free, but only until six.
 Daiki: Six should be fine if we start on time. How many people are coming?
-Emma: (　3　) About twenty have signed up so far, but a few more may join.
+Emma: ( 3 ) About twenty have signed up so far, but a few more may join.
 Daiki: Then we'd better buy drinks for twenty-five, just in case.
 Emma: Good idea. Could you take care of that?
-Daiki: (　4　) I pass the supermarket on my way to school anyway.
+Daiki: ( 4 ) I pass the supermarket on my way to school anyway.
 Emma: Thanks. I'll make a poster tonight and put it up tomorrow morning.
-Daiki: (　5　) I'm free after dinner, and I'm not bad at drawing.
+Daiki: ( 5 ) I'm free after dinner, and I'm not bad at drawing.
 Emma: That would be a great help. Let's meet online at eight.`,
-    5,
+    6,
     [
       bl("c1", 1, "1", ["When is it going to be held?", "Why was it canceled?", "Who told you about it?", "How was the event?"],
         ["正しい。Emma が「来週の金曜」と答えている。", "誤り。中止にはなっていない。", "誤り。だれから聞いたかの答えではない。", "誤り。まだ開かれていない。"],
@@ -517,7 +517,7 @@ export const U_KWANSEI_EIGO: UnivExam = {
     { title: "第2問　長文読解（説明文）", lead: L1, count: [5, 6], mix: [0.2, 0.5, 0.3], points: 55, prefer: "material", poolTag: `${K}:2` },
     { title: "第3問　文法・語法（空所補充）", lead: "次の各問いに答えよ。", count: [8, 10], mix: [0.2, 0.5, 0.3], points: 30, prefer: "single", poolTag: `${K}:3` },
     { title: "第4問　語句整序", lead: "次の各日本文に合うように、語句を並べかえよ。", count: [4, 5], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:4` },
-    { title: "第5問　会話文（空所補充）", lead: L5, count: [5, 6], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:5` },
+    { title: "第5問　会話文（空所補充）", lead: L5, count: [6, 6], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:5` },
   ],
   pool: [...T1, ...T2, ...T3, ...T4, ...T5],
 };
