@@ -325,7 +325,7 @@ export function ItemInput({ it, r, onChange, pool, w, label }: { it: Item; r: Re
           value={r.text}
           onChange={(e) => onChange({ ...r, text: e.target.value })}
           aria-label={label}
-          placeholder={w.writeHere}
+          placeholder={a.limit ? w.writeHere.replace("（途中の式も）", "") : w.writeHere}
           rows={6}
           className="w-full rounded-lg border-[1.5px] border-[#9A9CB0] bg-white p-3 text-[16px] leading-relaxed text-[#15172B] focus:border-[#1533B8]"
         />
