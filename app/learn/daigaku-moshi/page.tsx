@@ -10,7 +10,7 @@ import { AREAS, pickList, UNIV_LIST } from "@/lib/exam/univ/area";
 
 const URL = "https://app.bluespring.co.jp/learn/daigaku-moshi";
 const N = UNIV_LIST.length;
-const TITLE = `大学別模試（国公立・早慶上智・MARCH・関関同立の${N}大学）｜出題形式に寄せたオリジナル問題｜アオハルラーン｜アオハルOS`;
+const TITLE = `大学別模試（国公立・早慶上智・MARCH・関関同立などの${N}大学）｜出題形式に寄せたオリジナル問題｜アオハルラーン｜アオハルOS`;
 const DESC = `国立・公立・私立の${N}大学の英語・数学・国語・地歴・理科（大学によって科目はちがいます）を、大学ごとの大問構成・時間・問い方に寄せて解く練習。大学の名前・科目・地方からさがせます。解くたびに問題の組み合わせが変わり、まちがえた単元は次の回に多めに出せます。問題はすべてオリジナルの予想問題です。`;
 
 export const metadata: Metadata = {
