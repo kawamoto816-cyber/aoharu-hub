@@ -13,9 +13,9 @@ import { seasonOgImages } from "@/lib/season/og";
 // だれでも作れるリンクなので、成績の証明にはしない・検索には出さない。名前は印刷して手で書く。有料の案内は出さない。
 export const metadata: Metadata = {
   title: `修了証｜${TOKI_NAME}`,
-  description: "冬期講習の14日を、さいごまでやりました。",
+  description: "冬期講習の時間割を、さいごまでやりました。",
   robots: { index: false, follow: false },
-  openGraph: { title: `修了証｜${TOKI_NAME}`, description: "冬期講習の14日を、さいごまでやりました。", images: seasonOgImages("toki", TOKI_NAME) },
+  openGraph: { title: `修了証｜${TOKI_NAME}`, description: "冬期講習の時間割を、さいごまでやりました。", images: seasonOgImages("toki", TOKI_NAME) },
 };
 const jp = (d: string) => `${+d.slice(0, 4)}年${+d.slice(5, 7)}月${+d.slice(8)}日`;
 
@@ -68,11 +68,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <section className="mt-6">
             <h2 className="m-0 text-[19px] font-black">おうちの方へ</h2>
             <p className="m-0 mt-1.5 text-[14.5px] leading-relaxed text-[#3A3D55]">
-              お子さんが、14日ぶんの時間割を自分で進めて、この修了証を送りました。よかったら、点数より先に「続けたこと」に声をかけてあげてください。
+              お子さんが、冬期講習の時間割を自分でさいごまで進めて、この修了証を送りました。よかったら、点数より先に「続けたこと」に声をかけてあげてください。
             </p>
             <p className="m-0 mt-4 text-[14px] font-black text-[#1533B8]">声のかけ方（3つの例）</p>
             <ol className="m-0 mt-1.5 grid list-decimal gap-1 pl-5 text-[14.5px] leading-relaxed">
-              <li>「14日ぶん、続けたんだね」</li>
+              <li>「さいごまで、続けたんだね」</li>
               <li>「いちばんおもしろかったのは、どの単元？」</li>
               <li>「1つ、わたしに教えて」</li>
             </ol>

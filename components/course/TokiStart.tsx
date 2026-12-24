@@ -14,8 +14,8 @@ export function TokiStart({ courses, gradeKey, kids }: { courses: TokiCourse[]; 
   const plan = useToki();
   const [ask, setAsk] = useState<TokiCourse | null>(null);
   const start = (c: TokiCourse) => {
-    trackEvent("toki_start", { grade: gradeKey, course: c.key });
-    saveToki({ grade: c.grade, sets: c.sets, from: c.from, upto: c.upto, start: todayJst(), days: c.days });
+    trackEvent("toki_start", { grade: gradeKey, course: c.key, len: c.len ?? 14 });
+    saveToki({ grade: c.grade, sets: c.sets, from: c.from, upto: c.upto, start: todayJst(), days: c.days, ...(c.len ? { len: c.len } : {}) });
     router.push(`${TOKI_PLAN}#kyou`);
   };
   const busy = plan !== null && stampCount(plan) > 0 && nextDay(plan) !== null;

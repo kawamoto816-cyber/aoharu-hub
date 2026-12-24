@@ -11,7 +11,7 @@ export function TokiCertShare({ path }: { path: string }) {
   const phone = useSyncExternalStore(noop, () => /iPhone|iPad|iPod|Android/i.test(navigator.userAgent), () => false);
   const canShare = useSyncExternalStore(noop, () => typeof navigator.share === "function", () => false);
   const url = `${origin}${path}`;
-  const text = "冬期講習の14日を、さいごまでやりました（アオハルラーン）";
+  const text = "冬期講習の時間割を、さいごまでやりました（アオハルラーン）";
   const btn = "flex min-h-[48px] items-center justify-center rounded-full border-[1.5px] border-[#15172B] px-4 text-[15px] font-black text-[#15172B] no-underline";
   return (
     <div className="mt-3 grid gap-2 print:hidden sm:grid-cols-2">

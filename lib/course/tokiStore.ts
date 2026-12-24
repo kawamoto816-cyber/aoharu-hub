@@ -9,6 +9,8 @@ export interface TokiSaved {
   upto: Record<string, number>;
   start: string;
   from?: Record<string, number>;
+  /** 3＝残り3日コース */
+  len?: 3;
   /** 時間割の手順id（ほかのページから「何日目のコマか」を知るため） */
   days?: string[][];
   /** おしたスタンプ：何日目 → おした日 */
@@ -51,6 +53,7 @@ function snapshot(): TokiSaved | null {
         upto: s.upto,
         start: s.start,
         ...(isObj(s.from) ? { from: s.from } : {}),
+        ...(s.len === 3 ? { len: 3 as const } : {}),
         ...(Array.isArray(s.days) && s.days.every(Array.isArray) ? { days: s.days } : {}),
         ...(isObj(s.stamps) ? { stamps: s.stamps } : {}),
         ...(Array.isArray(s.done) ? { done: s.done } : {}),

@@ -47,12 +47,20 @@ const addDays = (d: string, n: number) => new Date(Date.UTC(+d.slice(0, 4), +d.s
 /**
  * 14日の時間割。6日学ぶ → たしかめ → 6日学ぶ → まとめのたしかめ＋教える日。
  * 単元が12より少ないときは、1つの単元を「授業 → プリント → 教える」と2〜3日に分ける。
+ * len=3 は「残り3日コース」：2日学ぶ → まとめのたしかめ＋教える日。
  */
-export function tokiPlan(units: TokiUnit[], start: string): TokiDay[] {
+export function tokiPlan(units: TokiUnit[], start: string, len: number = TOKI_DAYS): TokiDay[] {
   if (!units.length || !/^\d{4}-\d{2}-\d{2}$/.test(start)) return [];
   const order = interleave(units) as TokiUnit[];
   const n = order.length;
   const step = (kind: "unit" | "sheet" | "teach", u: TokiUnit, p: string): TokiStep => ({ id: `${p}:${u.id}`, kind, unit: u.id, name: u.name, kyoka: u.kyoka });
+  if (len === 3) {
+    const half = Math.ceil(n / 2);
+    const t = [...order].reverse().find((u) => !u.noTeach);
+    return [order.slice(0, half).map((u) => step("unit", u, "u")), order.slice(half).map((u) => step("unit", u, "u")), [{ id: "t:2", kind: "test" as const, name: "まとめのたしかめテスト", t: 2 as const }, ...(t ? [step("teach", t, "f")] : [])]]
+      .filter((s) => s.length)
+      .map((steps, i) => ({ day: i + 1, date: addDays(start, i), steps }));
+  }
   const study: TokiStep[][] = Array.from({ length: 12 }, () => []);
   if (n >= 12) {
     const half = Math.ceil(n / 2);
@@ -100,6 +108,8 @@ export interface TokiCourse {
   perDay: string;
   /** 時間割（単元idの順。保存用） */
   days: string[][];
+  /** 3＝残り3日コース。ふつうは書かない（14日） */
+  len?: 3;
 }
 
 // ---- 修了証（中身はリンクの中だけ。サーバーには保存しない） ----

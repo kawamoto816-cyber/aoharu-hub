@@ -153,7 +153,7 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
   const kids = grade.key[0] === "e";
   const k = (kid: string, std: string) => <Rich text={kids ? kid : std} />;
   const units = fuyuUnits(sets, saved.upto, grade.byGrade, saved.from);
-  const days = tokiPlan(units, saved.start);
+  const days = tokiPlan(units, saved.start, saved.len);
   const ids = days.map((d) => d.steps.map((s) => s.id));
   const same = JSON.stringify(ids) === JSON.stringify(saved.days);
   const [fresh, setFresh] = useState<number | null>(null);

@@ -38,7 +38,7 @@ const RANGE: Record<string, Record<string, [number, number]>> = {
 };
 const rangeOf = (g: FuyuGrade, s: FuyuSet): [number, number] => RANGE[g.key]?.[s.id] ?? [0, g.byGrade ? Math.ceil(s.units.length * 0.75) : s.units.length];
 
-function course(g: FuyuGrade, key: string, name: string, ids: string[], recent = false): TokiCourse {
+function course(g: FuyuGrade, key: string, name: string, ids: string[], recent = false, last?: number): TokiCourse {
   const from: Record<string, number> = {};
   const upto: Record<string, number> = {};
   const units: TokiUnit[] = [];
@@ -48,16 +48,17 @@ function course(g: FuyuGrade, key: string, name: string, ids: string[], recent =
     const [a, b] = rangeOf(g, s);
     // 5教科は量が多いので、2学期に習う目安のところ（範囲の後ろ半分くらい）だけにする
     const f = recent ? Math.max(a, a === 0 ? Math.round(s.units.length / 3) : a) : a;
-    const f2 = f >= b ? a : f;
+    // last：残り3日コース。範囲のさいごの last 単元だけ（いちばん最近習ったところ）
+    const f2 = last ? Math.max(a, b - last) : f >= b ? a : f;
     from[id] = f2;
     upto[id] = b;
     units.push(...s.units.slice(f2, b).map((u) => ({ ...u, kyoka: s.label })));
   }
-  const plan = tokiPlan(units, "2026-01-01");
+  const plan = tokiPlan(units, "2026-01-01", last ? 3 : undefined);
   const c = plan.filter((d) => d.steps[0].kind !== "test").map((d) => d.steps.length);
   const lo = Math.min(...c);
   const hi = Math.max(...c);
-  return { key, name, grade: g.key, sets: ids, from, upto, units: units.length, perDay: lo === hi ? `${lo}` : `${lo}〜${hi}`, days: plan.map((d) => d.steps.map((s) => s.id)) };
+  return { key, name, grade: g.key, sets: ids, from, upto, units: units.length, perDay: lo === hi ? `${lo}` : `${lo}〜${hi}`, days: plan.map((d) => d.steps.map((s) => s.id)), ...(last ? { len: 3 as const } : {}) };
 }
 
 export interface TokiGrade {
@@ -71,6 +72,8 @@ export interface TokiGrade {
   courses: TokiCourse[];
   /** ページに時間割の例を出すコース */
   sample: TokiCourse;
+  /** 残り3日コース（いちばん最近の単元だけ） */
+  short: TokiCourse[];
 }
 
 function buildToki(): TokiGrade[] {
@@ -109,6 +112,9 @@ function buildToki(): TokiGrade[] {
       fuyu: g,
       courses,
       sample: courses.find((c) => c.key === "2") ?? courses[0],
+      short: courses
+        .filter((c) => lv !== "h" || c.sets.length)
+        .map((c) => course(g, `${c.key}-3`, c.name.replace("コース", "（3日）"), c.sets, false, c.sets.length === 1 ? 4 : c.sets.length === 2 ? 2 : 1)),
     };
   });
 }

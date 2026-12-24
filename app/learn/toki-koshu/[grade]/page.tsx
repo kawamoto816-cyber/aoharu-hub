@@ -98,6 +98,15 @@ export default async function Page({ params }: P) {
 
         <h2 className="m-0 mt-6 text-[19px] font-black">{r("コースを えらんで 始《はじ》める", "コースをえらんで始める")}</h2>
         <TokiStart courses={g.courses} gradeKey={g.key} kids={k} />
+        <details id="mikka" className="mt-4 scroll-mt-4 rounded-[16px] border-[1.5px] border-dashed border-[#15172B] bg-white px-4 py-3">
+          <summary className="min-h-[32px] cursor-pointer text-[15px] font-black">{r("冬休《ふゆやす》みが のこり 少《すく》ない人《ひと》へ：3日《か》コース", "冬休みが残り少ない人へ：3日コース")}</summary>
+          <p className="m-0 mt-2 text-[13.5px] leading-relaxed text-[#3A3D55]">
+            {ko
+              ? "科目のさいごのほうの単元だけを、2日で読んで、3日目にたしかめます。"
+              : r("2学期《がっき》の おわりごろの 単元《たんげん》だけを、2日で 読《よ》んで、3日目《め》に たしかめます。", "2学期の終わりごろに習う目安の単元だけを、2日で読んで、3日目にたしかめます。")}
+          </p>
+          <TokiStart courses={g.short} gradeKey={g.key} kids={k} />
+        </details>
         <Link href={`${TOKI_PLAN}?g=${g.fuyu.key}`} className="mt-3 inline-flex min-h-[44px] items-center text-[13.5px] font-bold text-[#1533B8] underline underline-offset-2">
           {r("ほかの 教科《きょうか》や、習《なら》った 所《ところ》までで 作《つく》る →", ko ? "ほかの科目からえらぶ →" : "ほかの教科や、習った所までで作る →")}
         </Link>
