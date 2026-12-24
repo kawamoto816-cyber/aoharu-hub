@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 // 冬期講習・学習計画の保存（この端末だけ。サーバーには送らない）。はじめの形は学習計画メーカー（2026-12-19）と同じ鍵で、足りない項目は任意。
 export interface TokiSaved {
@@ -11,6 +12,8 @@ export interface TokiSaved {
   from?: Record<string, number>;
   /** 3＝残り3日コース */
   len?: 3;
+  /** 単元ページから始めたとき：1日目にする単元 */
+  first?: string;
   /** 時間割の手順id（ほかのページから「何日目のコマか」を知るため） */
   days?: string[][];
   /** おしたスタンプ：何日目 → おした日 */
@@ -54,6 +57,7 @@ function snapshot(): TokiSaved | null {
         start: s.start,
         ...(isObj(s.from) ? { from: s.from } : {}),
         ...(s.len === 3 ? { len: 3 as const } : {}),
+        ...(typeof s.first === "string" ? { first: s.first } : {}),
         ...(Array.isArray(s.days) && s.days.every(Array.isArray) ? { days: s.days } : {}),
         ...(isObj(s.stamps) ? { stamps: s.stamps } : {}),
         ...(Array.isArray(s.done) ? { done: s.done } : {}),
@@ -92,3 +96,17 @@ export function nextDay(s: TokiSaved): number | null {
   for (let d = 1; d <= n; d++) if (!s.stamps?.[d]) return d;
   return null;
 }
+
+/** 出席スタンプをおす（時間割のページと、単元ページの下の両方から使う）。もうおしてある日は何もしない */
+export function pressStamp(day: number, today: string, place: string) {
+  const s = snapshot();
+  if (!s || s.stamps?.[day]) return;
+  const count = stampCount(s);
+  const total = s.days?.length ?? 0;
+  saveToki({ ...s, stamps: { ...s.stamps, [day]: today } });
+  trackEvent("toki_stamp", { day, place });
+  if (count + 1 === 3) trackEvent("toki_stamp3");
+  if (total > 0 && count + 1 === total) trackEvent("toki_shuryo", { grade: s.grade });
+}
+/** きょう（日本時間）スタンプをおしたか */
+export const stampedOn = (s: TokiSaved | null, today: string) => !!today && Object.values(s?.stamps ?? {}).includes(today);

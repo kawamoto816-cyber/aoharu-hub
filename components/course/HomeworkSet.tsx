@@ -15,12 +15,13 @@ export interface HwItem {
 
 const FIRST = 10;
 
-export function HomeworkSet({ items, gradeLabel, gradeKey, qr }: { items: HwItem[]; gradeLabel: string; gradeKey: string; qr: ReactNode }) {
+export function HomeworkSet({ items, gradeLabel, gradeKey, qr, focus }: { items: HwItem[]; gradeLabel: string; gradeKey: string; qr: ReactNode; /** プリントのページから来たとき：その単元は、はじめからえらんでおく */ focus?: string }) {
   const kyokas = [...new Set(items.map((x) => x.kyoka))];
   // はじめは、教科ごとにほぼ同じ枚数で10枚まで
   const [on, setOn] = useState<Set<string>>(() => {
     const per = Math.ceil(FIRST / kyokas.length);
-    return new Set(kyokas.flatMap((k) => items.filter((x) => x.kyoka === k).slice(0, per)).slice(0, FIRST).map((x) => x.id));
+    const ids = kyokas.flatMap((k) => items.filter((x) => x.kyoka === k).slice(0, per)).slice(0, FIRST).map((x) => x.id);
+    return new Set(focus && items.some((x) => x.id === focus) ? [focus, ...ids] : ids);
   });
   const [answers, setAnswers] = useState(true);
   const picked = items.filter((x) => on.has(x.id));

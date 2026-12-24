@@ -2,6 +2,8 @@ import { SeasonLand } from "@/components/season/SeasonLand";
 import { QrCode } from "@/components/season/QrCode";
 import { ClassroomShare } from "@/components/season/ClassroomShare";
 import { TokiReturn } from "@/components/course/TokiReturn";
+import { UntilWinter } from "@/components/course/UntilWinter";
+import { shukudaiHref, tokiHref } from "@/lib/course/toki";
 import { SendRow } from "@/components/season/SendRow";
 import Link from "next/link";
 import { Rich, noRuby } from "@/components/lecture/Rich";
@@ -44,6 +46,7 @@ export function Worksheet({
   next,
   bare = false,
   part,
+  toki,
 }: {
   lec: Lecture;
   /** 単元名（ルビなし） */
@@ -59,6 +62,8 @@ export function Worksheet({
   bare?: boolean;
   /** 宿題セット用（bare といっしょに使う）："q"＝問題の紙だけ、"a"＝答えだけ */
   part?: "q" | "a";
+  /** 冬休みのあいだ出す、同じ学年の宿題セットと時間割への入口（2026-12-25） */
+  toki?: { key: string; label: string; shukudai?: string };
 }) {
   const checks = lec.check.slice(0, SHEET_CHECKS);
   const mistakes = lec.mistakes.slice(0, SHEET_MISTAKES);
@@ -286,7 +291,26 @@ export function Worksheet({
         </p>
       </section>
 
-      <nav aria-label="ほかのページ" className={`mt-8 grid gap-2 print:hidden ${bare ? "hidden" : ""}`}>
+      {toki && !bare && (
+        <UntilWinter>
+          <aside aria-label="冬休みに" className="mt-8 rounded-[16px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 print:hidden">
+            <p className="m-0 text-[12.5px] font-black text-[#1533B8]">冬休みに、まとめて印刷する</p>
+            <div className="mt-2 grid gap-2">
+              {toki.shukudai && (
+                <Link href={`${shukudaiHref(toki.key)}?c=${toki.shukudai}&u=${lec.unit}`} className="flex min-h-[52px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3.5 py-2 text-[14.5px] font-black leading-snug text-[#15172B] no-underline">
+                  <span>{toki.label}の宿題セット（表紙・プリント・答えを1回で）</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              )}
+              <Link href={`${tokiHref(toki.key)}#jikanwari-h`} className="flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2 text-[14px] font-black leading-snug text-[#15172B] no-underline">
+                <span>{toki.label}の14日の時間割（出席らんつき・0円の冬期講習）</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </aside>
+        </UntilWinter>
+      )}
+      <nav aria-label="ほかのページ" className={`mt-4 grid gap-2 print:hidden ${bare ? "hidden" : ""}`}>
         <Link href={`/learn/lecture/${lec.unit}`} className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>
             <Rich text={`${title}：${T.lecture}`} />

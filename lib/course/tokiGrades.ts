@@ -129,3 +129,50 @@ export function courseUnits(g: FuyuGrade, c: Pick<TokiCourse, "sets" | "from" | 
     return s ? s.units.slice(c.from[id], c.upto[id]).map((u) => ({ ...u, kyoka: s.label })) : [];
   });
 }
+
+/** 単元ページ・プリントのページから冬期講習へつなぐための、単元 → 学年・教科（2026-12-25） */
+export interface TokiOfUnit {
+  /** sho5・chu2・ko */
+  key: string;
+  label: string;
+  kids: boolean;
+  kyoka: string;
+  /** この単元を1日目にして、その場で始める時間割（この単元の教科だけ） */
+  start: { grade: string; sets: string[]; from: Record<string, number>; upto: Record<string, number>; first: string; days: string[][] };
+  /** 宿題セットのコース（この教科が入っているもの。なければ出さない） */
+  shukudai?: string;
+}
+// 学年をまたぐ教科（中学の社会、小学校の英語）は、範囲の目安（RANGE）が書いてある学年だけを見る
+const SHARED = /^(chu-shakai-|sho34-|sho56-)/;
+const OF_UNIT = new Map<string, TokiOfUnit | null>();
+export function tokiOfUnit(unit: string): TokiOfUnit | null {
+  if (OF_UNIT.has(unit)) return OF_UNIT.get(unit)!;
+  let best: { g: TokiGrade; s: FuyuSet; d: number } | null = null;
+  for (const g of TOKI_GRADES)
+    for (const s of g.fuyu.sets) {
+      const i = s.units.findIndex((u) => u.id === unit);
+      if (i < 0 || (SHARED.test(s.id) && !RANGE[g.fuyu.key]?.[s.id])) continue;
+      const [a, b] = rangeOf(g.fuyu, s);
+      const d = i < a ? a - i : i >= b ? i - b + 1 : 0;
+      if (!best || d < best.d) best = { g, s, d };
+    }
+  let out: TokiOfUnit | null = null;
+  if (best) {
+    const { g, s } = best;
+    const [a, b] = rangeOf(g.fuyu, s);
+    const range = s.units.slice(a, b).map((u) => ({ ...u, kyoka: s.label }));
+    const me = s.units.find((u) => u.id === unit)!;
+    const units = range.some((u) => u.id === unit) ? range : [{ ...me, kyoka: s.label }, ...range];
+    const c = [...g.courses].sort((x, y) => x.sets.length - y.sets.length).find((x) => x.sets.includes(s.id));
+    out = {
+      key: g.key,
+      label: g.label,
+      kids: g.kids,
+      kyoka: s.label,
+      start: { grade: g.fuyu.key, sets: [s.id], from: { [s.id]: a }, upto: { [s.id]: b }, first: unit, days: tokiPlan(units, "2026-01-01", undefined, unit).map((d) => d.steps.map((x) => x.id)) },
+      ...(c ? { shukudai: c.key } : {}),
+    };
+  }
+  OF_UNIT.set(unit, out);
+  return out;
+}

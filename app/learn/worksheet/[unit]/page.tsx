@@ -6,6 +6,7 @@ import { SHEET_CHECKS, SHEET_MISTAKES, Worksheet } from "@/components/worksheet/
 import { LECTURES, getLecture, lectureUnitInfo } from "@/lib/lecture";
 import { matomeSetOf } from "@/lib/matome/sets";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
+import { tokiOfUnit } from "@/lib/course/tokiGrades";
 import { buildCloze } from "@/lib/worksheet/cloze";
 
 // /learn/worksheet/<単元id>：単元ごとの「穴うめワークシート」（2026-12-19 流入づくり F3）。872単元。
@@ -94,6 +95,7 @@ export default async function Page({ params }: { params: Promise<{ unit: string 
         set={set}
         prev={set && i > 0 ? set.units[i - 1] : undefined}
         next={set && i >= 0 ? set.units[i + 1] : undefined}
+        toki={tokiOfUnit(unit) ?? undefined}
       />
     </LearnShell>
   );

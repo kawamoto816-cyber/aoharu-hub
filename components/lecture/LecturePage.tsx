@@ -25,6 +25,10 @@ import { ForAdults } from "./v2/ForAdults";
 import { SeasonLinks } from "./v2/SeasonLinks";
 import { KyotsuBridge } from "./v2/KyotsuBridge";
 import { TokiReturn } from "@/components/course/TokiReturn";
+import { TokiHere } from "@/components/course/TokiHere";
+import { UntilWinter } from "@/components/course/UntilWinter";
+import { shukudaiHref } from "@/lib/course/toki";
+import { tokiOfUnit } from "@/lib/course/tokiGrades";
 import { Points } from "./v2/Points";
 import { pointsOf } from "@/lib/lecture/points";
 import { teachPickOf } from "@/lib/oshieru/pick";
@@ -59,6 +63,8 @@ export function LecturePage({ lec, v2 = false }: { lec: Lecture; v2?: boolean })
   const teach = v2 ? teachPickOf(lec.unit) : null;
   const backNeed = v2 ? needsOf(lec.unit).find((n) => lectureUnitInfo(n.unit)) : undefined;
   const backInfo = backNeed ? lectureUnitInfo(backNeed.unit) : undefined;
+  // 冬期講習（2026-12-25）：この単元の学年・教科。3問のあとの「ここから始める」と、先生への宿題セットの案内に使う
+  const toki = v2 ? tokiOfUnit(lec.unit) : null;
   const back = backNeed && backInfo ? { label: `${backInfo.group}　${backInfo.name}`, href: `/learn/lecture/${backNeed.unit}${LECTURE_V2_SUFFIX}` } : undefined;
   return (
     <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, place && kyoka ? { href: `/learn/kyoka/${kyoka.key}#book-${place.level}`, label: kyoka.name } : { href: "/learn/school", label: "学校の教科" }, { label: name }]}>
@@ -71,6 +77,7 @@ export function LecturePage({ lec, v2 = false }: { lec: Lecture; v2?: boolean })
         <>
           <StepRail unit={lec.unit} kids={kids} hasTeach={!!teach} />
           <TryThree unit={lec.unit} items={tryItems} kids={kids} phase="pre" back={back} />
+          {toki && <TokiHere unit={lec.unit} kids={kids} gradeKey={toki.key} label={toki.label} kyoka={toki.kyoka} start={toki.start} />}
           {pointsOf(lec.unit) && <Points points={pointsOf(lec.unit)!} kids={kids} />}
         </>
       )}
@@ -192,10 +199,10 @@ export function LecturePage({ lec, v2 = false }: { lec: Lecture; v2?: boolean })
         <>
           <TryThree unit={lec.unit} items={tryItems} kids={kids} phase="post" />
           <FlowResult unit={lec.unit} kids={kids} total={tryItems.length} next={lec.next[0]} />
-          <TokiReturn unit={lec.unit} kids={kids} />
+          <TokiReturn unit={lec.unit} kids={kids} stamp />
           {lec.unit.startsWith("h-") && <KyotsuBridge unit={lec.unit} />}
           <SeasonLinks unit={lec.unit} kids={kids} />
-          <ForAdults lec={lec} />
+          <ForAdults lec={lec} extra={toki?.shukudai ? <UntilWinter><Link href={`${shukudaiHref(toki.key)}?c=${toki.shukudai}&u=${lec.unit}`} className="inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">{toki.label}の冬休みの宿題セット（表紙・プリント・答えを1回で印刷）</Link></UntilWinter> : undefined} />
         </>
       )}
       {!v2 && (

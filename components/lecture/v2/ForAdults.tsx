@@ -1,6 +1,7 @@
 import { ClassroomShare } from "@/components/season/ClassroomShare";
 import { SENSEI_LINKS } from "@/lib/season/flags";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Lecture } from "@/lib/lecture/types";
 import { PrintButton } from "@/components/station/PrintButton";
 import { Rich } from "../Rich";
@@ -8,7 +9,7 @@ import { Rich } from "../Rich";
 // 単元ページ v2 の下の「おうちの方へ」「先生へ」（2026-12-16 戦略キュー S14）。
 // 中身はレクチャーのデータ（よくあるまちがい・確認の問い）の並べかえだけで、新しい事実は足さない。
 // 有料の案内は入れない（生徒も開くページなので。有料の案内は /report の保護者の画面だけ）。
-export function ForAdults({ lec }: { lec: Lecture }) {
+export function ForAdults({ lec, extra }: { lec: Lecture; extra?: ReactNode }) {
   const mis = lec.mistakes.slice(0, 3);
   const box = "mt-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-3";
   const sum = "min-h-[32px] cursor-pointer text-[14px] font-black";
@@ -56,6 +57,7 @@ export function ForAdults({ lec }: { lec: Lecture }) {
           </div>
           {SENSEI_LINKS && (
             <ul className="m-0 mt-3 grid list-none gap-1 p-0 print:hidden">
+              {extra && <li>{extra}</li>}
               <li>
                 <Link href={`/learn/worksheet/${lec.unit}`} className="inline-flex min-h-[40px] items-center text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
                   この単元のプリント（穴うめ・答えつき）を印刷する

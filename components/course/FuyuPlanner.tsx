@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Rich } from "@/components/lecture/Rich";
-import { defaultUpto, fuyuUnits, FUYU_DAYS, type FuyuGrade, type FuyuSet } from "@/lib/course/fuyu";
+import { defaultUpto, fuyuUnits, withFirst, FUYU_DAYS, type FuyuGrade, type FuyuSet } from "@/lib/course/fuyu";
 import { certHref, tokiPlan, tokiTestHref, type TokiDay, type TokiStep } from "@/lib/course/toki";
-import { patchToki, saveToki, useToki, type TokiSaved } from "@/lib/course/tokiStore";
+import { patchToki, pressStamp, saveToki, stampedOn, useToki, type TokiSaved } from "@/lib/course/tokiStore";
+import { CAL_TIMES, googleCalHref, icsHref } from "@/lib/course/tokiCal";
 import { todayJst } from "@/lib/report/card";
 import { useAllFlow } from "@/lib/lecture/unitFlow";
 import { trackEvent } from "@/lib/analytics";
@@ -152,8 +153,8 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
   const flows = useAllFlow();
   const kids = grade.key[0] === "e";
   const k = (kid: string, std: string) => <Rich text={kids ? kid : std} />;
-  const units = fuyuUnits(sets, saved.upto, grade.byGrade, saved.from);
-  const days = tokiPlan(units, saved.start, saved.len);
+  const units = withFirst(fuyuUnits(sets, saved.upto, grade.byGrade, saved.from), grade.sets, saved.first);
+  const days = tokiPlan(units, saved.start, saved.len, saved.first);
   const ids = days.map((d) => d.steps.map((s) => s.id));
   const same = JSON.stringify(ids) === JSON.stringify(saved.days);
   const [fresh, setFresh] = useState<number | null>(null);
@@ -177,12 +178,10 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
   const lastStamp = Object.values(stamps).sort().at(-1) ?? today;
 
   const press = (d: TokiDay) => {
-    patchToki((s) => ({ stamps: { ...s.stamps, [d.day]: today } }));
+    pressStamp(d.day, today, "plan");
     setFresh(d.day);
-    trackEvent("toki_stamp", { day: d.day });
-    if (count + 1 === 3) trackEvent("toki_stamp3");
-    if (count + 1 === days.length) trackEvent("toki_shuryo", { grade: grade.key });
   };
+  const doneToday = stampedOn(saved, today);
   const toggle = (s: TokiStep) => patchToki((v) => ({ done: (v.done ?? []).includes(s.id) ? (v.done ?? []).filter((x) => x !== s.id) : [...(v.done ?? []), s.id] }));
 
   const row = (s: TokiStep) => {
@@ -255,11 +254,13 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
           </ol>
         </section>
 
+        {cur && count > 0 && <ComeBack kids={kids} today={today} from={doneToday ? 1 : 0} left={days.length - count} strong={doneToday} />}
+
         {/* きょうのコマ */}
         {cur ? (
           <section id="kyou" aria-labelledby="kyou-h" className="mt-5 scroll-mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4">
             <h2 id="kyou-h" className="m-0 text-[20px] font-black">
-              {cur.day}{k("日目《にちめ》の コマ", "日目のコマ")}
+              {doneToday ? k(`あしたの コマ（${cur.day}日目《にちめ》）`, `あしたのコマ（${cur.day}日目）`) : k(`${cur.day}日目《にちめ》の コマ`, `${cur.day}日目のコマ`)}
             </h2>
             <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
               {cur.steps[0].kind === "test"
@@ -275,9 +276,9 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
             >
               {k("出席《しゅっせき》スタンプを おす", "出席スタンプをおす")}
             </button>
-            {fresh !== null && (
+            {doneToday && (
               <p role="status" className="m-0 mt-2.5 text-[13.5px] font-bold leading-relaxed">
-                {fresh}{k("日目《にちめ》の スタンプを おしました。つづきは、あしたでも いまでも だいじょうぶです。", "日目のスタンプをおしました。続きは、明日でも、いまでも大丈夫です。")}
+                {k("きょうの スタンプは おしました。つづけて やっても だいじょうぶです。", "きょうのスタンプはおしました。続けてやっても大丈夫です。")}
               </p>
             )}
           </section>
@@ -369,5 +370,42 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
         <p className="m-0 mt-2 text-[11px] leading-relaxed">時間割を作った端末で app.bluespring.co.jp/learn/fuyu を開くと、授業・プリント・テストへ進めます（無料・登録なし）。</p>
       </div>
     </div>
+  );
+}
+
+const addDay = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+
+/** あしたも もどって来るための道（2026-12-25）：カレンダーに入れる・ホーム画面に追加。登録も通知もないので、思い出すきっかけを自分の端末に置いてもらう */
+function ComeBack({ kids, today, from, left, strong }: { kids: boolean; today: string; from: number; left: number; strong: boolean }) {
+  const [t, setT] = useState<string>("1900");
+  const k = (kid: string, std: string) => <Rich text={kids ? kid : std} />;
+  const d = addDay(today, from);
+  const n = Math.min(14, Math.max(1, left));
+  const b = "inline-flex min-h-[44px] items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3 text-[13.5px] font-black text-[#15172B] no-underline";
+  return (
+    <section aria-labelledby="comeback-h" className={`mt-4 rounded-[16px] border-[1.5px] border-[#15172B] p-3.5 ${strong ? "bg-[#EEF1FD]" : "bg-white"}`}>
+      <h2 id="comeback-h" className="m-0 text-[14.5px] font-black">{k("あしたも、ここへ もどって来《く》るために", "あしたも、ここへもどって来るために")}</h2>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <label className="flex items-center gap-1.5 text-[13px] font-bold">
+          <span>{k("毎日《まいにち》", "毎日")}</span>
+          <select value={t} onChange={(e) => setT(e.target.value)} className="min-h-[44px] rounded-[10px] border-[1.5px] border-[#15172B] bg-white px-2 text-[14px] font-black">
+            {CAL_TIMES.map((x) => (
+              <option key={x.t} value={x.t}>{x.label}</option>
+            ))}
+          </select>
+          <span>に</span>
+        </label>
+        <a href={icsHref(d, t, n)} onClick={() => trackEvent("toki_cal_add", { kind: "ics" })} className={`${b} !bg-[#FFE45C]`}>{k("カレンダーに 入《い》れる", "カレンダーに入れる")}</a>
+        <a href={googleCalHref(d, t, n)} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("toki_cal_add", { kind: "google" })} className={b}>Google カレンダー</a>
+      </div>
+      <details className="mt-2" onToggle={(e) => e.currentTarget.open && trackEvent("toki_home_how")}>
+        <summary className="min-h-[36px] cursor-pointer text-[13.5px] font-black text-[#1533B8]">{k("ホーム画面《がめん》に この 時間割《じかんわり》を 置《お》く やり方《かた》", "ホーム画面にこの時間割を置くやり方")}</summary>
+        <ul className="m-0 mt-1 grid list-disc gap-1 pl-5 text-[13px] leading-relaxed">
+          <li>iPhone（Safari）：画面の下の「共有」（四角から矢印が出ているボタン）→「ホーム画面に追加」</li>
+          <li>Android（Chrome）：右上の「︙」→「ホーム画面に追加」</li>
+        </ul>
+        <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#3A3D55]">できたアイコンをおすと、この時間割が開きます。カレンダーの予定は、あなたのカレンダーに入るだけで、こちらには何も送られません。</p>
+      </details>
+    </section>
   );
 }

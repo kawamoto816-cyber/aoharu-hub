@@ -47,11 +47,15 @@ const addDays = (d: string, n: number) => new Date(Date.UTC(+d.slice(0, 4), +d.s
 /**
  * 14日の時間割。6日学ぶ → たしかめ → 6日学ぶ → まとめのたしかめ＋教える日。
  * 単元が12より少ないときは、1つの単元を「授業 → プリント → 教える」と2〜3日に分ける。
+ * first＝単元ページから始めたときの、1日目にする単元。
  * len=3 は「残り3日コース」：2日学ぶ → まとめのたしかめ＋教える日。
  */
-export function tokiPlan(units: TokiUnit[], start: string, len: number = TOKI_DAYS): TokiDay[] {
+export function tokiPlan(units: TokiUnit[], start: string, len: number = TOKI_DAYS, first?: string): TokiDay[] {
   if (!units.length || !/^\d{4}-\d{2}-\d{2}$/.test(start)) return [];
   const order = interleave(units) as TokiUnit[];
+  // first：単元ページから始めた時間割。その単元を1日目の最初にする
+  const k = first ? order.findIndex((u) => u.id === first) : -1;
+  if (k > 0) order.unshift(...order.splice(k, 1));
   const n = order.length;
   const step = (kind: "unit" | "sheet" | "teach", u: TokiUnit, p: string): TokiStep => ({ id: `${p}:${u.id}`, kind, unit: u.id, name: u.name, kyoka: u.kyoka });
   if (len === 3) {

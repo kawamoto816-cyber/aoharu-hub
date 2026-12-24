@@ -3,6 +3,7 @@ import { SendRow } from "@/components/season/SendRow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
+import { NoPlan } from "@/components/course/UntilWinter";
 import { FuyuPlanner } from "@/components/course/FuyuPlanner";
 import { FUYU_DAYS } from "@/lib/course/fuyu";
 import { TOKI_HOME } from "@/lib/course/toki";
@@ -66,6 +67,7 @@ export default function FuyuPage() {
         qr={<QrCode key="qr" url={PAGE_URL} size={64} label="時間割のページの QR コード" />}
         intro={<Intro key="intro" />}
       />
+      <NoPlan>
       <div className="mt-6">
         <SendRow path="/learn/fuyu" text={`冬休みの学習計画メーカー（${FUYU_DAYS}日の計画表）`} place="fuyu" />
       </div>
@@ -110,6 +112,7 @@ export default function FuyuPage() {
           </div>
         ))}
       </section>
+      </NoPlan>
     </LearnShell>
   );
 }

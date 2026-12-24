@@ -18,7 +18,7 @@ import { buildCloze } from "@/lib/worksheet/cloze";
 // /learn/toki-koshu/<学年>/shukudai：先生・塾向けの「冬休みの宿題セット」（2026-12-24）。
 // 表紙（宿題の表）・プリント・答えを1回で印刷する。中身は単元ごとのプリントと同じ。?c=<コース> で教科の組み合わせを変える。
 const SITE = "https://app.bluespring.co.jp";
-type P = { params: Promise<{ grade: string }>; searchParams: Promise<{ c?: string }> };
+type P = { params: Promise<{ grade: string }>; searchParams: Promise<{ c?: string; u?: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const g = getToki((await params).grade);
@@ -33,10 +33,13 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function Page({ params, searchParams }: P) {
   const g = getToki((await params).grade);
   if (!g) notFound();
-  const c = (await searchParams).c;
+  const { c, u: focus } = await searchParams;
   const course = g.courses.find((x) => x.key === c) ?? g.sample;
   const name = g.key === "ko" ? "高校" : g.label;
-  const items: HwItem[] = courseUnits(g.fuyu, course).flatMap((u) => {
+  // プリントのページから来たとき（?u=）：その単元が範囲の目安の外でも、同じ教科なら先頭に足す
+  const base = courseUnits(g.fuyu, course);
+  const extra = focus && !base.some((u) => u.id === focus) ? course.sets.flatMap((id) => g.fuyu.sets.filter((s) => s.id === id).flatMap((s) => s.units.filter((u) => u.id === focus).map((u) => ({ ...u, kyoka: s.label })))) : [];
+  const items: HwItem[] = [...extra, ...base].flatMap((u) => {
     const lec = getLecture(u.id);
     if (!lec) return [];
     const info = lectureUnitInfo(u.id);
@@ -67,7 +70,7 @@ export default async function Page({ params, searchParams }: P) {
         <h2 className="m-0 mt-6 text-[17px] font-black">単元をえらぶ</h2>
         <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">{g.key === "ko" ? "科目の全単元から、習った所だけを残してください。" : "12月までに習う目安の単元です。学校の進み方に合わせて、足したり外したりしてください。"}</p>
       </div>
-      <HomeworkSet key={`${g.key}-${course.key}`} items={items} gradeLabel={name} gradeKey={g.key} qr={<QrCode key="qr" url={`${SITE}${tokiHref(g.key)}`} size={72} label="冬期講習のページの QR コード" />} />
+      <HomeworkSet key={`${g.key}-${course.key}`} focus={focus} items={items} gradeLabel={name} gradeKey={g.key} qr={<QrCode key="qr" url={`${SITE}${tokiHref(g.key)}`} size={72} label="冬期講習のページの QR コード" />} />
       <div className="mt-6 grid gap-2 print:hidden">
         <ClassroomShare path={tokiHref(g.key)} place="shukudai" />
         {[

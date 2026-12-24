@@ -24,6 +24,16 @@ export interface FuyuGrade {
   sets: FuyuSet[];
 }
 
+/** 単元ページから始めた時間割：その単元が範囲の外（3学期に習う単元など）なら、先頭に足す。並べかえは tokiPlan がする */
+export function withFirst(units: TokiUnit[], all: FuyuSet[], first?: string): TokiUnit[] {
+  if (!first || units.some((u) => u.id === first)) return units;
+  for (const s of all) {
+    const u = s.units.find((x) => x.id === first);
+    if (u) return [{ ...u, kyoka: s.label }, ...units];
+  }
+  return units;
+}
+
 /** 「ここまで習った」のはじめの目安：学年で分かれている教科は、教科書の順で4分の3まで。そうでなければ全部。 */
 export const defaultUpto = (n: number, byGrade: boolean) => (byGrade ? Math.max(1, Math.ceil(n * 0.75)) : n);
 
