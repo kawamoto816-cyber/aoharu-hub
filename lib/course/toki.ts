@@ -16,6 +16,9 @@ export const TOKI_PLAN = "/learn/fuyu";
 export const TOKI_DAYS = 14;
 /** ページの上の案内を出す最後の日（この日のあとは自動で消える。講習のページそのものは残る） */
 export const TOKI_BAND_UNTIL = "2027-01-07";
+/** 学年末テスト対策の案内を、冬期講習の案内のかわりに出す期間（2026-12-25 作成。出すのは GAKUNENMATSU_PUBLIC が true のときだけ） */
+export const MATSU_BAND_FROM = "2027-01-08";
+export const MATSU_BAND_UNTIL = "2027-02-28";
 
 export interface TokiUnit {
   id: string;

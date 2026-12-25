@@ -2,6 +2,7 @@ import { SeasonLand } from "@/components/season/SeasonLand";
 import { QrCode } from "@/components/season/QrCode";
 import { ClassroomShare } from "@/components/season/ClassroomShare";
 import { TokiReturn } from "@/components/course/TokiReturn";
+import { MatsuLinks } from "@/components/course/MatsuLinks";
 import { UntilWinter } from "@/components/course/UntilWinter";
 import { shukudaiHref, tokiHref } from "@/lib/course/toki";
 import { SendRow } from "@/components/season/SendRow";
@@ -310,6 +311,7 @@ export function Worksheet({
           </aside>
         </UntilWinter>
       )}
+      {toki && !bare && <MatsuLinks grade={toki.key} label={toki.label} />}
       <nav aria-label="ほかのページ" className={`mt-4 grid gap-2 print:hidden ${bare ? "hidden" : ""}`}>
         <Link href={`/learn/lecture/${lec.unit}`} className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
           <span>

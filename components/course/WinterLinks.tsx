@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { shukudaiHref, tokiHref } from "@/lib/course/toki";
 import { tokiOfUnit } from "@/lib/course/tokiGrades";
+import { MatsuLinks } from "./MatsuLinks";
 import { UntilWinter } from "./UntilWinter";
 
 // まとめ・一問一答・プリント集の下に出す、冬休みのあいだ（1月7日まで）の入口（2026-12-25）。
@@ -10,6 +11,7 @@ export function WinterLinks({ unit }: { unit?: string }) {
   if (!t) return null;
   const a = "flex items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] px-3.5 py-2 font-black leading-snug text-[#15172B] no-underline";
   return (
+    <>
     <UntilWinter>
       <aside aria-label="冬休みに" className="mt-8 rounded-[16px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 print:hidden">
         <p className="m-0 text-[12.5px] font-black text-[#1533B8]">冬休みに</p>
@@ -27,5 +29,7 @@ export function WinterLinks({ unit }: { unit?: string }) {
         </div>
       </aside>
     </UntilWinter>
+    <MatsuLinks grade={t.key} label={t.label} />
+    </>
   );
 }

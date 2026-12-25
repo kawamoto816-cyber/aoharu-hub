@@ -1,3 +1,4 @@
+import { AfterWinter, BeforeSangakki } from "@/components/course/UntilWinter";
 import { KOKO_PUBLIC, SEASON_PUBLIC } from "@/lib/season/flags";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -175,21 +176,26 @@ export default function LearnHub() {
         {/* 6.4 冬休み・入試の前に（2026-12-19 流入づくり。じゅんさんOK。スイッチは lib/season/flags.ts） */}
         {SEASON_PUBLIC && (
           <section aria-labelledby="season-heading" className="mt-12 rounded-[20px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 sm:p-5">
-            <p className="m-0 text-[12px] font-black tracking-[0.1em] text-[#1533B8]">冬休み・入試の前に</p>
+            <p className="m-0 text-[12px] font-black tracking-[0.1em] text-[#1533B8]">
+              <BeforeSangakki>冬休み・</BeforeSangakki>
+              <AfterWinter>3学期・</AfterWinter>
+              入試の前に
+            </p>
             <h2 id="season-heading" className="m-0 mt-1 text-[21px] font-black">
               まとめて復習する・紙で解く
             </h2>
             <ul className="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-2">
               {[
-                { href: "/learn/toki-koshu", name: "アオハル冬期講習（小1〜高校）", desc: "0円・申込なし。学年をえらぶと、14日の時間割がすぐできる。修了証つき" },
-                { href: "/learn/oshogatsu", name: "お正月の学習あそび", desc: "ことわざかるた・学年別の一問一答すごろく。印刷して家族で" },
-                { href: "/learn/fuyu", name: "冬休みの学習計画メーカー", desc: "学年と教科をえらんで、14日の復習計画を作る" },
+                { when: "matsu", href: "/learn/gakunenmatsu", name: "学年末テスト対策（小1〜中2）", desc: "0円・申込なし。テストの日を入れると、その前の日に終わる時間割ができる。プリントつき" },
+                { when: "winter", href: "/learn/toki-koshu", name: "アオハル冬期講習（小1〜高校）", desc: "0円・申込なし。学年をえらぶと、14日の時間割がすぐできる。修了証つき" },
+                { when: "winter", href: "/learn/oshogatsu", name: "お正月の学習あそび", desc: "ことわざかるた・学年別の一問一答すごろく。印刷して家族で" },
+                { when: "winter", href: "/learn/fuyu", name: "冬休みの学習計画メーカー", desc: "学年と教科をえらんで、14日の復習計画を作る" },
                 { href: "/learn/gakunen", name: "学年ごとの総復習（小1〜中3）", desc: "その学年の全教科のまとめ・まとめテスト・プリントを1か所に" },
                 { href: "/learn/matome", name: "学年・科目ごとのまとめと一問一答", desc: "全872単元の要点3行と、答えつきの一問一答テスト" },
                 { href: "/learn/worksheet", name: "単元ごとの無料プリント", desc: "穴うめ・確認の問い・まちがい直し。答えつきで印刷できる" },
                 { href: "/learn/kyotsu-chokuzen", name: "共通テストの直前チェック", desc: "科目ごとの要点と、まちがえやすい所を1ページで" },
                 { href: "/learn/nyushi-matome", name: "高校入試の総まとめ（5教科）", desc: "中学3年間の全単元の要点を、教科ごとに1ページで" },
-                { href: "/learn/sengen", name: "2027年の宣言カード", desc: "新年の勉強の目標を4つえらんで、家の人に送る" },
+                { when: "winter", href: "/learn/sengen", name: "2027年の宣言カード", desc: "新年の勉強の目標を4つえらんで、家の人に送る" },
                 { href: "/learn/jigaku", name: "自学ノートのネタ（小1〜中3）", desc: "学年と教科ごとのテーマと、まとめ方の例" },
                 { href: "/learn/yogo", name: "学年・科目ごとの用語集", desc: "授業に出てくる重要語の意味を、単元の順に" },
                 { href: "/learn/ato-nannichi", name: "試験まであと何日", desc: "共通テスト・英検・公立高校入試の日と、のこりの日数" },
@@ -198,7 +204,8 @@ export default function LearnHub() {
                 ...(KOKO_PUBLIC ? [{ href: "/learn/koko-guide", name: "公立高校入試の日程と配点", desc: "令和9年度。都道府県ごとに、教育委員会の実施要綱から" }] : []),
                 { href: "/learn/eiken-writing", name: "英検ライティングの語数カウント", desc: "3級の英作文・2級の英文要約を、4つの観点で自分で確かめる" },
                 { href: "/learn/hyakunin-isshu", name: "百人一首 一覧", desc: "100首の上の句・下の句・作者・読み方。下の句えらびの練習つき" },
-              ].map((x) => (
+              ].map((x) => {
+                const li = (
                 <li key={x.href}>
                   <Link href={x.href} className="flex h-full min-h-[56px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2.5 text-[#15172B] no-underline">
                     <span>
@@ -208,7 +215,10 @@ export default function LearnHub() {
                     <Arrow />
                   </Link>
                 </li>
-              ))}
+                );
+                const when = "when" in x ? x.when : "";
+                return when === "matsu" ? <AfterWinter key={x.href}>{li}</AfterWinter> : when === "winter" ? <BeforeSangakki key={x.href}>{li}</BeforeSangakki> : li;
+              })}
             </ul>
           </section>
         )}
