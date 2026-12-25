@@ -59,24 +59,33 @@
     return '<a class="item" href="#card-' + esc(id) + '"><span class="cid">' + esc(id) + '</span><span class="grow"><span class="t">' + esc(i.name) + '</span></span>' +
       (chip(p) || '<span class="chip">7分</span>') + '</a>';
   };
+  // たたむ欄。開いたかどうかは keep.op に残す（画面を描き直しても、閉じない）
+  var fold = function (key, title, right, inner, open) {
+    var op = ZO.keep.op || {}, o = key in op ? op[key] : !!open;
+    return '<details class="fold" data-fold="' + esc(key) + '"' + (o ? ' open' : '') + '><summary><span class="grow">' + title + '</span>' + (right || '') + '</summary><div class="fold-in">' + inner + '</div></details>';
+  };
+  document.addEventListener('toggle', function (ev) {
+    var k = ev.target.getAttribute && ev.target.getAttribute('data-fold');
+    if (k) (ZO.keep.op = ZO.keep.op || {})[k] = ev.target.open;
+  }, true);
   // 今やる1枚：直す → 思い出す → 開始セット → 次の回の事前 → 終わった回の残り、の順
   function nextCard() {
     var S = ZO.S, prog = S.progress, t = S.today, pj = S.project, first = function (ids) { return (ids || []).filter(function (id) { return body(id) && !isDone(prog[id]); })[0]; };
     var keys = Object.keys(prog);
     var retry = keys.filter(function (id) { return prog[id].review === 'retry' && prog[id].submittedAt && body(id); })[0];
-    if (retry) return { id: retry, kind: 'retry', min: '5分', why: '運営から「もう一歩」が返っている。コメントを読んで、書き直して出す。' };
+    if (retry) return { id: retry, kind: 'retry', min: '5分', why: '運営から「もう一歩」。コメントを読んで書き直す。' };
     var due = keys.filter(function (id) { return prog[id].recallDue && prog[id].recallDue <= t && body(id); })[0];
-    if (due) return { id: due, kind: 'recall', min: '1分', why: '前に学んだカードの復習。何も見ないで答える。' };
+    if (due) return { id: due, kind: 'recall', min: '1分', why: '何も見ないで答える。' };
     if (!pj) return null;
     var id = first(pj.starter);
-    if (id) return { id: id, kind: 'card', min: '7分', why: '開始セット（AIを使う前に、全員が終える4枚）' + (pj.starterDue ? '。' + dueWord(pj.starterDue, t) : '') };
+    if (id) return { id: id, kind: 'card', min: '7分', why: '開始セット' + (pj.starterDue ? '・' + dueWord(pj.starterDue, t) : '') };
     var nx = nextSession();
     id = nx && first(nx.pre);
-    if (id) return { id: id, kind: 'card', min: '7分', why: nx.label + 'で使う型' + (nx.preDue ? '。' + dueWord(nx.preDue, t) : '') };
+    if (id) return { id: id, kind: 'card', min: '7分', why: nx.label + 'の事前カード' + (nx.preDue ? '・' + dueWord(nx.preDue, t) : '') };
     var back = [];
     sessions().forEach(function (s) { if (s.date && s.date < t) back = back.concat(s.pre); });
     id = first(back);
-    if (id) return { id: id, kind: 'card', min: '7分', why: '終わった回の事前カード。今からでも学べる。' };
+    if (id) return { id: id, kind: 'card', min: '7分', why: '終わった回のカード' };
     return null;
   }
 
@@ -302,13 +311,6 @@
     var h = '<div class="hello"><h1>' + esc(S.user.name) + 'さん</h1><span class="muted small">' + fd(t) + '</span></div>';
     if (S.settings && typeof S.settings.notice === 'string' && S.settings.notice) h += '<div class="note">' + esc(S.settings.notice) + '</div>';
     var fresh = !Object.keys(prog).length && !(S.tasks || []).length;
-    if (fresh && !ls.get('zo_onb:' + S.user.id)) {
-      h += '<section class="card onb"><div class="row"><h2 class="grow">はじめての方へ</h2><button class="btn sm ghost" data-act="onbClose">とじる</button></div>' +
-        '<ol class="steps"><li>下の青いわくの<b>「今やる1枚」</b>を押す。1枚7分。</li>' +
-        '<li>回の前に、<b>事前のカード</b>を終える。</li>' +
-        '<li>やることは、<b>自分とチームで決めて</b>書く。</li></ol>' +
-        '<div><a class="small" href="#help">くわしい使い方を読む</a></div></section>';
-    }
     // 今やる1枚
     var nc = nextCard();
     if (nc) {
@@ -326,6 +328,7 @@
       var left = diff(nx.date, t);
       h += '<a class="next" href="#session-' + esc(nx.key) + '"><span class="eyebrow">次の回</span><span class="grow"><b>' + esc(nx.label + ' ' + nx.title) + '</b><br><span class="small">' + fd(nx.date) + ' ' + esc(nx.time || pj.time || '') + '</span></span><span class="left">' + (left === 0 ? '今日' : 'あと' + left + '日') + '</span></a>';
     }
+    if (fresh) h += '<a class="howto" href="#help">はじめての方：使い方を見る</a>';
     // 運営から返ってきたもの（この7日）
     var since = addDays(t, -7);
     var revs = Object.keys(prog).filter(function (id) { var p = prog[id]; return p.submittedAt && (p.review === 'retry' || (p.review === 'pass' && p.comment && p.reviewedAt && p.reviewedAt.slice(0, 10) >= since)); })
@@ -337,31 +340,26 @@
       }).join('') + '</div></section>';
     }
     if (pj) {
-      // 思い出す一問
-      var due = Object.keys(prog).filter(function (id) { return prog[id].recallDue && prog[id].recallDue <= t && body(id); });
+      // 復習の1問（「今やる1枚」に出ているものは、くり返さない）
+      var due = Object.keys(prog).filter(function (id) { return prog[id].recallDue && prog[id].recallDue <= t && body(id) && !(nc && nc.kind === 'recall' && nc.id === id); });
       if (due.length) {
-        h += '<section class="card"><h2>復習の1問</h2><p class="small muted">学んで3日たったカード。何も見ないで答える。</p><div class="list">' +
+        h += '<section class="card"><h2>復習の1問</h2><div class="list">' +
           due.map(function (id) { return '<a class="item" href="#recall-' + esc(id) + '"><span class="cid">' + esc(id) + '</span><span class="grow t">' + esc(info(id).name) + '</span><span class="chip red">1分</span></a>'; }).join('') + '</div></section>';
       }
-      // 開始セット
-      var st = (pj.starter || []), stDone = st.filter(function (id) { return isDone(prog[id]); }).length;
-      if (st.length && stDone < st.length) {
-        h += '<section class="card"><div class="row"><h2 class="grow">開始セット</h2><span class="small muted num">' + stDone + ' / ' + st.length + '</span></div>' +
-          '<p class="small muted">AIを使う前に、全員が終える4枚。' + (pj.starterDue ? fd(pj.starterDue) + 'まで。' : '') + '</p><div class="list">' + st.map(function (id) { return cardRow(id, prog); }).join('') + '</div></section>';
-      }
-      // 事前のカード
-      if (nx && nx.pre && nx.pre.length) {
-        var n = nx.pre.filter(function (id) { return isDone(prog[id]); }).length, late = nx.preDue && nx.preDue < t && n < nx.pre.length;
-        h += '<section class="card"><div class="row"><h2 class="grow">事前のカード</h2><span class="small muted num">' + n + ' / ' + nx.pre.length + '</span></div>' +
-          '<p class="small ' + (late ? '' : 'muted') + '">' + esc(nx.label) + (nx.preDue && nx.preDue > nx.date ? 'で使う型を、カードで学ぶ（回のあとの復習でもよい）。' : 'で使う型を、先に1人で学ぶ。') + (nx.preDue ? fd(nx.preDue) + 'まで。' : '') + (late ? '<span class="chip red">期限をすぎています</span>' : '') + '</p>' +
-          '<div class="list">' + nx.pre.map(function (id) { return cardRow(id, prog); }).join('') + '</div></section>';
-      }
-      // 終わった回の、まだ終えていないカード
+      // カードの一覧：開始セット・次の回の事前・終わった回の残り。まず「今やる1枚」を見てもらうため、たたんでおく
+      var sets = [], n = function (ids) { return ids.filter(function (id) { return isDone(prog[id]); }).length; };
+      var st = pj.starter || [];
+      if (st.length && n(st) < st.length) sets.push({ k: 'starter', name: '開始セット', ids: st, due: pj.starterDue });
+      if (nx && nx.pre && nx.pre.length) sets.push({ k: 'pre', name: nx.label + 'の事前カード', ids: nx.pre, due: nx.preDue });
       var back = [];
       sessions().forEach(function (s) { if (s.date && s.date < t) s.pre.forEach(function (id) { if (!isDone(prog[id])) back.push(id); }); });
-      if (back.length) {
-        h += '<section class="card"><div class="row"><h2 class="grow">まだ終えていないカード</h2><span class="small muted num">' + back.length + '枚</span></div>' +
-          '<p class="small muted">終わった回の事前カード。</p><div class="list">' + back.slice(0, 6).map(function (id) { return cardRow(id, prog); }).join('') + '</div></section>';
+      if (back.length) sets.push({ k: 'back', name: '終わった回の残り', ids: back, left: true });
+      if (sets.length) {
+        h += '<section class="card"><h2>カードの一覧</h2><div class="folds">' + sets.map(function (x) {
+          var d = n(x.ids), late = x.due && x.due < t && d < x.ids.length;
+          return fold('today-' + x.k, esc(x.name), (x.due && d < x.ids.length ? '<span class="chip' + (late ? ' red' : '') + '">' + dueWord(x.due, t) + '</span>' : '') +
+            '<span class="small muted num">' + (x.left ? x.ids.length + '枚' : d + ' / ' + x.ids.length) + '</span>', '<div class="list">' + x.ids.map(function (id) { return cardRow(id, prog); }).join('') + '</div>');
+        }).join('') + '</div></section>';
       }
     }
     // 自分で決めたやること、チームの今週
@@ -372,15 +370,14 @@
       var open = 0;
       sessions().forEach(function (s) { if (s.date && s.date < t && s.key !== pv.key) s.hw.forEach(function (w) { var c = (w.who === 't' ? S.teamChecks : S.checks)[w.id]; if (!(c && c.done)) open++; }); });
       h += '<section class="card"><div class="row"><h2 class="grow">' + esc(pv.label) + 'の宿題</h2><a class="small" href="#session-' + esc(pv.key) + '">この回を見る</a></div>' + hwHtml(pv) +
-        (open ? '<p class="small muted">これより前の回に、まだの宿題が ' + open + '件ある。<a href="#project">案件</a>の回から見られる。</p>' : '') + '</section>';
+        (open ? '<p class="small muted">前の回の宿題が、あと' + open + '件。<a href="#project">案件</a>から見る。</p>' : '') + '</section>';
     }
     // 週3日の記録
     var wk = monday(t), days = S.activity.filter(function (d) { return d >= wk; });
     h += '<section class="card"><div class="row"><h2 class="grow">今週の学習</h2><span class="small muted"><span class="num">' + days.length + '</span>日 ／ めやす3日</span></div>' + weekHtml(S.activity, t) +
-      '<p class="small muted">めやすは、週に3日、1日1枚。</p></section>';
+      '</section>';
     return h;
   };
-  ZO.acts.onbClose = function () { ls.set('zo_onb:' + ZO.S.user.id, '1'); render(); };
   ZO.acts.check = function (el) {
     var item = el.getAttribute('data-item'), scope = el.getAttribute('data-scope'), on = el.checked;
     store.setCheck(item, scope, on, null).then(function (r) { (scope === 't' ? ZO.S.teamChecks : ZO.S.checks)[item] = r.check; }, function (e) { el.checked = !on; fail(e); });
@@ -438,7 +435,7 @@
 
   ZO.h = { esc: esc, fd: fd, fdt: fdt, addDays: addDays, diff: diff, monday: monday, dueWord: dueWord, WD: WD, info: info, INFO: INFO, lv: lv, body: body, isDone: isDone, chip: chip,
     sessions: sessions, nextSession: nextSession, prevSession: prevSession, cardRow: cardRow, hwHtml: hwHtml, weekHtml: weekHtml, nextCard: nextCard,
-    need: need, loadingHtml: loadingHtml, toast: toast, fail: fail, go: go, render: render, refresh: refresh, home: home, backLink: backLink,
+    need: need, fold: fold, loadingHtml: loadingHtml, toast: toast, fail: fail, go: go, render: render, refresh: refresh, home: home, backLink: backLink,
     isOps: isOps, review: review, mode: mode, fv: fv, fclear: fclear, ls: ls, store: store, CAT: CAT };
 
   ZO.boot = function () {

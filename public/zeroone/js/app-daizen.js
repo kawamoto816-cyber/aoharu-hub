@@ -77,7 +77,7 @@
       }
     }
     return h + '</div><div class="legend"><span><i class="lg done"></i>提出ずみ・認定</span><span><i class="lg doing"></i>学習中</span><span><i class="lg open"></i>今学べる</span><span><i class="lg lv3"></i>回で認定</span><span><i class="lg lock"></i>準備中</span></div>' +
-      '<p class="small muted">たての列が科目。下の段から上へ登る。Lv3は、回で実際に作ったものを見て、運営が認定する。</p></section>';
+      '<p class="small muted">下の段から上へ進む。Lv3は、回で作ったものを見て、運営が認定する。</p></section>';
   }
 
   ZO.views.daizen = function (arg) {
@@ -88,26 +88,26 @@
     if (!K.dz || !doms.some(function (d) { return d.id === K.dz; })) K.dz = next ? H.info(next.id).dom : doms[0].id;
     var tab = K.dzTab || 'map', open = 0, done = 0;
     Object.keys(H.INFO).forEach(function (id) { if (H.body(id)) { open++; if (H.isDone(prog[id])) done++; } });
-    var h = '<div class="plain"><h1>スキル大全</h1><p class="lead">仕事は、6つの動きの組み合わせでできている。約束どおりに動く。考える。調べる。伝える。AIに任せる。事業として回す。大全は、この6つを24の科目、144枚の型に分けた地図である。</p></div>';
+    var h = '<div class="plain"><h1>スキル大全</h1><p class="lead">仕事の力を、6つの領域、144枚のカードに分けた地図。</p></div>';
     h += '<div class="filters" role="tablist">' + [['map', '地図で見る'], ['list', '今学べるカード'], ['scene', '困った場面から']].map(function (x) {
       return '<button role="tab" data-act="dztab" data-t="' + x[0] + '" aria-selected="' + (tab === x[0]) + '" aria-pressed="' + (tab === x[0]) + '">' + x[1] + '</button>';
     }).join('') + '</div>';
     if (tab === 'map') {
       var d = doms.filter(function (x) { return x.id === K.dz; })[0];
       h += '<section class="card mapcard">' + hexMap(K.dz) +
-        '<p class="small center">六角形は、山を真上から見た地図。6つの面が、6つの領域。<br>外側のふもとが Lv1。内側へ登るほど段が上がり、まん中の頂上が上級。</p>' +
+        '<p class="small center">面を押すと、下にカードが出る。外側がLv1、まん中が上級。</p>' +
         '<div class="legend center"><span><i class="lg done"></i>提出ずみ</span><span><i class="lg doing"></i>学習中</span><span><i class="lg open"></i>今学べる</span><span><i class="lg lv3"></i>回で認定（Lv3）</span><span><i class="lg lock"></i>準備中</span></div>' +
-        '<p class="small muted center">144枚のうち、今学べるのは <b class="num">' + open + '</b>枚。提出ずみは <b class="num">' + done + '</b>枚。回が進むごとに、学べるカードが増える。</p>' +
+        '<p class="small muted center">今学べる <b class="num">' + open + '</b>枚・提出ずみ <b class="num">' + done + '</b>枚</p>' +
         (next ? '<a class="btn full" href="#' + (next.kind === 'recall' ? 'recall-' : 'card-') + esc(next.id) + '">次の1枚：' + esc(next.id + ' ' + H.info(next.id).name) + '</a>' : '') + '</section>';
       h += '<div class="domtabs" role="tablist" aria-label="領域をえらぶ">' + doms.map(function (x) {
         return '<button role="tab" data-act="dzdom" data-d="' + esc(x.id) + '" data-stay="1" aria-selected="' + (x.id === K.dz) + '" aria-pressed="' + (x.id === K.dz) + '"><b class="num">' + esc(x.id) + '</b>' + esc(x.short || x.name) + '</button>';
       }).join('') + '</div>' + ladder(d);
-      h += '<section class="card why"><h2>なぜ、この144枚なのか</h2>' +
+      h += '<section class="card"><div class="folds">' + H.fold('dz-why', 'なぜ、この144枚なのか', '',
         '<div class="plain"><h3>仕事の全体を、6つでおおう</h3><p class="small">どんな職種の仕事も、頼まれて動き、考え、調べ、伝え、仕組みにし、事業として回す流れを通る。大全は、この流れに抜けが出ないように、6つの領域を置いた。営業でも、研究でも、起業でも、使うのは同じ6つである。</p></div>' +
         '<div class="plain"><h3>「知っている」ではなく、「できる」で数える</h3><p class="small">1枚は、1つの型。場面で先に解き、型を学び、自分の仕事に当てはめて書いて出す。出した答えは、仲間の答えと並び、運営が読む。レベル3は、実際に作ったものでしか認定されない。</p></div>' +
         '<div class="plain"><h3>AIがある前提で、作ってある</h3><p class="small">AIが作業を速くするほど、問いを立てる力、確かめる力、伝える力の差が、そのまま成果の差になる。だから「AI実装」を1つの領域に立て、どのカードにも「AIと一緒にやるなら」を入れた。</p></div>' +
         '<div class="plain"><h3>会社の中でも、ひとりでも通用する</h3><p class="small">どのカードにも「ひとりで仕事を受けるなら」がある。組織の中で働くときも、自分で仕事を受けるときも、同じ型が使える。</p></div>' +
-        '<div class="plain"><h3>段を登る</h3><dl class="kv"><dt>Lv1・Lv2</dt><dd>基本（96枚）。カードで学び、自分の言葉で書いて出す。</dd><dt>Lv3</dt><dd>ひとり立ち（24枚）。実際に作ったものを見て、運営が認定する。</dd><dt>上級</dt><dd>実務で確かめた力（24枚）。実際の仕事での役割と成果で確かめる。</dd></dl></div></section>';
+        '<div class="plain"><h3>段を登る</h3><dl class="kv"><dt>Lv1・Lv2</dt><dd>基本（96枚）。カードで学び、自分の言葉で書いて出す。</dd><dt>Lv3</dt><dd>ひとり立ち（24枚）。実際に作ったものを見て、運営が認定する。</dd><dt>上級</dt><dd>実務で確かめた力（24枚）。実際の仕事での役割と成果で確かめる。</dd></dl></div>') + '</div></section>';
     } else if (tab === 'list') {
       var todo = [], fin = [];
       doms.forEach(function (x) { x.cards.forEach(function (c) { if (H.body(c.id)) (H.isDone(prog[c.id]) ? fin : todo).push(c.id); }); });

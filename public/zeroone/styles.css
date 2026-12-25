@@ -133,7 +133,6 @@ select.sm, input.sm { min-height: 34px; padding: 4px 8px; border-radius: 8px; fo
 .next .eyebrow { flex: none; }
 .next .grow { flex: 1; min-width: 0; }
 .next .left { font-family: var(--num); font-weight: 700; font-size: 14px; color: var(--link); white-space: nowrap; }
-.onb { border-color: var(--q2); }
 .steps { counter-reset: s; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .steps li { counter-increment: s; position: relative; padding-left: 32px; }
 .steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--soft); color: var(--link); font: 700 12px/22px var(--num); text-align: center; }
@@ -319,8 +318,23 @@ form.stack, .stack { display: flex; flex-direction: column; gap: 12px; }
 .rung.done .id, .rung.doing .id { color: inherit; opacity: .85; }
 .rung .tag { font-size: 10px; line-height: 1.3; }
 .rung.nx { box-shadow: 0 0 0 2px var(--ink); }
-.why h3 { font-size: 14px; }
+.fold-in h3 { font-size: 14px; }
 @media (min-width: 480px) { .rung .nm { font-size: 12.5px; } .rung { padding: 8px; } .ladder { grid-template-columns: 36px repeat(4, minmax(0, 1fr)); gap: 6px; } }
 .lg.lv3 { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--muted); }
 /* スマホでは、入力の文字を16px以上にする（iPhoneで、入力のたびに画面が拡大されるのを防ぐ） */
 @media (max-width: 799px) { input[type="text"], input[type="password"], input[type="date"], select, textarea, select.sm, input.sm { font-size: 16px; } }
+
+/* たたむ欄 */
+.folds { display: flex; flex-direction: column; }
+.fold { border-top: 1px solid var(--line); min-width: 0; }
+.folds > .fold:first-child { border-top: 0; }
+.fold > summary { display: flex; align-items: center; gap: 8px; min-height: 46px; cursor: pointer; list-style: none; font-weight: 600; font-size: 15px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .grow { flex: 1; min-width: 0; }
+.fold > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 4px; border: solid var(--link); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.fold[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.fold-in { padding: 2px 0 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.howto { display: block; text-align: center; padding: 10px; color: var(--link); font-size: 14px; font-weight: 600; }
+.howsteps { display: flex; flex-direction: column; gap: 14px; }
+.howsteps li { display: flex; gap: 12px; align-items: flex-start; }
+.hn { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: var(--on-blue); display: flex; align-items: center; justify-content: center; font-family: var(--num); }
