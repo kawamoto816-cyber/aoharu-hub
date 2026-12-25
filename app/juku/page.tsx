@@ -547,6 +547,41 @@ export default function JukuPage() {
         </Link>
       </section>
 
+      {/* 2026-12-25：塾がほしいのは「メニューに載せられるコース」。進め方をまとめた /juku/course への入口 */}
+      <section className={sec}>
+        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
+          5. コースのしおり
+        </p>
+        <h2 className={h2}>教室のコースとして、そのまま始められる</h2>
+        <p className={lead}>
+          回ごとにすること、先生が見ること、保護者へのご案内のひな形をまとめた「コースのしおり」を用意しています。回数や名前は、教室に合わせて変えてお使いください。
+        </p>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <Link
+            href="/juku/course/sogo"
+            className={`${cardCls} block text-[#15172B] no-underline`}
+          >
+            <span className="block text-[14px] font-black">
+              総合型選抜コース（全25回） →
+            </span>
+            <span className="mt-1 block text-[13px] leading-relaxed text-[#3A3D55]">
+              自分を知る → 進路を決める → 書く → 話す。11のAIとカードを、回ごとにならべています。白紙の生徒さんも、第1回から始められます。
+            </span>
+          </Link>
+          <Link
+            href="/juku/course/kyoka"
+            className={`${cardCls} block text-[#15172B] no-underline`}
+          >
+            <span className="block text-[14px] font-black">
+              教科の個別指導コース →
+            </span>
+            <span className="mt-1 block text-[13px] leading-relaxed text-[#3A3D55]">
+              はじめの確認テストから、ひとりずつの学習計画、定期テストの前、保護者への報告まで。一斉の授業をしない教室に合わせた進め方です。
+            </span>
+          </Link>
+        </div>
+      </section>
+
       <section className={sec}>
         <h2 className={h2}>はじめ方は、招待コードを配るだけ</h2>
         <ol className="m-0 mt-4 grid list-none gap-2 p-0 sm:grid-cols-3">

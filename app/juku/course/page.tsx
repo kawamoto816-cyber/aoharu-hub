@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { KYOKA_STEPS, SOGO_STAGES, SOGO_TOTAL } from "@/lib/juku/course";
+
+// /juku/course：塾・教室の「コースのしおり」の入口（2026-12-25）。
+// 塾のメニューにそのまま載せられるように、進め方・先生が見ること・保護者への案内のひな形までを1か所に置く。
+// 料金は書かない（/juku）。お試し中・契約中の先生に、先生用のページから案内する。
+
+export const metadata: Metadata = {
+  title: "コースのしおり｜塾・教室向け｜アオハルOS",
+  description: "塾・教室のコースとしてそのまま使える進め方。総合型選抜コース（全25回）と、教科の個別指導コース。先生向けチュートリアルと、保護者へのご案内のひな形つき。",
+  robots: { index: false, follow: false },
+};
+
+const PDFS: { t: string; d: string; f: string }[] = [
+  { t: "先生向けチュートリアル ① 教科学習編", d: "生徒の画面と先生の画面の見方を、1枚に。", f: "aoharu-os-tutorial-kyoka" },
+  { t: "先生向けチュートリアル ② 総合型選抜編", d: "4つの段階と11のAI、先生の15分の使い方を、1枚に。", f: "aoharu-os-tutorial-sogo" },
+  { t: "総合型選抜コースのしおり", d: "回ごとの進め方・生徒の進み表・保護者へのご案内のひな形（5ページ）。", f: "aoharu-os-course-sogo" },
+  { t: "教科の個別指導コースのしおり", d: "6つのステップ・学習計画表・保護者へのご案内のひな形（3ページ）。", f: "aoharu-os-course-kyoka" },
+  { t: "お試しの30日：週ごとの進め方", d: "30日のお試しを、準備と4つの週に分けた進め方（1枚）。", f: "aoharu-os-otameshi-30" },
+];
+
+export default function JukuCoursePage() {
+  return (
+    <main className="flex-1 bg-[#FBF8EE] text-[#15172B]">
+      <section className="mx-auto max-w-3xl px-4 pb-8 pt-10 sm:pt-14">
+        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">アオハルOS ／ 塾・教室の先生へ</p>
+        <h1 className="mt-2 text-[26px] font-black leading-tight sm:text-[32px]">コースのしおり</h1>
+        <p className="mt-3 text-[14.5px] leading-relaxed text-[#3A3D55]">
+          アオハルOSを、塾・教室のコースとしてそのまま使うための進め方です。回ごとにすること、先生が見ること、保護者へのご案内のひな形までをまとめています。回数や名前は、教室に合わせて変えてお使いください。
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 pb-10">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Link href="/juku/course/sogo" className="flex flex-col rounded-2xl border-[1.5px] border-[#15172B] bg-white p-4 text-[#15172B] no-underline shadow-[3px_3px_0_#1533B8]">
+            <span className="text-[12px] font-black text-[#1533B8]">高校生（総合型選抜・学校推薦型選抜）</span>
+            <span className="mt-1 text-[19px] font-black leading-snug">総合型選抜コース　全{SOGO_TOTAL}回</span>
+            <span className="mt-2 text-[13px] leading-relaxed text-[#3A3D55]">
+              {SOGO_STAGES.map((s) => s.name).join(" → ")}。11のAIとカードを、回ごとにならべています。
+            </span>
+            <span className="mt-auto pt-3 text-[13.5px] font-black">開く →</span>
+          </Link>
+          <Link href="/juku/course/kyoka" className="flex flex-col rounded-2xl border-[1.5px] border-[#15172B] bg-white p-4 text-[#15172B] no-underline shadow-[3px_3px_0_#1533B8]">
+            <span className="text-[12px] font-black text-[#1533B8]">小学生・中学生・高校生（5教科）</span>
+            <span className="mt-1 text-[19px] font-black leading-snug">教科の個別指導コース</span>
+            <span className="mt-2 text-[13px] leading-relaxed text-[#3A3D55]">
+              ひとりずつの計画で進める、{KYOKA_STEPS.length}つのステップ。一斉の授業をしない教室に合わせた進め方です。
+            </span>
+            <span className="mt-auto pt-3 text-[13.5px] font-black">開く →</span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 pb-14">
+        <h2 className="m-0 text-[20px] font-black leading-snug">印刷して使える資料（PDF）</h2>
+        <ul className="m-0 mt-3 grid list-none gap-2 p-0">
+          {PDFS.map((x) => (
+            <li key={x.f}>
+              <a
+                href={`/docs/${x.f}.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[56px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2.5 text-[#15172B] no-underline"
+              >
+                <span>
+                  <b className="block text-[15px]">{x.t}</b>
+                  <span className="text-[12.5px] leading-relaxed text-[#3A3D55]">{x.d}</span>
+                </span>
+                <span aria-hidden="true" className="font-black text-[#1533B8]">
+                  →
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-[12.5px] leading-relaxed text-[#5A5D73]">
+          資料は、授業や保護者へのご案内のために、印刷・配布していただけます。料金とお申し込みは
+          <Link href="/juku#ryokin" className="font-bold text-[#1533B8] underline underline-offset-2">
+            塾・教室向けのご案内
+          </Link>
+          をご覧ください。
+        </p>
+      </section>
+    </main>
+  );
+}

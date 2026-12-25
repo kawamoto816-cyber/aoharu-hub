@@ -296,12 +296,39 @@ export default async function JukuDashboardPage({
         </>
       )}
 
+      {/* 2026-12-25：塾のコースとしてそのまま使える進め方（/juku/course）への入口 */}
+      <section className="mt-6 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
+        <h2 className="m-0 text-[15px] font-black">コースのしおり</h2>
+        <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
+          教室のコースとしてそのまま使える進め方です。回ごとにすること、先生が見ること、保護者へのご案内のひな形をまとめています。
+        </p>
+        <p className="m-0 mt-1 flex flex-wrap gap-x-5">
+          <Link
+            href="/juku/course/sogo"
+            className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2"
+          >
+            総合型選抜コース（全25回）
+          </Link>
+          <Link
+            href="/juku/course/kyoka"
+            className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2"
+          >
+            教科の個別指導コース
+          </Link>
+        </p>
+      </section>
+
       <section className="mt-6 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4">
         <h2 className="m-0 text-[15px] font-black">
           印刷して使える1枚（PDF）
         </h2>
         <ul className="m-0 mt-1 list-none p-0">
           {[
+            ["先生へ：チュートリアル ① 教科学習編", "aoharu-os-tutorial-kyoka"],
+            ["先生へ：チュートリアル ② 総合型選抜編", "aoharu-os-tutorial-sogo"],
+            ...(contract
+              ? []
+              : [["先生へ：お試しの30日 週ごとの進め方", "aoharu-os-otameshi-30"]]),
             ["先生へ：面接練習のはじめ方", "aoharu-os-mensetsu-sensei"],
             ["生徒さんへ：添削と面接練習の使い方", "aoharu-os-tsukaikata-seito"],
             ["生徒さんへ：2次試験までの小論文・面接 練習メニュー", "aoharu-os-niji-menu"],

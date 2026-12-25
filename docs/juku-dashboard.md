@@ -102,3 +102,13 @@
 
 - 生徒ひとりのページの「名前を直す」→ `/api/juku/dashboard-name`。直すのは `team_pass` の names だけ。生徒の登録名には触らない。生徒がコードを入れ直すと、生徒が決めた名前で上書きされる。
 - 生徒を外すのは、月払いの契約のページ（`/juku/keiyaku`）からだけ。
+
+## コースのしおり（2026-12-25）
+
+- お試しをした塾の先生との打ち合わせから。塾がほしいのは「アプリ」より、メニューに載せられる「コース」（回ごとの中身・先生が見ること・保護者への説明）。先生を増やさずに回せる形にする。
+- 画面：`/juku/course`（入口）、`/juku/course/sogo`（総合型選抜コース・全25回。カードの章と11のAIを回ごとにならべた）、`/juku/course/kyoka`（教科の個別指導コース・6つのステップ）。どれも noindex。先生用ダッシュボードと `/juku` から案内する。
+- 中身：`lib/juku/course.ts`。回の題はカードの章の題（`lib/learn/<領域>.ts` の chapters）をそのまま出す。料金は書かない。合格・成績は約束しない。回数・時間・基準は目安と書く。
+- 「この回は終わった」の印（`components/juku/CourseCheck.tsx`）は、生徒の端末にだけ残す。先生に見えるのは、いままでどおり回数と日付だけ（自己分析のAIは「そのほかのAI」のまま）。
+- 配布用のPDF（`public/docs/`）：`aoharu-os-tutorial-kyoka.pdf`・`aoharu-os-tutorial-sogo.pdf`（先生向けチュートリアル。実際の画面つき・各1枚）、`aoharu-os-course-sogo.pdf`（5ページ。進み表・保護者へのご案内のひな形つき）、`aoharu-os-course-kyoka.pdf`（3ページ。学習計画表つき）、`aoharu-os-otameshi-30.pdf`（お試しの30日の進め方）。
+  - 元は作業メモの juku-tut-kyoka.html・juku-tut-sogo.html・juku-otameshi-30.html と、`lib/juku/course.ts` から HTML を作る course-pdf.ts。course.ts を直したら、PDF も作り直す。
+  - 画面の写真：アオハルラーンと先生用ダッシュボードは手元で動かして撮った（ダッシュボードは見本のデータ「見本の塾」）。11のAIは本番の最初の画面。ログイン中の表示（右上）と、入力ずみの内容は切り取っている。
