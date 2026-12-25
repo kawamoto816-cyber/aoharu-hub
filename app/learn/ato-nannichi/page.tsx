@@ -1,3 +1,4 @@
+import { SangakkiSwap } from "@/components/course/UntilWinter";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -87,7 +88,7 @@ export default function Page() {
           <span aria-hidden="true">→</span>
         </Link>
         <Link href="/learn/fuyu" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-[14px] font-black text-[#15172B] no-underline">
-          <span>冬休みの14日の計画を作る</span>
+          <span><SangakkiSwap before="冬休みの14日の計画を作る" after="14日の学習計画を作る" /></span>
           <span aria-hidden="true">→</span>
         </Link>
         <Link href="/learn/matome" className="flex min-h-[48px] items-center justify-between rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline">

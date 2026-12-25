@@ -30,6 +30,12 @@ export function BeforeSangakki({ children }: { children: ReactNode }) {
   return GAKUNENMATSU_PUBLIC && today && today >= MATSU_BAND_FROM ? null : <>{children}</>;
 }
 
+/** 1月8日から、ことばを入れかえる（before＝1月7日まで、after＝1月8日から。終わりの日はない） */
+export function SangakkiSwap({ before, after }: { before: ReactNode; after: ReactNode }) {
+  const today = useToday();
+  return <>{GAKUNENMATSU_PUBLIC && today && today >= MATSU_BAND_FROM ? after : before}</>;
+}
+
 /** 時間割がまだない人にだけ出すもの（計画メーカーの説明やリンク集）。時間割ができた人の画面をすっきりさせる */
 export function NoPlan({ children }: { children: ReactNode }) {
   return useToki() ? null : <>{children}</>;

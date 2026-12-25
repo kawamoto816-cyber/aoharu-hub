@@ -1,3 +1,4 @@
+import { SangakkiSwap } from "@/components/course/UntilWinter";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
@@ -116,6 +117,13 @@ export default function Page() {
             </Link>
             からどうぞ。
           </li>
+          <li>
+            小1〜中2の学年末には、テストの前の日に終わる時間割を作れる
+            <Link href="/learn/gakunenmatsu" className="text-[#1533B8] underline underline-offset-2">
+              学年末テスト対策
+            </Link>
+            もあります。
+          </li>
         </ul>
       </section>
 
@@ -148,7 +156,7 @@ export default function Page() {
           { href: "/learn/himekuri", label: "日めくりカウントダウンメーカー（テスト・入試まであと何日）" },
         ].map((x) => (
           <Link key={x.href} href={x.href} className="flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2 text-[14px] font-black leading-snug text-[#15172B] no-underline">
-            <span>{x.label}</span>
+            <span>{x.href === "/learn/fuyu" ? <SangakkiSwap before={x.label} after="14日の学習計画メーカー（計画表を印刷）" /> : x.label}</span>
             <span aria-hidden="true">→</span>
           </Link>
         ))}

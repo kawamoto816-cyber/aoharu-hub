@@ -1,3 +1,5 @@
+import { AfterWinter, BeforeSangakki, SangakkiSwap } from "@/components/course/UntilWinter";
+import { MATSU_KEYS, matsuHref } from "@/lib/course/matsu";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -56,6 +58,9 @@ export default async function Page({ params }: { params: Promise<{ grade: string
   const more = [
     { href: testMakerHref(g.key), label: k ? "範囲《はんい》テストメーカー（テストの 範囲《はんい》の 単元《たんげん》を えらんで 印刷《いんさつ》）" : "範囲テストメーカー（テスト範囲の単元をえらんで印刷）" },
     { href: jigakuHref(g.key), label: k ? `${g.label}の 自学《じがく》ノートの ネタ` : `${g.label}の自主学習ノートのネタ` },
+    ...((MATSU_KEYS as readonly string[]).includes(g.key)
+      ? [{ href: matsuHref(g.key), label: k ? `${g.label}の 学年《がくねん》の まとめ（0円《えん》・時間割《じかんわり》つき）` : `${g.label}の${g.key.startsWith("chu") ? "学年末テスト対策" : "学年のまとめ"}（0円・時間割つき）` }]
+      : []),
     { href: `/learn/toki-koshu/${g.key}`, label: k ? `${g.label}の 冬期講習《とうきこうしゅう》（0円《えん》・14日《か》の 時間割《じかんわり》）` : `${g.label}の冬期講習（0円・14日の時間割）` },
     { href: "/learn/fuyu", label: k ? "冬休《ふゆやす》みの 学習計画《がくしゅうけいかく》メーカー（14日《か》の 計画表《けいかくひょう》）" : "冬休みの学習計画メーカー（14日の計画表）" },
     ...(g.key === "chu3"
@@ -163,14 +168,17 @@ export default async function Page({ params }: { params: Promise<{ grade: string
           <Rich text={k ? "あわせて 使《つか》える ページ" : "あわせて使えるページ"} />
         </h2>
         <ul className="m-0 mt-2 grid list-none gap-2 p-0">
-          {more.map((x) => (
+          {more.map((x) => {
+            const li = (
             <li key={x.href}>
               <Link href={x.href} className="flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2 text-[14px] font-black leading-snug text-[#15172B] no-underline">
-                <span><Rich text={x.label} /></span>
+                <span>{x.href === "/learn/fuyu" ? <SangakkiSwap before={<Rich text={x.label} />} after={<Rich text={k ? "14日《か》の 学習計画《がくしゅうけいかく》メーカー（計画表《けいかくひょう》を 印刷《いんさつ》）" : "14日の学習計画メーカー（計画表を印刷）"} />} /> : <Rich text={x.label} />}</span>
                 <span aria-hidden="true">→</span>
               </Link>
             </li>
-          ))}
+            );
+            return x.href.startsWith("/learn/gakunenmatsu") ? <AfterWinter key={x.href}>{li}</AfterWinter> : x.href.startsWith("/learn/toki-koshu") ? <BeforeSangakki key={x.href}>{li}</BeforeSangakki> : li;
+          })}
         </ul>
       </section>
 

@@ -1,3 +1,4 @@
+import { MATSU_HOME, MATSU_KEYS, matsuHref, matsuPrintHref } from "@/lib/course/matsu";
 import { LECTURES } from "@/lib/lecture";
 import { MATOME_SETS } from "@/lib/matome/sets";
 import { yogoSets } from "@/lib/yogo";
@@ -11,7 +12,7 @@ import { KOKO_GUIDES } from "@/lib/koko/guide";
 import { SUGOROKU_KEYS, sugorokuHref } from "@/lib/course/oshogatsu";
 import { shukudaiHref, TOKI_HOME, tokiHref } from "@/lib/course/toki";
 import { TOKI_GRADES } from "@/lib/course/tokiGrades";
-import { KOKO_PUBLIC, SEASON_PUBLIC } from "./flags";
+import { GAKUNENMATSU_PUBLIC, KOKO_PUBLIC, SEASON_PUBLIC } from "./flags";
 
 // IndexNow（2026-12-19 流入づくり F9）。新しく作った・直したページの URL を、参加している検索エンジン（Bing・Yandex・Naver など）に知らせるしくみ。
 // 仕様は indexnow.org の documentation と FAQ を 12/19 に開いて確かめた：
@@ -30,6 +31,7 @@ const NEW_GUIDES = ["kyotsu-mochimono-jikanwari-2027", "kyotsu-jukenhyo-2027", "
 /** 季節の流入づくりで新しく出したページの URL（スイッチがオンのものだけ） */
 export function seasonUrls(): string[] {
   const out: string[] = [`${BASE}/learn`, ...NEW_GUIDES.map((s) => `${BASE}/guide/${s}`)];
+  if (GAKUNENMATSU_PUBLIC) out.push(`${BASE}${MATSU_HOME}`, ...MATSU_KEYS.flatMap((k) => [`${BASE}${matsuHref(k)}`, `${BASE}${matsuPrintHref(k)}`]));
   if (SEASON_PUBLIC) {
     out.push(`${BASE}${TOKI_HOME}`, ...TOKI_GRADES.flatMap((g) => [`${BASE}${tokiHref(g.key)}`, `${BASE}${shukudaiHref(g.key)}`]), `${BASE}/learn/oshogatsu`, `${BASE}/learn/hogosha`, ...SUGOROKU_KEYS.map((k) => `${BASE}${sugorokuHref(k)}`));
     out.push(...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu", "/learn/hyakunin-isshu/kimariji", "/learn/himekuri", "/learn/sengen"].map((p) => BASE + p));

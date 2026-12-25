@@ -1,3 +1,4 @@
+import { SangakkiSwap } from "@/components/course/UntilWinter";
 import { SEASON_PUBLIC } from "@/lib/season/flags";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -252,7 +253,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
               ].map((x) => (
                 <li key={x.href}>
                   <Link href={x.href} className="flex min-h-[48px] items-center justify-between gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-900 no-underline hover:border-slate-500">
-                    <span>{x.label}</span>
+                    <span>{x.href === "/learn/fuyu" ? <SangakkiSwap before={x.label} after="14日の学習計画メーカー" /> : x.label}</span>
                     <span aria-hidden="true">→</span>
                   </Link>
                 </li>

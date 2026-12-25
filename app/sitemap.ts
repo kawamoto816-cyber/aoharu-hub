@@ -1,3 +1,4 @@
+import { MATSU_HOME, MATSU_KEYS, matsuHref, matsuPrintHref } from "@/lib/course/matsu";
 import { SUGOROKU_KEYS, sugorokuHref } from "@/lib/course/oshogatsu";
 import { shukudaiHref, TOKI_HOME, tokiHref } from "@/lib/course/toki";
 import { TOKI_GRADES } from "@/lib/course/tokiGrades";
@@ -57,7 +58,7 @@ import { HT_HOME, HT_RANGES, htRangeHref } from "@/lib/hyakunin/test";
 import { NYUSHI_SUBJECTS } from "@/lib/nyushi";
 import { KYOTSU_SUBJECTS } from "@/lib/kyotsu-chokuzen";
 import { KOKO_GUIDES } from "@/lib/koko/guide";
-import { KOKO_PUBLIC, SEASON_PUBLIC } from "@/lib/season/flags";
+import { GAKUNENMATSU_PUBLIC, KOKO_PUBLIC, SEASON_PUBLIC } from "@/lib/season/flags";
 
 // 検索エンジン向けサイトマップ。入口ページを追加したらここに足す。
 // /guide の記事は静的記事とDBの記事の両方を載せる (取り込んだ記事が当日中に見つかるように)。
@@ -560,6 +561,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           { url: `${base}/learn/hogosha`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
           ...TOKI_GRADES.map((g) => ({ url: `${base}${shukudaiHref(g.key)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
           ...SUGOROKU_KEYS.map((k) => ({ url: `${base}${sugorokuHref(k)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
+          ...(GAKUNENMATSU_PUBLIC
+            ? [
+                { url: `${base}${MATSU_HOME}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
+                ...MATSU_KEYS.flatMap((k) => [
+                  { url: `${base}${matsuHref(k)}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
+                  { url: `${base}${matsuPrintHref(k)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
+                ]),
+              ]
+            : []),
           { url: `${base}${TOKI_HOME}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
           ...TOKI_GRADES.map((g) => ({ url: `${base}${tokiHref(g.key)}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 })),
           ...["/learn/matome", "/learn/worksheet", "/learn/fuyu", "/learn/ato-nannichi", "/learn/eiken-writing", "/learn/hyakunin-isshu", "/learn/hyakunin-isshu/kimariji", "/learn/himekuri", "/learn/sengen"].map((p) => ({ url: `${base}${p}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),
