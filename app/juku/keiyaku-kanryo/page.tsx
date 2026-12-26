@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckoutSuccessTracker } from "@/components/CheckoutSuccessTracker";
-import { ensureMonthlyForSession } from "@/lib/team-pass/monthly";
+import { ensureMonthlyForSession, seatsOf } from "@/lib/team-pass/monthly";
 import {
-  amountOf,
   dateLabel,
   payDayLabel,
   startAtOf,
 } from "@/lib/team-pass/schedule";
-import { yen } from "@/lib/team-pass/pricing";
+import { monthlyPrice, PLAN_NAME, SEAT_KEYS, seatsLabel, yen } from "@/lib/team-pass/pricing";
 import { TEACHER_SEATS } from "@/lib/team-pass/store";
 
-// /juku/keiyaku-kanryo：塾向けの月払いの申し込みのあと。招待コードと、2つのページ（先生用・契約）を見せる。同じ内容をメールでも送る。
+// /juku/keiyaku-kanryo：塾向け「教室版」の月払いの申し込みのあと。招待コードと、2つのページ（先生用・契約）を見せる。同じ内容をメールでも送る。
 export const metadata: Metadata = {
   title: "お申し込みありがとうございました｜アオハルOS",
   robots: { index: false, follow: false },
@@ -31,17 +30,19 @@ export default async function JukuContractDone({
       })
     : null;
   const m = pass?.monthly;
+  const seats = pass ? seatsOf(pass) : null;
+  const mixed = !!seats && SEAT_KEYS.filter((k) => seats[k] > 0).length > 1;
   const box = "mt-5 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-5";
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 py-10 text-[#15172B] sm:px-6">
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
-        アオハルOS ／ 塾向けプラン
+        アオハルOS ／ {PLAN_NAME}
       </p>
       <h1 className="mt-1 text-[26px] font-black leading-snug">
         お申し込みありがとうございました
       </h1>
       <CheckoutSuccessTracker />
-      {pass && m ? (
+      {pass && m && seats ? (
         <>
           <p className="mt-3 text-[14.5px] leading-relaxed">
             {m.status === "trialing"
@@ -54,9 +55,9 @@ export default async function JukuContractDone({
             <p className="m-0 mt-1 font-mono text-[26px] font-black tracking-widest">
               {pass.code}
             </p>
-            <p className="m-0 mt-2 text-[13px]">
-              生徒{m.students}人＋先生{TEACHER_SEATS}人・月
-              {yen(amountOf(m.students, m.early, 1))}（税込）・
+            <p className="m-0 mt-2 text-[13px] leading-relaxed">
+              {seatsLabel(seats)}＋先生{TEACHER_SEATS}人（無料）
+              <br />月{yen(monthlyPrice(seats))}（税込）・
               {payDayLabel(m.startDate)}にお支払い
             </p>
           </div>
@@ -70,6 +71,11 @@ export default async function JukuContractDone({
             <p className="m-0 mt-2 break-all font-mono text-[13px] text-[#1533B8]">
               https://app.bluespring.co.jp/juku/code?c={pass.code}
             </p>
+            {mixed && (
+              <p className="m-0 mt-2 text-[13.5px] leading-relaxed">
+                コードを入れた人は、はじめは空いている席に安い順で入ります。だれがどの席かは、先生用のページの「席の割り当て」で選んでください。
+              </p>
+            )}
           </section>
           <section className={box}>
             <h2 className="m-0 text-[16px] font-black">
@@ -88,7 +94,7 @@ export default async function JukuContractDone({
                 href={`/juku/keiyaku?k=${m.key}`}
                 className="flex min-h-[48px] items-center rounded-xl border-[1.5px] border-[#15172B] px-4 text-[14.5px] font-black text-[#1533B8] no-underline"
               >
-                契約のページ（人数の変更・カード・解約）→
+                契約のページ（席の数の変更・カード・解約）→
               </Link>
             </div>
             <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D75]">

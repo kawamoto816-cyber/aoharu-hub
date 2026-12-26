@@ -1,4 +1,5 @@
 import { isWeak, type StudentDetail, type StudentRow } from "./dashboard";
+import { coversKyoka, coversSogo, ROLE_NAME } from "./seats";
 
 // 先生用ダッシュボードから書き出すもの：表の CSV と、保護者への報告文の下書き。
 // どちらも、画面に出ている数字だけを使う（書いた文章の中身・メールアドレスは入れない）。
@@ -14,9 +15,11 @@ const cell = (v: string | number | null) => {
 const jst = (iso: string) =>
   new Date(Date.parse(iso) + 9 * 3600000).toISOString().slice(0, 10);
 
-export function dashboardCsv(rows: StudentRow[], periodLabel: string): string {
+/** withSeat：教室版の席があるコードのとき、席の列を足す。席に入っていない側の数字は、空にする */
+export function dashboardCsv(rows: StudentRow[], periodLabel: string, withSeat = false): string {
   const head = [
     "名前",
+    ...(withSeat ? ["席"] : []),
     "最後に使った日",
     "集計する期間",
     "添削",
@@ -31,22 +34,27 @@ export function dashboardCsv(rows: StudentRow[], periodLabel: string): string {
     "単元模試",
     "覚えたカード",
   ];
-  const body = rows.map((r) => [
-    r.name,
-    r.last ? jst(r.last) : null,
-    periodLabel,
-    r.tensaku,
-    r.tensakuSteps,
-    r.mensetsu,
-    r.mensetsuSteps,
-    r.otherAi,
-    r.solved,
-    r.correct,
-    r.solved ? Math.round((r.correct / r.solved) * 100) : null,
-    r.units,
-    r.moshi,
-    r.cards,
-  ]);
+  const body = rows.map((r) => {
+    const so = coversSogo(r.seat);
+    const ky = coversKyoka(r.seat);
+    return [
+      r.name,
+      ...(withSeat ? [ROLE_NAME[r.seat]] : []),
+      r.last ? jst(r.last) : null,
+      periodLabel,
+      so ? r.tensaku : null,
+      so ? r.tensakuSteps : null,
+      so ? r.mensetsu : null,
+      so ? r.mensetsuSteps : null,
+      r.otherAi,
+      ky ? r.solved : null,
+      ky ? r.correct : null,
+      ky && r.solved ? Math.round((r.correct / r.solved) * 100) : null,
+      ky ? r.units : null,
+      ky ? r.moshi : null,
+      r.cards,
+    ];
+  });
   // Excel で文字化けしないように BOM をつけ、改行は CRLF にする
   return `\uFEFF${[head, ...body].map((l) => l.map(cell).join(",")).join("\r\n")}\r\n`;
 }

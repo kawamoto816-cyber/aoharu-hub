@@ -5,17 +5,14 @@ import {
   getTeamPassByContractKey,
   isEnded,
   nextAmount,
+  seatsOf,
 } from "@/lib/team-pass/monthly";
-import {
-  EARLY_NAME,
-  EARLY_PAYMENTS,
-  EARLY_PER_STUDENT,
-  yen,
-} from "@/lib/team-pass/pricing";
+import { PLAN_NAME, SEAT_KEYS, SEATS, yen } from "@/lib/team-pass/pricing";
 import { dateLabel, startAtOf } from "@/lib/team-pass/schedule";
+import { ROLE_NAME } from "@/lib/team-pass/seats";
 import { TEACHER_SEATS } from "@/lib/team-pass/store";
 
-// /juku/keiyaku?k=<契約の鍵>：塾向けの月払いの契約を確かめて、人数・使う人・カード・解約を変えるページ。
+// /juku/keiyaku?k=<契約の鍵>：塾向け「教室版」の月払いの契約を確かめて、席の数・使う人・カード・解約を変えるページ。
 // 鍵は、申し込みのあとの画面とメールだけで渡す（先生用ページの鍵とは別。ほかの先生に見せても、契約は変えられない）。
 export const metadata: Metadata = {
   title: "契約の確認と変更｜アオハルOS",
@@ -38,7 +35,7 @@ export default async function JukuContractPage({
       <main className={main}>
         <h1 className="m-0 text-2xl font-black">契約の確認と変更</h1>
         <p className="mt-3 text-[14.5px] leading-relaxed">
-          お申し込みのときのメールにある「契約の確認・人数の変更・解約」のURLから開いてください。見つからないときは、pr@bluespring.co.jp
+          お申し込みのときのメールにある「契約の確認・席の数の変更・解約」のURLから開いてください。見つからないときは、pr@bluespring.co.jp
           までご連絡ください。
         </p>
       </main>
@@ -46,11 +43,12 @@ export default async function JukuContractPage({
   const ended = isEnded(pass);
   const started = m.status !== "trialing";
   const next = nextAmount(pass);
+  const seats = seatsOf(pass);
   const row = "flex justify-between gap-3 border-b border-[#E4E2D8] py-2 last:border-0";
   return (
     <main className={main}>
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
-        アオハルOS ／ 塾向けプラン
+        アオハルOS ／ {PLAN_NAME}
       </p>
       <h1 className="mt-1 text-[24px] font-black leading-snug">
         {pass.org ? `${pass.org} ` : ""}契約の確認と変更
@@ -84,9 +82,14 @@ export default async function JukuContractPage({
           <dd className="m-0 font-mono font-black">{pass.code}</dd>
         </div>
         <div className={row}>
-          <dt>人数</dt>
+          <dt>席</dt>
           <dd className="m-0 text-right font-black">
-            生徒{m.students}人＋先生{TEACHER_SEATS}人
+            {SEAT_KEYS.filter((k) => seats[k] > 0).map((k) => (
+              <span key={k} className="block">
+                {SEATS[k].name} {seats[k]}人
+              </span>
+            ))}
+            <span className="block">先生 {TEACHER_SEATS}人（無料）</span>
           </dd>
         </div>
         <div className={row}>
@@ -100,16 +103,6 @@ export default async function JukuContractPage({
               {dateLabel(m.periodEnd)}
               <br />
               {yen(next)}（税込）
-            </dd>
-          </div>
-        )}
-        {m.early && !ended && (
-          <div className={row}>
-            <dt>{EARLY_NAME}</dt>
-            <dd className="m-0 text-right font-black">
-              {m.payments >= EARLY_PAYMENTS
-                ? "終わりました（次から定価）"
-                : `1人 月${EARLY_PER_STUDENT}円・あと${EARLY_PAYMENTS - m.payments}回`}
             </dd>
           </div>
         )}
@@ -128,12 +121,14 @@ export default async function JukuContractPage({
       )}
       {!ended && (
         <ContractActions
-          key={`${m.students}-${m.cancelAtPeriodEnd}`}
+          key={`${seats.kyoka}-${seats.sogo}-${seats.both}-${m.cancelAtPeriodEnd}`}
           k={m.key}
-          students={m.students}
-          nextNo={m.payments + 1}
-          early={m.early}
-          members={pass.users.map((u, i) => pass.names?.[u] || `${i + 1}人目`)}
+          seats={seats}
+          members={pass.users.map((u, i) => ({
+            name: pass.names?.[u] || `${i + 1}人目`,
+            seat: ROLE_NAME[pass.seatOf?.[u] ?? "kyoka"],
+          }))}
+          dashboard={pass.mgr ? `/juku/dashboard?k=${pass.mgr}#seki` : null}
           cancelAtPeriodEnd={m.cancelAtPeriodEnd}
           started={started}
           endLabel={dateLabel(m.periodEnd)}

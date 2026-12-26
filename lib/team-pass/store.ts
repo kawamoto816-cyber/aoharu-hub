@@ -1,6 +1,9 @@
 import { randomInt } from "node:crypto";
 import { getStripe, grantSeasonPass, getOrCreateSubscription, SEASON_PASS } from "@bluespring/aoharu-entitlements";
+import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
+import type { SeatCount } from "./pricing";
+import { coversSogo, countRoles, pickSeat, TEACHER_SEATS, type SeatRole } from "./seats";
 
 // 塾向けシーズンプラン（2026-11-10 じゅんさんの判断）。
 // 塾・教室が1回払いで買うと、招待コードが1つ発行される。生徒（と指導者1人）が自分のアカウントでコードを入れると、
@@ -14,8 +17,8 @@ export const TEAM_PLANS: Record<TeamPlanKey, { seats: number; priceJpy: number; 
   team5: { seats: 5, priceJpy: 14800, label: "生徒5人まで" },
   team10: { seats: 10, priceJpy: 24800, label: "生徒10人まで" },
 };
-/** 指導者用に足す人数 */
-export const TEACHER_SEATS = 1;
+/** 指導者用に足す人数（lib/team-pass/seats.ts） */
+export { TEACHER_SEATS };
 export const TEAM_METADATA_KIND = "team_pass";
 
 export type TeamPass = {
@@ -39,17 +42,30 @@ export type TeamPass = {
   names?: Record<string, string>;
   /** 月払いの本契約（plan が monthly のときだけ） */
   monthly?: MonthlyContract;
+  /**
+   * 教室版の席の種類ごとの数（先生の分は入れない）。月払いの本契約にだけある。
+   * 無いコード（無料お試し・1回払いのシーズンプラン）は、全員が「両方の席」と同じ。決まりは lib/team-pass/seats.ts
+   */
+  seatPlan?: SeatCount;
+  /** だれがどの席か（userId → 席）。seatPlan があるときだけ使う */
+  seatOf?: Record<string, SeatRole>;
+  /** 席を自動で決めたままの人（先生がまだ確かめていない）。先生用のページで知らせる */
+  seatAuto?: string[];
 };
 
 export type MonthlyContract = {
   customerId: string;
   subscriptionId: string;
-  /** 契約の生徒の人数（先生は入れない） */
+  /** 契約の生徒の人数（席の合計。先生は入れない） */
   students: number;
+  /** 席の種類ごとの数（TeamPass.seatPlan と同じもの。Stripe の契約から写す） */
+  seats?: SeatCount;
   /** 開始日（日本時間 YYYY-MM-DD） */
   startDate: string;
-  /** 早期スタート割の対象か */
-  early: boolean;
+  /** 前の料金（2026-12-26 まで）の早期スタート割だったか。いまの申し込みでは使わない */
+  early?: boolean;
+  /** Stripe の契約に、いまの3つの席ではない値段が入っている（前の料金で申し込まれた契約）。社内に1回だけ知らせる */
+  oddPrice?: boolean;
   /** Stripe の契約の状態（trialing＝開始日の前） */
   status: string;
   /** いまの期間の終わり＝次の支払日（開始日の前は、開始日） */
@@ -197,7 +213,7 @@ export async function listTrialTeamPasses(): Promise<TeamPass[]> {
 }
 
 export type RedeemResult =
-  | { ok: true; endsAt: string; left: number }
+  | { ok: true; endsAt: string; left: number; seat: SeatRole }
   | {
       ok: false;
       reason: "not_found" | "full" | "expired" | "already_paid" | "not_started";
@@ -218,6 +234,69 @@ export async function renameTeamUser(pass: TeamPass, no: number, from: string, t
   return true;
 }
 
+// ---- 席（教室版）。決まりは lib/team-pass/seats.ts ----
+
+/** 席の種類で使い分けているコードか（月払いの本契約で、開始日を過ぎている）。開始日の前は、お試しの続きとして全員「両方の席」と同じ */
+export const seatsActive = (pass: TeamPass) => !!pass.seatPlan && pass.monthly?.status !== "trialing";
+
+/** この人の席。席の種類がないコードは、全員が両方の席と同じ */
+export function roleOf(pass: TeamPass, userId: string): SeatRole {
+  if (!seatsActive(pass)) return "both";
+  return pass.seatOf?.[userId] ?? "kyoka";
+}
+
+const passKey = (code: string) => `${TEAM_METADATA_KIND}:${code}`;
+
+/**
+ * この人の利用権を、席に合わせる。
+ *   両方の席・総合型選抜の席・先生 … 期限まで全アプリ（subscriptions は plan: max）。
+ *   教科の席 … subscriptions は plan: free のまま、どのコードの人かだけを書く（stripe_price_id）。
+ *     教科のAIの回数は、ハブの中で席を見て決める（lib/team-pass/kyoka-plan.ts）。総合型選抜のアプリは、無料の回数。
+ * 自分で契約している人（月額・シーズンパス）と、ほかのコードの人には、さわらない。
+ */
+export async function applySeat(pass: TeamPass, userId: string): Promise<void> {
+  const key = passKey(pass.code);
+  const row = await getOrCreateSubscription(userId);
+  const mine = row.stripe_price_id === key;
+  if (row.plan !== "free" && !mine) return;
+  const active = Date.parse(pass.endsAt) > Date.now();
+  if (!coversSogo(roleOf(pass, userId))) {
+    if (row.plan === "free" && mine) return;
+    if (row.plan === "free" && !active) return;
+    const { error } = await getSupabaseAdmin()
+      .from("subscriptions")
+      .upsert(
+        {
+          user_id: userId,
+          plan: "free",
+          status: "active",
+          stripe_subscription_id: null,
+          stripe_price_id: key,
+          current_period_end: null,
+          cancel_at_period_end: false,
+        },
+        { onConflict: "user_id" },
+      );
+    if (error) throw new Error(`教科の席の付与に失敗: ${error.message}`);
+    return;
+  }
+  if (row.plan === "free" && !active) return;
+  await grantSeasonPass({ userId, stripePriceId: key, endsAt: pass.endsAt });
+}
+
+/** この人をコードから外したあと、利用権をもとにもどす（自分で契約している人・ほかのコードの人には、さわらない） */
+export async function clearSeat(code: string, userId: string): Promise<void> {
+  const key = passKey(code);
+  const row = await getOrCreateSubscription(userId);
+  if (row.stripe_price_id !== key) return;
+  if (row.plan !== "free") {
+    await grantSeasonPass({ userId, stripePriceId: key, endsAt: new Date(Date.now() - 1000).toISOString() });
+    return;
+  }
+  const { error } = await getSupabaseAdmin().from("subscriptions").update({ stripe_price_id: null }).eq("user_id", userId);
+  if (error) throw new Error(`席を外す処理に失敗: ${error.message}`);
+}
+
 /** 生徒（または指導者）がコードを入れたとき。同じ人が2回入れても1人分しか数えない */
 export async function redeemTeamPass(rawCode: string, userId: string, name = ""): Promise<RedeemResult> {
   const pass = await getTeamPass(normalizeCode(rawCode));
@@ -228,6 +307,13 @@ export async function redeemTeamPass(rawCode: string, userId: string, name = "")
     const row = await getOrCreateSubscription(userId);
     // 月額の契約中の人には付けない（二重に数えない・月額の請求と混ざらないように）
     if (row.plan !== "free" && row.status === "active" && row.stripe_subscription_id) return { ok: false, reason: "already_paid" };
+    if (pass.seatPlan) {
+      // 空いている席に、安い順で入れる。席の種類は、あとから先生が先生用のページで直す
+      const role = pickSeat(pass.seatPlan, countRoles(pass.users.map((u) => pass.seatOf?.[u] ?? "kyoka")));
+      if (!role) return { ok: false, reason: "full" };
+      pass.seatOf = { ...(pass.seatOf ?? {}), [userId]: role };
+      pass.seatAuto = [...(pass.seatAuto ?? []).filter((u) => u !== userId), userId];
+    }
     pass.users.push(userId);
     await saveTeamPass(pass);
   }
@@ -237,8 +323,11 @@ export async function redeemTeamPass(rawCode: string, userId: string, name = "")
     pass.names = { ...(pass.names ?? {}), [userId]: shown };
     await saveTeamPass(pass);
   }
-  await grantSeasonPass({ userId, stripePriceId: `${TEAM_METADATA_KIND}:${pass.code}`, endsAt: pass.endsAt });
-  return { ok: true, endsAt: pass.endsAt, left: pass.seats - pass.users.length };
+  // 教科の席の人：自分で買ったプラン（受験シーズンパスなど）があれば、そのまま残す（無料に下げない）。
+  // そのほかの席・席の種類がないコード：いままでどおり、コードの利用権を付ける
+  if (pass.seatPlan && !coversSogo(roleOf(pass, userId))) await applySeat(pass, userId);
+  else await grantSeasonPass({ userId, stripePriceId: passKey(pass.code), endsAt: pass.endsAt });
+  return { ok: true, endsAt: pass.endsAt, left: pass.seats - pass.users.length, seat: roleOf(pass, userId) };
 }
 
 async function sendCodeMail(p: TeamPass): Promise<void> {

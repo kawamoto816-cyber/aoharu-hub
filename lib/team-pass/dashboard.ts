@@ -1,7 +1,8 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { LEVELS } from "@/lib/school";
 import { loadScores, type ExamScore } from "./scores";
-import type { TeamPass } from "./store";
+import { coversKyoka, coversSogo, type SeatRole } from "./seats";
+import { roleOf, type TeamPass } from "./store";
 
 // 塾・教室の先生用ダッシュボード (/juku/dashboard) の数字を作る。
 // 見せるのは、招待コードを入れた人の「名前（本人が決めたもの）」と「回数」だけ。書いた文章の中身・メールアドレスは読まない。
@@ -9,11 +10,15 @@ import type { TeamPass } from "./store";
 //  - 問題を解いた数・正解・単元模試：station_learn_log（端末の記録から送られる差分。docs/station-log.sql）
 //  - 覚えたカード：learn_progress
 // どれかが読めなくても、読めた分だけで表を出す。
+// 教室版の席（lib/team-pass/seats.ts）：教科の席の人は教科の記録だけ、総合型選抜の席の人は添削・面接練習の記録だけを数える。
+// 「最後に使った日」と「覚えたカード」は、席に関係なく出す。席の種類がないコード（お試しなど）は、全部を数える。
 
 export interface StudentRow {
   /** 表での並び（コードを入れた順） */
   no: number;
   name: string;
+  /** 席（席の種類がないコードは、全員 both） */
+  seat: SeatRole;
   /** 添削の結果まで出した回数（志望理由書の構成案をふくむ） */
   tensaku: number;
   /** 評価レポートまで進んだ面接練習の回数 */
@@ -69,6 +74,9 @@ const STUDY_AI: Record<string, string> = {
 };
 const aiLabel = (app: string) =>
   AI_KIND[app]?.label ?? STUDY_AI[app] ?? "そのほかのAI";
+/** このAIの記録を、この席の人の分として先生に見せるか（教科のAIは教科の席、ほかは総合型選抜の席） */
+const aiCovered = (app: string, seat: SeatRole) =>
+  STUDY_AI[app] ? coversKyoka(seat) : coversSogo(seat);
 const DAY = 86400000;
 
 /** サーバーが1回に返す行数には上限があるので、続きを読みながら最大 20,000 行まで集める */
@@ -102,6 +110,7 @@ export async function loadDashboard(
       {
         no: i + 1,
         name: pass.names?.[u] || `${i + 1}人目`,
+        seat: roleOf(pass, u),
         tensaku: 0,
         mensetsu: 0,
         tensakuSteps: 0,
@@ -147,7 +156,7 @@ export async function loadDashboard(
     );
     for (const x of log) {
       const r = rows.get(x.user_id);
-      if (!r || !touch(r, x.created_at)) continue;
+      if (!r || !touch(r, x.created_at) || !aiCovered(x.app_key, r.seat)) continue;
       const group = AI_KIND[x.app_key]?.group;
       const done = DONE_ACTIONS.has(x.action);
       if (group === "tensaku") r[done ? "tensaku" : "tensakuSteps"]++;
@@ -179,7 +188,7 @@ export async function loadDashboard(
     const unitSet = new Map<string, Set<string>>();
     for (const x of log) {
       const r = rows.get(x.user_id);
-      if (!r || !touch(r, x.at)) continue;
+      if (!r || !touch(r, x.at) || !coversKyoka(r.seat)) continue;
       r.solved += x.solved;
       r.correct += x.correct;
       r.moshi += x.moshi;
@@ -217,7 +226,7 @@ export async function loadDashboard(
     for (const [u, snap] of snaps) {
       const r = rows.get(u);
       const bests = Object.values(snap.moshi).map((m) => m.best);
-      if (!r || !bests.length) continue;
+      if (!r || !bests.length || !coversKyoka(r.seat)) continue;
       r.moshiAvg = Math.round(bests.reduce((a, b) => a + b, 0) / bests.length);
       r.moshi = Math.max(
         r.moshi,
@@ -263,6 +272,7 @@ export interface AiDay {
 export interface StudentDetail {
   no: number;
   name: string;
+  seat: SeatRole;
   tensaku: number;
   mensetsu: number;
   tensakuSteps: number;
@@ -306,6 +316,7 @@ export async function loadStudentDetail(
 ): Promise<StudentDetail | null> {
   const userId = pass.users[no - 1];
   if (!userId) return null;
+  const seat = roleOf(pass, userId);
   const inside = (at: string) => Date.parse(at) >= since;
   const missing: string[] = [];
   const db = getSupabaseAdmin();
@@ -332,7 +343,7 @@ export async function loadStudentDetail(
         .range(from, to),
     );
     for (const x of log) {
-      if (!inside(x.created_at)) continue;
+      if (!inside(x.created_at) || !aiCovered(x.app_key, seat)) continue;
       const group = AI_KIND[x.app_key]?.group;
       const done = !!group && DONE_ACTIONS.has(x.action);
       if (!group) ai.otherAi++;
@@ -395,12 +406,15 @@ export async function loadStudentDetail(
   };
 
   try {
-    const { data, error } = await db
-      .from("station_learn_log")
-      .select("at,unit,solved,correct,moshi")
-      .eq("user_id", userId)
-      .order("at", { ascending: false })
-      .limit(20000);
+    // 総合型選抜の席の人は、教科の記録を読まない
+    const { data, error } = coversKyoka(seat)
+      ? await db
+          .from("station_learn_log")
+          .select("at,unit,solved,correct,moshi")
+          .eq("user_id", userId)
+          .order("at", { ascending: false })
+          .limit(20000)
+      : { data: [], error: null };
     if (error) throw error;
     for (const x of (data ?? []) as {
       at: string;
@@ -423,7 +437,7 @@ export async function loadStudentDetail(
   let exams: ExamScore[] = [];
   let scoresAt: string | null = null;
   try {
-    const snap = (await loadScores([userId])).get(userId);
+    const snap = coversKyoka(seat) ? (await loadScores([userId])).get(userId) : undefined;
     if (snap) {
       scoresAt = snap.at || null;
       exams = snap.exams.filter((e) => inside(e.at)).sort((a, b) => (a.at < b.at ? 1 : -1));
@@ -446,6 +460,7 @@ export async function loadStudentDetail(
   return {
     no,
     name: pass.names?.[userId] || `${no}人目`,
+    seat,
     ...ai,
     cards,
     aiDays: [...days.values()].sort((a, b) => b.date.localeCompare(a.date)),

@@ -1,6 +1,6 @@
 import { loadDashboard, periodOf } from "@/lib/team-pass/dashboard";
 import { dashboardCsv } from "@/lib/team-pass/report";
-import { getTeamPassByManagerKey } from "@/lib/team-pass/store";
+import { getTeamPassByManagerKey, seatsActive } from "@/lib/team-pass/store";
 
 // GET /api/juku/dashboard-csv?k=<鍵>&p=<期間>：先生用ダッシュボードの表を CSV で保存する。
 // 鍵を知っている人だけ。中身は画面の表と同じ（名前と回数だけ）。
@@ -25,7 +25,7 @@ export async function GET(req: Request) {
     );
   const date = new Date(now + 9 * 3600000).toISOString().slice(0, 10);
   const name = `学習の記録_${period.label}_${date}.csv`;
-  return new Response(dashboardCsv(rows, period.label), {
+  return new Response(dashboardCsv(rows, period.label, seatsActive(pass)), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="gakushu-${date}.csv"; filename*=UTF-8''${encodeURIComponent(name)}`,

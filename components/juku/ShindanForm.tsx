@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { trackEvent } from "@/lib/analytics";
+import { SEATS } from "@/lib/team-pass/pricing";
 
 // /juku/shindan の入力と結果。生徒の文章を1人ずつ /api/juku/shindan に送り、点数と「いちばん大事な直し」を一覧にする。
 // 生徒の名前は入れない（生徒A〜J と呼ぶ）。文章はこの画面の中だけで、保存しない。
@@ -23,7 +24,7 @@ interface Row {
 }
 
 const ERRORS: Record<string, string> = {
-  used_this_month: "無料の診断は、30日に1回までです。続けて使う場合は、下の塾向けプランをご覧ください。",
+  used_this_month: "無料の診断は、30日に1回までです。続けて使う場合は、下の塾・教室向けの「教室版」をご覧ください。",
   batch_full: "1回の診断は10人分までです。",
   unauthenticated: "ログインが切れました。もう一度ログインしてください。",
   failed: "診断に失敗しました。少し時間をおいて、もう一度お試しください。",
@@ -186,9 +187,9 @@ export function ShindanForm() {
                 ))}
             </tbody>
           </table>
-          <p className="mb-0 mt-3 text-xs text-[#5A5D73]">点数の低い順です。生徒が自分のスマホで「直す → もう一度添削」を何度でもくり返せるのが、塾向けプランです。</p>
+          <p className="mb-0 mt-3 text-xs text-[#5A5D73]">点数の低い順です。生徒が自分のスマホで「直す → もう一度添削」を何度でもくり返せるのが、塾・教室向けの「教室版」（総合型選抜の席・両方の席）です。</p>
           <a href="/juku" className="mt-4 flex min-h-[48px] items-center justify-center rounded-xl bg-[#FFE45C] text-sm font-black text-[#15172B] no-underline shadow-[0_3px_0_#15172B]">
-            塾向けプラン（生徒1人 月980円）を見る
+            教室版（{SEATS.sogo.name} 生徒1人 月{SEATS.sogo.price}円）を見る
           </a>
         </div>
       )}

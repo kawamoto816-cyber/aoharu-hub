@@ -5,12 +5,12 @@ import {
   getTeamPassByContractKey,
   removeUser,
   setCancel,
-  setStudents,
+  setSeats,
 } from "@/lib/team-pass/monthly";
 
 // POST /api/team-pass/monthly/manage { k, action, ... } → { ok } か { url }
 // 契約の変更。k は、申し込んだ人だけに渡す契約の鍵（先生用ページの鍵とは別）。
-//   students { students }／remove { no, name }／cancel／resume／card
+//   seats { seats: { kyoka, sogo, both } }／remove { no, name }／cancel／resume／card
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
@@ -21,9 +21,11 @@ export async function POST(req: Request) {
     if (!pass)
       return NextResponse.json({ error: "not_found" }, { status: 404 });
     switch (b.action) {
-      case "students":
-        await setStudents(pass, Number(b.students));
+      case "seats": {
+        const o = (b.seats && typeof b.seats === "object" ? b.seats : {}) as Record<string, unknown>;
+        await setSeats(pass, { kyoka: Number(o.kyoka ?? 0), sogo: Number(o.sogo ?? 0), both: Number(o.both ?? 0) });
         break;
+      }
       case "remove":
         await removeUser(pass.code, Number(b.no), String(b.name ?? ""));
         break;

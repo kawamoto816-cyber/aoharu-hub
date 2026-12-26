@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { dashboardUrl, ensureManagerKey, listTrialTeamPasses, TEACHER_SEATS, TRIAL_MAX_STUDENTS } from "@/lib/team-pass/store";
-import { isMonthlyOpen, listMonthlyPasses, nextAmount } from "@/lib/team-pass/monthly";
+import { isMonthlyOpen, listMonthlyPasses, nextAmount, seatsOf } from "@/lib/team-pass/monthly";
+import { seatsLabel } from "@/lib/team-pass/pricing";
 import { issueTrialCodeAction } from "./actions";
 
 // /admin/team-pass: 無料お試し用の招待コードを出す（@bluespring.co.jp でログインした人だけ）。
 // 法人営業のメールで「試す」と返信をくれた塾・学校に、支払いなしで使えるコードを1つ渡すためのページ。
 // 使い方は有料のコードと同じ（生徒・先生が /juku/code で自分のアカウントに入れる）。
+// お試しのコードは、全員が「両方の席」と同じ中身（教室版の席の種類は、月払いの本契約にだけある。lib/team-pass/seats.ts）。
 
 export const metadata: Metadata = { title: "お試し用の招待コード｜アオハルOS", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -50,7 +52,7 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
       <h1 className="mt-2 text-2xl font-bold">無料お試し用の招待コード</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
         営業メールに「試す」と返信をくれた塾・学校に渡すコードを出します。支払いは通りません。生徒と先生が、それぞれのアカウントで{" "}
-        <code className="rounded bg-slate-100 px-1">/juku/code</code> にコードを入れると、期限まで全機能が使えます。
+        <code className="rounded bg-slate-100 px-1">/juku/code</code> にコードを入れると、期限まで全機能が使えます（教室版の「両方の席」と同じ中身）。
       </p>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold">
         <Link href="/juku/mitsumori" className="text-indigo-600 underline underline-offset-2">
@@ -59,8 +61,8 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
         <Link href="/juku/home" className="text-indigo-600 underline underline-offset-2">
           生徒のページ
         </Link>
-        <Link href="/admin/juku-ryokin" className="text-indigo-600 underline underline-offset-2">
-          料金を分ける案（社内用）
+        <Link href="/juku#ryokin" className="text-indigo-600 underline underline-offset-2">
+          料金（教科の席 480円・総合型選抜の席 880円・両方の席 980円）
         </Link>
       </p>
 
@@ -133,7 +135,7 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
               <tr className="border-b border-slate-300 text-xs text-slate-500">
                 <th className="py-2 pr-3">塾・教室</th>
                 <th className="py-2 pr-3">コード</th>
-                <th className="py-2 pr-3">生徒</th>
+                <th className="py-2 pr-3">席</th>
                 <th className="py-2 pr-3">状態</th>
                 <th className="py-2 pr-3">開始日</th>
                 <th className="py-2 pr-3">支払い</th>
@@ -147,7 +149,10 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
                   <tr key={p.code} className="border-b border-slate-100">
                     <td className="py-2 pr-3 font-bold">{p.org ?? "—"}</td>
                     <td className="py-2 pr-3 font-mono">{p.code}</td>
-                    <td className="py-2 pr-3 tabular-nums">{p.monthly!.students}人</td>
+                    <td className="py-2 pr-3 tabular-nums">
+                      {seatsLabel(seatsOf(p))}
+                      {p.monthly!.oddPrice ? "（前の料金の品目あり）" : ""}
+                    </td>
                     <td className="py-2 pr-3">
                       {p.monthly!.status}
                       {p.monthly!.cancelAtPeriodEnd ? "・解約予定" : ""}

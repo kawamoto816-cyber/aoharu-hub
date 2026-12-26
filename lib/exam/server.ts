@@ -1,5 +1,6 @@
 import "server-only";
-import { getCurrentUserId, getEntitlement } from "@/lib/aoharu-entitlements";
+import { getCurrentUserId } from "@/lib/aoharu-entitlements";
+import { kyokaPlan } from "@/lib/team-pass/kyoka-plan";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { EXAM_APP, EXAM_START_ACTION, examLimit, type ExamPlan, type ExamQuota } from "./access";
 
@@ -16,9 +17,8 @@ export async function examViewer(): Promise<ExamViewer> {
   const userId = await getCurrentUserId();
   if (!userId) return { plan: "guest", userId: null };
   try {
-    const ent = await getEntitlement(userId);
-    if (!ent.isBlocked && (ent.plan === "pro" || ent.plan === "max")) return { plan: ent.plan, userId };
-    return { plan: "free", userId };
+    // 塾・教室の席で使っている人は、席の種類で決まる（lib/team-pass/kyoka-plan.ts）
+    return { plan: await kyokaPlan(userId), userId };
   } catch (e) {
     console.warn("[exam] entitlement failed:", e instanceof Error ? e.message : e);
     return { plan: "free", userId };

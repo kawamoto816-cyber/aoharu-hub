@@ -1,7 +1,8 @@
 import "server-only";
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { APP_KEYS, getCurrentUserId, getEntitlement } from "@/lib/aoharu-entitlements";
+import { APP_KEYS, getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
+import { kyokaPlan } from "@/lib/team-pass/kyoka-plan";
 import { MAX_EXCHANGES } from "./index";
 
 // なぜなぜ先生の回数（2026-11-04 代表承認）。数えるのは「会話を1つ始めた」とき（最初の「ここがわからない」を送ったとき）だけ。
@@ -40,8 +41,8 @@ export async function getNazeViewer(req: Request): Promise<NazeViewer> {
   if (userId) {
     let tier: NazeTier = "free";
     try {
-      const ent = await getEntitlement(userId);
-      if (!ent.isBlocked && (ent.plan === "pro" || ent.plan === "max")) tier = ent.plan;
+      // 塾・教室の席で使っている人は、席の種類で決まる（lib/team-pass/kyoka-plan.ts）
+      tier = await kyokaPlan(userId);
     } catch {
       tier = "free";
     }

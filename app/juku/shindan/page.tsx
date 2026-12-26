@@ -28,7 +28,7 @@ export default function JukuShindanPage() {
           <ShindanForm />
         </div>
         <p className="mt-8 text-xs text-[#5A5D73]">
-          使い方や導入のご相談は pr@bluespring.co.jp まで。塾向けプランは<Link href="/juku" className="font-bold text-[#1533B8] underline">こちら</Link>。
+          使い方や導入のご相談は pr@bluespring.co.jp まで。塾・教室向けの「教室版」は<Link href="/juku" className="font-bold text-[#1533B8] underline">こちら</Link>。
         </p>
       </section>
     </main>

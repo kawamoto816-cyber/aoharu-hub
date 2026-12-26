@@ -2,39 +2,41 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { MIN_STUDENTS, yen } from "@/lib/team-pass/pricing";
-import { amountOf, MAX_STUDENTS } from "@/lib/team-pass/schedule";
+import Link from "next/link";
+import { readSeats, SeatInputs, SeatLines, seatText } from "@/components/juku/SeatInputs";
+import { monthlyPrice, seatsLabel, yen, type SeatCount } from "@/lib/team-pass/pricing";
 
 const btn =
   "inline-flex min-h-[46px] items-center justify-center rounded-xl border-[1.5px] border-[#15172B] px-4 text-[14px] font-black disabled:opacity-40";
 
-/** 契約の変更（人数・使う人・カード・解約）。鍵を持っている、申し込んだ人だけが使う */
+/** 契約の変更（席の数・使う人・カード・解約）。鍵を持っている、申し込んだ人だけが使う */
 export function ContractActions({
   k,
-  students,
-  nextNo,
-  early,
+  seats,
   members,
+  dashboard,
   cancelAtPeriodEnd,
   started,
   endLabel,
 }: {
   k: string;
-  students: number;
-  nextNo: number;
-  early: boolean;
-  members: string[];
+  seats: SeatCount;
+  /** コードを使っている人（先生用のページでの名前と、いまの席） */
+  members: { name: string; seat: string }[];
+  /** 先生用のページの「席の割り当て」へのリンク */
+  dashboard: string | null;
   cancelAtPeriodEnd: boolean;
   started: boolean;
   endLabel: string;
 }) {
   const router = useRouter();
-  const [value, setValue] = useState(String(students));
+  const [text, setText] = useState(() => seatText(seats));
   const [ask, setAsk] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const n = Math.floor(Number(value));
-  const okN = n >= MIN_STUDENTS && n <= MAX_STUDENTS;
+  const next = readSeats(text);
+  const same =
+    !!next && next.kyoka === seats.kyoka && next.sogo === seats.sogo && next.both === seats.both;
 
   async function send(body: Record<string, unknown>, done: string) {
     setBusy(true);
@@ -89,59 +91,63 @@ export function ContractActions({
       )}
 
       <section className={box}>
-        <h2 className={h}>人数を変える</h2>
+        <h2 className={h}>席の数を変える</h2>
         <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
-          使える人数はすぐに変わり、料金は次のお支払い日から変わります。
+          使える席はすぐに変わり、料金は次のお支払い日から変わります。へらすときは、先に、その席の人を別の席に変えるか、下の一覧から外してください。
         </p>
-        <div className="mt-3 flex flex-wrap items-end gap-2">
-          <label className="text-[13px] font-bold">
-            生徒さんの人数
-            <input
-              type="number"
-              inputMode="numeric"
-              min={MIN_STUDENTS}
-              max={MAX_STUDENTS}
-              value={value}
-              onChange={(e) => setValue(e.target.value)}
-              className="mt-1 block min-h-[46px] w-28 rounded-xl border-[1.5px] border-[#15172B] px-3 text-[16px] font-bold"
-            />
-          </label>
-          <button
-            type="button"
-            disabled={busy || !okN || n === students}
-            onClick={() =>
-              send(
-                { action: "students", students: n },
-                `生徒${n}人に変えました。`,
-              )
-            }
-            className={`${btn} bg-[#15172B] text-white`}
-          >
-            この人数にする
-          </button>
+        <div className="mt-3">
+          <SeatInputs value={text} onChange={setText} legend="席の数（生徒さんの人数）" />
         </div>
-        {okN && n !== students && (
-          <p className="m-0 mt-2 text-[13.5px] font-bold">
-            次のお支払いから 月{yen(amountOf(n, early, nextNo))}（税込）
+        {next && !same && (
+          <div className="mt-2 text-[13.5px] font-bold">
+            <SeatLines seats={next} className="font-normal" />
+            <p className="m-0">次のお支払いから 月{yen(monthlyPrice(next))}（税込）</p>
+          </div>
+        )}
+        {!next && (
+          <p className="m-0 mt-2 text-[13px] font-bold text-[#B42318]">
+            席の数は、合わせて1〜100人で入れてください。
           </p>
         )}
+        <button
+          type="button"
+          disabled={busy || !next || same}
+          onClick={() =>
+            next &&
+            send({ action: "seats", seats: next }, `席の数を変えました（${seatsLabel(next)}）。`)
+          }
+          className={`${btn} mt-3 bg-[#15172B] text-white`}
+        >
+          この数にする
+        </button>
       </section>
 
       <section className={box}>
         <h2 className={h}>コードを使っている人（{members.length}人）</h2>
         <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
-          外すと、その人はすぐに使えなくなり、別の人が入れます。もう一度コードを入れると、また使えます。
+          外すと、その人の席が空き、別の人が入れます。もう一度コードを入れると、また使えます。外した人も、教科の教材は、これまでどおり無料で使えます（一部の機能は有料です）。
         </p>
+        {dashboard && (
+          <Link
+            href={dashboard}
+            className="mt-1 inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8]"
+          >
+            だれがどの席かを変える（先生用のページ）→
+          </Link>
+        )}
         {members.length === 0 ? (
           <p className="m-0 mt-2 text-[14px]">まだ、だれも入れていません。</p>
         ) : (
           <ul className="m-0 mt-2 list-none p-0">
-            {members.map((m, i) => (
+            {members.map(({ name: m, seat }, i) => (
               <li
                 key={`${i}-${m}`}
                 className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E2D8] py-1.5 last:border-0"
               >
-                <span className="text-[15px] font-bold">{m}</span>
+                <span className="text-[15px] font-bold">
+                  {m}
+                  <span className="ml-2 text-[12px] font-bold text-[#5A5D75]">{seat}</span>
+                </span>
                 {ask === `r${i}` ? (
                   <span className="flex items-center gap-2">
                     <button

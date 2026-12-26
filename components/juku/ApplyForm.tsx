@@ -2,28 +2,27 @@
 
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { readSeats, SeatInputs, SeatLines, seatText } from "@/components/juku/SeatInputs";
 import {
-  EARLY_NAME,
-  EARLY_PAYMENTS,
-  EARLY_PER_STUDENT,
-  MIN_STUDENTS,
+  emptySeats,
+  monthlyPrice,
+  seatTotal,
   yen,
+  type SeatCount,
 } from "@/lib/team-pass/pricing";
 import {
-  amountOf,
   dateLabel,
-  isEarlyStart,
   isImmediate,
-  MAX_STUDENTS,
   payDayLabel,
   startAtOf,
 } from "@/lib/team-pass/schedule";
+import { TEACHER_SEATS } from "@/lib/team-pass/seats";
 
 const label = "block text-[14px] font-black";
 const input =
   "mt-1.5 block min-h-[48px] w-full rounded-xl border-[1.5px] border-[#15172B] bg-white px-3 text-[16px] font-bold text-[#15172B]";
 
-/** 塾向けの月払いの申し込み。人数と開始日から、支払う額と日をその場で見せる */
+/** 塾向け「教室版」の月払いの申し込み。席の数と開始日から、支払う額と日をその場で見せる */
 export function ApplyForm({
   k,
   org0,
@@ -31,7 +30,7 @@ export function ApplyForm({
   today,
   maxDate,
   now,
-  students0,
+  seats0,
   start0,
 }: {
   k?: string;
@@ -41,13 +40,19 @@ export function ApplyForm({
   today: string;
   maxDate: string;
   now: number;
-  /** お見積もり（/juku/mitsumori）から来たときの人数と開始日 */
-  students0?: number;
+  /** お見積もり（/juku/mitsumori）から来たときの席の数と開始日 */
+  seats0?: SeatCount;
   start0?: string;
 }) {
   const [org, setOrg] = useState(org0);
-  const [students, setStudents] = useState(
-    String(students0 ?? Math.max(MIN_STUDENTS, members.length - 1)),
+  // 引きつぐときのはじめの値：いまの人数を、全員「両方の席」（お試しと同じ中身）として入れておく。はじめての申し込みは、空から
+  const [text, setText] = useState(() =>
+    seatText(
+      seats0 ??
+        (members.length
+          ? { ...emptySeats(), both: Math.max(1, members.length - TEACHER_SEATS) }
+          : emptySeats()),
+    ),
   );
   const [start, setStart] = useState(start0 ?? today);
   const [drop, setDrop] = useState<number[]>([]);
@@ -55,14 +60,15 @@ export function ApplyForm({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const n = Math.floor(Number(students));
-  const okN = n >= MIN_STUDENTS && n <= MAX_STUDENTS;
+  const seats = readSeats(text);
+  const okN = seats !== null;
+  const n = seats ? seatTotal(seats) : 0;
+  const amount = seats ? monthlyPrice(seats) : 0;
   const okDate =
     startAtOf(start) !== null && start >= today && start <= maxDate;
-  const early = okDate && isEarlyStart(start);
   const immediate = okDate && isImmediate(start, now);
   const keep = members.length - drop.length;
-  const over = okN && keep > n + 1;
+  const over = okN && keep > n + TEACHER_SEATS;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -73,7 +79,7 @@ export function ApplyForm({
       const res = await fetch("/api/team-pass/monthly/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ org, students: n, startDate: start, k, drop, agree }),
+        body: JSON.stringify({ org, seats, startDate: start, k, drop, agree }),
       });
       const j = (await res.json().catch(() => ({}))) as {
         url?: string;
@@ -82,7 +88,7 @@ export function ApplyForm({
       if (j.url) {
         trackEvent("begin_checkout", {
           currency: "JPY",
-          value: amountOf(n, early, 1),
+          value: amount,
           plan: "juku_monthly",
           location: "juku_moushikomi",
         });
@@ -114,19 +120,12 @@ export function ApplyForm({
           className={input}
         />
       </label>
-      <label className={label}>
-        生徒さんの人数（{MIN_STUDENTS}人から。先生1人は無料で入ります）
-        <input
-          required
-          type="number"
-          inputMode="numeric"
-          min={MIN_STUDENTS}
-          max={MAX_STUDENTS}
-          value={students}
-          onChange={(e) => setStudents(e.target.value)}
-          className={input}
-        />
-      </label>
+      <div>
+        <SeatInputs value={text} onChange={setText} legend="席の数（生徒さんの人数。合わせて1人から）" />
+        <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-[#5A5D75]">
+          先生1人は無料で入ります。だれがどの席かは、お申し込みのあと、先生用のページで生徒さんごとに選べます。席の数は、あとから変えられます。
+        </p>
+      </div>
       <label className={label}>
         開始日
         <input
@@ -175,30 +174,25 @@ export function ApplyForm({
           </div>
           {over && (
             <p role="alert" className="m-0 mt-2 text-[13px] font-bold text-[#B42318]">
-              先生1人を入れて{n + 1}
-              人までです。人数をふやすか、続けない人のチェックを外してください。
+              先生1人を入れて{n + TEACHER_SEATS}
+              人までです。席の数をふやすか、続けない人のチェックを外してください。
             </p>
           )}
         </fieldset>
       )}
 
-      {okN && okDate && (
+      {seats && okDate && (
         <section
           aria-live="polite"
           className="rounded-[18px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-5"
         >
           <h2 className="m-0 text-[15px] font-black">お申し込みの内容</h2>
-          <p className="m-0 mt-2 text-[14px]">生徒{n}人＋先生1人</p>
+          <SeatLines seats={seats} className="mt-2 text-[14px] leading-relaxed" />
+          <p className="m-0 text-[14px]">先生{TEACHER_SEATS}人（無料）</p>
           <p className="m-0 mt-1 text-[30px] font-black tabular-nums">
-            月{yen(amountOf(n, early, 1))}
+            月{yen(amount)}
             <span className="ml-1 text-[13px] font-bold">（税込）</span>
           </p>
-          {early && (
-            <p className="m-0 text-[13.5px] font-bold text-[#1533B8]">
-              {EARLY_NAME}：最初の{EARLY_PAYMENTS}回は、生徒1人 月
-              {EARLY_PER_STUDENT}円
-            </p>
-          )}
           <dl className="m-0 mt-3 grid gap-2 text-[13.5px] leading-relaxed">
             <div>
               <dt className="font-black">1回目のお支払い</dt>
@@ -214,14 +208,6 @@ export function ApplyForm({
                 {payDayLabel(start)}に、登録したカードで自動でお支払い
               </dd>
             </div>
-            {early && (
-              <div>
-                <dt className="font-black">{EARLY_PAYMENTS + 1}回目から</dt>
-                <dd className="m-0">
-                  定価の月{yen(amountOf(n, false, 1))}（前もってメールでお知らせします）
-                </dd>
-              </div>
-            )}
             <div>
               <dt className="font-black">解約</dt>
               <dd className="m-0">

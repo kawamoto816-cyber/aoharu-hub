@@ -27,6 +27,8 @@ export function RedeemForm({ initialCode }: { initialCode: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
   const [until, setUntil] = useState("2027年3月31日");
+  // 教室版の席（教科の席の人には、添削の案内を出さない）。席の名前や料金は、生徒には見せない
+  const [seat, setSeat] = useState("both");
 
   async function submit() {
     setState("sending");
@@ -41,8 +43,10 @@ export function RedeemForm({ initialCode }: { initialCode: string }) {
         ok?: boolean;
         reason?: string;
         endsAt?: string;
+        seat?: string;
       };
       if (j.ok) {
+        if (j.seat) setSeat(j.seat);
         // お試し用のコードは期限が短いことがあるので、コードの期限をそのまま出す
         const d = j.endsAt ? new Date(j.endsAt) : null;
         if (d && !Number.isNaN(d.getTime()))
@@ -77,7 +81,7 @@ export function RedeemForm({ initialCode }: { initialCode: string }) {
         <p className="m-0 text-base font-black">使えるようになりました</p>
         <p className="mb-0 mt-1 text-sm leading-relaxed">
           {until}
-          まで、全機能を回数の制限なく使えます。反映まで数分かかることがあります。
+          まで使えます。学習のようすが、先生に届くようになりました。反映まで数分かかることがあります。
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
@@ -86,15 +90,24 @@ export function RedeemForm({ initialCode }: { initialCode: string }) {
           >
             生徒のページへ進む
           </Link>
-          <Link
-            href="/tensaku"
-            className="inline-flex min-h-[48px] items-center rounded-xl border-[1.5px] border-[#15172B] bg-white px-5 text-sm font-bold text-[#15172B] no-underline"
-          >
-            さっそく添削する
-          </Link>
+          {seat === "kyoka" ? (
+            <Link
+              href="/learn/school"
+              className="inline-flex min-h-[48px] items-center rounded-xl border-[1.5px] border-[#15172B] bg-white px-5 text-sm font-bold text-[#15172B] no-underline"
+            >
+              教科の単元をさがす
+            </Link>
+          ) : (
+            <Link
+              href="/tensaku"
+              className="inline-flex min-h-[48px] items-center rounded-xl border-[1.5px] border-[#15172B] bg-white px-5 text-sm font-bold text-[#15172B] no-underline"
+            >
+              さっそく添削する
+            </Link>
+          )}
         </div>
         <p className="mb-0 mt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
-          「生徒のページ」は、つぎの回・教科の単元・AIを開く入口です。ホーム画面に追加（ブックマーク）しておくと便利です。
+          「生徒のページ」は、きょうすることを開く入口です。ホーム画面に追加（ブックマーク）しておくと便利です。
         </p>
       </div>
     );

@@ -1,7 +1,8 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { APP_KEYS, getCurrentUserId, getEntitlement } from "@/lib/aoharu-entitlements";
+import { APP_KEYS, getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
+import { kyokaPlan } from "@/lib/team-pass/kyoka-plan";
 
 // オシエルの回数の上限（代表承認：Pro 1日10回・Max 1日20回）。上限の判断は checkOshieruLimit() 1つにまとめてある。
 //
@@ -65,12 +66,13 @@ export function hashIp(ip: string): string {
   return createHash("sha256").update(`oshieru:${ip}`).digest("hex").slice(0, 16);
 }
 
-/** 契約を見て free / pro / max を返す（APP_KEYS.OSHIERU が使えないとき・読めないときは free） */
+/**
+ * 契約を見て free / pro / max を返す（支払いが止まっているとき・読めないときは free）。
+ * 塾・教室の席で使っている人は、席の種類で決まる（教科の席は pro、総合型選抜の席は free。lib/team-pass/kyoka-plan.ts）
+ */
 async function resolveTier(userId: string): Promise<OshieruTier> {
   try {
-    const ent = await getEntitlement(userId);
-    if (!ent.hasAccess(OSHIERU_APP)) return "free";
-    return ent.plan === "max" ? "max" : "pro";
+    return await kyokaPlan(userId);
   } catch {
     return "free";
   }

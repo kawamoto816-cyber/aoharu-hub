@@ -2,20 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import {
-  EARLY_NAME,
-  EARLY_PAYMENTS,
-  EARLY_PER_STUDENT,
-  EARLY_UNTIL,
-  MIN_STUDENTS,
-  MONTHLY_PER_STUDENT,
-  MONTHLY_PER_STUDENT_OVER10,
-  yen,
-} from "@/lib/team-pass/pricing";
-import { applyFromOf, canApplyNow, cleanStudents, estimateOf, okEstimateDate } from "@/lib/team-pass/estimate";
-import { dateLabel, MAX_STUDENTS, payDayLabel, startAtOf } from "@/lib/team-pass/schedule";
+import { readSeats, SeatInputs, SeatLines, seatText } from "@/components/juku/SeatInputs";
+import { SEAT_KEYS, SEATS, yen, type SeatCount } from "@/lib/team-pass/pricing";
+import { applyFromOf, canApplyNow, estimateOf, okEstimateDate, seatsQuery } from "@/lib/team-pass/estimate";
+import { dateLabel, payDayLabel, startAtOf } from "@/lib/team-pass/schedule";
+import { coversKyoka, coversSogo, TEACHER_SEATS } from "@/lib/team-pass/seats";
 
-// /juku/mitsumori：人数と開始日から、塾向けプランのお支払いの予定を出す。
+// /juku/mitsumori：席の数と開始日から、教室版のお支払いの予定を出す。
 // 計算は lib/team-pass/estimate.ts。ここで入れた塾の名前は印刷に出すだけで、どこにも送らない・保存しない。
 
 const label = "block text-[14px] font-black";
@@ -26,30 +19,31 @@ const td = "whitespace-nowrap border-b border-[#E4E2D8] px-3 py-2 text-[14px] ta
 const day = (date: string) => dateLabel(startAtOf(date) ?? 0);
 
 export function Estimate({
-  students0,
+  seats0,
   start0,
   today,
   maxDate,
 }: {
-  students0: number;
+  seats0: SeatCount;
   start0: string;
   today: string;
   maxDate: string;
 }) {
   const [org, setOrg] = useState("");
-  const [students, setStudents] = useState(String(students0));
+  const [text, setText] = useState(() => seatText(seats0));
   const [start, setStart] = useState(start0);
   const [fee, setFee] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const n = cleanStudents(students);
+  const seats = readSeats(text);
   const okDate = okEstimateDate(start, today);
-  const est = n !== null && okDate ? estimateOf(n, start) : null;
+  const est = seats !== null && okDate ? estimateOf(seats, start) : null;
   const applyNow = okDate && canApplyNow(start, today);
-  const query = est ? `?n=${est.students}&d=${est.startDate}` : "";
+  const query = est ? `?${seatsQuery(est.seats)}&d=${est.startDate}` : "";
   const feeN = Math.floor(Number(fee));
   const okFee = fee !== "" && Number.isFinite(feeN) && feeN >= 0 && feeN <= 100000;
-  const perStudent = est ? Math.round(est.regular / est.students) : 0;
+  const hasKyoka = !!est && SEAT_KEYS.some((k) => est.seats[k] > 0 && coversKyoka(k));
+  const hasSogo = !!est && SEAT_KEYS.some((k) => est.seats[k] > 0 && coversSogo(k));
 
   async function copyLink() {
     try {
@@ -69,18 +63,9 @@ export function Estimate({
           <input value={org} onChange={(e) => setOrg(e.target.value)} maxLength={80} autoComplete="organization" className={input} />
           <span className="mt-1 block text-[12.5px] font-normal leading-relaxed text-[#5A5D75]">印刷に入れるためだけに使います。送信も保存もされません。</span>
         </label>
-        <label className={label}>
-          生徒さんの人数（{MIN_STUDENTS}〜{MAX_STUDENTS}人）
-          <input
-            type="number"
-            inputMode="numeric"
-            min={MIN_STUDENTS}
-            max={MAX_STUDENTS}
-            value={students}
-            onChange={(e) => setStudents(e.target.value)}
-            className={input}
-          />
-        </label>
+        <div className="sm:col-span-2">
+          <SeatInputs value={text} onChange={setText} legend="席の数（生徒さんの人数。合わせて1人から）" />
+        </div>
         <label className={label}>
           開始日
           <input type="date" min={today} max={maxDate} value={start} onChange={(e) => setStart(e.target.value)} className={input} />
@@ -89,7 +74,7 @@ export function Estimate({
 
       {!est ? (
         <p className="mt-5 rounded-xl border-[1.5px] border-[#B42318] bg-white p-3 text-[14px] font-bold text-[#B42318] print:hidden">
-          {n === null ? `人数は${MIN_STUDENTS}〜${MAX_STUDENTS}人で入れてください。` : "開始日は、きょうから先の日付で選んでください。"}
+          {seats === null ? "席の数を、合わせて1〜100人で入れてください。" : "開始日は、きょうから先の日付で選んでください。"}
         </p>
       ) : (
         <>
@@ -103,20 +88,9 @@ export function Estimate({
               生徒{est.students}人・{day(est.startDate)}に開始
             </p>
             <p className="m-0 mt-2 text-[15px] font-bold">月額（税込）</p>
-            <p className="m-0 text-[34px] font-black leading-tight tabular-nums">{yen(est.regular)}</p>
-            <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
-              生徒1人 月{MONTHLY_PER_STUDENT}円
-              {est.students > 10 ? `（11人目からは1人 月${MONTHLY_PER_STUDENT_OVER10}円）` : ""}・先生は無料です。
-              {est.students > 10 ? `1人あたり、およそ月${perStudent}円になります。` : ""}
-            </p>
-            {est.early && (
-              <p className="m-0 mt-3 rounded-xl bg-[#1533B8] p-3 text-[14px] font-bold leading-relaxed text-white print:border-[1.5px] print:border-[#15172B] print:bg-white print:p-2.5 print:text-[#15172B]">
-                <span className="mr-2 inline-block rounded-full bg-[#FFE45C] px-2.5 py-0.5 text-[12px] font-black text-[#15172B] print:border print:border-[#15172B] print:bg-white">
-                  {EARLY_NAME}
-                </span>
-                {EARLY_UNTIL}までの開始なので、最初の{EARLY_PAYMENTS}回のお支払いは 月{yen(est.first)}（1人 月{EARLY_PER_STUDENT}円）です。
-              </p>
-            )}
+            <p className="m-0 text-[34px] font-black leading-tight tabular-nums">{yen(est.monthly)}</p>
+            <SeatLines seats={est.seats} className="mt-1 text-[13.5px] leading-relaxed text-[#3A3D55]" />
+            <p className="m-0 text-[13.5px] leading-relaxed text-[#3A3D55]">先生 {TEACHER_SEATS}人 ＝ 無料</p>
           </section>
 
           <h2 className="mb-0 mt-7 text-[18px] font-black print:mt-4">お支払いの予定</h2>
@@ -130,39 +104,46 @@ export function Estimate({
                 </tr>
               </thead>
               <tbody>
-                {est.rows.slice(0, est.early ? EARLY_PAYMENTS + 1 : 1).map((r) => (
+                {est.rows.slice(0, 2).map((r) => (
                   <tr key={r.no}>
                     <td className={`${td} font-black`}>{r.no}回目</td>
                     <td className={td}>{day(r.date)}</td>
-                    <td className={`${td} font-black`}>
-                      {yen(r.amount)}
-                      {r.early && <span className="ml-2 text-[12px] font-bold text-[#1533B8]">{EARLY_NAME}</span>}
-                    </td>
+                    <td className={`${td} font-black`}>{yen(r.amount)}</td>
                   </tr>
                 ))}
                 <tr>
                   <td className={`${td} border-b-0 font-black`}>その後</td>
                   <td className={`${td} border-b-0`}>{payDayLabel(est.startDate)}</td>
-                  <td className={`${td} border-b-0 font-black`}>{yen(est.regular)}</td>
+                  <td className={`${td} border-b-0 font-black`}>{yen(est.monthly)}</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p className="m-0 mt-2 text-[13px] leading-relaxed text-[#3A3D55]">
-            はじめの12回のお支払いの合計は {yen(est.year)}（税込）です。人数を変えなかった場合の金額です。
+            はじめの12回のお支払いの合計は {yen(est.year)}（税込）です。席の数を変えなかった場合の金額です。
           </p>
 
           <h2 className="mb-0 mt-7 text-[18px] font-black print:mt-4">ふくまれるもの</h2>
           <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[14px] leading-relaxed">
-            <li>生徒{est.students}人と先生1人が、招待コードを入れて、アオハルOSの全機能を使えます。</li>
-            <li>5教科の単元（授業・練習・単元模試）、模試と過去問、志望理由書・小論文の添削、面接練習。</li>
-            <li>先生用ダッシュボード（生徒ごとの記録、保護者への報告文の下書き）と、コースのしおり。</li>
+            <li>先生用ダッシュボード（生徒ごとの記録、保護者への報告文の下書き、表の保存）と、生徒のページ、コースのしおり。</li>
+            {SEAT_KEYS.filter((k) => est.seats[k] > 0).map((k) => (
+              <li key={k}>
+                {SEATS[k].name}（{est.seats[k]}人）：先生のページに、{SEATS[k].sees}が出ます。{SEATS[k].uses}。
+              </li>
+            ))}
+            <li>先生{TEACHER_SEATS}人は、無料で、両方の席と同じ中身を使えます。</li>
+            <li>
+              教科の教材（授業・練習・単元模試・模試・過去問）は、席の種類に関係なく、だれでも無料で使えます（一部の機能は有料です）。料金は、教材の代金ではなく、先生のしくみの分です。
+            </li>
+            {hasKyoka && !hasSogo && <li>教科の席だけのときは、添削・面接練習の記録は、先生のページに出ません。</li>}
+            {hasSogo && !hasKyoka && <li>総合型選抜の席だけのときは、教科の記録は、先生のページに出ません。</li>}
           </ul>
 
           <h2 className="mb-0 mt-7 text-[18px] font-black print:mt-4">お支払いと変更</h2>
           <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[14px] leading-relaxed text-[#3A3D55]">
             <li>お支払いは、開始日と、その後の毎月同じ日です。クレジットカードを使います。</li>
-            <li>生徒さんを増やすときは、すぐに使えて、料金は次のお支払い日から変わります。減らすときも、次のお支払い日からです。</li>
+            <li>席を増やすときは、すぐに使えて、料金は次のお支払い日から変わります。減らすとき・席の種類を変えるときも、次のお支払い日からです。</li>
+            <li>だれがどの席かは、先生用のページで、いつでも変えられます（契約した席の数の中で）。</li>
             <li>やめるときは、次のお支払い日の前日までに手続きします。その後の請求はありません。日割りの返金はありません。</li>
           </ul>
 
@@ -184,9 +165,8 @@ export function Estimate({
             </label>
             {okFee && (
               <p className="m-0 mt-2 text-[14px] leading-relaxed">
-                アオハルOSの料金（1人 月{perStudent}円）を引くと、生徒1人あたり{" "}
-                <b className="tabular-nums">月{yen(feeN - perStudent)}</b>、{est.students}人で{" "}
-                <b className="tabular-nums">月{yen(feeN * est.students - est.regular)}</b> です。
+                {est.students}人分で 月{yen(feeN * est.students)}。アオハルOSの料金（月{yen(est.monthly)}）を引くと、{" "}
+                <b className="tabular-nums">月{yen(feeN * est.students - est.monthly)}</b> です。
               </p>
             )}
             <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#5A5D75]">教室でいただく料金は、塾・教室でお決めください。この計算は保存されません。</p>
@@ -198,7 +178,7 @@ export function Estimate({
                 href={`/juku/moushikomi${query}`}
                 className="flex min-h-[52px] items-center justify-center rounded-[14px] bg-[#15172B] px-4 text-center text-[15px] font-black text-white no-underline"
               >
-                この人数と開始日で申し込む
+                この席の数と開始日で申し込む
               </Link>
             ) : (
               <p className="m-0 flex min-h-[52px] items-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 text-[13.5px] font-bold leading-snug">

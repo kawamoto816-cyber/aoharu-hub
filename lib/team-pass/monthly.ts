@@ -1,31 +1,33 @@
 import type Stripe from "stripe";
-import {
-  getOrCreateSubscription,
-  getStripe,
-  grantSeasonPass,
-} from "@bluespring/aoharu-entitlements";
+import { getStripe } from "@bluespring/aoharu-entitlements";
 import { getSetting, setSetting } from "@/lib/social/store";
 import {
-  EARLY_NAME,
-  EARLY_PAYMENTS,
-  EARLY_PER_STUDENT,
+  cleanSeats,
+  emptySeats,
+  MAX_STUDENTS,
   MIN_STUDENTS,
-  MONTHLY_PER_STUDENT,
-  MONTHLY_PER_STUDENT_OVER10,
+  monthlyPrice,
+  PLAN_NAME,
+  SEAT_KEYS,
+  SEATS,
+  seatsLabel,
+  seatTotal,
   yen,
+  type SeatCount,
+  type SeatKey,
 } from "./pricing";
 import {
-  amountOf,
   checkStart,
   dateLabel,
-  isEarlyStart,
   isImmediate,
-  MAX_STUDENTS,
   payDayLabel,
   paymentNo,
   startAtOf,
 } from "./schedule";
+import { fillSeats, overSeats, ROLE_NAME, type SeatRole } from "./seats";
 import {
+  applySeat,
+  clearSeat,
   dashboardUrl,
   getTeamPass,
   getTeamPassByManagerKey,
@@ -33,17 +35,17 @@ import {
   newManagerKey,
   saveTeamPass,
   TEACHER_SEATS,
-  TEAM_METADATA_KIND,
   type TeamPass,
 } from "./store";
 
-// 塾向けの月払いの本契約（2026-12-24 じゅんさんの判断）。料金は pricing.ts、日付の計算は schedule.ts。
+// 塾向け「教室版」の月払いの本契約（2026-12-24 じゅんさんの判断。席を3種類にしたのは 2026-12-27）。料金は pricing.ts、席の決まりは seats.ts、日付の計算は schedule.ts。
 //
 // 流れ：/juku/moushikomi → 申し込みの控えを保存（team_apply:<id>）→ Stripe の画面 → 招待コードが使えるようになる。
 //  - きょう始める：Checkout の subscription で、その場で1回目を支払う。
 //  - 先の日に始める：Checkout の setup でカードだけ登録し、契約は「開始日までは trialing」で作る。開始日の10時に1回目を引き落とす。
 //    （Checkout の trial を使うと「無料トライアル」と表示され、無料期間があるように見えるため）
-//  - 早期スタート割は、最初の3回が別の値段（Price）。3回目の期間に入ったら、定価の Price に入れかえる。
+//  - 席の種類ごとに、Stripe の品目（Price）が1つ。契約には、人数が1人以上の席の品目だけが入る。
+//  - だれがどの席かは、先生が先生用のページで決める（assignSeats）。入ったときは、空いている席に安い順で入る。
 //  - 契約の状態は、いつも Stripe から読み直して TeamPass に写す（syncMonthly）。Webhook と毎日の定時処理の両方から呼ぶ。
 // 保存先は app_settings（新しいテーブルは無い）：
 //   team_apply:<id> 申し込みの控え／team_pass_sub:<契約ID> → コード／team_pass_contract:<鍵> → コード／team_pass_monthlies コードの一覧
@@ -65,9 +67,13 @@ export const contractUrl = (key: string) =>
 export type MonthlyApply = {
   id: string;
   org: string;
+  /** 席の種類ごとの数。前の料金（2026-12-26 まで）の控えには無く、students だけがある */
+  seats?: SeatCount;
+  /** 生徒の人数（席の合計） */
   students: number;
   startDate: string;
-  early: boolean;
+  /** 前の料金の早期スタート割。いまは使わない */
+  early?: boolean;
   /** 発行する（または引きつぐ）招待コード。先に決めておき、何度処理しても同じ結果にする */
   code: string;
   mgr: string;
@@ -86,7 +92,7 @@ export class ApplyError extends Error {}
 export async function createMonthlyApply(
   input: {
     org: string;
-    students: number;
+    seats: SeatCount;
     startDate: string;
     /** 先生用ページの鍵。あれば、そのコードと生徒さんを引きつぐ */
     managerKey?: string;
@@ -98,11 +104,9 @@ export async function createMonthlyApply(
 ): Promise<string> {
   const org = input.org.trim().slice(0, 80);
   if (!org) throw new ApplyError("塾・教室の名前を入れてください。");
-  const students = Math.floor(input.students);
-  if (!(students >= MIN_STUDENTS && students <= MAX_STUDENTS))
-    throw new ApplyError(
-      `人数は${MIN_STUDENTS}〜${MAX_STUDENTS}人で入れてください。`,
-    );
+  const seats = cleanSeats(input.seats);
+  if (!seats) throw new ApplyError(SEATS_ERROR);
+  const students = seatTotal(seats);
   if (!checkStart(input.startDate, now))
     throw new ApplyError("開始日は、きょうから90日先までで選んでください。");
 
@@ -126,13 +130,12 @@ export async function createMonthlyApply(
   }
   let code = base?.code ?? newCode();
   while (!base && (await getTeamPass(code))) code = newCode();
-  const early = isEarlyStart(input.startDate);
   const apply: MonthlyApply = {
     id: newManagerKey(),
     org,
+    seats,
     students,
     startDate: input.startDate,
-    early,
     code,
     mgr: base?.mgr ?? newManagerKey(),
     contractKey: newManagerKey(),
@@ -146,10 +149,25 @@ export async function createMonthlyApply(
   return session.url;
 }
 
+const SEATS_ERROR = `席の数は、合わせて${MIN_STUDENTS}〜${MAX_STUDENTS}人で入れてください。`;
+
+/** 申し込みの控えの席の数。前の料金の控え（人数だけ）は、全員を両方の席として読む */
+const seatsOfApply = (a: MonthlyApply): SeatCount =>
+  a.seats ?? { ...emptySeats(), both: a.students };
+
+/** Stripe の契約に入れる品目（人数が1人以上の席だけ） */
+async function lineItems(seats: SeatCount) {
+  const out: { price: string; quantity: number }[] = [];
+  for (const k of SEAT_KEYS)
+    if (seats[k] > 0) out.push({ price: await priceId(k), quantity: seats[k] });
+  return out;
+}
+
 async function createSession(a: MonthlyApply, origin: string, now: number) {
   const stripe = getStripe();
   const metadata = { kind: MONTHLY_KIND, apply: a.id };
-  const first = amountOf(a.students, a.early, 1);
+  const seats = seatsOfApply(a);
+  const first = monthlyPrice(seats);
   const common = {
     payment_method_types: ["card" as const],
     metadata,
@@ -158,18 +176,15 @@ async function createSession(a: MonthlyApply, origin: string, now: number) {
       ? `${origin}/juku/moushikomi?k=${encodeURIComponent(a.mgr)}`
       : `${origin}/juku/moushikomi`,
   };
-  const later = a.early
-    ? `${EARLY_PAYMENTS}回目までは生徒1人 月${EARLY_PER_STUDENT}円、そのあとは定価（1人 月${MONTHLY_PER_STUDENT}円、11人目から${MONTHLY_PER_STUDENT_OVER10}円）です。`
-    : "";
   if (isImmediate(a.startDate, now)) {
     return stripe.checkout.sessions.create({
       ...common,
       mode: "subscription",
-      line_items: [{ price: await priceId(a.early), quantity: a.students }],
-      subscription_data: { metadata, description: `${a.org}（生徒${a.students}人）` },
+      line_items: await lineItems(seats),
+      subscription_data: { metadata, description: `${a.org}（${seatsLabel(seats)}）` },
       custom_text: {
         submit: {
-          message: `きょう1回目の${yen(first)}（税込）をお支払いいただき、その後は${payDayLabel(a.startDate)}に自動でお支払いになります。${later}いつでも解約できます。`,
+          message: `きょう1回目の${yen(first)}（税込）をお支払いいただき、その後は${payDayLabel(a.startDate)}に自動でお支払いになります。いつでも解約できます。`,
         },
       },
     });
@@ -181,7 +196,7 @@ async function createSession(a: MonthlyApply, origin: string, now: number) {
     setup_intent_data: { metadata },
     custom_text: {
       submit: {
-        message: `いまはカードの登録だけで、お支払いはありません。開始日の${dateLabel(startAtOf(a.startDate)!)}に1回目の${yen(first)}（税込）、その後は${payDayLabel(a.startDate)}に自動でお支払いになります。${later}開始日の前日までの解約なら、請求はありません。`,
+        message: `いまはカードの登録だけで、お支払いはありません。開始日の${dateLabel(startAtOf(a.startDate)!)}に1回目の${yen(first)}（税込）、その後は${payDayLabel(a.startDate)}に自動でお支払いになります。開始日の前日までの解約なら、請求はありません。`,
       },
     },
   });
@@ -189,9 +204,10 @@ async function createSession(a: MonthlyApply, origin: string, now: number) {
 
 // ---- Stripe の値段（Price）。無ければ1回だけ作る ----
 
-const LOOKUP = {
-  early: `juku_monthly_early_${EARLY_PER_STUDENT}`,
-  regular: `juku_monthly_${MONTHLY_PER_STUDENT}_${MONTHLY_PER_STUDENT_OVER10}`,
+const LOOKUP: Record<SeatKey, string> = {
+  kyoka: `juku_seat_kyoka_${SEATS.kyoka.price}`,
+  sogo: `juku_seat_sogo_${SEATS.sogo.price}`,
+  both: `juku_seat_both_${SEATS.both.price}`,
 };
 const priceCache = new Map<string, string>();
 
@@ -204,41 +220,24 @@ async function findPrice(key: string): Promise<string | null> {
   return r.data[0]?.id ?? null;
 }
 
-async function priceId(early: boolean): Promise<string> {
-  const key = early ? LOOKUP.early : LOOKUP.regular;
+async function priceId(seat: SeatKey): Promise<string> {
+  const key = LOOKUP[seat];
   const cached = priceCache.get(key);
   if (cached) return cached;
   let id = await findPrice(key);
   if (!id) {
-    const base = {
-      currency: "jpy",
-      recurring: { interval: "month" as const },
-      tax_behavior: "inclusive" as const,
-      lookup_key: key,
-    };
     try {
-      const p = await getStripe().prices.create(
-        early
-          ? {
-              ...base,
-              unit_amount: EARLY_PER_STUDENT,
-              product_data: {
-                name: `アオハルOS 塾向けプラン（生徒1人・1か月）${EARLY_NAME}`,
-              },
-            }
-          : {
-              ...base,
-              billing_scheme: "tiered",
-              tiers_mode: "graduated",
-              tiers: [
-                { up_to: 10, unit_amount: MONTHLY_PER_STUDENT },
-                { up_to: "inf", unit_amount: MONTHLY_PER_STUDENT_OVER10 },
-              ],
-              product_data: {
-                name: "アオハルOS 塾向けプラン（生徒1人・1か月）",
-              },
-            },
-      );
+      const p = await getStripe().prices.create({
+        currency: "jpy",
+        recurring: { interval: "month" },
+        tax_behavior: "inclusive",
+        lookup_key: key,
+        unit_amount: SEATS[seat].price,
+        // 請求書・領収書に出る名前。教材の代金ではなく、席（先生のしくみ）の料金だと分かる書き方にする
+        product_data: {
+          name: `アオハルOS ${PLAN_NAME} ${SEATS[seat].name}（生徒1人・1か月）`,
+        },
+      });
       id = p.id;
     } catch (e) {
       // ほぼ同時に2人が申し込んで、先に作られていたとき
@@ -249,6 +248,10 @@ async function priceId(early: boolean): Promise<string> {
   priceCache.set(key, id);
   return id;
 }
+
+/** Stripe の品目が、どの席のものか。いまの3つの席でなければ null（前の料金の品目など） */
+const seatOfPrice = (price: { lookup_key?: string | null }): SeatKey | null =>
+  SEAT_KEYS.find((k) => LOOKUP[k] === price.lookup_key) ?? null;
 
 // ---- 支払い（またはカードの登録）が済んだあと ----
 
@@ -279,7 +282,7 @@ export async function ensureMonthlyForSession(
     if (extra) await stripe.subscriptions.cancel(extra).catch(() => null);
     console.error("[juku-monthly] 二重の申し込み", a.code, sessionId, extra);
     await notifyStaff(
-      `塾向けプランで、同じ招待コード ${a.code}（${a.org}）の申し込みが二重に入りました。先の契約を残し、あとの契約は止めました。${extra ? "1回目のお支払いが済んでいるので、Stripe で返金してください。" : "お支払いはありません。"}Checkout: ${sessionId}`,
+      `${PLAN_NAME}で、同じ招待コード ${a.code}（${a.org}）の申し込みが二重に入りました。先の契約を残し、あとの契約は止めました。${extra ? "1回目のお支払いが済んでいるので、Stripe で返金してください。" : "お支払いはありません。"}Checkout: ${sessionId}`,
     ).catch(() => null);
     return current;
   }
@@ -305,11 +308,11 @@ export async function ensureMonthlyForSession(
     const sub = await stripe.subscriptions.create(
       {
         customer: customerId,
-        items: [{ price: await priceId(a.early), quantity: a.students }],
+        items: await lineItems(seatsOfApply(a)),
         default_payment_method: card,
         // 開始日まで請求しない。登録に時間がかかって開始の時刻を過ぎていたら、すぐ始める
         ...(startAt > nowSec + 60 ? { trial_end: startAt } : {}),
-        description: `${a.org}（生徒${a.students}人）`,
+        description: `${a.org}（${seatsLabel(seatsOfApply(a))}）`,
         metadata: { kind: MONTHLY_KIND, apply: a.id },
       },
       { idempotencyKey: `juku-monthly-${a.id}` },
@@ -322,6 +325,10 @@ export async function ensureMonthlyForSession(
   const now = new Date().toISOString();
   const base = a.carry ? current : null;
   const drop = new Set(a.drop);
+  const seats = seatsOfApply(a);
+  const users = (base?.users ?? []).filter((u) => !drop.has(u));
+  // 引きついだ人の席：前の契約で決めた席が空いていればそのまま、そうでなければ空いている席に安い順で入れる（先生が、あとで直す）
+  const filled = fillSeats(seats, users, base?.seatOf ?? {});
   const pass: TeamPass = {
     ...(base ?? {
       users: [],
@@ -331,8 +338,11 @@ export async function ensureMonthlyForSession(
     }),
     code: a.code,
     plan: "monthly",
-    seats: a.students + TEACHER_SEATS,
-    users: (base?.users ?? []).filter((u) => !drop.has(u)),
+    seats: seatTotal(seats) + TEACHER_SEATS,
+    seatPlan: seats,
+    seatOf: filled.seatOf,
+    seatAuto: filled.auto,
+    users,
     sessionId,
     email: session.customer_details?.email ?? base?.email ?? null,
     org: a.org,
@@ -340,9 +350,9 @@ export async function ensureMonthlyForSession(
     monthly: {
       customerId,
       subscriptionId,
-      students: a.students,
+      students: seatTotal(seats),
+      seats,
       startDate: a.startDate,
-      early: a.early,
       status: "trialing",
       periodEnd: new Date(startAtOf(a.startDate)!).toISOString(),
       payments: 0,
@@ -393,11 +403,15 @@ export const isEnded = (p: TeamPass) =>
   !p.monthly ||
   ["canceled", "unpaid", "incomplete_expired"].includes(p.monthly.status);
 
+/** 契約の席の数。前の料金で申し込まれた契約（席の種類がない）は、全員を両方の席として読む */
+export const seatsOf = (p: TeamPass): SeatCount =>
+  p.monthly?.seats ?? p.seatPlan ?? { ...emptySeats(), both: p.monthly?.students ?? 0 };
+
 /** 次の支払いの額。次が無ければ null */
 export function nextAmount(p: TeamPass): number | null {
   const m = p.monthly;
   if (!m || m.cancelAtPeriodEnd || isEnded(p)) return null;
-  return amountOf(m.students, m.early, m.payments + 1);
+  return monthlyPrice(seatsOf(p));
 }
 
 // ---- Stripe の契約の状態を写す ----
@@ -415,11 +429,31 @@ export async function syncMonthly(code: string): Promise<TeamPass | null> {
   if (!pass || !m || m.subscriptionId !== sub.id) return pass;
 
   const now = Date.now();
-  const before = { status: m.status, early: m.early, payments: m.payments };
-  const item = sub.items.data[0];
+  const before = { status: m.status };
   const periodEnd = sub.current_period_end * 1000;
+  // 席の数は、Stripe の契約の品目から読む。いまの3つの席ではない品目（前の料金）は、両方の席として数え、社内に1回だけ知らせる
+  const seats = emptySeats();
+  let odd = false;
+  for (const it of sub.items.data) {
+    const k = seatOfPrice(it.price);
+    if (!k) odd = true;
+    seats[k ?? "both"] += it.quantity ?? 0;
+  }
+  let oddNote = false;
+  if (odd && !m.oddPrice) {
+    m.oddPrice = true;
+    oddNote = true;
+  }
   m.status = sub.status;
-  m.students = item?.quantity ?? m.students;
+  if (seatTotal(seats) > 0) {
+    m.seats = seats;
+    m.students = seatTotal(seats);
+    pass.seatPlan = seats;
+    // だれがどの席か：決めてある席はそのまま。席の数がへって入りきらない人・まだ決まっていない人は、空いている席に入れる
+    const filled = fillSeats(seats, pass.users, pass.seatOf ?? {});
+    pass.seatOf = filled.seatOf;
+    pass.seatAuto = [...new Set([...(pass.seatAuto ?? []), ...filled.auto])].filter((u) => pass.users.includes(u));
+  }
   m.periodEnd = new Date(periodEnd).toISOString();
   m.cancelAtPeriodEnd = sub.cancel_at_period_end;
   m.payments =
@@ -431,7 +465,7 @@ export async function syncMonthly(code: string): Promise<TeamPass | null> {
         );
   pass.seats = m.students + TEACHER_SEATS;
 
-  let mail: "past_due" | "regular" | "ended" | null = null;
+  let mail: "past_due" | "ended" | null = null;
   if (sub.status === "active") {
     delete m.pastDueAt;
     pass.endsAt = new Date(
@@ -453,29 +487,16 @@ export async function syncMonthly(code: string): Promise<TeamPass | null> {
   }
   // trialing（開始日の前）は、期限をそのままにする：お試し中ならお試しの期限まで、新しいコードなら、まだ使えない
 
-  // 早期スタート割の最後の回に入ったら、次の支払いから定価にする（日割りの請求は作らない）
-  if (
-    m.early &&
-    sub.status === "active" &&
-    m.payments >= EARLY_PAYMENTS &&
-    item
-  ) {
-    const regular = await priceId(false);
-    if (item.price.id !== regular) {
-      await getStripe().subscriptions.update(sub.id, {
-        items: [{ id: item.id, price: regular, quantity: m.students }],
-        proration_behavior: "none",
-      });
-      mail = mail ?? "regular";
-    }
-  }
-
   await saveTeamPass(pass);
   if (sub.status !== "trialing") await grantAll(pass);
   if (mail)
     await sendMail(pass, mail).catch((e) =>
       console.error("[juku-monthly] mail", e instanceof Error ? e.message : e),
     );
+  if (oddNote)
+    await notifyStaff(
+      `${PLAN_NAME}の契約 ${pass.code}（${pass.org ?? ""}）に、いまの3つの席ではない値段の品目が入っています（前の料金での申し込み）。Stripe の契約 ${sub.id} を確かめてください。画面では、全員を「両方の席」として出しています。`,
+    ).catch(() => null);
   return pass;
 }
 
@@ -508,22 +529,11 @@ export async function syncAllMonthly(): Promise<{ ok: number; ng: number }> {
   return { ok, ng };
 }
 
-const grantKey = (code: string) => `${TEAM_METADATA_KIND}:${code}`;
-
-/** コードを入れた人の利用権の期限を、契約に合わせる。自分で契約した人・ほかのコードの人にはさわらない */
+/** コードを入れた人の利用権を、契約の期限と席に合わせる。自分で契約した人・ほかのコードの人にはさわらない（store.ts の applySeat） */
 async function grantAll(pass: TeamPass): Promise<void> {
   for (const userId of pass.users) {
     try {
-      const row = await getOrCreateSubscription(userId);
-      if (row.plan !== "free" && row.stripe_price_id !== grantKey(pass.code))
-        continue;
-      const active = Date.parse(pass.endsAt) > Date.now();
-      if (row.plan === "free" && !active) continue;
-      await grantSeasonPass({
-        userId,
-        stripePriceId: grantKey(pass.code),
-        endsAt: pass.endsAt,
-      });
+      await applySeat(pass, userId);
     } catch (e) {
       console.error(
         "[juku-monthly] grant",
@@ -535,27 +545,89 @@ async function grantAll(pass: TeamPass): Promise<void> {
 
 // ---- 契約の変更（/juku/keiyaku から） ----
 
-export async function setStudents(
+/** 席の数を変える（契約のページから）。増やした席はすぐに使え、料金は次の支払日から変わる */
+export async function setSeats(
   pass: TeamPass,
-  students: number,
+  input: SeatCount,
 ): Promise<TeamPass | null> {
-  const n = Math.floor(students);
-  if (!(n >= MIN_STUDENTS && n <= MAX_STUDENTS))
-    throw new ApplyError(
-      `人数は${MIN_STUDENTS}〜${MAX_STUDENTS}人で入れてください。`,
-    );
-  if (pass.users.length > n + TEACHER_SEATS)
+  const seats = cleanSeats(input);
+  if (!seats) throw new ApplyError(SEATS_ERROR);
+  if (pass.users.length > seatTotal(seats) + TEACHER_SEATS)
     throw new ApplyError(
       `いまコードを使っている人が${pass.users.length}人います。先に、使わなくなった人を外してください。`,
     );
+  // 席をへらすとき：その席を使っている人がいるあいだは、へらせない
+  const over = overSeats(
+    seats,
+    pass.users.map((u) => pass.seatOf?.[u] ?? "kyoka").filter((r) => r !== "teacher"),
+  );
+  if (over)
+    throw new ApplyError(
+      `いま「${ROLE_NAME[over.role]}」を使っている人が${over.want}人います。先に、先生用のページで席の種類を変えるか、使わなくなった人を外してください。`,
+    );
   const sub = await openSubscription(pass);
-  const item = sub.items.data[0];
+  const left = { ...seats };
+  const items: Stripe.SubscriptionUpdateParams.Item[] = [];
+  for (const it of sub.items.data) {
+    const k = seatOfPrice(it.price);
+    if (k && left[k] > 0) {
+      items.push({ id: it.id, quantity: left[k] });
+      left[k] = 0;
+    } else items.push({ id: it.id, deleted: true });
+  }
+  for (const k of SEAT_KEYS)
+    if (left[k] > 0) items.push({ price: await priceId(k), quantity: left[k] });
   await getStripe().subscriptions.update(sub.id, {
-    items: [{ id: item.id, quantity: n }],
-    // 増やした分・減らした分の日割りはしない。次の支払日から新しい人数の料金になる
+    items,
+    // 増やした分・減らした分の日割りはしない。次の支払日から新しい席の数の料金になる
     proration_behavior: "none",
   });
   return syncMonthly(pass.code);
+}
+
+/**
+ * だれがどの席かを、先生が決める（先生用のページから）。
+ * 番号は1から。表示のあとで並びが変わっていたら、まちがえないように名前も確かめる。契約の数をこえる割り当ては受けない。
+ */
+export async function assignSeats(
+  code: string,
+  list: { no: number; name: string; role: SeatRole }[],
+): Promise<TeamPass> {
+  const pass = await getTeamPass(code);
+  if (!pass?.seatPlan)
+    throw new ApplyError("このコードでは、席の種類は選べません。");
+  const next: Record<string, SeatRole> = { ...(pass.seatOf ?? {}) };
+  for (const x of list) {
+    const userId = pass.users[x.no - 1];
+    if (!userId || (pass.names?.[userId] || `${x.no}人目`) !== x.name)
+      throw new ApplyError(
+        "一覧が新しくなっています。ページを開き直してください。",
+      );
+    next[userId] = x.role;
+  }
+  const over = overSeats(
+    pass.seatPlan,
+    pass.users.map((u) => next[u] ?? "kyoka"),
+  );
+  if (over)
+    throw new ApplyError(
+      over.role === "teacher"
+        ? `先生の席は${over.have}人分です（いま選んだのは${over.want}人）。`
+        : `「${ROLE_NAME[over.role]}」は${over.have}人分の契約です（いま選んだのは${over.want}人）。席の数は、契約のページでふやせます。`,
+    );
+  const changed = pass.users.filter(
+    (u) => (pass.seatOf?.[u] ?? "kyoka") !== (next[u] ?? "kyoka"),
+  );
+  pass.seatOf = Object.fromEntries(
+    pass.users.map((u) => [u, next[u] ?? "kyoka"]),
+  );
+  pass.seatAuto = [];
+  await saveTeamPass(pass);
+  for (const u of changed)
+    await applySeat(pass, u).catch((e) =>
+      console.error("[juku-monthly] seat", e instanceof Error ? e.message : e),
+    );
+  return pass;
 }
 
 export async function setCancel(
@@ -599,14 +671,10 @@ export async function removeUser(
     );
   pass.users.splice(no - 1, 1);
   if (pass.names) delete pass.names[userId];
+  if (pass.seatOf) delete pass.seatOf[userId];
+  if (pass.seatAuto) pass.seatAuto = pass.seatAuto.filter((u) => u !== userId);
   await saveTeamPass(pass);
-  const row = await getOrCreateSubscription(userId);
-  if (row.plan !== "free" && row.stripe_price_id === grantKey(code))
-    await grantSeasonPass({
-      userId,
-      stripePriceId: grantKey(code),
-      endsAt: new Date(Date.now() - 1000).toISOString(),
-    });
+  await clearSeat(code, userId);
 }
 
 /** カードを変えるためだけの Stripe の画面（ほかのプランへの変更は出さない） */
@@ -643,7 +711,6 @@ export async function sendWelcomeOnce(code: string): Promise<void> {
 type MailKind =
   | "welcome"
   | "past_due"
-  | "regular"
   | "cancel"
   | "resume"
   | "ended";
@@ -655,25 +722,22 @@ export function mailText(
   const m = p.monthly!;
   const next = nextAmount(p);
   const head = `${p.org ?? "塾・教室"} 様`;
-  const manage = ["▼ 契約の確認・人数の変更・解約（申し込まれた方だけでお持ちください）", contractUrl(m.key)];
+  const seats = seatsOf(p);
+  const mixed = SEAT_KEYS.filter((k) => seats[k] > 0).length > 1;
+  const manage = ["▼ 契約の確認・席の数の変更・解約（申し込まれた方だけでお持ちください）", contractUrl(m.key)];
   switch (kind) {
     case "welcome":
       return {
-        subject: "【アオハルOS】塾向けプランのお申し込みを受け付けました",
+        subject: `【アオハルOS】${PLAN_NAME}のお申し込みを受け付けました`,
         lines: [
           head,
           "",
-          "アオハルOS 塾向けプランをお申し込みいただき、ありがとうございます。",
+          `アオハルOS ${PLAN_NAME}（塾・教室向けプラン）をお申し込みいただき、ありがとうございます。`,
           "",
           `招待コード: ${p.code}`,
-          `人数: 生徒${m.students}人＋先生${TEACHER_SEATS}人`,
+          `席: ${seatsLabel(seats)}＋先生${TEACHER_SEATS}人（無料）`,
           `開始日: ${dateLabel(startAtOf(m.startDate)!)}${m.status === "trialing" ? "（この日の10時ごろから使えます）" : ""}`,
-          `お支払い: ${payDayLabel(m.startDate)}に自動で${yen(amountOf(m.students, m.early, 1))}（税込）`,
-          ...(m.early
-            ? [
-                `${EARLY_NAME}: 最初の${EARLY_PAYMENTS}回のお支払いが、生徒1人 月${EARLY_PER_STUDENT}円です。${EARLY_PAYMENTS + 1}回目からは定価（1人 月${MONTHLY_PER_STUDENT}円、11人目から${MONTHLY_PER_STUDENT_OVER10}円）になります。`,
-              ]
-            : []),
+          `お支払い: ${payDayLabel(m.startDate)}に自動で${yen(monthlyPrice(seats))}（税込）`,
           "",
           "▼ 生徒さん・先生ご自身がコードを入れるページ（各自のアカウントで登録・ログインしてから入れてください）",
           `https://app.bluespring.co.jp/juku/code?c=${encodeURIComponent(p.code)}`,
@@ -685,6 +749,11 @@ export function mailText(
             ? [
                 "▼ 先生用のページ（生徒さんの学習状況が見られます。先生だけでお持ちください）",
                 dashboardUrl(p.mgr),
+                ...(mixed
+                  ? [
+                      "席の種類は、このページの「席の割り当て」で、生徒さんごとに選べます。コードを入れた人は、はじめは空いている席に安い順で入ります。",
+                    ]
+                  : []),
                 "",
               ]
             : []),
@@ -697,28 +766,15 @@ export function mailText(
         lines: [
           head,
           "",
-          "塾向けプランの今月のお支払いが、カード会社で承認されませんでした。",
+          `${PLAN_NAME}の今月のお支払いが、カード会社で承認されませんでした。`,
           `カードを確かめて、下のページから新しいカードを登録してください。${dateLabel(p.endsAt)}までにお支払いが確認できない場合、招待コードが使えなくなります。`,
-          "",
-          ...manage,
-        ],
-      };
-    case "regular":
-      return {
-        subject: `【アオハルOS】次のお支払いから定価になります（${EARLY_NAME}の終わり）`,
-        lines: [
-          head,
-          "",
-          `${EARLY_NAME}の${EARLY_PAYMENTS}回のお支払いが終わりました。`,
-          `次の${dateLabel(m.periodEnd)}のお支払いから、定価の${yen(amountOf(m.students, false, 1))}（税込・生徒${m.students}人）になります。`,
-          "続けない場合は、その前日までに、下のページから解約してください。",
           "",
           ...manage,
         ],
       };
     case "cancel":
       return {
-        subject: "【アオハルOS】塾向けプランの解約を受け付けました",
+        subject: `【アオハルOS】${PLAN_NAME}の解約を受け付けました`,
         lines: [
           head,
           "",
@@ -736,18 +792,19 @@ export function mailText(
         lines: [
           head,
           "",
-          `塾向けプランは、このまま続きます。次のお支払いは${dateLabel(m.periodEnd)}、${next === null ? "" : `${yen(next)}（税込）`}です。`,
+          `${PLAN_NAME}は、このまま続きます。次のお支払いは${dateLabel(m.periodEnd)}、${next === null ? "" : `${yen(next)}（税込）`}です。`,
           "",
           ...manage,
         ],
       };
     case "ended":
       return {
-        subject: "【アオハルOS】塾向けプランが終わりました",
+        subject: `【アオハルOS】${PLAN_NAME}が終わりました`,
         lines: [
           head,
           "",
-          "塾向けプランの契約が終わりました。ご利用いただき、ありがとうございました。",
+          `${PLAN_NAME}の契約が終わりました。ご利用いただき、ありがとうございました。`,
+          "生徒さんは、教科の教材を、これからも無料で使えます（一部の機能は有料です）。",
           "もう一度使いたいときは、先生用のページから、同じ招待コードのまま申し込めます。",
           ...(p.mgr ? [dashboardUrl(p.mgr)] : []),
         ],
@@ -770,12 +827,12 @@ async function sendMail(p: TeamPass, kind: MailKind): Promise<void> {
   );
   if (kind === "welcome" || kind === "past_due" || kind === "ended")
     await notifyStaff(
-      `${subject}\n${p.org ?? ""}（${p.code}）・生徒${p.monthly?.students}人・開始日 ${p.monthly?.startDate}・いまの状態 ${p.monthly?.status}\n一覧：https://app.bluespring.co.jp/admin/team-pass`,
+      `${subject}\n${p.org ?? ""}（${p.code}）・${seatsLabel(seatsOf(p))}・開始日 ${p.monthly?.startDate}・いまの状態 ${p.monthly?.status}\n一覧：https://app.bluespring.co.jp/admin/team-pass`,
     ).catch(() => null);
 }
 
 const notifyStaff = (text: string) =>
-  post("pr@bluespring.co.jp", "【社内】塾向けプランのお知らせ", text);
+  post("pr@bluespring.co.jp", `【社内】${PLAN_NAME}（塾向けプラン）のお知らせ`, text);
 
 async function post(to: string, subject: string, text: string): Promise<void> {
   const key = process.env.RESEND_API_KEY;

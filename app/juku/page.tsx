@@ -1,28 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  EARLY_NAME,
-  EARLY_PER_STUDENT,
-  EARLY_PAYMENTS,
-  EARLY_UNTIL,
-  earlyMonthlyPrice,
-  MIN_STUDENTS,
-  MONTHLY_PER_STUDENT,
-  MONTHLY_PER_STUDENT_OVER10,
+  BOTH_SAVING,
   monthlyPrice,
+  PLAN_NAME,
+  SEAT_KEYS,
+  SEATS,
+  seatsLabel,
   yen,
+  type SeatCount,
 } from "@/lib/team-pass/pricing";
 
 // /juku：塾・教室向けのご案内（2026-11-24 代表の方針で作り直し）。
 // いちばんの売りは ①小1〜高3・5教科の全単元（図解の授業・単元模試・さかのぼり）と ②先生用ダッシュボード。推薦対策（添削・面接練習）も残す。
-// 料金は月払い（lib/team-pass/pricing.ts。2026-12-24 の判断）。申し込みは /juku/moushikomi（開くまではメールで受ける。lib/team-pass/monthly.ts の isMonthlyOpen）。
+// 料金は月払いの「教室版」。席は3種類（教科 480円・総合型選抜 880円・両方 980円。lib/team-pass/pricing.ts。2026-12-27 の判断）。
+// 言い方の決まり：教科の教材は、だれでも無料。料金は、先生のしくみ・コースとして使えること・導入の相談の分（教材の代金と書かない）。
+// 申し込みは /juku/moushikomi（開くまではメールで受ける。lib/team-pass/monthly.ts の isMonthlyOpen）。
 // 単元の数は lib/school の地図の数（小272・中185・高391＝848。2026-11-24 に数えた）。地図を増やしたら、ここの数字も直す。
 
 export const metadata: Metadata = {
   title:
     "塾・教室向け｜5教科の全単元と、生徒の学習が一覧で見える先生用ダッシュボード｜アオハルOS",
   description:
-    "小学校から高校まで5教科・848単元の図解の授業と単元模試、公立高校入試・共通テストの模試と過去問、志望理由書・小論文の添削と面接練習。招待コードを配るだけで、生徒ごとの利用状況が先生用のページで見られます。生徒1人 月980円（税込・1人から・先生は無料）。30日間の無料お試しができます。",
+    "小学校から高校まで5教科・848単元の図解の授業と単元模試、公立高校入試・共通テストの模試と過去問、志望理由書・小論文の添削と面接練習。招待コードを配るだけで、生徒ごとの利用状況が先生用のページで見られます。生徒1人 月480円から（税込・1人から・先生は無料）。30日間の無料お試しができます。",
   alternates: { canonical: "https://app.bluespring.co.jp/juku" },
 };
 
@@ -139,10 +139,20 @@ const DEMO_UNITS: string[][] = [
   ["現在完了（中3 英語）", "11/20", "40問", "78%", "—", "—"],
 ];
 
+const PRICE_LINE = SEAT_KEYS.map((k) => `${SEATS[k].name} 月${SEATS[k].price}円`).join("・");
+
+/** 料金の例（金額は pricing.ts から計算する） */
+const EXAMPLES: SeatCount[] = [
+  { kyoka: 5, sogo: 0, both: 0 },
+  { kyoka: 0, sogo: 3, both: 0 },
+  { kyoka: 6, sogo: 0, both: 2 },
+  { kyoka: 20, sogo: 0, both: 5 },
+];
+
 const FAQ: { q: string; a: string }[] = [
   {
     q: "まず試してから決めたい",
-    a: "生徒10人＋先生1人で、30日間、すべての機能を無料でお試しいただけます。pr@bluespring.co.jp に「試す」とメールをお送りください。招待コードと先生用のページをお送りします。お支払いの登録は要らず、期限後の請求もありません。",
+    a: "生徒10人＋先生1人で、30日間、すべての機能（両方の席と同じ中身）を無料でお試しいただけます。pr@bluespring.co.jp に「試す」とメールをお送りください。招待コードと先生用のページをお送りします。お支払いの登録は要らず、期限後の請求もありません。",
   },
   {
     q: "生徒の名簿を出す必要はありますか？",
@@ -150,7 +160,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "先生用のページには、何が出ますか？",
-    a: "コードを入れた生徒さんごとに、最後に使った日、添削・面接練習の回数、解いた問題の数と正解の割合、単元模試の回数が出ます。回数は、7日間・30日間・90日間・全期間から選べます。名前を押すと、単元ごとの内訳（解いた数・正解の割合・単元模試と模試の得点）も見られます。書いた文章の中身やメールアドレスは出ません。",
+    a: "コードを入れた生徒さんごとに、最後に使った日、添削・面接練習の回数、解いた問題の数と正解の割合、単元模試の回数が出ます。回数は、7日間・30日間・90日間・全期間から選べます。名前を押すと、単元ごとの内訳（解いた数・正解の割合・単元模試と模試の得点）も見られます。本契約では、席の種類によって出る記録が決まります（教科の席は教科の記録、総合型選抜の席は添削・面接練習の記録、両方の席はどちらも）。書いた文章の中身やメールアドレスは出ません。",
   },
   {
     q: "学年のちがう生徒が、同じ教室にいます",
@@ -158,7 +168,23 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "生徒が1〜2人でも、申し込めますか？",
-    a: `はい。${MIN_STUDENTS}人からお申し込みいただけます。料金は生徒1人 月${MONTHLY_PER_STUDENT}円（税込）で、人数が少なくても同じです。あとから人数を増やすことも、減らすこともできます（料金は次のお支払い日から変わります）。`,
+    a: `はい。席の数は、合わせて1人からお申し込みいただけます。料金は生徒1人あたり、${PRICE_LINE}（税込）で、人数が少なくても同じです。あとから席を増やすことも、減らすことも、種類を変えることもできます（料金は次のお支払い日から変わります）。`,
+  },
+  {
+    q: "席の種類は、どう選べばよいですか？",
+    a: "教科の学習に使う生徒さんは「教科の席」、総合型選抜・学校推薦型選抜の準備をする生徒さんは「総合型選抜の席」、両方をする生徒さんは「両方の席」です。だれがどの席かは、先生用のページで、いつでも変えられます。席の数を変えるときは、契約のページから手続きします。",
+  },
+  {
+    q: "教科は無料なのに、なぜ料金がかかるのですか？",
+    a: "教材は、塾の生徒さんも、ほかの人と同じものを無料で使います（一部の機能は有料）。料金は、先生が生徒をまとめて見る・保護者に伝えるためのしくみと、コースのしおり、導入のご相談の分です。",
+  },
+  {
+    q: "無料のまま、塾で使ってもよいですか？",
+    a: "はい。授業でプリントを配る、教室の画面に映す、リンクを配ることは、無料でできます（出典を書いてください）。生徒さんの進み具合を先生のページで見たいとき、教室のコースとして組みたいときに、教室版をお使いください。",
+  },
+  {
+    q: "保護者の方から「家でも無料で使えるのでは」と聞かれたら？",
+    a: "教材は、ご家庭でも同じものを使えます。教室では、先生が学習の計画を立て、進み具合を確かめ、声をかけます。その説明に使える「保護者へのご案内のひな形」を、コースのしおりに入れています。",
   },
   {
     q: "お試しのあと、自動で本契約になりますか？",
@@ -167,10 +193,6 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: "お支払いはいつですか？",
     a: "本契約の開始日と、その後の毎月同じ日です。本契約は1か月ごとに自動で続き、次のお支払い日の前日までにご連絡いただければ、いつでもやめられます。",
-  },
-  {
-    q: `「${EARLY_NAME}」とは何ですか？`,
-    a: `${EARLY_UNTIL}までに本契約を始めた塾・教室は、最初の${EARLY_PAYMENTS}回のお支払いが、生徒1人 月${EARLY_PER_STUDENT}円になります。${EARLY_PAYMENTS + 1}回目からは定価（1人 月${MONTHLY_PER_STUDENT}円、11人目から${MONTHLY_PER_STUDENT_OVER10}円）です。とちゅうで人数が変わっても、${EARLY_PAYMENTS}回目までは1人 月${EARLY_PER_STUDENT}円のままです。`,
   },
   {
     q: "2027年3月末までの1回払いのプランを申し込んでいます",
@@ -635,33 +657,67 @@ export default function JukuPage() {
       </section>
 
       <section id="ryokin" className={`${sec} scroll-mt-4`}>
-        <h2 className={h2}>料金</h2>
+        <h2 className={h2}>料金（{PLAN_NAME}）</h2>
         <p className={lead}>
-          月払いです。生徒さんと先生が、アオハルOSの全機能を使えます。先生は無料です。
+          月払いです。席は3種類で、生徒さんごとに選べます。合わせて1人からお申し込みいただけます。先生は無料です。
         </p>
-        <div className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-5 shadow-[4px_4px_0_#15172B]">
-          <p className="m-0 text-sm font-bold">生徒1人あたり</p>
-          <p className="m-0 mt-1 text-3xl font-black">
-            月{MONTHLY_PER_STUDENT}円
-          </p>
-          <p className="m-0 mt-1 text-xs leading-relaxed text-[#5A5D73]">
-            税込・{MIN_STUDENTS}人からお申し込みいただけます・11人目からは1人 月
-            {MONTHLY_PER_STUDENT_OVER10}円・いつでも解約できます
-          </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {SEAT_KEYS.map((k) => (
+            <div
+              key={k}
+              className={`rounded-[18px] border-[1.5px] border-[#15172B] p-4 shadow-[4px_4px_0_#15172B] ${k === "both" ? "bg-[#FFE45C]" : "bg-white"}`}
+            >
+              <p className="m-0 text-[16px] font-black">{SEATS[k].name}</p>
+              <p className="m-0 mt-1 text-[12.5px] font-bold">生徒1人あたり</p>
+              <p className="m-0 text-[28px] font-black leading-tight">
+                月{SEATS[k].price}円
+              </p>
+              {k === "both" && (
+                <p className="m-0 text-[12.5px] font-black text-[#1533B8]">
+                  別々に入れるより、月{BOTH_SAVING}円おトク
+                </p>
+              )}
+              <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
+                {SEATS[k].who}
+              </p>
+              <p className="m-0 mt-2 text-[12.5px] leading-relaxed">
+                <b>先生のページに出るもの：</b>
+                {SEATS[k].sees}
+              </p>
+              <p className="m-0 mt-1 text-[12.5px] leading-relaxed">
+                <b>生徒さん：</b>
+                {SEATS[k].uses}
+              </p>
+            </div>
+          ))}
         </div>
-        <div className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#1533B8] p-5 text-white shadow-[4px_4px_0_#15172B]">
-          <p className="m-0 inline-block rounded-full bg-[#FFE45C] px-3 py-1 text-[12.5px] font-black text-[#15172B]">
-            {EARLY_UNTIL}までに開始
+        <p className="mt-2 text-xs leading-relaxed text-[#5A5D73]">
+          税込・先生1人は無料（両方の席と同じ中身）・いつでも解約できます。
+        </p>
+
+        <div className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-5">
+          <p className="m-0 text-[16px] font-black">
+            教材は無料。料金は、先生のしくみの分です
           </p>
-          <p className="m-0 mt-2 text-[24px] font-black leading-snug">
-            {EARLY_NAME}
+          <p className="m-0 mt-1 text-[13.5px] leading-relaxed text-[#3A3D55]">
+            教科の教材（授業・練習・単元模試・模試・過去問）は、塾の生徒さんも、ご家庭で使う人も、同じものを無料で使えます（一部の機能は有料）。{PLAN_NAME}の料金は、次の3つの分です。
           </p>
-          <p className="m-0 mt-1 text-[15px] font-bold leading-relaxed">
-            最初の{EARLY_PAYMENTS}回のお支払いが、生徒1人{" "}
-            <span className="whitespace-nowrap text-[20px] text-[#FFE45C]">
-              月{EARLY_PER_STUDENT}円
-            </span>
-            になります。
+          <ul className="m-0 mt-2 list-disc space-y-1 pl-5 text-[13.5px] leading-relaxed">
+            <li>
+              <b>先生のしくみ</b>
+              ：生徒の一覧、保護者への報告文の下書き、表の保存、生徒のページ。
+            </li>
+            <li>
+              <b>コースとして使えること</b>
+              ：総合型選抜コース（全25回）と教科の個別指導コースのしおりを、教室のコースとしてお使いいただけます。
+            </li>
+            <li>
+              <b>導入のご相談</b>
+              ：はじめ方の打ち合わせ（オンライン）と、コースの組み立てのご相談。
+            </li>
+          </ul>
+          <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]">
+            教材の代金ではないので、{PLAN_NAME}をやめたあとも、生徒さんは教科の教材をそのまま無料で使い続けられます（一部の機能は有料）。
           </p>
         </div>
 
@@ -669,22 +725,18 @@ export default function JukuPage() {
           <table className="w-full border-collapse text-left text-[14px] tabular-nums">
             <thead>
               <tr className="border-b-[1.5px] border-[#15172B] text-[12px]">
-                <th className="px-3 py-2">生徒</th>
-                <th className="px-3 py-2">定価（月）</th>
-                <th className="bg-[#FFF8E1] px-3 py-2">{EARLY_NAME}（月）</th>
+                <th className="px-3 py-2">席の数の例（先生は無料）</th>
+                <th className="px-3 py-2">月額（税込）</th>
               </tr>
             </thead>
             <tbody>
-              {[1, 2, 5, 10, 20, 30].map((n) => (
+              {EXAMPLES.map((c) => (
                 <tr
-                  key={n}
+                  key={seatsLabel(c)}
                   className="border-b border-[#E4E2D8] last:border-0"
                 >
-                  <td className="px-3 py-2 font-black">{n}人</td>
-                  <td className="px-3 py-2">{yen(monthlyPrice(n))}</td>
-                  <td className="bg-[#FFF8E1] px-3 py-2 font-black text-[#1533B8]">
-                    {yen(earlyMonthlyPrice(n))}
-                  </td>
+                  <td className="px-3 py-2 font-black">{seatsLabel(c)}</td>
+                  <td className="px-3 py-2">{yen(monthlyPrice(c))}</td>
                 </tr>
               ))}
             </tbody>
@@ -695,7 +747,10 @@ export default function JukuPage() {
             開始日は自由に選べます。お支払いは開始日と、その後の毎月同じ日です（例：1月8日に始めると、毎月8日）。その日がない月は、月末日になります。
           </li>
           <li>
-            生徒さんを増やすときは、すぐに使えて、料金は次のお支払い日から変わります。減らすときも、次のお支払い日からです。
+            席を増やすときは、すぐに使えて、料金は次のお支払い日から変わります。減らすとき・席の種類を変えるときも、次のお支払い日からです。
+          </li>
+          <li>
+            だれがどの席かは、先生用のページで、いつでも変えられます。
           </li>
           <li>
             やめるときは、次のお支払い日の前日までにご連絡ください。その後の請求はありません。
@@ -711,8 +766,16 @@ export default function JukuPage() {
           href="/juku/mitsumori"
           className="mt-2 flex min-h-[52px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 text-center text-[15px] font-black text-[#15172B] no-underline"
         >
-          お見積もりを出す（人数と開始日から）
+          お見積もりを出す（席の数と開始日から）
         </Link>
+        <a
+          href="/docs/aoharu-os-kyoshitsu.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 flex min-h-[48px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 text-center text-[14px] font-black text-[#1533B8] no-underline"
+        >
+          教室版のご案内（PDF・2ページ。印刷して検討に使えます）
+        </a>
         <p className="mt-2 text-xs leading-relaxed text-[#5A5D73]">
           お試し中の先生は、先生用のページの「本契約に進む」からお申し込みください。いまの招待コードと生徒さんを、そのまま引きつげます。お支払いはクレジットカードです（Stripe）。
         </p>
@@ -724,7 +787,7 @@ export default function JukuPage() {
             まず無料で、1クラス分をおためしください
           </p>
           <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
-            生徒10人＋先生1人で、30日間、すべての機能をお使いいただけます。お支払いの登録は要らず、期限後に請求することもありません。
+            生徒10人＋先生1人で、30日間、すべての機能（両方の席と同じ中身）をお使いいただけます。お支払いの登録は要らず、期限後に請求することもありません。
           </p>
           <a
             href="mailto:pr@bluespring.co.jp?subject=%E3%82%A2%E3%82%AA%E3%83%8F%E3%83%ABOS%20%E7%84%A1%E6%96%99%E3%81%8A%E8%A9%A6%E3%81%97%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF&body=%E8%A9%A6%E3%81%99%0A%0A%E5%A1%BE%E3%83%BB%E6%95%99%E5%AE%A4%E3%81%AE%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A"

@@ -1,9 +1,4 @@
-import {
-  EARLY_PAYMENTS,
-  EARLY_UNTIL_DATE,
-  earlyMonthlyPrice,
-  monthlyPrice,
-} from "./pricing";
+import { MAX_STUDENTS } from "./pricing";
 
 // 塾向けの月払いの「日付」と「何回目の支払いか」の計算だけ（Stripe も DB もさわらない。画面とサーバーの両方で使う）。
 
@@ -13,7 +8,7 @@ const DAY = 86400000;
 export const CHARGE_HOUR = 10;
 /** 開始日に選べるのは、きょうから何日先までか */
 export const MAX_AHEAD_DAYS = 90;
-export const MAX_STUDENTS = 100;
+export { MAX_STUDENTS };
 
 /** 日本時間の日付 YYYY-MM-DD */
 export const jstDate = (ms: number) =>
@@ -37,8 +32,6 @@ export function checkStart(date: string, now: number): boolean {
   return date >= jstDate(now) && date <= jstDate(now + MAX_AHEAD_DAYS * DAY);
 }
 
-export const isEarlyStart = (date: string) => date <= EARLY_UNTIL_DATE;
-
 /** 毎月の支払日の言い方（29〜31日は、その日がない月がある） */
 export function payDayLabel(date: string): string {
   const d = Number(date.slice(8, 10));
@@ -54,12 +47,6 @@ export function paymentNo(anchor: number, periodStart: number): number {
     (p.getUTCMonth() - a.getUTCMonth());
   return Math.max(1, months + 1);
 }
-
-/** n回目の支払いの額（税込） */
-export const amountOf = (students: number, early: boolean, n: number) =>
-  early && n <= EARLY_PAYMENTS
-    ? earlyMonthlyPrice(students)
-    : monthlyPrice(students);
 
 export const dateLabel = (iso: string | number) =>
   new Date(iso).toLocaleDateString("ja-JP", {

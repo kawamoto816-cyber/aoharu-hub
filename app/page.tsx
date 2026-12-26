@@ -47,18 +47,32 @@ export default async function Home() {
     return <LandingPage />;
   }
 
-  const [entitlement, applications, shareToken, juku] = await Promise.all([
+  const [entitlement, applications, shareToken, jukuState] = await Promise.all([
     getEntitlement(userId),
     listApplications(userId),
     getShareToken(userId),
-    // 塾・教室の招待コードで使っている人か（生徒のページ /juku/home への入口を出す。2026-12-26）。読めないときは出さない
+    // 塾・教室の招待コードで使っている人か（生徒のページ /juku/home への入口を出す。2026-12-26）。読めないときは出さない。
+    // 教室版の「教科の席」の人（subscriptions は free）には、個人向けの有料プランの案内を出さない（2026-12-27）。
+    // コードを読むのは、コードで使っている人だけ（ほかの人のトップを重くしない）
     getOrCreateSubscription(userId)
-      .then((r) => r.stripe_price_id?.startsWith("team_pass:") ?? false) // lib/team-pass/store.ts の TEAM_METADATA_KIND と同じ
-      .catch(() => false),
+      .then(async (r) => {
+        if (!r.stripe_price_id?.startsWith("team_pass:")) return { juku: false, kyokaSeat: false }; // lib/team-pass/store.ts の TEAM_METADATA_KIND と同じ
+        const { jukuSeatOf } = await import("@/lib/team-pass/kyoka-plan");
+        const seat = await jukuSeatOf(userId, r.stripe_price_id).catch(() => null);
+        return { juku: true, kyokaSeat: seat?.role === "kyoka" };
+      })
+      .catch(() => ({ juku: false, kyokaSeat: false })),
   ]);
   const shareUrl = shareToken ? `${SITE_URL}/parent-view/${shareToken}` : null;
   return (
-    <Hub plan={entitlement.plan} entitlement={entitlement} applications={applications} shareUrl={shareUrl} juku={juku} />
+    <Hub
+      plan={entitlement.plan}
+      entitlement={entitlement}
+      applications={applications}
+      shareUrl={shareUrl}
+      juku={jukuState.juku}
+      kyokaSeat={jukuState.kyokaSeat}
+    />
   );
 }
 
@@ -72,6 +86,7 @@ function Hub({
   applications,
   shareUrl,
   juku,
+  kyokaSeat,
 }: {
   plan: "free" | "pro" | "max";
   entitlement: Awaited<ReturnType<typeof getEntitlement>>;
@@ -79,6 +94,8 @@ function Hub({
   shareUrl: string | null;
   /** 塾・教室の招待コードで使っている人か */
   juku: boolean;
+  /** 教室版の「教科の席」で使っている人か（個人向けの有料プランの案内を出さない） */
+  kyokaSeat: boolean;
 }) {
   const periodEnd = formatDate(entitlement.currentPeriodEnd);
 
@@ -121,7 +138,7 @@ function Hub({
           <div>
             <p className="text-xs font-bold text-slate-500">現在のプラン</p>
             <p className="mt-1 text-xl font-bold text-slate-900">
-              {PLAN_LABEL[plan]}プラン
+              {kyokaSeat ? "塾・教室の招待コード" : `${PLAN_LABEL[plan]}プラン`}
             </p>
             {entitlement.status !== "active" && plan !== "free" && (
               <p className="mt-1 text-xs font-bold text-amber-600">
@@ -139,9 +156,9 @@ function Hub({
               </p>
             )}
           </div>
-          <PlanActions plan={plan} />
+          {!kyokaSeat && <PlanActions plan={plan} />}
         </div>
-        {plan === "free" && (
+        {plan === "free" && !kyokaSeat && (
           <SeasonPassOffer location="hub_pricing" lead="受験生は、出願・面接が終わるまで月額ではなく1回払いで全部使えるパスがおすすめです。" />
         )}
       </section>
@@ -186,7 +203,12 @@ function Hub({
             );
           })}
         </div>
-        {plan === "free" && (
+        {kyokaSeat && (
+          <p className="mt-4 text-xs text-slate-500">
+            塾・教室の招待コードで使っています。教科の学習は「塾・教室の生徒のページ」から進めます。上のアプリは、毎月決まった回数まで使えます。使い方は、先生に聞いてください。
+          </p>
+        )}
+        {plan === "free" && !kyokaSeat && (
           <p className="mt-4 text-xs text-slate-500">
             Freeプランでは、テンサクンの添削レポート(月2本)、メンサツの評価レポート(月1回)、しぼりゆの構成案(月1回)など、各アプリの「結果」まで無料でお試しいただけます。その他のアプリは月3回まで。上限に達した場合はProプランへのアップグレードをご案内します。
           </p>

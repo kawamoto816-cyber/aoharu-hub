@@ -1,8 +1,8 @@
-import { EARLY_PAYMENTS, MIN_STUDENTS } from "./pricing";
-import { amountOf, isEarlyStart, MAX_AHEAD_DAYS, MAX_STUDENTS, startAtOf } from "./schedule";
+import { cleanSeats, monthlyPrice, seatTotal, type SeatCount } from "./pricing";
+import { MAX_AHEAD_DAYS, startAtOf } from "./schedule";
 
-// 塾向けのお見積もり（/juku/mitsumori）の計算だけ。Stripe も DB もさわらない。画面とサーバーの両方で使う。
-// 金額は lib/team-pass/pricing.ts・schedule.ts の関数をそのまま使う（ここに数字を書かない）。
+// 教室版のお見積もり（/juku/mitsumori）の計算だけ。Stripe も DB もさわらない。画面とサーバーの両方で使う。
+// 金額は lib/team-pass/pricing.ts の関数をそのまま使う（ここに数字を書かない）。
 
 const DAY = 86400000;
 /** 見積もりで選べる開始日は、きょうから何日先までか（申し込みは MAX_AHEAD_DAYS 日先まで） */
@@ -14,18 +14,15 @@ export interface EstimateRow {
   /** お支払い日 YYYY-MM-DD */
   date: string;
   amount: number;
-  early: boolean;
 }
 
 export interface Estimate {
+  seats: SeatCount;
+  /** 生徒の人数（席の合計） */
   students: number;
   startDate: string;
-  /** 早期スタート割の対象か */
-  early: boolean;
-  /** 定価の月額（税込） */
-  regular: number;
-  /** 早期スタート割の月額（対象でなければ定価と同じ） */
-  first: number;
+  /** 月額（税込） */
+  monthly: number;
   /** はじめの12回のお支払い */
   rows: EstimateRow[];
   /** はじめの12回の合計 */
@@ -41,10 +38,17 @@ export function payDateOf(startDate: string, k: number): string {
   return `${first.getUTCFullYear()}-${String(first.getUTCMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
-export const cleanStudents = (v: unknown): number | null => {
-  const n = Math.floor(Number(v));
-  return Number.isFinite(n) && n >= MIN_STUDENTS && n <= MAX_STUDENTS ? n : null;
-};
+/**
+ * URL の ?kyoka=&sogo=&both= から席の数を読む。おかしければ null。
+ * 前のリンク（?n=<人数>）は、全員を「両方の席」として読む（前の料金は、いまの両方の席と同じ中身・同じ値段）。
+ */
+export function seatsFromQuery(q: { kyoka?: string; sogo?: string; both?: string; n?: string }): SeatCount | null {
+  if (q.kyoka === undefined && q.sogo === undefined && q.both === undefined)
+    return q.n === undefined ? null : cleanSeats({ both: q.n });
+  return cleanSeats({ kyoka: q.kyoka, sogo: q.sogo, both: q.both });
+}
+
+export const seatsQuery = (c: SeatCount) => `kyoka=${c.kyoka}&sogo=${c.sogo}&both=${c.both}`;
 
 /** 見積もりに使える開始日か（きょう以降・ESTIMATE_AHEAD_DAYS 日先まで） */
 export function okEstimateDate(date: string, today: string): boolean {
@@ -66,20 +70,9 @@ export function applyFromOf(date: string): string {
   return new Date(at - MAX_AHEAD_DAYS * DAY + 9 * 3600000).toISOString().slice(0, 10);
 }
 
-export function estimateOf(students: number, startDate: string): Estimate {
-  const early = isEarlyStart(startDate);
+export function estimateOf(seats: SeatCount, startDate: string): Estimate {
+  const monthly = monthlyPrice(seats);
   const rows: EstimateRow[] = [];
-  for (let i = 0; i < 12; i++) {
-    const no = i + 1;
-    rows.push({ no, date: payDateOf(startDate, i), amount: amountOf(students, early, no), early: early && no <= EARLY_PAYMENTS });
-  }
-  return {
-    students,
-    startDate,
-    early,
-    regular: amountOf(students, false, 1),
-    first: amountOf(students, early, 1),
-    rows,
-    year: rows.reduce((a, r) => a + r.amount, 0),
-  };
+  for (let i = 0; i < 12; i++) rows.push({ no: i + 1, date: payDateOf(startDate, i), amount: monthly });
+  return { seats, students: seatTotal(seats), startDate, monthly, rows, year: monthly * 12 };
 }

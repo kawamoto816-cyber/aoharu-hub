@@ -11,14 +11,18 @@ import type { AiDay, StudentDetail } from "@/lib/team-pass/dashboard";
 import { JukuNav, RememberDashboard } from "@/components/juku/JukuNav";
 import { RenameForm } from "@/components/juku/RenameForm";
 import { ParentReport } from "@/components/juku/ParentReport";
+import { SeatForm } from "@/components/juku/SeatForm";
 import { parentReport } from "@/lib/team-pass/report";
 import { isEnded } from "@/lib/team-pass/monthly";
+import { SEAT_KEYS } from "@/lib/team-pass/pricing";
 import { dateLabel } from "@/lib/team-pass/schedule";
-import { getTeamPassByManagerKey, TEACHER_SEATS } from "@/lib/team-pass/store";
+import { coversKyoka, coversSogo, ROLE_NAME } from "@/lib/team-pass/seats";
+import { getTeamPassByManagerKey, seatsActive, TEACHER_SEATS } from "@/lib/team-pass/store";
 
 // /juku/dashboard?k=<鍵>：塾・教室の先生用。招待コードを入れた生徒さんの学習状況（名前と回数）を見るページ。
 // 鍵（URL）を知っている人だけが見られる。鍵は、コードを出したときに先生へお渡しする。
 // 出すのは回数と日付だけ。書いた文章の中身・メールアドレスは出さない。
+// 教室版（月払いの本契約）では、席の種類を生徒ごとに選ぶ所（#seki）があり、表には、その席に入っている記録だけを出す（lib/team-pass/seats.ts）。
 
 export const metadata: Metadata = {
   title: "先生用ダッシュボード｜アオハルOS",
@@ -86,6 +90,7 @@ export default async function JukuDashboardPage({
           k={k!}
           p={period.key}
           org={pass.org}
+          seated={seatsActive(pass)}
           d={detail}
           report={part?.missing.length ? null : report}
         />
@@ -107,6 +112,17 @@ export default async function JukuDashboardPage({
   });
   const contract = !!pass.monthly && !isEnded(pass);
   const left = Math.ceil((Date.parse(pass.endsAt) - now) / 86400000);
+  // 教室版の席。seated＝席で出し分けている（開始日を過ぎた本契約）。mixed＝生徒の席が2種類以上ある
+  const plan = contract ? pass.seatPlan : undefined;
+  const seated = seatsActive(pass);
+  const mixed = !!plan && SEAT_KEYS.filter((x) => plan[x] > 0).length > 1;
+  const seatMembers = pass.users.slice(0, 200).map((u, i) => ({
+    no: i + 1,
+    name: pass.names?.[u] || `${i + 1}人目`,
+    role: pass.seatOf?.[u] ?? ("kyoka" as const),
+    auto: mixed && (pass.seatAuto ?? []).includes(u),
+  }));
+  const autoNames = seatMembers.filter((x) => x.auto).map((x) => x.name);
   const stat = "rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3";
   const th =
     "whitespace-nowrap border-b-[1.5px] border-[#15172B] px-2 py-2 text-left text-[12px] font-black";
@@ -215,6 +231,20 @@ export default async function JukuDashboardPage({
         </section>
       ) : (
         <>
+          {plan && autoNames.length > 0 && (
+            <section className="mt-5 rounded-[14px] border-[1.5px] border-[#B42318] bg-white p-4">
+              <p className="m-0 text-[15px] font-black text-[#B42318]">
+                席の種類を確かめてください（{autoNames.length}人）
+              </p>
+              <p className="m-0 mt-1 text-[14px] leading-relaxed">
+                {autoNames.join("、")} さんは、空いている席に自動で入っています。
+                <a href="#seki" className="font-black text-[#1533B8] underline underline-offset-2">
+                  席の割り当て
+                </a>
+                で、正しい席を選んでください。
+              </p>
+            </section>
+          )}
           {quiet.length > 0 && (
             <section className="mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
               <p className="m-0 text-[15px] font-black">
@@ -233,6 +263,7 @@ export default async function JukuDashboardPage({
               <thead>
                 <tr>
                   <th className={th}>名前</th>
+                  {seated && <th className={th}>席</th>}
                   <th className={th}>最後に使った日</th>
                   <th className={th}>添削</th>
                   <th className={th}>面接練習</th>
@@ -245,6 +276,8 @@ export default async function JukuDashboardPage({
               <tbody>
                 {rows.map((r) => {
                   const d = daysAgo(r.last, now);
+                  const so = coversSogo(r.seat);
+                  const ky = coversKyoka(r.seat);
                   return (
                     <tr key={r.no}>
                       <td className={`${td} font-black`}>
@@ -255,6 +288,9 @@ export default async function JukuDashboardPage({
                           {r.name}
                         </Link>
                       </td>
+                      {seated && (
+                        <td className={`${td} text-[12.5px] font-bold`}>{ROLE_NAME[r.seat]}</td>
+                      )}
                       <td
                         className={`${td} ${d === null || d >= 7 ? "font-black text-[#B42318]" : ""}`}
                       >
@@ -266,22 +302,35 @@ export default async function JukuDashboardPage({
                             : ""}
                       </td>
                       <td className={td}>
-                        {r.tensaku}回<Steps n={r.tensakuSteps} />
+                        {so ? (
+                          <>
+                            {r.tensaku}回<Steps n={r.tensakuSteps} />
+                          </>
+                        ) : (
+                          "—"
+                        )}
                       </td>
                       <td className={td}>
-                        {r.mensetsu}回<Steps n={r.mensetsuSteps} />
+                        {so ? (
+                          <>
+                            {r.mensetsu}回<Steps n={r.mensetsuSteps} />
+                          </>
+                        ) : (
+                          "—"
+                        )}
                       </td>
                       <td className={td}>
-                        {r.solved}問{r.units ? `・${r.units}単元` : ""}
+                        {ky ? `${r.solved}問${r.units ? `・${r.units}単元` : ""}` : "—"}
                       </td>
                       <td className={td}>
-                        {r.solved
+                        {ky && r.solved
                           ? `${Math.round((r.correct / r.solved) * 100)}%`
                           : "—"}
                       </td>
                       <td className={td}>
-                        {r.moshi}回
-                        {r.moshiAvg !== null ? `・平均${r.moshiAvg}%` : ""}
+                        {ky
+                          ? `${r.moshi}回${r.moshiAvg !== null ? `・平均${r.moshiAvg}%` : ""}`
+                          : "—"}
                       </td>
                       <td className={td}>{r.cards}枚</td>
                     </tr>
@@ -297,6 +346,22 @@ export default async function JukuDashboardPage({
             この表を保存する（CSV・Excel で開けます）
           </a>
         </>
+      )}
+
+      {/* 2026-12-27：教室版の席の割り当て（月払いの本契約だけ） */}
+      {plan && (
+        <section id="seki" className="mt-6 scroll-mt-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
+          <h2 className="m-0 text-[15px] font-black">席の割り当て</h2>
+          <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
+            だれがどの席かを、ここで選びます。教科の席は教科の記録、総合型選抜の席は添削・面接練習の記録、両方の席はどちらも、上の表に出ます。先生ご自身は「先生（無料）」を選んでください。
+          </p>
+          <SeatForm
+            k={k!}
+            plan={plan}
+            members={seatMembers}
+            started={seated}
+          />
+        </section>
       )}
 
       {/* 2026-12-26：生徒さんに配る2つの URL（コードを入れるページと、生徒のページ） */}
@@ -386,6 +451,11 @@ export default async function JukuDashboardPage({
           {TEACHER_SEATS}
           人分）でコードを入れた方も、表に入ります。
         </p>
+        {seated && (
+          <p className="m-0 mt-1">
+            表に出るのは、その人の席に入っている記録です。教科の席の人は「添削」「面接練習」が、総合型選抜の席の人は「解いた問題」「正解の割合」「単元模試」が「—」になります。「最後に使った日」と「覚えたカード」は、席に関係なく出ます。
+          </p>
+        )}
         <p className="m-0 mt-1">
           このページのURLを知っている人は、だれでも表を見られます。先生だけでお持ちください。
         </p>
@@ -413,12 +483,15 @@ function StudentPage({
   k,
   p,
   org,
+  seated,
   d,
   report,
 }: {
   k: string;
   p: string;
   org?: string;
+  /** 教室版の席で出し分けているか */
+  seated: boolean;
   d: StudentDetail;
   /** 保護者への報告文の下書き。数字が一部読めなかったときは null */
   report: string | null;
@@ -433,6 +506,8 @@ function StudentPage({
   const correct = d.units.reduce((a, u) => a + u.correct, 0);
   const tried = d.units.filter((u) => u.best !== null);
   const stat = "rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3";
+  const so = coversSogo(d.seat);
+  const ky = coversKyoka(d.seat);
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 text-[#15172B] sm:px-6">
       <JukuNav here="dashboard" k={k} />
@@ -442,6 +517,19 @@ function StudentPage({
       <h1 className="mt-1 text-[24px] font-black leading-snug">
         {d.name} さんの学習
       </h1>
+      {seated && (
+        <p className="m-0 mt-1 text-[13px] font-bold text-[#3A3D55]">
+          {ROLE_NAME[d.seat]}
+          {!so && "（添削・面接練習の記録は、このページに出ません）"}
+          {!ky && "（教科の記録は、このページに出ません）"}
+          <Link
+            href={`/juku/dashboard?k=${encodeURIComponent(k)}#seki`}
+            className="ml-2 font-black text-[#1533B8] underline underline-offset-2"
+          >
+            席を変える
+          </Link>
+        </p>
+      )}
       <RenameForm key={d.name} k={k} no={d.no} name={d.name} />
       <Link
         href={`/juku/dashboard?k=${encodeURIComponent(k)}&p=${p}`}
@@ -453,8 +541,12 @@ function StudentPage({
       <ul className="m-0 mt-2 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
         {(
           [
-            ["添削", d.tensaku, "回", d.tensakuSteps],
-            ["面接練習", d.mensetsu, "回", d.mensetsuSteps],
+            ...(so
+              ? ([
+                  ["添削", d.tensaku, "回", d.tensakuSteps],
+                  ["面接練習", d.mensetsu, "回", d.mensetsuSteps],
+                ] as const)
+              : []),
             ["そのほかのAIの学習", d.otherAi, "回", 0],
             ["覚えたカード", d.cards, "枚", 0],
           ] as const
@@ -468,6 +560,8 @@ function StudentPage({
             </p>
           </li>
         ))}
+        {ky && (
+          <>
         <li className={stat}>
           <p className="m-0 text-[12px] font-bold text-[#5A5D75]">
             勉強した単元
@@ -509,6 +603,8 @@ function StudentPage({
             <span className="text-[13px] font-bold">回</span>
           </p>
         </li>
+          </>
+        )}
       </ul>
 
       {weak.length > 0 && (
@@ -525,11 +621,13 @@ function StudentPage({
       )}
 
       <h2 className="mb-0 mt-6 text-[17px] font-black">
-        添削・面接練習・AI（新しい順）
+        {so ? "添削・面接練習・AI（新しい順）" : "教科のAI（新しい順）"}
       </h2>
       {d.aiDays.length === 0 ? (
         <p className="mt-2 text-[14px] leading-relaxed text-[#3A3D55]">
-          まだ、記録がありません。生徒さんがログインして添削や面接練習を使うと、ここにならびます。
+          {so
+            ? "まだ、記録がありません。生徒さんがログインして添削や面接練習を使うと、ここにならびます。"
+            : "まだ、記録がありません。生徒さんがログインして、なぜなぜ先生やオシエルなどを使うと、ここにならびます。"}
         </p>
       ) : (
         <>
@@ -545,6 +643,8 @@ function StudentPage({
         </>
       )}
 
+      {ky && (
+        <>
       <h2 className="mb-0 mt-6 text-[17px] font-black">単元ごと（新しい順）</h2>
       {d.units.length === 0 ? (
         <p className="mt-2 text-[14px] leading-relaxed text-[#3A3D55]">
@@ -632,6 +732,8 @@ function StudentPage({
             </tbody>
           </table>
         </div>
+      )}
+        </>
       )}
 
       <section
