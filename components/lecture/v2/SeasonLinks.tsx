@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Rich } from "../Rich";
 import { matomeHref, matomeSetOf, matomeTestHref } from "@/lib/matome/sets";
-import { SEASON_PUBLIC } from "@/lib/season/flags";
+import { KOKO_PUBLIC, SEASON_PUBLIC } from "@/lib/season/flags";
 import { gakunenHref, gakunenOfSet } from "@/lib/gakunen";
+import { YOGO_MIN, yogoHref, yogoOf } from "@/lib/yogo";
 import { TESTMAKER_HOME, testMakerUnitHref } from "@/lib/testmaker";
 
 // 単元ページの下の「紙で解く・まとめて見る」（2026-12-19 流入づくり 第2便 G1）。
@@ -28,10 +29,14 @@ export function SeasonLinks({ unit, kids }: { unit: string; kids: boolean }) {
       ? [
           { href: matomeHref(set.id), label: kids ? `${name}の まとめ（全《ぜん》${set.units.length}単元《たんげん》の 要点《ようてん》）` : `${name}のまとめ（全${set.units.length}単元の要点）`, key: "mt" },
           { href: matomeTestHref(set.id), label: kids ? `${name} 一問一答《いちもんいっとう》テスト` : `${name} 一問一答テスト`, key: "ts" },
+          // 2026-12-26：用語集は検索にほとんど出ていなかったので、表示の多い単元ページからつなぐ
+          ...(yogoOf(set).length >= YOGO_MIN ? [{ href: yogoHref(set.id), label: kids ? `${name}の 用語集《ようごしゅう》` : `${name}の用語集`, key: "yg" }] : []),
         ]
       : []),
     ...(maker ? [{ href: maker, label: makerLabel, key: "tm" }] : []),
     ...(grade ? [{ href: gakunenHref(grade.key), label: kids ? `${grade.label}の 総復習《そうふくしゅう》（全教科《ぜんきょうか》の まとめ・まとめテスト）` : `${grade.label}の総復習（5教科のまとめ・まとめテスト）`, key: "gk" }] : []),
+    // 中学の単元だけ：県別の日程と配点（2026-12-26）
+    ...(KOKO_PUBLIC && unit.startsWith("j-") ? [{ href: "/learn/koko-guide", label: "公立高校入試の日程と配点（都道府県別）", key: "kk" }] : []),
   ];
   return (
     <section aria-labelledby="season-links" className="mt-8 rounded-[16px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-4 print:hidden">
