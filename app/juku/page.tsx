@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title:
     "塾・教室向け｜5教科の全単元と、生徒の学習が一覧で見える先生用ダッシュボード｜アオハルOS",
   description:
-    "小学校から高校まで5教科・848単元の図解の授業と単元模試、公立高校入試・共通テストの模試と過去問、志望理由書・小論文の添削と面接練習。招待コードを配るだけで、生徒ごとの利用状況が先生用のページで見られます。生徒1人 月980円（税込・5人から・先生は無料）。30日間の無料お試しができます。",
+    "小学校から高校まで5教科・848単元の図解の授業と単元模試、公立高校入試・共通テストの模試と過去問、志望理由書・小論文の添削と面接練習。招待コードを配るだけで、生徒ごとの利用状況が先生用のページで見られます。生徒1人 月980円（税込・1人から・先生は無料）。30日間の無料お試しができます。",
   alternates: { canonical: "https://app.bluespring.co.jp/juku" },
 };
 
@@ -155,6 +155,10 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: "学年のちがう生徒が、同じ教室にいます",
     a: "生徒さんは、それぞれ自分の学年・単元をえらんで進めます。小学生から高校生まで、同じ招待コードで使えます。",
+  },
+  {
+    q: "生徒が1〜2人でも、申し込めますか？",
+    a: `はい。${MIN_STUDENTS}人からお申し込みいただけます。料金は生徒1人 月${MONTHLY_PER_STUDENT}円（税込）で、人数が少なくても同じです。あとから人数を増やすことも、減らすこともできます（料金は次のお支払い日から変わります）。`,
   },
   {
     q: "お試しのあと、自動で本契約になりますか？",
@@ -580,6 +584,24 @@ export default function JukuPage() {
             </span>
           </Link>
         </div>
+        {/* 2026-12-26：生徒が開く画面（/juku/home）の見本 */}
+        <p className="mb-0 mt-3 text-[13.5px] leading-relaxed text-[#3A3D55]">
+          生徒さんには、生徒用のページを配ります。総合型選抜コースは1回分が1ページで、前の回・次の回へ進めます。
+        </p>
+        <p className="m-0 flex flex-wrap gap-x-5">
+          <Link
+            href="/juku/home/sogo/1"
+            className="inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8]"
+          >
+            生徒の画面の見本（総合型選抜コース 第1回） →
+          </Link>
+          <Link
+            href="/juku/home"
+            className="inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8]"
+          >
+            生徒のページ（入口） →
+          </Link>
+        </p>
       </section>
 
       <section className={sec}>
@@ -618,13 +640,13 @@ export default function JukuPage() {
           月払いです。生徒さんと先生が、アオハルOSの全機能を使えます。先生は無料です。
         </p>
         <div className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-5 shadow-[4px_4px_0_#15172B]">
-          <p className="m-0 text-sm font-bold">生徒1人（{MIN_STUDENTS}人から）</p>
+          <p className="m-0 text-sm font-bold">生徒1人あたり</p>
           <p className="m-0 mt-1 text-3xl font-black">
             月{MONTHLY_PER_STUDENT}円
           </p>
-          <p className="m-0 mt-1 text-xs text-[#5A5D73]">
-            税込・11人目からは1人 月{MONTHLY_PER_STUDENT_OVER10}
-            円・いつでも解約できます
+          <p className="m-0 mt-1 text-xs leading-relaxed text-[#5A5D73]">
+            税込・{MIN_STUDENTS}人からお申し込みいただけます・11人目からは1人 月
+            {MONTHLY_PER_STUDENT_OVER10}円・いつでも解約できます
           </p>
         </div>
         <div className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-[#1533B8] p-5 text-white shadow-[4px_4px_0_#15172B]">
@@ -653,7 +675,7 @@ export default function JukuPage() {
               </tr>
             </thead>
             <tbody>
-              {[5, 10, 20, 30].map((n) => (
+              {[1, 2, 5, 10, 20, 30].map((n) => (
                 <tr
                   key={n}
                   className="border-b border-[#E4E2D8] last:border-0"
@@ -684,6 +706,12 @@ export default function JukuPage() {
           className="mt-4 flex min-h-[52px] items-center justify-center rounded-[14px] bg-[#15172B] px-4 text-center text-[15px] font-black text-white no-underline"
         >
           本契約を申し込む
+        </Link>
+        <Link
+          href="/juku/mitsumori"
+          className="mt-2 flex min-h-[52px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 text-center text-[15px] font-black text-[#15172B] no-underline"
+        >
+          お見積もりを出す（人数と開始日から）
         </Link>
         <p className="mt-2 text-xs leading-relaxed text-[#5A5D73]">
           お試し中の先生は、先生用のページの「本契約に進む」からお申し込みください。いまの招待コードと生徒さんを、そのまま引きつげます。お支払いはクレジットカードです（Stripe）。

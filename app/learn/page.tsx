@@ -10,8 +10,8 @@ import { hasTsukkomi, tsukkomiHref } from "@/lib/tsukkomi";
 import { hasUnitMoshi, unitMoshiHref } from "@/lib/moshi/unit";
 import { OSHIERU_UNITS, oshieruHref } from "@/lib/oshieru";
 import { LearnMoreMap } from "@/components/learn/LearnMoreMap";
-import { UnitPicker, type PickerEntry } from "@/components/learn/UnitPicker";
-import { LEVELS } from "@/lib/school";
+import { UnitPicker } from "@/components/learn/UnitPicker";
+import { PICKER_GRADES as GRADES, pickerData } from "@/lib/learn/picker";
 import { NoteLink } from "@/components/drill/NoteLink";
 import { ZukanLink } from "@/components/zukan/Zukan";
 import { ZUKAN_HREF } from "@/lib/zukan/words";
@@ -72,25 +72,6 @@ const SUBJECTS = [
   { label: "情報", note: "しくみを図解で", href: "/learn/kyoka/joho" },
 ] as const;
 
-
-/** 表紙の「学年 → 教科 → 単元」用に、学校の地図を学年ごとに並べ直す */
-const GRADES = ["小1", "小2", "小3", "小4", "小5", "小6", "中1", "中2", "中3", "高校"];
-function pickerData(): PickerEntry[] {
-  const out: PickerEntry[] = [];
-  for (const l of LEVELS)
-    for (const s of l.subjects)
-      for (const g of s.groups) {
-        const units = g.units.filter((u) => getLecture(u.id)).map((u) => ({ id: u.id, name: u.name }));
-        if (!units.length) continue;
-        let grades: string[];
-        if (l.name === "高校") grades = ["高校"];
-        else if (GRADES.includes(g.title)) grades = [g.title];
-        else if (l.name === "中学校") grades = ["中1", "中2", "中3"];
-        else grades = (g.title.match(/[1-6]/g) ?? []).map((n) => `小${n}`);
-        for (const grade of grades) out.push({ grade, subject: s.name, group: g.title, units });
-      }
-  return out;
-}
 
 /** 使い方ツアーの例の単元 (日がわり)。図解・ちょっと待った授業・ツッコミ・単元模試・オシエル・物語・MISSION がそろう単元から */
 function tutorialUnit(): TutorialUnit {

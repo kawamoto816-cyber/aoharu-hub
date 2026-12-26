@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CourseCheck, CourseCount } from "@/components/juku/CourseCheck";
+import { JukuNav } from "@/components/juku/JukuNav";
 import { AIS, chapterHref, DECKS, SOGO_DATES, SOGO_LESSON, SOGO_NOT, SOGO_PACES, SOGO_STAGES, SOGO_TELL, SOGO_TOTAL } from "@/lib/juku/course";
-import { JIBUN } from "@/lib/learn/jibun";
-import { DAIGAKU } from "@/lib/learn/daigaku";
-import { SHIBORIYUSHO } from "@/lib/learn/shiboriyusho";
-import { SHORONBUN } from "@/lib/learn/shoronbun";
-import { MENSETSU } from "@/lib/learn/mensetsu";
+import { chapterTitle, sessionHref } from "@/lib/juku/course-topics";
 
 // /juku/course/sogo：塾・教室がそのまま使える「総合型選抜コース」のしおり（2026-12-25）。
-// 11のAIとカード（各20枚）を、4つの段階・全25回にならべたもの。先生と生徒の両方が開く。
+// 11のAIとカード（各20枚）を、4つの段階・全25回にならべたもの。先生用（全部の回と、先生が見ることを1ページで読める・印刷できる）。
+// 生徒が開くのは、回ごとのページ（/juku/home/sogo/[no]。2026-12-26）。ここからは、回ごとに「生徒の画面」へのリンクを出す。
 // 中身は lib/juku/course.ts。回の題は、カードの章の題をそのまま出す。料金は書かない（/juku）。合格・成績は約束しない。
 
 export const metadata: Metadata = {
@@ -18,9 +16,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const TOPIC = { jibun: JIBUN, daigaku: DAIGAKU, shiboriyusho: SHIBORIYUSHO, shoronbun: SHORONBUN, mensetsu: MENSETSU };
-const chapterTitle = (deck: keyof typeof TOPIC, ch: number) => TOPIC[deck].chapters.find((c) => c.no === ch)?.title ?? "";
-
 const h2 = "m-0 text-[20px] font-black leading-snug";
 const card = "rounded-2xl border-[1.5px] border-[#15172B] bg-white p-4";
 const label = "m-0 text-[11.5px] font-black text-[#1533B8]";
@@ -28,8 +23,9 @@ const label = "m-0 text-[11.5px] font-black text-[#1533B8]";
 export default function SogoCoursePage() {
   return (
     <main className="flex-1 bg-[#FBF8EE] text-[#15172B]">
-      <section className="mx-auto max-w-3xl px-4 pb-8 pt-10 sm:pt-14">
-        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
+      <section className="mx-auto max-w-3xl px-4 pb-8 pt-8">
+        <JukuNav here="course" />
+        <p className="m-0 mt-5 text-xs font-black tracking-wider text-[#1533B8]">
           <Link href="/juku/course" className="text-[#1533B8]">
             アオハルOS ／ 塾・教室のコースのしおり
           </Link>
@@ -96,6 +92,13 @@ export default function SogoCoursePage() {
         <p className="mt-2 text-[13.5px] leading-relaxed text-[#3A3D55]">
           AIは、招待コードを入れたアカウントで開きます（キャリキャラだけは登録なしで使えます）。回の順番は、生徒に合わせて入れかえてかまいません。
         </p>
+        <p className="mt-2 rounded-xl border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-3 text-[13.5px] leading-relaxed print:hidden">
+          生徒さんには、回ごとのページ（1回分が1ページ。前の回・次の回へ進めます）を開いてもらいます。入口は{" "}
+          <Link href="/juku/home" className="font-black text-[#1533B8] underline underline-offset-2">
+            生徒のページ
+          </Link>{" "}
+          です。下の「生徒の画面」から、その回のページを開けます。
+        </p>
         <div className="mt-3">
           <CourseCount total={SOGO_TOTAL} />
         </div>
@@ -145,8 +148,11 @@ export default function SogoCoursePage() {
                     <dt className="font-black">先生が見ること</dt>
                     <dd className="m-0 text-[#3A3D55]">{s.teacher}</dd>
                   </dl>
-                  <div className="mt-3">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 print:hidden">
                     <CourseCheck no={s.no} />
+                    <Link href={sessionHref(s.no)} className="inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8] underline underline-offset-2">
+                      生徒の画面（第{s.no}回）
+                    </Link>
                   </div>
                 </li>
               ))}

@@ -8,6 +8,7 @@ import {
   PERIODS,
 } from "@/lib/team-pass/dashboard";
 import type { AiDay, StudentDetail } from "@/lib/team-pass/dashboard";
+import { JukuNav, RememberDashboard } from "@/components/juku/JukuNav";
 import { RenameForm } from "@/components/juku/RenameForm";
 import { ParentReport } from "@/components/juku/ParentReport";
 import { parentReport } from "@/lib/team-pass/report";
@@ -47,8 +48,9 @@ export default async function JukuDashboardPage({
   const pass = k ? await getTeamPassByManagerKey(k).catch(() => null) : null;
   if (!pass) {
     return (
-      <main className="mx-auto max-w-xl flex-1 px-5 py-16 text-[#15172B]">
-        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
+      <main className="mx-auto max-w-xl flex-1 px-5 py-8 text-[#15172B]">
+        <JukuNav here="dashboard" />
+        <p className="m-0 mt-8 text-xs font-black tracking-wider text-[#1533B8]">
           アオハルOS ／ 塾・教室の先生用
         </p>
         <h1 className="mt-2 text-2xl font-black">先生用ダッシュボード</h1>
@@ -113,7 +115,8 @@ export default async function JukuDashboardPage({
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 text-[#15172B] sm:px-6">
-      <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
+      <JukuNav here="dashboard" k={k} />
+      <p className="m-0 mt-5 text-xs font-black tracking-wider text-[#1533B8]">
         アオハルOS ／ 塾・教室の先生用
       </p>
       <h1 className="mt-1 text-[24px] font-black leading-snug">
@@ -296,6 +299,29 @@ export default async function JukuDashboardPage({
         </>
       )}
 
+      {/* 2026-12-26：生徒さんに配る2つの URL（コードを入れるページと、生徒のページ） */}
+      <section className="mt-6 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4">
+        <h2 className="m-0 text-[15px] font-black">生徒さんに配るもの</h2>
+        <dl className="m-0 mt-2 grid gap-2 text-[13.5px] leading-relaxed">
+          <div>
+            <dt className="font-black">① はじめに1回：招待コードを入れるページ</dt>
+            <dd className="m-0 select-all break-all font-mono text-[13px] text-[#1533B8]">
+              https://app.bluespring.co.jp/juku/code?c={pass.code}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-black">② 毎回：生徒のページ（つぎの回・教科の単元・AIを、ここから開く）</dt>
+            <dd className="m-0 select-all break-all font-mono text-[13px] text-[#1533B8]">
+              https://app.bluespring.co.jp/juku/home
+            </dd>
+          </div>
+        </dl>
+        <p className="m-0 mt-1 text-[12.5px] text-[#5A5D75]">
+          ②は、ホーム画面に追加（ブックマーク）してもらうと、次から迷いません。料金や先生用のメニューは出ません。
+        </p>
+        <RememberDashboard k={k!} />
+      </section>
+
       {/* 2026-12-25：塾のコースとしてそのまま使える進め方（/juku/course）への入口 */}
       <section className="mt-6 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
         <h2 className="m-0 text-[15px] font-black">コースのしおり</h2>
@@ -409,7 +435,8 @@ function StudentPage({
   const stat = "rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3";
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 text-[#15172B] sm:px-6">
-      <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
+      <JukuNav here="dashboard" k={k} />
+      <p className="m-0 mt-5 text-xs font-black tracking-wider text-[#1533B8]">
         アオハルOS ／ 塾・教室の先生用{org ? ` ／ ${org}` : ""}
       </p>
       <h1 className="mt-1 text-[24px] font-black leading-snug">

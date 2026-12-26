@@ -20,7 +20,7 @@ const KEY = "aoharu.learn.picker";
 const sel =
   "min-h-[48px] w-full appearance-none rounded-[12px] border-[1.5px] border-[#15172B] bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22><path d=%22M2 4l4 4 4-4%22 fill=%22none%22 stroke=%22%2315172B%22 stroke-width=%222%22/></svg>')] bg-[length:12px] bg-[right_12px_center] bg-no-repeat px-3 pr-8 text-[15px] font-bold text-[#15172B] disabled:opacity-50";
 
-export function UnitPicker({ entries, grades }: { entries: PickerEntry[]; grades: string[] }) {
+export function UnitPicker({ entries, grades, title = "まずは、あなたに合う単元から" }: { entries: PickerEntry[]; grades: string[]; /** 上の見出し（塾の生徒のページでは言い方を変える） */ title?: string }) {
   const [grade, setGrade] = useState("");
   const [subject, setSubject] = useState("");
   const [unit, setUnit] = useState("");
@@ -50,7 +50,7 @@ export function UnitPicker({ entries, grades }: { entries: PickerEntry[]; grades
 
   return (
     <div className="flex w-full max-w-[520px] flex-col gap-2 rounded-[16px] bg-white/10 p-3">
-      <p className="m-0 text-[12.5px] font-bold text-[#FFE45C]">まずは、あなたに合う単元から</p>
+      <p className="m-0 text-[12.5px] font-bold text-[#FFE45C]">{title}</p>
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1 text-[11px] font-bold text-[#DDE3FA]">
           学年

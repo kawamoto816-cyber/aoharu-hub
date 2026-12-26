@@ -171,6 +171,12 @@ export default async function AdminPage({
             お試し用の招待コード →
           </Link>
           <Link
+            href="/admin/juku-ryokin"
+            className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-bold text-indigo-700"
+          >
+            塾の料金を分ける案 →
+          </Link>
+          <Link
             href="/admin/voices"
             className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-bold text-indigo-700"
           >

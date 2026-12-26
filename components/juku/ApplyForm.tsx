@@ -31,6 +31,8 @@ export function ApplyForm({
   today,
   maxDate,
   now,
+  students0,
+  start0,
 }: {
   k?: string;
   org0: string;
@@ -39,12 +41,15 @@ export function ApplyForm({
   today: string;
   maxDate: string;
   now: number;
+  /** お見積もり（/juku/mitsumori）から来たときの人数と開始日 */
+  students0?: number;
+  start0?: string;
 }) {
   const [org, setOrg] = useState(org0);
   const [students, setStudents] = useState(
-    String(Math.max(MIN_STUDENTS, members.length - 1)),
+    String(students0 ?? Math.max(MIN_STUDENTS, members.length - 1)),
   );
-  const [start, setStart] = useState(today);
+  const [start, setStart] = useState(start0 ?? today);
   const [drop, setDrop] = useState<number[]>([]);
   const [agree, setAgree] = useState(false);
   const [sending, setSending] = useState(false);

@@ -1,0 +1,176 @@
+import Link from "next/link";
+import { CourseNext } from "@/components/juku/CourseCheck";
+import { UnitPicker } from "@/components/learn/UnitPicker";
+import { SmartSignUpButton } from "@/components/SmartSignUpButton";
+import { AIS, SOGO_TELL, SOGO_TOTAL, type AiKey } from "@/lib/juku/course";
+import { sessionTitles } from "@/lib/juku/course-topics";
+import { PICKER_GRADES, pickerData } from "@/lib/learn/picker";
+
+// 塾・教室の生徒のホーム（/juku/home）の中身（2026-12-26）。
+// 招待コードを入れた生徒が、ここだけ開けば「きょうすること」に行けるようにする。
+// 決まり：料金・有料プランの話は書かない（生徒あてに有料を勧めない）。先生用のメニューも出さない。合格・成績は約束しない。
+
+export type JukuHomeState =
+  | { kind: "guest" }
+  | { kind: "nocode" }
+  /** 利用権を読めなかったとき（何も出さない） */
+  | { kind: "unknown" }
+  | { kind: "member"; org: string; until: string; ended: boolean };
+
+const sec = "mx-auto max-w-3xl px-4 pb-8";
+const h2 = "m-0 text-[20px] font-black leading-snug";
+const card = "mt-3 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-4 shadow-[4px_4px_0_#15172B]";
+const sub = "inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2";
+
+const MAIN_AI: { key: AiKey; what: string }[] = [
+  { key: "tensakun", what: "志望理由書・小論文を出して、採点と直し方を受け取る" },
+  { key: "mensatsu", what: "AIの面接官と、面接の練習をする" },
+  { key: "shiboriyu", what: "質問に答えて、志望理由書の材料と構成をつくる" },
+];
+
+const KYOKA_LINKS: { label: string; href: string }[] = [
+  { label: "学年ごとの総復習（まとめテスト）", href: "/learn/gakunen" },
+  { label: "さかのぼり（前の学年の、どこにもどるか）", href: "/learn/sakanobori" },
+  { label: "音声で進む授業の一覧", href: "/learn/jugyo" },
+  { label: "全部の単元（教科の地図）", href: "/learn/school" },
+];
+
+export function JukuHomeView({ state }: { state: JukuHomeState }) {
+  const org = state.kind === "member" && state.org ? state.org : "";
+  return (
+    <main className="flex-1 bg-[#FBF8EE] text-[#15172B]">
+      <section className="mx-auto max-w-3xl px-4 pb-6 pt-14">
+        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">アオハルOS ／ 塾・教室の生徒のページ</p>
+        <h1 className="mt-2 text-[26px] font-black leading-tight sm:text-[32px]">{org ? `${org} のホーム` : "塾・教室のホーム"}</h1>
+        <p className="mt-2 text-[14.5px] leading-relaxed text-[#3A3D55]">きょうすることを、ここからえらびます。まよったら、先生に聞いてください。</p>
+
+        {state.kind === "member" && !state.ended && (
+          <p className="m-0 mt-3 inline-block rounded-full border-[1.5px] border-[#15172B] bg-[#E7F6EC] px-3 py-1.5 text-[13px] font-bold">
+            招待コードが入っています（{state.until}まで）
+          </p>
+        )}
+        {state.kind === "member" && state.ended && (
+          <p className="m-0 mt-3 rounded-[14px] border-[1.5px] border-[#B42318] bg-white p-3 text-[13.5px] font-bold leading-relaxed text-[#B42318]">
+            招待コードの期限が切れています（{state.until}まで）。続けて使うときは、先生に聞いてください。
+          </p>
+        )}
+        {state.kind === "nocode" && (
+          <div className="mt-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFE45C] p-3">
+            <p className="m-0 text-[14px] font-black">このアカウントには、招待コードが入っていません</p>
+            <p className="m-0 mt-0.5 text-[13px] leading-relaxed">
+              先生から受け取ったコードを入れると、学習のようすが先生に届くようになります。前に入れたコードの期限が切れたときは、先生に聞いてください。
+            </p>
+            <Link href="/juku/code" className="mt-2 inline-flex min-h-[48px] items-center rounded-[12px] bg-[#15172B] px-5 text-[14px] font-black text-white no-underline">
+              招待コードを入れる
+            </Link>
+          </div>
+        )}
+        {state.kind === "guest" && (
+          <div className="mt-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFE45C] p-3">
+            <p className="m-0 text-[14px] font-black">はじめに、ログインしてください</p>
+            <p className="m-0 mt-0.5 text-[13px] leading-relaxed">ログインして使うと、学習のようすが先生に届きます。はじめての人は、登録してから、先生に受け取った招待コードを入れます。</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <SmartSignUpButton
+                redirectUrl="/juku/home"
+                analyticsLocation="juku_home"
+                className="inline-flex min-h-[48px] items-center rounded-[12px] bg-[#15172B] px-5 text-[14px] font-black text-white"
+              >
+                ログイン・登録する
+              </SmartSignUpButton>
+              <Link
+                href="/juku/code"
+                className="inline-flex min-h-[48px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-5 text-[14px] font-black text-[#15172B] no-underline"
+              >
+                招待コードを入れる
+              </Link>
+            </div>
+          </div>
+        )}
+      </section>
+
+      <section id="sogo" className={`${sec} scroll-mt-4`}>
+        <h2 className={h2}>
+          総合型選抜コース <span className="text-[14px] font-bold text-[#3A3D55]">全{SOGO_TOTAL}回</span>
+        </h2>
+        <div className={card}>
+          <p className="m-0 text-[13.5px] leading-relaxed text-[#3A3D55]">
+            志望理由書・小論文・面接の準備を、1回ずつ進めます。毎回「カードで学ぶ → AIで試す → 先生と確かめる」の順です。
+          </p>
+          <div className="mt-3">
+            <CourseNext sessions={sessionTitles()} base="/juku/home/sogo" />
+          </div>
+          <Link href="/juku/home/sogo" className={sub}>
+            全{SOGO_TOTAL}回の一覧を見る →
+          </Link>
+        </div>
+      </section>
+
+      <section id="kyoka" className={`${sec} scroll-mt-4`}>
+        <h2 className={h2}>
+          教科の学習 <span className="text-[14px] font-bold text-[#3A3D55]">5教科・小学校〜高校</span>
+        </h2>
+        <div className={card}>
+          <p className="m-0 text-[13.5px] leading-relaxed text-[#3A3D55]">先生と決めた単元を、「授業 → 練習 → 単元模試」の順に進めます。家でも、同じアカウントで続きができます。</p>
+          <div className="mt-3 rounded-[16px] bg-[#1533B8] p-2">
+            <UnitPicker entries={pickerData()} grades={PICKER_GRADES} title="先生と決めた単元を、ここからえらぶ" />
+          </div>
+          <ul className="m-0 mt-2 grid list-none gap-x-5 p-0 sm:grid-cols-2">
+            {KYOKA_LINKS.map((x) => (
+              <li key={x.href}>
+                <Link href={x.href} className={sub}>
+                  {x.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="ai" className={`${sec} scroll-mt-4`}>
+        <h2 className={h2}>よく使うAI</h2>
+        <ul className="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-3">
+          {MAIN_AI.map((x) => (
+            <li key={x.key}>
+              <a
+                href={AIS[x.key].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-full min-h-[64px] flex-col rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3 text-[#15172B] no-underline"
+              >
+                <span className="text-[16px] font-black">{AIS[x.key].name} ↗</span>
+                <span className="mt-0.5 text-[12.5px] leading-relaxed text-[#3A3D55]">{x.what}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <details className="mt-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3">
+          <summary className="flex min-h-[44px] cursor-pointer list-none items-center text-[14px] font-black text-[#1533B8]">11のAIを、ぜんぶ見る</summary>
+          <ul className="m-0 mt-1 grid list-none gap-1 p-0">
+            {(Object.keys(AIS) as AiKey[]).map((k) => (
+              <li key={k} className="border-t border-[#E4E2D8] py-1.5">
+                <a href={AIS[k].url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-[14.5px] font-black text-[#1533B8] underline underline-offset-2">
+                  {AIS[k].name} ↗
+                </a>
+                <span className="block text-[12.5px] leading-relaxed text-[#3A3D55]">{AIS[k].does}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 pb-14">
+        <div className="rounded-2xl border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
+          <h2 className="m-0 text-[16px] font-black">使うときの約束</h2>
+          <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed">
+            {SOGO_TELL.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+        <p className="mt-4 text-[12.5px] leading-relaxed text-[#5A5D73]">
+          先生に見えるのは、あなたが決めた名前と、学習のようす（添削・面接練習・AIを使った日と回数、単元ごとの解いた数と正解の割合、単元模試・模試の得点）です。書いた文章の中身、自己分析のAIで話したこと、メールアドレスは、先生には見えません。
+        </p>
+      </section>
+    </main>
+  );
+}

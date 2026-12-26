@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
-import { getEntitlement } from "@bluespring/aoharu-entitlements";
+import { getEntitlement, getOrCreateSubscription } from "@bluespring/aoharu-entitlements";
 import { APPS } from "@/lib/apps-config";
 import { PlanActions } from "@/components/PlanActions";
 import { CheckoutIntentHandler } from "@/components/CheckoutIntentHandler";
@@ -47,14 +47,18 @@ export default async function Home() {
     return <LandingPage />;
   }
 
-  const [entitlement, applications, shareToken] = await Promise.all([
+  const [entitlement, applications, shareToken, juku] = await Promise.all([
     getEntitlement(userId),
     listApplications(userId),
     getShareToken(userId),
+    // 塾・教室の招待コードで使っている人か（生徒のページ /juku/home への入口を出す。2026-12-26）。読めないときは出さない
+    getOrCreateSubscription(userId)
+      .then((r) => r.stripe_price_id?.startsWith("team_pass:") ?? false) // lib/team-pass/store.ts の TEAM_METADATA_KIND と同じ
+      .catch(() => false),
   ]);
   const shareUrl = shareToken ? `${SITE_URL}/parent-view/${shareToken}` : null;
   return (
-    <Hub plan={entitlement.plan} entitlement={entitlement} applications={applications} shareUrl={shareUrl} />
+    <Hub plan={entitlement.plan} entitlement={entitlement} applications={applications} shareUrl={shareUrl} juku={juku} />
   );
 }
 
@@ -67,11 +71,14 @@ function Hub({
   entitlement,
   applications,
   shareUrl,
+  juku,
 }: {
   plan: "free" | "pro" | "max";
   entitlement: Awaited<ReturnType<typeof getEntitlement>>;
   applications: Application[];
   shareUrl: string | null;
+  /** 塾・教室の招待コードで使っている人か */
+  juku: boolean;
 }) {
   const periodEnd = formatDate(entitlement.currentPeriodEnd);
 
@@ -86,6 +93,21 @@ function Hub({
       <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
         マイページ
       </h1>
+
+      {juku && (
+        <Link
+          href="/juku/home"
+          className="mt-6 flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border-2 border-[#15172B] bg-[#FFE45C] px-5 py-3 text-[#15172B] no-underline"
+        >
+          <span>
+            <span className="block text-xs font-bold">塾・教室の招待コードで使っている人へ</span>
+            <span className="block text-base font-bold">塾・教室の生徒のページを開く</span>
+          </span>
+          <span aria-hidden="true" className="text-lg font-bold">
+            →
+          </span>
+        </Link>
+      )}
 
       <LearnResumeCard topics={resumeTopics()} />
 

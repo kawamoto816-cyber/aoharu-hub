@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JukuNav } from "@/components/juku/JukuNav";
 import { KYOKA_LESSON, KYOKA_RULES, KYOKA_STEPS } from "@/lib/juku/course";
 
 // /juku/course/kyoka：塾・教室がそのまま使える「教科の個別指導コース」のしおり（2026-12-25）。
@@ -18,8 +19,9 @@ const label = "m-0 text-[11.5px] font-black text-[#1533B8]";
 export default function KyokaCoursePage() {
   return (
     <main className="flex-1 bg-[#FBF8EE] text-[#15172B]">
-      <section className="mx-auto max-w-3xl px-4 pb-8 pt-10 sm:pt-14">
-        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">
+      <section className="mx-auto max-w-3xl px-4 pb-8 pt-8">
+        <JukuNav here="course" />
+        <p className="m-0 mt-5 text-xs font-black tracking-wider text-[#1533B8]">
           <Link href="/juku/course" className="text-[#1533B8]">
             アオハルOS ／ 塾・教室のコースのしおり
           </Link>
@@ -50,6 +52,13 @@ export default function KyokaCoursePage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-10">
+        <p className="m-0 mb-5 rounded-xl border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-3 text-[13.5px] leading-relaxed">
+          生徒さんが単元をえらぶ場所は、{" "}
+          <Link href="/juku/home#kyoka" className="font-black text-[#1533B8] underline underline-offset-2">
+            生徒のページ
+          </Link>{" "}
+          の「教科の学習」です。学年・教科・単元をえらぶと、その単元の授業が開きます。
+        </p>
         <h2 className={h2}>6つのステップ</h2>
         <ol className="m-0 mt-3 grid list-none gap-2.5 p-0">
           {KYOKA_STEPS.map((s) => (

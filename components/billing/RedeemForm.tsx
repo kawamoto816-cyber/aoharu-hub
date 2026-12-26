@@ -79,12 +79,23 @@ export function RedeemForm({ initialCode }: { initialCode: string }) {
           {until}
           まで、全機能を回数の制限なく使えます。反映まで数分かかることがあります。
         </p>
-        <Link
-          href="/tensaku"
-          className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[#15172B] px-5 text-sm font-bold text-white no-underline"
-        >
-          さっそく添削する
-        </Link>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href="/juku/home"
+            className="inline-flex min-h-[48px] items-center rounded-xl bg-[#15172B] px-5 text-sm font-bold text-white no-underline"
+          >
+            生徒のページへ進む
+          </Link>
+          <Link
+            href="/tensaku"
+            className="inline-flex min-h-[48px] items-center rounded-xl border-[1.5px] border-[#15172B] bg-white px-5 text-sm font-bold text-[#15172B] no-underline"
+          >
+            さっそく添削する
+          </Link>
+        </div>
+        <p className="mb-0 mt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
+          「生徒のページ」は、つぎの回・教科の単元・AIを開く入口です。ホーム画面に追加（ブックマーク）しておくと便利です。
+        </p>
       </div>
     );
   }

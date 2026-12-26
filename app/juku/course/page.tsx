@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JukuNav } from "@/components/juku/JukuNav";
 import { KYOKA_STEPS, SOGO_STAGES, SOGO_TOTAL } from "@/lib/juku/course";
 
 // /juku/course：塾・教室の「コースのしおり」の入口（2026-12-25）。
@@ -23,8 +24,9 @@ const PDFS: { t: string; d: string; f: string }[] = [
 export default function JukuCoursePage() {
   return (
     <main className="flex-1 bg-[#FBF8EE] text-[#15172B]">
-      <section className="mx-auto max-w-3xl px-4 pb-8 pt-10 sm:pt-14">
-        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">アオハルOS ／ 塾・教室の先生へ</p>
+      <section className="mx-auto max-w-3xl px-4 pb-8 pt-8">
+        <JukuNav here="course" />
+        <p className="m-0 mt-5 text-xs font-black tracking-wider text-[#1533B8]">アオハルOS ／ 塾・教室の先生へ</p>
         <h1 className="mt-2 text-[26px] font-black leading-tight sm:text-[32px]">コースのしおり</h1>
         <p className="mt-3 text-[14.5px] leading-relaxed text-[#3A3D55]">
           アオハルOSを、塾・教室のコースとしてそのまま使うための進め方です。回ごとにすること、先生が見ること、保護者へのご案内のひな形までをまとめています。回数や名前は、教室に合わせて変えてお使いください。
@@ -52,7 +54,25 @@ export default function JukuCoursePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 pb-14">
+      <section className="mx-auto max-w-3xl px-4 pb-10">
+        <div className="rounded-2xl border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
+          <h2 className="m-0 text-[17px] font-black leading-snug">生徒さんには、「生徒のページ」を配ります</h2>
+          <p className="m-0 mt-1 text-[13.5px] leading-relaxed text-[#3A3D55]">
+            生徒さんが開くのは、先生用のしおりではなく、生徒のページです。総合型選抜コースのつぎの回、教科の単元、よく使うAIを、1か所から開けます。料金や先生用のメニューは出ません。
+          </p>
+          <p className="m-0 mt-2 select-all break-all rounded-lg border border-[#15172B]/30 bg-white px-3 py-2 font-mono text-[13px]">https://app.bluespring.co.jp/juku/home</p>
+          <p className="m-0 mt-1 flex flex-wrap gap-x-5">
+            <Link href="/juku/home" className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2">
+              生徒のページを見る
+            </Link>
+            <Link href="/juku/home/sogo/1" className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2">
+              回ごとのページの例（第1回）
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section id="shiryo" className="mx-auto max-w-3xl scroll-mt-4 px-4 pb-14">
         <h2 className="m-0 text-[20px] font-black leading-snug">印刷して使える資料（PDF）</h2>
         <ul className="m-0 mt-3 grid list-none gap-2 p-0">
           {PDFS.map((x) => (
@@ -75,7 +95,11 @@ export default function JukuCoursePage() {
           ))}
         </ul>
         <p className="mt-4 text-[12.5px] leading-relaxed text-[#5A5D73]">
-          資料は、授業や保護者へのご案内のために、印刷・配布していただけます。料金とお申し込みは
+          資料は、授業や保護者へのご案内のために、印刷・配布していただけます。料金は
+          <Link href="/juku/mitsumori" className="font-bold text-[#1533B8] underline underline-offset-2">
+            お見積もり
+          </Link>
+          と
           <Link href="/juku#ryokin" className="font-bold text-[#1533B8] underline underline-offset-2">
             塾・教室向けのご案内
           </Link>

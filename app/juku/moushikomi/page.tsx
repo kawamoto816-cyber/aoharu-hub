@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplyForm } from "@/components/juku/ApplyForm";
 import { isEnded, isMonthlyOpen } from "@/lib/team-pass/monthly";
+import { cleanStudents } from "@/lib/team-pass/estimate";
 import { APPLY_MAILTO } from "@/lib/team-pass/pricing";
-import { jstDate, MAX_AHEAD_DAYS } from "@/lib/team-pass/schedule";
+import { checkStart, jstDate, MAX_AHEAD_DAYS } from "@/lib/team-pass/schedule";
 import { getTeamPassByManagerKey } from "@/lib/team-pass/store";
 
 // /juku/moushikomi：塾向けの月払いの本契約の申し込み。
 // ?k=<先生用ページの鍵> つきで開くと、いまの招待コードと生徒さんを引きつぐ（先生用のページからリンクする）。
+// ?n=<人数>&d=<開始日> は、お見積もり（/juku/mitsumori）から来たときの初めの値。おかしな値は使わない。
 export const metadata: Metadata = {
   title: "塾向けプランのお申し込み｜アオハルOS",
   description:
@@ -21,9 +23,9 @@ const nowMs = () => Date.now();
 export default async function JukuApplyPage({
   searchParams,
 }: {
-  searchParams: Promise<{ k?: string }>;
+  searchParams: Promise<{ k?: string; n?: string; d?: string }>;
 }) {
-  const { k } = await searchParams;
+  const { k, n, d } = await searchParams;
   const open = isMonthlyOpen();
   const pass = open && k ? await getTeamPassByManagerKey(k).catch(() => null) : null;
   const active = pass?.monthly && !isEnded(pass);
@@ -70,6 +72,8 @@ export default async function JukuApplyPage({
           today={jstDate(now)}
           maxDate={jstDate(now + MAX_AHEAD_DAYS * 86400000)}
           now={now}
+          students0={cleanStudents(n) ?? undefined}
+          start0={d && checkStart(d, now) ? d : undefined}
         />
       )}
       <Link

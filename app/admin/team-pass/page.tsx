@@ -52,6 +52,17 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
         営業メールに「試す」と返信をくれた塾・学校に渡すコードを出します。支払いは通りません。生徒と先生が、それぞれのアカウントで{" "}
         <code className="rounded bg-slate-100 px-1">/juku/code</code> にコードを入れると、期限まで全機能が使えます。
       </p>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold">
+        <Link href="/juku/mitsumori" className="text-indigo-600 underline underline-offset-2">
+          お見積もりのページ（先生に送れます）
+        </Link>
+        <Link href="/juku/home" className="text-indigo-600 underline underline-offset-2">
+          生徒のページ
+        </Link>
+        <Link href="/admin/juku-ryokin" className="text-indigo-600 underline underline-offset-2">
+          料金を分ける案（社内用）
+        </Link>
+      </p>
 
       {error && <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm font-bold text-red-700">{error}</p>}
       {just && (
