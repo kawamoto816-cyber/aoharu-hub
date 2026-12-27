@@ -124,6 +124,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
+      // 塾・教室・学校向け 導入のご案内（2026-12-27）
+      url: `${base}/donyu`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${base}/guide`,
       lastModified: now,
       changeFrequency: "daily",

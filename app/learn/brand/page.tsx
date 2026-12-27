@@ -31,7 +31,7 @@ const ROLES = [
   ["生徒", "単元を、ためす → わかる → 教える の順で進める。まちがえたら、さかのぼる。", [["/learn/hajime", "60秒でためす"]]],
   ["保護者", "お子さんが送る成果カード（名前は入りません）で、きょう進めた単元を見る。有料のサービスの案内も、こちらにまとめています。", [["/learn/hogosha", "保護者の方へ"]]],
   ["学校の先生", "授業で使う1枚ガイドなどのひな形を、無料で印刷する。単元ごとに、確認の問いの印刷・教室での提示・リンクの配布ができます。登録はいりません。", [["/learn/sensei", "先生向けのひな形"]]],
-  ["塾・教室", "全単元を教材として使い、先生用のページで生徒の学習を一覧で見る。", [["/juku", "塾・教室向けのご案内"]]],
+  ["塾・教室", "全単元を教材として使い、先生用のページで生徒の学習を一覧で見る。", [["/juku", "塾・教室向けのご案内"], ["/donyu", "導入のご案内（学校の方も）"]]],
 ] as const;
 
 export default function BrandPage() {
@@ -78,7 +78,7 @@ export default function BrandPage() {
               <p className="m-0 text-[15px] font-black">{who}</p>
               <p className="m-0 mt-1 text-[14px] leading-relaxed">{what}</p>
               {links.map(([href, label]) => (
-                <Link key={href} href={href} className="mt-1.5 inline-block text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+                <Link key={href} href={href} className="mr-4 mt-1.5 inline-block text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
                   {label} →
                 </Link>
               ))}

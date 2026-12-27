@@ -152,7 +152,7 @@ const EXAMPLES: SeatCount[] = [
 const FAQ: { q: string; a: string }[] = [
   {
     q: "まず試してから決めたい",
-    a: "生徒10人＋先生1人で、30日間、すべての機能（両方の席と同じ中身）を無料でお試しいただけます。pr@bluespring.co.jp に「試す」とメールをお送りください。招待コードと先生用のページをお送りします。お支払いの登録は要らず、期限後の請求もありません。",
+    a: "生徒10人＋先生1人で、30日間、すべての機能（両方の席と同じ中身）を無料でお試しいただけます。pr@bluespring.co.jp に「試す」とメールをお送りいただくか、「導入のご案内」のページのフォームからお申し込みください。招待コードと先生用のページをお送りします。お支払いの登録は要らず、期限後の請求もありません。",
   },
   {
     q: "生徒の名簿を出す必要はありますか？",
@@ -257,6 +257,13 @@ export default function JukuPage() {
             まず無料でためす（30日）
           </a>
         </div>
+        <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#3A3D55]">
+          学校・サポート校・学童の方や、無料とのちがい・導入の流れ・確かめることを1ページで見たい方は、
+          <Link href="/donyu" className="font-bold text-[#1533B8] underline underline-offset-2">
+            導入のご案内
+          </Link>
+          へ。
+        </p>
       </section>
 
       <section className={sec}>
@@ -793,12 +800,20 @@ export default function JukuPage() {
           <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
             生徒10人＋先生1人で、30日間、すべての機能（両方の席と同じ中身）をお使いいただけます。お支払いの登録は要らず、期限後に請求することもありません。
           </p>
-          <a
-            href="mailto:pr@bluespring.co.jp?subject=%E3%82%A2%E3%82%AA%E3%83%8F%E3%83%ABOS%20%E7%84%A1%E6%96%99%E3%81%8A%E8%A9%A6%E3%81%97%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF&body=%E8%A9%A6%E3%81%99%0A%0A%E5%A1%BE%E3%83%BB%E6%95%99%E5%AE%A4%E3%81%AE%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A"
-            className="mt-3 inline-flex min-h-[48px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-5 text-[14px] font-black text-[#15172B] no-underline"
-          >
-            「試す」とメールを送る（pr@bluespring.co.jp）
-          </a>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <a
+              href="mailto:pr@bluespring.co.jp?subject=%E3%82%A2%E3%82%AA%E3%83%8F%E3%83%ABOS%20%E7%84%A1%E6%96%99%E3%81%8A%E8%A9%A6%E3%81%97%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF&body=%E8%A9%A6%E3%81%99%0A%0A%E5%A1%BE%E3%83%BB%E6%95%99%E5%AE%A4%E3%81%AE%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A"
+              className="inline-flex min-h-[48px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-5 text-[14px] font-black text-[#15172B] no-underline"
+            >
+              「試す」とメールを送る（pr@bluespring.co.jp）
+            </a>
+            <Link
+              href="/donyu#moushikomi"
+              className="inline-flex min-h-[48px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-[#15172B] px-5 text-[14px] font-black text-white no-underline"
+            >
+              フォームで申し込む →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -823,6 +838,10 @@ export default function JukuPage() {
           株式会社ブルースプリング ／ pr@bluespring.co.jp ／{" "}
           <Link href="/legal/tokushoho" className="underline">
             特定商取引法に基づく表記
+          </Link>{" "}
+          ／{" "}
+          <Link href="/donyu" className="underline">
+            塾・教室・学校向け 導入のご案内
           </Link>
         </p>
       </section>

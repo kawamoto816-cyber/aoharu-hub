@@ -134,6 +134,13 @@ export default function Page() {
         )}
       </section>
       <p className="m-0 mt-8 text-[13px] leading-[1.8] text-[#3A3D55]">
+        先生用のページで生徒さんの進み具合を見る・課題を出すしくみ（教室版）は、
+        <Link href="/donyu" className="font-bold text-[#1533B8] underline underline-offset-2">
+          塾・教室・学校向け 導入のご案内
+        </Link>
+        にまとめています。
+      </p>
+      <p className="m-0 mt-2 text-[13px] leading-[1.8] text-[#3A3D55]">
         学校や教室でまとめて使いたい、取材したいなどのご相談は
         <Link
           href="/learn/contact?p=school&from=/learn/sensei"

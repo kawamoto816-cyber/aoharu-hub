@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ORG_MAX } from "@/lib/donyu/inquiry";
+import { listInquiries } from "@/lib/donyu/store";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { dashboardUrl, ensureManagerKey, listTrialTeamPasses, TEACHER_SEATS, TRIAL_MAX_STUDENTS } from "@/lib/team-pass/store";
 import { isMonthlyOpen, listMonthlyPasses, nextAmount, seatsOf } from "@/lib/team-pass/monthly";
 import { seatsLabel } from "@/lib/team-pass/pricing";
 import { issueTrialCodeAction } from "./actions";
+import { Inquiries } from "./Inquiries";
 
 // /admin/team-pass: 無料お試し用の招待コードを出す（@bluespring.co.jp でログインした人だけ）。
 // 法人営業のメールで「試す」と返信をくれた塾・学校に、支払いなしで使えるコードを1つ渡すためのページ。
 // 使い方は有料のコードと同じ（生徒・先生が /juku/code で自分のアカウントに入れる）。
 // お試しのコードは、全員が「両方の席」と同じ中身（教室版の席の種類は、月払いの本契約にだけある。lib/team-pass/seats.ts）。
+// 2026-12-27：導入のご案内（/donyu）のフォームから届いた申し込み・ご相談を、新しい順に出す（コードは自動では出さない。ここで人が確かめて出す）。
 
 export const metadata: Metadata = { title: "お試し用の招待コード｜アオハルOS", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -18,7 +22,7 @@ const day = (iso: string) => new Date(iso).toLocaleDateString("ja-JP", { timeZon
 const defaultEndsOn = () => new Date(Date.now() + 30 * 86400000 + 9 * 3600000).toISOString().slice(0, 10);
 const codeUrl = (code: string) => `https://app.bluespring.co.jp/juku/code?c=${encodeURIComponent(code)}`;
 
-export default async function AdminTeamPassPage({ searchParams }: { searchParams: Promise<{ issued?: string; error?: string }> }) {
+export default async function AdminTeamPassPage({ searchParams }: { searchParams: Promise<{ issued?: string; error?: string; org?: string }> }) {
   const admin = await isAdminUser();
   if (!admin.ok) {
     return (
@@ -31,8 +35,11 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
       </main>
     );
   }
-  const { issued, error } = await searchParams;
+  const { issued, error, org } = await searchParams;
   const passes = await listTrialTeamPasses();
+  // 導入のご相談。読めないときは、コードを出す画面まで止めない
+  const inquiries = await listInquiries().catch(() => null);
+  const orgDefault = typeof org === "string" ? org.slice(0, ORG_MAX) : "";
   const contracts = await listMonthlyPasses().catch(() => []);
   // 前に出したコードにも、先生用ダッシュボードの鍵を用意する
   for (const p of passes) await ensureManagerKey(p).catch(() => "");
@@ -51,7 +58,7 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
       </p>
       <h1 className="mt-2 text-2xl font-bold">無料お試し用の招待コード</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
-        営業メールに「試す」と返信をくれた塾・学校に渡すコードを出します。支払いは通りません。生徒と先生が、それぞれのアカウントで{" "}
+        営業メールに「試す」と返信をくれた塾・学校や、導入のご案内（/donyu）のフォームから申し込んだ塾・学校に渡すコードを出します。支払いは通りません。生徒と先生が、それぞれのアカウントで{" "}
         <code className="rounded bg-slate-100 px-1">/juku/code</code> にコードを入れると、期限まで全機能が使えます（教室版の「両方の席」と同じ中身）。
       </p>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold">
@@ -101,10 +108,10 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
         </section>
       )}
 
-      <form action={issueTrialCodeAction} className="mt-6 grid gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-3">
+      <form id="hakko" action={issueTrialCodeAction} className="mt-6 grid scroll-mt-4 gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-3">
         <label className="text-sm font-bold sm:col-span-3">
           発行先（塾・学校の名前）
-          <input name="org" required maxLength={80} placeholder="例：会津さくら学院" className={input} />
+          <input key={orgDefault} name="org" required maxLength={80} placeholder="例：会津さくら学院" defaultValue={orgDefault} className={input} />
         </label>
         <label className="text-sm font-bold">
           生徒の人数（1〜{TRIAL_MAX_STUDENTS}）
@@ -123,6 +130,8 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
           先生の分として、人数に{TEACHER_SEATS}人を足して発行します。同じ人が2回入れても1人分です。期限は最長で2027年3月31日です。
         </p>
       </form>
+
+      <Inquiries inquiries={inquiries} />
 
       <h2 className="mt-8 text-lg font-bold">月払いの本契約（{contracts.length}件）</h2>
       <p className="mt-1 text-sm text-slate-500">
