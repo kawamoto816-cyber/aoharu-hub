@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getCurrentUserId, getOrCreateSubscription } from "@bluespring/aoharu-entitlements";
 import { JukuHomeView, type JukuHomeState } from "@/components/juku/JukuHomeView";
+import { studentKadai } from "@/lib/team-pass/kadai-store";
 import { dateLabel } from "@/lib/team-pass/schedule";
 import { getTeamPass, roleOf, TEAM_METADATA_KIND } from "@/lib/team-pass/store";
 
@@ -33,7 +34,15 @@ async function loadState(): Promise<JukuHomeState> {
     const code = row.stripe_price_id?.startsWith(prefix) ? row.stripe_price_id.slice(prefix.length) : "";
     const pass = code ? await getTeamPass(code) : null;
     if (!pass || !pass.users.includes(userId)) return { kind: "nocode" };
-    return { kind: "member", org: pass.org ?? "", until: dateLabel(pass.endsAt), ended: Date.parse(pass.endsAt) < nowMs(), seat: roleOf(pass, userId) };
+    const ended = Date.parse(pass.endsAt) < nowMs();
+    // 課題が読めなくても、ページは開く
+    const kadai = ended
+      ? []
+      : await studentKadai(pass, userId).catch((e) => {
+          console.error("[juku/home] kadai", e instanceof Error ? e.message : e);
+          return [];
+        });
+    return { kind: "member", org: pass.org ?? "", until: dateLabel(pass.endsAt), ended, seat: roleOf(pass, userId), kadai };
   } catch (e) {
     console.error("[juku/home]", e instanceof Error ? e.message : e);
     return { kind: "unknown" };

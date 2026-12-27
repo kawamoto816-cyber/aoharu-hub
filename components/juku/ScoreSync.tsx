@@ -16,7 +16,7 @@ const EVERY_MS = 3 * 60 * 1000;
 function snapshot(): string | null {
   const moshi: Record<
     string,
-    { c: number; best: number; last: number; at: string }
+    { c: number; best: number; last: number; at: string; bat: string }
   > = {};
   for (const [unit, r] of Object.entries(readMoshiResults()))
     moshi[unit] = {
@@ -24,6 +24,7 @@ function snapshot(): string | null {
       best: r.bestPct,
       last: r.lastPct,
       at: r.lastAt,
+      bat: r.bestAt,
     };
   const exams = readExamResults()
     .slice(0, 30)
@@ -55,6 +56,8 @@ export function ScoreSync() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: cur,
+          // 画面を閉じるところでも送れるように（keepalive で送れるのは 64KB まで）
+          keepalive: cur.length < 60000,
         });
         // 利用者でない（member:false）ときも、同じ中身を何度も送らないように覚えておく。コードを入れたときに消す（RedeemForm）
         if (res.ok) window.localStorage.setItem(SCORE_SYNC_KEY, cur);
@@ -67,10 +70,16 @@ export function ScoreSync() {
 
     const first = window.setTimeout(sync, FIRST_MS);
     const timer = window.setInterval(sync, EVERY_MS);
+    // 単元模試を解いてすぐ閉じても、先生の「課題」に届くように
+    const onHide = () => {
+      if (document.visibilityState === "hidden") void sync();
+    };
+    document.addEventListener("visibilitychange", onHide);
     return () => {
       stopped = true;
       window.clearTimeout(first);
       window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onHide);
     };
   }, [isLoaded, isSignedIn]);
 

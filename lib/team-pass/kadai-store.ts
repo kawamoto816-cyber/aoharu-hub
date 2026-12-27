@@ -1,0 +1,306 @@
+import { randomBytes } from "node:crypto";
+import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
+import { getSetting, setSetting } from "@/lib/social/store";
+import { readAll, unitInfoOf } from "./dashboard";
+import {
+  isKadaiRule,
+  jstDate,
+  KADAI_MAX,
+  KADAI_MAX_UNITS,
+  kadaiState,
+  okDue,
+  unitState,
+  type Kadai,
+  type KadaiState,
+  type StudentKadai,
+  type Try,
+} from "./kadai";
+import { loadScores, triesOf } from "./scores";
+import { coversKyoka } from "./seats";
+import { roleOf, type TeamPass } from "./store";
+
+// 課題（今週の単元）の保存と読み出し（2026-12-27）。決まりは ./kadai.ts。
+// 保存先は app_settings の team_pass_tasks:<CODE>（招待コードごとに1行・JSON）。新しいテーブルは作らない。
+
+export class KadaiError extends Error {}
+
+const KEY = (code: string) => `team_pass_tasks:${code}`;
+
+/** 新しい順 */
+export async function listKadai(code: string): Promise<Kadai[]> {
+  const v = await getSetting(KEY(code));
+  if (!v) return [];
+  const a = JSON.parse(v) as unknown;
+  return Array.isArray(a) ? (a as Kadai[]) : [];
+}
+const save = (code: string, list: Kadai[]) =>
+  setSetting(KEY(code), JSON.stringify(list));
+
+const nameOf = (pass: TeamPass, no: number) => {
+  const u = pass.users[no - 1];
+  return u ? pass.names?.[u] || `${no}人目` : null;
+};
+/** 画面の番号と名前から、だれかを決める。一覧がずれていたら止める */
+function userAt(pass: TeamPass, no: unknown, name: unknown): string {
+  if (
+    typeof no !== "number" ||
+    !Number.isInteger(no) ||
+    typeof name !== "string" ||
+    nameOf(pass, no) !== name
+  )
+    throw new KadaiError(
+      "生徒の一覧が新しくなっています。ページを開き直してください。",
+    );
+  return pass.users[no - 1];
+}
+
+/** 課題を出せる相手か（教科の記録が出る席の生徒。先生の席と総合型選抜の席は入れない） */
+export function canReceive(pass: TeamPass, userId: string): boolean {
+  const role = roleOf(pass, userId);
+  return role !== "teacher" && coversKyoka(role);
+}
+/** この課題の相手（いま名簿にいる人だけ） */
+export const targetsOf = (pass: TeamPass, t: Kadai): string[] =>
+  pass.users.filter(
+    (u) => canReceive(pass, u) && (t.to === "all" || t.to.includes(u)),
+  );
+
+export async function addKadai(
+  pass: TeamPass,
+  input: { units: unknown; to: unknown; due: unknown; rule: unknown },
+  now = Date.now(),
+): Promise<Kadai> {
+  if (Date.parse(pass.endsAt) <= now)
+    throw new KadaiError(
+      "招待コードの期限が切れているので、課題を出せません。",
+    );
+  const units = [
+    ...new Set(Array.isArray(input.units) ? (input.units as unknown[]) : []),
+  ].filter((u): u is string => typeof u === "string");
+  const { canAssign } = await import("./kadai-units");
+  if (!units.length || units.length > KADAI_MAX_UNITS || !units.every(canAssign))
+    throw new KadaiError(`単元を1〜${KADAI_MAX_UNITS}つ選んでください。`);
+  if (!okDue(input.due, jstDate(now)))
+    throw new KadaiError("期限の日を、きょうから180日先までで選んでください。");
+  if (!isKadaiRule(input.rule))
+    throw new KadaiError("「できた」の基準を選んでください。");
+  let to: Kadai["to"] = "all";
+  if (input.to !== "all") {
+    const list = Array.isArray(input.to) ? input.to.slice(0, 300) : [];
+    to = [
+      ...new Set(
+        list.map((x) => {
+          const o = (x && typeof x === "object" ? x : {}) as Record<
+            string,
+            unknown
+          >;
+          return userAt(pass, o.no, o.name);
+        }),
+      ),
+    ].filter((u) => canReceive(pass, u));
+    if (!to.length) throw new KadaiError("課題を出す生徒を選んでください。");
+  }
+  const list = await listKadai(pass.code);
+  if (list.length >= KADAI_MAX)
+    throw new KadaiError(
+      `課題は${KADAI_MAX}個まで残せます。終わった課題を消してから、出してください。`,
+    );
+  const task: Kadai = {
+    id: randomBytes(6).toString("hex"),
+    units,
+    to,
+    due: input.due,
+    rule: input.rule,
+    at: new Date(now).toISOString(),
+  };
+  await save(pass.code, [task, ...list]);
+  return task;
+}
+
+async function change(
+  pass: TeamPass,
+  id: unknown,
+  f: (t: Kadai) => Kadai | null,
+): Promise<void> {
+  const list = await listKadai(pass.code);
+  const i = list.findIndex((t) => t.id === id);
+  if (i < 0)
+    throw new KadaiError("この課題は、もうありません。ページを開き直してください。");
+  const next = f(list[i]);
+  await save(
+    pass.code,
+    next ? list.map((t, j) => (j === i ? next : t)) : list.filter((_, j) => j !== i),
+  );
+}
+
+export const removeKadai = (pass: TeamPass, id: unknown) =>
+  change(pass, id, () => null);
+
+export const setKadaiDue = (
+  pass: TeamPass,
+  id: unknown,
+  due: unknown,
+  now = Date.now(),
+) =>
+  change(pass, id, (t) => {
+    if (!okDue(due, jstDate(now)))
+      throw new KadaiError("期限の日を、きょうから180日先までで選んでください。");
+    return { ...t, due };
+  });
+
+/** 紙でやった分などを、先生が手で「できた」にする・もどす */
+export const setKadaiHand = (
+  pass: TeamPass,
+  id: unknown,
+  who: { no: unknown; name: unknown },
+  unit: unknown,
+  on: boolean,
+) =>
+  change(pass, id, (t) => {
+    const u = userAt(pass, who.no, who.name);
+    if (typeof unit !== "string" || !t.units.includes(unit))
+      throw new KadaiError("単元が見つかりませんでした。");
+    const mine = (t.hand?.[u] ?? []).filter((x) => x !== unit);
+    if (on) mine.push(unit);
+    const hand = { ...(t.hand ?? {}) };
+    if (mine.length) hand[u] = mine;
+    else delete hand[u];
+    return { ...t, hand };
+  });
+
+// ---- できたかどうか ----
+
+export interface KadaiCell {
+  unit: string;
+  state: KadaiState;
+  /** 先生が手で「できた」にした */
+  hand: boolean;
+  /** 課題を出したあとの、単元模試の最高点（%）。まだなら null */
+  best: number | null;
+  /** 課題を出したあとに解いた数 */
+  solved: number;
+}
+export interface KadaiPerson {
+  no: number;
+  name: string;
+  state: KadaiState;
+  cells: KadaiCell[];
+}
+export interface KadaiView {
+  task: Kadai;
+  /** 期限の日を過ぎたか */
+  late: boolean;
+  units: { id: string; name: string; where: string }[];
+  /** まだ → とちゅう → できた の順 */
+  people: KadaiPerson[];
+  count: Record<KadaiState, number>;
+}
+
+const ORDER: Record<KadaiState, number> = { yet: 0, doing: 1, done: 2 };
+
+/** 課題と記録を合わせる。only を渡すと、その人の分だけを読む */
+export async function viewKadai(
+  pass: TeamPass,
+  tasks: Kadai[],
+  only?: string,
+  now = Date.now(),
+): Promise<KadaiView[]> {
+  if (!tasks.length) return [];
+  const today = jstDate(now);
+  const targets = tasks.map((t) =>
+    targetsOf(pass, t).filter((u) => !only || u === only),
+  );
+  const users = [...new Set(targets.flat())];
+  const units = [...new Set(tasks.flatMap((t) => t.units))];
+  const first = tasks.reduce((a, t) => (t.at < a ? t.at : a), tasks[0].at);
+  const log = users.length
+    ? await readAll<{ user_id: string; at: string; unit: string; solved: number }>(
+        (from, to) =>
+          getSupabaseAdmin()
+            .from("station_learn_log")
+            .select("user_id,at,unit,solved")
+            .in("user_id", users)
+            .in("unit", units)
+            .gte("at", first)
+            .order("at", { ascending: false })
+            .order("user_id")
+            .order("unit")
+            .range(from, to),
+      )
+    : [];
+  const byUser = new Map<string, typeof log>();
+  for (const x of log) {
+    const a = byUser.get(x.user_id);
+    if (a) a.push(x);
+    else byUser.set(x.user_id, [x]);
+  }
+  const scores = await loadScores(users);
+
+  return tasks.map((task, i) => {
+    const since = Date.parse(task.at);
+    const people = targets[i].map((u): KadaiPerson => {
+      const no = pass.users.indexOf(u) + 1;
+      const rows = byUser.get(u) ?? [];
+      const cells = task.units.map((unit): KadaiCell => {
+        const solved = rows.reduce(
+          (a, x) =>
+            x.unit === unit && Date.parse(x.at) >= since ? a + x.solved : a,
+          0,
+        );
+        const m = scores.get(u)?.moshi[unit];
+        const tries: Try[] = m ? triesOf(m) : [];
+        const mine = tries.filter((t) => Date.parse(t.at) >= since);
+        const hand = (task.hand?.[u] ?? []).includes(unit);
+        return {
+          unit,
+          state: hand ? "done" : unitState(task.rule, task.at, solved, tries),
+          hand,
+          best: mine.length ? Math.max(...mine.map((t) => t.pct)) : null,
+          solved,
+        };
+      });
+      return {
+        no,
+        name: nameOf(pass, no)!,
+        state: kadaiState(cells.map((c) => c.state)),
+        cells,
+      };
+    });
+    const count = { done: 0, doing: 0, yet: 0 };
+    for (const p of people) count[p.state]++;
+    return {
+      task,
+      late: task.due < today,
+      units: task.units.map((id) => ({ id, ...unitInfoOf(id) })),
+      people: people.sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.no - b.no),
+      count,
+    };
+  });
+}
+
+/** 期限を過ぎてからも出しておく日数（まだできていない課題だけ） */
+const LATE_DAYS = 30;
+
+/** 生徒のページに出す課題：期限がまだの課題と、期限を過ぎてできていない課題（30日まで）。期限の近い順 */
+export async function studentKadai(
+  pass: TeamPass,
+  userId: string,
+  now = Date.now(),
+): Promise<StudentKadai[]> {
+  const oldest = jstDate(now - LATE_DAYS * 86400000);
+  const tasks = (await listKadai(pass.code)).filter(
+    (t) => t.due >= oldest && targetsOf(pass, t).includes(userId),
+  );
+  const views = await viewKadai(pass, tasks, userId, now);
+  return views
+    .filter((v) => !v.late || v.people[0]?.state !== "done")
+    .sort((a, b) => a.task.due.localeCompare(b.task.due))
+    .map((v) => ({
+      id: v.task.id,
+      due: v.task.due,
+      late: v.late,
+      rule: v.task.rule,
+      at: v.task.at,
+      units: v.units.map((u, i) => ({ ...u, state: v.people[0].cells[i].state })),
+    }));
+}

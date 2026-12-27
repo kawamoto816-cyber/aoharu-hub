@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { CourseNext } from "@/components/juku/CourseCheck";
+import { KadaiToday } from "@/components/juku/KadaiToday";
 import { UnitPicker } from "@/components/learn/UnitPicker";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { AIS, SOGO_TELL, SOGO_TOTAL, type AiKey } from "@/lib/juku/course";
 import { sessionTitles } from "@/lib/juku/course-topics";
 import { PICKER_GRADES, pickerData } from "@/lib/learn/picker";
+import type { StudentKadai } from "@/lib/team-pass/kadai";
 import { coversKyoka, coversSogo, type SeatRole } from "@/lib/team-pass/seats";
 
 // 塾・教室の生徒のホーム（/juku/home）の中身（2026-12-26）。
@@ -17,7 +19,7 @@ export type JukuHomeState =
   | { kind: "nocode" }
   /** 利用権を読めなかったとき（何も出さない） */
   | { kind: "unknown" }
-  | { kind: "member"; org: string; until: string; ended: boolean; seat: SeatRole };
+  | { kind: "member"; org: string; until: string; ended: boolean; seat: SeatRole; /** 先生からの課題 */ kadai?: StudentKadai[] };
 
 const sec = "mx-auto max-w-3xl px-4 pb-8";
 const h2 = "m-0 text-[20px] font-black leading-snug";
@@ -93,6 +95,8 @@ export function JukuHomeView({ state }: { state: JukuHomeState }) {
           </div>
         )}
       </section>
+
+      {state.kind === "member" && !state.ended && !!state.kadai?.length && <KadaiToday list={state.kadai} />}
 
       {sogo && (
       <section id="sogo" className={`${sec} scroll-mt-4`}>
@@ -198,7 +202,7 @@ export function JukuHomeView({ state }: { state: JukuHomeState }) {
           先生に見えるのは、あなたが決めた名前と、学習のようす（
           {[
             sogo ? "添削・面接練習・AIを使った日と回数" : "教科のAIを使った日と回数",
-            ...(kyoka ? ["単元ごとの解いた数と正解の割合、単元模試・模試の得点"] : []),
+            ...(kyoka ? ["単元ごとの解いた数と正解の割合、単元模試・模試の得点、課題ができたかどうか"] : []),
           ].join("、")}
           ）です。書いた文章の中身、{sogo ? "自己分析のAIで話したこと、" : ""}メールアドレスは、先生には見えません。
         </p>

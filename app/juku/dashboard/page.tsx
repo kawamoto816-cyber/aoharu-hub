@@ -9,15 +9,18 @@ import {
 } from "@/lib/team-pass/dashboard";
 import type { AiDay, StudentDetail } from "@/lib/team-pass/dashboard";
 import { JukuNav, RememberDashboard } from "@/components/juku/JukuNav";
+import { KadaiBadge, KadaiList } from "@/components/juku/KadaiList";
 import { RenameForm } from "@/components/juku/RenameForm";
 import { ParentReport } from "@/components/juku/ParentReport";
 import { SeatForm } from "@/components/juku/SeatForm";
+import { dueLabel } from "@/lib/team-pass/kadai";
+import { listKadai, viewKadai, type KadaiView } from "@/lib/team-pass/kadai-store";
 import { parentReport } from "@/lib/team-pass/report";
 import { isEnded } from "@/lib/team-pass/monthly";
 import { SEAT_KEYS } from "@/lib/team-pass/pricing";
 import { dateLabel } from "@/lib/team-pass/schedule";
 import { coversKyoka, coversSogo, ROLE_NAME } from "@/lib/team-pass/seats";
-import { getTeamPassByManagerKey, seatsActive, TEACHER_SEATS } from "@/lib/team-pass/store";
+import { getTeamPassByManagerKey, seatsActive, TEACHER_SEATS, type TeamPass } from "@/lib/team-pass/store";
 
 // /juku/dashboard?k=<鍵>：塾・教室の先生用。招待コードを入れた生徒さんの学習状況（名前と回数）を見るページ。
 // 鍵（URL）を知っている人だけが見られる。鍵は、コードを出したときに先生へお渡しする。
@@ -41,6 +44,15 @@ const day = (iso: string | null) =>
 const daysAgo = (iso: string | null, now: number) =>
   iso ? Math.floor((now - Date.parse(iso)) / 86400000) : null;
 const nowMs = () => Date.now();
+/** 課題。読めないときは null（ほかの数字は出す） */
+const loadKadai = async (pass: TeamPass, only?: string): Promise<KadaiView[] | null> => {
+  try {
+    return await viewKadai(pass, await listKadai(pass.code), only);
+  } catch (e) {
+    console.error("[juku/dashboard] kadai", e instanceof Error ? e.message : e);
+    return null;
+  }
+};
 
 export default async function JukuDashboardPage({
   searchParams,
@@ -93,12 +105,19 @@ export default async function JukuDashboardPage({
           seated={seatsActive(pass)}
           d={detail}
           report={part?.missing.length ? null : report}
+          kadai={((await loadKadai(pass, pass.users[no - 1])) ?? []).filter((v) => v.people.length > 0)}
         />
       );
     }
   }
   const now = nowMs();
   const { rows, missing } = await loadDashboard(pass, now, period);
+  const kadai = await loadKadai(pass);
+  // 期限の前の課題を先に、つぎに、期限を過ぎてまだの人がいる課題（新しい順）を出す
+  const kadaiTop = [
+    ...(kadai ?? []).filter((v) => !v.late).sort((a, b) => a.task.due.localeCompare(b.task.due)),
+    ...(kadai ?? []).filter((v) => v.late && v.count.done < v.people.length).sort((a, b) => b.task.due.localeCompare(a.task.due)),
+  ].slice(0, 3);
   const active = rows.filter((r) => r.used).length;
   const quiet = rows.filter((r) => {
     const d = daysAgo(r.last, now);
@@ -216,6 +235,28 @@ export default async function JukuDashboardPage({
           </p>
         </li>
       </ul>
+
+      {/* 2026-12-27：課題（今週の単元）。総合型選抜の席だけの契約では、教科の記録が出ないので置かない */}
+      {(!seated || !plan || plan.kyoka + plan.both > 0) && (
+      <section className="mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-4">
+        <h2 className="m-0 text-[15px] font-black">課題（今週の単元）</h2>
+        {kadai === null ? (
+          <p className="m-0 mt-1 text-[13.5px] font-bold text-[#B42318]">いま、課題を読みこめません。時間をおいて開き直してください。</p>
+        ) : kadaiTop.length > 0 ? (
+          <KadaiList k={k!} views={kadaiTop} />
+        ) : (
+          <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
+            単元と期限を決めて出すと、生徒のページのいちばん上に出ます。できたかどうかは、生徒が解いた記録から自動で出ます。
+          </p>
+        )}
+        <Link
+          href={`/juku/kadai?k=${encodeURIComponent(k!)}`}
+          className="mt-3 inline-flex min-h-[48px] items-center rounded-xl bg-[#1533B8] px-5 text-[14px] font-black text-white no-underline"
+        >
+          {kadai?.length ? "課題を出す・全部の課題を見る" : "課題を出す"}
+        </Link>
+      </section>
+      )}
 
       {rows.length === 0 ? (
         <section className="mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
@@ -486,6 +527,7 @@ function StudentPage({
   seated,
   d,
   report,
+  kadai,
 }: {
   k: string;
   p: string;
@@ -495,6 +537,8 @@ function StudentPage({
   d: StudentDetail;
   /** 保護者への報告文の下書き。数字が一部読めなかったときは null */
   report: string | null;
+  /** この生徒に出した課題（新しい順） */
+  kadai: KadaiView[];
 }) {
   const th =
     "whitespace-nowrap border-b-[1.5px] border-[#15172B] px-2 py-2 text-left text-[12px] font-black";
@@ -606,6 +650,30 @@ function StudentPage({
           </>
         )}
       </ul>
+
+      {kadai.length > 0 && (
+        <section className="mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-4">
+          <h2 className="m-0 text-[15px] font-black">
+            課題（{kadai.length}件のうち、できた{kadai.filter((v) => v.people[0].state === "done").length}件）
+          </h2>
+          <ul className="m-0 mt-1 list-none p-0">
+            {kadai.slice(0, 5).map((v) => (
+              <li key={v.task.id} className="border-t border-[#C9D2F5] first:border-t-0">
+                <Link
+                  href={`/juku/kadai?k=${encodeURIComponent(k)}&t=${v.task.id}`}
+                  className="flex min-h-[48px] items-center justify-between gap-3 py-1 text-[14px] font-bold text-[#15172B] no-underline"
+                >
+                  <span className="min-w-0">
+                    {v.units.map((u) => u.name).join("、")}
+                    <span className="block text-[12px] text-[#5A5D75]">{dueLabel(v.task.due)}まで</span>
+                  </span>
+                  <KadaiBadge state={v.people[0].state} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {weak.length > 0 && (
         <section className="mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">

@@ -33,10 +33,11 @@ const snap = () => {
 };
 const useSavedKey = () => useSyncExternalStore(subscribe, snap, () => "");
 
-export type JukuNavHere = "dashboard" | "course" | "home" | "ryokin";
+export type JukuNavHere = "dashboard" | "kadai" | "course" | "home" | "ryokin";
 
 const ITEMS: { key: JukuNavHere; label: string; href: string }[] = [
   { key: "dashboard", label: "ダッシュボード", href: "/juku/dashboard" },
+  { key: "kadai", label: "課題", href: "/juku/kadai" },
   { key: "course", label: "コースのしおり", href: "/juku/course" },
   { key: "home", label: "生徒のページ", href: "/juku/home" },
   { key: "ryokin", label: "料金・お見積もり", href: "/juku/mitsumori" },
@@ -51,7 +52,7 @@ export function JukuNav({ here, k }: { here?: JukuNavHere; /** いま開いて�
       <span className="flex-none rounded-md bg-[#1533B8] px-2 py-1 text-[11px] font-black text-white">先生用</span>
       {ITEMS.map((x) => {
         const active = x.key === here;
-        const href = x.key === "dashboard" && key ? `/juku/dashboard?k=${encodeURIComponent(key)}` : x.href;
+        const href = (x.key === "dashboard" || x.key === "kadai") && key ? `${x.href}?k=${encodeURIComponent(key)}` : x.href;
         return (
           <Link
             key={x.key}

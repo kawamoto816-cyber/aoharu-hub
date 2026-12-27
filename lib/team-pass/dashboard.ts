@@ -80,7 +80,7 @@ const aiCovered = (app: string, seat: SeatRole) =>
 const DAY = 86400000;
 
 /** サーバーが1回に返す行数には上限があるので、続きを読みながら最大 20,000 行まで集める */
-async function readAll<T>(
+export async function readAll<T>(
   page: (
     from: number,
     to: number,
@@ -289,7 +289,7 @@ export interface StudentDetail {
 }
 
 let unitInfo: Map<string, { name: string; where: string }> | null = null;
-function unitInfoOf(unit: string) {
+export function unitInfoOf(unit: string) {
   if (!unitInfo) {
     unitInfo = new Map();
     for (const l of LEVELS)
