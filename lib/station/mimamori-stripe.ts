@@ -69,9 +69,11 @@ const idOf = (x: string | { id: string } | null | undefined): string | null => (
 /**
  * 申し込み：設定を確かめ、控えを保存して、Stripe の支払いの画面のURLを返す。
  * 受けつけていないとき・もう契約があるとき・入力がおかしいときは MimamoriError。
+ * opts.trial：受付を始める前の、ためしの申し込み（2026-12-29）。管理者かどうかは、呼ぶ側（app/api/station/mimamori/route.ts）が確かめてから渡す。
+ *   ためしでも、本物のお支払いになる（Stripe の本番の鍵のとき）。支払ったあとの流れ（控えのメール・記録・報告・解約）は、ふつうの申し込みと同じ。
  */
-export async function createApply(userId: string, input: unknown, origin: string): Promise<string> {
-  if (!MIMAMORI.open) throw new MimamoriError("お申し込みの受付は、準備中です。");
+export async function createApply(userId: string, input: unknown, origin: string, opts: { trial?: boolean } = {}): Promise<string> {
+  if (!MIMAMORI.open && !opts.trial) throw new MimamoriError("お申し込みの受付は、準備中です。");
   const c = checkConfig(input, true);
   if (!c.ok) throw new MimamoriError(c.error);
   const current = await getRecord(userId);

@@ -8,6 +8,7 @@ import { MimamoriReport } from "@/components/station/MimamoriReport";
 import { StationShell } from "@/components/station/StationShell";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
+import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { JISHU, jishuHomeHref, jishuHref } from "@/lib/station/brand";
 import { FLYER_PDF, MIMAMORI, manageUrl, sampleMails, scheduleLabel, subActive, subEnded, subLabel, type MimamoriConfig, type MimamoriSub } from "@/lib/station/mimamori";
 import { sampleReport, SAMPLE_KINDS } from "@/lib/station/mimamori-report";
@@ -26,6 +27,7 @@ import { PRO_JPY } from "@/lib/toc/scenes";
 //   ・ログイン中で、まだのアカウント … お申し込み（MIMAMORI.open が true のときだけ）
 //   ・ログインしていない … ログインの案内
 // 申し込みを受けつける前（MIMAMORI.open が false）は、ご案内だけを出して「準備中」と書く。
+//   ただし、管理者（@bluespring.co.jp でログイン中）にだけ、ためしの申し込みの画面を出す（2026-12-29。本番で1回、申し込み→メール→解約を通しで確かめるため）。
 //   そのあいだだけ、?mihon=apply（お申し込みの画面）・?mihon=manage（設定ページ）で、見本の画面を出せる（何も送らない。じゅんさんが本番で形を確かめるため）。
 // 値段・時刻の決まりは lib/station/mimamori.ts。文は、入口（components/station/JishuLanding.tsx）・特定商取引法に基づく表記と食いちがわないようにする。
 export const dynamic = "force-dynamic";
@@ -224,6 +226,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const nickOf = async (id: string) => (await getRoomMember(id).catch(() => null))?.nick ?? "";
   // 見本の画面（受付を始める前だけ）
   const mihon = !MIMAMORI.open && !paid && !parent ? sp.mihon : undefined;
+  // 受付の前の、ためしの申し込み（管理者だけ。ほかの人には「準備中」のまま）
+  const trial = !MIMAMORI.open && !!userId && !paid && !parent && !using && !mihon && (await isAdminUser().catch(() => ({ ok: false }))).ok;
 
   return (
     <StationShell here={JISHU.paid} notice={<></>} preview>
@@ -297,6 +301,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               <MimamoriResend />
             </div>
           </div>
+        ) : trial && userId ? (
+          <>
+            <p className="m-0 mb-3 rounded-[12px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFF8D6] px-3.5 py-2.5 text-[13.5px] font-bold leading-relaxed">
+              管理者にだけ見えています：受付を始める前の、ためしの申し込みです（ほかの人には「準備中」と出ています）。本物のお支払い（月額{yen(MIMAMORI.priceJpy)}円）になります。ためしたあとは、届いたメールの設定ページから解約してください。
+            </p>
+            <MimamoriApply nick={await nickOf(userId)} />
+          </>
         ) : !MIMAMORI.open ? (
           <div className={`${card} !bg-[#FFF8D6]`}>
             <h2 className="m-0 text-[18px] font-black">お申し込みの受付は、準備中です</h2>
