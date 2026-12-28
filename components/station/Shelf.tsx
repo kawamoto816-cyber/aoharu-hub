@@ -1,14 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { LESSONS } from "@/lib/station/demo";
 import { RANKS, rankOf } from "@/lib/station/rating";
 import { balance, resetStation, useStation } from "@/lib/station/store";
 import { Coin } from "./StationNav";
+import { StLink, useJishu } from "./StLink";
 
 const card = "rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4";
 
 export function Shelf() {
+  // 新しい名前（アオハル オンライン自習室）で出すか。「駅」という言葉だけを言いかえる
+  const jishu = useJishu();
   const s = useStation();
   const shares = s.myShares.length;
   const taught = s.myLessons.length;
@@ -18,7 +20,7 @@ export function Shelf() {
   return (
     <div className="mt-4 grid gap-4">
       <section className={card}>
-        <h2 className="m-0 text-[17px] font-black">駅の段（試作）</h2>
+        <h2 className="m-0 text-[17px] font-black">{jishu ? "学びの段（試作）" : "駅の段（試作）"}</h2>
         <ol className="m-0 mt-2 grid list-none gap-1.5 p-0 sm:grid-cols-5">
           {RANKS.map((r) => (
             <li key={r.rank} className={`rounded-[10px] border-[1.5px] p-2 text-[12px] leading-relaxed ${r.rank === rank ? "border-[#1533B8] bg-[#1533B8] text-white" : r.rank < rank ? "border-[#15172B] bg-[#E6EAFB]" : "border-dashed border-[#C9C7BD] bg-white"}`}>
@@ -38,7 +40,7 @@ export function Shelf() {
           <h2 className="m-0 text-[17px] font-black">シェアカード</h2>
           {s.myShares.length === 0 ? (
             <p className="m-0 mt-1 text-[13px] text-[#5A5D73]">
-              まだありません。<Link href="/station/circle" className="font-bold text-[#1533B8]">サークル</Link>でシェアすると、ここに並びます。
+              まだありません。<StLink href="/station/circle" className="font-bold text-[#1533B8]">サークル</StLink>でシェアすると、ここに並びます。
             </p>
           ) : (
             <ul className="m-0 mt-2 grid list-none gap-1.5 p-0">
@@ -53,7 +55,7 @@ export function Shelf() {
           <h2 className="m-0 mt-4 text-[17px] font-black">教えた授業</h2>
           {s.myLessons.length === 0 ? (
             <p className="m-0 mt-1 text-[13px] text-[#5A5D73]">
-              まだありません。<Link href="/station/stage" className="font-bold text-[#1533B8]">教壇</Link>で授業をつくれます。
+              まだありません。<StLink href="/station/stage" className="font-bold text-[#1533B8]">教壇</StLink>で授業をつくれます。
             </p>
           ) : (
             <ul className="m-0 mt-2 grid list-none gap-1.5 p-0">
@@ -75,7 +77,8 @@ export function Shelf() {
           <ul className="m-0 mt-2 max-h-[260px] list-none overflow-auto p-0 text-[13px]">
             {s.coins.map((c, i) => (
               <li key={i} className="flex justify-between border-b border-[#E4E2D8] py-1">
-                <span>{c.reason}</span>
+                {/* はじめのコインの名前は、前の名前（駅）のまま保存されている（lib/station/store.ts）。新しい名前のときは、出すときに言いかえる */}
+                <span>{jishu ? c.reason.replace(/^駅へようこそ/, "ようこそ") : c.reason}</span>
                 <b className={c.delta < 0 ? "text-[#B42318]" : "text-[#1533B8]"}>{c.delta > 0 ? `+${c.delta}` : c.delta}</b>
               </li>
             ))}

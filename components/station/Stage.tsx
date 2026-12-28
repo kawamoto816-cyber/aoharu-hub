@@ -10,6 +10,7 @@ import type { LessonPlan, PlanCheck, TeachRequest } from "@/lib/station/types";
 import { VoiceLesson } from "./VoiceLesson";
 import { CheckResult } from "./CheckResult";
 import { Stars } from "./StationNav";
+import { StLink } from "./StLink";
 
 type UnitOpt = { unit: string; name: string; label: string };
 const card = "rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4";
@@ -46,7 +47,7 @@ export function Stage({ units, initialUnit, requestId }: { units: UnitOpt[]; ini
             </li>
           </ul>
           <p className="m-0 mt-1 text-[#5A5D73]">
-            受けた生徒の評価は、もう1つの物差し「受けた人の声」で別に見ます。<Link href="/station/ranking" className="font-black text-[#1533B8]">格付けの見本を見る →</Link>
+            受けた生徒の評価は、もう1つの物差し「受けた人の声」で別に見ます。<StLink href="/station/ranking" className="font-black text-[#1533B8]">格付けの見本を見る →</StLink>
           </p>
         </div>
         <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
@@ -61,7 +62,7 @@ export function Stage({ units, initialUnit, requestId }: { units: UnitOpt[]; ini
             const c = cards.get(l.teacher)!;
             return (
               <li key={l.id}>
-                <Link href={`/station/stage/${l.id}`} className="block h-full rounded-[12px] border-[1.5px] border-[#15172B] bg-white p-3 text-[#15172B] no-underline hover:bg-[#F7F6F1]">
+                <StLink href={`/station/stage/${l.id}`} className="block h-full rounded-[12px] border-[1.5px] border-[#15172B] bg-white p-3 text-[#15172B] no-underline hover:bg-[#F7F6F1]">
                   <p className="m-0 flex items-center gap-2 text-[11.5px] font-bold text-[#5A5D73]">
                     <span>{l.teacher}（{l.grade}）・{l.subject}・{l.unitName}</span>
                     <span className="ml-auto whitespace-nowrap">先生役の星 <Stars n={c.stars} size={13} /></span>
@@ -71,7 +72,7 @@ export function Stage({ units, initialUnit, requestId }: { units: UnitOpt[]; ini
                     わからせ点 {lessonPoint(l)}・受講 {l.attendees}人・確かめの正答 {Math.round(l.checkRate * 100)}%
                     {c.lessons.length < STAR_MIN_LESSONS ? `・${l.teacher}さんは授業${c.lessons.length}回（星は${STAR_MIN_LESSONS}回から）` : ""}
                   </p>
-                </Link>
+                </StLink>
               </li>
             );
           })}

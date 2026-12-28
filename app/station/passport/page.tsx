@@ -8,17 +8,29 @@ import {
 } from "@/components/station/PassportView";
 import { StationShell } from "@/components/station/StationShell";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
+import { JISHU } from "@/lib/station/brand";
+import { NEXT } from "@/lib/station/gakushubin";
 import {
   loadPassport,
   PASSPORT_SPANS,
   periodOfDays,
 } from "@/lib/station/passport";
+import { jishuNow, stHref } from "@/lib/station/preview";
 import { getStationShare } from "@/lib/station/share-store";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import { createStaffLinkAction, regenerateStaffLinkAction } from "./actions";
 
 // /station/passport：アオハルパスポート。本人の学びの記録（学習ログ・ラーニングトレインの乗車・アオハルームの集中）を1ページで見る。
 // いまある記録を読んで並べるだけで、新しい保存はしない（lib/station/passport.ts）。ログインした本人にだけ出る。
-export const metadata: Metadata = {
+// 2026-12-28：新しい名前（アオハル オンライン自習室。スイッチが入っているか、確認用の /station/v2/passport で開いたとき）では、
+//   「アオハルーム」を「自由席」と書き、列車の言葉（乗車）を使わない。本人のページなので、有料の案内（見守りコース）は出さない。
+export const metadata: Metadata = TOC_LIVE.jishushitsu
+  ? {
+      title: `アオハルパスポート｜${JISHU.name}`,
+      description: `アオハルラーンで学んだ単元と、${JISHU.free}で集中した時間を、1ページで見られる記録のページです。`,
+      robots: { index: false, follow: false },
+    }
+  : {
   title: "アオハルパスポート｜アオハルステーション",
   description:
     "アオハルラーンで学んだ単元、ラーニングトレインの乗車、アオハルームで集中した時間を、1ページで見られる記録のページです。",
@@ -41,6 +53,9 @@ export default async function Page({
 }) {
   const sp = await searchParams;
   const userId = await getCurrentUserId();
+  // 新しい名前で出すか。home：このページの道（確認用のときは /station/v2/passport）
+  const jishu = jishuNow();
+  const home = stHref("/station/passport");
   if (!userId) {
     return (
       <StationShell here="アオハルパスポート" notice={<></>}>
@@ -48,7 +63,9 @@ export default async function Page({
           アオハルパスポート
         </h1>
         <p className="m-0 mt-2 max-w-[40em] text-[15px] leading-relaxed text-[#3A3D55]">
-          アプリの中の、あなたの記録のページです。アオハルラーンで学んだ単元、ラーニングトレインに乗った日、アオハルームで集中した時間が、日ごとに残ります。無料で使えます。
+          {jishu
+            ? `アプリの中の、あなたの記録のページです。アオハルラーンで学んだ単元と、${JISHU.free}で集中した時間が、日ごとに残ります。無料で使えます。`
+            : "アプリの中の、あなたの記録のページです。アオハルラーンで学んだ単元、ラーニングトレインに乗った日、アオハルームで集中した時間が、日ごとに残ります。無料で使えます。"}
         </p>
         <div className={`${card} mt-5`}>
           <p className="m-0 text-[15px] font-black">
@@ -58,7 +75,7 @@ export default async function Page({
             登録した日から、解いた問題の数が記録されます。登録より前の分は入りません。
           </p>
           <SmartSignUpButton
-            redirectUrl="/station/passport"
+            redirectUrl={home}
             className={`${primary} mt-3`}
           >
             ログイン／無料で登録する
@@ -90,9 +107,7 @@ export default async function Page({
         {PASSPORT_SPANS.map((n) => (
           <Link
             key={n}
-            href={
-              n === 28 ? "/station/passport" : `/station/passport?days=${n}`
-            }
+            href={n === 28 ? home : `${home}?days=${n}`}
             aria-current={n === days ? "true" : undefined}
             className={`rounded-full border-[1.5px] border-[#15172B] px-3 py-1.5 text-[13px] font-black no-underline ${n === days ? "bg-[#15172B] text-white" : "bg-white text-[#15172B]"}`}
           >
@@ -114,12 +129,28 @@ export default async function Page({
             <Link href="/learn" className={primary}>
               アオハルラーンで学ぶ
             </Link>
-            <Link href="/station/room" className={secondary}>
-              アオハルームに入る
-            </Link>
-            <Link href="/station/gakushubin/ride" className={secondary}>
-              ラーニングトレインに乗車する
-            </Link>
+            {jishu ? (
+              <>
+                <Link href={stHref("/station/room")} className={secondary}>
+                  {JISHU.free}に入る
+                </Link>
+                {/* 人が進行する回（旧称：ラーニングトレイン）は、募集しているあいだだけ入口を出す（lib/station/gakushubin.ts の NEXT.open） */}
+                {NEXT.open ? (
+                  <Link href="/station/gakushubin/ride" className={secondary}>
+                    人が進行する回に入る
+                  </Link>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <Link href="/station/room" className={secondary}>
+                  アオハルームに入る
+                </Link>
+                <Link href="/station/gakushubin/ride" className={secondary}>
+                  ラーニングトレインに乗車する
+                </Link>
+              </>
+            )}
           </div>
 
           {p.subjects.length ? (
@@ -148,7 +179,7 @@ export default async function Page({
             PDF
             で保存してください。出席の扱いは、在籍する学校の校長先生が判断します。
           </p>
-          <Link href="/station/passport/record" className={`${secondary} mt-3`}>
+          <Link href={stHref("/station/passport/record")} className={`${secondary} mt-3`}>
             学校に出す記録をつくる
           </Link>
         </div>

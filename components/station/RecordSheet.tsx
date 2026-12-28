@@ -1,5 +1,7 @@
 import { dowOf, jstHm, mdwLabel } from "@/lib/station/bin";
+import { JISHU } from "@/lib/station/brand";
 import type { Passport } from "@/lib/station/passport";
+import { jishuNow } from "@/lib/station/preview";
 import { passportHm } from "@/components/station/PassportView";
 
 // 学校に出す学習の記録（A4 たて・印刷用）。在籍校の校長先生が、学習活動の状況を把握するための資料として読む想定（2026-11-29 代表の指示）。
@@ -8,6 +10,8 @@ import { passportHm } from "@/components/station/PassportView";
 // 対面での指導や学校との連絡は、このサービスの外で行うものなので、手で書く欄にしてある（こちらで埋めない）。
 // 書くのは記録された事実と数字だけ。評価の言葉は入れない。氏名・学校名は保存しないので手書き。本人が書いた文（今日やること）は載せない。
 // 「出席認定」「出席になる」とは書かない（出席の扱いは在籍校の校長の判断）。
+// 2026-12-28：新しい名前（アオハル オンライン自習室。lib/station/preview.ts の jishuNow()）では、「4 教材と、記録のしくみ」の中の呼び名だけを変える
+//   （表の見出し「見守りつきの学習」「オンライン自習室」は、どちらの名前でも同じ。数字の意味も変わらない）。
 
 const th =
   "border border-[#15172B] bg-[#F3F0E6] px-2 py-1.5 text-left text-[12px] font-black print:py-1 print:text-[10.5px]";
@@ -23,6 +27,7 @@ const rate = (ok: number, n: number) =>
 
 export function RecordSheet({ p, issued }: { p: Passport; issued: string }) {
   const t = p.total;
+  const jishu = jishuNow();
   const days = [...p.days].reverse();
   const year =
     p.from.slice(0, 4) === p.to.slice(0, 4)
@@ -182,6 +187,18 @@ export function RecordSheet({ p, issued }: { p: Passport; issued: string }) {
         <li>
           「解いた数・正解の数・確認テスト」は、児童生徒が教材で問題を解いたときに、アプリが自動で記録した数です。本人や保護者が書きこんだ数ではありません。
         </li>
+        {jishu ? (
+          <>
+            <li>
+              「見守りつきの学習」は、決まった時刻に集まるオンライン自習の回（旧称：アオハル
+              ラーニングトレイン）に、入室してから退室するまでの時間です。大人の見守り役が進行と声かけを行います。教科の指導は行いません。
+            </li>
+            <li>
+              「自習室」は、オンライン自習室（{JISHU.name}の「{JISHU.free}」。旧称：{JISHU.formerFree}）で、集中のタイマーを動かしていた時間です。大人は同席しません。
+            </li>
+          </>
+        ) : (
+          <>
         <li>
           「見守りつきの学習」は、決まった時刻に集まるオンライン自習（アオハル
           ラーニングトレイン）に、入室してから退室するまでの時間です。大人の見守り役が進行と声かけを行います。教科の指導は行いません。
@@ -189,6 +206,8 @@ export function RecordSheet({ p, issued }: { p: Passport; issued: string }) {
         <li>
           「自習室」は、オンライン自習室（アオハルーム）で、集中のタイマーを動かしていた時間です。
         </li>
+          </>
+        )}
         <li>このサービスは、訪問などの対面での指導は行っていません。</li>
       </ul>
 

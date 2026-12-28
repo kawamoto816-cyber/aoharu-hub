@@ -2,7 +2,7 @@ import Link from "next/link";
 import { StationShell } from "@/components/station/StationShell";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { TrackedLink } from "@/components/TrackedLink";
-import { JISHU } from "@/lib/station/brand";
+import { JISHU, jishuHref } from "@/lib/station/brand";
 import { NEXT } from "@/lib/station/gakushubin";
 import { LENGTHS, MIMAMORI, hmLabel, latestStart, sampleMails } from "@/lib/station/mimamori";
 import { NAZE_LIMITS } from "@/lib/naze/limits";
@@ -17,6 +17,7 @@ import { NAZE_LIMITS } from "@/lib/naze/limits";
 //   ・値段と時刻の決まりは lib/station/mimamori.ts から読む。届くメールの見本は、本物のメールと同じ関数（sampleMails）で作る。
 //   ・「無料」には「一部の機能は有料」を添える。成績・合格について約束する言葉は書かない。
 // 文を直すときは、見守りコースのご案内（/station/mimamori）・特定商取引法に基づく表記と食いちがわないようにする。
+// 自習室の中のリンクは jishuHref() をとおす：新しい名前に切りかえる前（このページが /station/v2 で出ているあいだ）は、行き先も確認用の道（/station/v2/…）になる。切りかえたあとは、そのまま。
 
 const yen = (n: number) => n.toLocaleString("ja-JP");
 /** 問い返すAI「なぜなぜ先生」の、無料登録の人の1日の回数（lib/naze/limits.ts） */
@@ -200,7 +201,7 @@ export function JishuLanding({ preview = false }: { /** 確認用のURL（/stati
             <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
               いつでも入れる自習室です。ニックネームで、だまって並んで学びます。声・映像・チャットはありません。無料登録が要ります。
             </p>
-            <TrackedLink href={JISHU.room} event="jishu_cta_click" params={{ to: "room", place }} className={`${secondary} mt-3 w-full sm:w-auto`}>
+            <TrackedLink href={jishuHref(JISHU.room)} event="jishu_cta_click" params={{ to: "room", place }} className={`${secondary} mt-3 w-full sm:w-auto`}>
               {JISHU.free}に入る（生徒）
             </TrackedLink>
           </div>
@@ -318,7 +319,7 @@ export function JishuLanding({ preview = false }: { /** 確認用のURL（/stati
           <TrackedLink href={JISHU.mimamori} event="jishu_cta_click" params={{ to: "mimamori", place: `${place}_plan` }} className={primary}>
             保護者の方へ：{JISHU.paid}のご案内
           </TrackedLink>
-          <TrackedLink href={JISHU.room} event="jishu_cta_click" params={{ to: "room", place: `${place}_plan` }} className={secondary}>
+          <TrackedLink href={jishuHref(JISHU.room)} event="jishu_cta_click" params={{ to: "room", place: `${place}_plan` }} className={secondary}>
             {JISHU.free}に入る（生徒）
           </TrackedLink>
         </div>
@@ -393,8 +394,8 @@ export function JishuLanding({ preview = false }: { /** 確認用のURL（/stati
         </div>
       </section>
 
-      {/* よくあるご質問 */}
-      <section className="mt-12">
+      {/* よくあるご質問（使い方のページから「#faq」で来る） */}
+      <section id="faq" className="mt-12 scroll-mt-4">
         <h2 className={h2}>よくあるご質問</h2>
         <dl className="m-0 mt-2">
           {FAQS.map(([q, a]) => (
@@ -412,7 +413,7 @@ export function JishuLanding({ preview = false }: { /** 確認用のURL（/stati
         <ul className="m-0 mt-3 grid list-none gap-2.5 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {OTHERS.map(([href, name, text]) => (
             <li key={href}>
-              <Link href={href} className="block h-full rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3.5 text-[#15172B] no-underline hover:bg-[#E6EAFB]">
+              <Link href={jishuHref(href)} className="block h-full rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3.5 text-[#15172B] no-underline hover:bg-[#E6EAFB]">
                 <span className="block text-[15px] font-black">{name} →</span>
                 <span className="block text-[12.5px] leading-relaxed text-[#4A4D63]">{text}</span>
               </Link>
@@ -421,7 +422,7 @@ export function JishuLanding({ preview = false }: { /** 確認用のURL（/stati
         </ul>
         <p className="m-0 mt-4 text-[13px] leading-relaxed text-[#4A4D63]">
           ラーニングサークル・教壇・掲示板・格付け・ブルーコインは準備中です。試作は
-          <Link href="/station/lab" className="mx-1 font-black text-[#1533B8]">
+          <Link href={jishuHref("/station/lab")} className="mx-1 font-black text-[#1533B8]">
             実験室
           </Link>
           にまとめました。

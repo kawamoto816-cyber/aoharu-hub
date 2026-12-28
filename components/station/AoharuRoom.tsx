@@ -34,13 +34,13 @@ import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { TrackedLink } from "@/components/TrackedLink";
 import { findBins, jstHm, mdwLabel } from "@/lib/station/bin";
 import { roomGradeOptions } from "@/lib/station/room-rules";
-import { TOC_LIVE } from "@/lib/toc/flags";
 import type { LiveRoom } from "@/lib/station/room-store";
 import { Ambience } from "./Ambience";
 import { useLiveRoom } from "./useLiveRoom";
+import { StLink, useJishu, useStHref } from "./StLink";
 
-/** 「学年」の選択肢（新しい名前に切りかえるまでは、いままでどおり小6から。lib/station/room-rules.ts） */
-const GRADE_OPTIONS = roomGradeOptions(TOC_LIVE.jishushitsu);
+/** 「学年」の選択肢（新しい名前に切りかえるまでは、いままでどおり小6から。確認用のページ（/station/v2/room）では、新しい形の小1から。lib/station/room-rules.ts） */
+const useGradeOptions = () => roomGradeOptions(useJishu());
 
 // アオハルーム（勉強王自習室）の画面。
 // タイマー（やること宣言 → 集中 → ふり返り → 休憩）・学びポイント・週のランキング・勉強王の称号・自分の記録。
@@ -118,7 +118,7 @@ export function AoharuRoom() {
       {live?.signedIn ? (
         <p className="m-0 mt-3 text-[13.5px] leading-relaxed text-[#3A3D55]">
           集中した時間と解いた問題の数は、
-          <Link href="/station/passport" className="mx-1 font-black text-[#1533B8]">アオハルパスポート</Link>
+          <StLink href="/station/passport" className="mx-1 font-black text-[#1533B8]">アオハルパスポート</StLink>
           に日ごとに残ります。
         </p>
       ) : null}
@@ -506,6 +506,7 @@ function History({ s, now }: { s: RoomState; now: number }) {
 // ---------- 決まり・設定 ----------
 
 function Rules({ s, seated, saveProfile }: { s: RoomState; seated: boolean; saveProfile: (nick: string, grade: string) => Promise<string | null> }) {
+  const GRADE_OPTIONS = useGradeOptions();
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   return (
@@ -572,6 +573,8 @@ function Rules({ s, seated, saveProfile }: { s: RoomState; seated: boolean; save
 // ---------- 登録とニックネーム ----------
 
 function Join({ live, s, saveProfile }: { live: LiveRoom | null; s: RoomState; saveProfile: (nick: string, grade: string) => Promise<string | null> }) {
+  const GRADE_OPTIONS = useGradeOptions();
+  const st = useStHref();
   const [nick, setNick] = useState("");
   const [grade, setGrade] = useState<string>(s.grade);
   const [busy, setBusy] = useState(false);
@@ -586,7 +589,7 @@ function Join({ live, s, saveProfile }: { live: LiveRoom | null; s: RoomState; s
         <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
           登録してニックネームを決めると、集中しているあいだ席が光り、ランキングに名前が出ます。登録しなくても、タイマーと自分の記録はこの端末だけで使えます。
         </p>
-        <SmartSignUpButton analyticsLocation="aoharoom_join" redirectUrl="/station/room" className={`${btn} mt-2 bg-[#1533B8] text-white`}>
+        <SmartSignUpButton analyticsLocation="aoharoom_join" redirectUrl={st("/station/room")} className={`${btn} mt-2 bg-[#1533B8] text-white`}>
           無料登録してはじめる
         </SmartSignUpButton>
       </section>
@@ -634,10 +637,27 @@ function Join({ live, s, saveProfile }: { live: LiveRoom | null; s: RoomState; s
 // ---------- 次の学習便のお知らせ ----------
 
 function NextBin({ now }: { now: number }) {
+  const jishu = useJishu();
   if (!now) return null;
   const { current, next } = findBins(now);
   const bin = current ?? next;
   if (!bin) return null;
+  // 新しい名前（アオハル オンライン自習室）では、列車の言葉を使わない。人が進行する回（旧称：ラーニングトレイン）の予定があるときだけ出る
+  if (jishu)
+    return (
+      <section aria-label="次の、人が進行する回" className="mt-4 rounded-[14px] bg-[#15172B] p-4 text-white">
+        <p className="m-0 text-[12px] font-black text-[#FFE45C]">ひとりだと続かない人へ</p>
+        <p className="m-0 text-[17px] font-black">
+          {current ? "いま、人が進行する回がひらいています" : `次の、人が進行する回：${mdwLabel(bin.date)} ${jstHm(bin.startMs)}から`}
+        </p>
+        <p className="m-0 mt-1 text-[13px] leading-relaxed text-white/75">
+          時刻を決めて集まり、見守り役（人）のもとで90分。出席と学習量は、その日のうちに保護者の方へ届きます（旧称：ラーニングトレイン）。お申し込みは保護者の方からです。
+          <TrackedLink href="/station/gakushubin" event="bin_link_click" params={{ location: "room" }} className="ml-1 font-black text-[#FFE45C]">
+            保護者の方へのご案内 →
+          </TrackedLink>
+        </p>
+      </section>
+    );
   return (
     <section aria-label="次のラーニングトレイン" className="mt-4 rounded-[14px] bg-[#15172B] p-4 text-white">
       <p className="m-0 text-[12px] font-black text-[#FFE45C]">ひとりだと続かない人へ</p>
@@ -673,6 +693,7 @@ const readToday = () => {
 };
 
 function FromCourse({ onPick }: { onPick: (s: string) => void }) {
+  const st = useStHref();
   const raw = useSyncExternalStore(sub, readToday, () => "");
   let v: TodayList | null = null;
   try {
@@ -683,7 +704,7 @@ function FromCourse({ onPick }: { onPick: (s: string) => void }) {
   if (!v || v.date !== ymd(new Date()) || !v.items.length) {
     return (
       <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">
-        <Link href="/station/course/kyotsu" className="font-bold text-[#1533B8]">
+        <Link href={st("/station/course/kyotsu")} className="font-bold text-[#1533B8]">
           直前コース
         </Link>
         （共通テスト・大学入試・高校入試）で計画を作ると、今日のやることをここから選べます。
@@ -694,7 +715,7 @@ function FromCourse({ onPick }: { onPick: (s: string) => void }) {
     <div className="mt-2 rounded-[10px] bg-[#F3F5FF] p-2.5">
       <p className="m-0 text-[12px] font-black text-[#1533B8]">
         直前コース（{v.univ}）{v.week}週目{v.day}日目の、今日のやること
-        <Link href={v.href && v.href.startsWith("/station/course") ? v.href : "/station/course"} className="ml-2 font-bold">
+        <Link href={st(v.href && v.href.startsWith("/station/course") ? v.href : "/station/course")} className="ml-2 font-bold">
           コースを見る →
         </Link>
       </p>

@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { MASTERY_KEY } from "@/lib/sakanobori/mastery";
 import { MOSHI_RESULTS_KEY } from "@/lib/moshi/results";
-import { ROOM_GRADES, ROOM_STREAK_KING } from "@/lib/station/room-rules";
+import { ROOM_GRADES, ROOM_MODES, ROOM_NIGHT_FROM, ROOM_NIGHT_TO, ROOM_POINT_RULE, ROOM_REFLECT, ROOM_STREAK_KING } from "@/lib/station/room-rules";
 
 // アオハルーム（勉強王自習室・試作）。自習ホームの中の「みんなで学ぶ部屋（話さないつながり）」。
 // 25分＋5分（または50分＋10分）を1サイクルとして繰り返し、集中している間に自習ホームで起きた
@@ -15,20 +15,18 @@ import { ROOM_GRADES, ROOM_STREAK_KING } from "@/lib/station/room-rules";
 // 23時〜朝5時に始めたサイクルはランキングに数えない（未成年が多いので深夜の競争をあおらない）。
 
 export type Mode = 25 | 50;
-export const MODES: { mode: Mode; focus: number; rest: number; label: string }[] = [
-  { mode: 25, focus: 25, rest: 5, label: "25分＋休憩5分" },
-  { mode: 50, focus: 50, rest: 10, label: "50分＋休憩10分" },
-];
+// 値は lib/station/room-rules.ts（サーバーの部品からも読むため）
+export const MODES: { mode: Mode; focus: number; rest: number; label: string }[] = [...ROOM_MODES];
 export const modeOf = (m: Mode) => MODES.find((x) => x.mode === m)!;
 
-export const REFLECT = ["できた", "半分できた", "できなかった"] as const;
+export const REFLECT = ROOM_REFLECT;
 export type Reflect = (typeof REFLECT)[number];
 
 export const GRADES = ROOM_GRADES;
 export type Grade = (typeof GRADES)[number];
 
 /** 学びポイントの決まり */
-export const POINT_RULE = { solved: 1, correct: 2, unit: 10, cycle: 5 };
+export const POINT_RULE: { solved: number; correct: number; unit: number; cycle: number } = ROOM_POINT_RULE;
 /** 1つの単元で、1サイクルにふつうに数える問題の数。これを超えた分は半分 */
 export const SAME_UNIT_FULL = 20;
 
@@ -204,7 +202,7 @@ export function pointsOf(g: ReturnType<typeof gainsOf>, completed: boolean): num
 // ---------- 時間 ----------
 
 /** 23時〜朝5時（ランキングに数えない） */
-export const isNight = (d: Date) => d.getHours() >= 23 || d.getHours() < 5;
+export const isNight = (d: Date) => d.getHours() >= ROOM_NIGHT_FROM || d.getHours() < ROOM_NIGHT_TO;
 /** 早起き（5時〜8時に始めた） */
 export const isEarly = (d: Date) => d.getHours() >= 5 && d.getHours() < 8;
 

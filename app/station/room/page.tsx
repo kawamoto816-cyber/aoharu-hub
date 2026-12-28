@@ -3,6 +3,7 @@ import { StationShell } from "@/components/station/StationShell";
 import { AoharuRoom } from "@/components/station/AoharuRoom";
 import { MimamoriToday } from "@/components/station/MimamoriToday";
 import { JISHU } from "@/lib/station/brand";
+import { jishuNow } from "@/lib/station/preview";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
 // /station/room：アオハルーム（勉強王自習室）。登録した人どうしの本物の部屋（座席・ランキングはサーバー）。自習ホームの中の「みんなで学ぶ部屋（話さないつながり）」。無料。
@@ -38,9 +39,11 @@ export const metadata: Metadata = TOC_LIVE.jishushitsu ? JISHU_META : {
 };
 
 export default function Page() {
+  // 新しい名前で出すか（スイッチが入っているか、確認用の /station/v2/room で開いたとき）
+  const jishu = jishuNow();
   return (
     <StationShell
-      here={TOC_LIVE.jishushitsu ? JISHU.free : "アオハルーム"}
+      here={jishu ? JISHU.free : "アオハルーム"}
       notice={
         <p className="m-0 mb-3 rounded-[10px] border border-[#C9C7BD] bg-white px-3 py-2 text-[12px] font-bold leading-relaxed text-[#3A3D55]">
           無料の自習室です。ほかの人に見えるのは、ニックネームと「集中中」の表示、ポイントなどの数字だけ。声・映像・チャットはありません。本名・学校名・連絡先はニックネームに書かないでください。
@@ -49,7 +52,7 @@ export default function Page() {
     >
       {/* 見守りコースを使っている人にだけ、きょうの予定を出す（使っていない人には、何も出ない） */}
       <MimamoriToday />
-      {TOC_LIVE.jishushitsu ? (
+      {jishu ? (
         <>
           <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">無料・いつでも入れます</p>
           <h1 className="m-0 mt-1 text-[26px] font-black">

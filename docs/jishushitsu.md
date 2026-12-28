@@ -29,10 +29,27 @@
 | `TOC_LIVE.jishushitsu` | `lib/toc/flags.ts` | false | /station が新しい入口になる。中の案内・パンくず・自由席の題（/station/room）・場面カード・表紙の1行が新しい名前になる。学年の選択肢に小1〜小5が出る。/station/mimamori が検索に出る |
 | `MIMAMORI.open` | `lib/station/mimamori.ts` | false | 見守りコースの申し込みを受けつける。特定商取引法に基づく表記に、見守りコースの3つの文が出る。規約の「案」の文が消える |
 
-- 確認用：/station/v2（入口）・/station/mimamori（見守りコース。受付の前は「準備中」）・/station/mimamori/terms（規約の案）
+- 確認用：/station/v2（入口。ここから先のページも、確認用の道 /station/v2/… でつながる。下の「確認用のページ」）・/station/mimamori（見守りコース。受付の前は「準備中」）・/station/mimamori/terms（規約の案）
   ・/station/mimamori?mihon=apply（お申し込みの画面の見本）・/station/mimamori?mihon=manage（設定ページの見本）。どれも検索に出ない。見本は、受付の前だけ出る。
 - おすすめの順：① 確認用のページと規約を読む → ② `MIMAMORI.open` を true（まだ、どこからもリンクしていない）→ じゅんさんが本番で1回、申し込みをためす
   → ③ `jishushitsu` を true（入口と名前を切りかえる）。
+
+## 確認用のページ（/station/v2/…。スイッチの前だけ使う）
+
+2026-12-28 じゅんさんの指摘：新しい入口からパスポート・職員室・直前コース・使い方を開くと、前の「駅の入口」のページが出ていた。
+本番のページ（/station/…）は、スイッチを入れるまで変えないので、同じページを「新しい名前」で描く道を作った。検索には出さない（noindex）。
+
+- 道：`/station/v2/room`（自由席）・`passport`・`passport/record`・`staff`・`guide`・`course`・`course/kyotsu`・`course/koko`・`course/shikoko`・`lab`・`board`・`circle`・`stage`・`stage/<id>`・`ranking`・`shelf`
+- しくみ：中身は、本番のページの部品をそのまま読む（別の作りは持たない）。描く前に印をつけると、下の部品が新しい名前で出る。
+  - サーバーの部品 … `lib/station/preview.ts` の `jishuNow()`（新しい名前で出すか）と `stHref()`（中のリンクを確認用の道にする）
+  - 画面の部品（"use client"）… `components/station/StLink.tsx` の `useJishu()`・`useStHref()`・`StLink`（いまのURLで見分ける）
+  - 行き先の入れかえの決まりは `lib/station/brand.ts` の `jishuHref()`。ページを足すときは `JISHU_PREVIEW_PAGES` と `app/station/v2/[...rest]/page.tsx` の両方に足す。
+- スイッチを入れると：本番の道が新しい名前になり、リンクの入れかえは止まる（/station/… のまま）。落ちついたら `app/station/v2` を消してよい。
+- 確認用のページが無いもの：`/station/gakushubin`（人が進行する回のご案内。前の言葉のまま）・`/station/staff/view/<鍵>`（共有リンク。名前はスイッチで変わる）。
+
+新しい名前のときの中身のちがい：使い方（/station/guide）は「自由席の使い方（生徒）」「見守りコースのはじめ方（保護者）」に書き直した（`components/station/JishuGuide.tsx`。値段は書かない）。
+もとの10ステップのツアーは、実験室（/station/lab#tour）の下へ（`components/station/TourSteps.tsx`）。パスポートは「アオハルーム」→「自由席」、
+「乗車・下車・便」→「入室・退室・回」（人が進行する回の記録がある人にだけ出す）。職員室は、保護者の方の箱を「見守りコース」のご案内にした。
 
 ## 見守りコースのしくみ
 
@@ -81,6 +98,8 @@
 | 月額の契約（Stripe） | `lib/station/mimamori-stripe.ts` |
 | 規約・特定商取引法に基づく表記の文 | `lib/station/mimamori-legal.ts`・`app/station/mimamori/terms/page.tsx`・`app/legal/tokushoho/page.tsx` |
 | 入口 | `components/station/JishuLanding.tsx`・`app/station/v2/page.tsx`・`app/station/page.tsx` |
+| 使い方・もとの構想のツアー | `components/station/JishuGuide.tsx`・`components/station/TourSteps.tsx` |
+| 確認用のページ | `app/station/v2/[...rest]`・`v2/passport`・`v2/stage`・`lib/station/preview.ts`・`components/station/StLink.tsx` |
 | 保護者の方のページ | `app/station/mimamori/page.tsx`・`components/station/Mimamori.tsx` |
 | 設定ページのリンク | `app/station/mimamori/k/[key]/route.ts` |
 | 窓口（API） | `app/api/station/mimamori/route.ts` |
@@ -113,12 +132,14 @@
 - 単体・つなぎのテスト：`_jugyo-tools/jishu-test.ts`（偽の DB `jishu-fakedb.js` と、偽の Stripe）。`MIMAMORI.open` を true にして走らせると、申し込み〜解約も確かめる。
 - 画面のテスト：`_jugyo-tools/jishu-act.py lp|live|scenes|mimamori|manage|apply|flip|report`
   （`apply` は、受付を始めた状態と、ログイン中のふりで走らせる。走らせ方は、スクリプトの頭に書いてある）。
+- 確認用のページ（/station/v2/…）のテスト：`_jugyo-tools/jishu-v2pages-run.sh`（前の言葉が残っていないか・メニューと中のリンクが確認用の道のままか・本番のページが前のままか）。
 - この場（サンドボックス）で確かめられないこと：本物の Stripe での支払い・更新・失敗、本物のメールの到着、Vercel の定時の実行、本番のログイン。
   受付を始める前に、じゅんさんが本番で1回、申し込み → 入室 → メール → 解約をためす。
 
 ## まだ直していない所（名前を切りかえるときに、いっしょに直す）
 
-- /station/gakushubin・/station/passport・/station/staff・/station/guide・/station/lab・直前コースの中の文（「駅」「のりば」「乗車」などの言葉が残っている）
+- /station/gakushubin（人が進行する回のご案内・乗車の画面・規約）の中の文。「駅」「のりば」「乗車」などの言葉が残っている。次の募集（春休み）の準備のときに直す
+  （/station/passport・/station/staff・/station/guide・/station/lab・直前コースは、2026-12-28 に、スイッチで切りかわるようにした）
 - コラム `lib/guide/articles/online-jishushitsu.ts`、`public/llms.txt`、アオハルOS の利用規約・プライバシーポリシーの「サービスの一覧」
 - LINE公式アカウントの名前（じゅんさんの操作）
 - 新しい名前の商標の確認（「アオハル オンライン自習室」「見守りコース」。出願するか・弁理士に見てもらうかは、じゅんさんの判断）

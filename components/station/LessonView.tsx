@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { LESSONS, SLOTS } from "@/lib/station/demo";
 import { LOG_MIN_VOTES, RATING_AXES, RATING_SCALE, lessonPoint, score30, teacherCards } from "@/lib/station/rating";
 import { TIP_CAP, addCoins, sendTip, update, useStation } from "@/lib/station/store";
 import type { Lesson, Rating } from "@/lib/station/types";
 import { Coin, Stars } from "./StationNav";
+import { StLink } from "./StLink";
 
 export function LessonView({ lesson: l }: { lesson: Lesson }) {
   const s = useStation();
@@ -46,7 +46,7 @@ export function LessonView({ lesson: l }: { lesson: Lesson }) {
           <RateForm lessonId={l.id} initial={mine} />
         ) : (
           <p className="m-0 mt-3 rounded-[8px] bg-[#F7F6F1] px-3 py-2 text-[13px]">
-            授業を受けると、評価と感謝のコインを送れます。{slot ? <Link href="/station/board" className="font-black text-[#1533B8]">掲示板で次の回を予約する →</Link> : null}
+            授業を受けると、評価と感謝のコインを送れます。{slot ? <StLink href="/station/board" className="font-black text-[#1533B8]">掲示板で次の回を予約する →</StLink> : null}
           </p>
         )}
       </article>
@@ -59,7 +59,7 @@ export function LessonView({ lesson: l }: { lesson: Lesson }) {
           <p className="m-0 mt-1 text-[13px] leading-relaxed">
             受けた人の声 {c.votes >= LOG_MIN_VOTES ? <b>{c.total}</b> : "（票が集まり中）"}・授業 {c.lessons.length}回・受けとったコイン {c.coins}
           </p>
-          <Link href="/station/ranking" className="mt-1 inline-block text-[12.5px] font-black text-[#1533B8]">格付けを見る →</Link>
+          <StLink href="/station/ranking" className="mt-1 inline-block text-[12.5px] font-black text-[#1533B8]">格付けを見る →</StLink>
         </section>
         <TipBox lesson={l} attended={attended} />
         {!attended && slot && s.booked.includes(slot.id) && (

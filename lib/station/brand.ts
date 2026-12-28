@@ -38,3 +38,51 @@ export const jishuHomeHref = () => (TOC_LIVE.jishushitsu ? JISHU.home : "/statio
 
 /** 入口の名前（パンくず・メニューの見出し） */
 export const stationName = (preview = false) => (jishuLive(preview) ? JISHU.name : JISHU.formerName);
+
+// ---------- 確認用のページ（/station/v2/…） ----------
+// 新しい名前に切りかえる前は、入口（/station/v2）から先のページも、確認用の道（/station/v2/…）で新しい形を見せる
+// （2026-12-28 じゅんさんの指摘：入口だけが新しく、パスポート・職員室・直前コース・使い方は、前の「駅」のままだった）。
+// 本番のページ（/station/…）は、スイッチを入れるまで変えない。確認用のページは app/station/v2 の中。
+//   サーバーの部品 … lib/station/preview.ts の jishuNow()・stHref() を読む（確認用のページが、描く前に印をつける）
+//   画面の部品（"use client"）… components/station/StLink.tsx の useJishu()・useStHref()・StLink（いまのURLで見分ける）
+// 切りかえたあとは、下の jishuHref は何もしない（/station/… をそのまま返す）。app/station/v2 の中は、そのとき消してよい。
+
+/** 確認用のページがある道（/station/v2/<下の名前>）。app/station/v2 の中のページと合わせる。授業のページ（stage/<id>）は、下の jishuHref で別に見る */
+export const JISHU_PREVIEW_PAGES = [
+  "room",
+  "passport",
+  "passport/record",
+  "staff",
+  "guide",
+  "course",
+  "course/kyotsu",
+  "course/koko",
+  "course/shikoko",
+  "lab",
+  "board",
+  "circle",
+  "stage",
+  "ranking",
+  "shelf",
+] as const;
+
+/** いまのURLが、新しい名前で出すページか（確認用の /station/v2/… と、見守りコースのご案内）。画面の部品が、URLで見分けるときに使う */
+export const isJishuPath = (path: string) => /^\/station\/(v2|mimamori)(\/|$)/.test(path);
+
+/**
+ * 自習室の中のリンク先。on（確認用で開いている）のとき、確認用のページがある道は /station/v2/… にして返す。
+ * 切りかえたあと・確認用でないときは、そのまま返す。「?」「#」より後ろは、そのまま付ける。
+ */
+export function jishuHref(href: string, on = true): string {
+  if (!on || TOC_LIVE.jishushitsu) return href;
+  const m = /^\/station(\/[^?#]*)?([?#].*)?$/.exec(href);
+  if (!m) return href;
+  const rest = (m[1] ?? "").replace(/^\/+|\/+$/g, "");
+  const tail = m[2] ?? "";
+  if (!rest) return `/station/v2${tail}`;
+  const ok = (JISHU_PREVIEW_PAGES as readonly string[]).includes(rest) || /^stage\/[^/]+$/.test(rest);
+  return ok ? `/station/v2/${rest}${tail}` : href;
+}
+
+/** 確認用の道（/station/v2/…）を、本番の道（/station/…）にもどす。メニューの「いまここ」の見分けに使う */
+export const jishuLivePath = (path: string) => path.replace(/^\/station\/v2(?=\/|$)/, "/station");

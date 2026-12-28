@@ -19,3 +19,12 @@ export const JISHU_META: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/og-jishushitsu.png"] },
 };
+
+/**
+ * 確認用のページ（/station/v2/<path>。新しい名前に切りかえる前だけ）の題。検索に出さない。本番のページ（/station/<path>）を正しいURLとして知らせる。
+ */
+export const previewMeta = (name: string, path: string): Metadata => ({
+  title: `${name}（確認用）｜${JISHU.name}`,
+  robots: { index: false, follow: false },
+  alternates: { canonical: `https://app.bluespring.co.jp/station/${path}` },
+});

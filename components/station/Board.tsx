@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { SLOTS } from "@/lib/station/demo";
+import { JISHU } from "@/lib/station/brand";
+import { SLOTS, STATION_NAME } from "@/lib/station/demo";
 import { addCoins, update, useStation } from "@/lib/station/store";
 import type { Slot } from "@/lib/station/types";
+import { StLink, useJishu } from "./StLink";
 
 const KIND: Record<Slot["kind"], { label: string; cls: string }> = {
   share: { label: "シェア会", cls: "bg-[#E6EAFB] text-[#1533B8]" },
@@ -18,6 +19,8 @@ const day = (ymd: string) => {
 };
 
 export function Board() {
+  // 新しい名前（アオハル オンライン自習室）で出すか。「駅」という言葉だけを言いかえる
+  const jishu = useJishu();
   const s = useStation();
   const visits = s.booked.filter((id) => SLOTS.find((x) => x.id === id)?.kind === "share" && !s.member).length;
   const days = [...new Set(SLOTS.map((x) => x.at.slice(0, 10)))];
@@ -40,7 +43,7 @@ export function Board() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className={`rounded-full px-2 py-0.5 text-[11px] font-black ${KIND[x.kind].cls}`}>{KIND[x.kind].label}</span>
                     <span className="text-[13px] font-black">{x.at.slice(11, 16)}〜（{x.minutes}分）</span>
-                    <span className="text-[12px] text-[#5A5D73]">{x.kind === "lesson" ? `先生役：${x.host}` : x.host}{mine ? "（あなたのサークル）" : ""}</span>
+                    <span className="text-[12px] text-[#5A5D73]">{x.kind === "lesson" ? `先生役：${x.host}` : jishu && x.host === STATION_NAME ? JISHU.name : x.host}{mine ? "（あなたのサークル）" : ""}</span>
                     <span className="ml-auto text-[12px] text-[#5A5D73]">
                       {Math.min(x.seats, x.taken + (booked ? 1 : 0))}/{x.seats}人
                     </span>
@@ -74,9 +77,9 @@ export function Board() {
                       </button>
                     )}
                     {x.lessonId && (
-                      <Link href={`/station/stage/${x.lessonId}`} className="py-1.5 text-[13px] font-black text-[#1533B8]">
+                      <StLink href={`/station/stage/${x.lessonId}`} className="py-1.5 text-[13px] font-black text-[#1533B8]">
                         授業のページ →
-                      </Link>
+                      </StLink>
                     )}
                   </div>
                 </li>
@@ -86,7 +89,9 @@ export function Board() {
         </section>
       ))}
       <p className="m-0 text-[12px] leading-relaxed text-[#5A5D73]">
-        試作では、シェア会と授業はビデオ会議で開く想定です（予約した人に参加のリンクが届く）。駅の中の専用の舞台は、続けてもらえると分かってから作ります。
+        {jishu
+          ? "試作では、シェア会と授業はビデオ会議で開く想定です（予約した人に参加のリンクが届く）。専用の舞台は、続けてもらえると分かってから作ります。"
+          : "試作では、シェア会と授業はビデオ会議で開く想定です（予約した人に参加のリンクが届く）。駅の中の専用の舞台は、続けてもらえると分かってから作ります。"}
       </p>
     </div>
   );

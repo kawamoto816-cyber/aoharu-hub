@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo } from "react";
 import { BONUS_SEASONS, LESSONS } from "@/lib/station/demo";
 import { LOG_MIN_VOTES, STAR_MIN_LESSONS, STAR_RULE, byLog, byStars, teacherCards } from "@/lib/station/rating";
 import { useStation } from "@/lib/station/store";
 import { Coin, Stars } from "./StationNav";
+import { StLink } from "./StLink";
 
 export function Ranking() {
   const s = useStation();
@@ -28,7 +28,7 @@ export function Ranking() {
             {byStars(cards).map((c, i) => (
               <li key={c.nick} className="flex items-center gap-2 border-t border-[#E4E2D8] py-2">
                 <span className="w-6 text-center text-[14px] font-black">{i + 1}</span>
-                <Link href={`/station/stage/${first(c.nick)}`} className="font-black text-[#15172B] no-underline hover:underline">{c.nick}</Link>
+                <StLink href={`/station/stage/${first(c.nick)}`} className="font-black text-[#15172B] no-underline hover:underline">{c.nick}</StLink>
                 <span className="text-[12px] text-[#5A5D73]">{c.grade}・{c.subjects.join("・")}</span>
                 <span className="ml-auto text-[12px] text-[#5A5D73]">{c.lessons.length < STAR_MIN_LESSONS ? `授業${c.lessons.length}回（星は${STAR_MIN_LESSONS}回から）・` : ""}わからせ点 {c.point}</span>
                 <Stars n={c.stars} />
@@ -61,7 +61,7 @@ export function Ranking() {
                     <tr key={c.nick} className="border-t border-[#E4E2D8]">
                       <td className="py-2 pr-2 font-black">{rated ? i + 1 : "—"}</td>
                       <td className="py-2 pr-2">
-                        <Link href={`/station/stage/${first(c.nick)}`} className="font-black text-[#15172B] no-underline hover:underline">{c.nick}</Link>
+                        <StLink href={`/station/stage/${first(c.nick)}`} className="font-black text-[#15172B] no-underline hover:underline">{c.nick}</StLink>
                       </td>
                       <td className="py-2 pr-2 text-right">{c.clear}</td>
                       <td className="py-2 pr-2 text-right">{c.care}</td>

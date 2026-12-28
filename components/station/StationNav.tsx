@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { JISHU, jishuHomeHref, jishuLive } from "@/lib/station/brand";
+import { JISHU, jishuHomeHref, jishuHref, jishuLive, jishuLivePath } from "@/lib/station/brand";
 import { balance, useStation } from "@/lib/station/store";
 
 // 駅の中の案内。ラーニングトレインの案内ページは別の外枠 BinDoc で開く。募集中のときだけ hot で目立たせる。
@@ -31,18 +31,20 @@ const ROOMS_JISHU: { href: string; label: string; hot?: boolean }[] = [
 ];
 
 export function StationNav({ preview = false }: { /** 確認用のページでは、スイッチの前でも新しい名前で見せる */ preview?: boolean }) {
-  const path = usePathname();
+  // 確認用の道（/station/v2/…）で開いているときも、「いまここ」は本番の道（/station/…）でくらべる
+  const path = jishuLivePath(usePathname());
   const s = useStation();
   const jishu = jishuLive(preview);
   return (
     <nav aria-label={jishu ? `${JISHU.short}の中の案内` : "駅の中の案内"} className="flex flex-wrap items-center gap-1.5">
       {(jishu ? ROOMS_JISHU : ROOMS).map((r) => {
         const inLab = LAB.some((l) => path.startsWith(l));
-        const on = r.href === "/station" || r.href === "/station/v2" ? path === "/station" || path === "/station/v2" : r.href === "/station/lab" ? inLab : path.startsWith(r.href);
+        const on = r.href === "/station" || r.href === "/station/v2" ? path === "/station" : r.href === "/station/lab" ? inLab : path.startsWith(r.href);
         return (
           <Link
             key={r.href}
-            href={r.href}
+            // 確認用のページでは、行き先も確認用の道にする（切りかえたあと・本番のページでは、そのまま）
+            href={jishuHref(r.href, preview)}
             aria-current={on ? "page" : undefined}
             className={`inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-[#15172B] px-3 py-1.5 text-[13px] font-black no-underline ${on ? "bg-[#1533B8] text-white" : r.hot ? "bg-[#FFE45C] text-[#15172B] hover:bg-[#FFD400]" : "bg-white text-[#15172B] hover:bg-[#E6EAFB]"}`}
           >

@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { CIRCLE_MEMBERS, MY_CIRCLE, SHARES, SLOTS } from "@/lib/station/demo";
 import { addCoins, newId, update, useStation } from "@/lib/station/store";
 import type { ShareCard } from "@/lib/station/types";
+import { StLink } from "./StLink";
 
 const card = "rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4";
 const input = "w-full rounded-[8px] border-[1.5px] border-[#15172B] bg-white px-2 py-1.5 text-[14px]";
@@ -23,11 +23,11 @@ export function Circle() {
         </p>
         <ul className="m-0 mt-2 pl-5 text-[14px] leading-loose">
           <li>
-            <Link href="/station/board" className="font-bold text-[#1533B8]">掲示板</Link>で、シェア会の時間割の見本を見られます
+            <StLink href="/station/board" className="font-bold text-[#1533B8]">掲示板</StLink>で、シェア会の時間割の見本を見られます
           </li>
           <li>始めるときは、保護者の同意をいただいてから参加する形にします</li>
         </ul>
-        <Link href="/station/lab" className="mt-3 inline-block rounded-[10px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 py-2 text-[14px] font-black text-[#15172B] no-underline">実験室へ</Link>
+        <StLink href="/station/lab" className="mt-3 inline-block rounded-[10px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 py-2 text-[14px] font-black text-[#15172B] no-underline">実験室へ</StLink>
         <h3 className="m-0 mt-5 text-[14px] font-black">シェアカードの見本（架空のニックネーム）</h3>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
           {SHARES.slice(0, 2).map((c) => (

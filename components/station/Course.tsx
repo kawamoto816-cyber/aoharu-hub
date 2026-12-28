@@ -6,6 +6,8 @@ import { trackEvent } from "@/lib/analytics";
 import { EXAM_RESULTS_KEY, type ExamAttempt } from "@/lib/exam/results";
 import { CoursePaid } from "./CoursePaid";
 import { DayHead } from "./DayHead";
+import { StLink, useJishu } from "./StLink";
+import { JISHU } from "@/lib/station/brand";
 import { courseDay, daysUntil, fromYmd, TODAY_KEY, weeksBetween, ymd, type TodayList, daysToZenki, firstWeek, laterWeeks, HISTORY, latestBySpec, strategy, subjectsFor, type CourseSubject, type CourseUniv, type Line, type UnitInfo } from "@/lib/station/course";
 import { KYOTSU_EXAM_DAY, type CourseDef } from "@/lib/station/course-kinds";
 
@@ -87,6 +89,8 @@ const step = (n: number, title: string, sub?: string) => (
 
 export function Course({ def, univs = [], pool = [], units, serverToday, top = false }: { def: CourseDef; univs?: CourseUniv[]; /** 共通テスト・高校入試：えらべる科目 */ pool?: CourseSubject[]; units: Record<string, UnitInfo>; serverToday: string; /** 新しい最初の画面を出す */ top?: boolean }) {
   const KEY = def.storeKey;
+  // 新しい名前（アオハル オンライン自習室）で出すか。無料の自習室の呼び名（アオハルーム → 自由席）だけが変わる
+  const jishu = useJishu();
   // 大学入試（国公立2次・私大）は、志望校 → 科目の順にえらぶ。変数の名前は、もとの「国公立2次コース」のまま
   const niji = def.kind === "daigaku";
   const sRaw = useSyncExternalStore(subscribe, () => raw(KEY), () => "");
@@ -433,9 +437,9 @@ export function Course({ def, univs = [], pool = [], units, serverToday, top = f
             {plan.length > 0 && (
               <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">
                 1日の目安は2〜3時間。
-                <Link href="/station/room" className="font-bold text-[#1533B8]">
-                  アオハルーム
-                </Link>
+                <StLink href="/station/room" className="font-bold text-[#1533B8]">
+                  {jishu ? JISHU.free : "アオハルーム"}
+                </StLink>
                 で25分ずつ区切ると、学びポイントにもなります。
               </p>
             )}

@@ -10,6 +10,7 @@ import {
   PASSPORT_MAX_DAYS,
   periodOf,
 } from "@/lib/station/passport";
+import { stHref } from "@/lib/station/preview";
 
 // /station/passport/record：学校に出せる学習の記録（2026-11-29 代表の指示・第3段）。
 // 本人のアカウントで開き、期間をえらんで印刷する（PDF で保存もできる）。氏名・学校名は保存せず、紙に手で書く。
@@ -40,7 +41,7 @@ export default async function Page({
           お子さまが学習に使っているアカウントでログインすると、記録を書類にできます。
         </p>
         <SmartSignUpButton
-          redirectUrl="/station/passport/record"
+          redirectUrl={stHref("/station/passport/record")}
           className={`${btn} mt-4`}
         >
           ログインする
@@ -57,7 +58,7 @@ export default async function Page({
       <style>{`@media print { [class~="fixed"] { display: none !important; } }`}</style>
       <div className="mx-auto mb-4 max-w-[800px] px-4 print:hidden">
         <p className="m-0 text-[13px]">
-          <Link href="/station/passport" className="font-black text-[#1533B8]">
+          <Link href={stHref("/station/passport")} className="font-black text-[#1533B8]">
             ← アオハルパスポートへもどる
           </Link>
         </p>

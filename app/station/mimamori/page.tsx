@@ -8,7 +8,7 @@ import { MimamoriReport } from "@/components/station/MimamoriReport";
 import { StationShell } from "@/components/station/StationShell";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
-import { JISHU, jishuHomeHref } from "@/lib/station/brand";
+import { JISHU, jishuHomeHref, jishuHref } from "@/lib/station/brand";
 import { FLYER_PDF, MIMAMORI, manageUrl, sampleMails, scheduleLabel, subActive, subEnded, subLabel, type MimamoriConfig, type MimamoriSub } from "@/lib/station/mimamori";
 import { sampleReport, SAMPLE_KINDS } from "@/lib/station/mimamori-report";
 import { getRecord, getRecordByKey, type MimamoriRecord } from "@/lib/station/mimamori-store";
@@ -300,7 +300,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <p className="m-0 mt-1 text-[14px] leading-relaxed">
               受付を始めるまで、{JISHU.free}（無料の自習室）をお使いください。
             </p>
-            <Link href={JISHU.room} className={`${secondary} mt-3`}>
+            <Link href={jishuHref(JISHU.room)} className={`${secondary} mt-3`}>
               {JISHU.free}を見る
             </Link>
           </div>

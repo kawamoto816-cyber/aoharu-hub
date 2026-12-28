@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { RANKS, rankOf } from "@/lib/station/rating";
 import { addCoins, balance, update, useStation } from "@/lib/station/store";
 import { Coin } from "./StationNav";
+import { StLink } from "./StLink";
 
 // 入口の「いまの自分」：ニックネーム・段・コイン・サークルと教壇の試作の切りかえ。
 // サークルと教壇は準備中で、値段は出さない。ボタンは「参加していることにして試作を動かす」ためだけのもの（課金ではない）。
@@ -48,7 +48,7 @@ export function MyStatus() {
       </div>
       <p className="m-0 mt-2 text-[11.5px] leading-relaxed text-[#5A5D73]">
         ラーニングサークルと教壇は準備中です。上のボタンは、参加していることにして試作の画面を動かすためのもので、申し込みや支払いにはなりません（教壇はサークルの試作をオンにすると選べます）。値段や始める時期は決まっていません。
-        <Link href="/station/shelf" className="ml-1 font-bold text-[#1533B8]">段の上がり方は自分の棚へ</Link>
+        <StLink href="/station/shelf" className="ml-1 font-bold text-[#1533B8]">段の上がり方は自分の棚へ</StLink>
       </p>
     </section>
   );

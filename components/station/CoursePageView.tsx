@@ -7,8 +7,11 @@ import { examPlayHref } from "@/lib/exam";
 import { UNIV_EXAMS } from "@/lib/exam/univ";
 import { hasUnitMoshi, unitMoshiHref, unitView } from "@/lib/moshi/unit";
 import { todayJst, type CourseSubject, type CourseUniv, type UnitInfo } from "@/lib/station/course";
+import { JISHU } from "@/lib/station/brand";
 import { COURSES, type CourseKind } from "@/lib/station/course-kinds";
 import { courseSubjects } from "@/lib/station/course-server";
+import { MIMAMORI } from "@/lib/station/mimamori";
+import { jishuNow } from "@/lib/station/preview";
 
 // 直前コース4ページ（共通テスト・大学入試・公立高校入試・私立高校入試）の中身（2026-12-28 に、4つの page.tsx から1つにまとめた）。
 //   top=false … いままでの形（文と見た目は変えていない）：注意書き → 駅のメニュー → コースの切りかえ → 題と説明 → コース
@@ -91,14 +94,20 @@ export function CoursePageView({ kind, top }: { kind: CourseKind; top: boolean }
     ) : (
       t.intro
     );
-  // 公立高校入試のページにだけある、保護者の方あての1行（ラーニングトレイン）
+  // 公立高校入試のページにだけある、保護者の方あての1行（ラーニングトレイン）。
+  // 新しい名前（アオハル オンライン自習室。スイッチが入っているか、確認用の /station/v2/course/koko で開いたとき）では、見守りコースのご案内（保護者の方のページ）へ。値段は、そのページに書く。
   const forParent =
-    kind === "koko" ? (
+    kind !== "koko" ? null : jishuNow() ? (
+      <p className="m-0 mt-5 rounded-[12px] border-[1.5px] border-dashed border-[#5A5D73] bg-white px-4 py-3 text-[13px] leading-relaxed text-[#3A3D55]">
+        保護者の方へ：計画どおりに机に向かう時間をつくるために、決めた時刻の入室と学習の記録がメールで届く「{JISHU.paid}」があります（人は同席しません{MIMAMORI.open ? "" : "。お申し込みの受付は、準備中です"}）。
+        <TrackedLink href={JISHU.mimamori} event="jishu_cta_click" params={{ to: "mimamori", place: "course_koko" }} className="ml-1 font-black text-[#1533B8]">{JISHU.paid}のご案内を見る →</TrackedLink>
+      </p>
+    ) : (
       <p className="m-0 mt-5 rounded-[12px] border-[1.5px] border-dashed border-[#5A5D73] bg-white px-4 py-3 text-[13px] leading-relaxed text-[#3A3D55]">
         保護者の方へ：計画どおりに机に向かう時間をつくる、見守りつきのオンライン自習便があります。
         <TrackedLink href="/station" event="bin_link_click" params={{ location: "course_koko" }} className="ml-1 font-black text-[#1533B8]">アオハル ラーニングトレインを見る →</TrackedLink>
       </p>
-    ) : null;
+    );
   const course = <Course def={def} univs={univs} pool={pool} units={units} serverToday={todayJst()} top={top} />;
 
   if (!top)

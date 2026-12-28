@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { JISHU, jishuHomeHref, jishuLive, stationName } from "@/lib/station/brand";
+import { jishuPreviewNow } from "@/lib/station/preview";
 import { StationNav } from "./StationNav";
 
 // ラーニングステーションの各ページの外枠：まなぶの外枠＋駅の中の案内（部屋の切りかえ）＋試作の注意
@@ -10,12 +11,13 @@ import { StationNav } from "./StationNav";
 // navBelow：最初の画面を中身から始めて、駅の中の案内はページの下に出す（直前コースの新しい形。2026-12-28）。注意書きは出さない（中身の側で書く）。
 // 名前：lib/toc/flags.ts の jishushitsu が true になると「アオハル オンライン自習室」になる（lib/station/brand.ts）。
 //   preview：確認用のページ（/station/v2・/station/mimamori）では、スイッチの前でも新しい名前で見せる。
+//   確認用の道（/station/v2/…。app/station/v2）で開いたページは、何も渡さなくても新しい名前になる（lib/station/preview.ts の印を読む）。
 export function StationShell({
   here,
   children,
   notice,
   navBelow = false,
-  preview = false,
+  preview: previewProp = false,
 }: {
   here?: string;
   children: ReactNode;
@@ -23,6 +25,7 @@ export function StationShell({
   navBelow?: boolean;
   preview?: boolean;
 }) {
+  const preview = previewProp || jishuPreviewNow();
   const name = stationName(preview);
   const jishu = jishuLive(preview);
   const crumbs = [{ href: "/learn", label: "まなぶ" }, { href: jishu ? jishuHomeHref() : "/station", label: name }, ...(here ? [{ label: here }] : [])];

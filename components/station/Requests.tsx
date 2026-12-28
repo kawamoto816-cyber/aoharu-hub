@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { REQUESTS } from "@/lib/station/demo";
 import { addCoins, newId, update, useStation } from "@/lib/station/store";
 import type { TeachRequest } from "@/lib/station/types";
+import { StLink } from "./StLink";
 
 // 掲示板の「教えて」リクエスト。わからないことを出すと、同じことを知りたい人が「わたしも」で集まり、
 // 覚えた人が「教えます」で手をあげて、教壇で授業をつくる（わからない人は教えてもらい、覚えた人は教える）。
@@ -66,9 +66,9 @@ export function Requests({ units }: { units: UnitOpt[] }) {
                       </button>
                     )}
                     {!mine && s.member && (
-                      <Link href={`/station/stage?${new URLSearchParams({ ...(unit ? { unit } : {}), req: r.id }).toString()}`} className="rounded-[9px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 py-1 text-[12.5px] font-black text-[#15172B] no-underline">
+                      <StLink href={`/station/stage?${new URLSearchParams({ ...(unit ? { unit } : {}), req: r.id }).toString()}`} className="rounded-[9px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 py-1 text-[12.5px] font-black text-[#15172B] no-underline">
                         教えます →
-                      </Link>
+                      </StLink>
                     )}
                     {mine && <span className="text-[12px] text-[#5A5D73]">先生役が手をあげるのを待っています</span>}
                   </>
