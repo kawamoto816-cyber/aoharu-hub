@@ -15,8 +15,9 @@ import { getRecord, getRecordByKey, type MimamoriRecord } from "@/lib/station/mi
 import { ensureForSession, syncRecord } from "@/lib/station/mimamori-stripe";
 import { getRoomMember } from "@/lib/station/room-store";
 import { TOC_LIVE } from "@/lib/toc/flags";
+import { PRO_JPY } from "@/lib/toc/scenes";
 
-// /station/mimamori：アオハル オンライン自習室「見守りコース」（保護者の方のページ。2026-12-28）。
+// /station/mimamori：アオハル自習室「見守りコース」（保護者の方のページ。2026-12-28）。
 //   ご案内 → お申し込み（お子さんのアカウントでログインして、保護者の方が申し込む）→ 設定（メールのリンクから。予定・送り先・報告の停止・解約）
 // 開いた人で、出すものが変わる：
 //   ・支払いから戻った直後（?checkout=success&session_id=…）… 受けつけの知らせと、設定ページへの入口
@@ -182,6 +183,8 @@ function Guide() {
             <li>いつでも解約でき、お支払いずみの1か月の終わりまで使えます（日割りの返金はありません）</li>
             <li>入会金・教材費はありません。{JISHU.free}と、授業・単元模試・プリントは、無料のまま使えます（一部の機能は有料）</li>
             <li>お子さん1人（1つのアカウント）につき、1つのお申し込みです</li>
+            {/* 同じ「月980円」が2つあるので、別のものだと書く（2026-12-29） */}
+            <li>受験の書類と面接のプラン「Pro」（月{yen(PRO_JPY)}円）とは、別のお申し込みです。{JISHU.paid}に、添削や面接練習はふくまれません</li>
           </ul>
         </div>
         <div className={card}>

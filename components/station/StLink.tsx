@@ -10,7 +10,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 // 行き先を確認用の道（/station/v2/…）にする。本番のページ・切りかえたあとは、ふつうの Link と同じ（行き先は変えない）。
 // サーバーの部品からも、画面の部品からも使える（いまのURLで見分けるので、何も渡さなくてよい）。
 
-/** この画面を、新しい名前（アオハル オンライン自習室）で出すか。画面の部品（"use client"）用。サーバーの部品は lib/station/preview.ts の jishuNow() */
+/** この画面を、新しい名前（アオハル自習室）で出すか。画面の部品（"use client"）用。サーバーの部品は lib/station/preview.ts の jishuNow() */
 export function useJishu(): boolean {
   const path = usePathname() ?? "";
   return TOC_LIVE.jishushitsu || isJishuPath(path);

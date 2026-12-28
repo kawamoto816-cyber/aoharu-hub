@@ -1,6 +1,6 @@
 import { addDays, dowOf, jstDate, jstHm, mdwLabel, mondayOf } from "./bin";
 
-// アオハル オンライン自習室「見守りコース」の決まり（2026-12-28 じゅんさん決定：人は同席しない自動の形を先に・月額980円・小学生〜高校生）。
+// アオハル自習室「見守りコース」の決まり（2026-12-28 じゅんさん決定：人は同席しない自動の形を先に・月額980円・小学生〜高校生）。
 // ここは純粋な関数と値だけ（DBにも画面にも触らない）。画面とサーバーの両方から読む。
 //   保存と定時の処理：mimamori-store.ts ／ 月額の契約（Stripe）：mimamori-stripe.ts ／ 定時の入口：app/internal/jishu/run
 //
@@ -39,7 +39,7 @@ export const MIMAMORI = {
   latestEnd: "21:45",
   /** 支払いに失敗してから、報告を止めるまでの日数 */
   graceDays: 7,
-  mailFrom: "アオハル オンライン自習室（株式会社ブルースプリング） <pr@bluespring.co.jp>",
+  mailFrom: "アオハル自習室（株式会社ブルースプリング） <pr@bluespring.co.jp>",
   replyTo: "pr@bluespring.co.jp",
   site: "https://app.bluespring.co.jp",
   path: "/station/mimamori",
@@ -241,7 +241,7 @@ const foot = (key: string) =>
     `予定の変更・報告の停止・解約：${manageUrl(key)}`,
     "このリンクは、保護者の方の設定ページです。ほかの人に送らないでください。",
     "人は同席していません。入室と学習の記録を、システムがお届けしています。",
-    "アオハル オンライン自習室（株式会社ブルースプリング）　pr@bluespring.co.jp",
+    "アオハル自習室（株式会社ブルースプリング）　pr@bluespring.co.jp",
   ].join("\n");
 
 /** 未着のお知らせ */
@@ -433,7 +433,7 @@ export function subLabel(sub: MimamoriSub | null, nowMs: number): string {
 /** 申し込みの控え */
 export function welcomeMail(nick: string, c: MimamoriConfig, sub: MimamoriSub, key: string): Mail {
   return {
-    subject: "【アオハル オンライン自習室】見守りコースのお申し込みを受けつけました",
+    subject: "【アオハル自習室】見守りコースのお申し込みを受けつけました",
     text: [
       "見守りコースにお申し込みいただき、ありがとうございます。",
       "",
@@ -464,14 +464,14 @@ export function welcomeMail(nick: string, c: MimamoriConfig, sub: MimamoriSub, k
 /** 設定を変えたときの控え */
 export function changedMail(c: MimamoriConfig, key: string): Mail {
   return {
-    subject: "【アオハル オンライン自習室】見守りコースの設定を変更しました",
+    subject: "【アオハル自習室】見守りコースの設定を変更しました",
     text: [`自習の予定：${scheduleLabel(c)}`, `報告の送り先：${c.email}`, `報告：${c.paused ? "止めています（月額は、解約するまでかかります）" : "お届けします"}`, "", "お心あたりがないときは、このメールに返信してお知らせください。", foot(key)].join("\n"),
   };
 }
 
 /** 設定ページのリンクの送り直し */
 export function linkMail(key: string): Mail {
-  return { subject: "【アオハル オンライン自習室】見守りコースの設定ページ", text: ["見守りコースの設定ページのリンクを、お送りします。", foot(key)].join("\n") };
+  return { subject: "【アオハル自習室】見守りコースの設定ページ", text: ["見守りコースの設定ページのリンクを、お送りします。", foot(key)].join("\n") };
 }
 
 export type NoticeKind = "past_due" | "ended" | "cancel" | "resume";
@@ -481,15 +481,15 @@ export function noticeMail(kind: NoticeKind, sub: MimamoriSub, key: string): Mai
   const end = sub.periodEnd ? dateLabel(sub.periodEnd) : "";
   const body: Record<NoticeKind, { subject: string; lines: string[] }> = {
     past_due: {
-      subject: "【アオハル オンライン自習室】お支払いが確認できませんでした",
+      subject: "【アオハル自習室】お支払いが確認できませんでした",
       lines: [
         "見守りコースの今月分のお支払いが、確認できませんでした。",
         `下の設定ページから、カードをご確認ください。${MIMAMORI.graceDays}日のあいだは、報告をお届けします。そのあとは、お支払いが確認できるまで報告を止めます。`,
       ],
     },
-    ended: { subject: "【アオハル オンライン自習室】見守りコースを終了しました", lines: ["見守りコースのご契約が終わりました。報告のメールは、もう届きません。", "自由席（無料の自習室）は、これまでどおり使えます。もう一度お申し込みいただくこともできます。"] },
-    cancel: { subject: "【アオハル オンライン自習室】解約の手続きを受けつけました", lines: [`見守りコースの解約を受けつけました。${end}まで、これまでどおり報告をお届けします。そのあとのお支払いはありません。`, `${end}より前なら、設定ページから、解約を取り消せます。`] },
-    resume: { subject: "【アオハル オンライン自習室】解約を取り消しました", lines: [`見守りコースの解約を取り消しました。次のお支払いは${end}（月額${yen(MIMAMORI.priceJpy)}円・税込）です。`] },
+    ended: { subject: "【アオハル自習室】見守りコースを終了しました", lines: ["見守りコースのご契約が終わりました。報告のメールは、もう届きません。", "自由席（無料の自習室）は、これまでどおり使えます。もう一度お申し込みいただくこともできます。"] },
+    cancel: { subject: "【アオハル自習室】解約の手続きを受けつけました", lines: [`見守りコースの解約を受けつけました。${end}まで、これまでどおり報告をお届けします。そのあとのお支払いはありません。`, `${end}より前なら、設定ページから、解約を取り消せます。`] },
+    resume: { subject: "【アオハル自習室】解約を取り消しました", lines: [`見守りコースの解約を取り消しました。次のお支払いは${end}（月額${yen(MIMAMORI.priceJpy)}円・税込）です。`] },
   };
   return { subject: body[kind].subject, text: [...body[kind].lines, foot(key)].join("\n") };
 }

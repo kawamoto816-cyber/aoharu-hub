@@ -9,7 +9,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 
 // /station/guide：アオハルステーションの使い方ツアー。駅に入ってから先生になるまでを10のステップで見せ、
 // 各ステップの「やってみる」から、その場所へ直接とぶ。サークルと教壇は準備中（試作）。実際に動かす有料モニターは学習便だけ。
-// 2026-12-28：新しい名前（アオハル オンライン自習室。スイッチが入っているか、確認用の /station/v2/guide で開いたとき）では、
+// 2026-12-28：新しい名前（アオハル自習室。スイッチが入っているか、確認用の /station/v2/guide で開いたとき）では、
 //   このページを「自習室の使い方」（components/station/JishuGuide.tsx）にする。10ステップのツアー（components/station/TourSteps.tsx）は、実験室の下に出す。
 //   題と説明文は、スイッチを入れたあとだけ変える（それまでは、いままでどおり app/station/layout.tsx の題のまま）。
 export const metadata: Metadata = TOC_LIVE.jishushitsu

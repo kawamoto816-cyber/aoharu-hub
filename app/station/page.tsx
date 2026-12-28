@@ -16,7 +16,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 //   ・準備中の試作（サークル・教壇・掲示板・格付け・コイン・自分の棚）は /station/lab（実験室）。ナビからは外し、いちばん下に置く
 // 文言を直すときは、保護者向けご案内（/station/gakushubin）と食いちがわないようにする。
 //
-// 2026-12-28：新しい名前「アオハル オンライン自習室」（自由席＝無料・見守りコース＝月額980円）の入口は components/station/JishuLanding.tsx。
+// 2026-12-28：新しい名前「アオハル自習室」（自由席＝無料・見守りコース＝月額980円）の入口は components/station/JishuLanding.tsx。
 //   lib/toc/flags.ts の jishushitsu が true になると、このページはそちらになる（確認用：/station/v2）。それまでは、下の中身のまま。
 
 // 検索に出す（2026-11-23 代表の公開OK）。タイトルと説明文は layout.tsx のものを使う。

@@ -89,7 +89,7 @@ const step = (n: number, title: string, sub?: string) => (
 
 export function Course({ def, univs = [], pool = [], units, serverToday, top = false }: { def: CourseDef; univs?: CourseUniv[]; /** 共通テスト・高校入試：えらべる科目 */ pool?: CourseSubject[]; units: Record<string, UnitInfo>; serverToday: string; /** 新しい最初の画面を出す */ top?: boolean }) {
   const KEY = def.storeKey;
-  // 新しい名前（アオハル オンライン自習室）で出すか。無料の自習室の呼び名（アオハルーム → 自由席）だけが変わる
+  // 新しい名前（アオハル自習室）で出すか。無料の自習室の呼び名（アオハルーム → 自由席）だけが変わる
   const jishu = useJishu();
   // 大学入試（国公立2次・私大）は、志望校 → 科目の順にえらぶ。変数の名前は、もとの「国公立2次コース」のまま
   const niji = def.kind === "daigaku";

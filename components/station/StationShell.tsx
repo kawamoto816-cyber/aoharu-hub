@@ -9,7 +9,7 @@ import { StationNav } from "./StationNav";
 // 注意書きは「この画面は試作（お金はかからない）」と「学習便だけは実際の有料モニター」を分けて書く。
 // notice を渡すと、試作の注意のかわりにそれを出す（販売中の直前コースは試作ではないので、試作の注意を出さない）。
 // navBelow：最初の画面を中身から始めて、駅の中の案内はページの下に出す（直前コースの新しい形。2026-12-28）。注意書きは出さない（中身の側で書く）。
-// 名前：lib/toc/flags.ts の jishushitsu が true になると「アオハル オンライン自習室」になる（lib/station/brand.ts）。
+// 名前：lib/toc/flags.ts の jishushitsu が true になると「アオハル自習室」になる（lib/station/brand.ts）。
 //   preview：確認用のページ（/station/v2・/station/mimamori）では、スイッチの前でも新しい名前で見せる。
 //   確認用の道（/station/v2/…。app/station/v2）で開いたページは、何も渡さなくても新しい名前になる（lib/station/preview.ts の印を読む）。
 export function StationShell({

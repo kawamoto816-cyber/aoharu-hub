@@ -95,7 +95,7 @@ export function CoursePageView({ kind, top }: { kind: CourseKind; top: boolean }
       t.intro
     );
   // 公立高校入試のページにだけある、保護者の方あての1行（ラーニングトレイン）。
-  // 新しい名前（アオハル オンライン自習室。スイッチが入っているか、確認用の /station/v2/course/koko で開いたとき）では、見守りコースのご案内（保護者の方のページ）へ。値段は、そのページに書く。
+  // 新しい名前（アオハル自習室。スイッチが入っているか、確認用の /station/v2/course/koko で開いたとき）では、見守りコースのご案内（保護者の方のページ）へ。値段は、そのページに書く。
   const forParent =
     kind !== "koko" ? null : jishuNow() ? (
       <p className="m-0 mt-5 rounded-[12px] border-[1.5px] border-dashed border-[#5A5D73] bg-white px-4 py-3 text-[13px] leading-relaxed text-[#3A3D55]">

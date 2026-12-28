@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       await syncMonthlyBySubscription(event.data.object.id);
       return NextResponse.json({ received: true });
     }
-    // アオハル オンライン自習室の見守りコース（月額）：Pro・Max とは別の契約。下の共通の処理に渡すと、その人の Pro・Max の行を書きかえてしまうので、
+    // アオハル自習室の見守りコース（月額）：Pro・Max とは別の契約。下の共通の処理に渡すと、その人の Pro・Max の行を書きかえてしまうので、
     // 支払いの完了も、そのあとの更新・失敗・解約も、ここで受けて終わる（契約の状態は lib/station/mimamori-stripe.ts が写す）
     if (event.type === "checkout.session.completed" && event.data.object.metadata?.kind === MIMAMORI.metadataKind) {
       await ensureMimamoriForSession(event.data.object.id);

@@ -92,7 +92,7 @@ export default function HogoshaPage() {
         <ul className="m-0 mt-1.5 grid list-none gap-2 p-0">
           {jishuLive() && (
             <li className="rounded-[12px] bg-[#F6F5EE] px-3.5 py-2.5 text-[14px] leading-relaxed">
-              <b>{JISHU.paid}</b>（小学生〜高校生）決めた時刻にオンライン自習室に入ったかを記録し、未着のお知らせ・当日の報告・週の報告を、保護者の方にメールで届けます。毎週、図でみる1枚レポートも。月額{yen(MIMAMORI.priceJpy)}円（税込）・いつでも解約。人は同席しません{MIMAMORI.open ? "" : "。お申し込みの受付は、準備中です"}
+              <b>{JISHU.paid}</b>（小学生〜高校生）決めた時刻に自習室に入ったかを記録し、未着のお知らせ・当日の報告・週の報告を、保護者の方にメールで届けます。毎週、図でみる1枚レポートも。月額{yen(MIMAMORI.priceJpy)}円（税込）・いつでも解約。人は同席しません{MIMAMORI.open ? "" : "。お申し込みの受付は、準備中です"}
               <Link href={JISHU.mimamori} className="ml-1 text-[#1533B8] underline underline-offset-2">くわしく</Link>
             </li>
           )}

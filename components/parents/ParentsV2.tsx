@@ -35,7 +35,7 @@ const GETS_COMMON = [
 const NO_AD = "授業・テスト・プリントのページには、有料の案内を出していません。";
 
 // 出す場面は、売っている期間で変わる（lib/toc/scenes.ts が、いまの日時で決める）。このページは1時間ごとに作り直す
-// jishu：見守りつきの自習を、新しい名前（アオハル オンライン自習室）で出すか（確認用のページでは、スイッチの前でも出す）
+// jishu：見守りつきの自習を、新しい名前（アオハル自習室）で出すか（確認用のページでは、スイッチの前でも出す）
 function buildData(jishu: boolean): ParentsTopData {
   const view = (grade: Grade, v: Omit<GradeView, "sample" | "scenes">): GradeView => {
     const scenes = scenesFor(grade, undefined, { jishu });

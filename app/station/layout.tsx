@@ -7,7 +7,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 // ここは「既定は noindex」のまま。実験室・サークル・教壇など準備中の試作は、この既定で検索に出ない。
 // 検索に出すページは、各 page.tsx で robots: { index: true } を置く。
 // description を置かないと、サイト全体の説明文（app/layout.tsx）がそのまま出てしまうので、駅の内容に合う文をここで決める。
-// 新しい名前（アオハル オンライン自習室）に切りかえたあとは、lib/station/brand-meta.ts の題と説明文になる。
+// 新しい名前（アオハル自習室）に切りかえたあとは、lib/station/brand-meta.ts の題と説明文になる。
 export const metadata: Metadata = TOC_LIVE.jishushitsu ? { ...JISHU_META, robots: { index: false, follow: false } } : {
   title: "アオハルステーション｜ラーニングトレインと無料の自習室｜アオハルラーン",
   description:

@@ -9,7 +9,7 @@ import { StLink, useJishu } from "./StLink";
 const card = "rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4";
 
 export function Shelf() {
-  // 新しい名前（アオハル オンライン自習室）で出すか。「駅」という言葉だけを言いかえる
+  // 新しい名前（アオハル自習室）で出すか。「駅」という言葉だけを言いかえる
   const jishu = useJishu();
   const s = useStation();
   const shares = s.myShares.length;

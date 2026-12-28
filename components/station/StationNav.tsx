@@ -18,7 +18,7 @@ const ROOMS: { href: string; label: string; hot?: boolean }[] = [
   { href: "/station/course", label: "直前コース" },
   { href: "/station/guide", label: "使い方" },
 ];
-// 新しい名前（アオハル オンライン自習室。lib/station/brand.ts）のときの案内。駅・列車の言葉は使わない。
+// 新しい名前（アオハル自習室。lib/station/brand.ts）のときの案内。駅・列車の言葉は使わない。
 // 人が進行する回（旧称：ラーニングトレイン）のご案内は、入口のページの下から行く。
 const ROOMS_JISHU: { href: string; label: string; hot?: boolean }[] = [
   { href: jishuHomeHref(), label: "入口" },

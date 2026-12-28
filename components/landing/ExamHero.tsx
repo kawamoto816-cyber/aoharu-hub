@@ -1,4 +1,6 @@
+import { AfterWinter, UntilWinter } from "@/components/course/UntilWinter";
 import { TrackedLink } from "@/components/TrackedLink";
+import { TOKI_HOME } from "@/lib/course/toki";
 import { COURSES, type CourseKind } from "@/lib/station/course-kinds";
 import { coursesOnSale, examCountdown } from "@/lib/toc/scenes";
 
@@ -87,6 +89,24 @@ export function ExamHero() {
             </TrackedLink>
             。
           </p>
+          {/* 上の帯が「試験まであと何日」のあいだ、冬期講習・学年末テスト対策への道は、ここに置く（2026-12-29。帯の切りかわりで、受験の学年ではない人の入口が消えないように）。
+              最初の画面には値段を書かない決まりなので、「0円」「無料」とは書かない（行った先のページに書いてある） */}
+          <UntilWinter>
+            <p className="mt-2 text-[13px] leading-[1.8] text-[#3A3D55]">
+              受験の学年ではない方は：
+              <TrackedLink href={TOKI_HOME} event="home_exam_click" params={{ place: "toki" }} className="mx-0.5 font-bold text-[#1533B8] underline underline-offset-2">
+                アオハル冬期講習（申込なしで、きょうから14日の時間割）→
+              </TrackedLink>
+            </p>
+          </UntilWinter>
+          <AfterWinter>
+            <p className="mt-2 text-[13px] leading-[1.8] text-[#3A3D55]">
+              受験の学年ではない方は：
+              <TrackedLink href="/learn/gakunenmatsu" event="home_exam_click" params={{ place: "matsu" }} className="mx-0.5 font-bold text-[#1533B8] underline underline-offset-2">
+                学年末テスト対策（小1〜中2。テストの前の日に終わる時間割）→
+              </TrackedLink>
+            </p>
+          </AfterWinter>
         </div>
       </div>
     </section>

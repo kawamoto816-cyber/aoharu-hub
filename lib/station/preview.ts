@@ -22,7 +22,7 @@ export function markJishuPreview(): void {
 /** この表示は、確認用のページか */
 export const jishuPreviewNow = (): boolean => store().on;
 
-/** この表示を、新しい名前（アオハル オンライン自習室）で出すか。スイッチが入っているか、確認用のページのとき */
+/** この表示を、新しい名前（アオハル自習室）で出すか。スイッチが入っているか、確認用のページのとき */
 export const jishuNow = (): boolean => TOC_LIVE.jishushitsu || store().on;
 
 /** 自習室の中のリンク先。確認用のページでは、確認用の道（/station/v2/…）にして返す（lib/station/brand.ts の jishuHref） */

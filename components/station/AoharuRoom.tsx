@@ -642,7 +642,7 @@ function NextBin({ now }: { now: number }) {
   const { current, next } = findBins(now);
   const bin = current ?? next;
   if (!bin) return null;
-  // 新しい名前（アオハル オンライン自習室）では、列車の言葉を使わない。人が進行する回（旧称：ラーニングトレイン）の予定があるときだけ出る
+  // 新しい名前（アオハル自習室）では、列車の言葉を使わない。人が進行する回（旧称：ラーニングトレイン）の予定があるときだけ出る
   if (jishu)
     return (
       <section aria-label="次の、人が進行する回" className="mt-4 rounded-[14px] bg-[#15172B] p-4 text-white">

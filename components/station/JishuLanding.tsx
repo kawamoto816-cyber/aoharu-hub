@@ -7,10 +7,10 @@ import { NEXT } from "@/lib/station/gakushubin";
 import { LENGTHS, MIMAMORI, hmLabel, latestStart, sampleMails } from "@/lib/station/mimamori";
 import { NAZE_LIMITS } from "@/lib/naze/limits";
 
-// 「アオハル オンライン自習室」の入口（2026-12-28 じゅんさん決定。lib/station/brand.ts）。
+// 「アオハル自習室」の入口（2026-12-28 じゅんさん決定。lib/station/brand.ts）。
 //   /station（lib/toc/flags.ts の jishushitsu が true のとき）と、確認用の /station/v2 の両方から使う。
 // 見せ方の決まり：
-//   ・題は「家でできる、見守りつきのオンライン自習室」。「個別指導」「塾」とは名乗らない。他社・教室の名前は書かない。
+//   ・題は「家でできる、見守りつきの自習室」（「オンライン自習室」は他社の登録商標なので、題・見出しに使わない。lib/station/brand.ts）。「個別指導」「塾」とは名乗らない。他社・教室の名前は書かない。
 //   ・通う教室（プリント学習の教室・個別指導の塾）とは、表で正直にくらべる。こちらに無いもの（教える先生・その場で見る人）も同じ表に書く。
 //   ・「駅・列車・のりば・便」という言葉は使わない。
 //   ・有料の案内は、保護者の方あて。生徒には、無料の自由席への入口だけを出す。
@@ -182,7 +182,7 @@ export function JishuLanding({ preview = false }: { /** 確認用のURL（/stati
           <br />
           <span className="bg-[linear-gradient(transparent_62%,#FFE45C_62%)]">見守りつき</span>の
           <wbr />
-          オンライン自習室。
+          自習室。
         </h1>
         <p className="m-0 mt-3 max-w-[42em] text-[15.5px] leading-relaxed text-[#3A3D55]">
           小学生から高校生まで。決めた時刻に、家の机から入ります。授業・単元模試・プリントは無料（一部の機能は有料）。だれでも入れる「{JISHU.free}」は無料。入室と学習の記録が保護者の方にメールで届く「{JISHU.paid}」は、{PRICE}です。

@@ -469,7 +469,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     },
-    // 見守りコース（アオハル オンライン自習室の保護者の方のページ）。新しい名前に切りかえたあとだけ入れる（lib/toc/flags.ts の jishushitsu）
+    // 見守りコース（アオハル自習室の保護者の方のページ）。新しい名前に切りかえたあとだけ入れる（lib/toc/flags.ts の jishushitsu）
     ...(TOC_LIVE.jishushitsu ? [{ url: `${base}/station/mimamori`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 }] : []),
     {
       url: `${base}/station/staff`,

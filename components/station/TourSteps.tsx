@@ -3,7 +3,7 @@ import { stHref } from "@/lib/station/preview";
 
 // 「もとの構想」の10ステップのツアー（改札から教壇まで。サークルと教壇は準備中の試作）。
 // いままでは、使い方のページ（/station/guide）の中身。
-// 新しい名前（アオハル オンライン自習室。lib/station/brand.ts）では、使い方のページを「自習室の使い方」に書き直し（components/station/JishuGuide.tsx）、
+// 新しい名前（アオハル自習室。lib/station/brand.ts）では、使い方のページを「自習室の使い方」に書き直し（components/station/JishuGuide.tsx）、
 // このツアーは、試作をまとめた実験室（/station/lab）の下に出す。文と見た目は、2026-12-28 に app/station/guide/page.tsx から、そのまま移した。
 
 export type TourRoom = "free" | "circle" | "stage" | "all";

@@ -17,7 +17,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 //
 // 値段・期限は、もとの定義から読む（ここに数字を書かない）：
 //   直前コース lib/station/course-kinds.ts ／ 受験シーズンパス season-price.ts ／ ラーニングトレイン lib/station/gakushubin.ts
-//   アオハル オンライン自習室の見守りコース lib/station/mimamori.ts（名前は lib/station/brand.ts）
+//   アオハル自習室の見守りコース lib/station/mimamori.ts（名前は lib/station/brand.ts）
 //   1通分の添削 300円は lib/tensaku/ticket.ts（サーバー専用なので読めない。下の TICKET_JPY と同じ値かをテストで確かめる）
 //   Pro 月980円は components/PricingTable.tsx と同じ。
 // 画面（クライアント）とサーバーの両方から読めるように、ここは純粋な値だけにする。
@@ -48,7 +48,7 @@ export function gradeOfKey(key: string): Grade | undefined {
 
 export type SceneKey = "docs" | "nyushi-ko" | "nyushi-chu" | "nyushi" | "train" | "jishu";
 
-/** 場面の出し方。jishu：見守りつきの自習を、新しい名前（アオハル オンライン自習室）で出すか。何も渡さなければ、スイッチ（TOC_LIVE.jishushitsu）のとおり */
+/** 場面の出し方。jishu：見守りつきの自習を、新しい名前（アオハル自習室）で出すか。何も渡さなければ、スイッチ（TOC_LIVE.jishushitsu）のとおり */
 export interface SceneOpt {
   jishu?: boolean;
 }
@@ -102,7 +102,7 @@ const md = (day: string) => `${Number(day.slice(5, 7))}月${Number(day.slice(8, 
 const STUDENT_NOTE = "2週目からの伴走は有料です。くわしくは、おうちの人のページに書いています。";
 
 /**
- * 見守りつきの自習（アオハル オンライン自習室）。小学生〜高校生。
+ * 見守りつきの自習（アオハル自習室）。小学生〜高校生。
  * 無料＝自由席、有料＝見守りコース（月額・自動更新）。申し込みを受けつける前（MIMAMORI.open が false）は「準備中」と書く。
  */
 export function jishuScene(): Scene {
@@ -110,8 +110,8 @@ export function jishuScene(): Scene {
     key: "jishu",
     grades: ["sho", "chu", "ko"],
     when: "小学生〜高校生・家で自習する時刻を決めたいとき",
-    title: "家でできる、見守りつきのオンライン自習室",
-    studentTitle: `無料のオンライン自習室「${JISHU.free}」`,
+    title: "家でできる、見守りつきの自習室",
+    studentTitle: `無料の自習室「${JISHU.free}」`,
     studentNote: `保護者の方に記録が届く「${JISHU.paid}」は有料です。くわしくは、おうちの人のページに書いています。`,
     free: `「${JISHU.free}」：無料登録で、いつでも入れる自習室。授業・単元模試・プリントも無料（一部の機能は有料）`,
     step: { label: `${JISHU.free}を見る`, href: JISHU.room },
@@ -209,7 +209,7 @@ export function scenes(now: number = Date.now(), opt: SceneOpt = {}): Scene[] {
       more: { label: "直前コースについて", href: "/parents#course" },
     });
 
-  // 見守りつきの自習。新しい名前（アオハル オンライン自習室）に切りかえたあとは、自由席と見守りコースの場面を出す
+  // 見守りつきの自習。新しい名前（アオハル自習室）に切りかえたあとは、自由席と見守りコースの場面を出す
   if (opt.jishu ?? TOC_LIVE.jishushitsu) {
     out.push(jishuScene());
     return out;
@@ -257,7 +257,7 @@ export function examCountdown(now: number = Date.now()): { label: string; days: 
 }
 
 /**
- * 料金を場面で見せるときの3枚（受験の書類と面接／入試直前の伴走／見守りつきの自習）。3枚めは、スイッチの前はラーニングトレイン、あとはアオハル オンライン自習室。
+ * 料金を場面で見せるときの3枚（受験の書類と面接／入試直前の伴走／見守りつきの自習）。3枚めは、スイッチの前はラーニングトレイン、あとはアオハル自習室。
  * 直前コースは、売っている4コースを1枚にまとめる（学年ごとに分けて見せるのは scenesFor）。
  */
 export function priceScenes(now: number = Date.now(), opt: SceneOpt = {}): Scene[] {

@@ -10,8 +10,8 @@ import { passportHm } from "@/components/station/PassportView";
 // 対面での指導や学校との連絡は、このサービスの外で行うものなので、手で書く欄にしてある（こちらで埋めない）。
 // 書くのは記録された事実と数字だけ。評価の言葉は入れない。氏名・学校名は保存しないので手書き。本人が書いた文（今日やること）は載せない。
 // 「出席認定」「出席になる」とは書かない（出席の扱いは在籍校の校長の判断）。
-// 2026-12-28：新しい名前（アオハル オンライン自習室。lib/station/preview.ts の jishuNow()）では、「4 教材と、記録のしくみ」の中の呼び名だけを変える
-//   （表の見出し「見守りつきの学習」「オンライン自習室」は、どちらの名前でも同じ。数字の意味も変わらない）。
+// 2026-12-28：新しい名前（アオハル自習室。lib/station/preview.ts の jishuNow()）では、「4 教材と、記録のしくみ」の中の呼び名だけを変える
+//   （表の見出し「見守りつきの学習」「自習室」は、どちらの名前でも同じ。2026-12-29：見出しを「オンライン自習室」から「自習室」に直した。下の説明の言葉とそろえるため。数字の意味も変わらない）。
 
 const th =
   "border border-[#15172B] bg-[#F3F0E6] px-2 py-1.5 text-left text-[12px] font-black print:py-1 print:text-[10.5px]";
@@ -86,13 +86,13 @@ export function RecordSheet({ p, issued }: { p: Passport; issued: string }) {
             <td className={td}>
               {t.rides}回・{passportHm(t.rideMin)}
             </td>
-            <th className={th}>オンライン自習室</th>
+            <th className={th}>自習室</th>
             <td className={td}>{passportHm(t.roomMin)}</td>
           </tr>
         </tbody>
       </table>
       <p className="m-0 mt-1 text-[11.5px] text-[#4A4D63]">
-        時間を記録しているのは「見守りつきの学習」と「オンライン自習室」だけです。それ以外の時間に問題を解いた分は、問題の数だけを記録しています。
+        時間を記録しているのは「見守りつきの学習」と「自習室」だけです。それ以外の時間に問題を解いた分は、問題の数だけを記録しています。
       </p>
 
       <h2 className={h2}>2　教科ごとの学習の内容</h2>
@@ -194,7 +194,7 @@ export function RecordSheet({ p, issued }: { p: Passport; issued: string }) {
               ラーニングトレイン）に、入室してから退室するまでの時間です。大人の見守り役が進行と声かけを行います。教科の指導は行いません。
             </li>
             <li>
-              「自習室」は、オンライン自習室（{JISHU.name}の「{JISHU.free}」。旧称：{JISHU.formerFree}）で、集中のタイマーを動かしていた時間です。大人は同席しません。
+              「自習室」は、オンラインの自習室（{JISHU.name}の「{JISHU.free}」。旧称：{JISHU.formerFree}）で、集中のタイマーを動かしていた時間です。大人は同席しません。
             </li>
           </>
         ) : (

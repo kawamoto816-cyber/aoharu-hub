@@ -1,7 +1,7 @@
 import { JISHU } from "./brand";
 import { MIMAMORI } from "./mimamori";
 
-// アオハル オンライン自習室「見守りコース」の、規約と表記の文（2026-12-28。じゅんさんに読んでもらう案）。
+// アオハル自習室「見守りコース」の、規約と表記の文（2026-12-28。じゅんさんに読んでもらう案）。
 //   ・見守りコース利用規約（個人情報の取扱いをふくむ）… /station/mimamori/terms
 //   ・特定商取引法に基づく表記に足す行 … app/legal/tokushoho/page.tsx（MIMAMORI.open が true のときだけ出る）
 // 値段・日数は lib/station/mimamori.ts から読む。中身（何をするか・しないか）を変えたら、ここも合わせる。

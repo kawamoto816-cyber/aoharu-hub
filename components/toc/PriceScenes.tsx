@@ -1,9 +1,10 @@
 import { DocsChooser } from "@/components/toc/DocsChooser";
 import { SceneCard } from "@/components/toc/SceneCard";
+import { JISHU } from "@/lib/station/brand";
 import { priceScenes } from "@/lib/toc/scenes";
 
 // 料金を、場面で見せる（2026-12-28 じゅんさん OK の提案）。「お金がかかるのは、この場面だけです。」
-//   受験の書類と面接（その場で申し込める）／入試直前の伴走（直前コース）／見守りつきの自習（ラーニングトレイン。新しい名前に切りかえたあとは、アオハル オンライン自習室）
+//   受験の書類と面接（その場で申し込める）／入試直前の伴走（直前コース）／見守りつきの自習（ラーニングトレイン。新しい名前に切りかえたあとは、アオハル自習室）
 // 売っている期間をすぎた場面は、日付で自動に消える（lib/toc/scenes.ts）。値段はもとの定義から読む。
 // サーバー側で作る（日付で中身が変わるので、置くページは毎回作るか、1時間ごとに作り直すこと）。
 export function PriceScenes({
@@ -15,7 +16,7 @@ export function PriceScenes({
   /** どのページに置いたか（計測用） */
   place: string;
   headingLevel?: 2 | 3;
-  /** 見守りつきの自習を、新しい名前（アオハル オンライン自習室）で出すか。渡さなければ、スイッチのとおり */
+  /** 見守りつきの自習を、新しい名前（アオハル自習室）で出すか。渡さなければ、スイッチのとおり */
   jishu?: boolean;
   className?: string;
 }) {
@@ -40,6 +41,12 @@ export function PriceScenes({
           ),
         )}
       </div>
+      {/* 同じ「月980円」が2つ並ぶときは、別のものだと書く（2026-12-29） */}
+      {list.some((s) => s.key === "docs") && list.some((s) => s.key === "jishu") && (
+        <p className="m-0 mt-3 text-[12.5px] leading-relaxed text-[#5A5D75]">
+          書類と面接の「Pro」と、「{JISHU.paid}」は、別のお申し込みです（片方に申し込んでも、もう片方は付きません）。
+        </p>
+      )}
     </div>
   );
 }

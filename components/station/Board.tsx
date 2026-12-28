@@ -19,7 +19,7 @@ const day = (ymd: string) => {
 };
 
 export function Board() {
-  // 新しい名前（アオハル オンライン自習室）で出すか。「駅」という言葉だけを言いかえる
+  // 新しい名前（アオハル自習室）で出すか。「駅」という言葉だけを言いかえる
   const jishu = useJishu();
   const s = useStation();
   const visits = s.booked.filter((id) => SLOTS.find((x) => x.id === id)?.kind === "share" && !s.member).length;

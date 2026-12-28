@@ -12,7 +12,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 // /station/staff/view/[token]：見守る大人（保護者・先生）が、ログインなしで見る学習の記録。URL のトークンだけが鍵（station_shares。受験書類の「保護者と共有」とは別の鍵）。
 // 出すのはニックネーム・学年・数字・単元名だけ。本人が書いた文（今日やること・ふり返り）は出さない。
 export const metadata: Metadata = {
-  // 新しい名前（アオハル オンライン自習室）に切りかえたあとは、そちらの名前で出す（このページに、確認用の道は無い）
+  // 新しい名前（アオハル自習室）に切りかえたあとは、そちらの名前で出す（このページに、確認用の道は無い）
   title: TOC_LIVE.jishushitsu ? `学習の記録｜${JISHU.name} 職員室` : "学習の記録｜アオハルステーション 職員室",
   robots: { index: false, follow: false },
   referrer: "no-referrer",

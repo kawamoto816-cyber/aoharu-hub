@@ -4,7 +4,7 @@ import { SEATS } from "@/lib/team-pass/pricing";
 import { MIMAMORI } from "@/lib/station/mimamori";
 import { MIMAMORI_TOKUSHOHO } from "@/lib/station/mimamori-legal";
 
-// アオハル オンライン自習室「見守りコース」の行は、受付を始めたとき（MIMAMORI.open が true）だけ出る。文は lib/station/mimamori-legal.ts。
+// アオハル自習室「見守りコース」の行は、受付を始めたとき（MIMAMORI.open が true）だけ出る。文は lib/station/mimamori-legal.ts。
 
 export const metadata: Metadata = {
   title: "特定商取引法に基づく表記 | アオハルOS",

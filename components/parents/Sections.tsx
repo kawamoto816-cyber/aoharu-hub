@@ -101,7 +101,7 @@ export function BinForParents() {
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
           「{BIN.name}」は、決まった時刻にオンラインの自習室に集まり、見守り役のもとで90分学ぶサービスです。乗ったかどうか、何問解いたかを、その日のうちに保護者の方へお届けします。いまは募集をしていません。次は、無料の体験を{NEXT.trial}に予定しています。
         </p>
-        {/* 入口（/station）は、2026-12-29 からオンライン自習室のページ。ラーニングトレインのご案内は /station/gakushubin */}
+        {/* 名前のスイッチ（lib/toc/flags.ts の jishushitsu）を入れると、入口（/station）は自習室のページになる。ラーニングトレインのご案内は /station/gakushubin */}
         <TrackedLink href={jishuLive() ? "/station/gakushubin" : "/station"} event="bin_link_click" params={{ location: "parents" }} className="mt-4 inline-block text-sm font-bold text-indigo-600 underline underline-offset-2">
           ラーニングトレインのくわしい内容を見る →
         </TrackedLink>

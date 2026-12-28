@@ -4,7 +4,7 @@ import { JISHU } from "@/lib/station/brand";
 import { MIMAMORI } from "@/lib/station/mimamori";
 import { MIMAMORI_TERMS, MIMAMORI_TERMS_DATE } from "@/lib/station/mimamori-legal";
 
-// /station/mimamori/terms：アオハル オンライン自習室「見守りコース」の利用規約（個人情報の取扱いをふくむ）。文は lib/station/mimamori-legal.ts。
+// /station/mimamori/terms：アオハル自習室「見守りコース」の利用規約（個人情報の取扱いをふくむ）。文は lib/station/mimamori-legal.ts。
 // 受付を始める前（MIMAMORI.open が false）は、「案」と書いて出す。検索には出さない。
 export const metadata: Metadata = {
   title: `${JISHU.paid} 利用規約｜${JISHU.name}`,

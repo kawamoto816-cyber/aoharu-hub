@@ -3,7 +3,7 @@ import { claimIfVercelCron } from "@/lib/cron-lock";
 import { isAdminToken } from "@/lib/metrics/admin-auth";
 import { runMimamori } from "@/lib/station/mimamori-store";
 
-// アオハル オンライン自習室「見守りコース」の定時の処理（2026-12-28）。中身は lib/station/mimamori-store.ts の runMimamori。
+// アオハル自習室「見守りコース」の定時の処理（2026-12-28）。中身は lib/station/mimamori-store.ts の runMimamori。
 //   GET /internal/jishu/run  + Authorization: Bearer CRON_SECRET（Vercel Cron。5分ごと・日本時間の6時〜23時。vercel.json）
 //   GET /internal/jishu/run?token=...（管理トークン）… 手で1回動かす（同じメールは二度送らないので、何度呼んでもよい）
 // すること：契約が生きている人について、きょうの予定を見て、入室の記録・未着のお知らせ・当日の報告を出す。月曜の朝は、週の報告。

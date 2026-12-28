@@ -6,7 +6,7 @@ import { FLYER_PDF, LENGTHS, MIMAMORI } from "@/lib/station/mimamori";
 import { stHref } from "@/lib/station/preview";
 import { ROOM_MODES, ROOM_NIGHT_FROM, ROOM_NIGHT_TO, ROOM_POINT_RULE, ROOM_REFLECT } from "@/lib/station/room-rules";
 
-// 使い方（/station/guide）の、新しい名前（アオハル オンライン自習室）のときの中身（2026-12-28）。
+// 使い方（/station/guide）の、新しい名前（アオハル自習室）のときの中身（2026-12-28）。
 // いままでの使い方のページは「駅をひとまわりする10ステップ」（サークル・教壇など、準備中の試作のツアー）だった。
 // 新しい入口（components/station/JishuLanding.tsx）と合うように、「自由席の使い方（生徒）」「見守りコースのはじめ方（保護者）」に書き直した。
 // もとの10ステップのツアーは、試作をまとめた実験室（/station/lab）の下に移した（components/station/TourSteps.tsx）。

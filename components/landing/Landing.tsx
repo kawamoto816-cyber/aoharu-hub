@@ -32,7 +32,7 @@ const VIDEO_BASE = "https://bluespring.co.jp/videos";
 //     いままでの最初の画面（総合型選抜・学校推薦型選抜）は、そのすぐ下に続く（題は h2 になる）。
 //   pricing=true … 料金を、プランの名前の表のかわりに、場面で見せる（PriceScenes）。プランの表は、その下にたたんで残す。
 //   どちらも lib/toc/flags.ts のスイッチ（homeSeason・pricing）が true になるまでは、いままでどおり（season="sogo"・pricing=false）。確認用は /top/v2。
-//   preview=true（/top/v2）… 見守りつきの自習を、スイッチ（jishushitsu）の前でも、新しい名前（アオハル オンライン自習室）で見せる。
+//   preview=true（/top/v2）… 見守りつきの自習を、スイッチ（jishushitsu）の前でも、新しい名前（アオハル自習室）で見せる。
 
 
 const BLUE = "#1533B8";

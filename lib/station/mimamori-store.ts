@@ -32,7 +32,7 @@ import { buildReport, type Report, type ReportLog } from "./mimamori-report";
 import { unitLabel } from "./passport";
 import { getRoomMember } from "./room-store";
 
-// アオハル オンライン自習室「見守りコース」の保存と、定時の処理（2026-12-28）。決まりは mimamori.ts、月額の契約は mimamori-stripe.ts。
+// アオハル自習室「見守りコース」の保存と、定時の処理（2026-12-28）。決まりは mimamori.ts、月額の契約は mimamori-stripe.ts。
 // 保存先は app_settings（key/value。新しいテーブルは作らない）：
 //   mimamori:<ユーザーID>        → MimamoriRecord（設定・契約の写し・送ったものの記録）
 //   mimamori_key:<鍵>            → ユーザーID（保護者の方の設定ページの鍵）

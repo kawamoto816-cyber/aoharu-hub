@@ -71,7 +71,7 @@ export const LEARN_FLOW_EVENTS = [
   "learn_top_unit",
   "learn_top_book",
   "learn_top_cover",
-  // アオハル オンライン自習室（2026-12-28。見守りコースの入口から申し込みまで）
+  // アオハル自習室（2026-12-28。見守りコースの入口から申し込みまで）
   "jishu_view",
   "jishu_cta_click",
   "jishu_link_click",

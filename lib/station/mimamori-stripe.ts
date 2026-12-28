@@ -8,7 +8,7 @@ import { MIMAMORI, checkConfig, noticeMail, scheduleLabel, subEnded, welcomeMail
 import { claimOnce, getRecord, getRecordBySub, listMembers, newKey, registerRecord, saveRecord, sendMimamoriMail, type MimamoriRecord } from "./mimamori-store";
 import { getRoomMember } from "./room-store";
 
-// アオハル オンライン自習室「見守りコース」の月額の契約（2026-12-28 じゅんさん決定：月額980円・毎月自動で更新・いつでも解約）。
+// アオハル自習室「見守りコース」の月額の契約（2026-12-28 じゅんさん決定：月額980円・毎月自動で更新・いつでも解約）。
 //
 // 流れ：/station/mimamori（お子さんのアカウントでログインして、保護者の方が申し込む）→ 申し込みの控えを保存（mimamori_apply:<id>）
 //   → Stripe の画面で1回目を支払う → Webhook（と、戻ってきた画面）で契約を作る → 控えのメール（設定ページの鍵つき）。

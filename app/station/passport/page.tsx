@@ -22,7 +22,7 @@ import { createStaffLinkAction, regenerateStaffLinkAction } from "./actions";
 
 // /station/passport：アオハルパスポート。本人の学びの記録（学習ログ・ラーニングトレインの乗車・アオハルームの集中）を1ページで見る。
 // いまある記録を読んで並べるだけで、新しい保存はしない（lib/station/passport.ts）。ログインした本人にだけ出る。
-// 2026-12-28：新しい名前（アオハル オンライン自習室。スイッチが入っているか、確認用の /station/v2/passport で開いたとき）では、
+// 2026-12-28：新しい名前（アオハル自習室。スイッチが入っているか、確認用の /station/v2/passport で開いたとき）では、
 //   「アオハルーム」を「自由席」と書き、列車の言葉（乗車）を使わない。本人のページなので、有料の案内（見守りコース）は出さない。
 export const metadata: Metadata = TOC_LIVE.jishushitsu
   ? {

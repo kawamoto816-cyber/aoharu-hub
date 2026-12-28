@@ -4,7 +4,7 @@ import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { DOW, DOW_ORDER, LENGTHS, MIMAMORI, endHm, hmLabel, isEmail, scheduleLabel, startOptions, type LengthMin, type MimamoriConfig } from "@/lib/station/mimamori";
 
-// アオハル オンライン自習室「見守りコース」の、保護者の方の画面の部品（2026-12-28）。
+// アオハル自習室「見守りコース」の、保護者の方の画面の部品（2026-12-28）。
 //   MimamoriApply  … お申し込み（お子さんのアカウントでログイン中に、保護者の方が、予定と送り先を決めて、支払いの画面へ）
 //   MimamoriManage … 設定ページ（メールのリンクから開く。予定・送り先・報告の停止・解約・カードの変更。鍵はクッキーにあり、画面には持たない）
 //   MimamoriResend … お子さんのアカウントの画面から、設定ページのリンクを、保護者の方のアドレスに送り直す
@@ -163,8 +163,13 @@ export function MimamoriApply({ nick, demo = false }: { /** お子さんのニ�
           <dd className="m-0">{scheduleLabel(c)}</dd>
           <dt className="font-bold">料金</dt>
           <dd className="m-0">月額{yen(MIMAMORI.priceJpy)}円（税込）</dd>
+          {/* 期間と、お支払いの方法（2026-12-29：自動で続く契約なので、申し込みの前の画面に、期間と方法も書く） */}
+          <dt className="font-bold">期間</dt>
+          <dd className="m-0">1か月ごと。解約するまで、毎月自動で更新されます</dd>
           <dt className="font-bold">お支払い</dt>
           <dd className="m-0">きょう1回目。その後は毎月同じ日に、自動でお支払いになります</dd>
+          <dt className="font-bold">方法</dt>
+          <dd className="m-0">クレジットカードなど（次の画面でえらびます）</dd>
           <dt className="font-bold">始まり</dt>
           <dd className="m-0">お支払いのあと、すぐ（次の予定の時刻から、記録をお届けします）</dd>
           <dt className="font-bold">解約</dt>

@@ -5,7 +5,7 @@ import { MIMAMORI, subEnded } from "@/lib/station/mimamori";
 import { getRecord, getRecordByKey, resendLink, saveConfig, todayView } from "@/lib/station/mimamori-store";
 import { MimamoriError, cardUpdateUrl, createApply, setCancel } from "@/lib/station/mimamori-stripe";
 
-// アオハル オンライン自習室「見守りコース」の窓口（2026-12-28）。決まりは lib/station/mimamori.ts。
+// アオハル自習室「見守りコース」の窓口（2026-12-28）。決まりは lib/station/mimamori.ts。
 //   GET  /api/station/mimamori
 //        → { signedIn, member, today }。自由席の画面が、見守りコースを使っている人にだけ「きょうの予定」を出すために読む（値段・申し込みの案内は返さない）
 //   POST /api/station/mimamori { action: "apply", config, agree } … ログイン中のアカウント（お子さんのアカウント）で申し込む → { url }（Stripe の支払いの画面）
