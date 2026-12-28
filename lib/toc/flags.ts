@@ -18,4 +18,9 @@ export const TOC_LIVE = {
    * 確認用：/station/v2（入口）・/station/mimamori（見守りコース。申し込みは lib/station/mimamori.ts の MIMAMORI.open が true になるまで閉じている）
    */
   jishushitsu: false,
+  /**
+   * アオハルラーンの表紙（/learn）を、新しい形「開いている本棚」に（2026-12-28 じゅんさんの依頼：UI/UX の見直し。docs/learn-top.md）。
+   * 確認用：/learn/v2。題・説明文（検索に出る文）は変えない。
+   */
+  learnTop: false,
 } as const;

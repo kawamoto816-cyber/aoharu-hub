@@ -26,4 +26,3 @@ export const ROOM_POINT_RULE = { solved: 1, correct: 2, unit: 10, cycle: 5 } as 
 /** この時刻（時）から朝 ROOM_NIGHT_TO 時までに始めた分は、ランキングに数えない（未成年が多いので、深夜の競争をあおらない） */
 export const ROOM_NIGHT_FROM = 23;
 export const ROOM_NIGHT_TO = 5;
-

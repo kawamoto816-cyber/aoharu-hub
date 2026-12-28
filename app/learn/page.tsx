@@ -3,6 +3,8 @@ import { KOKO_PUBLIC, SEASON_PUBLIC } from "@/lib/season/flags";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
+import { LearnTopPage } from "@/components/learn/top/LearnTopPage";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import { LegacyHashRedirect } from "@/components/learn/LegacyHashRedirect";
 import { LearnTutorial, type TutorialUnit } from "@/components/learn/LearnTutorial";
 import { jugyoHref, jugyoSpan, UNITS as JUGYO_UNITS } from "@/lib/jugyo";
@@ -107,6 +109,8 @@ function Arrow({ className = "" }: { className?: string }) {
 const card = "flex flex-col gap-2.5 rounded-[16px] border-[1.5px] border-[#15172B] p-4 text-[#15172B] no-underline transition-shadow hover:shadow-[3px_3px_0_#15172B] focus-visible:shadow-[3px_3px_0_#15172B]";
 
 export default function LearnHub() {
+  // 新しい形「開いている本棚」（確認用：/learn/v2。スイッチは lib/toc/flags.ts の learnTop）。OK が出るまでは、下のいままでの形のまま
+  if (TOC_LIVE.learnTop) return <LearnTopPage place="live" />;
   const today = todayLecture();
   const todayInfo = lectureUnitInfo(today.unit);
   const s = stats();

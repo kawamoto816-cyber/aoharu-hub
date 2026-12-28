@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
 
 // GA4のファネル計測用リンク。クリック時に指定イベントを送ってから遷移する。
@@ -10,6 +10,7 @@ export function TrackedLink({
   event,
   params,
   className,
+  style,
   children,
   external,
 }: {
@@ -19,6 +20,8 @@ export function TrackedLink({
   /** イベントに付けるパラメータ (例: { entry: "has_text", app: "tensakun" }) */
   params?: Record<string, string | number | boolean | undefined>;
   className?: string;
+  /** 色をデータから決めるとき（表紙の本など） */
+  style?: CSSProperties;
   children: ReactNode;
   /** 新しいタブで開く */
   external?: boolean;
@@ -27,6 +30,7 @@ export function TrackedLink({
     <a
       href={href}
       className={className}
+      style={style}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       onClick={() => trackEvent(event, params)}

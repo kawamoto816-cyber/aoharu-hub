@@ -64,6 +64,13 @@ export const FUNNEL_EVENTS = [
 //   unit_land … 単元ページ（図解レクチャー）を開いた　／　unit_try_* … 3問でためす　／　unit_teach_* … えらんで教える（AIなし）
 //   report_* … 成果カード　／　tut_* … チュートリアル。jugyo_*・moshi_*・oshieru_ai_* は前からあるイベント（いまの数を並べて見るため）
 export const LEARN_FLOW_EVENTS = [
+  // アオハルラーンの表紙の新しい形「開いている本棚」（2026-12-28。確認用 /learn/v2 → OK のあと /learn）
+  "learn_top_view",
+  "learn_top_grade",
+  "learn_top_subject",
+  "learn_top_unit",
+  "learn_top_book",
+  "learn_top_cover",
   // アオハル オンライン自習室（2026-12-28。見守りコースの入口から申し込みまで）
   "jishu_view",
   "jishu_cta_click",
