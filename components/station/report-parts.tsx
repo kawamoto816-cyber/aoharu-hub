@@ -240,7 +240,10 @@ export function Deco() {
 
 /** その期間に学んだ単元と、理解度（カード1枚ぶん）。compact：広い紙（印刷のとき）では3列にならべ、下の注を1つにまとめる（中身の多い、月ごとのレポート用） */
 export function UnitsCard({ as: h, span, units, moreUnits, className = "", compact = false }: { as: "h2" | "h4"; span: Span; units: ReportUnit[]; moreUnits: number; className?: string; compact?: boolean }) {
-  const wide3 = compact;
+  // クラスの名前は、1つずつ、切れ目のある文字として書く（`@xl:grid-cols-2${…}` のように式とくっつけると、Tailwind が読み取れず、そのクラスの CSS が作られない）
+  const cols = compact ? "@xl:grid-cols-2 @4xl:grid-cols-3" : "@xl:grid-cols-2";
+  const firstRow = compact ? "@xl:[&:nth-child(-n+2)]:border-t-0 @4xl:[&:nth-child(-n+3)]:border-t-0" : "@xl:[&:nth-child(-n+2)]:border-t-0";
+  const lone = compact ? "@xl:col-span-2 @4xl:col-span-3" : "@xl:col-span-2";
   return (
     <section className={`${card} ${className}`}>
       <Title as={h} icon="star" tone="#BFEBD8">
@@ -249,11 +252,11 @@ export function UnitsCard({ as: h, span, units, moreUnits, className = "", compa
       {units.length === 0 ? (
         <p className="m-0 mt-2 text-[13.5px] font-bold leading-relaxed text-[#4A4D63]">{`この${span}は、問題を解いた記録がありません。`}</p>
       ) : (
-        <ul className={`m-0 mt-1 grid list-none gap-x-6 p-0 @xl:grid-cols-2${wide3 ? " @4xl:grid-cols-3" : ""}`}>
+        <ul className={`m-0 mt-1 grid list-none gap-x-6 p-0 ${cols}`}>
           {units.map((u) => (
             <li
               key={u.id}
-              className={`border-t-2 border-dashed border-[#E4E1D3] py-2 first:border-t-0 @xl:[&:nth-child(-n+2)]:border-t-0 ${wide3 ? "@4xl:[&:nth-child(-n+3)]:border-t-0 " : ""}${units.length === 1 ? `@xl:col-span-2${wide3 ? " @4xl:col-span-3" : ""}` : ""}`}
+              className={`border-t-2 border-dashed border-[#E4E1D3] py-2 first:border-t-0 ${firstRow} ${units.length === 1 ? lone : ""}`}
               style={{ breakInside: "avoid" }}
             >
               <div className="flex items-start justify-between gap-2">
