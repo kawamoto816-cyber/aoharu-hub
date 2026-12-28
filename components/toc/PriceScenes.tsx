@@ -12,9 +12,11 @@ export function PriceScenes({ place, headingLevel = 2, className = "" }: { /** �
   return (
     <div className={className}>
       <H className="m-0 text-[24px] font-black leading-[1.4] sm:text-[30px]">
-        お金がかかるのは、
+        <span className="whitespace-nowrap">お金がかかるのは、</span>
         <wbr />
-        <span className="bg-[linear-gradient(transparent_62%,#FFE45C_62%)]">この場面だけ</span>です。
+        <span className="whitespace-nowrap">
+          <span className="bg-[linear-gradient(transparent_62%,#FFE45C_62%)]">この場面だけ</span>です。
+        </span>
       </H>
       <p className="m-0 mt-2 text-[14.5px] leading-[1.85] text-[#3A3D55]">小学校から高校までの授業・単元模試・入試の模試・プリントは、無料です（一部の機能は有料）。申し込まないかぎり、請求はありません。</p>
       <div className="mt-5 grid items-start gap-4 lg:grid-cols-2">

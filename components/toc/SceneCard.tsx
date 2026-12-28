@@ -10,14 +10,29 @@ import type { Scene } from "@/lib/toc/scenes";
 const freeTag = "flex-none rounded-full bg-[#E7F6EC] px-2 py-0.5 text-[11px] font-black text-[#11643A]";
 const paidTag = "flex-none rounded-full bg-[#FFE45C] px-2 py-0.5 text-[11px] font-black text-[#15172B]";
 
+/** 文を「。」のあとで行に分ける（せまい2列の中で読みやすくする） */
+const lines = (t: string) => t.split(/(?<=。)(?=.)/);
+
 /** 「ここまで無料｜ここから有料」の線（えらび方がいくつかある場面で使う） */
 export function FreePaidBar({ free, paid, className = "" }: { free: string; paid: string; className?: string }) {
   return (
     <div className={`grid grid-cols-2 overflow-hidden rounded-[12px] border-[1.5px] border-[#15172B] text-[12.5px] leading-relaxed ${className}`}>
       <p className="m-0 border-b-[1.5px] border-r-[1.5px] border-[#15172B] bg-[#E7F6EC] px-2.5 py-1.5 text-[12px] font-black text-[#11643A]">ここまで無料</p>
       <p className="m-0 border-b-[1.5px] border-[#15172B] bg-[#FFE45C] px-2.5 py-1.5 text-[12px] font-black">ここから有料</p>
-      <p className="m-0 border-r-[1.5px] border-[#15172B] bg-white px-2.5 py-2">{free}</p>
-      <p className="m-0 bg-white px-2.5 py-2">{paid}</p>
+      <p className="m-0 border-r-[1.5px] border-[#15172B] bg-white px-2.5 py-2">
+        {lines(free).map((x) => (
+          <span key={x} className="block">
+            {x}
+          </span>
+        ))}
+      </p>
+      <p className="m-0 bg-white px-2.5 py-2">
+        {lines(paid).map((x) => (
+          <span key={x} className="block">
+            {x}
+          </span>
+        ))}
+      </p>
     </div>
   );
 }
