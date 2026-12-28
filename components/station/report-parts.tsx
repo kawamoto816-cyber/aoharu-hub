@@ -20,6 +20,23 @@ export const LEVEL_TONE: Record<UnitLevel, keyof typeof TONE> = { good: "good", 
 
 export const card = "relative break-inside-avoid rounded-[20px] border-2 border-[#15172B] bg-white p-4 shadow-[4px_4px_0_#15172B] @xl:p-[18px]";
 
+/**
+ * 何枚ものレポートを、1つのページにならべて、まとめて刷るときの決まり（教室版の月ごとのレポート。components/juku/ReportSheets.tsx）。
+ * 1枚ぶんの要素に .mm-sheet、そのまわりの箱に .mm-wrap をつける。縮める割合は、1枚ずつ測って --mm-zoom に入れる。
+ *   .mm-wrap[data-skip] … 印刷に出さない／.mm-wrap[data-last] … 印刷に出す最後の1枚（あとに白い紙を出さない）
+ */
+export const sheetsPrintCss = `
+.mm-sheet { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media print {
+  @page { size: A4 portrait; margin: 7mm; }
+  html, body { background: #fff !important; }
+  body *:not(:has(.mm-sheet)):not(.mm-sheet):not(.mm-sheet *) { display: none !important; }
+  body *:has(.mm-sheet) { background: none !important; padding: 0 !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; min-height: 0 !important; max-width: none !important; }
+  .mm-sheet { margin: 0 !important; max-width: none !important; width: 100% !important; zoom: var(--mm-zoom, 0.62); break-inside: avoid; }
+  .mm-wrap[data-skip] { display: none !important; }
+  .mm-wrap:not([data-last]) .mm-sheet { break-after: page; }
+}`;
+
 /** 何の期間のレポートか（言葉に使う） */
 export type Span = "週" | "月";
 
@@ -81,7 +98,9 @@ export function Icon({ kind }: { kind: IconKind }) {
   );
 }
 
-export function Title({ as: H = "h2", icon, tone, children }: { as?: "h2" | "h4"; icon: IconKind; tone: string; children: ReactNode }) {
+export type HeadTag = "h2" | "h3" | "h4";
+
+export function Title({ as: H = "h2", icon, tone, children }: { as?: HeadTag; icon: IconKind; tone: string; children: ReactNode }) {
   return (
     <H className={`${maru.className} m-0 flex items-center gap-2 text-[16px] font-black leading-snug @xl:text-[17px]`}>
       <span aria-hidden="true" className="flex h-[30px] w-[30px] flex-none items-center justify-center rounded-full border-2 border-[#15172B]" style={{ background: tone }}>
@@ -239,7 +258,7 @@ export function Deco() {
 }
 
 /** その期間に学んだ単元と、理解度（カード1枚ぶん）。compact：広い紙（印刷のとき）では3列にならべ、下の注を1つにまとめる（中身の多い、月ごとのレポート用） */
-export function UnitsCard({ as: h, span, units, moreUnits, className = "", compact = false }: { as: "h2" | "h4"; span: Span; units: ReportUnit[]; moreUnits: number; className?: string; compact?: boolean }) {
+export function UnitsCard({ as: h, span, units, moreUnits, className = "", compact = false }: { as: HeadTag; span: Span; units: ReportUnit[]; moreUnits: number; className?: string; compact?: boolean }) {
   // クラスの名前は、1つずつ、切れ目のある文字として書く（`@xl:grid-cols-2${…}` のように式とくっつけると、Tailwind が読み取れず、そのクラスの CSS が作られない）
   const cols = compact ? "@xl:grid-cols-2 @4xl:grid-cols-3" : "@xl:grid-cols-2";
   const firstRow = compact ? "@xl:[&:nth-child(-n+2)]:border-t-0 @4xl:[&:nth-child(-n+3)]:border-t-0" : "@xl:[&:nth-child(-n+2)]:border-t-0";
@@ -292,7 +311,7 @@ export function UnitsCard({ as: h, span, units, moreUnits, className = "", compa
 }
 
 /** 学びの地図（カード1枚ぶん）。grade：いまの学年が分かるときだけ、その学年にしるしをつける。dense：ます を、いつも小さくする */
-export function MapCard({ as: h, span, map, grade = "", className = "", dense = false }: { as: "h2" | "h4"; span: Span; map: ReportMap; grade?: string; className?: string; dense?: boolean }) {
+export function MapCard({ as: h, span, map, grade = "", className = "", dense = false }: { as: HeadTag; span: Span; map: ReportMap; grade?: string; className?: string; dense?: boolean }) {
   const colored = map.total - map.count.none;
   const small = dense || map.total > 300;
   const seg = (["good", "ok", "start"] as const).filter((s) => map.count[s] > 0);

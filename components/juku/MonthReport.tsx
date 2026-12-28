@@ -22,22 +22,22 @@ const CAL_TONE = [
   { bg: BLUE, line: INK, ink: "#FFFFFF" },
 ] as const;
 
-/** 紙の上で直せる所の見た目と、印刷のときの決まり */
-const editCss = `
-#mm-report .mr-edit { outline: none; white-space: pre-wrap; overflow-wrap: anywhere; }
-#mm-report .mr-edit:focus-visible { outline: 3px solid #FFB300; outline-offset: 2px; }
-#mm-report .mr-edit:empty::before { content: attr(data-ph); font-weight: 700; }
-#mm-report .mr-line { display: inline-block; min-width: 1.5em; padding: 0 1px; border-bottom: 2px dotted rgba(255,255,255,.75); border-radius: 4px 4px 0 0; }
-#mm-report .mr-line:focus { background: rgba(255,255,255,.16); border-bottom-style: solid; }
-#mm-report .mr-line:empty::before { color: rgba(255,255,255,.8); }
-#mm-report .mr-note { position: relative; flex: 1 1 auto; min-height: 112px; padding: 0 5px; border-radius: 6px; font-size: 14px; font-weight: 700; line-height: 28px; }
-#mm-report .mr-note:focus { background-color: rgba(255, 228, 92, .22); }
-#mm-report .mr-note:empty::before { color: #6B6E85; font-size: 12.5px; }
+/** 紙の上で直せる所の見た目と、印刷のときの決まり（まとめて刷るページでは、ページに1回だけ入れる） */
+export const monthEditCss = `
+.mm-month .mr-edit { outline: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mm-month .mr-edit:focus-visible { outline: 3px solid #FFB300; outline-offset: 2px; }
+.mm-month .mr-edit:empty::before { content: attr(data-ph); font-weight: 700; }
+.mm-month .mr-line { display: inline-block; min-width: 1.5em; padding: 0 1px; border-bottom: 2px dotted rgba(255,255,255,.75); border-radius: 4px 4px 0 0; }
+.mm-month .mr-line:focus { background: rgba(255,255,255,.16); border-bottom-style: solid; }
+.mm-month .mr-line:empty::before { color: rgba(255,255,255,.8); }
+.mm-month .mr-note { position: relative; flex: 1 1 auto; min-height: 112px; padding: 0 5px; border-radius: 6px; font-size: 14px; font-weight: 700; line-height: 28px; }
+.mm-month .mr-note:focus { background-color: rgba(255, 228, 92, .22); }
+.mm-month .mr-note:empty::before { color: #6B6E85; font-size: 12.5px; }
 @media print {
-  #mm-report .mr-edit { outline: none !important; background-color: transparent !important; caret-color: transparent; }
-  #mm-report .mr-edit:empty::before { content: ""; }
-  #mm-report .mr-line { border-bottom-color: transparent; }
-  #mm-report .mr-line:empty { min-width: 5em; border-bottom: 2px solid #fff; }
+  .mm-month .mr-edit { outline: none !important; background-color: transparent !important; caret-color: transparent; }
+  .mm-month .mr-edit:empty::before { content: ""; }
+  .mm-month .mr-line { border-bottom-color: transparent; }
+  .mm-month .mr-line:empty { min-width: 5em; border-bottom: 2px solid #fff; }
 }`;
 
 function Cell({ d, kyoka }: { d: MonthDay; kyoka: boolean }) {
@@ -141,16 +141,23 @@ function TaskRow({ t }: { t: MonthTask }) {
   );
 }
 
-export function MonthReport({ r }: { r: Report }) {
+/** sheet：何人ぶんもならべて、まとめて刷るページの1枚（components/juku/ReportSheets.tsx）。印刷の決まりと、紙の大きさを測る部品は、ページのほうで1回だけ入れる。題は h2・中の見出しは h3 */
+export function MonthReport({ r, sheet = false }: { r: Report; sheet?: boolean }) {
   const s = r.sum;
+  const H1 = sheet ? "h2" : "h1";
+  const h = sheet ? "h3" : "h2";
   const anyAi = r.ai.tensaku + r.ai.mensetsu + r.ai.other > 0;
   const hasTasks = r.tasks.total > 0 || r.exams.list.length > 0;
   const aiDots = r.kyoka && r.weeks.some((w) => w.some((d) => d && d.ai > 0));
   return (
-    <article id="mm-report" className="@container mx-auto w-full max-w-[760px] rounded-[26px] bg-[#FFF3B0] text-[#15172B]">
-      {/* 印刷のときの縮め方の、はじめの値は小さめ。画面が開いたら、ReportPrintFit が実際の大きさを測って決め直す */}
-      <style>{printCss(0.66) + editCss}</style>
-      <ReportPrintFit />
+    <article id={sheet ? undefined : "mm-report"} className={`@container mx-auto w-full max-w-[760px] rounded-[26px] bg-[#FFF3B0] text-[#15172B] mm-month ${sheet ? "mm-sheet" : ""}`}>
+      {!sheet && (
+        <>
+          {/* 印刷のときの縮め方の、はじめの値は小さめ。画面が開いたら、ReportPrintFit が実際の大きさを測って決め直す */}
+          <style>{printCss(0.66) + monthEditCss}</style>
+          <ReportPrintFit />
+        </>
+      )}
       <div className="p-3 @xl:p-4">
         <header className="relative rounded-[22px] border-2 border-[#15172B] bg-[#1533B8] px-4 py-3.5 text-white shadow-[4px_4px_0_#15172B] @xl:px-6">
           <Deco />
@@ -161,10 +168,10 @@ export function MonthReport({ r }: { r: Report }) {
                 <span className="whitespace-nowrap">保護者の方へ</span>
                 {r.sample && <span className="ml-2 inline-block whitespace-nowrap rounded-full border-[1.5px] border-[#15172B] bg-white px-2 py-px text-[11px] font-black tracking-normal text-[#15172B]">見本（実在の生徒さんの記録ではありません）</span>}
               </p>
-              <h1 className={`${maru.className} m-0 mt-1 text-[24px] font-black leading-[1.25] @xl:text-[30px]`}>
+              <H1 className={`${maru.className} m-0 mt-1 text-[24px] font-black leading-[1.25] @xl:text-[30px]`}>
                 <EditLine text={r.name} label="紙に出す名前（ここで直せます。保存はされません）" placeholder="（お名前）" />
                 さんの<span className="whitespace-nowrap">{r.short}の学習レポート</span>
-              </h1>
+              </H1>
               <p className="m-0 mt-1 text-[13px] font-bold @xl:text-[14px]">
                 <span className="whitespace-nowrap">
                   {Number(r.month.slice(0, 4))}年 {r.span.split("〜")[0]}〜
@@ -186,7 +193,7 @@ export function MonthReport({ r }: { r: Report }) {
         <div className="mt-3.5 grid gap-3.5 @xl:grid-cols-[1.42fr_1fr]">
           <section className={card}>
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-              <Title icon="calendar" tone="#DCE6FF">
+              <Title as={h} icon="calendar" tone="#DCE6FF">
                 学習した日
               </Title>
               <p className="m-0 text-[13px] font-black leading-none">
@@ -229,7 +236,7 @@ export function MonthReport({ r }: { r: Report }) {
 
           {r.kyoka ? (
             <section className={card}>
-              <Title icon="pencil" tone="#FFE45C">
+              <Title as={h} icon="pencil" tone="#FFE45C">
                 解いた問題と、正解
               </Title>
               <div className="mt-2.5 flex items-center gap-3.5">
@@ -256,7 +263,7 @@ export function MonthReport({ r }: { r: Report }) {
             </section>
           ) : (
             <section className={card}>
-              <Title icon="pencil" tone="#FFE45C">
+              <Title as={h} icon="pencil" tone="#FFE45C">
                 添削と、面接練習
               </Title>
               <div className="mt-2.5 grid gap-3">
@@ -269,13 +276,13 @@ export function MonthReport({ r }: { r: Report }) {
           )}
         </div>
 
-        {r.kyoka && <UnitsCard as="h2" span="月" units={r.units} moreUnits={r.moreUnits} className="mt-3.5" compact />}
+        {r.kyoka && <UnitsCard as={h} span="月" units={r.units} moreUnits={r.moreUnits} className="mt-3.5" compact />}
 
         <div className={`mt-3.5 grid gap-3.5 ${hasTasks ? "@xl:grid-cols-[1.42fr_1fr]" : ""}`}>
           {hasTasks && (
             <section className={card}>
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <Title icon="check" tone="#FFD9CF">
+                <Title as={h} icon="check" tone="#FFD9CF">
                   先生からの課題と、テスト
                 </Title>
                 {r.tasks.total > 0 && (
@@ -311,7 +318,7 @@ export function MonthReport({ r }: { r: Report }) {
             </section>
           )}
           <section className={`${card} flex flex-col`}>
-            <Title icon="note" tone="#FFE45C">
+            <Title as={h} icon="note" tone="#FFE45C">
               先生から
             </Title>
             <div className="relative mt-2 flex flex-1 flex-col">
@@ -326,7 +333,7 @@ export function MonthReport({ r }: { r: Report }) {
           </section>
         </div>
 
-        {r.map && <MapCard as="h2" span="月" map={r.map} className="mt-3.5" dense />}
+        {r.map && <MapCard as={h} span="月" map={r.map} className="mt-3.5" dense />}
 
         <footer className="mt-2.5 px-1.5 text-[10.5px] font-bold leading-[1.6] text-[#4A4005]">
           <p className="m-0">

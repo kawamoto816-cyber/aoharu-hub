@@ -19,7 +19,7 @@ import { dashboardUrl, getTeamAccess, listTeacherKeys, TEACHER_URL_MAX } from "@
 import { CLASS_MAX, classInviteUrl, getClassBook, type ClassBook } from "@/lib/team-pass/classes";
 import { dueLabel } from "@/lib/team-pass/kadai";
 import { listKadai, viewKadai, type KadaiView } from "@/lib/team-pass/kadai-store";
-import { monthShort, reportMonths } from "@/lib/team-pass/month-report";
+import { monthOf, monthShort, reportMonths } from "@/lib/team-pass/month-report";
 import { parentReport } from "@/lib/team-pass/report";
 import { isEnded } from "@/lib/team-pass/monthly";
 import { SEAT_KEYS } from "@/lib/team-pass/pricing";
@@ -455,6 +455,12 @@ export default async function JukuDashboardPage({
           >
             この表を保存する（CSV・Excel で開けます）
           </a>
+          <Link
+            href={`/juku/report?k=${encodeURIComponent(k!)}&all=1&m=${monthOf(now)}${cq}`}
+            className="ml-0 mt-2 inline-flex min-h-[46px] items-center rounded-xl border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline sm:ml-2 sm:mt-3"
+          >
+            月ごとの学習レポートを、まとめて開く（{cls ? `「${clsName}」` : "全員"}・1人1枚）
+          </Link>
         </>
       )}
 

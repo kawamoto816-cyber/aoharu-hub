@@ -13,36 +13,46 @@ const PAGE_H = 1020;
 // 0.66 までで入る紙は、前と同じ割合になる。0.62・0.58 は、それでも入らない紙（教室版の月ごとのレポートで、地図が大きく、課題も多いとき）のため
 const STEPS = [0.94, 0.9, 0.86, 0.82, 0.78, 0.74, 0.7, 0.66, 0.62, 0.58];
 
+/**
+ * その紙（1枚ぶんの要素）が、A4 たて1枚に入る、いちばん大きい縮める割合を測る。測れなかったときは null。
+ * 見えない写しを作って、幅を変えながら高さを見る（もとの要素には、さわらない）。
+ */
+export function measureZoom(el: HTMLElement): number | null {
+  if (!el.parentElement) return null;
+  // 印刷の形になっているあいだは測らない（印刷の決まりで、写しが消えていて、高さが 0 になるため）
+  if (window.matchMedia?.("print").matches) return null;
+  const copy = el.cloneNode(true) as HTMLElement;
+  copy.removeAttribute("id");
+  copy.setAttribute("aria-hidden", "true");
+  Object.assign(copy.style, { position: "absolute", left: "-99999px", top: "0", visibility: "hidden", maxWidth: "none", margin: "0" });
+  el.parentElement.appendChild(copy);
+  let zoom = STEPS[STEPS.length - 1];
+  let seen = true;
+  for (const z of STEPS) {
+    copy.style.width = `${PAGE_W / z}px`;
+    const h = copy.offsetHeight;
+    if (h < 100) {
+      // 測れていない（写しが見えない形になっている）。前の値のままにする
+      seen = false;
+      break;
+    }
+    if (h * z <= PAGE_H) {
+      zoom = z;
+      break;
+    }
+  }
+  copy.remove();
+  return seen ? zoom : null;
+}
+
 export function ReportPrintFit() {
   useEffect(() => {
     let alive = true;
     const fit = () => {
       const el = document.getElementById("mm-report");
-      if (!alive || !el || !el.parentElement) return;
-      // 印刷の形になっているあいだは測らない（印刷の決まりで、写しが消えていて、高さが 0 になるため）
-      if (window.matchMedia?.("print").matches) return;
-      const copy = el.cloneNode(true) as HTMLElement;
-      copy.removeAttribute("id");
-      copy.setAttribute("aria-hidden", "true");
-      Object.assign(copy.style, { position: "absolute", left: "-99999px", top: "0", visibility: "hidden", maxWidth: "none", margin: "0" });
-      el.parentElement.appendChild(copy);
-      let zoom = STEPS[STEPS.length - 1];
-      let seen = true;
-      for (const z of STEPS) {
-        copy.style.width = `${PAGE_W / z}px`;
-        const h = copy.offsetHeight;
-        if (h < 100) {
-          // 測れていない（写しが見えない形になっている）。前の値のままにする
-          seen = false;
-          break;
-        }
-        if (h * z <= PAGE_H) {
-          zoom = z;
-          break;
-        }
-      }
-      copy.remove();
-      if (!seen) return;
+      if (!alive || !el) return;
+      const zoom = measureZoom(el);
+      if (zoom === null) return;
       let st = document.getElementById("mm-fit");
       if (!st) {
         st = document.createElement("style");

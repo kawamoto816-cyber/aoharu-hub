@@ -331,12 +331,17 @@ export async function viewKadai(
   });
 }
 
-/** その人に出した課題のうち、期限がその月（YYYY-MM）のもの。期限の早い順（月ごとの学習レポート lib/team-pass/month-report-store.ts） */
-export async function monthKadai(pass: TeamPass, userId: string, month: string, now = Date.now()): Promise<KadaiView[]> {
+/**
+ * この人たちのだれかに出した課題のうち、期限がその月（YYYY-MM）のもの。期限の早い順（月ごとの学習レポート lib/team-pass/month-report-store.ts）。
+ * 1人だけのときは、その人の分だけを読む。何人かのときは、課題の相手の全員の分が入る（people から、番号でさがす）。
+ */
+export async function monthKadai(pass: TeamPass, userIds: string[], month: string, now = Date.now()): Promise<KadaiView[]> {
+  if (!userIds.length) return [];
   const list = (await listKadai(pass.code)).filter((t) => t.due.slice(0, 7) === month);
+  if (!list.length) return [];
   const book = await bookFor(pass, list);
-  const tasks = list.filter((t) => targetsOf(pass, t, book).includes(userId));
-  return (await viewKadai(pass, tasks, userId, now)).filter((v) => v.people.length > 0).sort((a, b) => a.task.due.localeCompare(b.task.due) || a.task.at.localeCompare(b.task.at));
+  const tasks = list.filter((t) => targetsOf(pass, t, book).some((u) => userIds.includes(u)));
+  return (await viewKadai(pass, tasks, userIds.length === 1 ? userIds[0] : undefined, now)).filter((v) => v.people.length > 0).sort((a, b) => a.task.due.localeCompare(b.task.due) || a.task.at.localeCompare(b.task.at));
 }
 
 /** 期限を過ぎてからも出しておく日数（まだできていない課題だけ） */
