@@ -499,6 +499,7 @@ export function MoshiPlay({
   saveUnit,
   unitPage,
   examMode,
+  kadaiTest,
 }: {
   exam: Exam;
   daimon: Daimon[];
@@ -509,6 +510,8 @@ export function MoshiPlay({
   saveUnit?: string;
   unitPage?: MoshiUnitPage;
   examMode?: MoshiExamMode;
+  /** 先生からの確認テスト（課題のID）。解き終わったら、点を /api/juku/test に届ける（2026-12-28） */
+  kadaiTest?: string;
 }) {
   const w0 = moshiWords(kids);
   const w = examMode
@@ -532,6 +535,16 @@ export function MoshiPlay({
   const [confirm, setConfirm] = useState(false);
   const [saved, setSaved] = useState<number | null>(null);
   const [examRes, setExamRes] = useState<ExamResultData | null>(null);
+  // 確認テストの点を先生に届けたか（sending＝届けている・ok＝届いた・ng＝届かなかった）と、届け直すための中身
+  const [sent, setSent] = useState<"" | "sending" | "ok" | "ng">("");
+  const sendBody = useRef("");
+  const sendTest = (body: string) => {
+    sendBody.current = body;
+    setSent("sending");
+    fetch("/api/juku/test", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true })
+      .then((r) => setSent(r.ok ? "ok" : "ng"))
+      .catch(() => setSent("ng"));
+  };
   /** 弱点の処方箋 (図鑑に入れたカード。次の復習日はみな同じ「あした」) */
   const [rx, setRx] = useState<{ heads: string[]; n: number; again: number; due: number } | null>(null);
   /** さかのぼり (/learn/sakanobori) へ渡す、まちがえた小問の手がかり */
@@ -713,6 +726,11 @@ export function MoshiPlay({
           ? judgeExam({ univ: examMode.judge.univ, kamoku: examMode.judge.kamoku, score: sum.score, total: exam.total })
           : undefined,
       });
+    }
+    if (kadaiTest) {
+      const byUnit: Record<string, [number, number]> = {};
+      for (const [u, t] of Object.entries(sum.byUnit)) byUnit[u] = [t.score, t.total];
+      sendTest(JSON.stringify({ task: kadaiTest, score: sum.score, total: sum.total, units: byUnit }));
     }
     trackEvent("moshi_finish", { exam: exam.id, score: total, total: exam.total });
     setPhase("result");
@@ -937,6 +955,16 @@ export function MoshiPlay({
         {unitPage && (
           <p className="m-0 mt-2 text-[15px] font-black">
             {w.rate(rate.rate, rate.correct, rate.count)}
+          </p>
+        )}
+        {kadaiTest && sent && (
+          <p role="status" className={`m-0 mt-2 text-[14px] font-black ${sent === "ng" ? "text-[#B42318]" : "text-[#0B5B2B]"}`}>
+            {sent === "ok" ? "この点は、先生に届きました。" : sent === "sending" ? "点を、先生に届けています…" : "点を、先生に届けられませんでした。"}
+            {sent === "ng" && (
+              <button type="button" onClick={() => sendTest(sendBody.current)} className="ml-2 inline-flex min-h-[44px] items-center rounded-[10px] border-[1.5px] border-[#15172B] bg-white px-3 text-[13.5px] font-black text-[#15172B]">
+                もう一度、届ける
+              </button>
+            )}
           </p>
         )}
         {unitPage && record && (

@@ -1,4 +1,6 @@
 import { isWeak, type StudentDetail, type StudentRow } from "./dashboard";
+import { pctOf } from "./kadai";
+import type { KadaiView } from "./kadai-store";
 import { coversKyoka, coversSogo, ROLE_NAME } from "./seats";
 
 // 先生用ダッシュボードから書き出すもの：表の CSV と、保護者への報告文の下書き。
@@ -14,6 +16,28 @@ const cell = (v: string | number | null) => {
 
 const jst = (iso: string) =>
   new Date(Date.parse(iso) + 9 * 3600000).toISOString().slice(0, 10);
+
+/** 確認テスト（画面で解く）の点の一覧。受けていない人は、点の欄を空にする。className：クラスを作っている教室のとき、クラスの列を足す */
+export function kadaiTestCsv(view: KadaiView, className?: (no: number) => string): string {
+  const head = ["名前", ...(className ? ["クラス"] : []), "はじめの回の点", "満点", "はじめの回の得点率（%）", "はじめの回の日", "いちばん高い点", "受けた回数", ...view.units.map((u) => `${u.name}（はじめの回・%）`)];
+  const body = [...view.people]
+    .sort((a, b) => a.no - b.no)
+    .map((p) => {
+      const t = p.test ?? null;
+      return [
+        p.name,
+        ...(className ? [className(p.no)] : []),
+        t ? t.first[0] : null,
+        t ? t.first[1] : null,
+        t ? pctOf(t.first) : null,
+        t ? jst(t.first[2]) : null,
+        t ? t.best[0] : null,
+        t ? t.n : 0,
+        ...view.units.map((u) => (t?.units?.[u.id] ? pctOf(t.units[u.id]) : null)),
+      ];
+    });
+  return `\uFEFF${[head, ...body].map((l) => l.map(cell).join(",")).join("\r\n")}\r\n`;
+}
 
 /** withSeat：教室版の席があるコードのとき、席の列を足す。席に入っていない側の数字は、空にする。className：クラスを作っている教室のとき、クラスの列を足す */
 export function dashboardCsv(rows: StudentRow[], periodLabel: string, withSeat = false, className?: (no: number) => string): string {

@@ -6,6 +6,9 @@ import { readAll, unitInfoOf } from "./dashboard";
 import {
   clsOf,
   isKadaiRule,
+  isTestRule,
+  pctOf,
+  testHref,
   jstDate,
   KADAI_MAX,
   KADAI_MAX_UNITS,
@@ -15,10 +18,12 @@ import {
   type Kadai,
   type KadaiState,
   type StudentKadai,
+  type TestResult,
   type Try,
 } from "./kadai";
 import { loadScores, triesOf } from "./scores";
 import { coversKyoka } from "./seats";
+import { loadTests } from "./test-scores";
 import { roleOf, type TeamPass } from "./store";
 
 // 課題（今週の単元）の保存と読み出し（2026-12-27）。決まりは ./kadai.ts。
@@ -208,12 +213,16 @@ export interface KadaiCell {
   best: number | null;
   /** 課題を出したあとに解いた数 */
   solved: number;
+  /** best が、確認テスト（はじめの回）の、その単元の得点率 */
+  test?: boolean;
 }
 export interface KadaiPerson {
   no: number;
   name: string;
   state: KadaiState;
   cells: KadaiCell[];
+  /** 確認テストの課題のとき：その人の点（まだ受けていなければ null） */
+  test?: TestResult | null;
 }
 export interface KadaiView {
   task: Kadai;
@@ -225,6 +234,8 @@ export interface KadaiView {
   /** まだ → とちゅう → できた の順 */
   people: KadaiPerson[];
   count: Record<KadaiState, number>;
+  /** 確認テストの課題のとき：受けた人数と、はじめの回の得点率の平均（%。だれも受けていなければ null） */
+  test?: { taken: number; avg: number | null };
 }
 
 const ORDER: Record<KadaiState, number> = { yet: 0, doing: 1, done: 2 };
@@ -266,12 +277,16 @@ export async function viewKadai(
     else byUser.set(x.user_id, [x]);
   }
   const scores = await loadScores(users);
+  // 確認テストの課題があるときだけ、テストの点を読む
+  const tests = tasks.some((t) => isTestRule(t.rule)) ? await loadTests(users) : new Map<string, Record<string, TestResult>>();
 
   return tasks.map((task, i) => {
     const since = Date.parse(task.at);
+    const isTest = isTestRule(task.rule);
     const people = targets[i].map((u): KadaiPerson => {
       const no = pass.users.indexOf(u) + 1;
       const rows = byUser.get(u) ?? [];
+      const test = isTest ? (tests.get(u)?.[task.id] ?? null) : undefined;
       const cells = task.units.map((unit): KadaiCell => {
         const solved = rows.reduce(
           (a, x) =>
@@ -282,12 +297,15 @@ export async function viewKadai(
         const tries: Try[] = m ? triesOf(m) : [];
         const mine = tries.filter((t) => Date.parse(t.at) >= since);
         const hand = (task.hand?.[u] ?? []).includes(unit);
+        // 確認テストの課題：テストを受けていれば、どの単元も「できた」。点は、はじめの回の、その単元の得点率
+        const part = test?.units?.[unit];
         return {
           unit,
-          state: hand ? "done" : unitState(task.rule, task.at, solved, tries),
+          state: hand || test ? "done" : unitState(task.rule, task.at, solved, tries),
           hand,
-          best: mine.length ? Math.max(...mine.map((t) => t.pct)) : null,
+          best: isTest ? (part ? pctOf(part) : null) : mine.length ? Math.max(...mine.map((t) => t.pct)) : null,
           solved,
+          ...(isTest ? { test: true } : {}),
         };
       });
       return {
@@ -295,8 +313,10 @@ export async function viewKadai(
         name: nameOf(pass, no)!,
         state: kadaiState(cells.map((c) => c.state)),
         cells,
+        ...(isTest ? { test } : {}),
       };
     });
+    const took = people.filter((p) => p.test);
     const count = { done: 0, doing: 0, yet: 0 };
     for (const p of people) count[p.state]++;
     return {
@@ -306,6 +326,7 @@ export async function viewKadai(
       units: task.units.map((id) => ({ id, ...unitInfoOf(id) })),
       people: people.sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.no - b.no),
       count,
+      ...(isTest ? { test: { taken: took.length, avg: took.length ? Math.round(took.reduce((a, p) => a + pctOf(p.test!.first), 0) / took.length) : null } } : {}),
     };
   });
 }
@@ -334,5 +355,6 @@ export async function studentKadai(
       rule: v.task.rule,
       at: v.task.at,
       units: v.units.map((u, i) => ({ ...u, state: v.people[0].cells[i].state })),
+      ...(isTestRule(v.task.rule) ? { test: { href: testHref(v.task.id), last: v.people[0].test ? ([v.people[0].test.last[0], v.people[0].test.last[1]] as [number, number]) : null, n: v.people[0].test?.n ?? 0 } } : {}),
     }));
 }

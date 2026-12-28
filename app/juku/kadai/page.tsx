@@ -5,8 +5,9 @@ import { KadaiForm } from "@/components/juku/KadaiForm";
 import { KadaiBadge, KadaiList } from "@/components/juku/KadaiList";
 import { JukuNav } from "@/components/juku/JukuNav";
 import { PICKER_GRADES, pickerData } from "@/lib/learn/picker";
-import { addDays, dueLabel, jstDate, KADAI_DEFAULT_DAYS, KADAI_MAX_DAYS, KADAI_RULES } from "@/lib/team-pass/kadai";
+import { addDays, dueLabel, jstDate, KADAI_DEFAULT_DAYS, KADAI_MAX_DAYS, KADAI_RULES, pctOf, type TestResult } from "@/lib/team-pass/kadai";
 import { canReceive, listKadai, viewKadai, type KadaiCell, type KadaiView } from "@/lib/team-pass/kadai-store";
+import { buildKadaiTest } from "@/lib/team-pass/kadai-test";
 import { canAssign } from "@/lib/team-pass/kadai-units";
 import { getTeamAccess } from "@/lib/team-pass/access";
 import { getClassBook, type ClassBook } from "@/lib/team-pass/classes";
@@ -111,6 +112,9 @@ function Top({ k, pass, book, views, today, lastDue }: { k: string; pass: TeamPa
         <p className="m-0">
           「できた」は、課題を出したあとの記録で決まります。記録になるのは、招待コードを入れたアカウントでログインして解いた「単元模試」と「さかのぼり」です。図解のページを読んだだけの分や、紙でやった分は入りません。紙でやったときは、課題を開いて、手で「できた」にできます。
         </p>
+        <p className="m-0 mt-1">
+          基準を「確認テスト（画面で解く・自動で採点）を受ける」にすると、えらんだ単元から、1つの単元につき4問（1問5点。5つの単元なら100点満点）のテストを組みます。生徒のページの「確認テストを解く」から解くと、点が自動で届きます（記述の問題は入りません。何回でも解けて、はじめの回の点と、いちばん高い点が残ります）。
+        </p>
         <p className="m-0 mt-1">単元模試がない単元（美術など）は、できたかどうかが分からないので、えらぶ所に出ません。生徒にメールや通知は送りません。課題を出したことは、教室でお伝えください。</p>
         {seatsActive(pass) && <p className="m-0 mt-1">課題を出せるのは、教科の席と両方の席の生徒です（席は、ダッシュボードの「席の割り当て」で変えられます）。</p>}
         <p className="m-0 mt-1">期限を過ぎてできていない課題は、生徒のページに30日間、出たままになります。</p>
@@ -133,6 +137,8 @@ function Detail({ k, view, today, lastDue }: { k: string; view?: KadaiView; toda
       </>
     );
   const { task, units, people, count, late } = view;
+  // 確認テストの課題：何問・何点満点か（問題は、課題ごとに決まっている）
+  const test = view.test ? buildKadaiTest(task) : null;
   return (
     <>
       <h1 className="mt-1 text-[22px] font-black leading-snug">課題：{units.map((u) => u.name).join("、")}</h1>
@@ -143,6 +149,25 @@ function Detail({ k, view, today, lastDue }: { k: string; view?: KadaiView; toda
         {dueLabel(jstDate(Date.parse(task.at)))}に出しました。「できた」の基準：{KADAI_RULES[task.rule].label}
       </p>
       {back}
+      {view.test && (
+        <section className="mt-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-3 text-[13.5px] leading-relaxed">
+          <h2 className="m-0 text-[15px] font-black">確認テスト（画面で解く・自動で採点）</h2>
+          <p className="m-0 mt-0.5">
+            {test ? `${test.count}問・${test.exam.total}点満点・目安${test.exam.minutes}分。` : ""}
+            どの生徒さんにも、同じ問題が出ます。受けた人 <b className="tabular-nums">{view.test.taken} / {people.length}人</b>
+            {view.test.avg !== null ? (
+              <>
+                ・はじめの回の平均 <b className="tabular-nums">{view.test.avg}%</b>
+              </>
+            ) : null}
+          </p>
+          <p className="m-0 mt-1.5 flex flex-wrap gap-x-4">
+            <a href={`/api/juku/kadai-csv?k=${encodeURIComponent(k)}&t=${task.id}`} className={link}>
+              点の一覧を保存する（CSV）
+            </a>
+          </p>
+        </section>
+      )}
       <p className="m-0 mt-1 flex flex-wrap gap-1.5">
         <KadaiBadge state="yet" n={count.yet} />
         <KadaiBadge state="doing" n={count.doing} />
@@ -161,6 +186,7 @@ function Detail({ k, view, today, lastDue }: { k: string; view?: KadaiView; toda
                 </Link>
                 <KadaiBadge state={p.state} />
               </div>
+              {p.test !== undefined && <p className="m-0 text-[13.5px] font-black tabular-nums">{testText(p.test)}</p>}
               <ul className="m-0 grid list-none gap-0 p-0">
                 {p.cells.map((c, i) => (
                   <li key={c.unit} className="grid grid-cols-[1fr_auto] items-center gap-x-3 border-t border-[#E4E2D8] py-1">
@@ -194,9 +220,16 @@ function Detail({ k, view, today, lastDue }: { k: string; view?: KadaiView; toda
   );
 }
 
+/** 確認テストの点：「はじめの回 24 / 30点（80%）・最高 28 / 30点・3回」 */
+function testText(t: TestResult | null): string {
+  if (!t) return "確認テスト：まだ受けていません";
+  const one = `はじめの回 ${t.first[0]} / ${t.first[1]}点（${pctOf(t.first)}%）`;
+  return t.n > 1 ? `${one}・最高 ${t.best[0]} / ${t.best[1]}点・${t.n}回` : one;
+}
+
 function cellText(c: KadaiCell): string {
   const parts = [
-    ...(c.best !== null ? [`単元模試 最高${c.best}%`] : []),
+    ...(c.best !== null ? [`${c.test ? "確認テスト" : "単元模試 最高"}${c.best}%`] : []),
     ...(c.solved ? [`${c.solved}問`] : []),
   ];
   if (c.hand) return ["先生が「できた」にしました", ...parts].join("・");

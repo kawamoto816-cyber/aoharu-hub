@@ -17,6 +17,8 @@ export const KADAI_RULES = {
   m60: { label: "単元模試で6割以上", student: "単元模試で6割とれたら「できた」", pct: 60 },
   m80: { label: "単元模試で8割以上", student: "単元模試で8割とれたら「できた」", pct: 80 },
   q10: { label: "問題を10問以上解く", student: "問題を10問解いたら「できた」", pct: null },
+  // 2026-12-28：画面で解く確認テスト（えらんだ単元から、1つの単元につき4問。自動で採点して、点が先生に届く。lib/team-pass/kadai-test.ts）
+  t: { label: "確認テスト（画面で解く・自動で採点）を受ける", student: "確認テストを受けたら「できた」", pct: null },
 } as const;
 export type KadaiRule = keyof typeof KADAI_RULES;
 export const KADAI_RULE_KEYS = Object.keys(KADAI_RULES) as KadaiRule[];
@@ -50,6 +52,27 @@ export const KADAI_STATE_NAME: Record<KadaiState, string> = {
   yet: "まだ",
 };
 
+/** 確認テストの基準か */
+export const isTestRule = (rule: KadaiRule) => rule === "t";
+/** 生徒さんが確認テストを解くページ */
+export const testHref = (taskId: string) => `/juku/test?t=${encodeURIComponent(taskId)}`;
+
+/** 確認テストの点（生徒さんごと・課題ごと）。[得点, 満点, いつ] */
+export type TestScore = [number, number, string];
+export interface TestResult {
+  /** 受けた回数 */
+  n: number;
+  /** はじめの回 */
+  first: TestScore;
+  /** いちばん高かった回（同じ点なら、早いほう） */
+  best: TestScore;
+  /** いちばん新しい回 */
+  last: TestScore;
+  /** はじめの回の、単元ごと [得点, 満点] */
+  units?: Record<string, [number, number]>;
+}
+export const pctOf = (s: [number, number, ...unknown[]]) => (s[1] ? Math.round((s[0] / s[1]) * 100) : 0);
+
 /** 単元模試1回分（いつ・得点率） */
 export interface Try {
   at: string;
@@ -65,6 +88,8 @@ export function unitState(
 ): KadaiState {
   const from = Date.parse(since);
   const mine = tries.filter((t) => Date.parse(t.at) >= from);
+  // 確認テストの課題は、テストを受けたかどうかで決める（kadai-store.ts）。ここでは、単元ごとの手がかりだけを見る
+  if (isTestRule(rule)) return solved > 0 || mine.length > 0 ? "doing" : "yet";
   const { pct } = KADAI_RULES[rule];
   if (pct === null ? solved >= Q_COUNT : mine.some((t) => t.pct >= pct))
     return "done";
@@ -109,4 +134,6 @@ export interface StudentKadai {
   rule: KadaiRule;
   at: string;
   units: { id: string; name: string; where: string; state: KadaiState }[];
+  /** 確認テストの課題のとき：解くページと、いちばん新しい回の点（まだなら null） */
+  test?: { href: string; last: [number, number] | null; n: number };
 }

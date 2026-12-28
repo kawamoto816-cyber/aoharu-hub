@@ -37,7 +37,8 @@ export function KadaiToday({ list }: { list: StudentKadai[] }) {
   const mine = local ? readMoshiResults() : {};
   const shown = list.map((t) => ({
     ...t,
-    units: t.units.map((u) => {
+    // 確認テストの課題は、サーバーに届いた点だけで決める（単元模試の記録では「できた」にしない）
+    units: t.test ? t.units : t.units.map((u) => {
       const m = mine[u.id];
       const here = m
         ? unitState(t.rule, t.at, 0, [
@@ -61,6 +62,22 @@ export function KadaiToday({ list }: { list: StudentKadai[] }) {
                 {done ? "ぜんぶ「できた」になりました" : `${dueLabel(t.due)}まで${t.late ? "（期限を過ぎています）" : ""}`}
               </p>
               <p className="m-0 mt-0.5 text-[12.5px] font-bold text-[#5A5D75]">{KADAI_RULES[t.rule].student}</p>
+              {t.test && (
+                <div className="mt-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-3">
+                  <p className="m-0 text-[15.5px] font-black leading-snug">確認テスト（{t.units.length}単元・1つの単元につき4問）</p>
+                  <p className="m-0 mt-0.5 text-[12.5px] font-bold leading-relaxed text-[#3A3D55]">
+                    {t.test.last ? `まえの回：${t.test.last[0]} / ${t.test.last[1]}点（${t.test.n}回 解きました）。` : ""}
+                    解き終わると、点が先生に届きます。
+                  </p>
+                  <Link
+                    href={t.test.href}
+                    prefetch={false}
+                    className={`mt-2 flex min-h-[52px] items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] px-3 text-[15.5px] font-black no-underline ${t.test.n ? "bg-white text-[#15172B]" : "bg-[#1533B8] text-white"}`}
+                  >
+                    {t.test.n ? "もう1回解く" : "確認テストを解く"}
+                  </Link>
+                </div>
+              )}
               <ul className="m-0 mt-2 grid list-none gap-2 p-0">
                 {t.units.map((u) => (
                   <li key={u.id} className="border-t border-[#E4E2D8] pt-2">
@@ -69,7 +86,7 @@ export function KadaiToday({ list }: { list: StudentKadai[] }) {
                         {u.name}
                         <span className="block text-[12px] font-bold text-[#5A5D75]">{u.where}</span>
                       </p>
-                      <span className={`flex-none rounded-full border-[1.5px] px-2.5 py-0.5 text-[12.5px] font-black ${TONE[u.state]}`}>{KADAI_STATE_NAME[u.state]}</span>
+                      {!t.test && <span className={`flex-none rounded-full border-[1.5px] px-2.5 py-0.5 text-[12.5px] font-black ${TONE[u.state]}`}>{KADAI_STATE_NAME[u.state]}</span>}
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-2">
                       <Link
@@ -85,7 +102,7 @@ export function KadaiToday({ list }: { list: StudentKadai[] }) {
                         aria-label={`${u.name}の単元模試を解く`}
                         className={`inline-flex min-h-[48px] items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] px-2 text-[14px] font-black no-underline ${u.state === "done" ? "bg-white text-[#15172B]" : "bg-[#1533B8] text-white"}`}
                       >
-                        {u.state === "done" ? "もう1回解く" : "単元模試を解く"}
+                        {t.test ? "単元模試で練習する" : u.state === "done" ? "もう1回解く" : "単元模試を解く"}
                       </Link>
                     </div>
                   </li>

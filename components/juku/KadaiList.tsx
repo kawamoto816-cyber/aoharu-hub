@@ -37,7 +37,13 @@ export function KadaiList({ k, views }: { k: string; views: KadaiView[] }) {
               <KadaiBadge state="done" n={v.count.done} />
               <span className="ml-auto text-[13px] font-black text-[#1533B8]">くわしく →</span>
             </span>
-            <span className="mt-1 block text-[12px] text-[#5A5D75]">「できた」の基準：{KADAI_RULES[v.task.rule].label}</span>
+            {v.test ? (
+              <span className="mt-1 block text-[12.5px] font-black text-[#15172B]">
+                確認テスト（画面で解く）：受けた人 {v.test.taken} / {v.people.length}人{v.test.avg !== null ? `・はじめの回の平均 ${v.test.avg}%` : ""}
+              </span>
+            ) : (
+              <span className="mt-1 block text-[12px] text-[#5A5D75]">「できた」の基準：{KADAI_RULES[v.task.rule].label}</span>
+            )}
           </Link>
         </li>
       ))}
