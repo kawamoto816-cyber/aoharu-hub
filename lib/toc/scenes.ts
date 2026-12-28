@@ -1,5 +1,5 @@
 import { seasonPrice, yen, SEASON_ENDS_LABEL } from "@/lib/aoharu-entitlements/config/season-price";
-import { COURSE_PRICE_JPY, COURSES, KYOTSU_EXAM_DAY } from "@/lib/station/course-kinds";
+import { COURSE_PRICE_JPY, COURSES, KYOTSU_EXAM_DAY, type CourseKind } from "@/lib/station/course-kinds";
 import { NEXT } from "@/lib/station/gakushubin";
 
 // ToC（生徒・保護者）に見せる「お金がかかる場面」（2026-12-28。じゅんさん OK）。
@@ -22,7 +22,7 @@ export const TOC_LINE = "小・中・高の授業とテストは、無料。お�
 
 export const TICKET_JPY = 300;
 export const PRO_JPY = 980;
-/** 受験シーズンパスを売る最後の日（app/season/page.tsx の SEASON_PASS_ENDS_AT と同じ） */
+/** 受験シーズンパスを売る最後の日（components/billing/SeasonPassPage.tsx の SEASON_PASS_ENDS_AT と同じ） */
 const SEASON_ENDS_AT = "2027-03-31T23:59:59+09:00";
 
 export type Grade = "sho" | "chu" | "ko";
@@ -42,7 +42,7 @@ export function gradeOfKey(key: string): Grade | undefined {
   return undefined;
 }
 
-export type SceneKey = "docs" | "nyushi-ko" | "nyushi-chu" | "train";
+export type SceneKey = "docs" | "nyushi-ko" | "nyushi-chu" | "nyushi" | "train";
 
 export interface SceneOption {
   /** 何を買うか（申し込みのボタンを出すときに使う） */
@@ -121,7 +121,7 @@ export function scenes(now: number = Date.now()): Scene[] {
     price: `${yen(TICKET_JPY)}円から`,
     terms: null,
     options,
-    payer: "本人、または保護者の方（Pro と受験シーズンパスは、保護者の方が払えるリンクを、お子さんが作って送れます。24時間有効）",
+    payer: "本人、または保護者の方（Pro と受験シーズンパスは、保護者の方が払えるリンクを作って送れます。24時間有効）",
     more: { label: "受験シーズンパスについて", href: "/parents#season" },
   });
 
@@ -197,3 +197,61 @@ export function scenes(now: number = Date.now()): Scene[] {
 }
 
 export const scenesFor = (grade: Grade, now: number = Date.now()): Scene[] => scenes(now).filter((s) => s.grades.includes(grade));
+
+/** いま売っている直前コース */
+export function coursesOnSale(now: number = Date.now()): CourseKind[] {
+  return (Object.keys(COURSES) as CourseKind[]).filter((k) => COURSES[k].sale && now <= Date.parse(COURSES[k].sale!.endsAt));
+}
+
+/** 入試の日まで「あと何日」：共通テスト（日が決まっている）→ 終わったら、国公立の前期日程（例年2月25日から）→ そのあとは null */
+export function examCountdown(now: number = Date.now()): { label: string; days: number; href: string } | null {
+  const onSale = (endsAt: string) => now <= Date.parse(endsAt);
+  const kyotsu = COURSES.kyotsu.sale && onSale(COURSES.kyotsu.sale.endsAt) ? COURSES.kyotsu : null;
+  const daigaku = COURSES.daigaku.sale && onSale(COURSES.daigaku.sale.endsAt) ? COURSES.daigaku : null;
+  const toKyotsu = kyotsu ? daysLeftJst(KYOTSU_EXAM_DAY, now) : -1;
+  if (kyotsu && toKyotsu >= 0) return { label: `共通テスト（${md(KYOTSU_EXAM_DAY)}）まで`, days: toKyotsu, href: kyotsu.href };
+  if (daigaku) {
+    const zenkiDay = `${daigaku.sale!.endsAt.slice(0, 4)}-02-25`;
+    const toZenki = daysLeftJst(zenkiDay, now);
+    if (toZenki >= 0) return { label: `国公立の前期日程（例年${md(zenkiDay)}から）まで`, days: toZenki, href: daigaku.href };
+  }
+  return null;
+}
+
+/**
+ * 料金を場面で見せるときの3枚（受験の書類と面接／入試直前の伴走／見守りつきの自習）。
+ * 直前コースは、売っている4コースを1枚にまとめる（学年ごとに分けて見せるのは scenesFor）。
+ */
+export function priceScenes(now: number = Date.now()): Scene[] {
+  const all = scenes(now);
+  const out: Scene[] = [];
+  const docs = all.find((s) => s.key === "docs");
+  if (docs) out.push(docs);
+
+  const on = [COURSES.kyotsu, COURSES.daigaku, COURSES.koko, COURSES.shikoko].filter((c) => c.sale && now <= Date.parse(c.sale.endsAt));
+  if (on.length) {
+    const count = examCountdown(now);
+    const kyotsu = on.find((c) => c.kind === "kyotsu");
+    const rest = on.filter((c) => c.kind !== "kyotsu");
+    const ends = [kyotsu ? `共通テストは${kyotsu.sale!.endsLabel}まで` : "", rest.length ? `${kyotsu ? "ほかは" : ""}${rest[0].sale!.endsLabel}まで` : ""].filter(Boolean).join("、");
+    const hasKo = on.some((c) => !c.sale!.parentOnly);
+    const hasChu = on.some((c) => c.sale!.parentOnly);
+    out.push({
+      key: "nyushi",
+      grades: ["chu", "ko"],
+      when: count ? `${count.label} あと${count.days}日` : "入試の前（高校3年生・中学3年生）",
+      title: "入試の日まで、計画を毎週作り直す",
+      free: "模試で診断 → 作戦表 → 最初の1週間の計画",
+      step: { label: "直前コースを見る", href: (count?.href ?? on[0].href) as string },
+      paid: "2週目からの伴走（毎週の計画の作り直し・週のふり返り・保護者の方に見せる週の報告）",
+      price: `${on.length > 1 ? "各" : ""}${yen(COURSE_PRICE_JPY)}円`,
+      terms: `${on.map((c) => c.short).join("／")}。1回払い・自動更新なし。${ends}`,
+      payer: [hasKo ? "高校生は本人か保護者の方" : "", hasChu ? "中学生は保護者の方（お子さんが作る、保護者の方あての支払いリンクから）" : ""].filter(Boolean).join("、"),
+      more: { label: "直前コースについて", href: "/parents#course" },
+    });
+  }
+
+  const train = all.find((s) => s.key === "train");
+  if (train) out.push(train);
+  return out;
+}

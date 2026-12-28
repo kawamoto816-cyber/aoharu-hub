@@ -75,6 +75,8 @@ export const LEARN_FLOW_EVENTS = [
   "course_open",
   "course_top_step",
   "course_diag_start",
+  "price_pick",
+  "home_exam_click",
   // 冬期講習（2026-12-24）
   "toki_home_view",
   "toki_grade_view",

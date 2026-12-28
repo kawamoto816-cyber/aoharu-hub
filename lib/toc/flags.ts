@@ -8,4 +8,8 @@ export const TOC_LIVE = {
   parents: false,
   /** 直前コース4ページの最初の画面を「あと何日・無料の1歩・有料の線」に。確認用：/station/course/v2/kyotsu・daigaku・koko・shikoko */
   courseTop: false,
+  /** 料金を場面で見せる：受験シーズンパスのページ（確認用：/season/v2）と、表紙の料金（確認用：/top/v2） */
+  pricing: false,
+  /** 表紙（/）の主役と上の帯を、季節で切りかえる（1月1日〜3月15日は入試の直前。lib/toc/season.ts）。確認用：/top/v2 */
+  homeSeason: false,
 } as const;

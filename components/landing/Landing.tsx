@@ -9,6 +9,13 @@ import { DemoButton } from "./DemoButton";
 import { zen, klee } from "./fonts";
 import { HeaderAccount } from "@/components/HeaderAccount";
 import { TokiBand } from "@/components/course/TokiBand";
+import { PriceScenes } from "@/components/toc/PriceScenes";
+import { NEXT } from "@/lib/station/gakushubin";
+import { COURSES } from "@/lib/station/course-kinds";
+import { examCountdown } from "@/lib/toc/scenes";
+import type { HomeSeason } from "@/lib/toc/season";
+import { ExamBand } from "./ExamBand";
+import { ExamHero } from "./ExamHero";
 
 const VIDEO_BASE = "https://bluespring.co.jp/videos";
 
@@ -17,6 +24,12 @@ const VIDEO_BASE = "https://bluespring.co.jp/videos";
 // 出願・面接シーズンなので最初の画面は高校生 (総合型・推薦) に絞り、
 // 「使うと何が返ってくるか」を添削の見本で見せる。大学生・社会人・保護者は下の帯から専用ページへ。
 // デザイン案: claude.ai のアーティファクト「アオハルOS LP リニューアル案」。
+//
+// 2026-12-28（じゅんさん OK の提案「生徒と保護者に、ひと目で伝わる見せ方」）：
+//   season="nyushi"（1月1日〜3月15日。lib/toc/season.ts）… 最初の画面を「入試の直前」（ExamHero）にし、上の帯を「試験まであと何日」（ExamBand）にする。
+//     いままでの最初の画面（総合型選抜・学校推薦型選抜）は、そのすぐ下に続く（題は h2 になる）。
+//   pricing=true … 料金を、プランの名前の表のかわりに、場面で見せる（PriceScenes）。プランの表は、その下にたたんで残す。
+//   どちらも lib/toc/flags.ts のスイッチ（homeSeason・pricing）が true になるまでは、いままでどおり（season="sogo"・pricing=false）。確認用は /top/v2。
 
 
 const BLUE = "#1533B8";
@@ -30,7 +43,11 @@ const paper =
   "bg-[#F7F6F1] [background-image:linear-gradient(#E4E2D8_1px,transparent_1px),linear-gradient(90deg,#E4E2D8_1px,transparent_1px)] [background-size:28px_28px]";
 const mark = "bg-[linear-gradient(transparent_58%,#FFE45C_58%)]";
 
-export function Landing() {
+export function Landing({ season = "sogo", pricing = false }: { season?: HomeSeason; pricing?: boolean }) {
+  const exam = season === "nyushi";
+  const count = exam ? examCountdown() : null;
+  // いままでの最初の画面の題：入試の直前の表紙が上にあるときは h2（h1 は1ページに1つ）
+  const HeroH = exam ? "h2" : "h1";
   return (
     <main className={`${zen.className} flex-1 bg-[#F7F6F1] text-[#15172B]`}>
       {/* ヘッダー (右上はレイアウト共通の「無料登録してはじめる」ボタンが重なるので空けておく) */}
@@ -54,20 +71,31 @@ export function Landing() {
           </nav>
         </div>
       </header>
-      <TokiBand />
+      {exam ? (
+        <ExamBand
+          lead={count ? `${count.label} あと${count.days}日。` : "高校入試まで、あと何日？"}
+          text={count ? "模試で診断して、きょうやることを決める" : "入試の日を入れると、きょうやることが出ます"}
+          href={count?.href ?? COURSES.koko.href}
+        />
+      ) : (
+        <TokiBand />
+      )}
+
+      {/* 入試の直前（1月〜3月なかば）の主役 */}
+      {exam && <ExamHero />}
 
       {/* ヒーロー */}
       <section className={`${paper} border-b border-[#E4E2D8]`}>
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-14 px-4 pb-20 pt-10 sm:px-6 sm:pt-[72px]">
           <div className="min-w-0 flex-[1_1_460px]">
             <p className="inline-block rounded-full border-[1.5px] border-[#15172B] bg-white px-3.5 py-1.5 text-[13px] font-bold">
-              総合型選抜・学校推薦型選抜　出願と面接の季節です
+              {exam ? "総合型選抜・学校推薦型選抜の書類と面接は、こちら" : "総合型選抜・学校推薦型選抜　出願と面接の季節です"}
             </p>
-            <h1 className="mt-6 text-[34px] font-black leading-[1.25] tracking-tight sm:text-[46px] sm:leading-[1.2] xl:text-[56px]">
+            <HeroH className="mt-6 text-[34px] font-black leading-[1.25] tracking-tight sm:text-[46px] sm:leading-[1.2] xl:text-[56px]">
               志望理由書に、
               <br />
               <span className={`${mark} sm:whitespace-nowrap`}>今夜、赤ペンが入る。</span>
-            </h1>
+            </HeroH>
             <p className="mt-6 max-w-[34em] text-[15px] leading-[1.85] text-[#3A3D55] sm:text-lg">
               書いた文章を貼るだけ。AIが観点ごとに読み、どこを・どう直すかを返します。構成づくりも、面接の練習も、ひとつのアカウントで。
             </p>
@@ -218,7 +246,7 @@ export function Landing() {
             <p className="mt-3 text-[14px] leading-[1.8] text-[#3A3D55]">
               中学生の保護者の方へ：決まった時刻に集まって学ぶ、見守りつきのオンライン自習便
               <TrackedLink href="/station" event="bin_link_click" params={{ location: "lp_parents" }} className="ml-1 font-bold text-[#1533B8] hover:text-[#0E2380]">
-                「アオハル ラーニングトレイン」モニター募集中 →
+                {NEXT.open ? "「アオハル ラーニングトレイン」モニター募集中 →" : `「アオハル ラーニングトレイン」（いまは募集していません。次は${NEXT.season}）→`}
               </TrackedLink>
             </p>
           </div>
@@ -268,9 +296,23 @@ export function Landing() {
 
       {/* 料金 */}
       <section id="pricing" className="mx-auto max-w-[1200px] scroll-mt-20 px-4 py-20 sm:px-6 sm:py-[88px]">
-        <h2 className="m-0 text-[28px] font-black sm:text-[36px]">料金</h2>
-        <PricingTable />
-        <p className="mt-3.5 text-xs text-[#5A5D73]">表示価格は税込です。プランはいつでも変更・解約できます。</p>
+        {pricing ? (
+          <>
+            <p className="m-0 text-sm font-bold text-[#1533B8]">料金</p>
+            <PriceScenes place="lp" className="mt-2" />
+            <details className="mt-8 rounded-[18px] border-[1.5px] border-[#15172B] bg-white px-5 py-4">
+              <summary className="min-h-[32px] cursor-pointer text-[15px] font-black">プランの名前で見る（Free・Pro・Max・受験シーズンパス）</summary>
+              <PricingTable />
+            </details>
+            <p className="mt-3.5 text-xs text-[#5A5D73]">表示価格は税込です。月額のプランは、いつでも変更・解約できます。</p>
+          </>
+        ) : (
+          <>
+            <h2 className="m-0 text-[28px] font-black sm:text-[36px]">料金</h2>
+            <PricingTable />
+            <p className="mt-3.5 text-xs text-[#5A5D73]">表示価格は税込です。プランはいつでも変更・解約できます。</p>
+          </>
+        )}
       </section>
 
       {/* よくある質問 */}
@@ -313,12 +355,18 @@ export function Landing() {
 
       {/* スマホだけ画面下に固定するボタン */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E4E2D8] bg-white/95 px-4 pb-5 pt-3 backdrop-blur sm:hidden">
-        <SmartSignUpButton
-          analyticsLocation="sticky_mobile"
-          className="flex min-h-[52px] w-full items-center justify-center rounded-xl bg-[#1533B8] text-base font-bold text-white"
-        >
-          無料で添削してみる（カード不要）
-        </SmartSignUpButton>
+        {exam ? (
+          <TrackedLink href="#nyushi" event="home_exam_click" params={{ place: "sticky" }} className="flex min-h-[52px] w-full items-center justify-center rounded-xl bg-[#1533B8] text-base font-bold text-white no-underline">
+            模試で診断する（無料）
+          </TrackedLink>
+        ) : (
+          <SmartSignUpButton
+            analyticsLocation="sticky_mobile"
+            className="flex min-h-[52px] w-full items-center justify-center rounded-xl bg-[#1533B8] text-base font-bold text-white"
+          >
+            無料で添削してみる（カード不要）
+          </SmartSignUpButton>
+        )}
       </div>
     </main>
   );

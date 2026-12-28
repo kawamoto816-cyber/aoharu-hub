@@ -7,6 +7,8 @@ import { CheckoutIntentHandler } from "@/components/CheckoutIntentHandler";
 import { CheckoutSuccessTracker } from "@/components/CheckoutSuccessTracker";
 import { PurchaseWelcome } from "@/components/billing/PurchaseWelcome";
 import { Landing } from "@/components/landing/Landing";
+import { TOC_LIVE } from "@/lib/toc/flags";
+import { homeSeason } from "@/lib/toc/season";
 import { LearnResumeCard } from "@/components/learn/LearnResumeCard";
 import { resumeTopics } from "@/lib/learn/topics";
 import { ApplicationBoard } from "@/components/ApplicationBoard";
@@ -235,5 +237,6 @@ function Hub({
 
 function LandingPage() {
   // 2026-10 リニューアル。中身は components/landing/Landing.tsx
-  return <Landing />;
+  // 2026-12-28：季節の表紙（1月1日〜3月15日は入試の直前）と、場面で見せる料金は、lib/toc/flags.ts のスイッチが true になってから。確認用は /top/v2
+  return <Landing season={TOC_LIVE.homeSeason ? homeSeason() : "sogo"} pricing={TOC_LIVE.pricing} />;
 }

@@ -381,6 +381,8 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   course_open: "直前コース：ページを開いた",
   course_top_step: "直前コース：最初の画面のボタンをおした（新しい形）",
   course_diag_start: "直前コース：診断の模試を開いた",
+  price_pick: "料金（場面でえらぶ）：「あと、どのくらい直しますか」をえらび直した",
+  home_exam_click: "表紙（入試の直前）：コースへの入口・上の帯をおした",
   toki_home_view: "冬期講習：入口を開いた",
   toki_grade_view: "冬期講習：学年のページを開いた",
   toki_band_click: "冬期講習：ページの上の案内をおした",
