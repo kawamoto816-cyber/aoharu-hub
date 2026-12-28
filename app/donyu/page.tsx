@@ -7,7 +7,7 @@ import { QuickEstimate } from "@/components/donyu/QuickEstimate";
 import { StickyCta } from "@/components/donyu/StickyCta";
 import { TypePicker } from "@/components/donyu/TypePicker";
 import { TrackedLink } from "@/components/TrackedLink";
-import { CHECKS, COMPARE, DOCS, donyuFaq, FLOW, GUIDES, LIMITS, PARTS, SAFETY, TRIAL, TRIAL_LINE, type GuideKey } from "@/lib/donyu/content";
+import { CHECKS, COMPARE, DOCS, donyuFaq, FLOW, GUIDES, PARTS, SAFETY, TRIAL, TRIAL_LINE, type GuideKey } from "@/lib/donyu/content";
 import { donyuNumbers } from "@/lib/donyu/numbers";
 import { AIS, SOGO_TOTAL } from "@/lib/juku/course";
 import { BOTH_SAVING, monthlyPrice, PLAN_NAME, SEAT_KEYS, SEATS, seatsLabel, yen, type SeatCount } from "@/lib/team-pass/pricing";
@@ -441,7 +441,7 @@ export default function DonyuPage() {
             <h3 className="m-0 text-[16px] font-black">教材は無料。料金は、先生のしくみの分です</h3>
             <ul className="m-0 mt-2 list-disc space-y-1 pl-5 text-[13.5px] leading-relaxed">
               <li>
-                <b>先生のしくみ</b>：生徒の一覧、課題、保護者への報告文の下書き、表の保存、生徒のページ。
+                <b>先生のしくみ</b>：生徒の一覧（クラス分け）、課題と確認テスト、月ごとの学習レポート、保護者への報告文の下書き、表の保存、生徒のページ。
               </li>
               <li>
                 <b>コースとして使えること</b>：総合型選抜コース（全{SOGO_TOTAL}回）と、教科の個別指導コースのしおり。
@@ -522,15 +522,6 @@ export default function DonyuPage() {
         lead="教室・学校の中で話し合うときに、そのまま使える一覧です。チェックをつけながら読めます。"
       >
         <CheckList groups={CHECKS} />
-        <div className="mt-5 break-inside-avoid rounded-[18px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4 sm:p-5">
-          <h3 className="m-0 text-[16px] font-black">いまは、できないこと・準備中のこと</h3>
-          <ul className="m-0 mt-2 list-disc space-y-1 pl-5 text-[13.5px] leading-relaxed">
-            {LIMITS.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-          <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D75]">準備中の機能の時期は、お約束するものではありません。</p>
-        </div>
       </Sec>
 
       {/* 7. 安全と個人情報 */}
