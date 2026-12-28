@@ -11,6 +11,8 @@ import { HeaderAccount } from "@/components/HeaderAccount";
 import { TokiBand } from "@/components/course/TokiBand";
 import { PriceScenes } from "@/components/toc/PriceScenes";
 import { NEXT } from "@/lib/station/gakushubin";
+import { JISHU, jishuHomeHref, jishuLive } from "@/lib/station/brand";
+import { MIMAMORI } from "@/lib/station/mimamori";
 import { COURSES } from "@/lib/station/course-kinds";
 import { examCountdown } from "@/lib/toc/scenes";
 import type { HomeSeason } from "@/lib/toc/season";
@@ -30,6 +32,7 @@ const VIDEO_BASE = "https://bluespring.co.jp/videos";
 //     いままでの最初の画面（総合型選抜・学校推薦型選抜）は、そのすぐ下に続く（題は h2 になる）。
 //   pricing=true … 料金を、プランの名前の表のかわりに、場面で見せる（PriceScenes）。プランの表は、その下にたたんで残す。
 //   どちらも lib/toc/flags.ts のスイッチ（homeSeason・pricing）が true になるまでは、いままでどおり（season="sogo"・pricing=false）。確認用は /top/v2。
+//   preview=true（/top/v2）… 見守りつきの自習を、スイッチ（jishushitsu）の前でも、新しい名前（アオハル オンライン自習室）で見せる。
 
 
 const BLUE = "#1533B8";
@@ -43,8 +46,9 @@ const paper =
   "bg-[#F7F6F1] [background-image:linear-gradient(#E4E2D8_1px,transparent_1px),linear-gradient(90deg,#E4E2D8_1px,transparent_1px)] [background-size:28px_28px]";
 const mark = "bg-[linear-gradient(transparent_58%,#FFE45C_58%)]";
 
-export function Landing({ season = "sogo", pricing = false }: { season?: HomeSeason; pricing?: boolean }) {
+export function Landing({ season = "sogo", pricing = false, preview = false }: { season?: HomeSeason; pricing?: boolean; preview?: boolean }) {
   const exam = season === "nyushi";
+  const jishu = jishuLive(preview);
   const count = exam ? examCountdown() : null;
   // いままでの最初の画面の題：入試の直前の表紙が上にあるときは h2（h1 は1ページに1つ）
   const HeroH = exam ? "h2" : "h1";
@@ -243,12 +247,21 @@ export function Landing({ season = "sogo", pricing = false }: { season?: HomeSea
             <TrackedLink href="/parents" event="parents_cta_click" params={{ location: "lp_parents" }} className="mt-5 inline-block text-[15px] font-bold text-[#1533B8] hover:text-[#0E2380]">
               保護者向けのご案内を読む →
             </TrackedLink>
-            <p className="mt-3 text-[14px] leading-[1.8] text-[#3A3D55]">
-              中学生の保護者の方へ：決まった時刻に集まって学ぶ、見守りつきのオンライン自習便
-              <TrackedLink href="/station" event="bin_link_click" params={{ location: "lp_parents" }} className="ml-1 font-bold text-[#1533B8] hover:text-[#0E2380]">
-                {NEXT.open ? "「アオハル ラーニングトレイン」モニター募集中 →" : `「アオハル ラーニングトレイン」（いまは募集していません。次は${NEXT.season}）→`}
-              </TrackedLink>
-            </p>
+            {jishu ? (
+              <p className="mt-3 text-[14px] leading-[1.8] text-[#3A3D55]">
+                小学生〜高校生の保護者の方へ：{JISHU.line}
+                <TrackedLink href={jishuHomeHref()} event="jishu_link_click" params={{ location: "lp_parents" }} className="ml-1 font-bold text-[#1533B8] hover:text-[#0E2380]">
+                  「{JISHU.name}」（{JISHU.free}は無料／{JISHU.paid}は月額{MIMAMORI.priceJpy}円・税込{MIMAMORI.open ? "" : "。お申し込みは準備中"}）→
+                </TrackedLink>
+              </p>
+            ) : (
+              <p className="mt-3 text-[14px] leading-[1.8] text-[#3A3D55]">
+                中学生の保護者の方へ：決まった時刻に集まって学ぶ、見守りつきのオンライン自習便
+                <TrackedLink href="/station" event="bin_link_click" params={{ location: "lp_parents" }} className="ml-1 font-bold text-[#1533B8] hover:text-[#0E2380]">
+                  {NEXT.open ? "「アオハル ラーニングトレイン」モニター募集中 →" : `「アオハル ラーニングトレイン」（いまは募集していません。次は${NEXT.season}）→`}
+                </TrackedLink>
+              </p>
+            )}
           </div>
           <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-3">
             <div className="flex items-baseline justify-between rounded-[14px] border-[1.5px] border-dashed border-[#9A9CB0] px-5 py-[18px]">
@@ -299,7 +312,7 @@ export function Landing({ season = "sogo", pricing = false }: { season?: HomeSea
         {pricing ? (
           <>
             <p className="m-0 text-sm font-bold text-[#1533B8]">料金</p>
-            <PriceScenes place="lp" className="mt-2" />
+            <PriceScenes place="lp" jishu={jishu} className="mt-2" />
             <details className="mt-8 rounded-[18px] border-[1.5px] border-[#15172B] bg-white px-5 py-4">
               <summary className="min-h-[32px] cursor-pointer text-[15px] font-black">プランの名前で見る（Free・Pro・Max・受験シーズンパス）</summary>
               <PricingTable />
@@ -348,7 +361,13 @@ export function Landing({ season = "sogo", pricing = false }: { season?: HomeSea
       <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 px-4 pb-28 pt-7 text-xs text-[#5A5D73] sm:px-6 sm:pb-10">
         <span>株式会社ブルースプリング</span>
         <span className="flex flex-wrap gap-x-4 gap-y-1">
-          <TrackedLink href="/station" event="bin_link_click" params={{ location: "lp_footer" }} className="text-[#5A5D73] underline underline-offset-2">アオハルステーション（ラーニングトレイン・無料の自習室）</TrackedLink>
+          {jishu ? (
+            <TrackedLink href={jishuHomeHref()} event="jishu_link_click" params={{ location: "lp_footer" }} className="text-[#5A5D73] underline underline-offset-2">
+              {JISHU.name}（{JISHU.free}・{JISHU.paid}）
+            </TrackedLink>
+          ) : (
+            <TrackedLink href="/station" event="bin_link_click" params={{ location: "lp_footer" }} className="text-[#5A5D73] underline underline-offset-2">アオハルステーション（ラーニングトレイン・無料の自習室）</TrackedLink>
+          )}
           <Link href="/legal/tokushoho" className="text-[#5A5D73] underline underline-offset-2">特定商取引法に基づく表記</Link>
         </span>
       </footer>

@@ -12,4 +12,10 @@ export const TOC_LIVE = {
   pricing: false,
   /** 表紙（/）の主役と上の帯を、季節で切りかえる（1月1日〜3月15日は入試の直前。lib/toc/season.ts）。確認用：/top/v2 */
   homeSeason: false,
+  /**
+   * 「アオハルステーション」を「アオハル オンライン自習室」に（自由席＝無料・見守りコース＝月額980円。2026-12-28 じゅんさん決定。lib/station/brand.ts）。
+   * true にすると、/station の入口・駅の中の案内の言葉・自由席（/station/room）の題・場面カード（見守りつきの自習）が新しい名前になる。
+   * 確認用：/station/v2（入口）・/station/mimamori（見守りコース。申し込みは lib/station/mimamori.ts の MIMAMORI.open が true になるまで閉じている）
+   */
+  jishushitsu: false,
 } as const;

@@ -33,9 +33,14 @@ import {
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { TrackedLink } from "@/components/TrackedLink";
 import { findBins, jstHm, mdwLabel } from "@/lib/station/bin";
+import { roomGradeOptions } from "@/lib/station/room-rules";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import type { LiveRoom } from "@/lib/station/room-store";
 import { Ambience } from "./Ambience";
 import { useLiveRoom } from "./useLiveRoom";
+
+/** 「学年」の選択肢（新しい名前に切りかえるまでは、いままでどおり小6から。lib/station/room-rules.ts） */
+const GRADE_OPTIONS = roomGradeOptions(TOC_LIVE.jishushitsu);
 
 // アオハルーム（勉強王自習室）の画面。
 // タイマー（やること宣言 → 集中 → ふり返り → 休憩）・学びポイント・週のランキング・勉強王の称号・自分の記録。
@@ -528,7 +533,7 @@ function Rules({ s, seated, saveProfile }: { s: RoomState; seated: boolean; save
         <label className="mt-2 block font-bold">
           学年
           <select className="mt-0.5 block rounded-[8px] border-[1.5px] border-[#15172B] bg-white px-2 py-1.5 text-[14px]" value={s.grade} onChange={(e) => updateRoom((v) => ({ ...v, grade: e.target.value as Grade }))}>
-            {GRADES.map((g) => (
+            {GRADE_OPTIONS.map((g) => (
               <option key={g}>{g}</option>
             ))}
           </select>
@@ -599,7 +604,7 @@ function Join({ live, s, saveProfile }: { live: LiveRoom | null; s: RoomState; s
         <label className="block text-[12.5px] font-bold">
           学年
           <select className="mt-0.5 block rounded-[8px] border-[1.5px] border-[#15172B] bg-white px-2 py-2 text-[15px]" value={grade} onChange={(e) => setGrade(e.target.value)}>
-            {GRADES.map((g) => (
+            {GRADE_OPTIONS.map((g) => (
               <option key={g}>{g}</option>
             ))}
           </select>

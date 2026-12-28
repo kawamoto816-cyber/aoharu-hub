@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function TopV2Page() {
-  return <Landing season="nyushi" pricing />;
+  return <Landing season="nyushi" pricing preview />;
 }

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { JISHU, jishuHomeHref, jishuLive } from "@/lib/station/brand";
 import { balance, useStation } from "@/lib/station/store";
 
 // 駅の中の案内。ラーニングトレインの案内ページは別の外枠 BinDoc で開く。募集中のときだけ hot で目立たせる。
@@ -17,15 +18,27 @@ const ROOMS: { href: string; label: string; hot?: boolean }[] = [
   { href: "/station/course", label: "直前コース" },
   { href: "/station/guide", label: "使い方" },
 ];
+// 新しい名前（アオハル オンライン自習室。lib/station/brand.ts）のときの案内。駅・列車の言葉は使わない。
+// 人が進行する回（旧称：ラーニングトレイン）のご案内は、入口のページの下から行く。
+const ROOMS_JISHU: { href: string; label: string; hot?: boolean }[] = [
+  { href: jishuHomeHref(), label: "入口" },
+  { href: JISHU.room, label: `${JISHU.free}（無料）` },
+  { href: JISHU.mimamori, label: `${JISHU.paid}（保護者の方）` },
+  { href: "/station/passport", label: "パスポート" },
+  { href: "/station/staff", label: "職員室" },
+  { href: "/station/course", label: "直前コース" },
+  { href: "/station/guide", label: "使い方" },
+];
 
-export function StationNav() {
+export function StationNav({ preview = false }: { /** 確認用のページでは、スイッチの前でも新しい名前で見せる */ preview?: boolean }) {
   const path = usePathname();
   const s = useStation();
+  const jishu = jishuLive(preview);
   return (
-    <nav aria-label="駅の中の案内" className="flex flex-wrap items-center gap-1.5">
-      {ROOMS.map((r) => {
+    <nav aria-label={jishu ? `${JISHU.short}の中の案内` : "駅の中の案内"} className="flex flex-wrap items-center gap-1.5">
+      {(jishu ? ROOMS_JISHU : ROOMS).map((r) => {
         const inLab = LAB.some((l) => path.startsWith(l));
-        const on = r.href === "/station" ? path === "/station" : r.href === "/station/lab" ? inLab : path.startsWith(r.href);
+        const on = r.href === "/station" || r.href === "/station/v2" ? path === "/station" || path === "/station/v2" : r.href === "/station/lab" ? inLab : path.startsWith(r.href);
         return (
           <Link
             key={r.href}

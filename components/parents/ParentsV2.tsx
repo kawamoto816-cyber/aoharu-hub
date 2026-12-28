@@ -5,6 +5,7 @@ import { SeasonLand } from "@/components/season/SeasonLand";
 import { reportHref } from "@/lib/report/card";
 import { sampleOf } from "@/lib/toc/samples";
 import { scenesFor, type Grade } from "@/lib/toc/scenes";
+import { jishuLive } from "@/lib/station/brand";
 
 // 保護者の方へ（新しい形。2026-12-28 じゅんさん OK）。
 //   最初の画面（ParentsTop）：1つの文 → 学年 → ①すること ②届くもの ③お金がかかる場面 → はじめ方
@@ -34,8 +35,13 @@ const GETS_COMMON = [
 const NO_AD = "授業・テスト・プリントのページには、有料の案内を出していません。";
 
 // 出す場面は、売っている期間で変わる（lib/toc/scenes.ts が、いまの日時で決める）。このページは1時間ごとに作り直す
-function buildData(): ParentsTopData {
-  const view = (grade: Grade, v: Omit<GradeView, "sample" | "scenes">): GradeView => ({ sample: sampleOf(grade), scenes: scenesFor(grade), ...v });
+// jishu：見守りつきの自習を、新しい名前（アオハル オンライン自習室）で出すか（確認用のページでは、スイッチの前でも出す）
+function buildData(jishu: boolean): ParentsTopData {
+  const view = (grade: Grade, v: Omit<GradeView, "sample" | "scenes">): GradeView => {
+    const scenes = scenesFor(grade, undefined, { jishu });
+    // 場面が1つでもあれば、「有料のコースは、ありません」とは書かない
+    return { sample: sampleOf(grade), scenes, ...v, none: scenes.length ? null : v.none };
+  };
   return {
     reportHref: SAMPLE_REPORT,
     message: CHILD_MESSAGE,
@@ -122,7 +128,7 @@ export function ParentsV2({ preview = false }: { /** 確認用のURL（/parents/
   return (
     <main className="flex-1">
       <SeasonLand event="parents_view" id={preview ? "v2_preview" : "v2"} />
-      <ParentsTop data={buildData()} />
+      <ParentsTop data={buildData(jishuLive(preview))} />
       <Mimamori />
       <nav aria-label="くわしい説明" className="border-t border-slate-200 bg-white py-6 print:hidden">
         <div className="mx-auto max-w-4xl px-6">

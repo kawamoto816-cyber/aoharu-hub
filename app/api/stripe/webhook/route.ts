@@ -10,6 +10,8 @@ import { ensureMonthlyForSession, MONTHLY_KIND, sendWelcomeOnce, syncMonthlyBySu
 import { grantTicketForSession, TICKET } from "@/lib/tensaku/ticket";
 import { recordReferralSale } from "@/lib/referral/store";
 import { COURSE_PASS_KIND, grantCoursePassForSession } from "@/lib/station/course-pass";
+import { MIMAMORI } from "@/lib/station/mimamori";
+import { ensureForSession as ensureMimamoriForSession, syncBySubscription as syncMimamoriBySubscription } from "@/lib/station/mimamori-stripe";
 
 export async function POST(req: Request) {
   const signature = req.headers.get("stripe-signature");
@@ -53,6 +55,19 @@ export async function POST(req: Request) {
       event.data.object.metadata?.kind === MONTHLY_KIND
     ) {
       await syncMonthlyBySubscription(event.data.object.id);
+      return NextResponse.json({ received: true });
+    }
+    // アオハル オンライン自習室の見守りコース（月額）：Pro・Max とは別の契約。下の共通の処理に渡すと、その人の Pro・Max の行を書きかえてしまうので、
+    // 支払いの完了も、そのあとの更新・失敗・解約も、ここで受けて終わる（契約の状態は lib/station/mimamori-stripe.ts が写す）
+    if (event.type === "checkout.session.completed" && event.data.object.metadata?.kind === MIMAMORI.metadataKind) {
+      await ensureMimamoriForSession(event.data.object.id);
+      return NextResponse.json({ received: true });
+    }
+    if (
+      (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") &&
+      event.data.object.metadata?.kind === MIMAMORI.metadataKind
+    ) {
+      await syncMimamoriBySubscription(event.data.object.id);
       return NextResponse.json({ received: true });
     }
     // 1通分の添削（300円）：その人の添削の回数を2つ足す

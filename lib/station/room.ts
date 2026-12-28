@@ -375,7 +375,7 @@ export function presentAt(p: Peer, now: Date): string | undefined {
   const slot = Math.floor(now.getTime() / 600_000);
   const x = hash(`${p.nick}:${slot}`);
   if (x % 100 >= rate) return undefined;
-  return p.grade === "小6" ? "算数" : SUBJECTS[(x >>> 8) % SUBJECTS.length];
+  return p.grade.startsWith("小") ? "算数" : SUBJECTS[(x >>> 8) % SUBJECTS.length];
 }
 
 // ---------- 週のリーグ（30人・上位5人が昇格、下位5人が降格） ----------

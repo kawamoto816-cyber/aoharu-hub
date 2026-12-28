@@ -64,6 +64,13 @@ export const FUNNEL_EVENTS = [
 //   unit_land … 単元ページ（図解レクチャー）を開いた　／　unit_try_* … 3問でためす　／　unit_teach_* … えらんで教える（AIなし）
 //   report_* … 成果カード　／　tut_* … チュートリアル。jugyo_*・moshi_*・oshieru_ai_* は前からあるイベント（いまの数を並べて見るため）
 export const LEARN_FLOW_EVENTS = [
+  // アオハル オンライン自習室（2026-12-28。見守りコースの入口から申し込みまで）
+  "jishu_view",
+  "jishu_cta_click",
+  "jishu_link_click",
+  "mimamori_view",
+  "mimamori_apply",
+  "mimamori_cancel",
   // 生徒・保護者への見せ方（2026-12-28）。払う人に届く道を数える。2週間ごとの報告に使うので、いちばん上に出す
   "parents_view",
   "parents_grade_pick",

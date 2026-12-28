@@ -15,6 +15,7 @@ const WATCH: { name: string; label: string; maxHours: number }[] = [
   { name: "campaign-auto", label: "営業メール・フォームの自動送信（平日 9:40〜17:40、20分おき）", maxHours: 2 },
   { name: "leads-harvest", label: "見込み先さがし（3時間おき）", maxHours: 5 },
   { name: "leads-reinspect", label: "連絡先の調べ直し（1時間おき）", maxHours: 3 },
+  { name: "jishu-run", label: "見守りコースの定時の処理（5分おき・6時〜23時）", maxHours: 1 },
 ];
 
 function isCron(req: Request): boolean {

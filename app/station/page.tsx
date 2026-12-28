@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JishuLanding } from "@/components/station/JishuLanding";
 import { StationShell } from "@/components/station/StationShell";
 import { TrackedLink } from "@/components/TrackedLink";
+import { JISHU_META } from "@/lib/station/brand-meta";
 import { BIN, BIN_TIMETABLE, NEXT } from "@/lib/station/gakushubin";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // /station：アオハルステーションの入口。2026-11-29 に組み直した（代表の判断）。
 //   ・まず駅ぜんたいを見せ、のりば案内（ラーニングトレイン・アオハルーム・アオハルパスポート・職員室）から行き先をえらぶ
@@ -12,9 +15,12 @@ import { BIN, BIN_TIMETABLE, NEXT } from "@/lib/station/gakushubin";
 //     「ラーニングパスポート」は他社の登録商標（第6648496号）なので使わない。「出席認定」「出席になる」とは書かない（出席の扱いは在籍校の校長の判断）
 //   ・準備中の試作（サークル・教壇・掲示板・格付け・コイン・自分の棚）は /station/lab（実験室）。ナビからは外し、いちばん下に置く
 // 文言を直すときは、保護者向けご案内（/station/gakushubin）と食いちがわないようにする。
+//
+// 2026-12-28：新しい名前「アオハル オンライン自習室」（自由席＝無料・見守りコース＝月額980円）の入口は components/station/JishuLanding.tsx。
+//   lib/toc/flags.ts の jishushitsu が true になると、このページはそちらになる（確認用：/station/v2）。それまでは、下の中身のまま。
 
 // 検索に出す（2026-11-23 代表の公開OK）。タイトルと説明文は layout.tsx のものを使う。
-export const metadata: Metadata = {
+export const metadata: Metadata = TOC_LIVE.jishushitsu ? { ...JISHU_META, alternates: { canonical: "https://app.bluespring.co.jp/station" }, robots: { index: true, follow: true } } : {
   alternates: { canonical: "https://app.bluespring.co.jp/station" },
   robots: { index: true, follow: true },
   // 共有用の画像は、駅の入口の一言のもの（ラーニングトレインのご案内 /station/gakushubin は og-learning-train.png のまま）
@@ -75,6 +81,7 @@ const primary = "inline-flex min-h-[52px] items-center justify-center rounded-[1
 const secondary = "inline-flex min-h-[52px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-6 text-[16px] font-black text-[#15172B] no-underline";
 
 export default function Page() {
+  if (TOC_LIVE.jishushitsu) return <JishuLanding />;
   return (
     <StationShell notice={<></>}>
       {/* 駅の入口：一言と、のりば案内 */}

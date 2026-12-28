@@ -3,11 +3,23 @@ import { SceneCard } from "@/components/toc/SceneCard";
 import { priceScenes } from "@/lib/toc/scenes";
 
 // 料金を、場面で見せる（2026-12-28 じゅんさん OK の提案）。「お金がかかるのは、この場面だけです。」
-//   受験の書類と面接（その場で申し込める）／入試直前の伴走（直前コース）／見守りつきの自習（ラーニングトレイン）
+//   受験の書類と面接（その場で申し込める）／入試直前の伴走（直前コース）／見守りつきの自習（ラーニングトレイン。新しい名前に切りかえたあとは、アオハル オンライン自習室）
 // 売っている期間をすぎた場面は、日付で自動に消える（lib/toc/scenes.ts）。値段はもとの定義から読む。
 // サーバー側で作る（日付で中身が変わるので、置くページは毎回作るか、1時間ごとに作り直すこと）。
-export function PriceScenes({ place, headingLevel = 2, className = "" }: { /** どのページに置いたか（計測用） */ place: string; headingLevel?: 2 | 3; className?: string }) {
-  const list = priceScenes();
+export function PriceScenes({
+  place,
+  headingLevel = 2,
+  jishu,
+  className = "",
+}: {
+  /** どのページに置いたか（計測用） */
+  place: string;
+  headingLevel?: 2 | 3;
+  /** 見守りつきの自習を、新しい名前（アオハル オンライン自習室）で出すか。渡さなければ、スイッチのとおり */
+  jishu?: boolean;
+  className?: string;
+}) {
+  const list = priceScenes(undefined, { jishu });
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
     <div className={className}>
