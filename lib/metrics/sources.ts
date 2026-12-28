@@ -64,7 +64,18 @@ export const FUNNEL_EVENTS = [
 //   unit_land … 単元ページ（図解レクチャー）を開いた　／　unit_try_* … 3問でためす　／　unit_teach_* … えらんで教える（AIなし）
 //   report_* … 成果カード　／　tut_* … チュートリアル。jugyo_*・moshi_*・oshieru_ai_* は前からあるイベント（いまの数を並べて見るため）
 export const LEARN_FLOW_EVENTS = [
-  // 冬期講習（2026-12-24）。いちばん上に出す
+  // 生徒・保護者への見せ方（2026-12-28）。払う人に届く道を数える。2週間ごとの報告に使うので、いちばん上に出す
+  "parents_view",
+  "parents_grade_pick",
+  "toc_scene_click",
+  "show_parent",
+  "adult_door_click",
+  "site_guide_click",
+  "start_pick",
+  "course_open",
+  "course_top_step",
+  "course_diag_start",
+  // 冬期講習（2026-12-24）
   "toki_home_view",
   "toki_grade_view",
   "toki_band_click",

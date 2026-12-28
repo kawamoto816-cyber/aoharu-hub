@@ -8,6 +8,7 @@ import { SendRow } from "@/components/season/SendRow";
 import Link from "next/link";
 import { Rich } from "@/components/lecture/Rich";
 import { PrintButton } from "@/components/station/PrintButton";
+import { ForPrinters } from "@/components/toc/ForPrinters";
 import { KyotsuBridge } from "@/components/lecture/v2/KyotsuBridge";
 import { getLecture } from "@/lib/lecture";
 import { pointsOf } from "@/lib/lecture/points";
@@ -67,6 +68,7 @@ export function MatomeSheet({ set, prev, next }: { set: MatomeSet; prev?: Matome
           <span aria-hidden="true">　→</span>
         </Link>
       </div>
+      <ForPrinters place="matome" gradeKey={set.level} className="mt-3" />
 
       {set.level === "ko" && (
         <div className="print:hidden">

@@ -5,6 +5,7 @@ import { SendRow } from "@/components/season/SendRow";
 import Link from "next/link";
 import { Rich } from "@/components/lecture/Rich";
 import { PrintButton } from "@/components/station/PrintButton";
+import { ForPrinters } from "@/components/toc/ForPrinters";
 import { getLecture } from "@/lib/lecture";
 import { MATOME_HOME, matomeHref, type MatomeSet } from "@/lib/matome/sets";
 import { testMakerHrefOfSet } from "@/lib/testmaker";
@@ -58,6 +59,7 @@ export function MatomeTest({ set, total }: { set: MatomeSet; total: number }) {
           <span aria-hidden="true">　→</span>
         </Link>
       </div>
+      <ForPrinters place="matome_test" gradeKey={set.level} className="mt-3" />
 
       <div className="mt-6 grid gap-5">
         {blocks.map(({ u, lec, items }) =>

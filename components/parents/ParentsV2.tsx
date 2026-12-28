@@ -1,0 +1,145 @@
+import Link from "next/link";
+import { ParentsTop, type GradeView, type ParentsTopData } from "@/components/parents/ParentsTop";
+import { ParentsLower } from "@/components/parents/Sections";
+import { SeasonLand } from "@/components/season/SeasonLand";
+import { reportHref } from "@/lib/report/card";
+import { sampleOf } from "@/lib/toc/samples";
+import { scenesFor, type Grade } from "@/lib/toc/scenes";
+
+// 保護者の方へ（新しい形。2026-12-28 じゅんさん OK）。
+//   最初の画面（ParentsTop）：1つの文 → 学年 → ①すること ②届くもの ③お金がかかる場面 → はじめ方
+//   その下：見守り方 → くわしい説明（いままでの /parents の中身。文は変えていない。もとの最初の画面の文は「費用の比較」に入れる）
+// /parents（lib/toc/flags.ts の TOC_LIVE.parents が true のとき）と、確認用の /parents/v2 の両方から使う。
+// 値段・期限は lib/toc/scenes.ts（もとの定義を読む）。画面の見本の問いは、本物の単元の確認の問いの1問め。
+
+const SITE = "https://app.bluespring.co.jp";
+
+// 見本のカード（実在のお子さんの記録ではない。/learn/hogosha と同じもの。日付は固定）
+const SAMPLE_REPORT = reportHref({
+  date: "2026-12-16",
+  items: [
+    { unit: "j-math-1-seifu", pre: 1, post: 3, total: 3, teach: { pick: true, judge: true } },
+    { unit: "j-sci-1-kazan", pre: 2, post: 3, total: 3, teach: null },
+  ],
+});
+
+/** お子さんに送る文。学年は聞かずに /start（学年をえらぶ入口）へ */
+const CHILD_MESSAGE = `小学校から高校までの授業とテストが、無料で、登録なしで使えるサイトがあるよ。1つやってみて、きょうの記録を見せてね → ${SITE}/start`;
+
+const DOES_COMMON = ["読む前に、確認の問いを3問ためす", "図と授業で、わからなかった所を読む", "まちがえているキャラクター「ハル」に、正しく教える"];
+const GETS_COMMON = [
+  "お子さんが送る「きょうの記録」のカード（学んだ単元、読む前とあとの正解の数、ハルに教えたかどうか）",
+  "名前・学校・メールアドレスは入りません。記録はサーバーに保存せず、リンクの中にだけ入っています",
+];
+const NO_AD = "授業・テスト・プリントのページには、有料の案内を出していません。";
+
+// 出す場面は、売っている期間で変わる（lib/toc/scenes.ts が、いまの日時で決める）。このページは1時間ごとに作り直す
+function buildData(): ParentsTopData {
+  const view = (grade: Grade, v: Omit<GradeView, "sample" | "scenes">): GradeView => ({ sample: sampleOf(grade), scenes: scenesFor(grade), ...v });
+  return {
+    reportHref: SAMPLE_REPORT,
+    message: CHILD_MESSAGE,
+    grades: {
+      sho: view("sho", {
+        does: [...DOES_COMMON, "単元模試と、印刷できるプリントで、もう一度たしかめる"],
+        gets: GETS_COMMON,
+        none: "小学生のお子さん向けの有料のコースは、ありません。授業・単元模試・プリントを、無料で使えます。",
+        note: NO_AD,
+      }),
+      chu: view("chu", {
+        does: [...DOES_COMMON, "定期テストの前は、範囲の単元を、まとめ・一問一答・プリントで復習する", "中学3年生は、5教科の公立高校入試模試で、いまの力を確かめる"],
+        gets: [...GETS_COMMON, "直前コースを申し込んだときは、保護者の方に見せる週の報告"],
+        none: null,
+        note: `${NO_AD}高校入試の直前コースは、お子さんの画面に支払いのボタンはなく、保護者の方あてのリンクからだけ申し込めます。`,
+      }),
+      ko: view("ko", {
+        does: [...DOES_COMMON, "共通テスト模試・大学別の模試で、いまの力を確かめる", "志望理由書・小論文を書いて、AIの添削で直す（総合型選抜・学校推薦型選抜）"],
+        gets: [...GETS_COMMON, "直前コースを申し込んだときは、保護者の方に見せる週の報告"],
+        none: null,
+        note: `${NO_AD}書類・面接と直前コースは、お子さん本人も申し込めます。保護者の方が払うときは、お子さんが作るリンク（24時間有効）を開いてください。保護者の方の登録は要りません。`,
+      }),
+    },
+  };
+}
+
+const TIPS: [string, string][] = [
+  ["はじめの日だけ、いっしょに", "最初の1単元を始めるところまで、横にいる。あとは本人が、1日1単元ずつ進めます。"],
+  ["時間より「いつやるか」を決める", "「朝ごはんのあと」「おふろの前」のように、毎日することの前後に置くと、始める時刻を思い出しやすくなります。1単元（読む → 3問）は、10〜15分くらいが目安です。"],
+  ["休んだ日を責めない", "続きから、いつでも始められます。帰省や行事の日は休みでかまいません。"],
+];
+const WORDS: [string, string][] = [
+  ["何点だった？", "きょうは、どの単元？"],
+  ["早くやりなさい", "何時からにする？"],
+  ["わかった？", "1つ、教えてくれる？"],
+];
+
+function Mimamori() {
+  return (
+    <section id="mimamori" className="scroll-mt-16 border-t border-[#15172B]/15 bg-[#FFFBE6] py-10 text-[#15172B] print:bg-white">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <h2 className="m-0 text-[19px] font-black">おうちでの見守り方</h2>
+        <ol className="m-0 mt-3 grid list-none gap-2.5 p-0 md:grid-cols-3">
+          {TIPS.map(([t, d], i) => (
+            <li key={t} className="rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3.5">
+              <p className="m-0 flex items-start gap-2 text-[14.5px] font-black leading-snug">
+                <span aria-hidden="true" className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-[#1533B8] text-[12px] text-white">
+                  {i + 1}
+                </span>
+                {t}
+              </p>
+              <p className="m-0 mt-1.5 text-[13px] leading-relaxed text-[#3A3D55]">{d}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="m-0 mt-4 text-[14px] font-black text-[#1533B8]">声のかけ方の例</p>
+        <ul className="m-0 mt-1 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed md:grid-cols-3 md:gap-x-6">
+          {WORDS.map(([a, b]) => (
+            <li key={a}>
+              「{a}」のかわりに「{b}」
+            </li>
+          ))}
+        </ul>
+        <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
+          合う言い方は、ご家庭でちがいます。学校の宿題があるときは、そちらを先にしてください。
+          <Link href="/learn/hogosha" className="ml-1 font-bold text-[#1533B8] underline underline-offset-2">
+            学び方と届く記録を、くわしく見る
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+const INDEX: [string, string][] = [
+  ["#season", "受験シーズンパス"],
+  ["#course", "直前コース"],
+  ["#gakushubin", "ラーニングトレイン"],
+  ["#hiyo", "費用の比較"],
+  ["#shitsumon", "よくある質問"],
+];
+
+export function ParentsV2({ preview = false }: { /** 確認用のURL（/parents/v2）で開いたとき。数を分けておく */ preview?: boolean }) {
+  return (
+    <main className="flex-1">
+      <SeasonLand event="parents_view" id={preview ? "v2_preview" : "v2"} />
+      <ParentsTop data={buildData()} />
+      <Mimamori />
+      <nav aria-label="くわしい説明" className="border-t border-slate-200 bg-white py-6 print:hidden">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="text-base font-bold text-slate-900">くわしい説明</h2>
+          <p className="mt-1 text-xs leading-relaxed text-slate-500">お子さんから「保護者にお願いする」のリンクが届いた方は、ここから。</p>
+          <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
+            {INDEX.map(([href, label]) => (
+              <li key={href}>
+                <a href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+      <ParentsLower lead />
+    </main>
+  );
+}

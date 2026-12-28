@@ -3,16 +3,20 @@
 //   A … 「塾に行く前に、まずここで」(保護者にも届く)。下に無料の範囲の表
 //   B … 「きょうの時間割、もう組んであります」(生徒向け)
 //   C … 「月謝ゼロで、どこまでできる？」(ふつうの塾とくらべる表)
-// ふり分けは端末ごと (localStorage)。?v=a|b|c は確認用 (覚えない・数えない)。
+//   D … 「小・中・高の授業とテスト。無料で、きょうから。」だれが使うかをえらぶと、きょうの1歩が出る (2026-12-28 じゅんさん OK。この日から4つに等分)
+//       すでに A・B・C にふり分けられた端末は、そのままの案を見る。D の数は 2026-12-28 から (START_D_START)
+// ふり分けは端末ごと (localStorage)。?v=a|b|c|d は確認用 (覚えない・数えない)。
 // 数え方：表示 view・ボタン cta・登録の完了 signup を app_settings に足していく (lib/start/counter.ts)。
 // 登録の完了は components/SignUpTracker.tsx が、14日以内に /start を見た端末なら、その案として数える。
 
-export const START_VARIANTS = ["a", "b", "c"] as const;
+export const START_VARIANTS = ["a", "b", "c", "d"] as const;
 export type StartVariant = (typeof START_VARIANTS)[number];
 export const START_EVENTS = ["view", "cta", "signup"] as const;
 export type StartEvent = (typeof START_EVENTS)[number];
 
 export const START_TEST_START = "2026-11-16";
+/** D 案を足した日 (D の数は、この日から) */
+export const START_D_START = "2026-12-28";
 const KEY = "aoharu.start.ab.v1";
 const WINDOW_MS = 14 * 86_400_000;
 

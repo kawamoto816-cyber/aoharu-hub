@@ -12,6 +12,7 @@ import { PrintButton } from "@/components/station/PrintButton";
 import type { Lecture } from "@/lib/lecture/types";
 import { matomeHref, matomeTestHref, type MatomeSet } from "@/lib/matome/sets";
 import type { ClozeItem } from "@/lib/worksheet/cloze";
+import { ForPrinters } from "@/components/toc/ForPrinters";
 
 // 単元ごとの「穴うめワークシート」（2026-12-19 流入づくり F3）。/learn/worksheet/<単元id>。
 // 中身は単元データだけ：①本文の重要語（{{ }}）の穴うめ　②確認の問い（lec.check）　③よくあるまちがい（lec.mistakes）を直す。
@@ -191,6 +192,7 @@ export function Worksheet({
           <span aria-hidden="true">　→</span>
         </Link>
       </div>
+      {!bare && <ForPrinters place="worksheet" gradeKey={lec.unit} className="mt-3" />}
 
       {/* 1 穴うめ */}
       {cloze.length > 0 && (

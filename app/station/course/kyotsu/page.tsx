@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import { StationShell } from "@/components/station/StationShell";
-import { Course } from "@/components/station/Course";
-import { CourseTabs } from "@/components/station/CourseTabs";
-import { courseSubjects } from "@/lib/station/course-server";
-import { todayJst } from "@/lib/station/course";
-import { COURSES } from "@/lib/station/course-kinds";
+import { CoursePageView } from "@/components/station/CoursePageView";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // /station/course/kyotsu：共通テスト 直前コース（2026-11-23 代表の判断で販売。4,980円・1回払い）。
 // 無料：診断（共通テスト模試）→ 作戦表 → 最初の1週間。有料：2週目からの伴走（components/station/CoursePaid.tsx）。
@@ -25,27 +21,7 @@ export const metadata: Metadata = {
 // 「試験日まで今日から○日」をサーバーでも描くので、1時間ごとに作り直す。
 export const revalidate = 3600;
 
+// 中身は components/station/CoursePageView.tsx（4つのコースで同じ形）。新しい最初の画面への切りかえは lib/toc/flags.ts。
 export default function Page() {
-  const { pool, units } = courseSubjects("kyotsu");
-  const def = COURSES.kyotsu;
-  return (
-    <StationShell
-      here="共通テスト 直前コース"
-      notice={
-        <p className="m-0 mb-3 rounded-[10px] border border-[#C9C7BD] bg-white px-3 py-2 text-[12px] font-bold leading-relaxed text-[#3A3D55]">
-          模試・授業・さかのぼりは無料です。診断・作戦表・最初の1週間の計画も無料で、2週目からの伴走だけが有料（4,980円・1回払い）です。計画と模試の結果はこのブラウザに残るので、同じ端末・同じブラウザで続けてください。
-        </p>
-      }
-    >
-      <CourseTabs here="kyotsu" />
-      <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">直前コース・高校生向け</p>
-      <h1 className="m-0 mt-1 text-[26px] font-black">共通テスト 直前コース</h1>
-      <p className="m-0 mt-1 max-w-[760px] text-[14px] leading-relaxed text-[#3A3D55]">
-        受ける科目をえらび、共通テスト模試（マーク式・オリジナル問題）で診断して、目標まであと何点・どの大問・どの単元かを作戦表にします。試験日から逆算して、最初の1週間の計画まで無料で作れます。2週目からは、毎週の診断に合わせて計画を作り直します。
-      </p>
-      <div className="mt-4">
-        <Course def={def} pool={pool} units={units} serverToday={todayJst()} />
-      </div>
-    </StationShell>
-  );
+  return <CoursePageView kind="kyotsu" top={TOC_LIVE.courseTop} />;
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { buildMetricsReport, FUNNEL_EVENTS, type MetricsReport } from "@/lib/metrics/sources";
-import { START_TEST_START, START_VARIANTS } from "@/lib/start/ab";
+import { START_D_START, START_TEST_START, START_VARIANTS } from "@/lib/start/ab";
 import { startCounts } from "@/lib/start/counter";
 
 // /admin: 社内向けダッシュボード (@bluespring.co.jp でログインした人だけ)。
@@ -327,7 +327,7 @@ export default async function AdminPage({
 }
 
 // 入口ページ (/start) の ABC テスト (lib/start/ab.ts)。表示・ボタン・登録の完了の数と、表示あたりの割合
-const START_LABEL: Record<string, string> = { a: "A　塾に行く前に、まずここで", b: "B　きょうの時間割", c: "C　月謝ゼロで、どこまで" };
+const START_LABEL: Record<string, string> = { a: "A　塾に行く前に、まずここで", b: "B　きょうの時間割", c: "C　月謝ゼロで、どこまで", d: `D　えらぶと、きょうの1歩（${START_D_START}〜）` };
 function StartAbSection({ counts }: { counts: Awaited<ReturnType<typeof startCounts>> | null }) {
   const pct = (a: number, b: number) => (b ? `${((a / b) * 100).toFixed(1)}%` : "—");
   return (
@@ -361,7 +361,7 @@ function StartAbSection({ counts }: { counts: Awaited<ReturnType<typeof startCou
               ))}
             </tbody>
           </table>
-          <p className="px-3 py-2 text-xs text-slate-500">確認用の表示（?v=a など）は数えません。登録の完了は、14日以内に /start を見た端末での登録です。案ごとに表示が数百ずつになるまでは、差は偶然の範囲のことが多いです。</p>
+          <p className="px-3 py-2 text-xs text-slate-500">確認用の表示（?v=a など）は数えません。登録の完了は、14日以内に /start を見た端末での登録です。D は途中から足したので、A〜C とは数えはじめた日がちがいます（割合でくらべてください）。案ごとに表示が数百ずつになるまでは、差は偶然の範囲のことが多いです。</p>
         </div>
       )}
     </section>
@@ -371,6 +371,16 @@ function StartAbSection({ counts }: { counts: Awaited<ReturnType<typeof startCou
 // アオハルラーンの流れ（2026-12-16 戦略キュー S02）。単元ページに着いてから、ためす・わかる・教える・報告までの回数と人数。
 // 「着いた人あたり」は、単元ページを開いた人数（unit_land）で割った割合。unit_land を数えはじめる前の日は 0 になる。
 const LEARN_FLOW_LABEL: Record<string, string> = {
+  parents_view: "保護者の方へ（/parents）：開いた",
+  parents_grade_pick: "保護者の方へ：お子さんの学年をえらんだ",
+  toc_scene_click: "場面カード：リンクをおした（保護者の方へ・はじめての方へ）",
+  show_parent: "おうちの人に見せる：おした（はじめての方へ）",
+  adult_door_click: "印刷する方へ：保護者の方・先生のページへ進んだ",
+  site_guide_click: "このサイトでできること：はじめての方へ進んだ（単元ページ）",
+  start_pick: "はじめての方へ D案：だれが使うかをえらんだ",
+  course_open: "直前コース：ページを開いた",
+  course_top_step: "直前コース：最初の画面のボタンをおした（新しい形）",
+  course_diag_start: "直前コース：診断の模試を開いた",
   toki_home_view: "冬期講習：入口を開いた",
   toki_grade_view: "冬期講習：学年のページを開いた",
   toki_band_click: "冬期講習：ページの上の案内をおした",

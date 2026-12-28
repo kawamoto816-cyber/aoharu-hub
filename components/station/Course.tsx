@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { EXAM_RESULTS_KEY, type ExamAttempt } from "@/lib/exam/results";
 import { CoursePaid } from "./CoursePaid";
 import { DayHead } from "./DayHead";
@@ -11,6 +12,8 @@ import { KYOTSU_EXAM_DAY, type CourseDef } from "@/lib/station/course-kinds";
 // 直前コースの画面（共通テスト・大学入試（国公立2次・私大）・公立高校入試・私立高校入試。どれも販売中。種類は lib/station/course-kinds.ts）。
 // ① 志望校（2次）または受ける科目・試験日（共通テスト・高校入試） ② 診断 ③ 作戦表 ④ 最初の週の計画 ⑤ 2週目から（有料の伴走。components/station/CoursePaid.tsx）。
 // えらんだもの・目標・チェックは、このブラウザにだけ残す。診断の結果は模試の記録（この端末）から読む。
+// 2026-12-28：top＝新しい最初の画面（下の CourseTop。「あと何日・無料の1歩・有料の線」）。top でないときは、いままでの1行（今日から○日）のまま。
+//   数える出来事：course_open（コースを開いた）・course_diag_start（診断の模試を開いた）・course_top_step（最初の画面のボタンを押した）
 
 export interface CourseState {
   univ: string;
@@ -82,7 +85,7 @@ const step = (n: number, title: string, sub?: string) => (
   </div>
 );
 
-export function Course({ def, univs = [], pool = [], units, serverToday }: { def: CourseDef; univs?: CourseUniv[]; /** 共通テスト・高校入試：えらべる科目 */ pool?: CourseSubject[]; units: Record<string, UnitInfo>; serverToday: string }) {
+export function Course({ def, univs = [], pool = [], units, serverToday, top = false }: { def: CourseDef; univs?: CourseUniv[]; /** 共通テスト・高校入試：えらべる科目 */ pool?: CourseSubject[]; units: Record<string, UnitInfo>; serverToday: string; /** 新しい最初の画面を出す */ top?: boolean }) {
   const KEY = def.storeKey;
   // 大学入試（国公立2次・私大）は、志望校 → 科目の順にえらぶ。変数の名前は、もとの「国公立2次コース」のまま
   const niji = def.kind === "daigaku";
@@ -131,12 +134,27 @@ export function Course({ def, univs = [], pool = [], units, serverToday }: { def
     }
   }, [cur?.week, cur?.day, u?.univ, ready, todayText, todayIds]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // コースを開いた数（いままでの形と新しい形をくらべられるように、どちらでも送る）
+  useEffect(() => {
+    trackEvent("course_open", { kind: def.kind, form: top ? "v2" : "v1" });
+  }, [def.kind, top]);
+
   const toggleSubject = (k: string) => set({ picked: picked.includes(k) ? picked.filter((x) => x !== k) : [...picked, k] });
   const cats = [...new Set(pool.map((x) => x.category ?? ""))];
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      {niji && left === null ? (
+      {top ? (
+        <CourseTop
+          def={def}
+          examDay={examDay}
+          left={left}
+          zenkiDays={niji && left === null ? zenki.days : null}
+          setExam={(v) => set({ exam: v })}
+          next={!ready ? "erabu" : diagnosed.length === 0 ? "shindan" : cur ? "keikaku" : "sakusen"}
+          cur={cur}
+        />
+      ) : niji && left === null ? (
         <p className="m-0 rounded-[12px] bg-[#E6EAFB] px-4 py-2 text-[13.5px] font-bold">
           国公立の前期日程は例年2月25日から。今日から<b className="text-[18px]"> {zenki.days} </b>日です。私立大学は大学・方式ごとに日程がちがいます（募集要項で確かめて、下の①で試験日を入れてください）。
         </p>
@@ -156,7 +174,7 @@ export function Course({ def, univs = [], pool = [], units, serverToday }: { def
 
       {/* ① 受ける科目と試験日（共通テスト・高校入試） */}
       {!niji && (
-        <section aria-label="受ける科目と試験日" className={card}>
+        <section id="c-erabu" aria-label="受ける科目と試験日" className={`${card} scroll-mt-4`}>
           {step(1, def.kind === "kyotsu" ? "受ける科目と、試験日" : "試験日と、受ける教科", `${subjects.length}科目 えらんだ`)}
           <label className="mt-3 flex flex-wrap items-center gap-2 text-[13px] font-bold">
             試験日
@@ -194,7 +212,7 @@ export function Course({ def, univs = [], pool = [], units, serverToday }: { def
 
       {/* ① 志望校と受ける科目（大学入試：国公立2次・私大） */}
       {niji && (
-      <section aria-label="志望校をえらぶ" className={card}>
+      <section id="c-erabu" aria-label="志望校をえらぶ" className={`${card} scroll-mt-4`}>
         {step(1, "志望校と、受ける科目", "選べるのは、大学別模試がある大学です。1回のお申し込みで、どの大学にも切りかえられます")}
         <div role="radiogroup" aria-label="系統" className="mt-3 flex gap-2">
           {(["文系", "理系"] as Line[]).map((l) => (
@@ -264,7 +282,7 @@ export function Course({ def, univs = [], pool = [], units, serverToday }: { def
       {ready && (
         <>
           {/* ② 診断 */}
-          <section aria-label="診断" className={card}>
+          <section id="c-shindan" aria-label="診断" className={`${card} scroll-mt-4`}>
             {step(2, `診断：${def.moshi}を1回ずつ`, `${diagnosed.length}/${subjects.length}科目 できた`)}
             <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
               {niji
@@ -291,7 +309,12 @@ export function Course({ def, univs = [], pool = [], units, serverToday }: { def
                       <span className="text-[12px] text-[#5A5D73]">/{r.total}</span>
                     </span>
                   ) : null}
-                  <Link href={r.subject.play} target="_blank" className="rounded-[9px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 py-1 text-[12.5px] font-black text-[#15172B] no-underline">
+                  <Link
+                    href={r.subject.play}
+                    target="_blank"
+                    onClick={() => trackEvent("course_diag_start", { kind: def.kind, again: !!r.attempt, form: top ? "v2" : "v1" })}
+                    className="rounded-[9px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 py-1 text-[12.5px] font-black text-[#15172B] no-underline"
+                  >
                     {r.attempt ? "もう一度" : "診断する ↗"}
                   </Link>
                 </li>
@@ -300,7 +323,7 @@ export function Course({ def, univs = [], pool = [], units, serverToday }: { def
           </section>
 
           {/* ③ 作戦表 */}
-          <section aria-label="作戦表" className={card}>
+          <section id="c-sakusen" aria-label="作戦表" className={`${card} scroll-mt-4`}>
             {step(3, "作戦表：目標まであと何点")}
             <label className="mt-2 flex flex-wrap items-center gap-2 text-[13px] font-bold">
               目標の得点率
@@ -369,7 +392,7 @@ export function Course({ def, univs = [], pool = [], units, serverToday }: { def
           </section>
 
           {/* ④ 最初の週 */}
-          <section aria-label="最初の週の計画" className={card}>
+          <section id="c-keikaku" aria-label="最初の週の計画" className={`${card} scroll-mt-4`}>
             {step(4, "最初の週の計画", "ここまで無料")}
             {plan.length > 0 && <StartDay s={s} set={set} cur={cur} today={today} niji={niji} weeks={weeks} examDay={examDay} />}
             {plan.length === 0 ? (
@@ -423,6 +446,119 @@ export function Course({ def, univs = [], pool = [], units, serverToday }: { def
         </>
       )}
     </div>
+  );
+}
+
+const yen = (n: number) => n.toLocaleString("ja-JP");
+const TOP_NEXT: Record<"erabu" | "shindan" | "sakusen" | "keikaku", string> = { erabu: "#c-erabu", shindan: "#c-shindan", sakusen: "#c-sakusen", keikaku: "#c-keikaku" };
+
+/**
+ * 新しい最初の画面（2026-12-28 じゅんさん OK の提案）：あと何日 → 無料の1歩（ボタン1つ）→ 有料の線。
+ * 公立・私立高校入試（中学生向け。お申し込みは保護者の方あてのリンクだけ）には、値段を出さない。値段は、保護者の方のページ（/parents#course）と、下の⑤に書いてある。
+ */
+function CourseTop({
+  def,
+  examDay,
+  left,
+  zenkiDays,
+  setExam,
+  next,
+  cur,
+}: {
+  def: CourseDef;
+  examDay?: string;
+  /** 試験日まで今日から何日か（入れていなければ null） */
+  left: number | null;
+  /** 大学入試で試験日を入れていないとき：国公立の前期日程（例年2月25日）までの日数 */
+  zenkiDays: number | null;
+  setExam: (v: string | undefined) => void;
+  /** いまの進み具合で、つぎに行く場所 */
+  next: "erabu" | "shindan" | "sakusen" | "keikaku";
+  cur: { week: number; day: number } | null;
+}) {
+  const sale = def.sale;
+  const junior = !!sale?.parentOnly;
+  const md = examDay ? `${fromYmd(examDay).getMonth() + 1}月${fromYmd(examDay).getDate()}日` : "";
+  const days = left !== null ? left : zenkiDays;
+  const label =
+    left !== null
+      ? left >= 0
+        ? `${def.exam}（${md}）まで`
+        : `${def.exam}の試験日（${md}）は過ぎています`
+      : zenkiDays !== null
+        ? "国公立の前期日程（例年2月25日から）まで"
+        : `${def.exam}まで`;
+  const stepLabel =
+    next === "erabu"
+      ? def.kind === "daigaku"
+        ? "志望校をえらぶ"
+        : "受ける科目をえらぶ"
+      : next === "shindan"
+        ? `${def.moshi}で、診断する`
+        : next === "keikaku" && cur
+          ? `きょうのやることを見る（${cur.week}週目の${cur.day}日目）`
+          : "作戦表と、最初の1週間の計画を見る";
+  const tag = "flex-none rounded-full px-2 py-0.5 text-[11.5px] font-black";
+  return (
+    <section aria-label="このコースの入口" className="overflow-hidden rounded-[18px] border-[2px] border-[#15172B] bg-white shadow-[4px_4px_0_#1533B8]">
+      <div className="bg-[#15172B] px-4 py-3 text-white">
+        <p className="m-0 text-[13px] font-black text-[#FFE45C]">{label}</p>
+        {days !== null && days >= 0 ? (
+          <p className="m-0 mt-0.5 text-[16px] font-black">
+            あと <b className="mx-0.5 text-[44px] leading-none text-[#FFE45C] tabular-nums">{days}</b> 日
+          </p>
+        ) : left !== null ? (
+          <p className="m-0 mt-1 text-[13.5px] font-bold">
+            <a href="#c-erabu" className="text-white underline underline-offset-2">
+              下の①で、試験日を直せます
+            </a>
+          </p>
+        ) : (
+          <label className="mt-1.5 flex flex-wrap items-center gap-2 text-[14.5px] font-black">
+            入試の日
+            <input type="date" value={examDay ?? ""} onChange={(e) => setExam(e.target.value || undefined)} className="min-h-[40px] rounded-[10px] border-[1.5px] border-white bg-white px-2 text-[15px] font-bold text-[#15172B]" />
+            <span className="basis-full text-[12px] font-bold text-white/85">
+              入れると、あと何日かが出ます。{def.kind === "koko" ? "日は都道府県でちがいます。学校の先生か、教育委員会の発表で確かめてください。" : "日は学校ごとにちがいます。募集要項で確かめてください。"}
+            </span>
+          </label>
+        )}
+        {zenkiDays !== null && left === null && <p className="m-0 mt-1 text-[12px] font-bold leading-relaxed text-white/85">私立大学は、大学・方式ごとに日程がちがいます。下の①で試験日を入れると、その日までの日数になります。</p>}
+      </div>
+      <div className="grid gap-3 p-4">
+        <div className="grid grid-cols-[auto_1fr] items-start gap-x-2 text-[14px] leading-relaxed">
+          <span className={`${tag} bg-[#E7F6EC] text-[#11643A]`}>無料</span>
+          <span className="font-bold">{def.moshi}で診断 → 作戦表（目標まであと何点・どの単元か）→ 最初の1週間の計画</span>
+        </div>
+        <a
+          href={TOP_NEXT[next]}
+          onClick={() => trackEvent("course_top_step", { kind: def.kind, to: next })}
+          className="flex min-h-[52px] items-center justify-center gap-1.5 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-4 text-center text-[15.5px] font-black text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]"
+        >
+          {stepLabel} <span aria-hidden="true">↓</span>
+        </a>
+        {sale && (
+          <div className="grid grid-cols-[auto_1fr] items-start gap-x-2 border-t border-dashed border-[#1533B8] pt-3 text-[13px] leading-relaxed">
+            <span className={`${tag} bg-[#1533B8] text-white`}>有料</span>
+            <span>
+              <b>2週目からの伴走</b>（毎週の計画の作り直し・週のふり返り）
+              {junior ? (
+                <span className="mt-0.5 block text-[12.5px] text-[#3A3D55]">
+                  お申し込みは、保護者の方あてのリンクからです。くわしくは、おうちの人のページに書いています。
+                  <Link href="/parents#course" onClick={() => trackEvent("course_top_step", { kind: def.kind, to: "parents" })} className="ml-1 font-black text-[#1533B8] underline underline-offset-2">
+                    保護者の方へ →
+                  </Link>
+                </span>
+              ) : (
+                <span className="mt-0.5 block text-[12.5px] text-[#3A3D55]">
+                  {yen(sale.priceJpy)}円・1回払い・自動更新なし（{sale.endsLabel}まで使えます{def.kind === "daigaku" ? "。1回のお申し込みで、どの大学にも切りかえられます" : ""}）。申し込まなくても、模試・授業・さかのぼりは無料のまま使えます。
+                </span>
+              )}
+            </span>
+          </div>
+        )}
+        <p className="m-0 text-[11.5px] leading-relaxed text-[#5A5D73]">計画と模試の結果は、このブラウザに残ります。同じ端末・同じブラウザで続けてください。</p>
+      </div>
+    </section>
   );
 }
 

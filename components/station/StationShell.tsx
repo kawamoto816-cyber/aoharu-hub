@@ -6,8 +6,21 @@ import { StationNav } from "./StationNav";
 // ラーニングステーションの各ページの外枠：まなぶの外枠＋駅の中の案内（部屋の切りかえ）＋試作の注意
 // 注意書きは「この画面は試作（お金はかからない）」と「学習便だけは実際の有料モニター」を分けて書く。
 // notice を渡すと、試作の注意のかわりにそれを出す（販売中の直前コースは試作ではないので、試作の注意を出さない）。
-export function StationShell({ here, children, notice }: { here?: string; children: ReactNode; notice?: ReactNode }) {
+// navBelow：最初の画面を中身から始めて、駅の中の案内はページの下に出す（直前コースの新しい形。2026-12-28）。注意書きは出さない（中身の側で書く）。
+export function StationShell({ here, children, notice, navBelow = false }: { here?: string; children: ReactNode; notice?: ReactNode; navBelow?: boolean }) {
   const crumbs = [{ href: "/learn", label: "まなぶ" }, { href: "/station", label: "アオハルステーション" }, ...(here ? [{ label: here }] : [])];
+  if (navBelow)
+    return (
+      <LearnShell crumbs={crumbs}>
+        {children}
+        <section aria-labelledby="eki-menu" className="mt-8 border-t border-[#C9C7BD] pt-4">
+          <h2 id="eki-menu" className="m-0 mb-2 text-[14px] font-black text-[#3A3D55]">
+            アオハルステーションのメニュー
+          </h2>
+          <StationNav />
+        </section>
+      </LearnShell>
+    );
   return (
     <LearnShell crumbs={here ? crumbs : crumbs.slice(0, 1).concat({ label: "アオハルステーション" })}>
       {notice ?? (

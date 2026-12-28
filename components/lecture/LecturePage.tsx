@@ -22,6 +22,7 @@ import { TryThree } from "./v2/TryThree";
 import { TeachPick } from "./v2/TeachPick";
 import { FlowResult, StepRail } from "./v2/Flow";
 import { ForAdults } from "./v2/ForAdults";
+import { SiteGuide } from "@/components/toc/SiteGuide";
 import { SeasonLinks } from "./v2/SeasonLinks";
 import { KyotsuBridge } from "./v2/KyotsuBridge";
 import { TokiReturn } from "@/components/course/TokiReturn";
@@ -280,8 +281,15 @@ export function LecturePage({ lec, v2 = false }: { lec: Lecture; v2?: boolean })
         </ul>
       </section>
 
+      {/* はじめて来た人あての小さな案内（2026-12-28）。値段は書かない */}
+      <SiteGuide unit={lec.unit} kids={kids} className="mt-6" />
+
       <p className="m-0 mt-6 text-center text-[12.5px] leading-[1.8] text-[#3A3D55]">
         学校・塾・教室で使いたい方へ：
+        <Link href="/donyu" className="font-bold text-[#1533B8] underline underline-offset-2">
+          導入のご案内
+        </Link>
+        ／
         <Link href={`/learn/contact?from=/learn/lecture/${lec.unit}`} className="font-bold text-[#1533B8] underline underline-offset-2">
           お問い合わせ
         </Link>

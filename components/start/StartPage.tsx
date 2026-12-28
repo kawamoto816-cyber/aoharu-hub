@@ -6,10 +6,11 @@ import { useAuth } from "@clerk/nextjs";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { trackEvent } from "@/lib/analytics";
 import { FreeTable } from "@/components/start/FreeTable";
+import { StartChooser, type ChooserData } from "./StartChooser";
 import { StartLenses } from "./StartLenses";
 import { assignVariant, isVariant, sendStartEvent, setStartCounting, type StartVariant } from "@/lib/start/ab";
 
-// /start の中身 (A・B・C の3案)。案は端末ごとにふり分け、?v= で確かめられる (確認のときは数えない)。
+// /start の中身 (A・B・C・D の4案。D は 2026-12-28 に足した「えらぶ形」＝ StartChooser.tsx)。案は端末ごとにふり分け、?v= で確かめられる (確認のときは数えない)。
 // どの案も「塾」とは名乗らない。無料でできること・登録するとできること・有料のものは同じ表で正直に出す。
 
 export interface StartLesson {
@@ -25,6 +26,8 @@ export interface StartData {
   today: Record<"小学校" | "中学校" | "高校", StartLesson[]>;
   /** 例として1本見せる授業 (登録なしで見られる) */
   sample: string;
+  /** D 案（えらぶ形）に出す数・見本の単元・場面 */
+  chooser: ChooserData;
 }
 
 const card = "rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-5 shadow-[4px_4px_0_#15172B]";
@@ -250,6 +253,16 @@ function VariantC({ d, v }: { d: StartData; v: StartVariant }) {
   );
 }
 
+// D：えらぶ形。上は StartChooser、その下に、ほかの案と同じ「無料と有料の境目」の表（0円の理由・作った人の話は StartLenses で、どの案にも出る）
+function VariantD({ d, v }: { d: StartData; v: StartVariant }) {
+  return (
+    <>
+      <StartChooser d={d.chooser} v={v} />
+      <FreeTable />
+    </>
+  );
+}
+
 export function StartPage({ data, preview }: { data: StartData; preview?: string }) {
   const [v, setV] = useState<StartVariant | null>(null);
   useEffect(() => {
@@ -279,7 +292,7 @@ export function StartPage({ data, preview }: { data: StartData; preview?: string
   return (
     <div data-variant={v}>
       {isPreview && <p className="m-0 mb-3 rounded-[10px] bg-[#FFF4E5] px-3 py-2 text-[12px] font-bold text-[#B54708]">確認用の表示（案{v.toUpperCase()}）。この表示は数えません。</p>}
-      {v === "a" ? <VariantA d={data} v={v} /> : v === "b" ? <VariantB d={data} v={v} /> : <VariantC d={data} v={v} />}
+      {v === "a" ? <VariantA d={data} v={v} /> : v === "b" ? <VariantB d={data} v={v} /> : v === "c" ? <VariantC d={data} v={v} /> : <VariantD d={data} v={v} />}
       <StartLenses v={v} lectures={data.lectures} />
       <Ctas v={v} sample={data.sample} />
       <p className="m-0 mt-10 text-center text-[12px] text-[#5A5D73]">

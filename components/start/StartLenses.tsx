@@ -145,6 +145,7 @@ function ShareToParent({ v }: { v: StartVariant }) {
   async function share() {
     sendStartEvent(v, "cta");
     trackEvent("start_cta", { variant: v, what: "share_parent" });
+    trackEvent("show_parent", { place: "start_lenses", method: "share" });
     try {
       const n = navigator as Navigator & { share?: (d: { title?: string; text?: string; url?: string }) => Promise<void> };
       if (n.share) {

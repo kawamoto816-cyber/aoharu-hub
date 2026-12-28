@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { ForPrinters } from "@/components/toc/ForPrinters";
 
 // 冬休みの宿題セット（2026-12-24。先生・塾向け）。単元をえらぶと、表紙（宿題の表）→ プリント → 答え の順で1回で印刷できる。
 // プリントと答えの中身はサーバーで作って受け取る（components/worksheet/Sheet.tsx の part="q" と part="a"）。名前や学校は入れない。
@@ -62,6 +63,7 @@ export function HomeworkSet({ items, gradeLabel, gradeKey, qr, focus, title = "�
           {picked.length ? `表紙＋プリント${picked.length}枚を印刷する` : "単元をえらんでください"}
         </button>
         <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">A4たて。1単元がおよそ1枚です（単元によっては2枚になります）。PDFで保存して配ることもできます。</p>
+        <ForPrinters place="shukudai" gradeKey={gradeKey} className="mt-4" />
       </div>
 
       {/* 表紙 */}

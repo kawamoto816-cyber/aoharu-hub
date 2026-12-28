@@ -4,9 +4,13 @@ import { StartPage, type StartData, type StartLesson } from "@/components/start/
 import { plain } from "@/components/lecture/Rich";
 import { JUGYO_HOME, jugyoHref, jugyoSpan, UNITS } from "@/lib/jugyo";
 import { LECTURES, lectureUnitInfo } from "@/lib/lecture";
+import { TOC_LIVE } from "@/lib/toc/flags";
+import { siteNumbers } from "@/lib/toc/numbers";
+import { sampleOf } from "@/lib/toc/samples";
+import { scenes } from "@/lib/toc/scenes";
 
 // /start：はじめての人の入口 (ABC テスト。lib/start/ab.ts)。塾とは名乗らず、授業・演習・模試が無料でそろうことを見せて無料登録へ。
-// ?v=a|b|c で案を確かめられる (数えない)。
+// ?v=a|b|c|d で案を確かめられる (数えない)。D（えらぶ形。2026-12-28）に出す数・見本の単元・場面は、下の chooser() で、もとの定義から作る。
 
 const URL = "https://app.bluespring.co.jp/start";
 const TITLE = "塾に行く前に、まずここで｜授業・問題演習・模試が無料｜アオハルOS";
@@ -49,9 +53,23 @@ function today(): StartData["today"] {
   return out;
 }
 
+function chooser(): StartData["chooser"] {
+  const n = siteNumbers();
+  const all = scenes();
+  const pick = (key: string) => all.find((s) => s.key === key) ?? null;
+  return {
+    numbers: { lecture: n.lecture, moshi: n.moshi },
+    samples: { sho: sampleOf("sho"), chu: sampleOf("chu"), ko: sampleOf("ko") },
+    season: { chu: pick("nyushi-chu"), ko: pick("nyushi-ko") },
+    docs: pick("docs"),
+    // 保護者の方のページ：/parents が新しい形になるまでは、学び方と届く記録のページへ
+    parentsHref: TOC_LIVE.parents ? "/parents" : "/learn/hogosha",
+  };
+}
+
 export default async function Start({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
   const { v } = await searchParams;
-  const data: StartData = { jugyo: UNITS.length, lectures: LECTURES.length, today: today(), sample: JUGYO_HOME };
+  const data: StartData = { jugyo: UNITS.length, lectures: LECTURES.length, today: today(), sample: JUGYO_HOME, chooser: chooser() };
   return (
     <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { label: "はじめての方へ" }]}>
       <StartPage data={data} preview={v} />
