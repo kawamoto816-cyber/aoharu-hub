@@ -15,10 +15,11 @@ const cell = (v: string | number | null) => {
 const jst = (iso: string) =>
   new Date(Date.parse(iso) + 9 * 3600000).toISOString().slice(0, 10);
 
-/** withSeat：教室版の席があるコードのとき、席の列を足す。席に入っていない側の数字は、空にする */
-export function dashboardCsv(rows: StudentRow[], periodLabel: string, withSeat = false): string {
+/** withSeat：教室版の席があるコードのとき、席の列を足す。席に入っていない側の数字は、空にする。className：クラスを作っている教室のとき、クラスの列を足す */
+export function dashboardCsv(rows: StudentRow[], periodLabel: string, withSeat = false, className?: (no: number) => string): string {
   const head = [
     "名前",
+    ...(className ? ["クラス"] : []),
     ...(withSeat ? ["席"] : []),
     "最後に使った日",
     "集計する期間",
@@ -39,6 +40,7 @@ export function dashboardCsv(rows: StudentRow[], periodLabel: string, withSeat =
     const ky = coversKyoka(r.seat);
     return [
       r.name,
+      ...(className ? [className(r.no)] : []),
       ...(withSeat ? [ROLE_NAME[r.seat]] : []),
       r.last ? jst(r.last) : null,
       periodLabel,

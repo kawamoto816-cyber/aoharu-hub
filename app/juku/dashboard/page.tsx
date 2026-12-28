@@ -8,11 +8,15 @@ import {
   PERIODS,
 } from "@/lib/team-pass/dashboard";
 import type { AiDay, StudentDetail } from "@/lib/team-pass/dashboard";
+import { ClassForm } from "@/components/juku/ClassForm";
 import { JukuNav, RememberDashboard } from "@/components/juku/JukuNav";
 import { KadaiBadge, KadaiList } from "@/components/juku/KadaiList";
 import { RenameForm } from "@/components/juku/RenameForm";
 import { ParentReport } from "@/components/juku/ParentReport";
 import { SeatForm } from "@/components/juku/SeatForm";
+import { UrlForm } from "@/components/juku/UrlForm";
+import { dashboardUrl, getTeamAccess, listTeacherKeys, TEACHER_URL_MAX } from "@/lib/team-pass/access";
+import { CLASS_MAX, classInviteUrl, getClassBook, type ClassBook } from "@/lib/team-pass/classes";
 import { dueLabel } from "@/lib/team-pass/kadai";
 import { listKadai, viewKadai, type KadaiView } from "@/lib/team-pass/kadai-store";
 import { parentReport } from "@/lib/team-pass/report";
@@ -20,11 +24,13 @@ import { isEnded } from "@/lib/team-pass/monthly";
 import { SEAT_KEYS } from "@/lib/team-pass/pricing";
 import { dateLabel } from "@/lib/team-pass/schedule";
 import { coversKyoka, coversSogo, ROLE_NAME } from "@/lib/team-pass/seats";
-import { getTeamPassByManagerKey, seatsActive, TEACHER_SEATS, type TeamPass } from "@/lib/team-pass/store";
+import { seatsActive, TEACHER_SEATS, type TeamPass } from "@/lib/team-pass/store";
 
 // /juku/dashboard?k=<鍵>：塾・教室の先生用。招待コードを入れた生徒さんの学習状況（名前と回数）を見るページ。
 // 鍵（URL）を知っている人だけが見られる。鍵は、コードを出したときに先生へお渡しする。
 // 出すのは回数と日付だけ。書いた文章の中身・メールアドレスは出さない。
+// 2026-12-28：クラス（#class。?c=<クラスのID> で表をしぼる）と、先生用のページのURL（#url。先生ごとのURLを出す・止める・作り直す）を足した。
+//   鍵は2種類：管理用（招待コードといっしょに渡したURL）と、先生ごと（lib/team-pass/access.ts）。URLの管理と「本契約に進む」は、管理用だけ。
 // 教室版（月払いの本契約）では、席の種類を生徒ごとに選ぶ所（#seki）があり、表には、その席に入っている記録だけを出す（lib/team-pass/seats.ts）。
 
 export const metadata: Metadata = {
@@ -57,12 +63,13 @@ const loadKadai = async (pass: TeamPass, only?: string): Promise<KadaiView[] | n
 export default async function JukuDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ k?: string; s?: string; p?: string }>;
+  searchParams: Promise<{ k?: string; s?: string; p?: string; c?: string; new?: string }>;
 }) {
-  const { k, s, p } = await searchParams;
+  const { k, s, p, c, new: renewed } = await searchParams;
   const period = periodOf(p);
-  const pass = k ? await getTeamPassByManagerKey(k).catch(() => null) : null;
-  if (!pass) {
+  const access = k ? await getTeamAccess(k).catch(() => null) : null;
+  const pass = access?.pass ?? null;
+  if (!pass || !access) {
     return (
       <main className="mx-auto max-w-xl flex-1 px-5 py-8 text-[#15172B]">
         <JukuNav here="dashboard" />
@@ -111,7 +118,16 @@ export default async function JukuDashboardPage({
     }
   }
   const now = nowMs();
-  const { rows, missing } = await loadDashboard(pass, now, period);
+  const { rows: allRows, missing } = await loadDashboard(pass, now, period);
+  const book: ClassBook = await getClassBook(pass.code).catch(() => ({ list: [], of: {} }));
+  // クラスでしぼる（?c=<クラスのID>。none＝クラスなし）。知らないIDは、しぼらない
+  const cls = c && (c === "none" || book.list.some((x) => x.id === c)) ? c : "";
+  const classOfNo = (no: number) => book.of[pass.users[no - 1]] ?? "";
+  const rows = cls ? allRows.filter((r) => (cls === "none" ? !classOfNo(r.no) : classOfNo(r.no) === cls)) : allRows;
+  const clsName = cls === "none" ? "クラスなし" : (book.list.find((x) => x.id === cls)?.name ?? "");
+  const cq = cls ? `&c=${cls}` : "";
+  const owner = access.role === "owner";
+  const teachers = owner ? await listTeacherKeys(pass.code).catch(() => []) : [];
   const kadai = await loadKadai(pass);
   // 期限の前の課題を先に、つぎに、期限を過ぎてまだの人がいる課題（新しい順）を出す
   const kadaiTop = [
@@ -165,7 +181,17 @@ export default async function JukuDashboardPage({
             : "本契約でご利用中"
           : `${ends}まで（${left > 0 ? `あと${left}日` : "期限が切れています"}）`}
       </p>
-      {!contract && (
+      {access.teacher && (
+        <p className="m-0 mt-1 text-[13px] font-bold text-[#3A3D55]">「{access.teacher.name}」用のURLで開いています。</p>
+      )}
+      {owner && renewed && (
+        <section className="mt-3 rounded-[14px] border-[1.5px] border-[#0B5B2B] bg-[#E7F6EC] p-3 text-[13.5px] leading-relaxed">
+          <p className="m-0 text-[15px] font-black">管理用のURLを作り直しました</p>
+          <p className="m-0 mt-0.5">前のURLは、もう開けません。このページをブックマークし直してください。新しいURL：</p>
+          <p className="m-0 select-all break-all font-mono text-[12.5px] text-[#1533B8]">{dashboardUrl(k!)}</p>
+        </section>
+      )}
+      {!contract && owner && (
         <Link
           href={`/juku/moushikomi?k=${encodeURIComponent(k!)}`}
           className="mt-3 flex min-h-[50px] items-center justify-center rounded-[14px] bg-[#1533B8] px-4 text-center text-[14.5px] font-black text-white no-underline sm:inline-flex"
@@ -182,7 +208,7 @@ export default async function JukuDashboardPage({
           {PERIODS.map((x) => (
             <Link
               key={x.key}
-              href={`/juku/dashboard?k=${encodeURIComponent(k!)}&p=${x.key}`}
+              href={`/juku/dashboard?k=${encodeURIComponent(k!)}&p=${x.key}${cq}`}
               aria-current={x.key === period.key ? "page" : undefined}
               scroll={false}
               className={`flex min-h-[44px] items-center justify-center rounded-xl border-[1.5px] border-[#15172B] text-[13.5px] font-black no-underline ${
@@ -197,14 +223,40 @@ export default async function JukuDashboardPage({
         </div>
       </nav>
 
+      {book.list.length > 0 && (
+        <nav aria-label="クラスでしぼる" className="mt-3">
+          <p className="m-0 text-[12px] font-bold text-[#5A5D75]">クラス</p>
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {[
+              { id: "", name: "全員", n: allRows.length },
+              ...book.list.map((x) => ({ id: x.id, name: x.name, n: allRows.filter((r) => classOfNo(r.no) === x.id).length })),
+              { id: "none", name: "クラスなし", n: allRows.filter((r) => !classOfNo(r.no)).length },
+            ].map((x) => (
+              <Link
+                key={x.id || "all"}
+                href={`/juku/dashboard?k=${encodeURIComponent(k!)}&p=${period.key}${x.id ? `&c=${x.id}` : ""}`}
+                aria-current={x.id === cls ? "page" : undefined}
+                scroll={false}
+                className={`inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-[#15172B] px-3.5 text-[13.5px] font-black no-underline ${
+                  x.id === cls ? "bg-[#1533B8] text-white" : "bg-white text-[#15172B]"
+                }`}
+              >
+                {x.name}
+                <span className="ml-1.5 text-[12px] font-bold tabular-nums">{x.n}</span>
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
+
       <ul className="m-0 mt-4 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
         <li className={stat}>
           <p className="m-0 text-[12px] font-bold text-[#5A5D75]">
-            コードを入れた人
+            {cls ? `「${clsName}」の人` : "コードを入れた人"}
           </p>
           <p className="m-0 text-[24px] font-black tabular-nums">
             {rows.length}
-            <span className="text-[13px] font-bold"> / {pass.seats}人</span>
+            <span className="text-[13px] font-bold"> / {cls ? allRows.length : pass.seats}人</span>
           </p>
         </li>
         <li className={stat}>
@@ -258,7 +310,18 @@ export default async function JukuDashboardPage({
       </section>
       )}
 
-      {rows.length === 0 ? (
+      {allRows.length > 0 && rows.length === 0 ? (
+        <section className="mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
+          <p className="m-0 text-[15px] font-black">「{clsName}」には、まだ人がいません</p>
+          <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
+            下の「
+            <a href="#class" className="font-black text-[#1533B8] underline underline-offset-2">
+              クラス
+            </a>
+            」で、だれがどのクラスかを決められます。クラスごとの招待URLから入った人は、自動でそのクラスに入ります。
+          </p>
+        </section>
+      ) : rows.length === 0 ? (
         <section className="mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
           <p className="m-0 text-[15px] font-black">
             まだ、コードを入れた人がいません
@@ -304,6 +367,7 @@ export default async function JukuDashboardPage({
               <thead>
                 <tr>
                   <th className={th}>名前</th>
+                  {book.list.length > 0 && <th className={th}>クラス</th>}
                   {seated && <th className={th}>席</th>}
                   <th className={th}>最後に使った日</th>
                   <th className={th}>添削</th>
@@ -323,12 +387,15 @@ export default async function JukuDashboardPage({
                     <tr key={r.no}>
                       <td className={`${td} font-black`}>
                         <Link
-                          href={`/juku/dashboard?k=${encodeURIComponent(k!)}&s=${r.no}&p=${period.key}`}
+                          href={`/juku/dashboard?k=${encodeURIComponent(k!)}&s=${r.no}&p=${period.key}${cq}`}
                           className="text-[#1533B8] underline underline-offset-2"
                         >
                           {r.name}
                         </Link>
                       </td>
+                      {book.list.length > 0 && (
+                        <td className={`${td} text-[12.5px] font-bold`}>{book.list.find((x) => x.id === classOfNo(r.no))?.name ?? "—"}</td>
+                      )}
                       {seated && (
                         <td className={`${td} text-[12.5px] font-bold`}>{ROLE_NAME[r.seat]}</td>
                       )}
@@ -381,13 +448,27 @@ export default async function JukuDashboardPage({
             </table>
           </div>
           <a
-            href={`/api/juku/dashboard-csv?k=${encodeURIComponent(k!)}&p=${period.key}`}
+            href={`/api/juku/dashboard-csv?k=${encodeURIComponent(k!)}&p=${period.key}${cq}`}
             className="mt-3 inline-flex min-h-[46px] items-center rounded-xl border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline"
           >
             この表を保存する（CSV・Excel で開けます）
           </a>
         </>
       )}
+
+      {/* 2026-12-28：クラス。作る・名前を変える・消す・だれがどのクラスか。クラスごとの招待URL */}
+      <section id="class" className="mt-6 scroll-mt-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-4">
+        <h2 className="m-0 text-[15px] font-black">クラス</h2>
+        <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
+          生徒さんをクラスに分けると、上の表をクラスでしぼれます。課題も、クラスごとに出せます。クラスごとの招待URLを配ると、そこから入った人は、自動でそのクラスに入ります。
+        </p>
+        <ClassForm
+          k={k!}
+          max={CLASS_MAX}
+          classes={book.list.map((x) => ({ id: x.id, name: x.name, count: pass.users.filter((u) => book.of[u] === x.id).length, url: classInviteUrl(pass.code, x.id) }))}
+          members={pass.users.slice(0, 200).map((u, i) => ({ no: i + 1, name: pass.names?.[u] || `${i + 1}人目`, cls: book.of[u] ?? "" }))}
+        />
+      </section>
 
       {/* 2026-12-27：教室版の席の割り当て（月払いの本契約だけ） */}
       {plan && (
@@ -426,6 +507,27 @@ export default async function JukuDashboardPage({
           ②は、ホーム画面に追加（ブックマーク）してもらうと、次から迷いません。料金や先生用のメニューは出ません。
         </p>
         <RememberDashboard k={k!} />
+      </section>
+
+      {/* 2026-12-28：先生用のページのURL（先生ごとのURLを出す・止める・作り直す）。管理用のURLで開いている人だけ */}
+      <section id="url" className="mt-6 scroll-mt-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4">
+        <h2 className="m-0 text-[15px] font-black">先生用のページのURL</h2>
+        {owner ? (
+          <>
+            <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
+              先生ごとに、別のURLを出せます。見られるもの・できること（表・課題・クラス・名前の変更）は同じです。担当が変わったときは、その先生のURLだけを止められます。URLを出す・止める・作り直すのは、この管理用のURLからだけできます。
+            </p>
+            <UrlForm
+              k={k!}
+              max={TEACHER_URL_MAX}
+              teachers={teachers.map((t) => ({ id: t.id, name: t.name, day: day(t.at), url: dashboardUrl(t.key) }))}
+            />
+          </>
+        ) : (
+          <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
+            このURLは「{access.teacher?.name}」用です。ほかの人に渡さないでください。URLを出す・止める・作り直すのは、管理用のURL（招待コードといっしょに届いたURL）を持っている方ができます。
+          </p>
+        )}
       </section>
 
       {/* 2026-12-25：塾のコースとしてそのまま使える進め方（/juku/course）への入口 */}
@@ -498,7 +600,7 @@ export default async function JukuDashboardPage({
           </p>
         )}
         <p className="m-0 mt-1">
-          このページのURLを知っている人は、だれでも表を見られます。先生だけでお持ちください。
+          このページのURLを知っている人は、だれでも表を見られます。先生だけでお持ちください。URLが広まったときは、「先生用のページのURL」で作り直せます（前のURLは、すぐに開けなくなります）。
         </p>
         {missing.length > 0 && (
           <p className="m-0 mt-1 font-bold text-[#B42318]">

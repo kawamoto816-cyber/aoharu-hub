@@ -198,3 +198,21 @@
 - **入口**：`/juku`（表紙の下・お試しの箱の「フォームで申し込む」・いちばん下）、`/learn/sensei`、`/learn/brand`、お問い合わせの自動返信（学校・塾）、`sitemap`、`llms.txt`。コードを入れるページ（`/juku/code`）の「塾・教室」は「塾・教室・学校」にした。先生用のページ・生徒のページ・契約のページの「塾・教室」は、まだそのまま。
 - **数える出来事**（GA4）：`donyu_kind_pick`（種類）・`donyu_estimate_use`（試算）・`donyu_cta_click`（location・to）・`donyu_sample_click`・`donyu_doc_click`・`donyu_print`・`generate_lead`（form: donyu）。
 - 確かめ方：作業メモの donyu-test.ts（フォームの中身・メールの文・使わない言葉・数）、donyu-act.py（API・種類・試算・チェック・下の帯・フォームの通し）。
+
+## クラス・先生ごとのURL（2026-12-28 じゅんさんの指示）
+
+/donyu の「いまは、できないこと・準備中のこと」のうち、2つを作った。
+
+### クラス
+- 保存：`app_settings` の `team_pass_classes:<CODE>`（クラスの名前と、だれがどのクラスか）。`TeamPass` とは別の行（生徒さんがコードを入れる処理・契約の同期と、書きこみを重ねないため）。決まりは `lib/team-pass/classes.ts`。
+- 先生用のページ（`/juku/dashboard`）：`#class` で、作る・名前を変える・消す・だれがどのクラスかを決める（20こまで）。`?c=<クラスのID>`（`none`＝クラスなし）で、表・上の数字・CSV をしぼる。
+- クラスごとの招待URL：`/juku/code?c=<コード>&g=<クラスのID>`。ここから入った人は、自動でそのクラスに入る（名簿を集めない・先生が1人ずつ分けなくてよい）。
+- 課題：相手に「クラス」をえらべる（`Kadai.to = { cls }`。あとからクラスに入った人にも出る）。クラスを消すと、そのクラスへの課題は、入っていた人への課題に書きかえる（`detachClass`）。
+
+### 先生用のページのURL
+- 鍵は2種類（`lib/team-pass/access.ts`）：管理用（招待コードといっしょに渡したURL。`TeamPass.mgr`）と、先生ごと（`team_pass_mgrs:<CODE>` の一覧。30こまで）。
+- 先生ごとのURL：見られるもの・できること（表・課題・クラス・名前の変更・CSV）は同じ。できないのは、URLを出す・止める・作り直すことと、本契約の申し込み（`/juku/moushikomi` は管理用だけ）。
+- 作り直す：先生ごと・管理用のどちらも、前のURLは、すぐに開けなくなる。管理用を作り直しても、先生ごとのURLと、契約のページのURLは変わらない。
+  管理用のURLが分からなくなったとき：本契約の教室は、契約のページ（`/juku/keiyaku`）から開ける。お試しの教室は、管理画面（`/admin/team-pass`）の一覧に出る。
+- 入口：`getTeamAccess(鍵)`（管理用か先生ごとかを返す）・`getTeamPassByAnyKey(鍵)`（どちらでも通す）・`getTeamPassByManagerKey(鍵)`（管理用だけ。前からある）。
+- 確かめ方：作業メモの `juku-class-test.ts`（決まり・保存）、`juku-class-act.py`（画面の通し。77項目）。

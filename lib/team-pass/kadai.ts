@@ -29,8 +29,8 @@ export interface Kadai {
   id: string;
   /** 単元のID（1〜5つ） */
   units: string[];
-  /** all＝全員（あとから入った人もふくむ）。えらんだときは userId */
-  to: "all" | string[];
+  /** all＝全員（あとから入った人もふくむ）。{ cls }＝そのクラスの全員（あとからクラスに入った人もふくむ。2026-12-28）。えらんだときは userId */
+  to: "all" | string[] | { cls: string };
   /** 期限の日（日本時間 YYYY-MM-DD。その日の終わりまで） */
   due: string;
   rule: KadaiRule;
@@ -39,6 +39,9 @@ export interface Kadai {
   /** 先生が手で「できた」にした単元（userId → 単元のID） */
   hand?: Record<string, string[]>;
 }
+
+/** 相手がクラスのとき、そのクラスのID（そうでなければ null） */
+export const clsOf = (to: Kadai["to"]): string | null => (typeof to === "object" && !Array.isArray(to) && typeof to.cls === "string" ? to.cls : null);
 
 export type KadaiState = "done" | "doing" | "yet";
 export const KADAI_STATE_NAME: Record<KadaiState, string> = {

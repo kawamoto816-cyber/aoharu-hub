@@ -33,6 +33,16 @@ const snap = () => {
 };
 const useSavedKey = () => useSyncExternalStore(subscribe, snap, () => "");
 
+/** URLを作り直したとき：この端末で覚えている鍵が前の鍵なら、新しい鍵に置きかえる（メニューから開けなくならないように） */
+export function replaceSavedKey(before: string, after: string) {
+  try {
+    if (window.localStorage.getItem(KEY) === before && okKey(after)) window.localStorage.setItem(KEY, after);
+  } catch {
+    // 置きかえられなくても続ける
+  }
+  window.dispatchEvent(new Event(EVENT));
+}
+
 export type JukuNavHere = "dashboard" | "kadai" | "course" | "home" | "ryokin";
 
 const ITEMS: { key: JukuNavHere; label: string; href: string }[] = [

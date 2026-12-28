@@ -30,6 +30,7 @@ export function KadaiForm({
   entries,
   grades,
   members,
+  classes = [],
   today,
   firstDue,
   lastDue,
@@ -39,6 +40,8 @@ export function KadaiForm({
   grades: string[];
   /** 課題を出せる生徒 */
   members: { no: number; name: string }[];
+  /** クラス（count は、いま課題を出せる人数） */
+  classes?: { id: string; name: string; count: number }[];
   today: string;
   firstDue: string;
   lastDue: string;
@@ -47,7 +50,9 @@ export function KadaiForm({
   const [grade, setGrade] = useState("");
   const [subject, setSubject] = useState("");
   const [units, setUnits] = useState<{ id: string; name: string }[]>([]);
-  const [all, setAll] = useState(true);
+  const [mode, setMode] = useState<"all" | "cls" | "pick">("all");
+  const all = mode === "all";
+  const [cls, setCls] = useState("");
   const [picked, setPicked] = useState<number[]>([]);
   const [due, setDue] = useState(firstDue);
   const [rule, setRule] = useState<KadaiRule>("m60");
@@ -58,7 +63,7 @@ export function KadaiForm({
   const groups = entries.filter((e) => e.grade === grade && e.subject === subject);
   const full = units.length >= KADAI_MAX_UNITS;
   const dueOk = due >= today && due <= lastDue;
-  const ready = units.length > 0 && (all || picked.length > 0) && dueOk;
+  const ready = units.length > 0 && (all || (mode === "cls" ? classes.some((c) => c.id === cls) : picked.length > 0)) && dueOk;
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
@@ -69,7 +74,7 @@ export function KadaiForm({
       k,
       action: "add",
       units: units.map((u) => u.id),
-      to: all ? "all" : members.filter((m) => picked.includes(m.no)),
+      to: all ? "all" : mode === "cls" ? { cls } : members.filter((m) => picked.includes(m.no)),
       due,
       rule,
     });
@@ -77,7 +82,7 @@ export function KadaiForm({
       setMsg({ ok: true, text: "課題を出しました。生徒のページのいちばん上に出ます。" });
       setUnits([]);
       setPicked([]);
-      setAll(true);
+      setMode("all");
       router.refresh();
     } else setMsg({ ok: false, text: r.message });
     setBusy(false);
@@ -161,18 +166,48 @@ export function KadaiForm({
         <legend className={`${step} p-0`}>② 出す相手</legend>
         <div className="mt-2 grid gap-1.5 text-[14.5px] font-bold sm:grid-cols-2">
           <label className="flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border-[1.5px] border-[#15172B] bg-white px-3">
-            <input type="radio" name="to" checked={all} onChange={() => setAll(true)} className="h-5 w-5 flex-none accent-[#1533B8]" />
+            <input type="radio" name="to" checked={all} onChange={() => setMode("all")} className="h-5 w-5 flex-none accent-[#1533B8]" />
             <span>
               全員（いま{members.length}人）
               <span className="block text-[12px] text-[#5A5D75]">あとから入った生徒にも出ます</span>
             </span>
           </label>
+          {classes.length > 0 && (
+            <label className="flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border-[1.5px] border-[#15172B] bg-white px-3">
+              <input
+                type="radio"
+                name="to"
+                checked={mode === "cls"}
+                onChange={() => {
+                  setMode("cls");
+                  if (!cls) setCls(classes[0].id);
+                }}
+                className="h-5 w-5 flex-none accent-[#1533B8]"
+              />
+              <span>
+                クラスに出す
+                <span className="block text-[12px] text-[#5A5D75]">あとからクラスに入った生徒にも出ます</span>
+              </span>
+            </label>
+          )}
           <label className="flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border-[1.5px] border-[#15172B] bg-white px-3">
-            <input type="radio" name="to" checked={!all} disabled={!members.length} onChange={() => setAll(false)} className="h-5 w-5 flex-none accent-[#1533B8]" />
+            <input type="radio" name="to" checked={mode === "pick"} disabled={!members.length} onChange={() => setMode("pick")} className="h-5 w-5 flex-none accent-[#1533B8]" />
             生徒をえらぶ
           </label>
         </div>
-        {!all && (
+        {mode === "cls" && (
+          <label className="mt-2 block text-[12.5px] font-bold">
+            クラス
+            <select className={field} value={cls} onChange={(e) => setCls(e.target.value)}>
+              {classes.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}（いま{c.count}人）
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {mode === "pick" && (
           <ul className="m-0 mt-2 grid list-none grid-cols-2 gap-1.5 p-0 sm:grid-cols-3">
             {members.map((m) => (
               <li key={m.no}>

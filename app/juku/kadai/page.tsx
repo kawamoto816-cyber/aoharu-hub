@@ -8,7 +8,9 @@ import { PICKER_GRADES, pickerData } from "@/lib/learn/picker";
 import { addDays, dueLabel, jstDate, KADAI_DEFAULT_DAYS, KADAI_MAX_DAYS, KADAI_RULES } from "@/lib/team-pass/kadai";
 import { canReceive, listKadai, viewKadai, type KadaiCell, type KadaiView } from "@/lib/team-pass/kadai-store";
 import { canAssign } from "@/lib/team-pass/kadai-units";
-import { getTeamPassByManagerKey, seatsActive, type TeamPass } from "@/lib/team-pass/store";
+import { getTeamAccess } from "@/lib/team-pass/access";
+import { getClassBook, type ClassBook } from "@/lib/team-pass/classes";
+import { seatsActive, type TeamPass } from "@/lib/team-pass/store";
 
 // /juku/kadai?k=<先生用の鍵>：課題（今週の単元）を出す・出した課題の「できた・とちゅう・まだ」を見る（2026-12-27）。
 //   &t=<課題のID> を付けると、その課題の生徒ごとの表。
@@ -26,7 +28,7 @@ const note = "mt-6 text-[12.5px] leading-relaxed text-[#5A5D75]";
 
 export default async function JukuKadaiPage({ searchParams }: { searchParams: Promise<{ k?: string; t?: string }> }) {
   const { k, t } = await searchParams;
-  const pass = typeof k === "string" ? await getTeamPassByManagerKey(k).catch(() => null) : null;
+  const pass = typeof k === "string" ? ((await getTeamAccess(k).catch(() => null))?.pass ?? null) : null;
   if (!k || !pass)
     return (
       <main className="mx-auto max-w-xl flex-1 px-5 py-8 text-[#15172B]">
@@ -60,13 +62,15 @@ export default async function JukuKadaiPage({ searchParams }: { searchParams: Pr
       ) : t ? (
         <Detail k={k} view={views[0]} today={today} lastDue={lastDue} />
       ) : (
-        <Top k={k} pass={pass} views={views} today={today} lastDue={lastDue} />
+        <Top k={k} pass={pass} book={await getClassBook(pass.code).catch(() => ({ list: [], of: {} }))} views={views} today={today} lastDue={lastDue} />
       )}
     </main>
   );
 }
 
-function Top({ k, pass, views, today, lastDue }: { k: string; pass: TeamPass; views: KadaiView[]; today: string; lastDue: string }) {
+function Top({ k, pass, book, views, today, lastDue }: { k: string; pass: TeamPass; book: ClassBook; views: KadaiView[]; today: string; lastDue: string }) {
+  // 課題を出せる人が、いま何人いるクラスか
+  const classes = book.list.map((c) => ({ id: c.id, name: c.name, count: pass.users.filter((u) => book.of[u] === c.id && canReceive(pass, u)).length }));
   const members = pass.users.flatMap((u, i) => (canReceive(pass, u) ? [{ no: i + 1, name: pass.names?.[u] || `${i + 1}人目` }] : []));
   const entries = pickerData()
     .map((e) => ({ ...e, units: e.units.filter((u) => canAssign(u.id)) }))
@@ -82,7 +86,7 @@ function Top({ k, pass, views, today, lastDue }: { k: string; pass: TeamPass; vi
       <section className="mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
         <h2 className="m-0 text-[17px] font-black">課題を出す</h2>
         {open ? (
-          <KadaiForm k={k} entries={entries} grades={PICKER_GRADES} members={members} today={today} firstDue={addDays(today, KADAI_DEFAULT_DAYS)} lastDue={lastDue} />
+          <KadaiForm k={k} entries={entries} grades={PICKER_GRADES} members={members} classes={classes} today={today} firstDue={addDays(today, KADAI_DEFAULT_DAYS)} lastDue={lastDue} />
         ) : (
           <p className="m-0 mt-2 text-[14px] font-bold leading-relaxed">いまは招待コードを使える期間ではないので、課題を出せません。</p>
         )}
@@ -133,7 +137,7 @@ function Detail({ k, view, today, lastDue }: { k: string; view?: KadaiView; toda
     <>
       <h1 className="mt-1 text-[22px] font-black leading-snug">課題：{units.map((u) => u.name).join("、")}</h1>
       <p className={`m-0 mt-1 text-[14px] font-black ${late ? "text-[#B42318]" : ""}`}>
-        {dueLabel(task.due)}まで{late ? "（期限を過ぎました）" : ""}・{task.to === "all" ? "全員" : `${people.length}人`}
+        {dueLabel(task.due)}まで{late ? "（期限を過ぎました）" : ""}・{view.toLabel}{task.to === "all" || Array.isArray(task.to) ? "" : `（いま${people.length}人）`}
       </p>
       <p className="m-0 mt-0.5 text-[13px] text-[#3A3D55]">
         {dueLabel(jstDate(Date.parse(task.at)))}に出しました。「できた」の基準：{KADAI_RULES[task.rule].label}

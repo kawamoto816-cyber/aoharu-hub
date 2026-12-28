@@ -19,7 +19,7 @@ const REASON: Record<string, string> = {
   failed: "うまくいきませんでした。少し時間をおいてもう一度お試しください。",
 };
 
-export function RedeemForm({ initialCode }: { initialCode: string }) {
+export function RedeemForm({ initialCode, classId }: { initialCode: string; /** クラスごとの招待URLから来たとき、そのクラスのID */ classId?: string }) {
   const { isLoaded, isSignedIn } = useUser();
   const clerk = useClerk();
   const [code, setCode] = useState(initialCode);
@@ -37,7 +37,7 @@ export function RedeemForm({ initialCode }: { initialCode: string }) {
       const res = await fetch("/api/team-pass/redeem", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, name }),
+        body: JSON.stringify({ code, name, ...(classId ? { g: classId } : {}) }),
       });
       const j = (await res.json().catch(() => ({}))) as {
         ok?: boolean;

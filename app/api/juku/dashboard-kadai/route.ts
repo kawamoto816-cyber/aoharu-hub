@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { addKadai, KadaiError, removeKadai, setKadaiDue, setKadaiHand } from "@/lib/team-pass/kadai-store";
-import { getTeamPassByManagerKey } from "@/lib/team-pass/store";
+import { getTeamPassByAnyKey } from "@/lib/team-pass/access";
 
 // POST /api/juku/dashboard-kadai：先生が、課題（今週の単元）を出す・期限を変える・手で「できた」にする・消す。
-//   { k, action: "add", units, to: "all" | [{ no, name }], due, rule } → { ok, id }
+//   { k, action: "add", units, to: "all" | { cls: クラスのID } | [{ no, name }], due, rule } → { ok, id }
 //   { k, action: "due", id, due }／{ k, action: "hand", id, no, name, unit, on }／{ k, action: "delete", id }
 // k は先生用のページの鍵。生徒は番号と名前で指す（userId は画面に出さない）。
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   const pass =
     b && typeof b.k === "string"
-      ? await getTeamPassByManagerKey(b.k).catch(() => null)
+      ? await getTeamPassByAnyKey(b.k).catch(() => null)
       : null;
   if (!b || !pass)
     return NextResponse.json({ error: "not_found" }, { status: 404 });

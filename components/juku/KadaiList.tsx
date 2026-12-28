@@ -28,7 +28,7 @@ export function KadaiList({ k, views }: { k: string; views: KadaiView[] }) {
             className="block rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3 text-[#15172B] no-underline"
           >
             <span className={`block text-[12.5px] font-black ${v.late && v.count.done < v.people.length ? "text-[#B42318]" : "text-[#5A5D75]"}`}>
-              {dueLabel(v.task.due)}まで{v.late ? "（期限を過ぎました）" : ""}・{v.task.to === "all" ? "全員" : `${v.people.length}人`}
+              {dueLabel(v.task.due)}まで{v.late ? "（期限を過ぎました）" : ""}・{v.toLabel}
             </span>
             <span className="mt-0.5 block text-[15.5px] font-black leading-snug">{v.units.map((u) => u.name).join("、")}</span>
             <span className="mt-1.5 flex flex-wrap items-center gap-1.5">

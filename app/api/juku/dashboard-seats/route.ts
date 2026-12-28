@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { ApplyError, assignSeats } from "@/lib/team-pass/monthly";
 import { isSeatRole, type SeatRole } from "@/lib/team-pass/seats";
-import { getTeamPassByManagerKey } from "@/lib/team-pass/store";
+import { getTeamPassByAnyKey } from "@/lib/team-pass/access";
 
 // POST /api/juku/dashboard-seats { k, list: [{ no, name, role }] }：先生が、だれがどの席かを決める（教室版）。
 // k は先生用のページの鍵。契約した席の数の中でだけ変えられる（数を変えるのは、契約のページ）。
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const pass =
     typeof b.k === "string"
-      ? await getTeamPassByManagerKey(b.k).catch(() => null)
+      ? await getTeamPassByAnyKey(b.k).catch(() => null)
       : null;
   if (!pass) return NextResponse.json({ error: "not_found" }, { status: 404 });
   const list: { no: number; name: string; role: SeatRole }[] = [];

@@ -1,8 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
+import { getClassBook, type ClassBook } from "./classes";
 import { readAll, unitInfoOf } from "./dashboard";
 import {
+  clsOf,
   isKadaiRule,
   jstDate,
   KADAI_MAX,
@@ -59,11 +61,19 @@ export function canReceive(pass: TeamPass, userId: string): boolean {
   const role = roleOf(pass, userId);
   return role !== "teacher" && coversKyoka(role);
 }
-/** この課題の相手（いま名簿にいる人だけ） */
-export const targetsOf = (pass: TeamPass, t: Kadai): string[] =>
-  pass.users.filter(
-    (u) => canReceive(pass, u) && (t.to === "all" || t.to.includes(u)),
-  );
+/** この課題の相手（いま名簿にいる人だけ）。相手がクラスのときは、いま、そのクラスにいる人 */
+export const targetsOf = (pass: TeamPass, t: Kadai, book: ClassBook): string[] => {
+  const cls = clsOf(t.to);
+  return pass.users.filter((u) => canReceive(pass, u) && (t.to === "all" || (cls !== null ? book.of[u] === cls : (t.to as string[]).includes(u))));
+};
+const EMPTY_BOOK: ClassBook = { list: [], of: {} };
+/** クラスが相手の課題があるときだけ、クラスの割り当てを読む */
+const bookFor = (pass: TeamPass, tasks: Kadai[]) => (tasks.some((t) => clsOf(t.to) !== null) ? getClassBook(pass.code) : Promise.resolve(EMPTY_BOOK));
+/** 相手を、先生に見せる言葉にする（全員・クラスの名前・◯人） */
+const toLabel = (t: Kadai, book: ClassBook, n: number) => {
+  const cls = clsOf(t.to);
+  return t.to === "all" ? "全員" : cls !== null ? (book.list.find((c) => c.id === cls)?.name ?? "（消したクラス）") : `${n}人`;
+};
 
 export async function addKadai(
   pass: TeamPass,
@@ -85,7 +95,12 @@ export async function addKadai(
   if (!isKadaiRule(input.rule))
     throw new KadaiError("「できた」の基準を選んでください。");
   let to: Kadai["to"] = "all";
-  if (input.to !== "all") {
+  const wantCls = input.to && typeof input.to === "object" && !Array.isArray(input.to) ? (input.to as { cls?: unknown }).cls : undefined;
+  if (wantCls !== undefined) {
+    const book = await getClassBook(pass.code);
+    if (typeof wantCls !== "string" || !book.list.some((c) => c.id === wantCls)) throw new KadaiError("このクラスは、もうありません。ページを開き直してください。");
+    to = { cls: wantCls };
+  } else if (input.to !== "all") {
     const list = Array.isArray(input.to) ? input.to.slice(0, 300) : [];
     to = [
       ...new Set(
@@ -98,7 +113,7 @@ export async function addKadai(
         }),
       ),
     ].filter((u) => canReceive(pass, u));
-    if (!to.length) throw new KadaiError("課題を出す生徒を選んでください。");
+    if (!(to as string[]).length) throw new KadaiError("課題を出す生徒を選んでください。");
   }
   const list = await listKadai(pass.code);
   if (list.length >= KADAI_MAX)
@@ -168,6 +183,20 @@ export const setKadaiHand = (
     return { ...t, hand };
   });
 
+/**
+ * クラスを消すとき：そのクラスが相手の課題を、消す前にクラスにいた人が相手の課題に書きかえる（課題が、だれにも出ていない形で残らないように）。
+ * 課題を出せる人が1人もいなかったクラスの課題は、消す。
+ */
+export async function detachClass(pass: TeamPass, classId: string, members: string[]): Promise<void> {
+  const list = await listKadai(pass.code);
+  if (!list.some((t) => clsOf(t.to) === classId)) return;
+  const keep = members.filter((u) => canReceive(pass, u));
+  await save(
+    pass.code,
+    list.flatMap((t) => (clsOf(t.to) !== classId ? [t] : keep.length ? [{ ...t, to: keep }] : [])),
+  );
+}
+
 // ---- できたかどうか ----
 
 export interface KadaiCell {
@@ -188,6 +217,8 @@ export interface KadaiPerson {
 }
 export interface KadaiView {
   task: Kadai;
+  /** 相手（全員・クラスの名前・◯人） */
+  toLabel: string;
   /** 期限の日を過ぎたか */
   late: boolean;
   units: { id: string; name: string; where: string }[];
@@ -207,9 +238,9 @@ export async function viewKadai(
 ): Promise<KadaiView[]> {
   if (!tasks.length) return [];
   const today = jstDate(now);
-  const targets = tasks.map((t) =>
-    targetsOf(pass, t).filter((u) => !only || u === only),
-  );
+  const book = await bookFor(pass, tasks);
+  const all = tasks.map((t) => targetsOf(pass, t, book));
+  const targets = all.map((x) => x.filter((u) => !only || u === only));
   const users = [...new Set(targets.flat())];
   const units = [...new Set(tasks.flatMap((t) => t.units))];
   const first = tasks.reduce((a, t) => (t.at < a ? t.at : a), tasks[0].at);
@@ -270,6 +301,7 @@ export async function viewKadai(
     for (const p of people) count[p.state]++;
     return {
       task,
+      toLabel: toLabel(task, book, all[i].length),
       late: task.due < today,
       units: task.units.map((id) => ({ id, ...unitInfoOf(id) })),
       people: people.sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.no - b.no),
@@ -288,9 +320,9 @@ export async function studentKadai(
   now = Date.now(),
 ): Promise<StudentKadai[]> {
   const oldest = jstDate(now - LATE_DAYS * 86400000);
-  const tasks = (await listKadai(pass.code)).filter(
-    (t) => t.due >= oldest && targetsOf(pass, t).includes(userId),
-  );
+  const recent = (await listKadai(pass.code)).filter((t) => t.due >= oldest);
+  const book = await bookFor(pass, recent);
+  const tasks = recent.filter((t) => targetsOf(pass, t, book).includes(userId));
   const views = await viewKadai(pass, tasks, userId, now);
   return views
     .filter((v) => !v.late || v.people[0]?.state !== "done")
