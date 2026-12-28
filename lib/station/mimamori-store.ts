@@ -28,6 +28,7 @@ import {
   type MimamoriSub,
   type Session,
 } from "./mimamori";
+import { buildReport, type Report, type ReportLog } from "./mimamori-report";
 import { unitLabel } from "./passport";
 import { getRoomMember } from "./room-store";
 
@@ -58,7 +59,7 @@ export interface MimamoriRecord {
   createdAt: string;
   /** 申し込みの控えを送った */
   welcomed?: boolean;
-  /** 日ごとの記録（日付 → 見たこと・送ったこと）。16日ぶん */
+  /** 日ごとの記録（日付 → 見たこと・送ったこと）。100日ぶん（mimamori.ts の DAYS_KEPT） */
   days: Record<string, DayState>;
   /** 最後に週の報告を出した週（月曜の日付） */
   weekly?: string;
@@ -228,6 +229,34 @@ export async function loadLog(userId: string, fromMs: number, toMs: number): Pro
   return ((data ?? []) as { at: string; unit: string; solved: number; correct: number; moshi: number }[])
     .map((r) => ({ atMs: Date.parse(r.at), unitName: unitLabel(r.unit).name, solved: Number(r.solved) || 0, correct: Number(r.correct) || 0, moshi: Number(r.moshi) || 0 }))
     .filter((l) => Number.isFinite(l.atMs) && l.atMs >= fromMs && l.atMs <= toMs);
+}
+
+// ---------- 図でみる1枚レポート（保護者の方のページ） ----------
+
+/** その人の、これまでの全部の学習ログ（単元のIDのまま）。新しい順に、2万行まで */
+export async function loadLogAll(userId: string, max = 20000): Promise<ReportLog[]> {
+  const out: ReportLog[] = [];
+  while (out.length < max) {
+    const { data, error } = await getSupabaseAdmin()
+      .from("station_learn_log")
+      .select("at,unit,solved,correct,moshi")
+      .eq("user_id", userId)
+      .order("at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(out.length, out.length + 999);
+    if (error) throw new Error(`station_learn_log: ${error.message}`);
+    const rows = (data ?? []) as { at: string; unit: string; solved: number; correct: number; moshi: number }[];
+    for (const r of rows) out.push({ at: r.at, unit: r.unit, solved: Number(r.solved) || 0, correct: Number(r.correct) || 0, moshi: Number(r.moshi) || 0 });
+    if (rows.length < 1000) break;
+  }
+  return out;
+}
+
+/** その週（月曜から）のレポートを作る。読むのは、いまある記録だけ（新しい保存はしない） */
+export async function loadReport(rec: MimamoriRecord, monday: string, nowMs: number = Date.now()): Promise<Report> {
+  const from = Date.parse(`${monday}T00:00:00+09:00`);
+  const [member, cycles, log] = await Promise.all([getRoomMember(rec.userId), loadCycles(rec.userId, from - 21 * DAY, from + 7 * DAY - 1), loadLogAll(rec.userId)]);
+  return buildReport({ nick: member?.nick ?? "", grade: member?.grade ?? "", monday, nowMs, config: rec.config, days: rec.days, cycles, log });
 }
 
 // ---------- 定時の処理（5分ごと） ----------

@@ -42,10 +42,34 @@
 4. 定時の処理（5分ごと）が、次のメールを送る。書くのは事実と数字だけ。
    - 未着のお知らせ：予定の10分後に、入室がないとき
    - 当日の報告：予定の終わりの10分後（入室の時刻・集中した時間・解いた数と正解の数・単元の名前）
-   - 週の報告：月曜の朝7時（前の週の月曜〜日曜）
+   - 週の報告：月曜の朝7時（前の週の月曜〜日曜）。「図でみる1枚レポート」へのリンクつき
 5. 設定の変更・報告の停止・解約・カードの変更は、メールのリンク（設定ページ）から。お子さんのアカウントの画面からは、変えられない。
 
 約束しないこと：人は同席しない／教科は教えない／成績の向上は約束しない。入室は、タイマーの操作で数える（カメラ・マイクは使わない）。
+
+## 図でみる1枚レポート（2026-12-28 じゅんさんの指示）
+
+メールの文だけでなく、1枚の図でも見せる。保護者の方が、週の報告のメールのリンク（`/station/mimamori/k/<鍵>?r=<週の月曜>`）か、設定ページから開く。
+
+- ページ：`/station/mimamori/report`（鍵はクッキー。`?w=<週の月曜>` で週をえらぶ。この週から申し込みの週まで・12週まで）。
+  見本は `?mihon=1`（中学生）・`?mihon=sho`・`?mihon=ko`。だれでも開ける。検索には出さない。
+- 中身（上から）：予定の日に入室したか・日ごとの集中の時間／解いた問題と正解・この4週間／この週に学んだ単元と理解度／学びの地図（学校段階の全部の単元のうち、記録のある単元に色）。
+- 理解度の目安の決まり（紙にも書いてある。`LEVEL_RULE`）：その単元の、いちばん新しい20問までの正解の割合。8割以上＝よくできた（◎）、6割以上＝できた（○）、6割未満＝もう少し（△）。5問に足りない単元は、まだ出さない。
+  もとになるのは、自動で採点する問題（単元模試・さかのぼりのチェック問題など）の記録（`station_learn_log`）だけ。読んだだけ・紙で学んだ分は入らない。
+- 新しい保存はしない。いまある記録（`station_learn_log`・`station_room_cycles`・`mimamori:<ユーザーID>` の日ごとの記録）を、開いたときに読んで作る。
+  前の週のレポートは、その週の終わりまでの記録だけで作る（あとから開いても変わらない）。
+- 書かないこと：ほかの子とくらべる数字・順位／成績や合格の見こみ／指導の言葉。「理解度」は、正解の割合からの目安だと、紙の中に書く。
+- 印刷：A4 たて1枚。中身の量で高さが変わるので、画面が開いたときに高さを測って、縮める割合を決める（`components/station/ReportPrintFit.tsx`）。
+- 書体：見出しと数字は丸ゴシック（Zen Maru Gothic。`components/station/report-fonts.ts`。ほかのページには入れていない）。
+- 契約が終わったあとは、開けない。お子さんの画面（自由席）には、何が届くかを書いてある（`MimamoriToday`）。
+
+### はじめ方の1枚（フライヤー）
+
+- `public/docs/aoharu-jishushitsu-mimamori-hajimekata.pdf`（A4 たて1枚）。申し込みの控えのメールと、受付を始めたあとの /station/mimamori から開ける。
+- 作り方：`_jugyo-tools/mimamori-flyer.py`（もとは `mimamori-flyer.html`）。時刻と値段は `lib/station/mimamori.ts` から読む。
+  決まり（15分前・10分後・月曜7時）を変えたら、紙の「ある日の流れ」の時刻も直して、作り直す（合わないと、スクリプトが止まる）。
+- 紙の中のレポートの絵は、見本のレポート（`?mihon=1`）を PDF にして画像にしたもの。レポートの形を変えたら、絵も作り直す。
+- 配るのは、受付を始めてから（紙に「申し込む」と書いてあり、QRの先は /station/mimamori）。
 
 ## ファイル
 
@@ -62,12 +86,13 @@
 | 窓口（API） | `app/api/station/mimamori/route.ts` |
 | 定時の入口 | `app/internal/jishu/run/route.ts`（`vercel.json`：5分ごと・日本時間の6時〜23時） |
 | 自由席に出す、きょうの予定 | `components/station/MimamoriToday.tsx` |
+| 図でみる1枚レポート | `lib/station/mimamori-report.ts`（中身。純粋な関数）・`components/station/MimamoriReport.tsx`（絵）・`app/station/mimamori/report/page.tsx`・読み出しは `mimamori-store.ts` の `loadReport` |
 | Stripe の通知 | `app/api/stripe/webhook/route.ts`（`metadata.kind = "mimamori"` を、共通の処理より先に受ける） |
 | 毎日の突き合わせ | `app/internal/metrics/publish/route.ts`（`syncAllMimamori`） |
 
 ## 保存（app_settings。新しいテーブルは無い）
 
-- `mimamori:<ユーザーID>`：設定・契約の写し・日ごとの記録（16日ぶん）
+- `mimamori:<ユーザーID>`：設定・契約の写し・日ごとの記録（100日ぶん。レポートで、前の週の「予定の日に入室したか」を出すため）
 - `mimamori_key:<鍵>` → ユーザーID ／ `mimamori_sub:<契約ID>` → ユーザーID ／ `mimamori_members`：一覧 ／ `mimamori_apply:<申し込みID>`：申し込みの控え
 - `mimamori_once:welcome:<契約ID>`：控えのメールを1回だけにする印
 - 持っている個人情報：保護者の方のメールアドレス（報告の送り先）。お子さんは、ニックネームと学年だけ（本名・学校名は持たない）。
@@ -86,7 +111,7 @@
 ## 確かめ方
 
 - 単体・つなぎのテスト：`_jugyo-tools/jishu-test.ts`（偽の DB `jishu-fakedb.js` と、偽の Stripe）。`MIMAMORI.open` を true にして走らせると、申し込み〜解約も確かめる。
-- 画面のテスト：`_jugyo-tools/jishu-act.py lp|live|scenes|mimamori|manage|apply`
+- 画面のテスト：`_jugyo-tools/jishu-act.py lp|live|scenes|mimamori|manage|apply|flip|report`
   （`apply` は、受付を始めた状態と、ログイン中のふりで走らせる。走らせ方は、スクリプトの頭に書いてある）。
 - この場（サンドボックス）で確かめられないこと：本物の Stripe での支払い・更新・失敗、本物のメールの到着、Vercel の定時の実行、本番のログイン。
   受付を始める前に、じゅんさんが本番で1回、申し込み → 入室 → メール → 解約をためす。

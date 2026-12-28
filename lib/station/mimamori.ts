@@ -9,7 +9,7 @@ import { addDays, dowOf, jstDate, jstHm, mdwLabel, mondayOf } from "./bin";
 //   2. その時刻に、お子さんが自由席（無料の自習室。/station/room）で集中を始めると「入室」と数える
 //   3. 予定の時刻から10分たっても入室がなければ、保護者の方に「未着のお知らせ」
 //   4. 予定の終わりの10分後に「当日の報告」（入室の時刻・集中した時間・解いた数・学んだ単元）
-//   5. 月曜の朝7時に「週の報告」（前の週の月曜〜日曜）
+//   5. 月曜の朝7時に「週の報告」（前の週の月曜〜日曜）。メールから「図でみる1枚レポート」を開ける（lib/station/mimamori-report.ts）
 // 約束しないこと：人は同席しない／教科は教えない／成績の向上は約束しない。メールに書くのは事実と数字だけ（評価や指導の言葉は入れない）。
 // 個人情報：お子さんはニックネームと学年だけ（本名・学校名は持たない）。メールアドレスは保護者の方のもの。
 // 値段を変えるときは、ここ（priceJpy）と、特定商取引法に基づく表記（lib/station/mimamori-legal.ts）を合わせる。
@@ -54,6 +54,12 @@ export const MIMAMORI = {
  * このリンクを開くと、鍵を2時間だけクッキーに入れて、鍵の無いURL（/station/mimamori?m=1）に移す（app/station/mimamori/k/[key]/route.ts）。
  */
 export const manageUrl = (key: string) => `${MIMAMORI.site}${MIMAMORI.path}/k/${encodeURIComponent(key)}`;
+
+/** はじめ方の1枚（チュートリアルのフライヤー。public/docs。作り方は docs/jishushitsu.md） */
+export const FLYER_PDF = "/docs/aoharu-jishushitsu-mimamori-hajimekata.pdf";
+
+/** 図でみる1枚レポート（/station/mimamori/report）へのリンク（鍵つき）。monday は、その週の月曜。鍵の扱いは manageUrl と同じ */
+export const reportUrl = (key: string, monday: string) => `${manageUrl(key)}?r=${monday}`;
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -335,6 +341,8 @@ export function weeklyMail(nick: string, monday: string, w: WeeklyFacts, key: st
     `集中：合計${w.focusMin}分（予定の時間の外で、自習室を使った分もふくみます）`,
     `問題：${w.solved}問を解き、${w.correct}問正解${w.moshi ? `。単元模試${w.moshi}回` : ""}`,
     `単元：${w.units.length ? w.units.slice(0, 8).join("、") : "（記録なし）"}`,
+    "",
+    `図でみる1枚レポート（学んだ単元・理解度の目安・学びの地図）：${reportUrl(key, monday)}`,
   ];
   return { subject: `【週の報告】${nickOf(nick)}・${mdwLabel(monday)}からの週`, text: [...lines, foot(key)].join("\n") };
 }
@@ -364,9 +372,12 @@ export function weekCounts(monday: string, days: Record<string, DayState>): { pl
   return { planned, entered };
 }
 
-/** 古い日ごとの記録を落とす（16日より前） */
+/** 日ごとの記録を残す日数（図でみる1枚レポートで、12週前までの「予定の日に入室したか」を出すため） */
+export const DAYS_KEPT = 100;
+
+/** 古い日ごとの記録を落とす（100日より前） */
 export function pruneDays(days: Record<string, DayState>, today: string): Record<string, DayState> {
-  const min = addDays(today, -16);
+  const min = addDays(today, -DAYS_KEPT);
   return Object.fromEntries(Object.entries(days).filter(([d]) => d >= min));
 }
 
@@ -434,7 +445,7 @@ export function welcomeMail(nick: string, c: MimamoriConfig, sub: MimamoriSub, k
       "届くメール：",
       `・未着のお知らせ（予定の時刻から${MIMAMORI.lateMin}分たっても、入室がないとき）`,
       `・当日の報告（予定の終わりの${MIMAMORI.reportAfterMin}分後）`,
-      "・週の報告（月曜の朝7時。前の週のまとめ）",
+      "・週の報告（月曜の朝7時。前の週のまとめ。図でみる1枚レポートを、ここから開けます）",
       "",
       "お子さんにしていただくこと：",
       `・予定の時刻に、自由席（${MIMAMORI.site}/station/room）をひらき、お申し込みのときのアカウントでログインして、集中を始める`,
@@ -442,6 +453,7 @@ export function welcomeMail(nick: string, c: MimamoriConfig, sub: MimamoriSub, k
       "",
       "解約：いつでも、下の設定ページからできます。お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません。",
       "人は同席しません。教科を教える先生はいません。成績の向上は、お約束していません。",
+      `はじめ方の1枚（PDF）：${MIMAMORI.site}${FLYER_PDF}`,
       `見守りコース利用規約：${MIMAMORI.site}${MIMAMORI.path}/terms`,
       `特定商取引法に基づく表記：${MIMAMORI.site}/legal/tokushoho`,
       foot(key),
@@ -492,7 +504,16 @@ export function sampleMails(): { label: string; when: string; mail: Mail }[] {
   const c: MimamoriConfig = { days: { 1: "19:00", 3: "19:00", 5: "19:00" }, length: 60, email: "", paused: false };
   const s = sessionOn("2027-01-13", c)!; // 水曜
   const key = "見本";
-  const strip = (m: Mail): Mail => ({ subject: m.subject, text: m.text.split("\n――――――――")[0].trim() });
+  // 見本では、鍵つきのリンクの行（と、その前の空行）を出さない
+  const strip = (m: Mail): Mail => ({
+    subject: m.subject,
+    text: m.text
+      .split("\n――――――――")[0]
+      .split("\n")
+      .filter((l) => !l.includes(manageUrl(key)))
+      .join("\n")
+      .trim(),
+  });
   return [
     { label: "未着のお知らせ", when: "予定の10分後（入室がないときだけ）", mail: strip(lateMail(SAMPLE_NICK, s, s.startMs + 10 * MIN, key)) },
     {

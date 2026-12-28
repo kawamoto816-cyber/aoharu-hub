@@ -4,11 +4,13 @@ import { cookies } from "next/headers";
 import { CheckoutSuccessTracker } from "@/components/CheckoutSuccessTracker";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { MimamoriApply, MimamoriManage, MimamoriResend, type ManageState } from "@/components/station/Mimamori";
+import { MimamoriReport } from "@/components/station/MimamoriReport";
 import { StationShell } from "@/components/station/StationShell";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { JISHU, jishuHomeHref } from "@/lib/station/brand";
-import { MIMAMORI, manageUrl, sampleMails, scheduleLabel, subActive, subEnded, subLabel, type MimamoriConfig, type MimamoriSub } from "@/lib/station/mimamori";
+import { FLYER_PDF, MIMAMORI, manageUrl, sampleMails, scheduleLabel, subActive, subEnded, subLabel, type MimamoriConfig, type MimamoriSub } from "@/lib/station/mimamori";
+import { sampleReport, SAMPLE_KINDS } from "@/lib/station/mimamori-report";
 import { getRecord, getRecordByKey, type MimamoriRecord } from "@/lib/station/mimamori-store";
 import { ensureForSession, syncRecord } from "@/lib/station/mimamori-stripe";
 import { getRoomMember } from "@/lib/station/room-store";
@@ -80,7 +82,7 @@ function Guide() {
         {[
           ["1", "曜日と時刻を決める", `週1回から毎日まで。1回30分・60分・90分。朝${Number(MIMAMORI.earliest.slice(0, 2))}時から夜9時45分までの間で、ご家庭で決めます。`],
           ["2", "お子さんが、その時刻に入る", `${JISHU.free}（無料の自習室）で集中を始めると、入室と数えます。予定の${MIMAMORI.earlyMin}分前から入れます。`],
-          ["3", "保護者の方に、メールが届く", `未着のお知らせ（予定の${MIMAMORI.lateMin}分後）・当日の報告・週の報告（月曜の朝7時）。`],
+          ["3", "保護者の方に、メールが届く", `未着のお知らせ（予定の${MIMAMORI.lateMin}分後）・当日の報告・週の報告（月曜の朝7時）。週の報告から、図でみる1枚レポートをひらけます。`],
         ].map(([n, t, d]) => (
           <div key={n} className={card}>
             <p className="m-0 flex items-center gap-2 text-[16px] font-black">
@@ -111,6 +113,64 @@ function Guide() {
         <p className="m-0 mt-2 text-[12px]">見本です（実在のお子さんの記録ではありません）。書くのは事実と数字だけで、評価や指導の言葉は入れません。</p>
       </section>
 
+      {/* 2026-12-28：図でみる1枚レポート（見本）。本物と同じ部品に、見本の数字を入れて出す */}
+      <section id="report" className="mt-8 scroll-mt-20 rounded-[20px] border-[1.5px] border-[#15172B] bg-[#FFF6C4] p-4 sm:p-5">
+        <p className="m-0 text-[13px] font-black text-[#1533B8]">毎週、月曜の朝に</p>
+        <h2 className="m-0 mt-0.5 text-[20px] font-black leading-snug sm:text-[23px]">図でみる1枚レポート</h2>
+        <p className="m-0 mt-1.5 max-w-[44em] text-[14.5px] leading-relaxed text-[#3A3D55]">
+          お子さんの学びの内容と理解度が、1枚の図で一目でわかります。入室した日と集中の時間、学んだ単元ごとの理解度（◎○△）、学校の全部の単元のうち、どこまで色がついたか（学びの地図）。週の報告のメールから開けて、印刷もできます。
+        </p>
+        <div className="mt-4 grid items-start gap-5 md:grid-cols-[auto_minmax(0,1fr)]">
+          {/* 1枚ぜんたいを、小さくして見せる（本物と同じ部品。文字は、開いた先で読める） */}
+          <Link
+            href={`${MIMAMORI.path}/report?mihon=1`}
+            aria-label="見本のレポートを、大きく開く"
+            className="mx-auto block w-fit rounded-[20px] border-[1.5px] border-[#15172B] bg-white p-1.5 no-underline shadow-[4px_4px_0_#15172B]"
+          >
+            <span aria-hidden="true" className="pointer-events-none block w-[760px] [zoom:0.36] min-[390px]:[zoom:0.4] sm:[zoom:0.56]">
+              <MimamoriReport r={sampleReport()} embed />
+            </span>
+          </Link>
+          <div>
+            <ol className="m-0 grid list-none gap-2.5 p-0">
+              {[
+                ["入室と、集中の時間", "予定の日に入室したか（はんこ）と、日ごとの集中の時間。この4週間のうつりかわりも。"],
+                ["学んだ単元と、理解度", "この週に学んだ単元ごとに、正解の割合と ◎ よくできた・○ できた・△ もう少し。"],
+                ["学びの地図", "学校の全部の単元をならべて、記録のある単元に色がつきます。この週に新しく色がついた単元は、太いわく。"],
+              ].map(([t, d], i) => (
+                <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-3">
+                  <span aria-hidden="true" className="row-span-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#1533B8] text-[13px] font-black text-white">
+                    {i + 1}
+                  </span>
+                  <h3 className="m-0 text-[15.5px] font-black leading-snug">{t}</h3>
+                  <p className="m-0 mt-0.5 text-[13.5px] leading-relaxed text-[#3A3D55]">{d}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="m-0 mt-3 flex flex-wrap gap-2">
+              {SAMPLE_KINDS.map((k) => (
+                <Link key={k.key} href={`${MIMAMORI.path}/report?mihon=${k.key === "chu" ? "1" : k.key}`} className={`${k.key === "chu" ? primary : secondary} !min-h-[48px] !px-4 !text-[14.5px]`}>
+                  {k.key === "chu" ? "見本を大きく見る（中学生）" : k.label}
+                </Link>
+              ))}
+            </p>
+          </div>
+        </div>
+        <p className="m-0 mt-2 text-[12px] leading-relaxed">
+          見本です（実在のお子さんの記録ではありません）。理解度は、自動で採点する問題（単元模試・チェック問題など）の正解の割合から出した目安で、学校の成績とは別のものです。
+        </p>
+      </section>
+
+      {/* はじめ方の1枚（PDF）。お申し込みの受付を始めてから出す（紙に「申し込む」と書いてあるため） */}
+      {MIMAMORI.open && (
+        <p className="m-0 mt-4 text-[14px] font-bold">
+          <a href={FLYER_PDF} target="_blank" rel="noopener noreferrer" className="font-black text-[#1533B8] underline underline-offset-2">
+            はじめ方を1枚にまとめた紙（PDF）
+          </a>
+          　印刷して、ご家庭で見られます。
+        </p>
+      )}
+
       <section className="mt-8 grid gap-3 sm:grid-cols-2">
         <div className={card}>
           <h2 className="m-0 text-[17px] font-black">料金</h2>
@@ -130,7 +190,7 @@ function Guide() {
             <li>人は同席しません（先生・見守り役はいません）。教科は教えません</li>
             <li>成績の向上は、お約束しません</li>
             <li>入室は「{JISHU.free}で、集中のタイマーを始めたこと」で数えます。カメラやマイクは使いません</li>
-            <li>届くのは、入室の時刻・集中した時間・解いた問題の数・単元の名前です。お子さんにも、同じことを画面でお知らせします</li>
+            <li>届くのは、入室の時刻・集中した時間・解いた問題の数と正解の数・単元の名前です（図でみる1枚レポートでは、単元ごとの正解の割合と、学びの地図も）。何が届くかは、お子さんにも画面でお知らせします</li>
             <li>メールが届かないときは、迷惑メールのフォルダと、pr@bluespring.co.jp からの受信の設定をお確かめください</li>
           </ul>
         </div>

@@ -275,6 +275,15 @@ export function MimamoriManage({ config, state: st, nick, demo = false }: { conf
   return (
     <div className="grid gap-4">
       {demo && <p className={`${demoBox} !mb-0`}>{DEMO_NOTE}（保護者の方に届くメールのリンクを開くと、この画面が出ます。下の予定と送り先は、見本です）</p>}
+      {(st.active || demo) && (
+        <div className={`${box} !bg-[#FFF6C4]`}>
+          <h2 className="m-0 text-[19px] font-black">図でみる1枚レポート</h2>
+          <p className="m-0 mt-1 text-[13.5px] leading-relaxed text-[#3A3D55]">入室と集中の時間・学んだ単元と理解度の目安・学びの地図を、1枚の図で見られます。印刷もできます。</p>
+          <a href={demo ? `${MIMAMORI.path}/report?mihon=1` : `${MIMAMORI.path}/report`} onClick={() => trackEvent("mimamori_report_open", { id: demo ? "sample" : "manage" })} className={`${secondary} mt-3 no-underline`}>
+            {demo ? "見本のレポートを見る" : "この週のレポートを見る"}
+          </a>
+        </div>
+      )}
       <div className={`${box} ${st.active ? "" : "!bg-[#FFF8D6]"}`}>
         <h2 className="m-0 text-[19px] font-black">ご契約</h2>
         <p className="m-0 mt-1 text-[14.5px] font-bold leading-relaxed">{st.label}</p>
