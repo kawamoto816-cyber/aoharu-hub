@@ -390,6 +390,8 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   mimamori_report_view: "見守りコース：図でみる1枚レポートを見た（見本をふくむ）",
   mimamori_report_open: "見守りコース：設定ページからレポートを開いた",
   mimamori_report_print: "見守りコース：レポートの印刷をおした",
+  juku_report_view: "教室版：月ごとの学習レポートを開いた（見本をふくむ）",
+  juku_report_print: "教室版：月ごとの学習レポートの印刷をおした",
   price_pick: "料金（場面でえらぶ）：「あと、どのくらい直しますか」をえらび直した",
   home_exam_click: "表紙（入試の直前）：コースへの入口・上の帯をおした",
   toki_home_view: "冬期講習：入口を開いた",

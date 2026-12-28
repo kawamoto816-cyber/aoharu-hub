@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-// 図でみる1枚レポート（components/station/MimamoriReport.tsx）を、印刷のときに A4 たて1枚へ収める。
+// 図でみる1枚レポート（components/station/MimamoriReport.tsx と、教室版の components/juku/MonthReport.tsx）を、印刷のときに A4 たて1枚へ収める。
 // 中身の量（単元の数・地図の ます の数）で高さが変わるので、画面が開いたら、見えない写しで高さを測って、縮める割合を決める。
 // 画面の見た目は変えない（印刷のときの zoom だけ）。測れなかったときは、MimamoriReport が入れた はじめの値（小さめ）のまま。
 // 測り直すとき：書体やスタイルが届いて紙の大きさが変わったとき（ResizeObserver）・印刷の直前（beforeprint）。
@@ -10,7 +10,8 @@ import { useEffect } from "react";
 /** A4 たて（210×297mm）から、余白 7mm ずつを引いた大きさ（CSS の px）。高さは、ブラウザごとの差を見こんで小さめに */
 const PAGE_W = 740;
 const PAGE_H = 1020;
-const STEPS = [0.94, 0.9, 0.86, 0.82, 0.78, 0.74, 0.7, 0.66];
+// 0.66 までで入る紙は、前と同じ割合になる。0.62・0.58 は、それでも入らない紙（教室版の月ごとのレポートで、地図が大きく、課題も多いとき）のため
+const STEPS = [0.94, 0.9, 0.86, 0.82, 0.78, 0.74, 0.7, 0.66, 0.62, 0.58];
 
 export function ReportPrintFit() {
   useEffect(() => {

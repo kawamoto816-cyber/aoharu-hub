@@ -79,6 +79,16 @@ const aiCovered = (app: string, seat: SeatRole) =>
   STUDY_AI[app] ? coversKyoka(seat) : coversSogo(seat);
 const DAY = 86400000;
 
+/**
+ * usage_log の1行を、先生に見せる形に分ける（月ごとの学習レポート lib/team-pass/month-report-store.ts でも使う）。
+ * その席の人の分として数えないものは null。done は、結果まで出した添削・面接練習。
+ */
+export function aiFact(app: string, action: string, seat: SeatRole): { kind: "tensaku" | "mensetsu" | "other"; done: boolean } | null {
+  if (!aiCovered(app, seat)) return null;
+  const group = AI_KIND[app]?.group;
+  return { kind: group ?? "other", done: !!group && DONE_ACTIONS.has(action) };
+}
+
 /** サーバーが1回に返す行数には上限があるので、続きを読みながら最大 20,000 行まで集める */
 export async function readAll<T>(
   page: (

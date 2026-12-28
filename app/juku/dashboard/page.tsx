@@ -19,6 +19,7 @@ import { dashboardUrl, getTeamAccess, listTeacherKeys, TEACHER_URL_MAX } from "@
 import { CLASS_MAX, classInviteUrl, getClassBook, type ClassBook } from "@/lib/team-pass/classes";
 import { dueLabel } from "@/lib/team-pass/kadai";
 import { listKadai, viewKadai, type KadaiView } from "@/lib/team-pass/kadai-store";
+import { monthShort, reportMonths } from "@/lib/team-pass/month-report";
 import { parentReport } from "@/lib/team-pass/report";
 import { isEnded } from "@/lib/team-pass/monthly";
 import { SEAT_KEYS } from "@/lib/team-pass/pricing";
@@ -112,6 +113,7 @@ export default async function JukuDashboardPage({
           seated={seatsActive(pass)}
           d={detail}
           report={part?.missing.length ? null : report}
+          months={reportMonths(at, pass.createdAt).slice(0, 2)}
           kadai={((await loadKadai(pass, pass.users[no - 1])) ?? []).filter((v) => v.people.length > 0)}
         />
       );
@@ -629,6 +631,7 @@ function StudentPage({
   seated,
   d,
   report,
+  months,
   kadai,
 }: {
   k: string;
@@ -639,6 +642,8 @@ function StudentPage({
   d: StudentDetail;
   /** 保護者への報告文の下書き。数字が一部読めなかったときは null */
   report: string | null;
+  /** 月ごとの学習レポートを開ける月（いまの月と、前の月。新しい順） */
+  months: string[];
   /** この生徒に出した課題（新しい順） */
   kadai: KadaiView[];
 }) {
@@ -906,9 +911,31 @@ function StudentPage({
         </>
       )}
 
+      <section id="report1" className="mt-8 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-4">
+        <h2 className="m-0 text-[17px] font-black">月ごとの学習レポート（図でみる1枚）</h2>
+        <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
+          1か月の学習を、保護者の方にわたせる1枚の図にまとめます（学習した日・解いた問題と正解・学んだ単元と理解度の目安・課題と確認テスト・学びの地図）。開いた紙の上で、名前と「先生から」のひとことを打って、印刷・PDFで保存できます。打った文字は、保存されません。
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {months.map((m, i) => (
+            <Link
+              key={m}
+              href={`/juku/report?k=${encodeURIComponent(k)}&s=${d.no}&m=${m}`}
+              className={`flex min-h-[46px] items-center rounded-xl border-[1.5px] border-[#15172B] px-4 text-[14px] font-black no-underline ${i === 0 ? "bg-[#1533B8] text-white" : "bg-white text-[#15172B]"}`}
+            >
+              {monthShort(m)}のレポートを開く{i === 0 ? "（とちゅう）" : ""}
+            </Link>
+          ))}
+          <Link href="/juku/report?mihon=1" className="flex min-h-[46px] items-center px-2 text-[13.5px] font-black text-[#1533B8] underline underline-offset-2">
+            見本を見る
+          </Link>
+        </div>
+        <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D75]">前の月は、開いた先でえらべます（招待コードを出した月から。12か月まで）。</p>
+      </section>
+
       <section
         id="hokoku"
-        className="mt-8 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4"
+        className="mt-6 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4"
       >
         <h2 className="m-0 text-[17px] font-black">保護者への報告文（下書き）</h2>
         <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">

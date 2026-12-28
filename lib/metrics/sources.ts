@@ -74,6 +74,9 @@ export const LEARN_FLOW_EVENTS = [
   "mimamori_report_view",
   "mimamori_report_open",
   "mimamori_report_print",
+  // 教室版の、月ごとの学習レポート（2026-12-28）
+  "juku_report_view",
+  "juku_report_print",
   // 生徒・保護者への見せ方（2026-12-28）。払う人に届く道を数える。2週間ごとの報告に使うので、いちばん上に出す
   "parents_view",
   "parents_grade_pick",

@@ -331,6 +331,14 @@ export async function viewKadai(
   });
 }
 
+/** その人に出した課題のうち、期限がその月（YYYY-MM）のもの。期限の早い順（月ごとの学習レポート lib/team-pass/month-report-store.ts） */
+export async function monthKadai(pass: TeamPass, userId: string, month: string, now = Date.now()): Promise<KadaiView[]> {
+  const list = (await listKadai(pass.code)).filter((t) => t.due.slice(0, 7) === month);
+  const book = await bookFor(pass, list);
+  const tasks = list.filter((t) => targetsOf(pass, t, book).includes(userId));
+  return (await viewKadai(pass, tasks, userId, now)).filter((v) => v.people.length > 0).sort((a, b) => a.task.due.localeCompare(b.task.due) || a.task.at.localeCompare(b.task.at));
+}
+
 /** 期限を過ぎてからも出しておく日数（まだできていない課題だけ） */
 const LATE_DAYS = 30;
 

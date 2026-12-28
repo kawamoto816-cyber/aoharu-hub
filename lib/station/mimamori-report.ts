@@ -160,6 +160,23 @@ export interface MapSubject {
   colored: number;
 }
 
+/** 学びの地図（1つの学校段階の全部の単元） */
+export interface ReportMap {
+  level: SchoolLevel;
+  levelName: string;
+  subjects: MapSubject[];
+  total: number;
+  count: Record<MapState, number>;
+  /** 色がついた割合（%） */
+  pct: number;
+  /** この期間（週・月）に、新しく色がついた数 */
+  fresh: number;
+  /** もう少しの単元（新しい順に3つまで） */
+  more: string[];
+  /** ほかの学校段階・地図に無い単元で、記録があるもの */
+  other: { name: string; count: number }[];
+}
+
 export interface WeekBar {
   monday: string;
   /** 「1/11〜」 */
@@ -185,21 +202,7 @@ export interface Report {
   /** この週に学んだ単元（解いた数の多い順。6つまで） */
   units: ReportUnit[];
   moreUnits: number;
-  map: {
-    level: SchoolLevel;
-    levelName: string;
-    subjects: MapSubject[];
-    total: number;
-    count: Record<MapState, number>;
-    /** 色がついた割合（%） */
-    pct: number;
-    /** この週に、新しく色がついた数 */
-    fresh: number;
-    /** もう少しの単元（新しい順に3つまで） */
-    more: string[];
-    /** ほかの学校段階・地図に無い単元で、記録があるもの */
-    other: { name: string; count: number }[];
-  };
+  map: ReportMap;
   /** これまでの合計（記録のある全部の期間） */
   total: { units: number; solved: number; since: string | null };
 }
@@ -223,6 +226,75 @@ const jstStart = (date: string) => Date.parse(`${date}T00:00:00+09:00`);
 const mdw = (date: string) => `${mdLabel(date)}（${DOW[dowOf(date)]}）`;
 export const spanLabel = (monday: string) => `${mdw(monday)}〜${mdw(addDays(monday, 6))}`;
 const shortGroup = (title: string) => title.replace(/的分野$/, "");
+
+/** ある期間（fromMs から）の記録を、単元ごとにまとめる（解いた数の多い順）。rows は、その期間の記録だけを渡す */
+export function unitsIn(rows: { unit: string; solved: number; correct: number; moshi: number }[], stats: Map<string, UnitStat>, fromMs: number): ReportUnit[] {
+  const byUnit = new Map<string, { solved: number; correct: number; moshi: number }>();
+  for (const l of rows) {
+    const u = byUnit.get(l.unit) ?? { solved: 0, correct: 0, moshi: 0 };
+    u.solved += l.solved;
+    u.correct += Math.min(l.correct, l.solved);
+    u.moshi += l.moshi;
+    byUnit.set(l.unit, u);
+  }
+  return [...byUnit.entries()]
+    .filter(([, u]) => u.solved > 0 || u.moshi > 0)
+    .map(([id, u]): ReportUnit => {
+      const p = placeOf(id);
+      const s = stats.get(id);
+      return { id, name: p?.name ?? "そのほかの学習", where: p ? `${p.subject}・${shortGroup(p.group)}` : "", ...u, pct: s?.pct ?? null, level: s?.level ?? null, fresh: !!s && s.firstMs >= fromMs };
+    })
+    .sort((a, b) => b.solved - a.solved || b.moshi - a.moshi || a.name.localeCompare(b.name, "ja"));
+}
+
+/** 学びの地図を作る。fromMs より後に、はじめて記録がついた単元は「新しく色がついた」と数える */
+export function buildMap(stats: Map<string, UnitStat>, level: SchoolLevel, fromMs: number): ReportMap {
+  const lv = LEVELS.find((l) => l.key === level)!;
+  const count: Record<MapState, number> = { none: 0, start: 0, ok: 0, good: 0 };
+  let fresh = 0;
+  const subjects: MapSubject[] = lv.subjects.map((s) => {
+    let colored = 0;
+    const groups = s.groups.map((g) => ({
+      title: shortGroup(g.title),
+      units: g.units.map((u): MapUnit => {
+        const st = stats.get(u.id);
+        const state = mapStateOf(st);
+        const isFresh = !!st && st.firstMs >= fromMs;
+        count[state]++;
+        if (state !== "none") colored++;
+        if (isFresh) fresh++;
+        return { id: u.id, name: u.name, state, fresh: isFresh };
+      }),
+    }));
+    return { name: s.name, groups, total: groups.reduce((a, g) => a + g.units.length, 0), colored };
+  });
+  const total = count.none + count.start + count.ok + count.good;
+  const coloredAll = total - count.none;
+  const more = [...stats.values()]
+    .filter((s) => s.level === "more" && placeOf(s.id)?.level === level)
+    .sort((a, b) => b.lastMs - a.lastMs)
+    .slice(0, 3)
+    .map((s) => placeOf(s.id)!.name);
+  const otherCount = new Map<string, number>();
+  for (const s of stats.values()) {
+    const p = placeOf(s.id);
+    if (p?.level === level) continue;
+    const name = p ? `${p.levelName}の単元` : "そのほかの学習";
+    otherCount.set(name, (otherCount.get(name) ?? 0) + 1);
+  }
+  return {
+    level,
+    levelName: lv.name,
+    subjects,
+    total,
+    count,
+    pct: total ? Math.round((coloredAll / total) * 100) : 0,
+    fresh,
+    more,
+    // 小学校 → 中学校 → 高校 → そのほか の順
+    other: [...LEVELS.map((l) => `${l.name}の単元`), "そのほかの学習"].filter((name) => otherCount.has(name)).map((name) => ({ name, count: otherCount.get(name)! })),
+  };
+}
 
 export function buildReport(input: ReportInput): Report {
   const { monday, nowMs, config, days } = input;
@@ -272,59 +344,9 @@ export function buildReport(input: ReportInput): Report {
     };
   });
 
-  // この週の単元
-  const byUnit = new Map<string, { solved: number; correct: number; moshi: number }>();
-  for (const l of inWeek) {
-    const u = byUnit.get(l.unit) ?? { solved: 0, correct: 0, moshi: 0 };
-    u.solved += l.solved;
-    u.correct += Math.min(l.correct, l.solved);
-    u.moshi += l.moshi;
-    byUnit.set(l.unit, u);
-  }
-  const weekUnits = [...byUnit.entries()]
-    .filter(([, u]) => u.solved > 0 || u.moshi > 0)
-    .map(([id, u]): ReportUnit => {
-      const p = placeOf(id);
-      const s = stats.get(id);
-      return { id, name: p?.name ?? "そのほかの学習", where: p ? `${p.subject}・${shortGroup(p.group)}` : "", ...u, pct: s?.pct ?? null, level: s?.level ?? null, fresh: !!s && s.firstMs >= from };
-    })
-    .sort((a, b) => b.solved - a.solved || b.moshi - a.moshi || a.name.localeCompare(b.name, "ja"));
-
-  // 学びの地図
-  const level = levelFor(input.grade, stats);
-  const lv = LEVELS.find((l) => l.key === level)!;
-  const count: Record<MapState, number> = { none: 0, start: 0, ok: 0, good: 0 };
-  let fresh = 0;
-  const subjects: MapSubject[] = lv.subjects.map((s) => {
-    let colored = 0;
-    const groups = s.groups.map((g) => ({
-      title: shortGroup(g.title),
-      units: g.units.map((u): MapUnit => {
-        const st = stats.get(u.id);
-        const state = mapStateOf(st);
-        const isFresh = !!st && st.firstMs >= from;
-        count[state]++;
-        if (state !== "none") colored++;
-        if (isFresh) fresh++;
-        return { id: u.id, name: u.name, state, fresh: isFresh };
-      }),
-    }));
-    return { name: s.name, groups, total: groups.reduce((a, g) => a + g.units.length, 0), colored };
-  });
-  const total = count.none + count.start + count.ok + count.good;
-  const coloredAll = total - count.none;
-  const more = [...stats.values()]
-    .filter((s) => s.level === "more" && placeOf(s.id)?.level === level)
-    .sort((a, b) => b.lastMs - a.lastMs)
-    .slice(0, 3)
-    .map((s) => placeOf(s.id)!.name);
-  const otherCount = new Map<string, number>();
-  for (const s of stats.values()) {
-    const p = placeOf(s.id);
-    if (p?.level === level) continue;
-    const name = p ? `${p.levelName}の単元` : "そのほかの学習";
-    otherCount.set(name, (otherCount.get(name) ?? 0) + 1);
-  }
+  // この週の単元と、学びの地図
+  const weekUnits = unitsIn(inWeek, stats, from);
+  const map = buildMap(stats, levelFor(input.grade, stats), from);
 
   const first = rows.length ? Math.min(...rows.map((l) => l.ms)) : null;
   return {
@@ -348,18 +370,7 @@ export function buildReport(input: ReportInput): Report {
     weeks,
     units: weekUnits.slice(0, 6),
     moreUnits: Math.max(0, weekUnits.length - 6),
-    map: {
-      level,
-      levelName: lv.name,
-      subjects,
-      total,
-      count,
-      pct: total ? Math.round((coloredAll / total) * 100) : 0,
-      fresh,
-      more,
-      // 小学校 → 中学校 → 高校 → そのほか の順
-      other: [...LEVELS.map((l) => `${l.name}の単元`), "そのほかの学習"].filter((name) => otherCount.has(name)).map((name) => ({ name, count: otherCount.get(name)! })),
-    },
+    map,
     total: { units: stats.size, solved: [...stats.values()].reduce((a, s) => a + s.solved, 0), since: first === null ? null : jstDate(first) },
   };
 }
@@ -390,46 +401,48 @@ export const pickWeek = (w: string | undefined, weeks: string[]) => (w && weeks.
 /** 見本の週（lib/station/mimamori.ts の sampleMails と同じ週・同じ数字） */
 export const SAMPLE_MONDAY = "2027-01-11";
 
+/** 見本（中学生）の、これまでに学んだ単元：[単元, 解いた数, 正解の数] */
+export const SAMPLE_BEFORE: readonly (readonly [string, number, number])[] = [
+  ["j-math-1-seifu", 30, 28],
+  ["j-math-1-moji", 26, 22],
+  ["j-math-1-hoteishiki", 34, 30],
+  ["j-math-1-hirei", 22, 15],
+  ["j-math-1-heimen", 18, 15],
+  ["j-math-1-kukan", 12, 8],
+  ["j-math-1-data", 8, 7],
+  ["j-math-2-shiki", 24, 21],
+  ["j-en-1-be", 20, 19],
+  ["j-en-1-ippan", 24, 21],
+  ["j-en-1-meishi", 14, 10],
+  ["j-en-1-daimeishi", 12, 11],
+  ["j-en-1-gimonshi", 16, 9],
+  ["j-en-1-can", 10, 9],
+  ["j-en-1-shinkokei", 12, 8],
+  ["j-en-1-kakokei", 18, 15],
+  ["j-en-2-kako-shinko", 10, 9],
+  ["j-en-2-mirai", 14, 10],
+  ["j-ja-1-kanji", 20, 17],
+  ["j-ja-1-bunpo-tani", 10, 7],
+  ["j-ja-1-bunpo-hinshi", 8, 4],
+  ["j-ja-2-kanji", 12, 10],
+  ["j-sci-1-shokubutsu-bunrui", 12, 11],
+  ["j-sci-1-busshitsu", 10, 7],
+  ["j-sci-1-hikari", 14, 8],
+  ["j-sci-2-genshi", 10, 9],
+  ["j-sci-2-kagaku-henka", 4, 2],
+  ["j-soc-geo-sekai-sugata", 12, 11],
+  ["j-soc-geo-nihon-sugata", 10, 8],
+  ["j-soc-hist-bunmei", 8, 6],
+  ["j-soc-hist-nihon-naritachi", 3, 2],
+];
+
 function sampleChu(): Report {
   const monday = SAMPLE_MONDAY;
   const at = (date: string, hm: string) => `${date}T${hm}:00+09:00`;
   const log: ReportLog[] = [];
   const add = (date: string, hm: string, unit: string, solved: number, correct: number, moshi = 0) => log.push({ at: at(date, hm), unit, solved, correct, moshi });
-  // これまで（前の週まで）に学んだ単元：[単元, 解いた数, 正解の数]
-  const before: [string, number, number][] = [
-    ["j-math-1-seifu", 30, 28],
-    ["j-math-1-moji", 26, 22],
-    ["j-math-1-hoteishiki", 34, 30],
-    ["j-math-1-hirei", 22, 15],
-    ["j-math-1-heimen", 18, 15],
-    ["j-math-1-kukan", 12, 8],
-    ["j-math-1-data", 8, 7],
-    ["j-math-2-shiki", 24, 21],
-    ["j-en-1-be", 20, 19],
-    ["j-en-1-ippan", 24, 21],
-    ["j-en-1-meishi", 14, 10],
-    ["j-en-1-daimeishi", 12, 11],
-    ["j-en-1-gimonshi", 16, 9],
-    ["j-en-1-can", 10, 9],
-    ["j-en-1-shinkokei", 12, 8],
-    ["j-en-1-kakokei", 18, 15],
-    ["j-en-2-kako-shinko", 10, 9],
-    ["j-en-2-mirai", 14, 10],
-    ["j-ja-1-kanji", 20, 17],
-    ["j-ja-1-bunpo-tani", 10, 7],
-    ["j-ja-1-bunpo-hinshi", 8, 4],
-    ["j-ja-2-kanji", 12, 10],
-    ["j-sci-1-shokubutsu-bunrui", 12, 11],
-    ["j-sci-1-busshitsu", 10, 7],
-    ["j-sci-1-hikari", 14, 8],
-    ["j-sci-2-genshi", 10, 9],
-    ["j-sci-2-kagaku-henka", 4, 2],
-    ["j-soc-geo-sekai-sugata", 12, 11],
-    ["j-soc-geo-nihon-sugata", 10, 8],
-    ["j-soc-hist-bunmei", 8, 6],
-    ["j-soc-hist-nihon-naritachi", 3, 2],
-  ];
-  before.forEach(([unit, n, ok], i) => add(addDays(monday, -7 - (i % 20)), "19:20", unit, n, ok));
+  // これまで（前の週まで）の記録
+  SAMPLE_BEFORE.forEach(([unit, n, ok], i) => add(addDays(monday, -7 - (i % 20)), "19:20", unit, n, ok));
   // 前の3週の集中（分）と、この週（月・水・金。合わせて172分）
   const cycles: CycleFact[] = [];
   const focus = (date: string, hm: string, min: number) => cycles.push({ atMs: Date.parse(at(date, hm)), focusSec: min * 60, completed: true });
