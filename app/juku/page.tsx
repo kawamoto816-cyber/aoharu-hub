@@ -490,6 +490,19 @@ export default function JukuPage() {
               "単元と期限を決めて出すと、生徒さんのページのいちばん上に出ます。単元模試などの記録から、「できた・とちゅう・まだ」が自動で分かれます。",
             ],
             [
+              "画面で解く確認テスト",
+              "単元をえらんで課題として出すと、1つの単元につき4問のテストが生徒さんに届きます。採点は自動で、点が先生用のページに集まります。",
+            ],
+            [
+              "月ごとの学習レポート",
+              "学習した日・学んだ単元・理解度の目安・課題と確認テストを、塾名入りの1枚の図にまとめます。1人ずつでも、まとめてでも印刷して、保護者の方にわたせます。",
+              "/juku/report?mihon=1",
+            ],
+            [
+              "クラス分けと、先生ごとのURL",
+              "クラスごとに、名簿・課題・レポートをしぼれます。先生用のページのURLは、先生ごとに分けて出せて、いつでも止める・作り直すことができます。",
+            ],
+            [
               "保護者への報告文の下書き",
               "期間を選ぶと、取り組んだ回数や正解の割合から、報告文の下書きができます。先生が直して、コピーして使います。",
             ],
@@ -501,7 +514,7 @@ export default function JukuPage() {
               "印刷して配れる1枚",
               "先生向けの「面接練習のはじめ方」と、生徒さん向けの「添削と面接練習の使い方」を用意しています。",
             ],
-          ].map(([t, d]) => (
+          ].map(([t, d, href]) => (
             <li
               key={t}
               className="rounded-xl border-[1.5px] border-[#15172B] bg-white p-3.5"
@@ -510,6 +523,14 @@ export default function JukuPage() {
               <span className="mt-1 block text-[13px] leading-relaxed text-[#3A3D55]">
                 {d}
               </span>
+              {href && (
+                <Link
+                  href={href}
+                  className="mt-1 inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8] underline underline-offset-2"
+                >
+                  見本を見る →
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -716,7 +737,7 @@ export default function JukuPage() {
           <ul className="m-0 mt-2 list-disc space-y-1 pl-5 text-[13.5px] leading-relaxed">
             <li>
               <b>先生のしくみ</b>
-              ：生徒の一覧、課題（今週の単元）、保護者への報告文の下書き、表の保存、生徒のページ。
+              ：生徒の一覧（クラス分け）、課題と確認テスト、月ごとの学習レポート、保護者への報告文の下書き、表の保存、生徒のページ。
             </li>
             <li>
               <b>コースとして使えること</b>

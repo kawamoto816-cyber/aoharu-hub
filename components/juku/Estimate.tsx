@@ -125,7 +125,7 @@ export function Estimate({
 
           <h2 className="mb-0 mt-7 text-[18px] font-black print:mt-4">ふくまれるもの</h2>
           <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[14px] leading-relaxed">
-            <li>先生用ダッシュボード（生徒ごとの記録、保護者への報告文の下書き、表の保存）と、生徒のページ、コースのしおり。</li>
+            <li>先生用ダッシュボード（生徒ごとの記録、クラス分け、課題と確認テスト、月ごとの学習レポート、保護者への報告文の下書き、表の保存）と、生徒のページ、コースのしおり。</li>
             {SEAT_KEYS.filter((k) => est.seats[k] > 0).map((k) => (
               <li key={k}>
                 {SEATS[k].name}（{est.seats[k]}人）：先生のページに、{SEATS[k].sees}が出ます。{SEATS[k].uses}。
