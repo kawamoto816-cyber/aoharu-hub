@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BinDoc, BinSection } from "@/components/station/BinDoc";
 import { TrackedLink } from "@/components/TrackedLink";
+import { JISHU, jishuLive } from "@/lib/station/brand";
 import { BIN, BIN_TIMETABLE, NEXT } from "@/lib/station/gakushubin";
 
 // /station/gakushubin：ラーニングトレインの保護者向けご案内。いまは募集なし（lib/station/gakushubin.ts の NEXT）。
@@ -115,7 +116,7 @@ export default function Page() {
             アオハル冬期講習（0円・14日の時間割）
           </TrackedLink>
           <TrackedLink href="/station/room" event="bin_free_click" params={{ to: "room" }} className="inline-flex min-h-[44px] items-center rounded-full border border-indigo-600 bg-white px-6 text-sm font-bold text-indigo-700">
-            無料の自習室 アオハルーム
+            {jishuLive() ? `無料のオンライン自習室「${JISHU.free}」` : "無料の自習室 アオハルーム"}
           </TrackedLink>
         </div>
         <p className="mt-4 text-xs text-slate-600">

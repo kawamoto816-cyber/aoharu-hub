@@ -1,6 +1,7 @@
 # アオハルラーンの表紙「開いている本棚」（2026-12-28 じゅんさんの依頼：/learn の UI/UX の見直し）
 
-確認用：`/learn/v2`（検索に出ない）。OK が出たら `lib/toc/flags.ts` の `TOC_LIVE.learnTop` を true にすると、`/learn` がこの形になる（題・説明文は変わらない）。
+**2026-12-29 に、`/learn` をこの形に切りかえた**（じゅんさん「１から６まで全て切り替えてください」。`lib/toc/flags.ts` の `TOC_LIVE.learnTop`。題・説明文は変えていない）。
+前の形にもどすときは、`learnTop` を false にする（前の形は `app/learn/page.tsx` に残っている）。確認用の `/learn/v2`（検索に出ない）は、同じ中身。
 
 ## 考え方
 

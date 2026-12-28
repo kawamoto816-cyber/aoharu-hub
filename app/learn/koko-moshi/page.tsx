@@ -2,6 +2,8 @@ import { TrackedLink } from "@/components/TrackedLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SeriesPage } from "@/components/exam/SeriesPage";
+import { JISHU, jishuLive } from "@/lib/station/brand";
+import { MIMAMORI } from "@/lib/station/mimamori";
 
 // /learn/koko-moshi: 公立高校入試模試 (中3向け)。公立高校入試型 (lib/exam) の5教科を、第1回〜の回にして出す。
 
@@ -34,10 +36,17 @@ export default function KokoMoshiPage() {
           <Link href="/station/course/koko" className="mt-2 inline-flex min-h-[40px] items-center rounded-[10px] border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 text-[13px] font-black text-[#15172B] no-underline">
             計画を作る →
           </Link>
-          <p className="m-0 mt-3 border-t border-[#E4E2D8] pt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
-            保護者の方へ：決まった時刻に集まって学ぶ、見守りつきのオンライン自習便があります。
-            <TrackedLink href="/station" event="bin_link_click" params={{ location: "koko_moshi" }} className="ml-1 font-black text-[#1533B8]">アオハル ラーニングトレインを見る →</TrackedLink>
-          </p>
+          {jishuLive() ? (
+            <p className="m-0 mt-3 border-t border-[#E4E2D8] pt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
+              保護者の方へ：決めた時刻の入室と学習の記録がメールで届く「{JISHU.paid}」があります（人は同席しません{MIMAMORI.open ? "" : "。お申し込みの受付は、準備中です"}）。
+              <TrackedLink href={JISHU.mimamori} event="jishu_cta_click" params={{ to: "mimamori", place: "koko_moshi" }} className="ml-1 font-black text-[#1533B8]">{JISHU.paid}のご案内を見る →</TrackedLink>
+            </p>
+          ) : (
+            <p className="m-0 mt-3 border-t border-[#E4E2D8] pt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
+              保護者の方へ：決まった時刻に集まって学ぶ、見守りつきのオンライン自習便があります。
+              <TrackedLink href="/station" event="bin_link_click" params={{ location: "koko_moshi" }} className="ml-1 font-black text-[#1533B8]">アオハル ラーニングトレインを見る →</TrackedLink>
+            </p>
+          )}
         </aside>
         </>
       }

@@ -3,6 +3,7 @@ import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { ShareToChild } from "@/components/ShareToChild";
 import { TrackedLink } from "@/components/TrackedLink";
 import { VoiceList } from "@/components/voices/VoiceList";
+import { jishuLive } from "@/lib/station/brand";
 import { BIN, NEXT } from "@/lib/station/gakushubin";
 import { seasonPrice, yen, SEASON_ENDS_LABEL } from "@/lib/aoharu-entitlements/config/season-price";
 
@@ -100,7 +101,8 @@ export function BinForParents() {
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
           「{BIN.name}」は、決まった時刻にオンラインの自習室に集まり、見守り役のもとで90分学ぶサービスです。乗ったかどうか、何問解いたかを、その日のうちに保護者の方へお届けします。いまは募集をしていません。次は、無料の体験を{NEXT.trial}に予定しています。
         </p>
-        <TrackedLink href="/station" event="bin_link_click" params={{ location: "parents" }} className="mt-4 inline-block text-sm font-bold text-indigo-600 underline underline-offset-2">
+        {/* 入口（/station）は、2026-12-29 からオンライン自習室のページ。ラーニングトレインのご案内は /station/gakushubin */}
+        <TrackedLink href={jishuLive() ? "/station/gakushubin" : "/station"} event="bin_link_click" params={{ location: "parents" }} className="mt-4 inline-block text-sm font-bold text-indigo-600 underline underline-offset-2">
           ラーニングトレインのくわしい内容を見る →
         </TrackedLink>
         {/* アオハルステーションの無料の部分（2026-11-29）。記録のページと、保護者・先生の窓口 */}

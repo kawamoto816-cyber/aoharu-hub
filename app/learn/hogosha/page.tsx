@@ -6,7 +6,9 @@ import { SendRow } from "@/components/season/SendRow";
 import { TOKI_HOME } from "@/lib/course/toki";
 import { reportHref } from "@/lib/report/card";
 import { BIN, NEXT } from "@/lib/station/gakushubin";
+import { JISHU, jishuLive } from "@/lib/station/brand";
 import { COURSE_PRICE_JPY } from "@/lib/station/course-kinds";
+import { MIMAMORI } from "@/lib/station/mimamori";
 
 // /learn/hogosha：保護者の方への3画面（2026-12-16 戦略キュー S41）。
 //   ① お子さんがすること ② 届く記録 ③ 無料と有料の線。
@@ -88,6 +90,12 @@ export default function HogoshaPage() {
         </p>
         <p className="m-0 mt-4 text-[14px] font-black text-[#1533B8]">有料（必要なときだけ）</p>
         <ul className="m-0 mt-1.5 grid list-none gap-2 p-0">
+          {jishuLive() && (
+            <li className="rounded-[12px] bg-[#F6F5EE] px-3.5 py-2.5 text-[14px] leading-relaxed">
+              <b>{JISHU.paid}</b>（小学生〜高校生）決めた時刻にオンライン自習室に入ったかを記録し、未着のお知らせ・当日の報告・週の報告を、保護者の方にメールで届けます。毎週、図でみる1枚レポートも。月額{yen(MIMAMORI.priceJpy)}円（税込）・いつでも解約。人は同席しません{MIMAMORI.open ? "" : "。お申し込みの受付は、準備中です"}
+              <Link href={JISHU.mimamori} className="ml-1 text-[#1533B8] underline underline-offset-2">くわしく</Link>
+            </li>
+          )}
           <li className="rounded-[12px] bg-[#F6F5EE] px-3.5 py-2.5 text-[14px] leading-relaxed">
             <b>{BIN.name}</b>（中学生）決まった時刻に、見守りつきで90分学ぶオンラインの自習便。いまは募集をしていません。次は{NEXT.season}の予定です
             <Link href="/station/gakushubin" className="ml-1 text-[#1533B8] underline underline-offset-2">くわしく</Link>

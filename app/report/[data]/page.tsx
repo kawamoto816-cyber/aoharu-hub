@@ -5,6 +5,8 @@ import { Rich, plain } from "@/components/lecture/Rich";
 import { ReportShare, ReportViewPing } from "@/components/report/ReportShare";
 import { LECTURES, getLecture, lectureHref, lectureUnitInfo } from "@/lib/lecture";
 import { decodeReport, REPORT_HOME, type ReportItem } from "@/lib/report/card";
+import { JISHU, jishuLive } from "@/lib/station/brand";
+import { MIMAMORI } from "@/lib/station/mimamori";
 
 // /report/<data>：成果カード（2026-12-16 戦略キュー S20〜S22）。
 // 単元ページの「家の人に見せるカードを作る」から来る。中身はリンクの中（data）にだけあり、サーバーには保存しない。
@@ -182,14 +184,24 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               <span>教材を見る（無料）</span>
               <span aria-hidden="true">→</span>
             </Link>
-            {hasChu && (
-              <Link href="/station/gakushubin" className="flex min-h-[48px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-2 text-[14.5px] font-black text-[#15172B] no-underline">
+            {jishuLive() ? (
+              <Link href={JISHU.mimamori} className="flex min-h-[48px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-2 text-[14.5px] font-black text-[#15172B] no-underline">
                 <span>
-                  <span className="block text-[12px] font-bold text-[#3A3D55]">中学生・有料</span>
-                  決まった時刻に集まって学ぶ、見守りつきのオンライン自習「ラーニングトレイン」
+                  <span className="block text-[12px] font-bold text-[#3A3D55]">小学生〜高校生・有料{MIMAMORI.open ? "" : "（お申し込みの受付は、準備中です）"}</span>
+                  決めた時刻の入室と学習の記録が、メールで届く「{JISHU.paid}」
                 </span>
                 <span aria-hidden="true">→</span>
               </Link>
+            ) : (
+              hasChu && (
+                <Link href="/station/gakushubin" className="flex min-h-[48px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-2 text-[14.5px] font-black text-[#15172B] no-underline">
+                  <span>
+                    <span className="block text-[12px] font-bold text-[#3A3D55]">中学生・有料</span>
+                    決まった時刻に集まって学ぶ、見守りつきのオンライン自習「ラーニングトレイン」
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              )
             )}
             {hasKo && (
               <Link href="/station/course" className="flex min-h-[48px] items-center justify-between gap-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-2 text-[14.5px] font-black text-[#15172B] no-underline">
