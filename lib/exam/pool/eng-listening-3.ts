@@ -30,7 +30,7 @@ const item = (id: string, d: 1 | 2 | 3, seconds: number, prompt: string, opts: F
 });
 
 const s1 = (id: string, d: 1 | 2 | 3, audio: string, opts: Four, why: Four, point: string, how: string) => item(`s-${id}`, d, 40, `英文を聞き、その内容に最も近いものを選べ。\n〔放送〕${audio}〔/放送〕`, opts, why, point, how);
-const d2 = (id: string, d: 1 | 2 | 3, talk: string, ask: string, opts: Four, why: Four, point: string, how: string) => item(`d-${id}`, d, 60, `対話を聞き、問いに答えよ。\n〔放送〕\n${talk}\n〔/放送〕\n問い：${ask}`, opts, why, point, how);
+export const d2 = (id: string, d: 1 | 2 | 3, talk: string, ask: string, opts: Four, why: Four, point: string, how: string) => item(`d-${id}`, d, 60, `対話を聞き、問いに答えよ。\n〔放送〕\n${talk}\n〔/放送〕\n問い：${ask}`, opts, why, point, how);
 export const c3 = (id: string, d: 2 | 3, scene: string, conds: string, audio: string, opts: Four, why: Four, how: string) => item(`c-${id}`, d, 110, `${scene}、条件は次の3つです。\n${conds}\n4つの説明を聞き、条件をすべて満たすものを選べ。\n〔放送1回〕\n${audio}\n〔/放送〕`, opts, why, "条件ごとに○×をつけ、3つとも○を選ぶ", how, "条件を横、4つの候補を縦にした{{表}}を作って待ちます。放送は1回だけです。");
 
 // ---- l1 短い発話 (30問) ----
