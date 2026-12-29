@@ -1,3 +1,5 @@
+import { shiTasu } from "./kankan-shi-kit";
+import { SEKAISHI } from "./kankan-sekaishi-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -406,5 +408,5 @@ export const U_GAKUSHUIN_SEKAISHI: UnivExam = {
     { title: "第2問　近世", lead: LEAD, count: [13, 13], mix: [0.3, 0.5, 0.2], points: 33, prefer: "material", poolTag: `${K}:2` },
     { title: "第3問　近現代", lead: LEAD, count: [13, 13], mix: [0.3, 0.5, 0.2], points: 34, prefer: "material", poolTag: `${K}:3` },
   ],
-  pool: [...T1, ...T2, ...T3],
+  pool: [...T1, ...T2, ...T3, ...shiTasu(SEKAISHI, "gakushuin-sekaishi")],
 };

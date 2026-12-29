@@ -1,3 +1,4 @@
+import { gakushuinKokugo } from "./kankan-kokugo-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -433,5 +434,5 @@ export const U_GAKUSHUIN_KOKUGO: UnivExam = {
     { title: "第2問　小説・随筆", lead: LEAD, count: [7, 7], mix: [0.2, 0.5, 0.3], points: 45, prefer: "material", poolTag: `${K}:2` },
     { title: "第3問　古文", lead: LEAD, count: [9, 9], mix: [0.3, 0.5, 0.2], points: 45, prefer: "material", poolTag: `${K}:3` },
   ],
-  pool: [...T1, ...T2, ...T3],
+  pool: [...T1, ...T2, ...T3, ...gakushuinKokugo()],
 };

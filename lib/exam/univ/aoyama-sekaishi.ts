@@ -1,3 +1,5 @@
+import { shiTasu } from "./kankan-shi-kit";
+import { SEKAISHI } from "./kankan-sekaishi-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -595,5 +597,5 @@ export const U_AOYAMA_SEKAISHI: UnivExam = {
     { title: "第2問　古代から近世のヨーロッパ", lead: "次の文章を読み、問いに答えよ。", count: [8, 9], mix: [0.2, 0.5, 0.3], points: 33, prefer: "material", poolTag: `${K}:2` },
     { title: "第3問　近代の欧米とアジア・アフリカ", lead: "次の文章を読み、問いに答えよ。", count: [8, 9], mix: [0.2, 0.5, 0.3], points: 34, prefer: "material", poolTag: `${K}:3` },
   ],
-  pool: [...T1, ...T2, ...T3],
+  pool: [...T1, ...T2, ...T3, ...shiTasu(SEKAISHI, "aoyama-sekaishi")],
 };

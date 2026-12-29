@@ -1,0 +1,93 @@
+import type { UnivExam } from "./types";
+import type { ExamPoolSection } from "../pool/types";
+
+// 旧帝大・神戸・東京科学大の 理科・地理・地学・英語 は、1つの大問に題が2〜3つずつしかなく、第3回からは同じ題がくり返していた (2026-12-29)。
+// どの大学の題もアオハルの書き下ろしで、問いの数と形がそろっているので、同じ分野の大問どうしで題を貸し合う（題がふえるだけで、時間・大問の並び・配点は変わらない）。
+//   - 仲間 (GROUPS) = 同じ分野の大問の poolTag。":" のあとに / で、題の名前の条件を書ける
+//   - 1つの模試の中で、同じ題を2つの大問に入れない。同じ名前の題も入れない
+//   - 国公立47の「部品方式」(parts.ts) は、もとの題から組むので、ここの影響を受けない
+
+const HEAT = /気体|熱/;
+const WAVE = /干渉|回折|弦|気柱|ドップラー/;
+type M = string | [string, RegExp];
+/** in: 題を借りる大問（省略＝from と同じ）、from: 題を貸す大問 */
+const GROUPS: { in?: M[]; from: M[] }[] = [
+  // 物理
+  { from: ["todai-butsuri:1", "handai-butsuri:1", "hokudai-butsuri:1", "kagakudai-butsuri:1", "kobe-butsuri:1", "kyushu-butsuri:1", "nagoya-butsuri:1", "tohoku-butsuri:1"] },
+  { from: ["todai-butsuri:2", "handai-butsuri:2", "hokudai-butsuri:2", "kagakudai-butsuri:2", "kobe-butsuri:2", "kyodai-butsuri:2", "kyushu-butsuri:2", "nagoya-butsuri:2", "tohoku-butsuri:2"] },
+  { from: ["todai-butsuri:3", "handai-butsuri:3", "hokudai-butsuri:3", "kyushu-butsuri:3", "nagoya-butsuri:3", "tohoku-butsuri:3"] },
+  { in: ["kobe-butsuri:3", "kyodai-butsuri:3"], from: [["handai-butsuri:3", HEAT], ["hokudai-butsuri:3", HEAT], ["kyushu-butsuri:3", HEAT], ["nagoya-butsuri:3", HEAT], ["tohoku-butsuri:3", HEAT]] },
+  { in: ["kagakudai-butsuri:3"], from: [["handai-butsuri:3", WAVE], ["hokudai-butsuri:3", WAVE], ["kyushu-butsuri:3", WAVE], ["nagoya-butsuri:3", WAVE], ["tohoku-butsuri:3", WAVE]] },
+  // 化学
+  { from: ["todai-kagaku:1", "handai-kagaku:1", "handai-kagaku:2", "hokudai-kagaku:1", "kagakudai-kagaku:1", "kobe-kagaku:1", "kyodai-kagaku:1", "kyodai-kagaku:2", "kyushu-kagaku:1", "nagoya-kagaku:1", "tohoku-kagaku:1"] },
+  { from: ["todai-kagaku:2", "handai-kagaku:3", "hokudai-kagaku:2", "kagakudai-kagaku:2", "kobe-kagaku:2", "kyodai-kagaku:3", "kyushu-kagaku:2", "nagoya-kagaku:2", "tohoku-kagaku:2"] },
+  { from: ["todai-kagaku:3", "handai-kagaku:4", "hokudai-kagaku:3", "kagakudai-kagaku:3", "kobe-kagaku:3", "kyodai-kagaku:4", "kyushu-kagaku:3", "nagoya-kagaku:3", "tohoku-kagaku:3"] },
+  // 生物
+  { from: ["kyodai-seibutsu:1", "kyushu-seibutsu:1", "nagoya-seibutsu:1"] },
+  { from: ["todai-seibutsu:1", "handai-seibutsu:1", "kobe-seibutsu:2", "kyodai-seibutsu:2", "kyushu-seibutsu:2", "nagoya-seibutsu:2", "hokudai-seibutsu:1"] },
+  { from: ["handai-seibutsu:2", "hokudai-seibutsu:2", "kobe-seibutsu:1", "kyodai-seibutsu:4", ["kyushu-seibutsu:3", /血糖/], "tohoku-seibutsu:1"] },
+  { from: ["todai-seibutsu:2", "handai-seibutsu:3", "tohoku-seibutsu:2"] },
+  { from: ["todai-seibutsu:3", "handai-seibutsu:4", "hokudai-seibutsu:3", "kobe-seibutsu:4", "nagoya-seibutsu:3", "tohoku-seibutsu:3", ["kyushu-seibutsu:3", /窒素/]] },
+  { from: ["kobe-seibutsu:3", "kyodai-seibutsu:3"] },
+  // 地学
+  { from: ["todai-chigaku:3", "hokudai-chigaku:1", "kobe-chigaku:1", "kyushu-chigaku:1", "nagoya-chigaku:1", "tohoku-chigaku:1", "kyodai-chigaku:3"] },
+  { from: ["todai-chigaku:2", "hokudai-chigaku:2", "kobe-chigaku:3", "kyushu-chigaku:2", "nagoya-chigaku:2", "tohoku-chigaku:2"] },
+  { from: ["todai-chigaku:1", "hokudai-chigaku:3", "kyushu-chigaku:3", "kyodai-chigaku:1", "tohoku-chigaku:3"] },
+  { from: ["kobe-chigaku:2", "kyodai-chigaku:4", ["hokudai-chigaku:1", /マグマ/]] },
+  { from: ["nagoya-chigaku:3", ["hokudai-chigaku:3", /歴史/], ["kobe-chigaku:2", /歴史/], ["todai-chigaku:3", /地層/]] },
+  // 地理
+  { from: ["todai-chiri:1", "hokudai-chiri:1", "kyushu-chiri:1", "nagoya-chiri:1", "kyodai-chiri:2"] },
+  { from: ["todai-chiri:2", "hokudai-chiri:2", "kyushu-chiri:2", "nagoya-chiri:3"] },
+  { from: ["todai-chiri:3", "hokudai-chiri:3", "kyushu-chiri:3", "nagoya-chiri:2"] },
+  { from: ["hokudai-chiri:4", "kyushu-chiri:4", "nagoya-chiri:4", "kyodai-chiri:4"] },
+  // 日本史・世界史 (小問3つの大問どうし)
+  { in: ["hokudai-nihonshi:1"], from: ["kyushu-nihonshi:1", "kyushu-nihonshi:2", "nagoya-nihonshi:2"] },
+  { in: ["kyushu-nihonshi:1"], from: [["nagoya-nihonshi:2", /律令/], ["hokudai-nihonshi:1", /律令/]] },
+  { in: ["kyushu-nihonshi:2"], from: [["nagoya-nihonshi:2", /武家/], ["hokudai-nihonshi:1", /戦国/]] },
+  { in: ["nagoya-nihonshi:2"], from: ["kyushu-nihonshi:1", "kyushu-nihonshi:2", "hokudai-nihonshi:1"] },
+  { from: ["hokudai-nihonshi:2", "kyushu-nihonshi:3", "nagoya-nihonshi:3"] },
+  { in: ["hokudai-nihonshi:3"], from: [["kyushu-nihonshi:4", /憲法/], ["nagoya-nihonshi:4", /大正/]] },
+  { in: ["hokudai-nihonshi:4"], from: [["kyushu-nihonshi:4", /成長/], ["nagoya-nihonshi:4", /占領/]] },
+  { in: ["kyushu-nihonshi:4", "nagoya-nihonshi:4"], from: ["hokudai-nihonshi:3", "hokudai-nihonshi:4", "kyushu-nihonshi:4", "nagoya-nihonshi:4"] },
+  { from: ["kyushu-sekaishi:3", "nagoya-sekaishi:3"] },
+  { in: ["hokudai-sekaishi:3", "nagoya-sekaishi:4"], from: ["hokudai-sekaishi:3", "nagoya-sekaishi:4", ["kyushu-sekaishi:4", /東南/]] },
+  { in: ["kyushu-sekaishi:4", "hokudai-sekaishi:4"], from: ["hokudai-sekaishi:4", "nagoya-sekaishi:4", "kyushu-sekaishi:4"] },
+  { in: ["nagoya-sekaishi:2"], from: [["kyushu-sekaishi:2", /宗教改革/]] },
+  // 英語 (長文の論説・和文英訳)
+  { in: ["tohoku-eigo:1", "kyushu-eigo:1", "nagoya-eigo:1", "kobe-eigo:1"], from: ["tohoku-eigo:1", "kyushu-eigo:1", "nagoya-eigo:1"] },
+  { in: ["tohoku-eigo:2", "kyushu-eigo:2", "nagoya-eigo:2", "kobe-eigo:2"], from: ["tohoku-eigo:2", "nagoya-eigo:2"] },
+  { in: ["tohoku-eigo:4", "kyushu-eigo:5", "hokudai-eigo:3"], from: ["tohoku-eigo:4", "kyushu-eigo:5", "hokudai-eigo:3", "kyodai-eigo:3", "handai-eigo:4"] },
+];
+const MAX = 4;
+const bare = (s?: string) => (s ?? "").replace(/^第\d+問　/, "");
+
+export function lendQuestions(exams: UnivExam[]): UnivExam[] {
+  const byTag = new Map<string, ExamPoolSection[]>();
+  for (const e of exams) for (const p of e.pool) byTag.set(p.tag, [...(byTag.get(p.tag) ?? []), p]);
+  const get = (m: M) => { const [tag, re] = typeof m === "string" ? [m, null] : m; return (byTag.get(tag) ?? []).filter((p) => !re || re.test(p.section.title ?? "")); };
+  return exams.map((e) => {
+    const titles = new Set(e.pool.map((p) => bare(p.section.title)));
+    const used = new Set<ExamPoolSection>();
+    const extra: ExamPoolSection[] = [];
+    for (const s of e.sections) {
+      const gs = GROUPS.filter((g) => (g.in ?? g.from).some((m) => (typeof m === "string" ? m : m[0]) === s.poolTag));
+      const other = gs.flatMap((g) => g.from).filter((m) => !(typeof m === "string" ? m : m[0]).startsWith(`${e.key}:`));
+      if (!other.length) continue;
+      // 大学ごとに、ちがう所から順に借りる
+      const at = exams.indexOf(e) % other.length;
+      const lists = [...other.slice(at), ...other.slice(0, at)].map(get);
+      let k = 0;
+      for (let i = 0; i < 6 && k < MAX; i++) {
+        for (const xs of lists) {
+          const p = xs[i];
+          if (!p || k >= MAX || used.has(p) || p.section.questions.length < s.count[0] || titles.has(bare(p.section.title))) continue;
+          used.add(p);
+          titles.add(bare(p.section.title));
+          k++;
+          extra.push({ ...p, tag: s.poolTag!, section: { ...p.section, title: bare(p.section.title), id: `${e.key}-n-${p.section.id ?? p.section.title}` } });
+        }
+      }
+    }
+    return extra.length ? { ...e, pool: [...e.pool, ...extra] } : e;
+  });
+}

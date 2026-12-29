@@ -64,7 +64,7 @@ export interface Shi { id: string; unit: string; title: string; body: string; it
 const LEAD = "次の文章・史料を読み、空欄・下線部などに関する問いに答えよ。";
 
 export function shiPool(sets: Shi[], univ: string): ExamPoolSection[] {
-  const write = /^(doshisha|ritsumei)/.test(univ);
+  const write = /^(doshisha|ritsumei|gakushuin|chuo|rikkyo)/.test(univ);
   return sets.flatMap((s) => s.uses.filter((x) => x.univ === univ).map((x) => {
     const use = x.ask ? x.ask.map((k) => { const it = s.items.find((q) => q.id === k); if (!it) throw new Error(`${s.id}: ${k} がない`); return it; }) : s.items.filter((q) => !(x.skip ?? []).includes(q.id));
     const on = new Set(use.map((q) => q.id));
@@ -89,3 +89,20 @@ export function shiPool(sets: Shi[], univ: string): ExamPoolSection[] {
     } as ExamPoolSection;
   }));
 }
+
+/** 学習院・MARCH の日本史・世界史に、同じ文章の題を足す（大学 → 大問ごとの題の id） */
+const TASU: Record<string, string[][]> = {
+  "gakushuin-nihonshi": [["ritsuryo", "genko", "ikki"], ["genroku", "tenpo", "kasei", "kaikoku"], ["kenpo", "nisshin", "jugonen"]],
+  "aoyama-nihonshi": [["insei", "ritsuryo", "ikki"], ["kasei", "genroku", "kaikoku"], ["nisshin", "dokuritsu", "kenpo"]],
+  "chuo-nihonshi": [["dokuritsu", "jugonen"], ["ritsuryo", "insei"], ["genko", "ikki"], ["genroku", "tenpo"], ["kenpo", "nisshin"]],
+  "rikkyo-nihonshi": [["ikki", "genroku"], ["kaikoku", "jugonen"]],
+  "gakushuin-sekaishi": [["kan", "frank", "iran", "mongol"], ["osman", "renais", "minshin2", "gin"], ["sangyo", "indo", "kyoko", "usa20"]],
+  "aoyama-sekaishi": [["kan", "mongol", "minshin2"], ["frank", "renais"], ["sangyo", "indo", "bismarck"]],
+  "chuo-sekaishi": [["usa20", "indo"], ["iran", "frank"], ["mongol", "osman"], ["bismarck", "kyoko"]],
+  "rikkyo-sekaishi": [["mongol", "frank"], ["sangyo", "kyoko"]],
+};
+export const shiTasu = (sets: Shi[], univ: string) => shiPool((TASU[univ] ?? []).flatMap((ids, i) => ids.map((id) => {
+  const s = sets.find((x) => x.id === id);
+  if (!s) throw new Error(`${univ}: ${id} がない`);
+  return { ...s, uses: [{ univ, n: i + 1 }] };
+})), univ);

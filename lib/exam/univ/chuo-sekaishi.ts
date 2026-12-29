@@ -1,3 +1,5 @@
+import { shiTasu } from "./kankan-shi-kit";
+import { SEKAISHI } from "./kankan-sekaishi-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -580,5 +582,5 @@ export const U_CHUO_SEKAISHI: UnivExam = {
     { title: "第3問　イスラームとユーラシアの交流", lead: "次の文章を読み、問いに答えよ。", count: [6, 7], mix: [0.2, 0.5, 0.3], points: 25, prefer: "material", poolTag: `${K}:3` },
     { title: "第4問　近世から現代の世界政治", lead: "次の文章を読み、問いに答えよ。", count: [6, 7], mix: [0.2, 0.5, 0.3], points: 25, prefer: "material", poolTag: `${K}:4` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4],
+  pool: [...T1, ...T2, ...T3, ...T4, ...shiTasu(SEKAISHI, "chuo-sekaishi")],
 };

@@ -1,3 +1,5 @@
+import { shiTasu } from "./kankan-shi-kit";
+import { SEKAISHI } from "./kankan-sekaishi-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -404,5 +406,5 @@ export const U_RIKKYO_SEKAISHI: UnivExam = {
     { title: "第1問　前近代のアジアとヨーロッパ", lead: "次の文章を読み、空欄・下線部に関する問いに答えよ。", count: [8, 10], mix: [0.2, 0.5, 0.3], points: 50, prefer: "material", poolTag: `${K}:1` },
     { title: "第2問　近現代の世界", lead: "次の文章を読み、空欄・下線部に関する問いに答えよ。", count: [8, 10], mix: [0.2, 0.5, 0.3], points: 50, prefer: "material", poolTag: `${K}:2` },
   ],
-  pool: [...T1, ...T2],
+  pool: [...T1, ...T2, ...shiTasu(SEKAISHI, "rikkyo-sekaishi")],
 };

@@ -1,3 +1,5 @@
+import { shiTasu } from "./kankan-shi-kit";
+import { NIHONSHI } from "./kankan-nihonshi-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -408,5 +410,5 @@ export const U_RIKKYO_NIHONSHI: UnivExam = {
     { title: "第1問　古代〜近世のテーマ史", lead: "次の文章を読み、空欄・下線部に関する問いに答えよ。", count: [8, 10], mix: [0.2, 0.5, 0.3], points: 50, prefer: "material", poolTag: `${K}:1` },
     { title: "第2問　近世後期〜現代の政治と社会", lead: "次の文章を読み、空欄・下線部に関する問いに答えよ。", count: [8, 10], mix: [0.2, 0.5, 0.3], points: 50, prefer: "material", poolTag: `${K}:2` },
   ],
-  pool: [...T1, ...T2],
+  pool: [...T1, ...T2, ...shiTasu(NIHONSHI, "rikkyo-nihonshi")],
 };

@@ -1,3 +1,5 @@
+import { shiTasu } from "./kankan-shi-kit";
+import { NIHONSHI } from "./kankan-nihonshi-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -591,5 +593,5 @@ export const U_AOYAMA_NIHONSHI: UnivExam = {
     { title: "第2問　近世の政治・経済と対外関係", lead: "次の文章を読み、問いに答えよ。", count: [8, 9], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:2` },
     { title: "第3問　近代国家の歩みと戦後の日本", lead: "次の文章を読み、問いに答えよ。", count: [8, 9], mix: [0.2, 0.5, 0.3], points: 40, prefer: "material", poolTag: `${K}:3` },
   ],
-  pool: [...T1, ...T2, ...T3],
+  pool: [...T1, ...T2, ...T3, ...shiTasu(NIHONSHI, "aoyama-nihonshi")],
 };

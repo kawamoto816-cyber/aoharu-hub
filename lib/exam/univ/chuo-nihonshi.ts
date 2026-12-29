@@ -1,3 +1,5 @@
+import { shiTasu } from "./kankan-shi-kit";
+import { NIHONSHI } from "./kankan-nihonshi-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -690,5 +692,5 @@ export const U_CHUO_NIHONSHI: UnivExam = {
     { title: "第4問　近世の政治と社会", lead: "次の文章を読み、問いに答えよ。", count: [5, 6], mix: [0.2, 0.5, 0.3], points: 20, prefer: "material", poolTag: `${K}:4` },
     { title: "第5問　近代国家の歩み", lead: "次の文章を読み、問いに答えよ。", count: [5, 6], mix: [0.2, 0.5, 0.3], points: 20, prefer: "material", poolTag: `${K}:5` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4, ...T5],
+  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...shiTasu(NIHONSHI, "chuo-nihonshi")],
 };

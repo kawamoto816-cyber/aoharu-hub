@@ -359,3 +359,16 @@ export const BUN: Bun[] = [
     ],
   },
 ];
+
+/** 学習院の国語に、同じ文章の題を足す */
+export const gakushuinKokugo = () => {
+  const K = "gakushuin-kokugo";
+  const at = (n: number, size: number, ids: string[]) => ids.map((id) => {
+    const b = BUN.find((x) => x.id === id);
+    if (!b) throw new Error(id);
+    const skip = b.qs.length - size;
+    const drop = new Set([...b.qs].filter((q) => q.id !== "w" && !["k1", "k2"].includes(q.id)).slice(0, Math.max(0, skip)).map((q) => q.id));
+    return { ...b, uses: [{ univ: K, n, ask: b.qs.filter((q) => !drop.has(q.id)).map((q) => q.id) }] };
+  });
+  return kokugoPool(K, [...at(1, 9, ["mado", "rule", "jisho"]), ...at(2, 7, ["kasa", "bus"]), ...at(3, 9, ["hakama", "uokai", "ryoshu"])]);
+};
