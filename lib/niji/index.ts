@@ -96,6 +96,8 @@ import { TOHOKU_2026_MATH_RI } from "./tohoku-2026-math-ri";
 import { TOHOKU_2026_MATH_BUN } from "./tohoku-2026-math-bun";
 import { TOHOKU_2026_PHY } from "./tohoku-2026-phy";
 import { TOHOKU_2026_CHEM } from "./tohoku-2026-chem";
+import { TOHOKU_2026_KOKUGO } from "./tohoku-2026-kokugo";
+import { TOHOKU_2026_EIGO } from "./tohoku-2026-eigo";
 import type { NijiExam } from "./types";
 
 export const NIJI: NijiExam[] = [
@@ -197,6 +199,8 @@ export const NIJI: NijiExam[] = [
   TOHOKU_2026_MATH_BUN,
   TOHOKU_2026_PHY,
   TOHOKU_2026_CHEM,
+  TOHOKU_2026_KOKUGO,
+  TOHOKU_2026_EIGO,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */

@@ -81,6 +81,8 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "tohoku-2026-math-bun": { "1": "tohoku-sb-2-chokko-sessen", "2": "kyodai-sbun-1-sosu", "3": "nagoya-sb-3-naiseki-en", "4": "tohoku-sb-2-fukusessen" },
   "tohoku-2026-phy": { "1": "handai-butsuri-1-shototsu", "2": "kyushu-butsuri-2-jiba-enundo", "3": "tohoku-butsuri-3-kusabi" },
   "tohoku-2026-chem": { "1": "handai-kagaku-1-heiko", "2": "tohoku-kagaku-1-nenryo", "3": "tohoku-kagaku-3-ester" },
+  "tohoku-2026-kokugo": { "四": "tdk-3-kanpo" },
+  "tohoku-2026-eigo": { "Ⅲ": "tohoku-en-cv-ai" },
   "kyushu-2025-math-ri": { "1": "tohoku-sr-3-chokusen-kyori", "3": "kyodai-sbun-1-sosu", "4": "hokudai-sb-2-naisetsu-shikaku", "5": "tohoku-sb-3-saikoro-hoteishiki" },
   "kyushu-2025-math-bun": { "1": "tohoku-sb-2-fukusessen", "2": "nagoya-sb-3-naiseki-en", "3": "kyodai-sbun-1-sosu", "4": "tohoku-sb-3-saikoro-hoteishiki" },
   "kyushu-2025-phy": { "1": "handai-butsuri-1-shototsu", "2": "kyushu-butsuri-2-jiba-enundo", "3": "handai-butsuri-3-cycle" },
