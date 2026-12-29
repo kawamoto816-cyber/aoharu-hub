@@ -248,12 +248,23 @@ export function Landing({ season = "sogo", pricing = false, preview = false }: {
               保護者向けのご案内を読む →
             </TrackedLink>
             {jishu ? (
-              <p className="mt-3 text-[14px] leading-[1.8] text-[#3A3D55]">
-                小学生〜高校生の保護者の方へ：{JISHU.line}
-                <TrackedLink href={jishuHomeHref()} event="jishu_link_click" params={{ location: "lp_parents" }} className="ml-1 font-bold text-[#1533B8] hover:text-[#0E2380]">
-                  「{JISHU.name}」（{JISHU.free}は無料／{JISHU.paid}は月額{MIMAMORI.priceJpy}円・税込{MIMAMORI.open ? "" : "。お申し込みは準備中"}）→
-                </TrackedLink>
-              </p>
+              <TrackedLink
+                href={MIMAMORI.open ? JISHU.mimamori : jishuHomeHref()}
+                event="jishu_link_click"
+                params={{ location: "lp_parents" }}
+                className="mt-4 flex items-center justify-between gap-3 rounded-[16px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] px-4 py-3 text-[#15172B] no-underline hover:bg-[#FFF3B8]"
+              >
+                <span className="min-w-0">
+                  <span className="block text-[12px] font-black text-[#1533B8]">小学生〜高校生の保護者の方へ｜{JISHU.name}</span>
+                  <span className="block text-[15.5px] font-black leading-snug">{JISHU.line}</span>
+                  <span className="mt-0.5 block text-[13px] leading-relaxed text-[#3A3D55]">
+                    {JISHU.free}は無料。入室と学習の記録がメールで届く「{JISHU.paid}」は月額{MIMAMORI.priceJpy}円（税込）{MIMAMORI.open ? "・いつでも解約" : "。お申し込みは準備中"}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="flex-none text-[18px] font-black text-[#1533B8]">
+                  →
+                </span>
+              </TrackedLink>
             ) : (
               <p className="mt-3 text-[14px] leading-[1.8] text-[#3A3D55]">
                 中学生の保護者の方へ：決まった時刻に集まって学ぶ、見守りつきのオンライン自習便

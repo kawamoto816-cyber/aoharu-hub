@@ -5,7 +5,9 @@ import { SeasonLand } from "@/components/season/SeasonLand";
 import { reportHref } from "@/lib/report/card";
 import { sampleOf } from "@/lib/toc/samples";
 import { scenesFor, type Grade } from "@/lib/toc/scenes";
-import { jishuLive } from "@/lib/station/brand";
+import { TrackedLink } from "@/components/TrackedLink";
+import { JISHU, jishuLive } from "@/lib/station/brand";
+import { MIMAMORI } from "@/lib/station/mimamori";
 
 // 保護者の方へ（新しい形。2026-12-28 じゅんさん OK）。
 //   最初の画面（ParentsTop）：1つの文 → 学年 → ①すること ②届くもの ③お金がかかる場面 → はじめ方
@@ -79,7 +81,7 @@ const WORDS: [string, string][] = [
   ["わかった？", "1つ、教えてくれる？"],
 ];
 
-function Mimamori() {
+function Mimamori({ offer }: { /** 見守りコースのご案内を出すか */ offer: boolean }) {
   return (
     <section id="mimamori" className="scroll-mt-16 border-t border-[#15172B]/15 bg-[#FFFBE6] py-10 text-[#15172B] print:bg-white">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
@@ -105,6 +107,25 @@ function Mimamori() {
             </li>
           ))}
         </ul>
+        {/* 見守りコース（2026-12-30 受付を始めた）。「見守り方」を読んだ保護者の方に、記録で見守る方法として出す。受付の前・前の名前のときは出さない */}
+        {offer && (
+          <div className="mt-5 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-4 shadow-[4px_4px_0_#15172B] sm:flex sm:items-center sm:gap-5 sm:p-5 print:hidden">
+            <div className="min-w-0 flex-1">
+              <p className="m-0 text-[12px] font-black text-[#1533B8]">{JISHU.name}｜小学生〜高校生</p>
+              <h3 className="m-0 mt-0.5 text-[18px] font-black leading-snug">声をかけるかわりに、記録で見守る「{JISHU.paid}」</h3>
+              <p className="m-0 mt-1.5 text-[13.5px] leading-relaxed text-[#3A3D55]">
+                ご家庭で決めた時刻に、お子さんが自習室に入ったかを記録して、未着のお知らせ・当日の報告・週の報告を、保護者の方にメールでお届けします。毎週、図でみる1枚レポートも。人は同席せず、教科は教えません。
+              </p>
+              <p className="m-0 mt-1.5 text-[13px] font-black">
+                月額{MIMAMORI.priceJpy.toLocaleString("ja-JP")}円（税込）・いつでも解約・入会金なし
+                <span className="ml-1 font-bold text-[#5A5D73]">（自習室の「{JISHU.free}」は無料）</span>
+              </p>
+            </div>
+            <TrackedLink href={JISHU.mimamori} event="jishu_cta_click" params={{ to: "mimamori", place: "parents_mimamori" }} className="mt-3 inline-flex min-h-[52px] w-full flex-none items-center justify-center rounded-[14px] bg-[#1533B8] px-5 text-[15.5px] font-black text-white no-underline shadow-[0_4px_0_#0B1F7A] sm:mt-0 sm:w-auto">
+              届くメールと料金を見る →
+            </TrackedLink>
+          </div>
+        )}
         <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
           合う言い方は、ご家庭でちがいます。学校の宿題があるときは、そちらを先にしてください。
           <Link href="/learn/hogosha" className="ml-1 font-bold text-[#1533B8] underline underline-offset-2">
@@ -129,7 +150,7 @@ export function ParentsV2({ preview = false }: { /** 確認用のURL（/parents/
     <main className="flex-1">
       <SeasonLand event="parents_view" id={preview ? "v2_preview" : "v2"} />
       <ParentsTop data={buildData(jishuLive(preview))} />
-      <Mimamori />
+      <Mimamori offer={jishuLive(preview) && MIMAMORI.open} />
       <nav aria-label="くわしい説明" className="border-t border-slate-200 bg-white py-6 print:hidden">
         <div className="mx-auto max-w-4xl px-6">
           <h2 className="text-base font-bold text-slate-900">くわしい説明</h2>

@@ -7,6 +7,8 @@ import { MimamoriApply, MimamoriManage, MimamoriResend, type ManageState } from 
 import { MimamoriReport } from "@/components/station/MimamoriReport";
 import { StationShell } from "@/components/station/StationShell";
 import { SeasonLand } from "@/components/season/SeasonLand";
+import { MimamoriSticky } from "@/components/station/MimamoriSticky";
+import { TrackedLink } from "@/components/TrackedLink";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { JISHU, jishuHomeHref, jishuHref } from "@/lib/station/brand";
@@ -204,6 +206,38 @@ function Guide() {
   );
 }
 
+// よくある質問（2026-12-30）。答えは、決まり（lib/station/mimamori.ts）・規約・特定商取引法に基づく表記と同じ中身だけを書く。
+const FAQ: [string, string][] = [
+  ["先生や見守り役の人は、いますか。", "いません。人は同席せず、教科も教えません。入室と学習の記録を、システムが自動で集めて、保護者の方にメールでお届けします。勉強の中身は、無料の授業・単元模試・プリントを使えます（一部の機能は有料）。"],
+  ["カメラやマイクは使いますか。", `使いません。入室は「${JISHU.free}で、集中のタイマーを始めたこと」で数えます。`],
+  ["予定の時刻に入らなかったら、どうなりますか。", `予定の${MIMAMORI.lateMin}分後に、保護者の方へ「未着のお知らせ」が届きます。予定の終わりまでに入室すれば、その日の記録になります。`],
+  ["曜日や時刻は、あとで変えられますか。旅行のときは。", "申し込みのあとにメールで届く設定ページから、いつでも変えられます。しばらく自習をしないときは、報告を止めることもできます（止めているあいだも、月額はかかります）。"],
+  ["きょうだいで使えますか。", "お子さん1人（1つのアカウント）につき、1つのお申し込みです。きょうだいで使うときは、それぞれのアカウントでお申し込みください。"],
+  ["子どもの画面には、何が出ますか。", `お子さんの${JISHU.free}の画面に、きょうの予定と、おうちの人に届くものが出ます。料金や申し込みの案内は、お子さんの画面には出しません。`],
+  ["支払いの方法と、解約は。", "お支払いの画面（Stripe の決済システム）に出る方法から、えらびます（クレジットカードなど。出る方法は、端末によって変わります）。解約は、設定ページからいつでもできます。お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません（日割りの返金はありません）。"],
+  ["「Pro」とは、何がちがいますか。", `「Pro」（月${yen(PRO_JPY)}円）は、受験の書類の添削と面接練習のプランです。${JISHU.paid}は、家での自習の入室と記録を保護者の方に届けるもので、別のお申し込みです。`],
+];
+
+function Faq() {
+  const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  return (
+    <section aria-labelledby="mimamori-faq" className="mt-8">
+      <h2 id="mimamori-faq" className="m-0 text-[19px] font-black">
+        よくある質問
+      </h2>
+      <div className="mt-2 grid gap-2">
+        {FAQ.map(([q, a]) => (
+          <details key={q} className="rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-3">
+            <summary className="cursor-pointer text-[15px] font-black leading-snug">{q}</summary>
+            <p className="m-0 mt-2 text-[14px] leading-relaxed text-[#3A3D55]">{a}</p>
+          </details>
+        ))}
+      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+    </section>
+  );
+}
+
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
   const userId = await getCurrentUserId().catch(() => null);
@@ -229,6 +263,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   // 受付の前の、ためしの申し込み（管理者だけ。ほかの人には「準備中」のまま）
   const trial = !MIMAMORI.open && !!userId && !paid && !parent && !using && !mihon && (await isAdminUser().catch(() => ({ ok: false }))).ok;
 
+  // 申し込める人（受付中で、まだ使っていない・設定ページでも支払いの直後でもない）にだけ、条件の札・よくある質問・下の申し込みの帯を出す
+  const canApply = MIMAMORI.open && !paid && !paidPending && !parent && !using && !mihon && !sp.m;
+
   return (
     <StationShell here={JISHU.paid} notice={<></>} preview>
       <SeasonLand event="mimamori_view" id={paid ? "paid" : parent ? "manage" : using ? "using" : userId ? "signed_in" : "guest"} />
@@ -246,7 +283,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         </Link>
       </p>
 
-      <div className="mt-5">
+      {/* ひと目でわかる条件（2026-12-30 受付を始めたので、値段と条件を最初の画面に） */}
+      {canApply && (
+        <ul className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0 text-[12.5px] font-black">
+          {[`月額${yen(MIMAMORI.priceJpy)}円（税込）`, "いつでも解約", "入会金・教材費なし", "小学生〜高校生", "カメラ・マイクは使いません"].map((x, i) => (
+            <li key={x} className={`rounded-full border-[1.5px] border-[#15172B] px-3 py-1 ${i === 0 ? "bg-[#FFE45C]" : "bg-white"}`}>
+              {x}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div id="moushikomi" className="mt-5 scroll-mt-20">
         {paid ? (
           <div className={`${card} !bg-[#E7F6EC]`}>
             <h2 className="m-0 text-[20px] font-black">お申し込みを受けつけました</h2>
@@ -334,6 +382,33 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       </div>
 
       {!parent && mihon !== "manage" && <Guide />}
+
+      {canApply && (
+        <>
+          <Faq />
+          <section aria-labelledby="mimamori-last" className="mt-8 rounded-[20px] border-[1.5px] border-[#15172B] bg-[#EEF1FF] p-5 text-center shadow-[4px_4px_0_#15172B]">
+            <h2 id="mimamori-last" className="m-0 text-[20px] font-black leading-snug">
+              「勉強したの？」を、
+              <wbr />
+              記録にかえる。
+            </h2>
+            <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-[#3A3D55]">
+              月額{yen(MIMAMORI.priceJpy)}円（税込）。お申し込みは、曜日と時刻・報告の送り先を決めるだけです。いつでも解約できます。
+            </p>
+            <TrackedLink href="#moushikomi" event="jishu_cta_click" params={{ to: "apply", place: "mimamori_last" }} className={`${primary} mt-3`}>
+              {userId ? "曜日と時刻を決めて、申し込む" : "申し込みへ進む"}
+            </TrackedLink>
+            <p className="m-0 mt-2 text-[12.5px] text-[#5A5D73]">
+              まずは無料の
+              <Link href={jishuHref(JISHU.room)} className="mx-0.5 font-black text-[#1533B8]">
+                {JISHU.free}
+              </Link>
+              だけ使うこともできます。
+            </p>
+          </section>
+          <MimamoriSticky price={`月額${yen(MIMAMORI.priceJpy)}円（税込）`} label={userId ? "申し込む" : "申し込みへ"} />
+        </>
+      )}
 
       <p className="m-0 mt-8 text-[13px] leading-relaxed text-[#4A4D63]">
         <Link href={`${MIMAMORI.path}/terms`} className="font-black text-[#1533B8]">
