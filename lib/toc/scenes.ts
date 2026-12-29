@@ -27,7 +27,7 @@ export const TOC_LINE = "小・中・高の授業とテストは、無料。お�
 export const TICKET_JPY = 300;
 export const PRO_JPY = 980;
 /** 受験シーズンパスを売る最後の日（components/billing/SeasonPassPage.tsx の SEASON_PASS_ENDS_AT と同じ） */
-const SEASON_ENDS_AT = "2027-03-31T23:59:59+09:00";
+export const SEASON_ENDS_AT = "2027-03-31T23:59:59+09:00";
 
 export type Grade = "sho" | "chu" | "ko";
 export const GRADES: { key: Grade; label: string }[] = [

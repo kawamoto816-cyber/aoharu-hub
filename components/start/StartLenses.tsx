@@ -23,7 +23,7 @@ const ROUTE = [
   { grade: "小6", unit: "比例", note: "ここが原因だった", root: true },
 ];
 
-export function StartLenses({ v, lectures }: { v: StartVariant; lectures: number }) {
+export function StartLenses({ v, lectures, paidScope }: { v: StartVariant; lectures: number; /** 「お金をいただくのは、◯◯」の◯◯（lib/toc/start-price.ts） */ paidScope: string }) {
   const cta = (what: string) => {
     sendStartEvent(v, "cta");
     trackEvent("start_cta", { variant: v, what });
@@ -102,7 +102,7 @@ export function StartLenses({ v, lectures }: { v: StartVariant; lectures: number
             <b>小さな会社が、AIを使って作っています。</b>役員2名の会社です。教室も、紙の教材の印刷・配送もないので、その分をいただいていません。
           </li>
           <li>
-            <b>教科の勉強は、回数も含めてずっと0円です。</b>授業・演習・単元模試・さかのぼり（{lectures}単元）に、回数の制限はありません。お金をいただくのは、高校生の受験準備のうち、志望理由書・小論文の添削と面接練習だけです。公立高校入試模試・共通テスト模試も、無料登録で何回でも解けます（くわしくは上の表）。
+            <b>教科の勉強は、回数も含めてずっと0円です。</b>授業・演習・単元模試・さかのぼり（{lectures}単元）に、回数の制限はありません。お金をいただくのは、{paidScope}公立高校入試模試・共通テスト模試も、無料登録で何回でも解けます（くわしくは上の表）。
           </li>
           <li>
             <b>勝手に有料にはなりません。</b>登録はメールアドレスだけ。カードの登録はいりません。

@@ -1,18 +1,18 @@
 import Link from "next/link";
 import { JISHU } from "@/lib/station/brand";
-import { MIMAMORI } from "@/lib/station/mimamori";
+import type { StartPrice } from "@/lib/toc/start-price";
 
-// /start の「無料でできること・有料でできること」の表と、有料の4つの選び方。A・B・C どの案でも同じものを出す。
+// /start の「無料でできること・有料でできること」の表と、有料の選び方。A・B・C どの案でも同じものを出す。
 
 // 無料と有料の境目（2026-11-22 じゅんさんの依頼で「有料」の列を足して作り直し）。
 // 境目は1本（2026-11-22 じゅんさん決定で入試模試の上限をなくした）：教科の勉強と模試は無料。お金がかかるのは「受験の書類と面接」だけ（時間配分の分析は Pro のおまけ）。
 // 2026-11-23 直前コース（共通テスト・大学入試・公立高校入試・私立高校入試。各4,980円・1回払い）の販売に合わせて、境目を2本にした：
 //   お金がかかるのは「受験の書類と面接」と「直前コースの2週目からの伴走」。授業・模試・診断・作戦表・最初の1週間の計画は無料のまま。
-// 2026-12-29 見守りコース（月額。保護者の方のお申し込み）：受付を始めたら（lib/station/mimamori.ts の MIMAMORI.open）、「お金がかかるのは…だけ」の文と、有料の選び方に、自動で足される。受付の前は、出さない。
+// 2026-12-29 値段・期限・売っているコースは lib/toc/start-price.ts（もとの定義から読む）。ここに数字を直に書かない。
 //   Pro には直前コースは入らない。Max・受験シーズンパスには入る（lib/station/course-kinds.ts・course-pass.ts）。
 // 回数は lib/exam/access.ts（模試）・lib/tensaku/full.ts（添削 月2本）と合わせる。面接練習（メンサツ）の無料は「1問体験（評価レポートつき）月1回」（2026-11-22 に interview.bluespring.co.jp の表示で確認）。
 type Cell = string | true;
-const TABLE: { group: string; note?: string; rows: [string, Cell, Cell, Cell][] }[] = [
+const table = (p: StartPrice): { group: string; note?: string; rows: [string, Cell, Cell, Cell][] }[] => [
   {
     group: "教科の勉強（小・中・高）",
     note: "回数の制限なし。有料でも中身は同じです",
@@ -33,12 +33,23 @@ const TABLE: { group: string; note?: string; rows: [string, Cell, Cell, Cell][] 
       ["面接練習（AI）", "—", "月1回（1問の体験と評価レポート）", "何回でも"],
     ],
   },
+  ...(p.courses.length
+    ? [
+        {
+          group: "直前コース（大学入試・高校入試）",
+          note: "模試で診断して、試験日までの計画を作ります",
+          rows: [
+            ["診断・作戦表・最初の1週間の計画", "診断の模試は1回まで", true, true],
+            ["2週目からの伴走（毎週の計画の作り直し・進み具合）", "—", "—", `${p.coursePrice}（Max・パスなら追加なし）`],
+          ] as [string, Cell, Cell, Cell][],
+        },
+      ]
+    : []),
   {
-    group: "直前コース（大学入試・高校入試）",
-    note: "模試で診断して、試験日までの計画を作ります",
+    group: JISHU.name,
     rows: [
-      ["診断・作戦表・最初の1週間の計画", "診断の模試は1回まで", true, true],
-      ["2週目からの伴走（毎週の計画の作り直し・進み具合）", "—", "—", "各4,980円（パスなら追加なし）"],
+      [`${JISHU.free}（ひとりで集中する自習室）`, "—", true, true],
+      [`${JISHU.paid}（保護者の方に記録が届く）`, "—", "—", p.mimamoriPrice],
     ],
   },
   {
@@ -53,13 +64,13 @@ function Mark({ c }: { c: Cell }) {
   return <>{c}</>;
 }
 
-export function FreeTable() {
+export function FreeTable({ price }: { price: StartPrice }) {
   return (
     <section aria-labelledby="free-h" className="mt-8">
       <h2 id="free-h" className="m-0 text-[19px] font-black">
         無料と有料の境目
       </h2>
-      <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">教科の勉強と模試は、無料登録で全部使えます。お金がかかるのは、受験の書類と面接、{MIMAMORI.open ? `直前コースの2週目からの伴走、それに保護者の方に記録が届く「${JISHU.paid}」だけです。` : "それに直前コースの2週目からの伴走だけです。"}</p>
+      <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">教科の勉強と模試は、無料登録で全部使えます。お金がかかるのは、{price.scope}</p>
       <div className="mt-3 overflow-hidden rounded-[14px] border-[1.5px] border-[#15172B] bg-white">
         <table className="w-full table-fixed border-collapse text-[12.5px] leading-snug">
           <colgroup>
@@ -78,11 +89,11 @@ export function FreeTable() {
               </th>
               <th scope="col" className="bg-[#FFE45C] px-1.5 py-2 font-black">
                 有料
-                <span className="block text-[10.5px] font-bold text-[#15172B]">Pro・パス</span>
+                <span className="block text-[10.5px] font-bold text-[#15172B]">Pro・パスなど</span>
               </th>
             </tr>
           </thead>
-          {TABLE.map((g) => (
+          {table(price).map((g) => (
             <tbody key={g.group}>
               <tr className="border-t-[1.5px] border-[#15172B]/20 bg-[#EEF1FF]">
                 <th scope="colgroup" colSpan={4} className="px-2.5 py-1.5 text-left text-[12.5px] font-black text-[#1533B8]">
@@ -104,56 +115,41 @@ export function FreeTable() {
           ))}
         </table>
       </div>
-      <PaidBox />
+      <PaidBox price={price} />
     </section>
   );
 }
 
-// 有料の範囲（2026-11-22 じゅんさんの指摘「Pro が何の回数の制限をなくすのかわからない」で書き直し）。
-// 教科の勉強と模試は無料。お金がかかるのは「受験の書類と面接」と「直前コースの2週目からの伴走」（2026-11-23 追加）。
-// 中身は lib/exam/access.ts（模試の回数）・lib/tensaku/ticket.ts（1通300円）・lib/aoharu-entitlements（Pro・シーズンパス）と合わせる。
-export function PaidBox() {
-  const rows: [string, string, string][] = [
-    ["1通ずつ", "300円", "志望理由書・小論文の添削を1通。書き直したあと1回見直します"],
-    ["Pro", "月980円", "志望理由書・小論文の添削と面接練習が、回数の制限なし。模試の時間配分の分析もつきます"],
-    ["受験シーズンパス", "1回払い", "受験生向け。3月末まで Pro の中身を含む全部が使えます（直前コースも追加なし）。月額ではなく、自動更新もありません"],
-    ["直前コース", "各4,980円・1回払い", "共通テスト、大学入試（国公立2次・私大）、公立高校入試、私立高校入試の4コース。診断・作戦表・最初の1週間は無料で、2週目からの計画の作り直しと進み具合の管理が有料です。Pro には入りません。高校入試の2コースのお申し込みは保護者の方から"],
-  ];
-  // 見守りコースは、受付を始めてから出す（保護者の方のお申し込み。Pro とは別）
-  if (MIMAMORI.open) rows.push([JISHU.paid, `月額${MIMAMORI.priceJpy.toLocaleString("ja-JP")}円`, "保護者の方のお申し込みです。決めた時刻に自習室へ入ったかと、学習の記録が、保護者の方にメールで届きます（人は同席しません）。Pro とは別のお申し込みです"]);
+// 有料の選び方（2026-11-22 じゅんさんの指摘「Pro が何の回数の制限をなくすのかわからない」で書き直し。値段は lib/toc/start-price.ts）。
+export function PaidBox({ price }: { price: StartPrice }) {
   return (
     <div className="mt-3 rounded-[14px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] p-4">
-      <p className="m-0 text-[14px] font-black">有料の{rows.length}つの選び方</p>
+      <p className="m-0 text-[14px] font-black">有料の{price.rows.length}つの選び方（税込）</p>
       <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#3A3D55]">
         どれも、必要な人が自分で選んだときだけです。教科の勉強のためにお金を払う必要はありません。
       </p>
       <ul className="m-0 mt-2 grid list-none gap-1.5 p-0">
-        {rows.map(([n, p, d]) => (
-          <li key={n} className="rounded-[10px] bg-white px-3 py-2 text-[12.5px] leading-relaxed">
-            <b>{n}</b>
-            <span className="ml-1.5 font-black text-[#1533B8]">{p}</span>
-            <span className="block text-[#3A3D55]">{d}</span>
+        {price.rows.map((r) => (
+          <li key={r.name} className="rounded-[10px] bg-white px-3 py-2 text-[12.5px] leading-relaxed">
+            <b>{r.name}</b>
+            <span className="ml-1.5 font-black text-[#1533B8]">{r.price}</span>
+            <span className="block text-[#3A3D55]">{r.body}</span>
           </li>
         ))}
       </ul>
-      <p className="m-0 mt-2 text-[12.5px] font-bold">
-        直前コースを見る：
-        <Link href="/station/course/kyotsu" className="text-[#1533B8] underline">
-          共通テスト
-        </Link>
-        {" ／ "}
-        <Link href="/station/course" className="text-[#1533B8] underline">
-          大学入試（国公立2次・私大）
-        </Link>
-        {" ／ "}
-        <Link href="/station/course/koko" className="text-[#1533B8] underline">
-          公立高校入試
-        </Link>
-        {" ／ "}
-        <Link href="/station/course/shikoko" className="text-[#1533B8] underline">
-          私立高校入試
-        </Link>
-      </p>
+      {price.courses.length > 0 && (
+        <p className="m-0 mt-2 text-[12.5px] font-bold">
+          直前コースを見る：
+          {price.courses.map((c, i) => (
+            <span key={c.href}>
+              {i > 0 && " ／ "}
+              <Link href={c.href} className="text-[#1533B8] underline">
+                {c.label}
+              </Link>
+            </span>
+          ))}
+        </p>
+      )}
       <p className="m-0 mt-2 text-[12px] text-[#5A5D73]">登録はメールアドレスだけ。カードの登録はいらず、勝手に有料になることはありません。</p>
     </div>
   );

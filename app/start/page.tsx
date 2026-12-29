@@ -8,6 +8,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 import { siteNumbers } from "@/lib/toc/numbers";
 import { sampleOf } from "@/lib/toc/samples";
 import { scenes } from "@/lib/toc/scenes";
+import { startPrice } from "@/lib/toc/start-price";
 
 // /start：はじめての人の入口 (ABC テスト。lib/start/ab.ts)。塾とは名乗らず、授業・演習・模試が無料でそろうことを見せて無料登録へ。
 // ?v=a|b|c|d で案を確かめられる (数えない)。D（えらぶ形。2026-12-28）に出す数・見本の単元・場面は、下の chooser() で、もとの定義から作る。
@@ -69,7 +70,7 @@ function chooser(): StartData["chooser"] {
 
 export default async function Start({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
   const { v } = await searchParams;
-  const data: StartData = { jugyo: UNITS.length, lectures: LECTURES.length, today: today(), sample: JUGYO_HOME, chooser: chooser() };
+  const data: StartData = { jugyo: UNITS.length, lectures: LECTURES.length, today: today(), sample: JUGYO_HOME, price: startPrice(), chooser: chooser() };
   return (
     <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { label: "はじめての方へ" }]}>
       <StartPage data={data} preview={v} />

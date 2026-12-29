@@ -6,6 +6,7 @@ import { useAuth } from "@clerk/nextjs";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { trackEvent } from "@/lib/analytics";
 import { FreeTable } from "@/components/start/FreeTable";
+import type { StartPrice } from "@/lib/toc/start-price";
 import { StartChooser, type ChooserData } from "./StartChooser";
 import { StartLenses } from "./StartLenses";
 import { assignVariant, isVariant, sendStartEvent, setStartCounting, type StartVariant } from "@/lib/start/ab";
@@ -26,6 +27,8 @@ export interface StartData {
   today: Record<"小学校" | "中学校" | "高校", StartLesson[]>;
   /** 例として1本見せる授業 (登録なしで見られる) */
   sample: string;
+  /** 料金（lib/toc/start-price.ts。値段・期限はもとの定義から） */
+  price: StartPrice;
   /** D 案（えらぶ形）に出す数・見本の単元・場面 */
   chooser: ChooserData;
 }
@@ -163,7 +166,7 @@ function VariantA({ d, v }: { d: StartData; v: StartVariant }) {
           </li>
         ))}
       </ol>
-      <FreeTable />
+      <FreeTable price={d.price} />
       <section aria-labelledby="cmp-h" className="mt-8">
         <h2 id="cmp-h" className="m-0 text-[19px] font-black">
           塾とくらべると
@@ -227,7 +230,7 @@ function VariantB({ d, v }: { d: StartData; v: StartVariant }) {
           </li>
         ))}
       </ul>
-      <FreeTable />
+      <FreeTable price={d.price} />
     </>
   );
 }
@@ -248,7 +251,7 @@ function VariantC({ d, v }: { d: StartData; v: StartVariant }) {
       <p className="m-0 mt-6 text-[14px] leading-relaxed">
         ちょっと待った授業 <b>{d.jugyo}本</b>・図解レクチャー <b>{d.lectures}単元</b>・公立高校入試模試と共通テスト模試。登録なしで、いますぐ使えます。
       </p>
-      <FreeTable />
+      <FreeTable price={d.price} />
     </>
   );
 }
@@ -258,7 +261,7 @@ function VariantD({ d, v }: { d: StartData; v: StartVariant }) {
   return (
     <>
       <StartChooser d={d.chooser} v={v} />
-      <FreeTable />
+      <FreeTable price={d.price} />
     </>
   );
 }
@@ -293,7 +296,7 @@ export function StartPage({ data, preview }: { data: StartData; preview?: string
     <div data-variant={v}>
       {isPreview && <p className="m-0 mb-3 rounded-[10px] bg-[#FFF4E5] px-3 py-2 text-[12px] font-bold text-[#B54708]">確認用の表示（案{v.toUpperCase()}）。この表示は数えません。</p>}
       {v === "a" ? <VariantA d={data} v={v} /> : v === "b" ? <VariantB d={data} v={v} /> : v === "c" ? <VariantC d={data} v={v} /> : <VariantD d={data} v={v} />}
-      <StartLenses v={v} lectures={data.lectures} />
+      <StartLenses v={v} lectures={data.lectures} paidScope={data.price.scope} />
       <Ctas v={v} sample={data.sample} />
       <p className="m-0 mt-10 text-center text-[12px] text-[#5A5D73]">
         運営：株式会社ブルースプリング　
