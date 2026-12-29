@@ -45,6 +45,17 @@ import { U_HOKUDAI_SEIBUTSU } from "./hokudai-seibutsu";
 import { U_NAGOYA_SEIBUTSU } from "./nagoya-seibutsu";
 import { U_KYUSHU_SEIBUTSU } from "./kyushu-seibutsu";
 import { U_KOBE_SEIBUTSU } from "./kobe-seibutsu";
+import { U_KYODAI_SEIBUTSU } from "./kyodai-seibutsu";
+import { U_KYODAI_KAGAKU } from "./kyodai-kagaku";
+import { U_KYODAI_BUTSURI } from "./kyodai-butsuri";
+import { U_HANDAI_SEIBUTSU } from "./handai-seibutsu";
+import { U_HANDAI_KAGAKU } from "./handai-kagaku";
+import { U_HANDAI_BUTSURI } from "./handai-butsuri";
+import { U_TOHOKU_SEIBUTSU } from "./tohoku-seibutsu";
+import { U_TOHOKU_KAGAKU } from "./tohoku-kagaku";
+import { U_TOHOKU_BUTSURI } from "./tohoku-butsuri";
+import { U_KAGAKUDAI_KAGAKU } from "./kagakudai-kagaku";
+import { U_KAGAKUDAI_BUTSURI } from "./kagakudai-butsuri";
 
 // 「型の部品」方式 (2026-11-23)。
 // 国公立の2次試験は、英語・数学とも大学ごとの差が「時間・大問の数と並び・配点・よく出る分野」にあり、
@@ -101,6 +112,17 @@ const SOURCES: UnivExam[] = [
   U_KYUSHU_SEKAISHI,
   U_KYUSHU_CHIRI,
   U_HANDAI_KOKUGO,
+  U_KYODAI_SEIBUTSU,
+  U_KYODAI_KAGAKU,
+  U_KYODAI_BUTSURI,
+  U_HANDAI_SEIBUTSU,
+  U_HANDAI_KAGAKU,
+  U_HANDAI_BUTSURI,
+  U_TOHOKU_SEIBUTSU,
+  U_TOHOKU_KAGAKU,
+  U_TOHOKU_BUTSURI,
+  U_KAGAKUDAI_KAGAKU,
+  U_KAGAKUDAI_BUTSURI,
 ];
 
 /** 部品の一覧 (分野 → 元の大問の poolTag)。同じ分野の部品を2つ以上並べると、回ごとにちがう大学の大問から選ばれる */
@@ -154,6 +176,22 @@ export const PARTS = {
   geoChishi: ["nagoya-chiri:4", "kyushu-chiri:4", "hokudai-chiri:4"],
 } as const;
 
+/** 理科は、1つの大学の型に同じ分野の大問がいくつもあると、部品を分け合って題が2つずつになる。そこで、ほかの大学の同じ分野の題を6つまで足す (2026-12-29)。
+ *  設問の数と形は部品と同じ (4問ずつ)。同じ名前の題は1つの型に2回入れない */
+const MORE: [keyof typeof PARTS, [string, RegExp?][]][] = [
+  ["bioCell", [["kyodai-seibutsu:1"], ["handai-seibutsu:2", /光合成/], ["hokudai-seibutsu:1", /細胞/], ["nagoya-seibutsu:1"], ["kyushu-seibutsu:1"]]],
+  ["bioGene", [["tohoku-seibutsu:2"], ["handai-seibutsu:1"], ["kyodai-seibutsu:2"], ["handai-seibutsu:3"], ["kobe-seibutsu:3", /生殖/], ["hokudai-seibutsu:1", /遺伝子/], ["tohoku-seibutsu:3", /系統/], ["nagoya-seibutsu:3", /進化/]]],
+  ["bioBodyEco", [["tohoku-seibutsu:1"], ["kyodai-seibutsu:3"], ["handai-seibutsu:4"], ["kyodai-seibutsu:4"], ["tohoku-seibutsu:3", /生存曲線/], ["handai-seibutsu:2", /腎臓/], ["kobe-seibutsu:3", /環境/], ["kyushu-seibutsu:3"]]],
+  ["chemTheory", [["tohoku-kagaku:1"], ["kyodai-kagaku:1"], ["handai-kagaku:2"], ["kyodai-kagaku:2"], ["handai-kagaku:1"], ["kagakudai-kagaku:1"], ["kyushu-kagaku:2", /緩衝/], ["nagoya-kagaku:2", /溶解度積/]]],
+  ["chemInorg", [["tohoku-kagaku:2"], ["kagakudai-kagaku:2"], ["handai-kagaku:3"], ["kyodai-kagaku:3"]]],
+  ["chemOrg", [["tohoku-kagaku:3"], ["kagakudai-kagaku:3"], ["handai-kagaku:4"], ["kyodai-kagaku:4"], ["kobe-kagaku:4", /アミノ酸/]]],
+  ["phyMech", [["tohoku-butsuri:1"], ["handai-butsuri:1"], ["kagakudai-butsuri:1"]]],
+  ["phyEM", [["tohoku-butsuri:2"], ["handai-butsuri:2"], ["kagakudai-butsuri:2"], ["kyodai-butsuri:2"]]],
+  ["phyWaveHeat", [["tohoku-butsuri:3"], ["handai-butsuri:3"], ["kagakudai-butsuri:3"], ["kyodai-butsuri:3"]]],
+];
+const ENOUGH = 6;
+const nameOf = (p: ExamPoolSection) => (p.section.title ?? "").replace(/^第\d+問　/, "");
+
 function part(tag: string): { spec: DaimonSpec; pool: ExamPoolSection[] } {
   for (const ex of SOURCES) {
     const spec = ex.sections.find((s) => s.poolTag === tag);
@@ -199,5 +237,20 @@ export function fromParts(a: Omit<UnivExam, "sections" | "pool"> & { daimon: Par
     for (const p of ps.flatMap((x) => x.pool))
       pool.push({ ...p, tag, section: { ...p.section, id: `${a.key}-${i + 1}-${p.section.id ?? p.section.title}` } });
   });
+  // 理科: 題が6つに足りない大問に、同じ分野の題を順番に1つずつ配る
+  const names = new Set(pool.map(nameOf));
+  const lists = daimon.map((d) => {
+    const m = MORE.find(([k]) => (PARTS[k] as readonly string[]).includes(d.parts[0]));
+    return (m?.[1] ?? []).filter(([t]) => !used.has(t)).flatMap(([t, re]) => part(t).pool.filter((p) => !re || re.test(nameOf(p))));
+  });
+  for (let n = 0; n < ENOUGH; n++)
+    daimon.forEach((d, i) => {
+      const tag = `${a.key}:${i + 1}`;
+      if (pool.filter((p) => p.tag === tag).length >= ENOUGH) return;
+      const p = lists[i].find((x) => !names.has(nameOf(x)) && x.section.questions.length >= sections[i].count[0]);
+      if (!p) return;
+      names.add(nameOf(p));
+      pool.push({ ...p, tag, section: { ...p.section, id: `${a.key}-${i + 1}-${p.section.id ?? nameOf(p)}` } });
+    });
   return { ...meta, sections, pool };
 }

@@ -53,6 +53,13 @@ const GROUPS: { in?: M[]; from: M[] }[] = [
   { in: ["hokudai-sekaishi:3", "nagoya-sekaishi:4"], from: ["hokudai-sekaishi:3", "nagoya-sekaishi:4", ["kyushu-sekaishi:4", /東南/]] },
   { in: ["kyushu-sekaishi:4", "hokudai-sekaishi:4"], from: ["hokudai-sekaishi:4", "nagoya-sekaishi:4", "kyushu-sekaishi:4"] },
   { in: ["nagoya-sekaishi:2"], from: [["kyushu-sekaishi:2", /宗教改革/]] },
+  { in: ["hokudai-sekaishi:2"], from: ["kyushu-sekaishi:2", "nagoya-sekaishi:2", ["kyushu-sekaishi:4", /南北戦争/]] },
+  { in: ["kyushu-sekaishi:2"], from: [["hokudai-sekaishi:2", /フランス/], ["nagoya-sekaishi:2", /荘園/]] },
+  { in: ["hokudai-sekaishi:1"], from: [["hokudai-sekaishi:4", /第二次/], ["nagoya-sekaishi:4", /冷戦/]] },
+  { in: ["kyushu-sekaishi:1"], from: [["hokudai-sekaishi:3", /オスマン/], ["nagoya-sekaishi:2", /ローマ/]] },
+  // 化学・物理 (2題しかなかった大問)
+  { in: ["kobe-kagaku:4"], from: [["kyushu-kagaku:3", /糖|アミノ/], ["kyodai-kagaku:4", /高分子/], ["hokudai-kagaku:3", /高分子/], ["kagakudai-kagaku:3", /ナイロン/]] },
+  { in: ["kyodai-butsuri:1"], from: ["kobe-butsuri:1", "handai-butsuri:1", "tohoku-butsuri:1"] },
   // 英語 (長文の論説・和文英訳)
   { in: ["tohoku-eigo:1", "kyushu-eigo:1", "nagoya-eigo:1", "kobe-eigo:1"], from: ["tohoku-eigo:1", "kyushu-eigo:1", "nagoya-eigo:1"] },
   { in: ["tohoku-eigo:2", "kyushu-eigo:2", "nagoya-eigo:2", "kobe-eigo:2"], from: ["tohoku-eigo:2", "nagoya-eigo:2"] },
@@ -121,7 +128,32 @@ const SOGO = /^h-hist-sogo/;
 const sogo = (ps: ExamPoolSection[]) => ps.some((p) => p.section.questions.some((q) => SOGO.test(q.unit ?? p.unit)));
 const autoGroup = (key: string) => (KYUTEI.test(key) ? "math" : SHIDAI_SHI.test(key) ? "shi" : null);
 const kindsOf = (p: ExamPoolSection) => p.section.questions.map((q) => (q.type === "A" ? "a" : q.answer.kind));
+/** 元の大問の「いくつ選ぶか」(pick) は、借りる側の設問の数に合わせる (小さいままだと、設問が足りずに組めない) */
+const pickFor = (p: ExamPoolSection, count: readonly [number, number]) => (p.section.pick !== undefined && p.section.pick < count[1] ? { pick: count[1] } : {});
 const bare = (s?: string) => (s ?? "").replace(/^第\d+問　/, "");
+
+// 国語: 同じ分野（評論・小説や随筆・古文・漢文）の文章を、近い大学どうしで借りる。
+//   - 自分の大問にある答え方の設問だけを残して借りる（記述だけの大問には、記述の設問だけ）。残りが設問の数に足りない文章は借りない
+//   - 同じ作品の同じ場面（「姨捨」など）は、1つの模試に2つ入れない
+const KOKUGO_KYU = /^(todai|kyodai|hitotsubashi|handai|hokudai|tohoku|nagoya|kyushu|kobe)-kokugo/;
+const KOKUGO_NAN = /^(waseda|sophia|keio)-kokugo$/;
+const KOKUGO_SHI = /^(kokugakuin|seikei|nichidai|seijo|meigaku|musashi|senshu|toyo|komazawa|kindai|konan|ryukoku|kyosan)-kokugo$/;
+const KOKUGO_CHU = /^(meiji|aoyama|rikkyo|chuo|hosei|gakushuin|doshisha|ritsumei|kansai|kwansei)-kokugo$/;
+/** 借りる大学 → 貸す大学 */
+const KOKUGO_FROM: [RegExp, RegExp[]][] = [[KOKUGO_KYU, [KOKUGO_KYU]], [KOKUGO_NAN, [KOKUGO_NAN, KOKUGO_CHU]], [KOKUGO_SHI, [KOKUGO_CHU]], [KOKUGO_CHU, [KOKUGO_CHU]]];
+const genre = (t: string) => (/文語文|要約/.test(t) ? null : /漢文/.test(t) ? "漢文" : /古文/.test(t) ? "古文" : /評論/.test(t) ? "評論" : /小説/.test(t) ? "小説" : /随筆/.test(t) ? "随筆" : null);
+const genreOf = (sec: string, p: ExamPoolSection) => (/小説|随筆/.test(sec) ? (/^小説/.test(bare(p.section.title)) ? "小説" : /^随筆/.test(bare(p.section.title)) ? "随筆" : genre(sec)) : genre(sec));
+const sakuhin = (t: string) => t.match(/「(.+?)」/)?.[1] ?? t.replace(/[（）]/g, "　").trim().split("　").pop()!;
+
+/** 1つの大問に、資料つきの題と資料なしの題がまざっているときは、どちらも同じように選ぶ (「資料つきを先に」のままだと、資料なしの題が1回も出ない) */
+const evenPrefer = (e: UnivExam): UnivExam => ({
+  ...e,
+  sections: e.sections.map((s) => {
+    const ps = e.pool.filter((p) => p.tag === s.poolTag);
+    const m = ps.filter((p) => p.section.material?.length).length;
+    return s.prefer && m > 0 && m < ps.length ? { ...s, prefer: undefined } : s;
+  }),
+});
 
 export function lendQuestions(exams: UnivExam[]): UnivExam[] {
   const byTag = new Map<string, ExamPoolSection[]>();
@@ -146,7 +178,7 @@ export function lendQuestions(exams: UnivExam[]): UnivExam[] {
           used.add(p);
           titles.add(bare(p.section.title));
           k++;
-          extra.push({ ...p, tag: s.poolTag!, section: { ...p.section, title: bare(p.section.title), id: `${e.key}-n-${p.section.id ?? p.section.title}` } });
+          extra.push({ ...p, tag: s.poolTag!, section: { ...p.section, ...pickFor(p, s.count), title: bare(p.section.title), id: `${e.key}-n-${p.section.id ?? p.section.title}` } });
         }
       }
     }
@@ -170,11 +202,39 @@ export function lendQuestions(exams: UnivExam[]): UnivExam[] {
             used.add(p);
             titles.add(bare(p.section.title));
             have++;
-            extra.push({ ...p, tag: s.poolTag!, section: { ...p.section, title: bare(p.section.title), id: `${e.key}-n-${p.section.id ?? p.section.title}` } });
+            extra.push({ ...p, tag: s.poolTag!, section: { ...p.section, ...pickFor(p, s.count), title: bare(p.section.title), id: `${e.key}-n-${p.section.id ?? p.section.title}` } });
           }
         }
       }
     }
-    return extra.length ? { ...e, pool: [...e.pool, ...extra] } : e;
+    const froms = KOKUGO_FROM.find(([re]) => re.test(e.key))?.[1];
+    if (froms) {
+      const friends = exams.filter((x) => x !== e && froms.some((re) => re.test(x.key)));
+      const at = exams.indexOf(e) % Math.max(1, friends.length);
+      const others = [...friends.slice(at), ...friends.slice(0, at)];
+      const ronri = e.groups.includes("論理国語");
+      const works = new Set([...titles].map(sakuhin));
+      for (const s of e.sections) {
+        const own = [...e.pool, ...extra].filter((p) => p.tag === s.poolTag);
+        const want = new Set(own.map((p) => genreOf(s.title, p)));
+        const kinds = new Set(own.flatMap(kindsOf));
+        let have = own.length;
+        for (let i = 0; i < 6 && have < FULL; i++) {
+          for (const x of others) {
+            // 設問をちょうど使い切る文章は、もとの大学でも同じ数を出していた（＝答えのもれを点検ずみの）ときだけ借りる
+            const cand = x.sections.flatMap((xs) => x.pool.filter((p) => p.tag === xs.poolTag && genreOf(xs.title, p) && want.has(genreOf(xs.title, p)) && (p.section.questions.length > s.count[0] + 1 || xs.count[0] >= s.count[0]) && (ronri || !p.section.questions.some((q) => /^h-jpn-(ronri|bungaku|koten)/.test(q.unit ?? p.unit)))));
+            const p = cand[i];
+            if (!p || have >= FULL || used.has(p) || works.has(sakuhin(bare(p.section.title)))) continue;
+            const questions = p.section.questions.filter((q, k) => kinds.has(kindsOf(p)[k]) && q);
+            if (questions.length < s.count[0]) continue;
+            used.add(p);
+            works.add(sakuhin(bare(p.section.title)));
+            have++;
+            extra.push({ ...p, tag: s.poolTag!, section: { ...p.section, ...pickFor(p, s.count), questions, title: bare(p.section.title), id: `${e.key}-n-${p.section.id ?? p.section.title}` } });
+          }
+        }
+      }
+    }
+    return evenPrefer(extra.length ? { ...e, pool: [...e.pool, ...extra] } : e);
   });
 }
