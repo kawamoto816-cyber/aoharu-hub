@@ -28,4 +28,10 @@ export const TOC_LIVE = {
    * 確認用：/learn/v2。題・説明文（検索に出る文）は変えない。
    */
   learnTop: true,
+  /**
+   * 「えらぶ」画面を、日本地図（タイルの形）からえらぶ形に（2026-12-30 じゅんさんの依頼：無機質な羅列ではなく、地図からポップに）。
+   * 公立高校入試の過去問チャレンジ（/learn/koko-nyushi）・大学別模試（/learn/daigaku-moshi）・2次試験の過去問チャレンジ（/learn/niji）。
+   * false にすると、前の一覧の形にもどる。部品は components/picker。
+   */
+  examPicker: true,
 } as const;

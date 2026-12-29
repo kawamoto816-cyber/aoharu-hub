@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { UnivPicker } from "@/components/exam/UnivPicker";
+import { UnivMapPicker } from "@/components/picker/UnivMapPicker";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import { getMode, NOTICE_COMMON } from "@/lib/exam";
 import { AREAS, pickList, UNIV_LIST } from "@/lib/exam/univ/area";
 
 // /learn/daigaku-moshi: 大学別模試 (高校向け) の「大学をえらぶ」画面。
+// 2026-12-30 えらぶ形を、日本地図からに（components/picker/UnivMapPicker.tsx。lib/toc/flags.ts の examPicker）。
 // 大学がふえて一覧が長くなりすぎたので、ここでは大学だけを地方ごとに並べ、科目と回は大学ごとのページ (/learn/daigaku-moshi/<slug>) で出す。
 
 const URL = "https://app.bluespring.co.jp/learn/daigaku-moshi";
@@ -28,8 +31,8 @@ export default function DaigakuMoshiPage() {
     <LearnShell crumbs={[{ href: "/learn", label: "まなぶ" }, { label: "大学別模試" }]}>
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">模試・高校向け</p>
       <h1 className="m-0 mt-1 text-[26px] font-black sm:text-[32px]">大学別模試</h1>
-      <p className="mb-0 mt-2 max-w-[720px] text-[15px] leading-relaxed text-[#3A3D55]">志望大学の出題形式に寄せたオリジナルの模試です。大学をえらぶと、科目と回（第1回〜第6回・おまかせ）が出ます。</p>
-      <UnivPicker list={pickList()} areas={[...AREAS]} />
+      <p className="mb-0 mt-2 max-w-[720px] text-[15px] leading-relaxed text-[#3A3D55]">志望大学の出題形式に寄せたオリジナルの模試です。{TOC_LIVE.examPicker ? "地図か名前で" : ""}大学をえらぶと、科目と回（第1回〜第6回・おまかせ）が出ます。</p>
+      {TOC_LIVE.examPicker ? <UnivMapPicker list={pickList()} areas={[...AREAS]} /> : <UnivPicker list={pickList()} areas={[...AREAS]} />}
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         <aside aria-label="過去問チャレンジ" className={box}>
           <p className="m-0 text-[15px] font-black">2次試験の過去問チャレンジ</p>
