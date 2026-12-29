@@ -127,9 +127,9 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     sections: [
       sec("第1問　論理的な文章（評論）", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, { units: ["h-jpn-ronri-hyoron", "h-jpn-ronri-kozo", "h-jpn-ronri-yoyaku", "h-jpn-gen-ronri", "h-jpn-bungaku-hyoron", "h-jpn-ronri-yogo", "h-jpn-gen-goi", "h-jpn-gen-kanji"] }, { kinds: MARK, prefer: "material", alsoTag: "hyoron" }),
       tsec("第2問　文学的な文章（{t}）", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, [["小説", ["h-jpn-bungaku-shosetsu", "h-jpn-bungaku-hyogen", "h-jpn-bunka-kindai"]], ["詩歌", ["h-jpn-bungaku-shi", "h-jpn-bungaku-tanka", "h-jpn-bunka-shiika"]]], { kinds: MARK, prefer: "material", alsoTag: "shosetsu" }),
-      sec("第3問　実用的な文章・資料", "次の資料を読んで、後の問いに答えよ。", 20, [2, 4], STD, { units: ["h-jpn-ronri-shiryo", "h-jpn-gen-jitsuyo", "h-jpn-gen-hokoku", "h-jpn-gen-iken", "h-jpn-gen-hanasu"] }, { kinds: MARK, prefer: "material" }),
+      sec("第3問　実用的な文章・資料", "次の資料を読んで、後の問いに答えよ。", 20, [2, 4], STD, { units: ["h-jpn-ronri-shiryo", "h-jpn-gen-jitsuyo", "h-jpn-gen-hokoku", "h-jpn-gen-iken", "h-jpn-gen-hanasu"] }, { kinds: MARK, prefer: "material", alsoTag: "jitsuyo" }),
       sec("第4問　古文", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, { units: ["h-jpn-koten-monogatari", "h-jpn-koten-nikki", "h-jpn-koten-waka", "h-jpn-koten-keigo", "h-jpn-koten-joshi", "h-jpn-koten-joshiki", "h-jpn-koten-shikibetsu", "h-jpn-bunka-kobun-dokkai", "h-jpn-bunka-kobun-tango", "h-jpn-bunka-jodoshi", "h-jpn-bunka-yogen"] }, { kinds: MARK, prefer: "material", alsoTag: "kobun" }),
-      sec("第5問　漢文", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, { units: ["h-jpn-koten-shiso", "h-jpn-koten-gentei", "h-jpn-koten-gimon", "h-jpn-koten-hikaku", "h-jpn-koten-hitei", "h-jpn-koten-shieki", "h-jpn-bunka-kanshi", "h-jpn-bunka-kundoku", "h-jpn-bunka-saidoku", "h-jpn-bunka-koji"] }, { kinds: MARK, prefer: "material" }),
+      sec("第5問　漢文", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, { units: ["h-jpn-koten-shiso", "h-jpn-koten-gentei", "h-jpn-koten-gimon", "h-jpn-koten-hikaku", "h-jpn-koten-hitei", "h-jpn-koten-shieki", "h-jpn-bunka-kanshi", "h-jpn-bunka-kundoku", "h-jpn-bunka-saidoku", "h-jpn-bunka-koji"] }, { kinds: MARK, prefer: "material", alsoTag: "kanbun" }),
     ],
   },
   "math1a": {

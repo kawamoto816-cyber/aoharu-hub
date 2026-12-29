@@ -10,6 +10,7 @@ import { ENG_POOL_6 } from "./eng-reading-6";
 import { ENG_POOL_7 } from "./eng-reading-7";
 import { ENG_LISTENING_POOL_3 } from "./eng-listening-3";
 import { KOBUN_POOL } from "./kobun";
+import { KANBUN_POOL } from "./kanbun";
 import { SHOSETSU_POOL } from "./shosetsu";
 import { KYOTSU_TASU_POOL } from "./kyotsu-tasu";
 import { KORITSU_EIGO_POOL } from "./koritsu-eigo";
@@ -18,4 +19,4 @@ import { UNIV_POOL } from "../univ";
 export type { ExamPoolSection } from "./types";
 
 /** 試験モードだけの問題 (lib/exam/build.ts の allBlocks が読む) */
-export const EXAM_POOL: ExamPoolSection[] = [...ENG_READING_POOL, ...ENG_READING_POOL_2, ...ENG_READING_POOL_3, ...ENG_READING_POOL_4, ...ENG_READING_POOL_5, ...ENG_POOL_6, ...ENG_POOL_7, ...ENG_LISTENING_POOL, ...ENG_LISTENING_POOL_2, ...ENG_LISTENING_POOL_3, ...KOBUN_POOL, ...SHOSETSU_POOL, ...KYOTSU_TASU_POOL, ...KORITSU_EIGO_POOL, ...UNIV_POOL];
+export const EXAM_POOL: ExamPoolSection[] = [...ENG_READING_POOL, ...ENG_READING_POOL_2, ...ENG_READING_POOL_3, ...ENG_READING_POOL_4, ...ENG_READING_POOL_5, ...ENG_POOL_6, ...ENG_POOL_7, ...ENG_LISTENING_POOL, ...ENG_LISTENING_POOL_2, ...ENG_LISTENING_POOL_3, ...KOBUN_POOL, ...KANBUN_POOL, ...SHOSETSU_POOL, ...KYOTSU_TASU_POOL, ...KORITSU_EIGO_POOL, ...UNIV_POOL];
