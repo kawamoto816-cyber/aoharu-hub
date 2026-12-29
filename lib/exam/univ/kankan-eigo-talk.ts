@@ -212,8 +212,8 @@ export const NARABE: ExamPoolSection[] = [
 ];
 
 // ===== 文法・語彙・整序 =====
-const f = (id: string, d: D, unit: string, prompt: string, options: Four, why: Four, point: string, ...st: string[]) => c4(id, d, unit, 40, `次の文の空所に入る最も適切なものを選べ。\n${prompt.replace("(  )", "(　　)")}`, options, why, point, ...st);
-const y = (id: string, d: D, prompt: string, options: Four, why: Four, point: string, ...st: string[]) => c4(id, d, V2000, 40, `下線部の意味に最も近いものを選べ。\n${prompt}`, options, why, point, ...st);
+export const f = (id: string, d: D, unit: string, prompt: string, options: Four, why: Four, point: string, ...st: string[]) => c4(id, d, unit, 40, `次の文の空所に入る最も適切なものを選べ。\n${prompt.replace("(  )", "(　　)")}`, options, why, point, ...st);
+export const y = (id: string, d: D, prompt: string, options: Four, why: Four, point: string, ...st: string[]) => c4(id, d, V2000, 40, `下線部の意味に最も近いものを選べ。\n${prompt}`, options, why, point, ...st);
 const S = (univ: string, n: number, id: string, unit: string, title: string, questions: Question[]): ExamPoolSection => ({
   unit, tag: `${univ}:${n}`,
   section: { id: `${univ}-x-${id}`, title, lead: "次の各問いに答えよ。", style: "mix", examOnly: true, questions: questions.map((q) => ({ ...q, id: `${univ}-x-${id}-${q.id}` })) },
@@ -289,7 +289,7 @@ export const GRAM_RITSUMEI: ExamPoolSection[] = [
   ]),
 ];
 
-const od = (id: string, d: D, unit: string, prompt: string, tokens: string[], point: string, ...st: string[]): Question => ({ id, type: "B", difficulty: d, points: 5, seconds: 90, skill: "思考・判断・表現", unit, prompt, answer: { kind: "order", tokens }, point, steps: steps(st) }) as Question;
+export const od = (id: string, d: D, unit: string, prompt: string, tokens: string[], point: string, ...st: string[]): Question => ({ id, type: "B", difficulty: d, points: 5, seconds: 90, skill: "思考・判断・表現", unit, prompt, answer: { kind: "order", tokens }, point, steps: steps(st) }) as Question;
 const X = (id: string, title: string, questions: Question[]): ExamPoolSection => ({
   unit: G("bunkei"), tag: "kwansei-eigo:4",
   section: { id: `kwansei-eigo-x-${id}`, title, lead: "次の各日本文に合うように、与えられた語句を並べかえて英文を完成させよ。", style: "reading", examOnly: true, pick: 5, material: [{ kind: "text", body: "文頭に来る語も小文字にはしていない。語句はそのままの形で用いる。" }], questions },

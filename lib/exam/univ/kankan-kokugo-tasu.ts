@@ -7,27 +7,27 @@ import { steps, type D, type Four } from "./kankan-eigo-kit";
 //   https://github.com/kumoi-no-fumigura/uji-shui-monogatari の本文に拠り、漢字を新字体に、句読点・かぎ・送り仮名を教科書の書き方に整えた。長い話は途中を略した。
 // 1つの文章を2つの大学の型で使い、問いの組み合わせを変える。<<id:文>> は傍線部（出すときだけ番号がつく）。
 
-const HYO = "h-jpn-ronri-hyoron";
-const KOZO = "h-jpn-ronri-kozo";
-const GOI = "h-jpn-gen-goi";
-const KANJI = "h-jpn-gen-kanji";
-const HYOGEN = "h-jpn-bungaku-hyogen";
-const KDOK = "h-jpn-bunka-kobun-dokkai";
-const TANGO = "h-jpn-bunka-kobun-tango";
-const JODO = "h-jpn-bunka-jodoshi";
-const KEIGO = "h-jpn-koten-keigo";
-const JOSHIKI = "h-jpn-koten-joshiki";
+export const HYO = "h-jpn-ronri-hyoron";
+export const KOZO = "h-jpn-ronri-kozo";
+export const GOI = "h-jpn-gen-goi";
+export const KANJI = "h-jpn-gen-kanji";
+export const HYOGEN = "h-jpn-bungaku-hyogen";
+export const KDOK = "h-jpn-bunka-kobun-dokkai";
+export const TANGO = "h-jpn-bunka-kobun-tango";
+export const JODO = "h-jpn-bunka-jodoshi";
+export const KEIGO = "h-jpn-koten-keigo";
+export const JOSHIKI = "h-jpn-koten-joshiki";
 
 const MARU = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"];
 const KANA = ["ア", "イ", "ウ"];
 type Q = Question & { prompt: string };
 
-const c = (id: string, d: D, unit: string, seconds: number, prompt: string, options: Four, why: Four, point: string, ...st: string[]): Q => ({
+export const c = (id: string, d: D, unit: string, seconds: number, prompt: string, options: Four, why: Four, point: string, ...st: string[]): Q => ({
   id, type: "B", difficulty: d, points: 5, seconds, skill: [HYO, KOZO, HYOGEN, KDOK].includes(unit) ? "思考・判断・表現" : "知識・技能", unit, prompt,
   answer: { kind: "choice", options, correct: 0, why: why.map((w, i) => (i === 0 ? `正しい。${w}` : `誤り。${w}`)) }, point, steps: steps(st),
 }) as Q;
 /** 漢字。opts は [かなの語, 漢字の語]。先頭が正解 */
-const kj = (id: string, d: D, word: string, syl: string, full: string, kanji: string, opts: [string, string][]): Q => c(
+export const kj = (id: string, d: D, word: string, syl: string, full: string, kanji: string, opts: [string, string][]): Q => c(
   id, d, KANJI, 35, `傍線部（§）「${word}」の「${syl}」に当たる漢字と同じ漢字を用いるものを、次のうちから一つ選べ。`,
   opts.map(([o]) => o) as Four,
   opts.map(([, w], i) => (i === 0 ? `「${w}」で、「${kanji}」を用いる。` : `「${w}」と書き、「${kanji}」は用いない。`)) as Four,
@@ -38,10 +38,10 @@ const wr = (id: string, unit: string, prompt: string, max: number, model: string
   answer: { kind: "written", limit: { max, unit: "字" }, model, rubric: rubric.map(([label, points, keywords]) => ({ label, points, keywords })) }, point, steps: steps(st),
 }) as Q;
 
-interface Bun { id: string; unit: string; title: string; ptitle?: string; body: string; qs: Q[]; uses: { univ: string; n: number; ask: string[] }[] }
+export interface Bun { id: string; unit: string; title: string; ptitle?: string; body: string; qs: Q[]; uses: { univ: string; n: number; ask: string[] }[] }
 
-export function kokugoPool(univ: string): ExamPoolSection[] {
-  return BUN.flatMap((b) => b.uses.filter((u) => u.univ === univ).map((u) => {
+export function kokugoPool(univ: string, list: Bun[] = BUN): ExamPoolSection[] {
+  return list.flatMap((b) => b.uses.filter((u) => u.univ === univ).map((u) => {
     const on = new Set(u.ask);
     const no: Record<string, string> = {};
     let m = 0;
@@ -73,7 +73,7 @@ const KG = "kwansei-kokugo";
 const DS = "doshisha-kokugo";
 const RM = "ritsumei-kokugo";
 
-const BUN: Bun[] = [
+export const BUN: Bun[] = [
   // ===== 評論 =====
   {
     id: "jisho", unit: HYO, title: "評論（ことばの意味を引くということ）",

@@ -39,7 +39,7 @@ function daigakuData(): { univs: CourseUniv[]; units: Record<string, UnitInfo> }
       }
   }
   // 一覧は 国公立 → 早慶上智 → MARCH → 関関同立 の順（2次の受験生がいちばん多く使うので国公立を先に）
-  const order = ["国公立", "早慶上智", "MARCH", "学習院・東京理科", "関関同立"];
+  const order = ["国公立", "早慶上智", "MARCH", "学習院・東京理科", "関関同立", "産近甲龍・日東駒専など"];
   const univs = [...byUniv.values()].sort((a, b) => order.indexOf(a.tier ?? "") - order.indexOf(b.tier ?? ""));
   return { univs, units };
 }

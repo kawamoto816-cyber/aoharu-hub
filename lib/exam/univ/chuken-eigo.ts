@@ -1,0 +1,144 @@
+import type { ExamPoolSection } from "../pool/types";
+import type { Question } from "@/lib/moshi/types";
+import type { DaimonSpec } from "../types";
+import type { UnivExam, UnivTier } from "./types";
+import { build, G, JUKU, KAIWA, V2000, type Text } from "./kankan-eigo-kit";
+import { READ } from "./kankan-eigo-read";
+import { GRAM_KWANSEI, GRAM_RITSUMEI, NARABE, SEIJO_KWANSEI, TALK } from "./kankan-eigo-talk";
+import { CHUKEN_READ, CHUKEN_TALK } from "./chuken-eigo-read";
+import { C_GRAM, C_IDIOM, C_SEIJO, C_VOCAB } from "./chuken-eigo-gram";
+
+// 産近甲龍・日東駒専などの 英語の型 (2026-12-29)。新しく書いた標準的な英文を中心に、関関同立の型のために書いた英文も使う。
+// 形式を確かめたもの:
+//   京都産業 https://www.kyoto-su.ac.jp/admissions/assets/pdf/general_english_lecture_2026_ksu.pdf （大学の対策資料：80分・100点・全問マーク式・大問8題。語句補充6・内容把握7・言いかえ4・会話8・文整序2・空所4・文法15・語彙6）
+//   東洋 https://www.toyo.ac.jp/nyushi/content/dam/toyowebstyle/event/taisakuwebstyle/past_exam_eigo_resume_2026.pdf （大学の過去問解説：60分・100点・大問5題。長文2・文法約10・会話約6・整序約8）
+//   日本 https://www.nihon-u.ac.jp/assets/ippan_i_260519.pdf （2027年度 N全学統一方式：外国語60分・100点）、大問の内容は https://search.keinet.ne.jp/topics/33/2267 （2026年度の分析：大問8題・45問・すべて選択式）
+//   龍谷 https://search.keinet.ne.jp/2505sp/topics/33_sp （2026年度の分析：大問4題・全問マーク式。長文15・長文5・会話・整序5）。時間は目安
+//   駒澤 https://search.keinet.ne.jp/topics/33_sp/2216 （2026年度の分析：60分・大問9題・50問・全問マーク式）
+//   甲南 https://ch.konan-u.ac.jp/themes/konan/about/assets/pdf/goutai-02.pdf （大学の資料：前期日程70分、大問4題＝約800語と約400語の読解・文法の空所補充・会話文の空所補充）
+//   國學院 https://search.keinet.ne.jp/2213/topics/33 （2026年度の分析：大問4題・37問・すべて選択式。英語・現代文）。時間は目安
+//   近畿 https://jyuke-labo.com/daigakujyukentaisaku/kinkidaigaku/kamokubetsu/ （受験情報サイト：60分・100点・全問マーク式。大学の資料では未確認）。大問の数は目安
+// 部品にない大問（言いかえ・短文の論理把握・英文の中の整序など）は入れず、format に書く。
+
+type Slot =
+  | { t: string; k: "fill" | "read" | "mix"; n: number; p: number } // 長文
+  | { t: string; k: "talk"; n: number; p: number }
+  | { t: string; k: "gram" | "vocab" | "idiom" | "seijo"; n: number; p: number }
+  | { t: string; k: "para"; n: number; p: number };
+
+const qsOf = (xs: ExamPoolSection[]) => xs.flatMap((x) => x.section.questions as Question[]);
+const chunk = <T,>(xs: T[], n: number) => Array.from({ length: Math.floor(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
+/** 新しい問いと前の問いを、交互にまぜる */
+const zip = <T,>(a: T[], b: T[]) => { const out: T[] = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) out.push(a[i]); if (b[i]) out.push(b[i]); } return out; };
+const GRAM_ALL = zip(C_GRAM, [...qsOf(GRAM_KWANSEI), ...qsOf(GRAM_RITSUMEI.slice(0, 2))]);
+const VOCAB_ALL = zip(C_VOCAB, qsOf(GRAM_RITSUMEI.slice(2)));
+const SEIJO_ALL = zip(C_SEIJO, qsOf(SEIJO_KWANSEI));
+const ALL_READ = [...CHUKEN_READ, ...READ];
+const ALL_TALK = [...CHUKEN_TALK, ...TALK];
+const count = (t: Text, c: string) => t.qs.filter((q) => q.id.startsWith(c)).length;
+
+function ask(t: Text, k: "fill" | "read" | "mix", n: number): string[] | null {
+  const ids = (c: string) => t.qs.filter((q) => q.id.startsWith(c)).map((q) => q.id);
+  const [b, u, c] = [ids("b"), ids("u"), ids("c")];
+  if (k === "fill") return b.length >= n ? b.slice(0, n) : null;
+  if (k === "read") { const xs = [...u, ...c]; return xs.length >= n ? [...u.slice(0, Math.max(0, n - Math.min(c.length, n))), ...c.slice(0, n)].slice(0, n) : null; }
+  const nc = Math.min(c.length, Math.ceil(n * 0.45));
+  const nu = Math.min(u.length, Math.floor(n * 0.2));
+  const nb = n - nc - nu;
+  return b.length >= nb ? [...b.slice(0, nb), ...u.slice(0, nu), ...c.slice(0, nc)] : null;
+}
+
+const LEAD: Record<Slot["k"], string> = {
+  fill: "次の英文を読み、空所に入る最も適切なものを選べ。",
+  read: "次の英文を読み、問いに答えよ。",
+  mix: "次の英文を読み、空所に入る最も適切なものを選べ。また、内容などに関する問いに答えよ。",
+  talk: "次の対話文を読み、空所に入る最も適切なものを選べ。",
+  gram: "次の各問いに答えよ。", vocab: "次の各問いに答えよ。", idiom: "次の各問いに答えよ。",
+  seijo: "次の各日本文に合うように、語句を並べかえて英文を完成させよ。",
+  para: "次の段落A〜Fは、Aを最初として正しい順に並べると、1つのまとまった文章になる。問いに答えよ。",
+};
+
+interface Spec { slug: string; univ: string; tier: UnivTier; order: number; minutes: number; basis: string; format: string; d: Slot[] }
+
+function make(s: Spec): UnivExam {
+  const key = `${s.slug}-eigo`;
+  const pool: ExamPoolSection[] = [];
+  const sections: DaimonSpec[] = [];
+  const longs = s.d.filter((x) => x.k === "fill" || x.k === "read" || x.k === "mix");
+  s.d.forEach((d, i) => {
+    const tag = `${key}:${i + 1}`;
+    const n = i + 1;
+    let xs: ExamPoolSection[] = [];
+    if (d.k === "fill" || d.k === "read" || d.k === "mix") {
+      // 長文の大問が2つ以上ある型では、同じ回に同じ英文が出ないように、英文を大問ごとに分ける
+      const all = ALL_READ.filter((t) => ask(t, d.k as "fill", d.n));
+      const at = longs.indexOf(d);
+      const mine = longs.length === 1 ? all : all.filter((t) => ALL_READ.indexOf(t) % longs.length === at);
+      xs = mine.flatMap((t) => build({ ...t, uses: [{ univ: key, n, ask: ask(t, d.k as "fill", d.n)!, lead: LEAD[d.k] }] }).map((x) => x.entry));
+    } else if (d.k === "talk") {
+      xs = ALL_TALK.filter((t) => count(t, "b") >= d.n).flatMap((t) => build({ ...t, uses: [{ univ: key, n, unit: KAIWA, lead: LEAD.talk, ask: t.qs.filter((q) => q.id.startsWith("b")).slice(0, d.n).map((q) => q.id) }] }).map((x) => x.entry));
+    } else if (d.k === "para") {
+      xs = NARABE.map((p) => ({ ...p, tag, section: { ...p.section, id: `${key}-${p.section.id}`, pick: d.n } }));
+    } else {
+      const src = { gram: GRAM_ALL, vocab: VOCAB_ALL, idiom: C_IDIOM, seijo: SEIJO_ALL }[d.k];
+      const unit = { gram: G("domeishi"), vocab: V2000, idiom: JUKU, seijo: G("bunkei") }[d.k];
+      xs = chunk(src, d.n).map((qs, j) => ({ unit, tag, section: { id: `${key}-${d.k}-${j + 1}`, title: `${d.t}（${j + 1}）`, lead: LEAD[d.k], style: "mix", examOnly: true, questions: qs.map((q, m) => ({ ...q, id: `${key}-${d.k}-${j + 1}-${m + 1}` })) } }) as ExamPoolSection);
+    }
+    if (xs.length < 2) throw new Error(`${key} 第${n}問の題が足りない`);
+    pool.push(...xs);
+    sections.push({ title: `第${n}問　${d.t}`, lead: LEAD[d.k], count: [d.n, d.n], mix: [0.35, 0.5, 0.15], points: d.p, prefer: ["gram", "vocab", "idiom", "seijo"].includes(d.k) ? "single" : "material", poolTag: tag });
+  });
+  return { key, univ: s.univ, kamoku: "英語", tier: s.tier, order: s.order, basis: s.basis, format: s.format, minutes: s.minutes, groups: ["語彙", "文法", "技能"], sections, pool };
+}
+
+const T: UnivTier = "産近甲龍・日東駒専など";
+export const CHUKEN_EIGO: UnivExam[] = [
+  make({
+    slug: "kyosan", univ: "京都産業大学", tier: T, order: 300, minutes: 80,
+    basis: "一般選抜［前期日程］の傾向を参考（80分・100点・全問マーク式・大問8題は、大学の対策資料で確認。この模試は大問6題にまとめた）",
+    format: "大問6題・80分・100点。語句補充の長文、内容把握の長文、会話文、段落の並べかえ、文法・語法、語彙（言いかえ・短文の論理把握の大問はふくまない）。",
+    d: [{ t: "長文読解（語句補充）", k: "fill", n: 6, p: 16 }, { t: "長文読解（内容把握）", k: "read", n: 7, p: 27 }, { t: "会話文（空所補充）", k: "talk", n: 6, p: 18 }, { t: "段落の並べかえ", k: "para", n: 5, p: 14 }, { t: "文法・語法", k: "gram", n: 15, p: 18 }, { t: "語彙", k: "vocab", n: 6, p: 7 }],
+  }),
+  make({
+    slug: "kindai", univ: "近畿大学", tier: T, order: 301, minutes: 60,
+    basis: "一般入試（医学部をのぞく）の傾向を参考（60分・100点・全問マーク式は受験情報サイトの説明による。大問の数・大問ごとの配点は目安。本番の形式は、大学の入試要項と過去問で確かめてください）",
+    format: "大問6題・60分・100点（目安）・すべて選択と並べかえ。会話文、空所補充の長文、文法・語法、語彙、語句整序、内容理解の長文。",
+    d: [{ t: "会話文（空所補充）", k: "talk", n: 6, p: 18 }, { t: "長文読解（空所補充）", k: "fill", n: 6, p: 18 }, { t: "文法・語法", k: "gram", n: 8, p: 16 }, { t: "語彙", k: "vocab", n: 5, p: 10 }, { t: "語句整序", k: "seijo", n: 4, p: 16 }, { t: "長文読解（内容理解）", k: "read", n: 7, p: 22 }],
+  }),
+  make({
+    slug: "ryukoku", univ: "龍谷大学", tier: T, order: 302, minutes: 70,
+    basis: "一般選抜の傾向を参考（大問4題・全問マーク式は、予備校の2026年度の分析による。試験時間・配点は目安。本番の形式は、大学の入試要項と過去問で確かめてください）",
+    format: "大問4題・70分（目安）・100点。長文読解2題、会話文、語句整序。",
+    d: [{ t: "長文読解（総合）", k: "mix", n: 11, p: 42 }, { t: "長文読解（内容理解）", k: "read", n: 5, p: 20 }, { t: "会話文（空所補充）", k: "talk", n: 6, p: 18 }, { t: "語句整序", k: "seijo", n: 5, p: 20 }],
+  }),
+  make({
+    slug: "konan", univ: "甲南大学", tier: T, order: 303, minutes: 70,
+    basis: "一般選抜（前期日程）の傾向を参考（70分・大問4題と、その内容は、大学の入試対策の資料で確認。配点・小問の数は目安）",
+    format: "大問4題・70分・100点（目安）・すべて選択式。長文読解2題、文法・語法の空所補充、会話文の空所補充。",
+    d: [{ t: "長文読解（総合）", k: "mix", n: 11, p: 42 }, { t: "長文読解（総合）", k: "mix", n: 8, p: 28 }, { t: "文法・語法（空所補充）", k: "gram", n: 8, p: 14 }, { t: "会話文（空所補充）", k: "talk", n: 6, p: 16 }],
+  }),
+  make({
+    slug: "kokugakuin", univ: "國學院大学", tier: T, order: 305, minutes: 60,
+    basis: "A日程（全学部統一）の傾向を参考（大問4題・すべて選択式・長文の配点が約7割は、予備校の2026年度の分析による。試験時間・配点は目安）",
+    format: "大問4題・60分（目安）・100点・すべて選択と並べかえ。長文読解2題、文法・語法、語句整序。",
+    d: [{ t: "長文読解（総合）", k: "mix", n: 11, p: 36 }, { t: "長文読解（総合）", k: "mix", n: 11, p: 36 }, { t: "文法・語法", k: "gram", n: 7, p: 14 }, { t: "語句整序", k: "seijo", n: 5, p: 14 }],
+  }),
+  make({
+    slug: "nichidai", univ: "日本大学", tier: T, order: 310, minutes: 60,
+    basis: "N全学統一方式の傾向を参考（60分・100点は2027年度の入試要項で確認。大問の内容は、予備校の2026年度の分析による。この模試は大問7題にまとめた）",
+    format: "大問7題・60分・100点・すべて選択と並べかえ。文法・語法、語彙、熟語、空所補充の英文、内容理解の長文、会話文、語句整序（英文の中の整序はふくまない）。",
+    d: [{ t: "文法・語法", k: "gram", n: 6, p: 12 }, { t: "語彙", k: "vocab", n: 6, p: 12 }, { t: "熟語", k: "idiom", n: 6, p: 12 }, { t: "英文の空所補充", k: "fill", n: 5, p: 14 }, { t: "長文読解（内容理解）", k: "read", n: 5, p: 18 }, { t: "会話文", k: "talk", n: 5, p: 14 }, { t: "語句整序", k: "seijo", n: 6, p: 18 }],
+  }),
+  make({
+    slug: "toyo", univ: "東洋大学", tier: T, order: 311, minutes: 60,
+    basis: "一般選抜の傾向を参考（60分・100点・大問5題と、その内容は、大学の過去問解説の資料で確認。大問ごとの配点は目安）",
+    format: "大問5題・60分・100点・すべて選択と並べかえ。長文読解2題、文法・語彙の空所補充、会話文、語句整序。",
+    d: [{ t: "長文読解（総合）", k: "mix", n: 9, p: 30 }, { t: "長文読解（総合）", k: "mix", n: 9, p: 30 }, { t: "語彙・文法（空所補充）", k: "gram", n: 10, p: 14 }, { t: "会話文（空所補充）", k: "talk", n: 6, p: 12 }, { t: "語句整序", k: "seijo", n: 7, p: 14 }],
+  }),
+  make({
+    slug: "komazawa", univ: "駒澤大学", tier: T, order: 312, minutes: 60,
+    basis: "全学部統一日程選抜の傾向を参考（60分・大問9題・50問・全問マーク式は、予備校の2026年度の分析による。大問ごとの配点は目安。この模試は大問7題にまとめた）",
+    format: "大問7題・60分・100点（目安）・すべて選択と並べかえ。長文読解2題、会話文、語義、文法、熟語、語句整序（グラフの読み取りとアクセントはふくまない）。",
+    d: [{ t: "長文読解（内容一致）", k: "read", n: 5, p: 20 }, { t: "長文読解（空所補充）", k: "fill", n: 5, p: 18 }, { t: "会話文", k: "talk", n: 5, p: 14 }, { t: "語彙", k: "vocab", n: 5, p: 10 }, { t: "文法", k: "gram", n: 8, p: 14 }, { t: "熟語・慣用表現", k: "idiom", n: 6, p: 10 }, { t: "語句整序", k: "seijo", n: 5, p: 14 }],
+  }),
+];
