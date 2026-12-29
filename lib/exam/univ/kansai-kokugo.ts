@@ -1,6 +1,7 @@
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
+import { kokugoPool } from "./kankan-kokugo-tasu";
 
 // 関西大学型 国語（関関同立）。一般入試（全学日程・3教科型）の傾向を参考にした練習用の形式。
 // 参考にした公式の情報:
@@ -404,5 +405,5 @@ export const U_KANSAI_KOKUGO: UnivExam = {
     { title: "第1問　評論", lead: LEAD, count: [11, 11], mix: [0.2, 0.5, 0.3], points: 110, prefer: "material", poolTag: `${K}:1` },
     { title: "第2問　古文", lead: LEAD, count: [9, 9], mix: [0.2, 0.5, 0.3], points: 90, prefer: "material", poolTag: `${K}:2` },
   ],
-  pool: [...T1, ...T2],
+  pool: [...T1, ...T2, ...kokugoPool(K)],
 };

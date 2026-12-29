@@ -1,6 +1,8 @@
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
+import { shiPool } from "./kankan-shi-kit";
+import { SEKAISHI } from "./kankan-sekaishi-tasu";
 
 // 関西大学型 世界史（関関同立）。一般入試（全学日程・3教科型）の傾向を参考にした練習用の形式。
 // 参考にした公式の情報:
@@ -346,7 +348,7 @@ const T3: ExamPoolSection[] = [
 ];
 
 // =====================================================================
-// 第4問　アメリカと20世紀の始まり
+// 第4問　アメリカと20世紀の世界
 // =====================================================================
 
 const T4: ExamPoolSection[] = [
@@ -449,7 +451,7 @@ export const U_KANSAI_SEKAISHI: UnivExam = {
     { title: "第1問　東アジア", lead: LEAD, count: [8, 8], mix: [0.3, 0.5, 0.2], points: 25, prefer: "material", poolTag: `${K}:1` },
     { title: "第2問　地中海と西アジア", lead: LEAD, count: [8, 8], mix: [0.3, 0.5, 0.2], points: 25, prefer: "material", poolTag: `${K}:2` },
     { title: "第3問　近代ヨーロッパ", lead: LEAD, count: [8, 8], mix: [0.3, 0.5, 0.2], points: 25, prefer: "material", poolTag: `${K}:3` },
-    { title: "第4問　アメリカと20世紀の始まり", lead: LEAD, count: [8, 8], mix: [0.3, 0.5, 0.2], points: 25, prefer: "material", poolTag: `${K}:4` },
+    { title: "第4問　アメリカと20世紀の世界", lead: LEAD, count: [8, 8], mix: [0.3, 0.5, 0.2], points: 25, prefer: "material", poolTag: `${K}:4` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4],
+  pool: [...T1, ...T2, ...T3, ...T4, ...shiPool(SEKAISHI, K)],
 };

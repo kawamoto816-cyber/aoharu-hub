@@ -1,6 +1,8 @@
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
+import { shiPool } from "./kankan-shi-kit";
+import { SEKAISHI } from "./kankan-sekaishi-tasu";
 
 // 立命館大学型 世界史（関関同立）。全学統一方式（文系）の傾向を参考にした練習用の形式。
 // 確かめたこと（公式）:
@@ -361,5 +363,5 @@ export const U_RITSUMEI_SEKAISHI: UnivExam = {
     { title: "第2問　近世", lead: LEAD, count: [12, 12], mix: [0.3, 0.5, 0.2], points: 33, prefer: "material", poolTag: `${K}:2` },
     { title: "第3問　近現代", lead: LEAD, count: [12, 12], mix: [0.3, 0.5, 0.2], points: 33, prefer: "material", poolTag: `${K}:3` },
   ],
-  pool: [...T1, ...T2, ...T3],
+  pool: [...T1, ...T2, ...T3, ...shiPool(SEKAISHI, K)],
 };

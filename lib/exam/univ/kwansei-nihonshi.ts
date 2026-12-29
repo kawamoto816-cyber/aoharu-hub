@@ -1,6 +1,8 @@
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
+import { shiPool } from "./kankan-shi-kit";
+import { NIHONSHI } from "./kankan-nihonshi-tasu";
 
 // 関西学院大学型 日本史（関関同立）。全学部日程・文系3科目型の傾向を参考にした練習用の形式。
 // 確かめたこと（公式）:
@@ -500,5 +502,5 @@ export const U_KWANSEI_NIHONSHI: UnivExam = {
     { title: "第3問　近現代", lead: LEAD, count: [8, 8], mix: [0.3, 0.5, 0.2], points: 25, prefer: "material", poolTag: `${K}:3` },
     { title: "第4問　史料", lead: LEAD, count: [8, 8], mix: [0.3, 0.5, 0.2], points: 25, prefer: "material", poolTag: `${K}:4` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4],
+  pool: [...T1, ...T2, ...T3, ...T4, ...shiPool(NIHONSHI, K)],
 };
