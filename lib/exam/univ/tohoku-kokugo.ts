@@ -1,3 +1,4 @@
+import { KIJUTSU_TASU } from "./kokugo-kijutsu-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -680,5 +681,5 @@ export const U_TOHOKU_KOKUGO: UnivExam = {
     { title: "第3問　古文", lead: LEAD_K, count: [6, 6], mix: [0.2, 0.4, 0.4], points: 50, prefer: "material", poolTag: `${K}:3` },
     { title: "第4問　漢文", lead: LEAD_KB, count: [6, 6], mix: [0.2, 0.4, 0.4], points: 40, prefer: "material", poolTag: `${K}:4` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4],
+  pool: [...T1, ...T2, ...T3, ...T4, ...KIJUTSU_TASU],
 };
