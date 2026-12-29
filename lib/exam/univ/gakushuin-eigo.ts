@@ -1,3 +1,4 @@
+import { tasuPool } from "./soukei-eigo-read";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -487,5 +488,5 @@ export const U_GAKUSHUIN_EIGO: UnivExam = {
     { title: "第5問　語句整序", lead: "次の各問いに答えよ。", count: [3, 3], mix: [0, 0.4, 0.6], points: 15, prefer: "single", poolTag: `${K}:5` },
     { title: "第6問　和文英訳", lead: "次の問いに答えよ。", count: [1, 1], mix: [0, 0, 1], points: 15, prefer: "single", poolTag: `${K}:6` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...T6],
+  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...T6, ...tasuPool("gakushuin-eigo")],
 };

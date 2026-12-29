@@ -1,3 +1,4 @@
+import { soukeiPool } from "./soukei-eigo-read";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, QuestionB, QuestionC, Skill } from "@/lib/moshi/types";
@@ -1345,5 +1346,5 @@ export const U_SOPHIA_EIGO: UnivExam = {
     { title: "第2問　長文読解（社会・科学・歴史の論説）", lead: LEAD2, count: [6, 6], mix: [0.1, 0.4, 0.5], points: 35, prefer: "material", poolTag: TAG2 },
     { title: "第3問　課題文にもとづく英作文（約100語）", lead: LEAD3, count: [1, 1], mix: [0, 0, 1], points: 30, prefer: "material", poolTag: TAG3 },
   ],
-  pool: [...S1, ...S2, ...S3],
+  pool: [...S1, ...S2, ...S3, ...soukeiPool("sophia-eigo")],
 };

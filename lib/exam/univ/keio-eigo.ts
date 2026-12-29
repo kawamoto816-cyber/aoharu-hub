@@ -1,3 +1,4 @@
+import { soukeiPool } from "./soukei-eigo-read";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { QuestionB, Skill, SolutionStep } from "@/lib/moshi/types";
@@ -1730,5 +1731,5 @@ export const U_KEIO_EIGO: UnivExam = {
     { title: "第4問　和文英訳", lead: TR_LEAD, count: [2, 2], mix: [0.1, 0.4, 0.5], points: 20, prefer: "material", poolTag: "keio-eigo:4" },
     { title: "第5問　自由英作文", lead: ES_LEAD, count: [1, 1], mix: [0.1, 0.4, 0.5], points: 30, prefer: "material", poolTag: "keio-eigo:5" },
   ],
-  pool: [...P1, ...P2, ...P3, ...P4, ...P5],
+  pool: [...P1, ...P2, ...P3, ...P4, ...P5, ...soukeiPool("keio-eigo")],
 };

@@ -1,3 +1,4 @@
+import { soukeiPool } from "./soukei-eigo-read";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -725,5 +726,5 @@ export const U_WASEDA_EIGO: UnivExam = {
     { title: "第4問　会話文の空所補充", lead: "次の会話文を読み、問いに答えよ。", count: [5, 6], mix: [0.1, 0.4, 0.5], points: 13, prefer: "material", poolTag: `${K}:4` },
     { title: "第5問　英文の要約", lead: "次の英文を読み、問いに答えよ。", count: [1, 1], mix: [0, 0, 1], points: 12, prefer: "material", poolTag: `${K}:5` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4, ...T5],
+  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...soukeiPool("waseda-eigo")],
 };

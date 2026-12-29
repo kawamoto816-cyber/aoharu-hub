@@ -1,3 +1,4 @@
+import { tasuPool } from "./soukei-eigo-read";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -346,5 +347,5 @@ export const U_RIKADAI_EIGO: UnivExam = {
     { title: "第3問　語句整序", lead: "次の各問いに答えよ。", count: [3, 3], mix: [0, 0.4, 0.6], points: 15, prefer: "single", poolTag: `${K}:3` },
     { title: "第4問　文法・語彙", lead: "次の各問いに答えよ。", count: [8, 8], mix: [0.2, 0.6, 0.2], points: 16, prefer: "single", poolTag: `${K}:4` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4],
+  pool: [...T1, ...T2, ...T3, ...T4, ...tasuPool("rikadai-eigo")],
 };

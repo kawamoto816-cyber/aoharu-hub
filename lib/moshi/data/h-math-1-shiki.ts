@@ -73,7 +73,7 @@ function kyotsu(r: Rng): QuestionBody {
   const k = r.pick([2, 3, 4, 5]);
   const p = nz(r, -7, 7);
   let q = nz(r, -7, 7);
-  if (q === p) q = p === 7 ? -7 : p + 1;
+  if (q === p) q = p === 7 ? -7 : p === -1 ? 2 : p + 1; // p＝−1 のとき 0 になるのをさける
   const s = p + q;
   const t = p * q;
   const shown = poly([[k, "x²"], [k * s, "x"], [k * t, ""]]);
