@@ -53,6 +53,8 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "hitotsubashi-2026-chiri": { "Ⅰ": "hitotsubashi-chiri-1-kanko", "Ⅱ": "kyodai-chiri-4-minami-ajia", "Ⅲ": "hitotsubashi-chiri-3-kokka" },
   "hitotsubashi-2026-sogo": { "1": "hitotsubashi-sogo-1-kyodai", "2": "hitotsubashi-sogo-2-app", "3": "hitotsubashi-sogo-3-nim" },
   // ---- 名古屋大学 ----
+  "nagoya-2025-math-ri": { "1": "tohoku-sr-6-catenary", "2": "kagakudai-sri-3-sosu-wa", "3": "kyodai-sri-6-entyu", "4": "tohoku-sr-4-furinaoshi" },
+  "nagoya-2025-math-bun": { "1": "nagoya-sb-1-kaito-keisu", "2": "nagoya-sb-3-yakusu-sowa", "3": "nagoya-sb-2-saikoro-daisho" },
   "nagoya-2026-math-ri": { "1": "nagoya-sri-1-sessen-menseki", "2": "hitotsu-math-4-heimen", "3": "nagoya-sb-3-yakusu-sowa", "4": "kyodai-sbun-5-zenka" },
   "nagoya-2026-math-bun": { "1": "nagoya-sb-1-kaito-keisu", "2": "nagoya-sb-3-yakusu-sowa", "3": "kyodai-sbun-5-zenka" },
   "nagoya-2026-phy": { "Ⅰ": "nagoya-butsuri-1-daisha-shaho", "Ⅱ": "nagoya-butsuri-2-rc-juden", "Ⅲ": "nagoya-butsuri-3-kichu-kyomei" },
