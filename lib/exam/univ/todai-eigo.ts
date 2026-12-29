@@ -1,3 +1,4 @@
+import { TODAI_EIGO_TASU } from "./todai-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Material, Question, QuestionB, QuestionC, Skill, SolutionStep } from "@/lib/moshi/types";
@@ -2055,5 +2056,5 @@ export const U_TODAI_EIGO: UnivExam = {
     { title: "第4問(B)　下線部和訳", lead: WA_LEAD, count: [3, 3], mix: [0, 0.4, 0.6], points: 14, prefer: "material", poolTag: "todai-eigo:8" },
     { title: "第5問　長文読解（物語・エッセイ）", lead: LONG_LEAD, count: [6, 6], mix: [0, 0.4, 0.6], points: 18, prefer: "material", poolTag: "todai-eigo:9" },
   ],
-  pool: [...P1, ...P2, ...P3, ...P4, ...P5, ...P6, ...P7, ...P8],
+  pool: [...P1, ...P2, ...P3, ...P4, ...P5, ...P6, ...P7, ...P8, ...TODAI_EIGO_TASU],
 };

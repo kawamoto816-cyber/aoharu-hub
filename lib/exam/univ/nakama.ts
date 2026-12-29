@@ -57,6 +57,12 @@ const GROUPS: { in?: M[]; from: M[] }[] = [
   { in: ["tohoku-eigo:1", "kyushu-eigo:1", "nagoya-eigo:1", "kobe-eigo:1"], from: ["tohoku-eigo:1", "kyushu-eigo:1", "nagoya-eigo:1"] },
   { in: ["tohoku-eigo:2", "kyushu-eigo:2", "nagoya-eigo:2", "kobe-eigo:2"], from: ["tohoku-eigo:2", "nagoya-eigo:2"] },
   { in: ["tohoku-eigo:4", "kyushu-eigo:5", "hokudai-eigo:3"], from: ["tohoku-eigo:4", "kyushu-eigo:5", "hokudai-eigo:3", "kyodai-eigo:3", "handai-eigo:4"] },
+  // 英語（和訳と内容説明の長文）。3題しかない大問に、同じ形の題を貸す
+  { in: ["hokudai-eigo:1"], from: ["tohoku-eigo:1", "nagoya-eigo:1", "kyushu-eigo:1"] },
+  { in: ["kyodai-eigo:1"], from: ["hokudai-eigo:1", "nagoya-eigo:1"] },
+  { in: ["kyodai-eigo:2"], from: ["tohoku-eigo:1", "kyushu-eigo:1"] },
+  { in: ["hitotsubashi-eigo:1"], from: ["handai-eigo:2", "hokudai-eigo:1"] },
+  { in: ["kyushu-eigo:4"], from: ["handai-eigo:3"] },
   // 同じ大学の、別の日程・学部の型
   { in: ["handai-eigo-gaikokugo:1"], from: ["handai-eigo:1"] },
   { in: ["handai-eigo-gaikokugo:2"], from: ["handai-eigo:2"] },
