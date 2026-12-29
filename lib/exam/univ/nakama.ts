@@ -57,6 +57,16 @@ const GROUPS: { in?: M[]; from: M[] }[] = [
   { in: ["tohoku-eigo:1", "kyushu-eigo:1", "nagoya-eigo:1", "kobe-eigo:1"], from: ["tohoku-eigo:1", "kyushu-eigo:1", "nagoya-eigo:1"] },
   { in: ["tohoku-eigo:2", "kyushu-eigo:2", "nagoya-eigo:2", "kobe-eigo:2"], from: ["tohoku-eigo:2", "nagoya-eigo:2"] },
   { in: ["tohoku-eigo:4", "kyushu-eigo:5", "hokudai-eigo:3"], from: ["tohoku-eigo:4", "kyushu-eigo:5", "hokudai-eigo:3", "kyodai-eigo:3", "handai-eigo:4"] },
+  // 同じ大学の、別の日程・学部の型
+  { in: ["handai-eigo-gaikokugo:1"], from: ["handai-eigo:1"] },
+  { in: ["handai-eigo-gaikokugo:2"], from: ["handai-eigo:2"] },
+  { in: ["handai-eigo-gaikokugo:3"], from: ["handai-eigo:3"] },
+  { in: ["handai-eigo-gaikokugo:4", "kaiyodai-eigo:1", "kaiyodai-eigo:2"], from: ["handai-eigo:4", "kyodai-eigo:3"] },
+  { in: ["handai-kokugo-hfje:1", "handai-kokugo-hfje:2"], from: ["handai-kokugo:1", "handai-kokugo-hfje:1", "handai-kokugo-hfje:2"] },
+  { in: ["handai-kokugo-hfje:3"], from: ["handai-kokugo:3"] },
+  { in: ["todai-kokugo-ri:1"], from: ["todai-kokugo:1"] },
+  { in: ["todai-kokugo-ri:2"], from: ["todai-kokugo:2"] },
+  { in: ["todai-kokugo-ri:3"], from: ["todai-kokugo:3"] },
   // 私大の数学（文系）
   { in: ["meiji-sugaku-bun:1", "aoyama-sugaku-bun:1", "rikkyo-sugaku-bun:1", "sophia-sugaku-bun:3"], from: ["meiji-sugaku-bun:1", "aoyama-sugaku-bun:1", "rikkyo-sugaku-bun:1", "doshisha-sugaku-bun:1"] },
   { in: ["aoyama-sugaku-bun:2", "keio-sugaku-bun:2"], from: ["aoyama-sugaku-bun:2", "keio-sugaku-bun:2", ["kwansei-sugaku-bun:3", /確率/]] },
@@ -91,6 +101,20 @@ const GROUPS: { in?: M[]; from: M[] }[] = [
   { in: ["rikadai-sugaku-ri:3"], from: ["waseda-sugaku-ri:5", "waseda-sugaku-ri:2"] },
 ];
 const MAX = 4;
+
+// 手で組を書かない分: 数学 (旧帝大など) と、私大の日本史・世界史は、「題の単元」が自分の大問と同じ題を、ほかの大学から借りる。
+//   - 自分の大問に出てくる答え方 (選択・語句・論述…) だけでできた題にかぎる。論述・史料が売りの大問 (AUTO_NOT) は借りない
+const KYUTEI = /^(todai|kyodai|hitotsubashi|handai|kagakudai|hokudai|tohoku|nagoya|kyushu|kobe)-sugaku/;
+const SHIDAI_SHI = /^(waseda|keio|meiji|aoyama|rikkyo|chuo|hosei|gakushuin|doshisha|ritsumei|kansai|kwansei)-(nihonshi|sekaishi)$/;
+const AUTO_NOT = /論述|史料|歴史総合|美術|一問一答/;
+const SECTION_NOT = /文化史|美術/;
+const FULL = 6;
+/** 大問の題に合わない単元をのぞく（空間図形の大問に、回転体の積分の題は入れない、など） */
+const fits = (title: string, unit: string) => (/空間/.test(title) ? /kukan/.test(unit) : /微分/.test(title) && !/積分/.test(title) ? !/sekibun/.test(unit) : true);
+const SOGO = /^h-hist-sogo/;
+const sogo = (ps: ExamPoolSection[]) => ps.some((p) => p.section.questions.some((q) => SOGO.test(q.unit ?? p.unit)));
+const autoGroup = (key: string) => (KYUTEI.test(key) ? "math" : SHIDAI_SHI.test(key) ? "shi" : null);
+const kindsOf = (p: ExamPoolSection) => p.section.questions.map((q) => (q.type === "A" ? "a" : q.answer.kind));
 const bare = (s?: string) => (s ?? "").replace(/^第\d+問　/, "");
 
 export function lendQuestions(exams: UnivExam[]): UnivExam[] {
@@ -117,6 +141,31 @@ export function lendQuestions(exams: UnivExam[]): UnivExam[] {
           titles.add(bare(p.section.title));
           k++;
           extra.push({ ...p, tag: s.poolTag!, section: { ...p.section, title: bare(p.section.title), id: `${e.key}-n-${p.section.id ?? p.section.title}` } });
+        }
+      }
+    }
+    const group = autoGroup(e.key);
+    if (group) {
+      const friends = exams.filter((x) => x !== e && x.kamoku === e.kamoku && autoGroup(x.key) === group);
+      const at = exams.indexOf(e) % Math.max(1, friends.length);
+      const ownSogo = sogo(e.pool);
+      const others = [...friends.slice(at), ...friends.slice(0, at)];
+      for (const s of e.sections) {
+        if (AUTO_NOT.test(s.title) || SECTION_NOT.test(s.title)) continue;
+        const own = e.pool.filter((p) => p.tag === s.poolTag);
+        const units = new Set(own.map((p) => p.unit));
+        const kinds = new Set(own.flatMap(kindsOf));
+        let have = own.length + extra.filter((p) => p.tag === s.poolTag).length;
+        for (let i = 0; i < 4 && have < FULL; i++) {
+          for (const x of others) {
+            const xs = x.pool.filter((p) => units.has(p.unit) && fits(s.title, p.unit) && (ownSogo || !sogo([p])) && !AUTO_NOT.test(p.section.title ?? "") && p.section.questions.length >= s.count[0] && kindsOf(p).every((k) => kinds.has(k)));
+            const p = xs[i];
+            if (!p || have >= FULL || used.has(p) || titles.has(bare(p.section.title))) continue;
+            used.add(p);
+            titles.add(bare(p.section.title));
+            have++;
+            extra.push({ ...p, tag: s.poolTag!, section: { ...p.section, title: bare(p.section.title), id: `${e.key}-n-${p.section.id ?? p.section.title}` } });
+          }
         }
       }
     }
