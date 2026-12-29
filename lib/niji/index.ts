@@ -63,6 +63,8 @@ import { NAGOYA_2026_KOKUGO } from "./nagoya-2026-kokugo";
 import { NAGOYA_2026_EIGO } from "./nagoya-2026-eigo";
 import { NAGOYA_2025_MATH_RI } from "./nagoya-2025-math-ri";
 import { NAGOYA_2025_MATH_BUN } from "./nagoya-2025-math-bun";
+import { NAGOYA_2025_PHY } from "./nagoya-2025-phy";
+import { NAGOYA_2025_CHEM } from "./nagoya-2025-chem";
 import { KYUSHU_2026_MATH_RI } from "./kyushu-2026-math-ri";
 import { KYUSHU_2026_MATH_BUN } from "./kyushu-2026-math-bun";
 import { KYUSHU_2026_PHY } from "./kyushu-2026-phy";
@@ -142,6 +144,8 @@ export const NIJI: NijiExam[] = [
   NAGOYA_2026_EIGO,
   NAGOYA_2025_MATH_RI,
   NAGOYA_2025_MATH_BUN,
+  NAGOYA_2025_PHY,
+  NAGOYA_2025_CHEM,
   KYUSHU_2026_MATH_RI,
   KYUSHU_2026_MATH_BUN,
   KYUSHU_2026_PHY,
