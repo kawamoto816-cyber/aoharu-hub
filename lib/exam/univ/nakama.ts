@@ -1,5 +1,7 @@
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
+import { eigoTasu2 } from "./eigo-kokuritsu-tasu";
+import { addNokori } from "./nokori-tasu";
 import { addKumiawase } from "./rekishi-kumiawase";
 
 // 旧帝大・神戸・東京科学大の 理科・地理・地学・英語 は、1つの大問に題が2〜3つずつしかなく、第3回からは同じ題がくり返していた (2026-12-29)。
@@ -91,6 +93,12 @@ const GROUPS: { in?: M[]; from: M[]; kinds?: string[] }[] = [
   { in: ["sophia-nihonshi:1"], from: ["keio-nihonshi:1", "waseda-nihonshi:1", "waseda-nihonshi:2"] },
   { in: ["sophia-nihonshi:2"], from: ["keio-nihonshi:2", "waseda-nihonshi:3", "waseda-nihonshi:4"] },
   { in: ["sophia-sekaishi:1"], from: ["waseda-sekaishi:2", "waseda-sekaishi:3", "waseda-sekaishi:1"] },
+  { in: ["waseda-nihonshi:6"], from: [["gakushuin-nihonshi:2", /文化/]], kinds: ["term", "choice"] },
+  { in: ["waseda-sekaishi:5"], from: [["gakushuin-sekaishi:3", /19世紀|恐慌|アメリカ/]], kinds: ["term", "choice"] },
+  // 国語の古文・漢文（設問の数がちょうど同じで、自動の貸し合いに入らない分）
+  { in: ["kyushu-kokugo:3"], from: ["kobe-kokugo:2"] },
+  { in: ["kyushu-kokugo:4"], from: ["handai-kokugo:4"] },
+  { in: ["sophia-kokugo:3"], from: [["waseda-kokugo:4", /韓非子/]] },
   // 国公立の歴史（語句だけを答える大問どうし）
   { in: ["todai-sekaishi:3"], from: ["kyodai-sekaishi:4", "kyodai-sekaishi:2"], kinds: ["term"] },
   { in: ["kyodai-sekaishi:2"], from: [["todai-sekaishi:3", /中国/]], kinds: ["term"] },
@@ -187,7 +195,7 @@ const evenPrefer = (e: UnivExam): UnivExam => {
 };
 
 export function lendQuestions(list: UnivExam[]): UnivExam[] {
-  const exams = addKumiawase(list);
+  const exams = addNokori(addKumiawase(list)).map((e) => { const add = eigoTasu2(e.key); return add.length ? { ...e, pool: [...e.pool, ...add] } : e; });
   const byTag = new Map<string, ExamPoolSection[]>();
   for (const e of exams) for (const p of e.pool) byTag.set(p.tag, [...(byTag.get(p.tag) ?? []), p]);
   const get = (m: M) => { const [tag, re] = typeof m === "string" ? [m, null] : m; return (byTag.get(tag) ?? []).filter((p) => !re || re.test(p.section.title ?? "")); };

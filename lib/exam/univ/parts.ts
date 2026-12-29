@@ -45,6 +45,12 @@ import { U_HOKUDAI_SEIBUTSU } from "./hokudai-seibutsu";
 import { U_NAGOYA_SEIBUTSU } from "./nagoya-seibutsu";
 import { U_KYUSHU_SEIBUTSU } from "./kyushu-seibutsu";
 import { U_KOBE_SEIBUTSU } from "./kobe-seibutsu";
+import { U_TODAI_SUGAKU_BUN } from "./todai-sugaku-bun";
+import { U_KYODAI_SUGAKU_BUN } from "./kyodai-sugaku-bun";
+import { U_HITOTSUBASHI_SUGAKU_BUN } from "./hitotsubashi-sugaku-bun";
+import { U_TODAI_SUGAKU_RI } from "./todai-sugaku-ri";
+import { U_KYODAI_SUGAKU_RI } from "./kyodai-sugaku-ri";
+import { U_KAGAKUDAI_SUGAKU_RI } from "./kagakudai-sugaku-ri";
 import { U_HANDAI_EIGO } from "./handai-eigo";
 import { U_KYODAI_SEIBUTSU } from "./kyodai-seibutsu";
 import { U_KYODAI_KAGAKU } from "./kyodai-kagaku";
@@ -113,6 +119,12 @@ const SOURCES: UnivExam[] = [
   U_KYUSHU_SEKAISHI,
   U_KYUSHU_CHIRI,
   U_HANDAI_KOKUGO,
+  U_TODAI_SUGAKU_BUN,
+  U_KYODAI_SUGAKU_BUN,
+  U_HITOTSUBASHI_SUGAKU_BUN,
+  U_TODAI_SUGAKU_RI,
+  U_KYODAI_SUGAKU_RI,
+  U_KAGAKUDAI_SUGAKU_RI,
   U_HANDAI_EIGO,
   U_KYODAI_SEIBUTSU,
   U_KYODAI_KAGAKU,
@@ -178,9 +190,21 @@ export const PARTS = {
   geoChishi: ["nagoya-chiri:4", "kyushu-chiri:4", "hokudai-chiri:4"],
 } as const;
 
-/** 理科は、1つの大学の型に同じ分野の大問がいくつもあると、部品を分け合って題が2つずつになる。そこで、ほかの大学の同じ分野の題を6つまで足す (2026-12-29)。
- *  設問の数と形は部品と同じ (4問ずつ)。同じ名前の題は1つの型に2回入れない */
+/** 理科と数学は、1つの大学の型に同じ分野の大問がいくつもあると、部品を分け合って題が2つずつになる。そこで、ほかの大学の同じ分野の題を6つまで足す (2026-12-29)。
+ *  設問の数と形は部品と同じ。同じ名前の題は1つの型に2回入れない */
 const MORE: [keyof typeof PARTS, [string, RegExp?][]][] = [
+  ["bunCalc", [["hitotsubashi-sugaku-bun:3"], ["todai-sugaku-bun:1"], ["kyodai-sugaku-bun:4"]]],
+  ["bunProb", [["hitotsubashi-sugaku-bun:5"], ["todai-sugaku-bun:2"], ["kyodai-sugaku-bun:2"]]],
+  ["bunSeq", [["hitotsubashi-sugaku-bun:4", /数列/], ["hitotsubashi-sugaku-bun:1"], ["kyodai-sugaku-bun:5"], ["todai-sugaku-bun:3"]]],
+  ["bunVector", [["hitotsubashi-sugaku-bun:4", /ベクトル|直線/], ["hitotsubashi-sugaku-bun:2"], ["kyodai-sugaku-bun:3"], ["todai-sugaku-bun:4", /ベクトル/]]],
+  ["bunCoord", [["hitotsubashi-sugaku-bun:2"], ["kyodai-sugaku-bun:3"]]],
+  ["riDiff", [["todai-sugaku-ri:1"], ["kyodai-sugaku-ri:3"]]],
+  ["riInt", [["kyodai-sugaku-ri:4"], ["kagakudai-sugaku-ri:2"], ["todai-sugaku-ri:6"]]],
+  ["riLimit", [["kagakudai-sugaku-ri:1"], ["todai-sugaku-ri:1"]]],
+  ["riProb", [["kyodai-sugaku-ri:2"], ["todai-sugaku-ri:3"], ["kagakudai-sugaku-ri:4"]]],
+  ["riSeq", [["kyodai-sugaku-ri:1"], ["todai-sugaku-ri:4"], ["kagakudai-sugaku-ri:3"]]],
+  ["riComplex", [["kyodai-sugaku-ri:5"], ["todai-sugaku-ri:2"], ["kagakudai-sugaku-ri:5"]]],
+  ["riVector", [["kyodai-sugaku-ri:6"], ["todai-sugaku-ri:5"]]],
   ["bioCell", [["kyodai-seibutsu:1"], ["handai-seibutsu:2", /光合成/], ["hokudai-seibutsu:1", /細胞/], ["nagoya-seibutsu:1"], ["kyushu-seibutsu:1"]]],
   ["bioGene", [["tohoku-seibutsu:2"], ["handai-seibutsu:1"], ["kyodai-seibutsu:2"], ["handai-seibutsu:3"], ["kobe-seibutsu:3", /生殖/], ["hokudai-seibutsu:1", /遺伝子/], ["tohoku-seibutsu:3", /系統/], ["nagoya-seibutsu:3", /進化/]]],
   ["bioBodyEco", [["tohoku-seibutsu:1"], ["kyodai-seibutsu:3"], ["handai-seibutsu:4"], ["kyodai-seibutsu:4"], ["tohoku-seibutsu:3", /生存曲線/], ["handai-seibutsu:2", /腎臓/], ["kobe-seibutsu:3", /環境/], ["kyushu-seibutsu:3"]]],
@@ -239,7 +263,7 @@ export function fromParts(a: Omit<UnivExam, "sections" | "pool"> & { daimon: Par
     for (const p of ps.flatMap((x) => x.pool))
       pool.push({ ...p, tag, section: { ...p.section, id: `${a.key}-${i + 1}-${p.section.id ?? p.section.title}` } });
   });
-  // 理科: 題が6つに足りない大問に、同じ分野の題を順番に1つずつ配る
+  // 理科・数学: 題が6つに足りない大問に、同じ分野の題を順番に1つずつ配る
   const names = new Set(pool.map(nameOf));
   const lists = daimon.map((d) => {
     const m = MORE.find(([k]) => (PARTS[k] as readonly string[]).includes(d.parts[0]));
