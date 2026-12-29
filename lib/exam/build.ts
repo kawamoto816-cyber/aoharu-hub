@@ -5,6 +5,7 @@ import { buildRound, daimonToSection, materialize, pickQuestions, questionCatalo
 import type { Answer, Material, MoshiSection, QKind, Question, QuestionBody, QuestionC, WrittenQ } from "@/lib/moshi/types";
 import { examSpecOf } from "./modes";
 import { EXAM_POOL } from "./pool";
+import { roundOf, SERIES } from "./series";
 import { carriedLead, isGenericLead, leakOf, materialFor, renumber } from "./quality";
 import type { DaimonSpec, ExamChoice, ExamScope, ExamSpec, ModeId } from "./types";
 
@@ -292,7 +293,38 @@ export interface ExamWeights {
 
 export const WEAK_SHARE = 0.4;
 
+/** 前の回までに出たまとまり → 出た回数 (回をまたいで同じ問題ばかりにならないように、選ぶときに後回しにする) */
+type Avoid = Map<string, number>;
+const seriesOf = (mode: ModeId) => Object.values(SERIES).find((x) => x.mode === mode);
+/** 仕様 → 回ごとの1回分 (第1回から順に作る)。第n回は、第1〜n-1回に出たまとまりを後回しにして組む */
+const SERIES_CACHE = new WeakMap<ExamSpec["sections"], ExamBuild[]>();
+
+/** 1回分を組む。「第n回」のシードなら、前の回と同じ問題をなるべく出さない。
+ *  第1回と、苦手に合わせた回は、前の回を見ない (シードだけで決まる)。同じシードなら、いつ作っても同じ1回分 */
 export function assemble(spec: ExamSpec, seed: number, weights?: ExamWeights): ExamBuild {
+  const s = weights ? undefined : seriesOf(spec.mode);
+  const n = s ? roundOf(s, seed) : null;
+  if (!s || !n || n === 1) return assembleWith(spec, seed, new Map(), weights).build;
+  const done = SERIES_CACHE.get(spec.sections) ?? [];
+  SERIES_CACHE.set(spec.sections, done);
+  const avoid: Avoid = new Map();
+  for (let k = 1; k <= n; k++) {
+    if (done[k - 1]) {
+      for (const key of USED.get(done[k - 1]) ?? []) avoid.set(key, (avoid.get(key) ?? 0) + 1);
+      continue;
+    }
+    let x = assembleWith(spec, s.seedOf(k), avoid);
+    // 後回しにしたために組めなくなったら、前の回を見ないで組む
+    if (!x.build.ok && avoid.size) x = assembleWith(spec, s.seedOf(k), new Map());
+    done[k - 1] = x.build;
+    USED.set(x.build, x.used);
+    for (const key of x.used) avoid.set(key, (avoid.get(key) ?? 0) + 1);
+  }
+  return done[n - 1];
+}
+const USED = new WeakMap<ExamBuild, string[]>();
+
+function assembleWith(spec: ExamSpec, seed: number, avoid: Avoid, weights?: ExamWeights): { build: ExamBuild; used: string[] } {
   const weakSet = new Set(weights?.weak ?? []);
   const weakShare = weights?.share ?? WEAK_SHARE;
   const used = new Set<string>();
@@ -336,6 +368,11 @@ export function assemble(spec: ExamSpec, seed: number, weights?: ExamWeights): E
     let weakN = 0;
     const isWeakQ = (q: Question) => weakSet.has(q.unit!);
     const pref = (c: Cand) => (ds.prefer === "material" ? (c.b.material?.length ? 0 : 1) : ds.prefer === "single" ? (c.b.linked ? 1 : 0) : 0);
+    // 前の回に出たまとまりは後回し (資料つきを優先する大問では、資料なしにするよりは、もう一度出す)
+    const again = (c: Cand) => {
+      const k = avoid.get(c.b.key) ?? 0;
+      return k ? Math.min(95, 60 + k * 7) : 0;
+    };
     const takeOf = <T,>(c: Cand, list: T[]): T[] | null => {
       const take = list.slice(0, hi - n);
       return take.length === 0 || (c.b.linked && take.length < Math.min(2, list.length)) ? null : take;
@@ -353,7 +390,7 @@ export function assemble(spec: ExamSpec, seed: number, weights?: ExamWeights): E
         // 苦手の小問: 目標に届くまでは先に (目標を大きくこえるまとまりは弱めに)、届いたあとは控えめに (約4割にとどめる)
         const wk = weakTarget ? take.filter((p) => isWeakQ(p.q)).length : 0;
         const weakBoost = !wk ? 0 : weakN < weakTarget ? (weakN + wk <= weakTarget + 1 ? 60 : weakN === 0 && wk <= Math.ceil(lo * 0.6) ? 30 : 0) : 0;
-        scored.push({ c, score: pref(c) * 100 - fit * 10 + spread + over * 3 - weakBoost });
+        scored.push({ c, score: pref(c) * 100 - fit * 10 + spread + over * 3 - weakBoost + again(c) });
       }
       scored.sort((x, y) => x.score - y.score);
       let best: { c: Cand; take: Prep[] } | null = null;
@@ -451,11 +488,11 @@ export function assemble(spec: ExamSpec, seed: number, weights?: ExamWeights): E
     });
   });
 
-  if (shortages.length) return { ok: false, spec, available: availableCount(spec), shortages };
+  if (shortages.length) return { build: { ok: false, spec, available: availableCount(spec), shortages }, used: [] };
   const units = [...new Set(sections.flatMap((s) => s.questions.map((q) => q.unit!)))];
   const round = buildRound({ id: spec.id, title: spec.title, subject: spec.subject, grade: spec.target, units, minutes: spec.minutes, sections, kind: "jitsuryoku" }, seed);
   // 中身はこのシードで作り済み (C にした) なので、「もう一度でちがう問題になるか」は元の問題で決める
-  return { ok: true, spec, round: { ...round, varies }, allowed: allowedList, sources };
+  return { build: { ok: true, spec, round: { ...round, varies }, allowed: allowedList, sources }, used: [...used] };
 }
 
 function renumberBody(b: QuestionBody, rn: (t: string) => string): QuestionBody {

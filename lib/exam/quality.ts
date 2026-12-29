@@ -9,7 +9,7 @@ import type { Answer, Material, QuestionBody } from "@/lib/moshi/types";
 // ---- 1. 指示 ----
 
 /** 問題文に指示 (答え方) が書いてあるか */
-const INSTR = /なさい|せよ|答え|求め|選び|選べ|書き|書け|示せ|直せ|表せ|ですか|ますか|でしょうか|か[。？?]|[?？]|は何|どれ|どちら|ください|しよう|みよう|ましょう|\b(choose|answer|write|fill|put|what|which|who|why|how|where|when|listen|read|translate|complete|select|make|rewrite|change|use)\b/i;
+const INSTR = /なさい|せよ|答え|求め|選び|選べ|訳せ|書き|書け|示せ|直せ|表せ|ですか|ますか|でしょうか|か[。？?]|[?？]|は何|どれ|どちら|ください|しよう|みよう|ましょう|\b(choose|answer|write|fill|put|what|which|who|why|how|where|when|listen|read|translate|complete|select|make|rewrite|change|use)\b/i;
 /** 会話の行 (「A: Do you mind …?」「Ken: …」) の「?」は指示ではないので、会話の行は見ない */
 const DIALOGUE = /^\s*[A-Z][A-Za-z.' ]{0,20}[:：][\x00-\x7f]*$/gm;
 export const hasInstruction = (s: string) => INSTR.test(s.replace(DIALOGUE, ""));
