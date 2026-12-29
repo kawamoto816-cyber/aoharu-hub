@@ -1,0 +1,54 @@
+import type { UnivExam, UnivTier } from "./types";
+import { PARTS, fromParts, type PartDaimon } from "./parts";
+
+// 同志社・立命館・関西学院・関西・中央・早稲田・慶應の 理系 (数学・物理・化学・生物) の型 (2026-12-29)。「型の部品」方式 (parts.ts)。
+// 確かめたこと（公式。試験時間と配点）:
+//   同志社 https://www.doshisha.ac.jp/files/nyugk/page/p4_7_2027.pdf （2027年度 全学部日程（理系）：数学100分・200点、理科75分・150点。学部により換算）
+//   立命館 https://admission.ritsumei.ac.jp/assets/file/2027/admission/general/guidelines/guidelines-02.pdf （2027年度 全学統一方式（理系）：数学100分・100点、理科80分・100点）
+//   関西学院 https://www.kwansei.ac.jp/admissions/assets/2027_guidebook.pdf （2027年度 全学部日程（理系）の時限：理科13:00〜14:15＝75分、数学15:00〜16:30＝90分。配点は未確認）
+//   中央 https://www.chuo-u.ac.jp/common_d/connect/admission/2027/overview/ippan_guidelines.pdf （2027年度 理工系3学部 一般方式：数学100分・100点、理科90分・100点）
+//   早稲田 https://www.waseda.jp/inst/admission/assets/uploads/2025/06/271d31482b459e12ea15d0fccc5cb225.pdf （2026年度 理工3学部：理科2科目で120分・各60点）
+//   慶應 https://www.keio.ac.jp/files/d76245e2bdc5e5a3f397c40b2ae40047b4d41cd3ea399c3b4dbf969c3ad989a7 （2027年度 試験教科・科目・配点：理工学部 物理100点・化学100点）
+//   関西 https://www.nyusi.kansai-u.ac.jp/request/img/e_guide.pdf （2023年度の資料に、理系の数学100分とある。2027年度は未確認）
+// 確かめられなかったこと（目安として書く）: 大問の数・分野の並び・解答方式。本番には、マーク式や空所補充がふくまれる大学もある。
+
+type M = "diff" | "int" | "limit" | "prob" | "seq" | "complex" | "vector";
+const RI: Record<M, readonly string[]> = { diff: PARTS.riDiff, int: PARTS.riInt, limit: PARTS.riLimit, prob: PARTS.riProb, seq: PARTS.riSeq, complex: PARTS.riComplex, vector: PARTS.riVector };
+const NAME: Record<M, string> = { diff: "微分法とその応用", int: "積分法とその応用", limit: "極限", prob: "場合の数と確率", seq: "数列", complex: "複素数平面", vector: "ベクトル" };
+
+interface U { slug: string; univ: string; tier: UnivTier; order: number; how: string; math?: { min: number; pt: number; d: M[]; note: string }; sci?: { min: number; pt: number; note: string; bio?: boolean } }
+const U: U[] = [
+  { slug: "doshisha", univ: "同志社大学", tier: "関関同立", order: 220, how: "全学部日程（理系）", math: { min: 100, pt: 200, d: ["prob", "vector", "diff", "int"], note: "100分・200点は2027年度の入試概要で確認" }, sci: { min: 75, pt: 150, note: "75分・150点は2027年度の入試概要で確認。学部により換算がある", bio: true } },
+  { slug: "ritsumei", univ: "立命館大学", tier: "関関同立", order: 222, how: "全学統一方式（理系）", math: { min: 100, pt: 100, d: ["diff", "seq", "complex", "int"], note: "100分・100点は2027年度の入学試験要項で確認" }, sci: { min: 80, pt: 100, note: "80分・100点は2027年度の入学試験要項で確認", bio: true } },
+  { slug: "kwansei", univ: "関西学院大学", tier: "関関同立", order: 226, how: "全学部日程（理系）", math: { min: 90, pt: 100, d: ["prob", "seq", "vector", "int"], note: "90分は2027年度の入学試験要項の時間割で確認。配点は目安" }, sci: { min: 75, pt: 100, note: "75分は2027年度の入学試験要項の時間割で確認。配点は目安", bio: true } },
+  { slug: "kansai", univ: "関西大学", tier: "関関同立", order: 224, how: "一般入試（理系）", math: { min: 100, pt: 200, d: ["limit", "vector", "complex", "int"], note: "試験時間・配点は目安。本番の形式は、大学の入試要項で確かめてください" } },
+  { slug: "chuo", univ: "中央大学", tier: "MARCH", order: 230, how: "理工系3学部（一般方式）", math: { min: 100, pt: 100, d: ["prob", "complex", "diff", "int"], note: "100分・100点は2027年度の入学試験要項で確認。学科により換算がある" }, sci: { min: 90, pt: 100, note: "90分・100点は2027年度の入学試験要項で確認", bio: true } },
+  { slug: "waseda", univ: "早稲田大学", tier: "早慶上智", order: 240, how: "基幹・創造・先進理工学部", sci: { min: 60, pt: 60, note: "2科目で120分・各60点は2026年度の入試概要で確認。ここでは1科目を60分とした。生物は、受けられる学部・学科がかぎられる", bio: true } },
+  { slug: "keio", univ: "慶應義塾大学", tier: "早慶上智", order: 242, how: "理工学部", sci: { min: 60, pt: 100, note: "物理100点・化学100点は2027年度の試験科目・配点の資料で確認。試験時間は目安" } },
+];
+
+const even = (total: number, n: number) => { const x = Math.floor(total / n); return Array.from({ length: n }, (_, i) => (i === 0 ? total - x * (n - 1) : x)); };
+const WHY = "大問の数・分野の並び・解答方式は目安。問題は、途中の考え方も書く記述の練習にそろえた";
+
+function make(u: U, kind: "sugaku-ri" | "butsuri" | "kagaku" | "seibutsu"): UnivExam {
+  const math = kind === "sugaku-ri";
+  const t = math ? u.math! : u.sci!;
+  const list: [string, readonly string[]][] = math
+    ? u.math!.d.map((m) => [NAME[m], RI[m]])
+    : kind === "butsuri" ? [["力学", PARTS.phyMech], ["電磁気", PARTS.phyEM], ["熱・波動", PARTS.phyWaveHeat]]
+    : kind === "kagaku" ? [["理論", PARTS.chemTheory], ["無機", PARTS.chemInorg], ["有機", PARTS.chemOrg]]
+    : [["細胞と代謝", PARTS.bioCell], ["遺伝情報と発生", PARTS.bioGene], ["体のはたらき・生態", PARTS.bioBodyEco]];
+  const pts = even(t.pt, list.length);
+  const daimon: PartDaimon[] = list.map(([title, parts], i) => ({ title: `第${i + 1}問　${title}`, points: pts[i], parts }));
+  const kamoku = ({ "sugaku-ri": "数学（理系）", butsuri: "物理", kagaku: "化学", seibutsu: "生物" } as const)[kind];
+  return fromParts({
+    key: `${u.slug}-${kind}`, univ: u.univ, kamoku, tier: u.tier, order: u.order + { "sugaku-ri": 0, butsuri: 1, kagaku: 1, seibutsu: 1 }[kind],
+    basis: `${u.how}の${math ? "数学" : "理科"}を参考（${t.note}。${WHY}）`,
+    format: `大問${list.length}題・${t.min}分・${t.pt}点。${list.map(([x]) => x).join("、")}。途中の考え方も書く記述式の練習。`,
+    minutes: t.min,
+    groups: math ? ["数学Ⅰ", "数学A", "数学Ⅱ", "数学B", "数学Ⅲ", "数学C"] : [`${kamoku}基礎`, kamoku],
+    daimon,
+  });
+}
+
+export const SHIRITSU_RIKEI: UnivExam[] = U.flatMap((u) => [...(u.math ? [make(u, "sugaku-ri")] : []), ...(u.sci ? [make(u, "butsuri"), make(u, "kagaku"), ...(u.sci.bio ? [make(u, "seibutsu")] : [])] : [])]);
