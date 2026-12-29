@@ -1,0 +1,71 @@
+import type { ExamPoolSection } from "../pool/types";
+import type { UnivExam } from "./types";
+import { U_AOYAMA_NIHONSHI } from "./aoyama-nihonshi";
+import { U_AOYAMA_SEKAISHI } from "./aoyama-sekaishi";
+import { U_KANSAI_NIHONSHI } from "./kansai-nihonshi";
+import { U_KANSAI_SEKAISHI } from "./kansai-sekaishi";
+import { U_KWANSEI_NIHONSHI } from "./kwansei-nihonshi";
+import { U_KWANSEI_SEKAISHI } from "./kwansei-sekaishi";
+
+// 産近甲龍・日東駒専・成成明学などの 日本史・世界史の型 (2026-12-29)。青山学院・関西・関西学院の型のために書き下ろした、選択式だけの題を組み合わせる。
+// 確かめたこと（公式）:
+//   明治学院 https://www.meijigakuin.ac.jp/admission/guidelines/guide_ippan/book.pdf （2027年度 A日程：地歴・公民・数学 11:40〜12:40＝60分）
+//   武蔵 https://www.musashi.ac.jp/admissions/ahdlv30000000p0g-att/2027_yoko.pdf （2027年度 一般方式：選択科目60分・マークシート）
+//   専修 https://www.senshu-u.ac.jp/admission/faq.html （地歴・公民はマーク式）
+// 確かめられなかったこと（目安として書く）: ほかの大学の試験時間、どの大学も大問の数・時代の分け方・配点。
+
+type K = "nihonshi" | "sekaishi";
+const from = (e: UnivExam, ...ns: number[]) => ns.flatMap((n) => e.pool.filter((p) => p.tag === `${e.key}:${n}`));
+const SRC: Record<K, { t: string; xs: ExamPoolSection[] }[]> = {
+  nihonshi: [
+    { t: "古代・中世", xs: [...from(U_AOYAMA_NIHONSHI, 1), ...from(U_KANSAI_NIHONSHI, 1), ...from(U_KWANSEI_NIHONSHI, 1)] },
+    { t: "近世・幕末", xs: [...from(U_AOYAMA_NIHONSHI, 2), ...from(U_KANSAI_NIHONSHI, 2), ...from(U_KWANSEI_NIHONSHI, 2)] },
+    { t: "近現代", xs: [...from(U_AOYAMA_NIHONSHI, 3), ...from(U_KANSAI_NIHONSHI, 3), ...from(U_KWANSEI_NIHONSHI, 3)] },
+  ],
+  sekaishi: [
+    { t: "アジアの前近代", xs: [...from(U_AOYAMA_SEKAISHI, 1), ...from(U_KANSAI_SEKAISHI, 1), ...from(U_KWANSEI_SEKAISHI, 1)] },
+    { t: "ヨーロッパ・西アジアの前近代", xs: [...from(U_AOYAMA_SEKAISHI, 2), ...from(U_KANSAI_SEKAISHI, 2), ...from(U_KWANSEI_SEKAISHI, 2)] },
+    { t: "近現代の世界", xs: [...from(U_AOYAMA_SEKAISHI, 3), ...from(U_KANSAI_SEKAISHI, 3, 4), ...from(U_KWANSEI_SEKAISHI, 3, 4)] },
+  ],
+};
+const bare = (s?: string) => (s ?? "").replace(/^第\d+問　/, "");
+
+interface U { slug: string; univ: string; how: string; order: number; checked?: string }
+export const CHUKEN_U: U[] = [
+  { slug: "kyosan", univ: "京都産業大学", how: "一般選抜［前期日程］", order: 300 },
+  { slug: "kindai", univ: "近畿大学", how: "一般入試（医学部をのぞく）", order: 301 },
+  { slug: "ryukoku", univ: "龍谷大学", how: "一般選抜", order: 302 },
+  { slug: "konan", univ: "甲南大学", how: "一般選抜（前期日程）", order: 303 },
+  { slug: "kokugakuin", univ: "國學院大学", how: "A日程（全学部統一）", order: 305 },
+  { slug: "seikei", univ: "成蹊大学", how: "A方式（3教科型・学部個別）", order: 306 },
+  { slug: "seijo", univ: "成城大学", how: "A方式（学部別選抜）", order: 307 },
+  { slug: "meigaku", univ: "明治学院大学", how: "一般入学試験（A日程）", order: 308, checked: "60分は2027年度の入学試験要項の時間割で確認" },
+  { slug: "musashi", univ: "武蔵大学", how: "一般方式", order: 309, checked: "60分・マークシート方式は2027年度の入学試験要項で確認" },
+  { slug: "nichidai", univ: "日本大学", how: "N全学統一方式", order: 310 },
+  { slug: "toyo", univ: "東洋大学", how: "一般選抜", order: 311 },
+  { slug: "komazawa", univ: "駒澤大学", how: "全学部統一日程選抜", order: 312 },
+  { slug: "senshu", univ: "専修大学", how: "一般選抜（前期入学試験）", order: 313, checked: "マーク式は大学のQ&Aで確認" },
+];
+
+function make(u: U, k: K, ui: number): UnivExam {
+  const key = `${u.slug}-${k}`;
+  const name = k === "nihonshi" ? "日本史" : "世界史";
+  const src = SRC[k];
+  const pool = src.flatMap((d, i) => {
+    const seen = new Set<string>();
+    const xs = d.xs.filter((p) => !seen.has(bare(p.section.title)) && seen.add(bare(p.section.title)));
+    // 大学ごとに、少しずつちがう題の組にする（全部で8つ）
+    const at = (ui * 3) % xs.length;
+    return [...xs.slice(at), ...xs.slice(0, at)].slice(0, 8).map((p) => ({ ...p, tag: `${key}:${i + 1}`, section: { ...p.section, id: `${key}-${p.section.id}`, title: bare(p.section.title) } }));
+  });
+  return {
+    key, univ: u.univ, kamoku: name, tier: "産近甲龍・日東駒専など", order: u.order,
+    basis: `${u.how}の選択科目 ${name}の傾向を参考（${u.checked ? `${u.checked}。` : "試験時間は目安。"}大問の数・時代の分け方・配点は目安。本番の形式は、大学の入試要項と過去問で確かめてください）`,
+    format: `大問3題・60分${u.checked?.startsWith("60分") ? "" : "（目安）"}・100点（目安）・すべて選択式。${src.map((d) => d.t).join("、")}。`,
+    minutes: 60,
+    groups: [`${name}探究`],
+    sections: src.map((d, i) => ({ title: `第${i + 1}問　${d.t}`, lead: "次の文章を読み、空欄・下線部などに関する問いに答えよ。", count: [8, 8], mix: [0.4, 0.4, 0.2], points: i === 0 ? 34 : 33, prefer: "material", poolTag: `${key}:${i + 1}` })),
+    pool,
+  };
+}
+export const CHUKEN_SHI: UnivExam[] = CHUKEN_U.flatMap((u, i) => [make(u, "nihonshi", i), make(u, "sekaishi", i)]);
