@@ -1,6 +1,9 @@
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
+import { pickUniv } from "./kankan-eigo-kit";
+import { READ } from "./kankan-eigo-read";
+import { GRAM_RITSUMEI, TALK } from "./kankan-eigo-talk";
 
 // 立命館大学型 英語（関関同立）。全学統一方式（文系）の傾向を参考にした練習用の形式。
 // 確かめたこと（公式）:
@@ -468,5 +471,5 @@ export const U_RITSUMEI_EIGO: UnivExam = {
     { title: "第4問　文法・語法", lead: "次の各問いに答えよ。", count: [8, 8], mix: [0.2, 0.6, 0.2], points: 18, prefer: "single", poolTag: `${K}:4` },
     { title: "第5問　語彙", lead: "次の各問いに答えよ。", count: [8, 8], mix: [0.2, 0.6, 0.2], points: 18, prefer: "single", poolTag: `${K}:5` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4, ...T5],
+  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...pickUniv([...READ, ...TALK], K), ...GRAM_RITSUMEI],
 };

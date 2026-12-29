@@ -1,6 +1,9 @@
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
+import { pickUniv } from "./kankan-eigo-kit";
+import { READ } from "./kankan-eigo-read";
+import { NARABE, TALK } from "./kankan-eigo-talk";
 
 // 関西大学型 英語（関関同立）。一般入試（全学日程・3教科型）の傾向を参考にした練習用の形式。
 // 参考にした公式の情報:
@@ -489,5 +492,5 @@ export const U_KANSAI_EIGO: UnivExam = {
     { title: "第3問　長文読解（空所補充・内容理解）", lead: L3, count: [11, 11], mix: [0.2, 0.5, 0.3], points: 75, prefer: "material", poolTag: `${K}:3` },
     { title: "第4問　長文読解（下線部・内容理解）", lead: L4, count: [10, 10], mix: [0.2, 0.5, 0.3], points: 75, prefer: "material", poolTag: `${K}:4` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4],
+  pool: [...T1, ...T2, ...T3, ...T4, ...pickUniv([...READ, ...TALK], K), ...NARABE],
 };
