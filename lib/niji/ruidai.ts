@@ -76,6 +76,9 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "nagoya-2026-kokugo": { "二": "tdk-2-wakamurasaki", "三": "ngk-3-hotei" },
   "nagoya-2026-eigo": { "Ⅲ": "nagoya-en-t-concert", "Ⅳ": "nagoya-en-d-bicycle" },
   // ---- 九州大学 ----
+  // ---- 東北大学 ----
+  "tohoku-2026-math-ri": { "1": "tohoku-sb-2-chokko-sessen", "2": "kyodai-sbun-1-sosu", "3": "tohoku-sr-1-bunsu-sankaku", "4": "tohoku-sr-4-me-no-sa", "5": "tohoku-sr-6-catenary", "6": "tohoku-sr-3-kyu-heimen" },
+  "tohoku-2026-math-bun": { "1": "tohoku-sb-2-chokko-sessen", "2": "kyodai-sbun-1-sosu", "3": "nagoya-sb-3-naiseki-en", "4": "tohoku-sb-2-fukusessen" },
   "kyushu-2025-math-ri": { "1": "tohoku-sr-3-chokusen-kyori", "3": "kyodai-sbun-1-sosu", "4": "hokudai-sb-2-naisetsu-shikaku", "5": "tohoku-sb-3-saikoro-hoteishiki" },
   "kyushu-2025-math-bun": { "1": "tohoku-sb-2-fukusessen", "2": "nagoya-sb-3-naiseki-en", "3": "kyodai-sbun-1-sosu", "4": "tohoku-sb-3-saikoro-hoteishiki" },
   "kyushu-2025-phy": { "1": "handai-butsuri-1-shototsu", "2": "kyushu-butsuri-2-jiba-enundo", "3": "handai-butsuri-3-cycle" },
