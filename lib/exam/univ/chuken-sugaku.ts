@@ -30,8 +30,8 @@ export const CHUKEN_SUGAKU: UnivExam[] = CHUKEN_U.filter((u) => !u.noMath).map((
   const dai = u.noB ? DAI.map((d) => ({ ...d, t: d.t.replace("・数列", ""), xs: d.xs.filter((p) => !p.section.questions.some((q) => /-(b|c)-/.test(q.unit ?? "")) && !/数列|ベクトル/.test(JSON.stringify(p.section))) })) : DAI;
   const time = u.checked && /^\d+分/.test(u.checked) ? u.checked : null;
   return {
-    key, univ: u.univ, kamoku: "数学（文系）", tier: "産近甲龍・日東駒専など", order: u.order,
-    basis: `${u.how}の選択科目 数学（数学Ⅲをふくまない範囲）の傾向を参考（${time ? `${time}。` : "試験時間は目安。"}大問の数・分野・配点・解答方式は目安。本番の形式は、大学の入試要項と過去問で確かめてください）`,
+    key, univ: u.univ, kamoku: "数学（文系）", tier: u.tier ?? "産近甲龍・日東駒専など", order: u.order,
+    basis: `${u.how}の${u.mathOnly ? "" : "選択科目 "}数学（数学Ⅲをふくまない範囲）の傾向を参考（${time ? `${time}。` : "試験時間は目安。"}大問の数・分野・配点・解答方式は目安。本番の形式は、大学の入試要項と過去問で確かめてください）`,
     format: `大問3題・${u.min ?? 60}分${time ? "" : "（目安）"}・100点（目安）。${dai.map((d) => d.t).join("、")}。自動で採点できるように、答えの数を書く形にそろえた（本番には、マーク式や、途中の過程を書く問題がある大学・学部もある）。`,
     minutes: u.min ?? 60,
     groups: u.noB ? ["数学Ⅰ", "数学A", "数学Ⅱ"] : ["数学Ⅰ", "数学A", "数学Ⅱ", "数学B", "数学C"],

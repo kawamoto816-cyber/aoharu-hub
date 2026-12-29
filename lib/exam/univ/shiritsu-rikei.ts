@@ -60,6 +60,11 @@ const U: U[] = [
   { slug: "tokyoika", univ: "東京医科大学", tier: "私立の医・薬系", order: 408, how: "医学科 一般選抜", math: { min: 60, pt: 100, d: ["prob", "diff", "int"], note: "60分・100点は2027年度の学生募集要項で確認。本番はマークシート方式が中心" }, sci: { min: 60, pt: 100, note: "2科目で120分・200点は2027年度の学生募集要項で確認。ここでは1科目を60分・100点とした。本番はマークシート方式が中心", bio: true } },
   { slug: "kansaiika", univ: "関西医科大学", tier: "私立の医・薬系", order: 410, how: "医学部 一般選抜（前期）", math: { min: 90, pt: 150, d: ["seq", "complex", "diff", "int"], note: "90分・150点は令和9年度の学生募集要項で確認" }, sci: { min: 60, pt: 100, note: "100点は令和9年度の学生募集要項で確認。60分は、2科目で120分の半分", bio: true } },
   { slug: "ompu", univ: "大阪医科薬科大学", tier: "私立の医・薬系", order: 412, how: "医学部 一般選抜（前期）", math: { min: 90, pt: 100, d: ["prob", "seq", "limit", "int"], note: "90分・100点は2027年度の医学部入試概要で確認" }, sci: { min: 60, pt: 100, note: "2科目で120分・200点は2027年度の医学部入試概要で確認。ここでは1科目を60分・100点とした", bio: true } },
+  { slug: "toyaku", univ: "東京薬科大学", tier: "私立の医・薬系", order: 420, how: "薬学部 一般選抜B方式", sci: { min: 70, pt: 150, note: "70分・150点は2027年度の大学の入試ページで確認", noPhy: true } },
+  { slug: "meiyaku", univ: "明治薬科大学", tier: "私立の医・薬系", order: 422, how: "一般選抜B方式前期", sci: { min: 70, pt: 100, note: "70分・100点は2027年度の試験要項で確認", noPhy: true } },
+  { slug: "hoshi", univ: "星薬科大学", tier: "私立の医・薬系", order: 424, how: "一般選抜B方式", sci: { min: 70, pt: 100, note: "70分・100点・マークシート方式は2027年度の学生募集要項で確認", noPhy: true } },
+  { slug: "kobeyaku", univ: "神戸薬科大学", tier: "私立の医・薬系", order: 426, how: "一般選抜A日程", sci: { min: 100, pt: 200, note: "100分・200点は2027年度の募集要項で、記述式は大学の入試ページで確認", noPhy: true } },
+  { slug: "ompuyaku", univ: "大阪医科薬科大学（薬学部）", tier: "私立の医・薬系", order: 428, how: "薬学部 一般入学試験A", sci: { min: 90, pt: 150, note: "90分・150点と、化学か生物を選ぶことは2027年度の入学試験要項で確認", bio: true, noPhy: true } },
 ];
 
 const even = (total: number, n: number) => { const x = Math.floor(total / n); return Array.from({ length: n }, (_, i) => (i === 0 ? total - x * (n - 1) : x)); };

@@ -1,5 +1,5 @@
 import type { ExamPoolSection } from "../pool/types";
-import type { UnivExam } from "./types";
+import type { UnivExam, UnivTier } from "./types";
 import { U_AOYAMA_NIHONSHI } from "./aoyama-nihonshi";
 import { U_AOYAMA_SEKAISHI } from "./aoyama-sekaishi";
 import { U_KANSAI_NIHONSHI } from "./kansai-nihonshi";
@@ -34,7 +34,7 @@ const SRC: Record<K, { t: string; xs: ExamPoolSection[] }[]> = {
 };
 const bare = (s?: string) => (s ?? "").replace(/^第\d+問　/, "");
 
-interface U { slug: string; univ: string; how: string; order: number; /** 試験時間（省略＝60分） */ min?: number; /** 数学に数学B・C（数列・ベクトル）をふくまない */ noB?: boolean; /** 数学（文系）を作らない（出題の範囲が部品と合わないため） */ noMath?: boolean; checked?: string }
+interface U { slug: string; univ: string; how: string; order: number; /** 試験時間（省略＝60分） */ min?: number; /** 数学に数学B・C（数列・ベクトル）をふくまない */ noB?: boolean; /** 数学（文系）を作らない（出題の範囲が部品と合わないため） */ noMath?: boolean; /** 数学（文系）だけを作る（地歴を出さない薬学部など） */ mathOnly?: boolean; /** 一覧の見出し（省略＝産近甲龍・日東駒専など） */ tier?: UnivTier; checked?: string }
 export const CHUKEN_U: U[] = [
   { slug: "kyosan", univ: "京都産業大学", how: "一般選抜［前期日程］", order: 300, checked: "60分は2027年度の入学試験要項の時間割から、マーク式は大学の対策資料で確認" },
   { slug: "kindai", univ: "近畿大学", how: "一般入試（医学部をのぞく）", order: 301, checked: "60分・100点は2027年度の入学試験要項で確認" },
@@ -69,6 +69,11 @@ export const CHUKEN_U: U[] = [
   { slug: "doshishajoshi", univ: "同志社女子大学", how: "一般入学試験（前期日程）", order: 366, noMath: true, checked: "60分・100点は2027年度の大学の入試ページで確認" },
   { slug: "kobegakuin", univ: "神戸学院大学", how: "一般選抜（前期日程）", order: 368, min: 70, noB: true, checked: "70分・マークセンス方式は2027年度の入学試験要項で確認。本番は150点満点" },
   { slug: "otemon", univ: "追手門学院大学", how: "一般入試 前期日程（3教科型）", order: 370, checked: "60分・100点・マーク式は2027年度の入試ページで確認" },
+  { slug: "toyaku", univ: "東京薬科大学", how: "薬学部 一般選抜B方式", order: 420, min: 80, mathOnly: true, tier: "私立の医・薬系", checked: "80分・100点は2027年度の大学の入試ページで確認" },
+  { slug: "meiyaku", univ: "明治薬科大学", how: "一般選抜B方式前期", order: 422, min: 70, mathOnly: true, tier: "私立の医・薬系", checked: "70分・100点は2027年度の試験要項で確認" },
+  { slug: "hoshi", univ: "星薬科大学", how: "一般選抜B方式", order: 424, min: 80, mathOnly: true, tier: "私立の医・薬系", checked: "80分・100点・マークシート方式は2027年度の学生募集要項で確認" },
+  { slug: "kobeyaku", univ: "神戸薬科大学", how: "一般選抜A日程", order: 426, min: 60, mathOnly: true, tier: "私立の医・薬系", checked: "60分・100点は2027年度の募集要項で、記述式は大学の入試ページで確認" },
+  { slug: "ompuyaku", univ: "大阪医科薬科大学（薬学部）", how: "薬学部 一般入学試験A", order: 428, min: 75, mathOnly: true, tier: "私立の医・薬系", checked: "75分・100点は2027年度の入学試験要項で確認。本番には記述式の問題もある" },
 ];
 
 function make(u: U, k: K, ui: number): UnivExam {
@@ -92,4 +97,4 @@ function make(u: U, k: K, ui: number): UnivExam {
     pool,
   };
 }
-export const CHUKEN_SHI: UnivExam[] = CHUKEN_U.flatMap((u, i) => [make(u, "nihonshi", i), make(u, "sekaishi", i)]);
+export const CHUKEN_SHI: UnivExam[] = CHUKEN_U.flatMap((u, i) => u.mathOnly ? [] : [make(u, "nihonshi", i), make(u, "sekaishi", i)]);
