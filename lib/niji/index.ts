@@ -89,6 +89,9 @@ import { KYUSHU_2025_PHY } from "./kyushu-2025-phy";
 import { KYUSHU_2025_CHEM } from "./kyushu-2025-chem";
 import { KYUSHU_2025_EIGO } from "./kyushu-2025-eigo";
 import { KYUSHU_2025_KOKUGO } from "./kyushu-2025-kokugo";
+import { KYUSHU_2025_CHIRI } from "./kyushu-2025-chiri";
+import { KYUSHU_2025_NIHONSHI } from "./kyushu-2025-nihonshi";
+import { KYUSHU_2025_SEKAISHI } from "./kyushu-2025-sekaishi";
 import type { NijiExam } from "./types";
 
 export const NIJI: NijiExam[] = [
@@ -183,6 +186,9 @@ export const NIJI: NijiExam[] = [
   KYUSHU_2025_CHEM,
   KYUSHU_2025_EIGO,
   KYUSHU_2025_KOKUGO,
+  KYUSHU_2025_CHIRI,
+  KYUSHU_2025_NIHONSHI,
+  KYUSHU_2025_SEKAISHI,
 ];
 
 /** 一覧に出す大学の順（調べと制作の順）。NIJI に無い大学は出さない */
