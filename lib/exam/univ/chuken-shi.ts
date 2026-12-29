@@ -34,7 +34,7 @@ const SRC: Record<K, { t: string; xs: ExamPoolSection[] }[]> = {
 };
 const bare = (s?: string) => (s ?? "").replace(/^第\d+問　/, "");
 
-interface U { slug: string; univ: string; how: string; order: number; /** 試験時間（省略＝60分） */ min?: number; checked?: string }
+interface U { slug: string; univ: string; how: string; order: number; /** 試験時間（省略＝60分） */ min?: number; /** 数学に数学B・C（数列・ベクトル）をふくまない */ noB?: boolean; /** 数学（文系）を作らない（出題の範囲が部品と合わないため） */ noMath?: boolean; checked?: string }
 export const CHUKEN_U: U[] = [
   { slug: "kyosan", univ: "京都産業大学", how: "一般選抜［前期日程］", order: 300, checked: "60分は2027年度の入学試験要項の時間割から、マーク式は大学の対策資料で確認" },
   { slug: "kindai", univ: "近畿大学", how: "一般入試（医学部をのぞく）", order: 301, checked: "60分・100点は2027年度の入学試験要項で確認" },
@@ -58,6 +58,10 @@ export const CHUKEN_U: U[] = [
   { slug: "kanagawa", univ: "神奈川大学", how: "一般入試（全学統一型）", order: 320, min: 70, checked: "70分・100点は2026年度の入学試験要項で確認" },
   { slug: "kyotojoshi", univ: "京都女子大学", how: "一般選抜前期（3科目型）", order: 321, checked: "60分は、2科目で120分（2027年度の学生募集要項で確認）の半分" },
   { slug: "setsunan", univ: "摂南大学", how: "一般選抜", order: 322, checked: "60分・マークセンス方式は2027年度の入試ガイドで確認" },
+  { slug: "aichidai", univ: "愛知大学", how: "一般選抜 スタンダード方式", order: 323, noB: true, checked: "60分・100点は2027年度の一般選抜募集要項で確認。本番は、選択式のほかに記述式も多い" },
+  { slug: "tohokugakuin", univ: "東北学院大学", how: "一般選抜（前期日程）", order: 324, checked: "60分は、選択2科目で120分（2027年度の学生募集要項の時間割で確認）の半分。100点は同じ要項で確認。本番には記述式もある" },
+  { slug: "tokai", univ: "東海大学", how: "全学部統一選抜・一般選抜", order: 325, min: 70, noB: true, checked: "70分・100点は2027年度の入学試験要項で確認" },
+  { slug: "teikyo", univ: "帝京大学", how: "一般選抜", order: 326, noMath: true, checked: "60分は、選択2科目で120分（2026年度の入学試験要項で確認）の半分。100点は同じ要項で確認。本番には記述式もある" },
 ];
 
 function make(u: U, k: K, ui: number): UnivExam {

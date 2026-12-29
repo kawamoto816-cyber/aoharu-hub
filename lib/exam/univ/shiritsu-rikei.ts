@@ -39,6 +39,9 @@ const U: U[] = [
   { slug: "shibaura", univ: "芝浦工業大学", tier: "産近甲龍・日東駒専など", order: 330, how: "一般入学者選抜 前期日程", math: { min: 90, pt: 100, d: ["prob", "vector", "diff", "int"], note: "90分・100点は入試ガイド2027で確認（B方式は200点）" }, sci: { min: 90, pt: 100, note: "90分・100点は入試ガイド2027で確認。本番は、物理4題・化学4題（生命科学課程は生物も）の中から4題を選ぶ" } },
   { slug: "meijo", univ: "名城大学", tier: "産近甲龍・日東駒専など", order: 331, how: "一般選抜A方式（情報工・理工学部）", math: { min: 90, pt: 100, d: ["seq", "vector", "diff", "int"], note: "90分・100点・記述式は2027年度の要項で確認" }, sci: { min: 90, pt: 100, note: "90分・100点は2027年度の要項で確認。物理は記述式、化学はマーク式" } },
   { slug: "fukudai", univ: "福岡大学", tier: "産近甲龍・日東駒専など", order: 332, how: "前期日程（理・工学部）", math: { min: 90, pt: 100, d: ["prob", "complex", "diff", "int"], note: "90分・100点は令和9年度の入学試験要項で確認" }, sci: { min: 70, pt: 100, note: "70分・100点は令和9年度の入学試験要項で確認", bio: true } },
+  { slug: "tokai", univ: "東海大学", tier: "産近甲龍・日東駒専など", order: 334, how: "一般選抜（理・工学部など、数学Ⅲをふくむグループ）", math: { min: 70, pt: 100, d: ["prob", "diff", "int"], note: "70分・100点は2027年度の入学試験要項で確認" }, sci: { min: 70, pt: 100, note: "70分・100点は2027年度の入学試験要項で確認。全学部統一選抜はマークシート", bio: true } },
+  { slug: "tohokugakuin", univ: "東北学院大学", tier: "産近甲龍・日東駒専など", order: 336, how: "一般選抜 前期日程（工学部）", math: { min: 60, pt: 100, d: ["prob", "seq", "diff"], note: "100点と大問3題（2題必答・1題選択）は2027年度の学生募集要項で確認。60分は、選択2科目で120分の半分" }, sci: { min: 60, pt: 100, note: "100点は2027年度の学生募集要項で確認。60分は、選択2科目で120分の半分", bio: true } },
+  { slug: "teikyo", univ: "帝京大学", tier: "産近甲龍・日東駒専など", order: 338, how: "一般選抜（理工学部・薬学部）", sci: { min: 60, pt: 100, note: "100点は2026年度の入学試験要項で確認。60分は、選択2科目で120分の半分。薬学部の理科は化学だけ", bio: true } },
 ];
 
 const even = (total: number, n: number) => { const x = Math.floor(total / n); return Array.from({ length: n }, (_, i) => (i === 0 ? total - x * (n - 1) : x)); };
