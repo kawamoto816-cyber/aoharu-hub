@@ -1,3 +1,4 @@
+import { marchEigo } from "./march-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -773,5 +774,5 @@ export const U_RIKKYO_EIGO: UnivExam = {
     { title: "第4問　会話文（空所補充）", lead: "次の会話文を読み、空所に入る最も適切なものを選べ。", count: [5, 5], mix: [0.2, 0.5, 0.3], points: 25, prefer: "material", poolTag: `${K}:4` },
     { title: "第5問　英文の空所補充（適語記述）", lead: T5LEAD, count: [5, 5], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:5` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4, ...T5],
+  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...marchEigo("rikkyo")],
 };

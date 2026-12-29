@@ -1,3 +1,4 @@
+import { marchEigo } from "./march-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -1033,5 +1034,5 @@ export const U_CHUO_EIGO: UnivExam = {
     { title: "第7問　長文読解（空所補充）", lead: L7, count: [6, 6], mix: [0.2, 0.5, 0.3], points: 24, prefer: "material", poolTag: `${K}:7` },
     { title: "第8問　長文読解（総合）", lead: L8, count: [7, 7], mix: [0.2, 0.5, 0.3], points: 36, prefer: "material", poolTag: `${K}:8` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...T6, ...T7, ...T8],
+  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...T6, ...T7, ...T8, ...marchEigo("chuo")],
 };

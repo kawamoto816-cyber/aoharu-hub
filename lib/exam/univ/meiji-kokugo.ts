@@ -1,3 +1,4 @@
+import { marchKokugo } from "./march-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -756,5 +757,5 @@ export const U_MEIJI_KOKUGO: UnivExam = {
     { title: "第2問　現代文（評論・随筆）", lead: READ, count: [7, 8], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:2` },
     { title: "第3問　古文", lead: KREAD, count: [7, 8], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:3` },
   ],
-  pool: [...T1, ...T2, ...T3],
+  pool: [...T1, ...T2, ...T3, ...marchKokugo("meiji")],
 };

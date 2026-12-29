@@ -1,3 +1,4 @@
+import { marchEigo } from "./march-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -807,5 +808,5 @@ export const U_AOYAMA_EIGO: UnivExam = {
     { title: "第3問　文法・語法（誤り指摘・空所補充）", lead: "次の各問いに答えよ。", count: [9, 10], mix: [0.2, 0.5, 0.3], points: 35, prefer: "single", poolTag: `${K}:3` },
     { title: "第4問　対話文（イディオム）", lead: "次の対話文を読み、問いに答えよ。", count: [5, 6], mix: [0.2, 0.5, 0.3], points: 25, prefer: "material", poolTag: `${K}:4` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4],
+  pool: [...T1, ...T2, ...T3, ...T4, ...marchEigo("aoyama")],
 };

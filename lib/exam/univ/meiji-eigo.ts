@@ -1,3 +1,4 @@
+import { marchEigo } from "./march-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -924,5 +925,5 @@ export const U_MEIJI_EIGO: UnivExam = {
     { title: "第3問　会話文", lead: "次の会話文を読み、空所に入る最も適切なものを選べ。", count: [5, 6], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:3` },
     { title: "第4問　文法・語法", lead: GLEAD, count: [8, 10], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:4` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4],
+  pool: [...T1, ...T2, ...T3, ...T4, ...marchEigo("meiji")],
 };

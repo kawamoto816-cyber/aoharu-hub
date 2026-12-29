@@ -16,7 +16,7 @@ const S = "sophia-eigo";
 const FILL = ["b1", "b2", "b3", "b4", "b5", "b6"];
 const CONT = ["c1", "c2", "c3", "c4", "c5", "c6", "c7"];
 
-const HARD: Text[] = [
+export const HARD: Text[] = [
   {
     id: "friction", title: "摩擦の効用", ptitle: "In Defense of Friction",
     uses: [{ univ: W, n: 1, lead: LF, ask: FILL }, { univ: K, n: 2, lead: LF, ask: ["u1", ...CONT] }, { univ: S, n: 2, lead: LF, ask: ["u1", "u2", "c1", "c3", "c5", "c6"] }],
