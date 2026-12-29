@@ -1,3 +1,4 @@
+import { HANDAI_LISTENING_TASU } from "./kokuritsu-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { QuestionB, Skill, SolutionStep } from "@/lib/moshi/types";
@@ -464,5 +465,5 @@ export const U_HANDAI_EIGO_GAIKOKUGO: UnivExam = {
     { title: "第4問　和文英訳", lead: TR_LEAD, count: [2, 2], mix: [0, 0.4, 0.6], points: 25, prefer: "material", poolTag: "handai-eigo-gaikokugo:4" },
     { title: "第5問　リスニング", lead: LS_LEAD, count: [4, 4], mix: [0, 0.4, 0.6], points: 15, prefer: "material", poolTag: "handai-eigo-gaikokugo:5" },
   ],
-  pool: [...P1, ...P2, ...P3, ...P4, ...P5],
+  pool: [...P1, ...P2, ...P3, ...P4, ...P5, ...HANDAI_LISTENING_TASU],
 };
