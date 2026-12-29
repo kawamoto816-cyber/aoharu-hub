@@ -10,16 +10,16 @@ const P = { 1: 15, 2: 17, 3: 18 } as const;
 type Four = [string, string, string, string];
 const base = (id: string, d: 1 | 2 | 3, seconds: number, prompt: string, point: string, steps: [string, string][]) => ({ id, type: "B" as const, difficulty: d, points: P[d], seconds, skill: "思考・判断・表現" as const, prompt, point, steps: steps.map(([title, body]) => ({ title, body })) });
 /** opts・why は先頭が正解 */
-const q = (id: string, d: 1 | 2 | 3, seconds: number, prompt: string, opts: Four, why: Four, point: string, ...steps: [string, string][]): QuestionB => ({ ...base(id, d, seconds, prompt, point, steps), answer: { kind: "choice", options: opts, correct: 0, why } });
+export const q = (id: string, d: 1 | 2 | 3, seconds: number, prompt: string, opts: Four, why: Four, point: string, ...steps: [string, string][]): QuestionB => ({ ...base(id, d, seconds, prompt, point, steps), answer: { kind: "choice", options: opts, correct: 0, why } });
 /** 文を入れる場所 [A]〜[D] */
-const place = (id: string, sentence: string, correct: 0 | 1 | 2 | 3, why: Four, ...steps: [string, string][]): QuestionB => ({
+export const place = (id: string, sentence: string, correct: 0 | 1 | 2 | 3, why: Four, ...steps: [string, string][]): QuestionB => ({
   ...base(id, 2, 90, `先生が加えるように言った文 “${sentence}” を入れる場所として最も適切なものはどれか。`, "前の文と後の文の、両方につながる場所をさがす", steps),
   keepOrder: true,
   answer: { kind: "choice", options: ["[A]", "[B]", "[C]", "[D]"], correct, why },
 });
-const en = (title: string, body: string, notes?: { word: string; meaning: string }[]): Material => ({ kind: "passage", lang: "en", title, body, notes });
+export const en = (title: string, body: string, notes?: { word: string; meaning: string }[]): Material => ({ kind: "passage", lang: "en", title, body, notes });
 
-const OUTLINE = (position: string, r2: string, r3: string): Material => ({
+export const OUTLINE = (position: string, r2: string, r3: string): Material => ({
   kind: "text",
   body: `Step 1: Read opinions from different people.
 Step 2: Take a position.

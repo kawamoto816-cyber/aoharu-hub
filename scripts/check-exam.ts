@@ -146,8 +146,8 @@ for (const { mode, choice } of cases) {
         const u = it.unit ?? d.units[0];
         if (!allowed.has(u)) err(w, `大問${i + 1} ${it.id}: 範囲外の単元 ${u}`);
         const loc = unitLoc(u);
-        // 総合問題 (数学＋情報Ⅰ) は、範囲に書いたほかの教科の単元も出る (範囲の中かどうかは上で見ている)
-        const multi = spec.id === "daigaku:hitotsubashi-sogo";
+        // 総合問題 (数学＋情報Ⅰ) と「地理総合・歴史総合＋公共」 は、範囲に書いたほかの教科の単元も出る (範囲の中かどうかは上で見ている)
+        const multi = spec.id === "daigaku:hitotsubashi-sogo" || spec.id.startsWith("kyotsu:sogo-");
         if (!loc || loc.level !== spec.scope.level || (loc.subjectKey !== spec.scope.subjectKey && !multi)) err(w, `大問${i + 1} ${it.id}: 教科・学校段階がちがう単元 ${u}`);
         if (ds.kinds && !ds.kinds.includes(it.answer.kind)) err(w, `大問${i + 1} ${it.id}: 形式 ${it.answer.kind} は出さない`);
         if (it.points <= 0) err(w, `大問${i + 1} ${it.id}: 配点 ${it.points}`);

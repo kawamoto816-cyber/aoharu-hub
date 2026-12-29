@@ -125,8 +125,8 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     subject: "ja",
     minutes: 90,
     sections: [
-      sec("第1問　論理的な文章（評論）", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, { units: ["h-jpn-ronri-hyoron", "h-jpn-ronri-kozo", "h-jpn-ronri-yoyaku", "h-jpn-gen-ronri", "h-jpn-bungaku-hyoron", "h-jpn-ronri-yogo", "h-jpn-gen-goi", "h-jpn-gen-kanji"] }, { kinds: MARK, prefer: "material" }),
-      tsec("第2問　文学的な文章（{t}）", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, [["小説", ["h-jpn-bungaku-shosetsu", "h-jpn-bungaku-hyogen", "h-jpn-bunka-kindai"]], ["詩歌", ["h-jpn-bungaku-shi", "h-jpn-bungaku-tanka", "h-jpn-bunka-shiika"]]], { kinds: MARK, prefer: "material" }),
+      sec("第1問　論理的な文章（評論）", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, { units: ["h-jpn-ronri-hyoron", "h-jpn-ronri-kozo", "h-jpn-ronri-yoyaku", "h-jpn-gen-ronri", "h-jpn-bungaku-hyoron", "h-jpn-ronri-yogo", "h-jpn-gen-goi", "h-jpn-gen-kanji"] }, { kinds: MARK, prefer: "material", alsoTag: "hyoron" }),
+      tsec("第2問　文学的な文章（{t}）", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, [["小説", ["h-jpn-bungaku-shosetsu", "h-jpn-bungaku-hyogen", "h-jpn-bunka-kindai"]], ["詩歌", ["h-jpn-bungaku-shi", "h-jpn-bungaku-tanka", "h-jpn-bunka-shiika"]]], { kinds: MARK, prefer: "material", alsoTag: "shosetsu" }),
       sec("第3問　実用的な文章・資料", "次の資料を読んで、後の問いに答えよ。", 20, [2, 4], STD, { units: ["h-jpn-ronri-shiryo", "h-jpn-gen-jitsuyo", "h-jpn-gen-hokoku", "h-jpn-gen-iken", "h-jpn-gen-hanasu"] }, { kinds: MARK, prefer: "material" }),
       sec("第4問　古文", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, { units: ["h-jpn-koten-monogatari", "h-jpn-koten-nikki", "h-jpn-koten-waka", "h-jpn-koten-keigo", "h-jpn-koten-joshi", "h-jpn-koten-joshiki", "h-jpn-koten-shikibetsu", "h-jpn-bunka-kobun-dokkai", "h-jpn-bunka-kobun-tango", "h-jpn-bunka-jodoshi", "h-jpn-bunka-yogen"] }, { kinds: MARK, prefer: "material", alsoTag: "kobun" }),
       sec("第5問　漢文", "次の文章を読んで、後の問いに答えよ。", 45, [4, 6], STD, { units: ["h-jpn-koten-shiso", "h-jpn-koten-gentei", "h-jpn-koten-gimon", "h-jpn-koten-hikaku", "h-jpn-koten-hitei", "h-jpn-koten-shieki", "h-jpn-bunka-kanshi", "h-jpn-bunka-kundoku", "h-jpn-bunka-saidoku", "h-jpn-bunka-koji"] }, { kinds: MARK, prefer: "material" }),
@@ -204,7 +204,7 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
       sec("第1問　小問集合（情報社会・デジタル・ネットワーク）", "次の問いに答えよ。", 20, [4, 6], BASIC, { units: ["h-info-1-media", "h-info-1-moral", "h-info-1-chizai", "h-info-1-digital", "h-info-1-assyuku", "h-info-1-network", "h-info-1-computer"] }, { kinds: MARK, prefer: "single" }),
       tsec("第2問　{t}", "次の問いに答えよ。", 30, [3, 6], STD, [["情報デザイン", ["h-info-1-design", "h-info-1-hyogen"]], ["モデル化とシミュレーション", ["h-info-1-model", "h-info-1-system"]]], { kinds: MARK }),
       sec("第3問　アルゴリズムとプログラミング", "次の問いに答えよ。", 25, [3, 5], STD, { units: ["h-info-1-algorithm", "h-info-1-program"] }, { kinds: MARK }),
-      sec("第4問　データの活用", "次の問いに答えよ。", 25, [3, 5], STD, { units: ["h-info-1-data"] }, { kinds: MARK }),
+      sec("第4問　データの活用", "次の問いに答えよ。", 25, [3, 5], STD, { units: ["h-info-1-data"] }, { kinds: MARK, alsoTag: "joho-4" }),
     ],
   },
   "phyb": {
@@ -387,8 +387,8 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     sections: [
       sec("第1問　公共（社会のしくみと私たち）", "次の問いに答えよ。", 12, [4, 4], STD, { units: ["h-civ-kokyo-seinen", "h-civ-kokyo-shiso", "h-civ-kokyo-kenpo", "h-civ-kokyo-jinken", "h-civ-kokyo-tosei", "h-civ-kokyo-chiho", "h-civ-kokyo-senkyo"] }, { kinds: MARK }),
       sec("第2問　公共（経済・国際社会と持続可能性）", "次の問いに答えよ。", 13, [4, 4], STD, { units: ["h-civ-kokyo-keiyaku", "h-civ-kokyo-shijo", "h-civ-kokyo-kinyu", "h-civ-kokyo-rodo", "h-civ-kokyo-kokusai-seiji", "h-civ-kokyo-kokusai-keizai", "h-civ-kokyo-jizoku"] }, { kinds: MARK }),
-      tsec("第3問　源流思想（{t}）", "次の問いに答えよ。", 28, [8, 9], STD, [["ギリシア", ["h-civ-rinri-greece"]], ["宗教", ["h-civ-rinri-christ", "h-civ-rinri-islam", "h-civ-rinri-bukkyo"]], ["中国", ["h-civ-rinri-china"]]], { kinds: MARK }),
-      sec("第4問　日本の思想", "次の問いに答えよ。", 15, [4, 5], STD, { units: ["h-civ-rinri-nihon", "h-civ-rinri-kindai-nihon"] }, { kinds: MARK }),
+      tsec("第3問　源流思想（{t}）", "次の問いに答えよ。", 28, [8, 9], STD, [["ギリシア", ["h-civ-rinri-greece"]], ["宗教", ["h-civ-rinri-christ", "h-civ-rinri-islam", "h-civ-rinri-bukkyo"]], ["中国", ["h-civ-rinri-china"]]], { kinds: MARK, alsoTag: "rinri-genryu" }),
+      sec("第4問　日本の思想", "次の問いに答えよ。", 15, [4, 5], STD, { units: ["h-civ-rinri-nihon", "h-civ-rinri-kindai-nihon"] }, { kinds: MARK, alsoTag: "rinri-nihon" }),
       sec("第5問　西洋近現代の思想", "次の問いに答えよ。", 16, [4, 5], STD, { units: ["h-civ-rinri-renaissance", "h-civ-rinri-keiken", "h-civ-rinri-keiyaku", "h-civ-rinri-kant", "h-civ-rinri-kori", "h-civ-rinri-jitsuzon", "h-civ-rinri-pragma", "h-civ-rinri-gendai"] }, { kinds: MARK }),
       sec("第6問　現代の課題と倫理", "次の問いに答えよ。", 16, [4, 5], STD, { units: ["h-civ-rinri-seinen", "h-civ-rinri-seimei", "h-civ-rinri-kankyo", "h-civ-rinri-joho"] }, { kinds: MARK }),
     ],
@@ -407,10 +407,30 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
       sec("第3問　民主政治と日本国憲法", "次の問いに答えよ。", 19, [5, 6], STD, { units: ["h-civ-seikei-genri", "h-civ-seikei-kenpo", "h-civ-seikei-jinken", "h-civ-seikei-kokkai", "h-civ-seikei-saiban", "h-civ-seikei-chiho", "h-civ-seikei-senkyo"] }, { kinds: MARK }),
       sec("第4問　経済のしくみ", "次の問いに答えよ。", 19, [5, 6], STD, { units: ["h-civ-seikei-taisei", "h-civ-seikei-shijo", "h-civ-seikei-shotoku", "h-civ-seikei-kinyu", "h-civ-seikei-zaisei", "h-civ-seikei-nihon"] }, { kinds: MARK }),
       tsec("第5問　{t}", "次の問いに答えよ。", 18, [5, 6], STD, [["国際政治", ["h-civ-seikei-kokuren", "h-civ-seikei-heiwa"]], ["国際経済", ["h-civ-seikei-boeki", "h-civ-seikei-togo"]]], { kinds: MARK }),
-      tsec("第6問　{t}", "次の問いに答えよ。", 19, [5, 6], STD, [["労働", ["h-civ-seikei-rodo"]], ["社会保障", ["h-civ-seikei-shakaihosho"]]], { kinds: MARK }),
+      tsec("第6問　{t}", "次の問いに答えよ。", 19, [5, 6], STD, [["労働", ["h-civ-seikei-rodo"]], ["社会保障", ["h-civ-seikei-shakaihosho"]]], { kinds: MARK, alsoTag: "seikei-6" }),
     ],
   },
 };
+
+// 「地理総合/歴史総合/公共」型: 3つの範囲から2つをえらぶ (共通テストの受験上の注意。各50点)。大問の分け方は目安 (公式の大問の数と同じではない)
+const SOGO: Record<"geo" | "hist" | "kokyo", { name: string; parts: [string, string[]][] }> = {
+  geo: { name: "地理総合", parts: [["地図と世界の生活文化・自然環境", ["h-geo-sogo-gis", "h-geo-sogo-jisa", "h-geo-sogo-shukyo", "h-geo-sogo-musubi", "h-geo-sogo-chikei", "h-geo-sogo-kiko"]], ["地球的課題と地域の調査・防災", ["h-geo-sogo-kankyo", "h-geo-sogo-shigen", "h-geo-sogo-jinko", "h-geo-sogo-toshi", "h-geo-sogo-chosa", "h-geo-sogo-bosai"]]] },
+  hist: { name: "歴史総合", parts: [["近代化と私たち", ["h-hist-sogo-18c", "h-hist-sogo-sangyo", "h-hist-sogo-kakumei", "h-hist-sogo-meiji", "h-hist-sogo-teikoku", "h-hist-sogo-nisshin"]], ["国際秩序の変化・大衆化・グローバル化と私たち", ["h-hist-sogo-ww1", "h-hist-sogo-taishu", "h-hist-sogo-kyoko", "h-hist-sogo-ww2", "h-hist-sogo-sengo", "h-hist-sogo-reisen", "h-hist-sogo-datsu", "h-hist-sogo-kodo", "h-hist-sogo-global"]]] },
+  kokyo: { name: "公共", parts: [["社会のしくみと私たち", ["h-civ-kokyo-seinen", "h-civ-kokyo-shiso", "h-civ-kokyo-kenpo", "h-civ-kokyo-jinken", "h-civ-kokyo-tosei", "h-civ-kokyo-chiho", "h-civ-kokyo-senkyo"]], ["経済・国際社会と持続可能性", ["h-civ-kokyo-keiyaku", "h-civ-kokyo-shijo", "h-civ-kokyo-kinyu", "h-civ-kokyo-rodo", "h-civ-kokyo-kokusai-seiji", "h-civ-kokyo-kokusai-keizai", "h-civ-kokyo-jizoku"]]] },
+};
+const sogoOf = (a: keyof typeof SOGO, b: keyof typeof SOGO): (typeof KYOTSU)[string] => ({
+  name: `${SOGO[a].name}＋${SOGO[b].name}型`,
+  scopeLabel: `${SOGO[a].name}・${SOGO[b].name}（「地理総合/歴史総合/公共」から2つ。大問の分け方は目安）`,
+  subjectKey: a === "kokyo" || b === "kokyo" ? "civics" : "geohist",
+  subject: "soc",
+  minutes: 60,
+  category: "地理歴史・公民",
+  groups: [SOGO[a].name, SOGO[b].name],
+  sections: [a, b].flatMap((k, i) => SOGO[k].parts.map(([t, units], j) => sec(`第${i * 2 + j + 1}問　${SOGO[k].name}（${t}）`, "次の問いに答えよ。", 25, [6, 7], STD, { units }, { kinds: MARK }))),
+});
+KYOTSU["sogo-geo-hist"] = sogoOf("geo", "hist");
+KYOTSU["sogo-geo-kokyo"] = sogoOf("geo", "kokyo");
+KYOTSU["sogo-hist-kokyo"] = sogoOf("hist", "kokyo");
 
 // ---- モードの説明 ----
 
