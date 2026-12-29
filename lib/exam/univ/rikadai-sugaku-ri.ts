@@ -1,3 +1,4 @@
+import { RIKADAI_SUGAKU_TASU } from "./rikadai-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, NumQ, QuestionC } from "@/lib/moshi/types";
@@ -411,5 +412,5 @@ export const U_RIKADAI_SUGAKU_RI: UnivExam = {
     { title: "第2問　微分積分・数列（空所補充）", lead: LEAD1, count: [3, 3], mix: [0.3, 0.35, 0.35], points: 30, prefer: "material", poolTag: TAG(2) },
     { title: "第3問　曲線・定積分（記述）", lead: LEAD2, count: [3, 3], mix: [0.3, 0.35, 0.35], points: 30, prefer: "material", poolTag: TAG(3) },
   ],
-  pool: [...S1, ...S2, ...S3],
+  pool: [...S1, ...S2, ...S3, ...RIKADAI_SUGAKU_TASU],
 };

@@ -1,3 +1,4 @@
+import { RIKADAI_KAGAKU_TASU } from "./rikadai-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { ChoiceQ, Difficulty, NumQ, QuestionC } from "@/lib/moshi/types";
@@ -350,5 +351,5 @@ export const U_RIKADAI_KAGAKU: UnivExam = {
     { title: "第2問　無機", lead: LEAD, count: [5, 5], mix: MIX, points: 33, prefer: "material", poolTag: TAG(2) },
     { title: "第3問　有機", lead: LEAD, count: [5, 5], mix: MIX, points: 33, prefer: "material", poolTag: TAG(3) },
   ],
-  pool: [...S1, ...S2, ...S3],
+  pool: [...S1, ...S2, ...S3, ...RIKADAI_KAGAKU_TASU],
 };
