@@ -76,6 +76,8 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "nagoya-2026-kokugo": { "二": "tdk-2-wakamurasaki", "三": "ngk-3-hotei" },
   "nagoya-2026-eigo": { "Ⅲ": "nagoya-en-t-concert", "Ⅳ": "nagoya-en-d-bicycle" },
   // ---- 九州大学 ----
+  "kyushu-2025-math-ri": { "1": "tohoku-sr-3-chokusen-kyori", "3": "kyodai-sbun-1-sosu", "4": "hokudai-sb-2-naisetsu-shikaku", "5": "tohoku-sb-3-saikoro-hoteishiki" },
+  "kyushu-2025-math-bun": { "1": "tohoku-sb-2-fukusessen", "2": "nagoya-sb-3-naiseki-en", "3": "kyodai-sbun-1-sosu", "4": "tohoku-sb-3-saikoro-hoteishiki" },
   "kyushu-2026-math-ri": { "1": "kyushu-sr-3-junen", "2": "kyodai-sri-5-joukowski", "3": "hitotsu-math-5-zenka", "5": "kyushu-sr-2-totsu-sekibun" },
   "kyushu-2026-math-bun": { "1": "kyushu-sb-1-max-min-a", "2": "kyushu-sr-4-naiseki-min", "4": "hitotsu-math-5-zenka" },
   "kyushu-2026-phy": { "2": "kyushu-butsuri-2-jikoyudo", "3": "kyushu-butsuri-3-hakumaku" },
