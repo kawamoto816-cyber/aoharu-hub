@@ -17,10 +17,11 @@ import { addDays, dowOf, jstDate, jstHm, mdwLabel, mondayOf } from "./bin";
 export const MIMAMORI = {
   name: "見守りコース",
   /**
-   * 申し込みを受けつけるか。じゅんさんの OK が出るまで false（申し込みのボタンは出さず、API も受けない）。
-   * true にするときは、特定商取引法に基づく表記・利用規約・プライバシーポリシーの追記（mimamori-legal.ts。open に合わせて出る）を、先に読んでもらう。
+   * 申し込みを受けつけるか。2026-12-30 に true にした（じゅんさん：通しの確かめは Claude が役になって行い、規約も Claude が法律に照らして点検すれば、それでよい）。
+   * この場で確かめたのは、にせの決済・にせのDBでの通し（_jugyo-tools/jishu-test.ts open・jishu-act.py apply）。本物の Stripe・メールの到着は、本番でしか確かめられない。
+   * false にもどすと、申し込みのボタンが消えて「準備中」にもどる（もう使っている人の報告は、そのまま続く）。
    */
-  open: false,
+  open: true,
   /** 月額・税込（毎月自動で更新。いつでも解約できる） */
   priceJpy: 980,
   /** Stripe の metadata.kind（Webhook で、Pro・Max の契約と見分ける） */
