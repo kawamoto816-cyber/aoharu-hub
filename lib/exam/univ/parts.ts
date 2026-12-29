@@ -45,6 +45,7 @@ import { U_HOKUDAI_SEIBUTSU } from "./hokudai-seibutsu";
 import { U_NAGOYA_SEIBUTSU } from "./nagoya-seibutsu";
 import { U_KYUSHU_SEIBUTSU } from "./kyushu-seibutsu";
 import { U_KOBE_SEIBUTSU } from "./kobe-seibutsu";
+import { U_HANDAI_EIGO } from "./handai-eigo";
 import { U_KYODAI_SEIBUTSU } from "./kyodai-seibutsu";
 import { U_KYODAI_KAGAKU } from "./kyodai-kagaku";
 import { U_KYODAI_BUTSURI } from "./kyodai-butsuri";
@@ -112,6 +113,7 @@ const SOURCES: UnivExam[] = [
   U_KYUSHU_SEKAISHI,
   U_KYUSHU_CHIRI,
   U_HANDAI_KOKUGO,
+  U_HANDAI_EIGO,
   U_KYODAI_SEIBUTSU,
   U_KYODAI_KAGAKU,
   U_KYODAI_BUTSURI,

@@ -1,3 +1,4 @@
+import { HOKUDAI_SEKAISHI_TASU } from "./kokuritsu-tasu-3";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, QuestionC } from "@/lib/moshi/types";
@@ -694,5 +695,5 @@ export const U_HOKUDAI_SEKAISHI: UnivExam = {
     { title: "第3問　アジアの近代", lead: LEAD, count: [3, 3], mix: MIX, points: 25, prefer: "material", poolTag: TAG(3) },
     { title: "第4問　現代", lead: LEAD, count: [3, 3], mix: MIX, points: 25, prefer: "material", poolTag: TAG(4) },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4],
+  pool: [...S1, ...S2, ...S3, ...S4, ...HOKUDAI_SEKAISHI_TASU],
 };

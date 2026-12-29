@@ -1,3 +1,4 @@
+import { KYODAI_CHIGAKU_TASU } from "./kokuritsu-tasu-2";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, NumQ, QuestionC } from "@/lib/moshi/types";
@@ -851,5 +852,5 @@ export const U_KYODAI_CHIGAKU: UnivExam = {
     { title: "第3問　地殻とマントルの物質", lead: LEAD, count: [4, 4], mix: MIX, points: 25, prefer: "material", poolTag: TAG(3) },
     { title: "第4問　鉱物と岩石", lead: LEAD, count: [4, 4], mix: MIX, points: 25, prefer: "material", poolTag: TAG(4) },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4],
+  pool: [...S1, ...S2, ...S3, ...S4, ...KYODAI_CHIGAKU_TASU],
 };

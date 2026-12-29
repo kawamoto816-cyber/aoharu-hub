@@ -1,3 +1,4 @@
+import { HANDAI_CHIRI_TASU2 } from "./kokuritsu-tasu-3";
 import { HANDAI_CHIRI_TASU } from "./kokuritsu-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
@@ -525,5 +526,5 @@ export const U_HANDAI_CHIRI: UnivExam = {
     { title: "第1問　地誌と地域間の関係", lead: LEAD, count: [5, 5], mix: MIX, points: 50, prefer: "material", poolTag: TAG(1) },
     { title: "第2問　日本や諸外国の地域の変化", lead: LEAD, count: [5, 5], mix: MIX, points: 50, prefer: "material", poolTag: TAG(2) },
   ],
-  pool: [...S1, ...S2, ...HANDAI_CHIRI_TASU],
+  pool: [...S1, ...S2, ...HANDAI_CHIRI_TASU, ...HANDAI_CHIRI_TASU2],
 };

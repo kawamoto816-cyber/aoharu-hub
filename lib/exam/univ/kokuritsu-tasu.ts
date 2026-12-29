@@ -7,10 +7,10 @@ import { steps } from "./kankan-eigo-kit";
 // 検算: 検査 9.5/(9.5＋49.5)＝19/118、2回とも陽性 9.025/(9.025＋2.475)＝361/460／log₁₀2＝0.3010 で 1.2ⁿ≧10 → n≧12.6…→13、
 //   0.8ⁿ≦0.1 → n≧10.3…→11／人口密度 40000/20＝2000・30000/40＝750
 
-type Rub = [label: string, points: number, keywords: string[]][];
-type W = [id: string, unit: string, d: Difficulty, prompt: string, model: string, rub: Rub, point: string, how: string[], extra?: { max?: number; auto?: [answer: string, calc: string, label: string] }];
+export type Rub = [label: string, points: number, keywords: string[]][];
+export type W = [id: string, unit: string, d: Difficulty, prompt: string, model: string, rub: Rub, point: string, how: string[], extra?: { max?: number; auto?: [answer: string, calc: string, label: string] }];
 
-function sec(key: string, tag: number, id: string, unit: string, title: string, lead: string, material: ExamPoolSection["section"]["material"], ws: W[], more: Partial<ExamPoolSection["section"]> = {}): ExamPoolSection {
+export function sec(key: string, tag: number, id: string, unit: string, title: string, lead: string, material: ExamPoolSection["section"]["material"], ws: W[], more: Partial<ExamPoolSection["section"]> = {}): ExamPoolSection {
   return {
     unit, tag: `${key}:${tag}`,
     section: {

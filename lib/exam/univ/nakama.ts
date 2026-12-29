@@ -1,5 +1,6 @@
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
+import { addKumiawase } from "./rekishi-kumiawase";
 
 // 旧帝大・神戸・東京科学大の 理科・地理・地学・英語 は、1つの大問に題が2〜3つずつしかなく、第3回からは同じ題がくり返していた (2026-12-29)。
 // どの大学の題もアオハルの書き下ろしで、問いの数と形がそろっているので、同じ分野の大問どうしで題を貸し合う（題がふえるだけで、時間・大問の並び・配点は変わらない）。
@@ -10,8 +11,8 @@ import type { ExamPoolSection } from "../pool/types";
 const HEAT = /気体|熱/;
 const WAVE = /干渉|回折|弦|気柱|ドップラー/;
 type M = string | [string, RegExp];
-/** in: 題を借りる大問（省略＝from と同じ）、from: 題を貸す大問 */
-const GROUPS: { in?: M[]; from: M[] }[] = [
+/** in: 題を借りる大問（省略＝from と同じ）、from: 題を貸す大問、kinds: 借りる設問の答え方（省略＝全部） */
+const GROUPS: { in?: M[]; from: M[]; kinds?: string[] }[] = [
   // 物理
   { from: ["todai-butsuri:1", "handai-butsuri:1", "hokudai-butsuri:1", "kagakudai-butsuri:1", "kobe-butsuri:1", "kyushu-butsuri:1", "nagoya-butsuri:1", "tohoku-butsuri:1"] },
   { from: ["todai-butsuri:2", "handai-butsuri:2", "hokudai-butsuri:2", "kagakudai-butsuri:2", "kobe-butsuri:2", "kyodai-butsuri:2", "kyushu-butsuri:2", "nagoya-butsuri:2", "tohoku-butsuri:2"] },
@@ -80,6 +81,26 @@ const GROUPS: { in?: M[]; from: M[] }[] = [
   { in: ["todai-kokugo-ri:1"], from: ["todai-kokugo:1"] },
   { in: ["todai-kokugo-ri:2"], from: ["todai-kokugo:2"] },
   { in: ["todai-kokugo-ri:3"], from: ["todai-kokugo:3"] },
+  // 私大の英語
+  { in: ["kyosan-eigo:4"], from: ["kansai-eigo:2"] },
+  { in: ["rikkyo-eigo:3"], from: ["chuo-eigo:6"] },
+  { in: ["chuo-eigo:6"], from: ["rikkyo-eigo:3"] },
+  { in: ["waseda-eigo:4"], from: ["meiji-eigo:3", "aoyama-eigo:4", "rikkyo-eigo:4"] },
+  { in: ["seikei-eigo:1"], from: ["chuo-eigo:7", "rikkyo-eigo:1"] },
+  // 私大の歴史（語句と選択だけの大問どうし）
+  { in: ["sophia-nihonshi:1"], from: ["keio-nihonshi:1", "waseda-nihonshi:1", "waseda-nihonshi:2"] },
+  { in: ["sophia-nihonshi:2"], from: ["keio-nihonshi:2", "waseda-nihonshi:3", "waseda-nihonshi:4"] },
+  { in: ["sophia-sekaishi:1"], from: ["waseda-sekaishi:2", "waseda-sekaishi:3", "waseda-sekaishi:1"] },
+  // 国公立の歴史（語句だけを答える大問どうし）
+  { in: ["todai-sekaishi:3"], from: ["kyodai-sekaishi:4", "kyodai-sekaishi:2"], kinds: ["term"] },
+  { in: ["kyodai-sekaishi:2"], from: [["todai-sekaishi:3", /中国/]], kinds: ["term"] },
+  { in: ["kyodai-sekaishi:4"], from: [["todai-sekaishi:3", /地中海/]], kinds: ["term"] },
+  { in: ["kyodai-nihonshi:2"], from: ["ritsumei-nihonshi:1", "ritsumei-nihonshi:2", "ritsumei-nihonshi:3"], kinds: ["term"] },
+  // 旧帝大の数学（自動の貸し合いで足りなかった大問）
+  { in: ["kyushu-sugaku-ri:1"], from: ["tohoku-sugaku-ri:1", "kobe-sugaku-ri:2", "nagoya-sugaku-ri:1"] },
+  { in: ["tohoku-sugaku-bun:1"], from: ["kyushu-sugaku-bun:2", "hitotsubashi-sugaku-bun:2"] },
+  { in: ["tohoku-sugaku-ri:5"], from: ["hokudai-sugaku-ri:1"] },
+  { in: ["kyodai-sugaku-ri:6"], from: ["hokudai-sugaku-ri:5", "kyushu-sugaku-ri:4"] },
   // 私大の数学（文系）
   { in: ["meiji-sugaku-bun:1", "aoyama-sugaku-bun:1", "rikkyo-sugaku-bun:1", "sophia-sugaku-bun:3"], from: ["meiji-sugaku-bun:1", "aoyama-sugaku-bun:1", "rikkyo-sugaku-bun:1", "doshisha-sugaku-bun:1"] },
   { in: ["aoyama-sugaku-bun:2", "keio-sugaku-bun:2"], from: ["aoyama-sugaku-bun:2", "keio-sugaku-bun:2", ["kwansei-sugaku-bun:3", /確率/]] },
@@ -145,17 +166,28 @@ const genre = (t: string) => (/文語文|要約/.test(t) ? null : /漢文/.test(
 const genreOf = (sec: string, p: ExamPoolSection) => (/小説|随筆/.test(sec) ? (/^小説/.test(bare(p.section.title)) ? "小説" : /^随筆/.test(bare(p.section.title)) ? "随筆" : genre(sec)) : genre(sec));
 const sakuhin = (t: string) => t.match(/「(.+?)」/)?.[1] ?? t.replace(/[（）]/g, "　").trim().split("　").pop()!;
 
-/** 1つの大問に、資料つきの題と資料なしの題がまざっているときは、どちらも同じように選ぶ (「資料つきを先に」のままだと、資料なしの題が1回も出ない) */
-const evenPrefer = (e: UnivExam): UnivExam => ({
-  ...e,
-  sections: e.sections.map((s) => {
-    const ps = e.pool.filter((p) => p.tag === s.poolTag);
-    const m = ps.filter((p) => p.section.material?.length).length;
-    return s.prefer && m > 0 && m < ps.length ? { ...s, prefer: undefined } : s;
-  }),
-});
+/** 1つの大問に、資料つきの題と資料なしの題がまざっているとき:
+ *  - 資料が「各問いは独立している」のような注意書きだけなら、同じ注意書きを資料なしの題にも付ける (付けないと、1問ずつばらばらに分かれて選ばれない)
+ *  - それ以外は、どちらも同じように選ぶ (「資料つきを先に」のままだと、資料なしの題が1回も出ない) */
+const NOTE = /^(各問いは独立|文頭に来る語)/;
+const evenPrefer = (e: UnivExam): UnivExam => {
+  let pool = e.pool;
+  const sections = e.sections.map((s) => {
+    const ps = pool.filter((p) => p.tag === s.poolTag);
+    const m = ps.filter((p) => p.section.material?.length);
+    if (!m.length || m.length === ps.length) return s;
+    const note = m[0].section.material!;
+    if (note.length === 1 && note[0].kind === "text" && NOTE.test(note[0].body)) {
+      pool = pool.map((p) => (p.tag === s.poolTag && !p.section.material?.length ? { ...p, section: { ...p.section, material: note } } : p));
+      return s;
+    }
+    return s.prefer ? { ...s, prefer: undefined } : s;
+  });
+  return { ...e, sections, pool };
+};
 
-export function lendQuestions(exams: UnivExam[]): UnivExam[] {
+export function lendQuestions(list: UnivExam[]): UnivExam[] {
+  const exams = addKumiawase(list);
   const byTag = new Map<string, ExamPoolSection[]>();
   for (const e of exams) for (const p of e.pool) byTag.set(p.tag, [...(byTag.get(p.tag) ?? []), p]);
   const get = (m: M) => { const [tag, re] = typeof m === "string" ? [m, null] : m; return (byTag.get(tag) ?? []).filter((p) => !re || re.test(p.section.title ?? "")); };
@@ -170,12 +202,14 @@ export function lendQuestions(exams: UnivExam[]): UnivExam[] {
       // 大学ごとに、ちがう所から順に借りる
       const at = exams.indexOf(e) % other.length;
       const lists = [...other.slice(at), ...other.slice(0, at)].map(get);
+      const only = gs.find((g) => g.kinds)?.kinds;
       let k = 0;
       for (let i = 0; i < 6 && k < MAX; i++) {
         for (const xs of lists) {
-          const p = xs[i];
-          if (!p || k >= MAX || used.has(p) || p.section.questions.length < s.count[0] || titles.has(bare(p.section.title))) continue;
-          used.add(p);
+          const p0 = xs[i];
+          const p = p0 && only ? { ...p0, section: { ...p0.section, questions: p0.section.questions.filter((_, j) => only.includes(kindsOf(p0)[j])) } } : p0;
+          if (!p || k >= MAX || used.has(p0) || p.section.questions.length < s.count[0] || titles.has(bare(p.section.title))) continue;
+          used.add(p0);
           titles.add(bare(p.section.title));
           k++;
           extra.push({ ...p, tag: s.poolTag!, section: { ...p.section, ...pickFor(p, s.count), title: bare(p.section.title), id: `${e.key}-n-${p.section.id ?? p.section.title}` } });

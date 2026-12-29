@@ -468,6 +468,24 @@ const T6: ExamPoolSection[] = [
       [["「道に迷った」を got lost ／ lost my way で表している", 4, ["got lost", "lost my way", "getting lost"]], ["「おかげで」を because ／ thanks to などで表している", 4, ["because", "thanks to", "since", "as "]], ["「地図にはのっていない小さな店」を関係代名詞などで表している", 5, ["not on the map", "not shown", "wasn't on", "not on my map"]], ["時制・冠詞などが正しい", 3, []]],
       "「～のおかげで」は、理由の節か thanks to で", [["迷う", "{{get lost}} ／ lose one's way。"], ["のっていない", "a small shop {{that was not on the map}}。"], ["別解", "Thanks to getting lost during my trip, I found a small shop which was not shown on the map."]], { max: 40, unit: "語" }),
   ]),
+  Gs(6, "wabun-c", WABUN, "和文英訳（3）", [
+    wr("w3", 3, WABUN, "次の日本文を英語に訳せ。\n「新しいことを学ぶのに、遅すぎるということはないと祖父はいつも言っていた。」",
+      "My grandfather always used to say that it is never too late to learn something new.",
+      [["「遅すぎるということはない」を never too late などで表している", 5, ["never too late", "not too late", "no such thing as too late"]], ["「新しいことを学ぶ」を to learn something new ／ new things で表している", 4, ["something new", "new things"]], ["「祖父はいつも言っていた」を過去の習慣として表している", 4, ["used to say", "always said", "would always say", "would say"]], ["語順・数の一致などが正しい", 3, []]],
+      "「～するのに遅すぎない」は It is never too late to ～", [["骨組み", "It is {{never too late}} to learn ～。"], ["新しいこと", "something {{new}}（形容詞は後ろ）。"], ["過去の習慣", "always {{used to say}} ／ always said。"]], { max: 40, unit: "語" }),
+  ]),
+  Gs(6, "wabun-d", WABUN, "和文英訳（4）", [
+    wr("w4", 3, WABUN, "次の日本文を英語に訳せ。\n「駅に着いてはじめて、かさを電車に置き忘れたことに気がついた。」",
+      "It was not until I got to the station that I realized I had left my umbrella on the train.",
+      [["「着いてはじめて」を not until ／ only when などで表している", 5, ["not until", "only when", "only after", "didn't realize", "did not realize"]], ["「置き忘れた」を left ＋ 物 ＋ 場所で表し、過去完了などで前のことだと示している", 5, ["had left", "left my umbrella"]], ["「気がついた」を realized ／ noticed などで表している", 3, ["realize", "notice"]], ["前置詞・冠詞などが正しい", 3, []]],
+      "「～してはじめて」は It was not until ～ that …", [["骨組み", "It was {{not until}} ～ {{that}} …。"], ["時のずれ", "気づくより前に置き忘れた → {{had left}}。"], ["まちがい", "場所といっしょのときは forget ではなく {{leave}}。"]], { max: 40, unit: "語" }),
+  ]),
+  Gs(6, "wabun-e", WABUN, "和文英訳（5）", [
+    wr("w5", 3, WABUN, "次の日本文を英語に訳せ。\n「人の話を最後まで聞くことは、自分の意見を言うことと同じくらい大切だ。」",
+      "Listening to others until they finish speaking is as important as expressing your own opinion.",
+      [["「最後まで聞くこと」を動名詞や不定詞の主語で表している", 5, ["listening", "to listen"]], ["「最後まで」を until they finish ／ to the end などで表している", 4, ["until", "to the end", "finish"]], ["「同じくらい大切」を as important as で表している", 4, ["as important as"]], ["くらべる2つの形（動名詞どうしなど）がそろっている", 3, []]],
+      "as ～ as でくらべる2つは、同じ形にそろえる", [["主語", "{{Listening}} to others ～ is …。"], ["最後まで", "{{until}} they finish speaking。"], ["くらべる", "as important as {{expressing}} ～。"]], { max: 40, unit: "語" }),
+  ]),
 ];
 
 export const U_GAKUSHUIN_EIGO: UnivExam = {
