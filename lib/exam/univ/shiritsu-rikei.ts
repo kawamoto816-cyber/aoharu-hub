@@ -15,6 +15,7 @@ import { PARTS, fromParts, type PartDaimon } from "./parts";
 //   学習院 https://www.univ.gakushuin.ac.jp/admissions/docs/general_guide.pdf 、慶應の時間 https://www.keio.ac.jp/fixed-files/2027_ippan_youkou.pdf
 //   関西 https://www.nyusi.kansai-u.ac.jp/request/img/e_guide.pdf （2023年度の資料に、理系の数学100分とある。2027年度は未確認）
 //   芝浦工業 https://www.shibaura-it.ac.jp/assets/admissions_guideboook_2027_v2.pdf 、名城・福岡は chuken-eigo.ts に書いた要項
+//   工学院・東京都市・東京電機・大阪工業 は chuken-eigo.ts に書いた資料
 // 確かめられなかったこと（目安として書く）: 大問の数・分野の並び・解答方式。本番には、マーク式や空所補充がふくまれる大学もある。
 
 type M = "diff" | "int" | "limit" | "prob" | "seq" | "complex" | "vector";
@@ -42,6 +43,10 @@ const U: U[] = [
   { slug: "tokai", univ: "東海大学", tier: "産近甲龍・日東駒専など", order: 334, how: "一般選抜（理・工学部など、数学Ⅲをふくむグループ）", math: { min: 70, pt: 100, d: ["prob", "diff", "int"], note: "70分・100点は2027年度の入学試験要項で確認" }, sci: { min: 70, pt: 100, note: "70分・100点は2027年度の入学試験要項で確認。全学部統一選抜はマークシート", bio: true } },
   { slug: "tohokugakuin", univ: "東北学院大学", tier: "産近甲龍・日東駒専など", order: 336, how: "一般選抜 前期日程（工学部）", math: { min: 60, pt: 100, d: ["prob", "seq", "diff"], note: "100点と大問3題（2題必答・1題選択）は2027年度の学生募集要項で確認。60分は、選択2科目で120分の半分" }, sci: { min: 60, pt: 100, note: "100点は2027年度の学生募集要項で確認。60分は、選択2科目で120分の半分", bio: true } },
   { slug: "teikyo", univ: "帝京大学", tier: "産近甲龍・日東駒専など", order: 338, how: "一般選抜（理工学部・薬学部）", sci: { min: 60, pt: 100, note: "100点は2026年度の入学試験要項で確認。60分は、選択2科目で120分の半分。薬学部の理科は化学だけ", bio: true } },
+  { slug: "kogakuin", univ: "工学院大学", tier: "産近甲龍・日東駒専など", order: 350, how: "S日程・A日程", math: { min: 90, pt: 100, d: ["prob", "vector", "diff", "int"], note: "90分・100点は2027年度の入試ガイドで確認。学部によって、数学Ⅲをふくまない問題も選べる" }, sci: { min: 80, pt: 100, note: "80分・100点は2027年度の入試ガイドで確認。受けられる科目は学部によってちがう", bio: true } },
+  { slug: "tcu", univ: "東京都市大学", tier: "産近甲龍・日東駒専など", order: 352, how: "一般選抜（前期。理工学部など、数学Ⅲをふくむ学部）", math: { min: 90, pt: 100, d: ["seq", "complex", "diff", "int"], note: "90分・100点・記述式は大学の入試情報サイトで2026年12月に確認" }, sci: { min: 90, pt: 100, note: "90分・100点は大学の入試情報サイトで2026年12月に確認。本番はマーク式と記述式の両方があり、物理・化学・生物の各3題、合わせて9題から3題を選ぶ", bio: true } },
+  { slug: "dendai", univ: "東京電機大学", tier: "産近甲龍・日東駒専など", order: 354, how: "一般選抜（前期）", math: { min: 90, pt: 100, d: ["prob", "seq", "diff", "int"], note: "90分・100点は2027年度の入学者選抜要項で確認。理工学部は、数学Ⅲをふくまない問題も選べる" }, sci: { min: 70, pt: 100, note: "70分・100点は2027年度の入学者選抜要項で確認。受けられる科目は学部・学科によってちがう", bio: true } },
+  { slug: "osakakogyo", univ: "大阪工業大学", tier: "産近甲龍・日東駒専など", order: 356, how: "一般入試 前期A日程", math: { min: 70, pt: 150, d: ["vector", "complex", "diff"], note: "70分・150点・記述式は2027年度の募集要項で確認。大学の入試制度一覧に「積分法を除く」とあるので、数学Ⅲの積分は入れていない" }, sci: { min: 70, pt: 150, note: "70分・150点は2027年度の募集要項で確認。物理と化学は記述式、生物はマーク式", bio: true } },
 ];
 
 const even = (total: number, n: number) => { const x = Math.floor(total / n); return Array.from({ length: n }, (_, i) => (i === 0 ? total - x * (n - 1) : x)); };

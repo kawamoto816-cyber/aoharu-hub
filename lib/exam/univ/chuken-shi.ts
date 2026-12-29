@@ -62,6 +62,7 @@ export const CHUKEN_U: U[] = [
   { slug: "tohokugakuin", univ: "東北学院大学", how: "一般選抜（前期日程）", order: 324, checked: "60分は、選択2科目で120分（2027年度の学生募集要項の時間割で確認）の半分。100点は同じ要項で確認。本番には記述式もある" },
   { slug: "tokai", univ: "東海大学", how: "全学部統一選抜・一般選抜", order: 325, min: 70, noB: true, checked: "70分・100点は2027年度の入学試験要項で確認" },
   { slug: "teikyo", univ: "帝京大学", how: "一般選抜", order: 326, noMath: true, checked: "60分は、選択2科目で120分（2026年度の入学試験要項で確認）の半分。100点は同じ要項で確認。本番には記述式もある" },
+  { slug: "tcu", univ: "東京都市大学", how: "一般選抜（前期。環境学部など、数学Ⅲをふくまない学部）", order: 352, min: 90, checked: "90分・100点は大学の入試情報サイトで2026年12月に確認" },
 ];
 
 function make(u: U, k: K, ui: number): UnivExam {
