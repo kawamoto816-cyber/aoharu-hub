@@ -14,6 +14,7 @@ import { PARTS, fromParts, type PartDaimon } from "./parts";
 //   上智 https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/10/2027_ippan_youkou1028.pdf 、青山学院 https://www.aoyama.ac.jp/wp-content/uploads/2026/11/ad_2027_ippan_kyotsutest_20261111_nD71t.pdf
 //   学習院 https://www.univ.gakushuin.ac.jp/admissions/docs/general_guide.pdf 、慶應の時間 https://www.keio.ac.jp/fixed-files/2027_ippan_youkou.pdf
 //   関西 https://www.nyusi.kansai-u.ac.jp/request/img/e_guide.pdf （2023年度の資料に、理系の数学100分とある。2027年度は未確認）
+//   芝浦工業 https://www.shibaura-it.ac.jp/assets/admissions_guideboook_2027_v2.pdf 、名城・福岡は chuken-eigo.ts に書いた要項
 // 確かめられなかったこと（目安として書く）: 大問の数・分野の並び・解答方式。本番には、マーク式や空所補充がふくまれる大学もある。
 
 type M = "diff" | "int" | "limit" | "prob" | "seq" | "complex" | "vector";
@@ -35,6 +36,9 @@ const U: U[] = [
   { slug: "sophia", univ: "上智大学", tier: "早慶上智", order: 239, how: "理工学部（学部学科試験・共通テスト併用方式）", math: { min: 90, pt: 100, d: ["prob", "vector", "limit", "int"], note: "90分・100点、マーク式と記述式の併用は2027年度の入学試験要項で確認" }, sci: { min: 90, pt: 100, note: "90分・100点、マーク式と記述式の併用（1科目を選ぶ）は2027年度の入学試験要項で確認", bio: true } },
   { slug: "waseda", univ: "早稲田大学", tier: "早慶上智", order: 240, how: "基幹・創造・先進理工学部", sci: { min: 60, pt: 60, note: "2科目で120分・各60点は2026年度の入試概要で確認。ここでは1科目を60分とした。生物は、受けられる学部・学科がかぎられる", bio: true } },
   { slug: "keio", univ: "慶應義塾大学", tier: "早慶上智", order: 242, how: "理工学部", sci: { min: 60, pt: 100, note: "物理と化学の2科目で120分・各100点は2027年度の一般選抜要項で確認。ここでは1科目を60分とした" } },
+  { slug: "shibaura", univ: "芝浦工業大学", tier: "産近甲龍・日東駒専など", order: 330, how: "一般入学者選抜 前期日程", math: { min: 90, pt: 100, d: ["prob", "vector", "diff", "int"], note: "90分・100点は入試ガイド2027で確認（B方式は200点）" }, sci: { min: 90, pt: 100, note: "90分・100点は入試ガイド2027で確認。本番は、物理4題・化学4題（生命科学課程は生物も）の中から4題を選ぶ" } },
+  { slug: "meijo", univ: "名城大学", tier: "産近甲龍・日東駒専など", order: 331, how: "一般選抜A方式（情報工・理工学部）", math: { min: 90, pt: 100, d: ["seq", "vector", "diff", "int"], note: "90分・100点・記述式は2027年度の要項で確認" }, sci: { min: 90, pt: 100, note: "90分・100点は2027年度の要項で確認。物理は記述式、化学はマーク式" } },
+  { slug: "fukudai", univ: "福岡大学", tier: "産近甲龍・日東駒専など", order: 332, how: "前期日程（理・工学部）", math: { min: 90, pt: 100, d: ["prob", "complex", "diff", "int"], note: "90分・100点は令和9年度の入学試験要項で確認" }, sci: { min: 70, pt: 100, note: "70分・100点は令和9年度の入学試験要項で確認", bio: true } },
 ];
 
 const even = (total: number, n: number) => { const x = Math.floor(total / n); return Array.from({ length: n }, (_, i) => (i === 0 ? total - x * (n - 1) : x)); };

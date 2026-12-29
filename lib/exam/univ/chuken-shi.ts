@@ -34,7 +34,7 @@ const SRC: Record<K, { t: string; xs: ExamPoolSection[] }[]> = {
 };
 const bare = (s?: string) => (s ?? "").replace(/^第\d+問　/, "");
 
-interface U { slug: string; univ: string; how: string; order: number; checked?: string }
+interface U { slug: string; univ: string; how: string; order: number; /** 試験時間（省略＝60分） */ min?: number; checked?: string }
 export const CHUKEN_U: U[] = [
   { slug: "kyosan", univ: "京都産業大学", how: "一般選抜［前期日程］", order: 300, checked: "60分は2027年度の入学試験要項の時間割から、マーク式は大学の対策資料で確認" },
   { slug: "kindai", univ: "近畿大学", how: "一般入試（医学部をのぞく）", order: 301, checked: "60分・100点は2027年度の入学試験要項で確認" },
@@ -49,6 +49,15 @@ export const CHUKEN_U: U[] = [
   { slug: "toyo", univ: "東洋大学", how: "一般選抜", order: 311, checked: "60分・全問マークシート方式は2027年度の入学試験要項で確認" },
   { slug: "komazawa", univ: "駒澤大学", how: "全学部統一日程選抜", order: 312, checked: "60分・100点・マークセンス方式は大学の科目一覧で確認" },
   { slug: "senshu", univ: "専修大学", how: "一般選抜（前期入学試験）", order: 313, checked: "マーク式は大学のQ&Aで確認" },
+  { slug: "nanzan", univ: "南山大学", how: "一般入試", order: 314, checked: "60分は2027年度の入学試験要項の時間割で、100点は同じ要項で確認" },
+  { slug: "meijo", univ: "名城大学", how: "一般選抜A方式（3教科型）", order: 315, checked: "60分・100点・マーク式は2027年度の要項で確認" },
+  { slug: "chukyo", univ: "中京大学", how: "一般選抜 前期日程A方式", order: 316, checked: "60分・100点は2027年度の入試ガイドで確認。本番は、選択式のほかに記述式もある" },
+  { slug: "hokkaigakuen", univ: "北海学園大学", how: "一般選抜（1部）", order: 317, checked: "60分は2027年度の要項で確認。配点は学科によって100点か150点。数学は計算の過程も書く問題がある" },
+  { slug: "fukudai", univ: "福岡大学", how: "前期日程", order: 318, min: 70, checked: "70分・100点は令和9年度の入学試験要項で確認" },
+  { slug: "dokkyo", univ: "獨協大学", how: "一般入試（学科別）", order: 319, checked: "60分は2027年度の受験の手引きで確認" },
+  { slug: "kanagawa", univ: "神奈川大学", how: "一般入試（全学統一型）", order: 320, min: 70, checked: "70分・100点は2026年度の入学試験要項で確認" },
+  { slug: "kyotojoshi", univ: "京都女子大学", how: "一般選抜前期（3科目型）", order: 321, checked: "60分は、2科目で120分（2027年度の学生募集要項で確認）の半分" },
+  { slug: "setsunan", univ: "摂南大学", how: "一般選抜", order: 322, checked: "60分・マークセンス方式は2027年度の入試ガイドで確認" },
 ];
 
 function make(u: U, k: K, ui: number): UnivExam {
@@ -65,8 +74,8 @@ function make(u: U, k: K, ui: number): UnivExam {
   return {
     key, univ: u.univ, kamoku: name, tier: "産近甲龍・日東駒専など", order: u.order,
     basis: `${u.how}の選択科目 ${name}の傾向を参考（${u.checked ? `${u.checked}。` : "試験時間は目安。"}大問の数・時代の分け方・配点は目安。本番の形式は、大学の入試要項と過去問で確かめてください）`,
-    format: `大問3題・60分${u.checked?.startsWith("60分") ? "" : "（目安）"}・100点（目安）・すべて選択式。${src.map((d) => d.t).join("、")}。`,
-    minutes: 60,
+    format: `大問3題・${u.min ?? 60}分${/^\d+分/.test(u.checked ?? "") ? "" : "（目安）"}・100点（目安）・すべて選択式。${src.map((d) => d.t).join("、")}。`,
+    minutes: u.min ?? 60,
     groups: [`${name}探究`],
     sections: src.map((d, i) => ({ title: `第${i + 1}問　${d.t}`, lead: "次の文章を読み、空欄・下線部などに関する問いに答えよ。", count: [8, 8], mix: [0.4, 0.4, 0.2], points: i === 0 ? 34 : 33, prefer: "material", poolTag: `${key}:${i + 1}` })),
     pool,
