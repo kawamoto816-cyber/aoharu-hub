@@ -10,7 +10,7 @@ export const J_SCI_3_IDEN: Daimon[] = [
     grade: "中3",
     units: ["j-sci-3-iden"],
     title: "遺伝のことば",
-    lead: "エンドウの種子の形には「丸」と「しわ」があります。丸の遺伝子を A、しわの遺伝子を a として、次の問いに答えなさい。",
+    lead: "エンドウの豆には「丸」と「しわ」の形があります。丸の遺伝子を A、しわの遺伝子を a として、次の問いに答えなさい。",
     style: "mix",
     level: 1,
     points: 20,
