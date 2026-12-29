@@ -26,6 +26,21 @@ import { U_HOKUDAI_KAGAKU } from "./hokudai-kagaku";
 import { U_NAGOYA_KAGAKU } from "./nagoya-kagaku";
 import { U_KYUSHU_KAGAKU } from "./kyushu-kagaku";
 import { U_KOBE_KAGAKU } from "./kobe-kagaku";
+import { U_KOBE_KOKUGO } from "./kobe-kokugo";
+import { U_NAGOYA_KOKUGO } from "./nagoya-kokugo";
+import { U_NAGOYA_NIHONSHI } from "./nagoya-nihonshi";
+import { U_NAGOYA_SEKAISHI } from "./nagoya-sekaishi";
+import { U_NAGOYA_CHIRI } from "./nagoya-chiri";
+import { U_HOKUDAI_KOKUGO } from "./hokudai-kokugo";
+import { U_HOKUDAI_NIHONSHI } from "./hokudai-nihonshi";
+import { U_HOKUDAI_SEKAISHI } from "./hokudai-sekaishi";
+import { U_HOKUDAI_CHIRI } from "./hokudai-chiri";
+import { U_TOHOKU_KOKUGO } from "./tohoku-kokugo";
+import { U_KYUSHU_KOKUGO } from "./kyushu-kokugo";
+import { U_KYUSHU_NIHONSHI } from "./kyushu-nihonshi";
+import { U_KYUSHU_SEKAISHI } from "./kyushu-sekaishi";
+import { U_KYUSHU_CHIRI } from "./kyushu-chiri";
+import { U_HANDAI_KOKUGO } from "./handai-kokugo";
 import { U_HOKUDAI_SEIBUTSU } from "./hokudai-seibutsu";
 import { U_NAGOYA_SEIBUTSU } from "./nagoya-seibutsu";
 import { U_KYUSHU_SEIBUTSU } from "./kyushu-seibutsu";
@@ -71,6 +86,21 @@ const SOURCES: UnivExam[] = [
   U_NAGOYA_SEIBUTSU,
   U_KYUSHU_SEIBUTSU,
   U_KOBE_SEIBUTSU,
+  U_KOBE_KOKUGO,
+  U_NAGOYA_KOKUGO,
+  U_NAGOYA_NIHONSHI,
+  U_NAGOYA_SEKAISHI,
+  U_NAGOYA_CHIRI,
+  U_HOKUDAI_KOKUGO,
+  U_HOKUDAI_NIHONSHI,
+  U_HOKUDAI_SEKAISHI,
+  U_HOKUDAI_CHIRI,
+  U_TOHOKU_KOKUGO,
+  U_KYUSHU_KOKUGO,
+  U_KYUSHU_NIHONSHI,
+  U_KYUSHU_SEKAISHI,
+  U_KYUSHU_CHIRI,
+  U_HANDAI_KOKUGO,
 ];
 
 /** 部品の一覧 (分野 → 元の大問の poolTag)。同じ分野の部品を2つ以上並べると、回ごとにちがう大学の大問から選ばれる */
@@ -106,6 +136,22 @@ export const PARTS = {
   bioCell: ["hokudai-seibutsu:1", "nagoya-seibutsu:1", "kyushu-seibutsu:1"],
   bioGene: ["nagoya-seibutsu:2", "kyushu-seibutsu:2", "kobe-seibutsu:2"],
   bioBodyEco: ["hokudai-seibutsu:2", "hokudai-seibutsu:3", "nagoya-seibutsu:3", "kobe-seibutsu:1", "kobe-seibutsu:4"],
+  // 国語（記述）
+  jpHyoron: ["kobe-kokugo:1", "nagoya-kokugo:1", "hokudai-kokugo:1", "tohoku-kokugo:1", "kyushu-kokugo:1", "kyushu-kokugo:2"],
+  jpBungaku: ["tohoku-kokugo:2", "handai-kokugo:2"],
+  jpKobun: ["nagoya-kokugo:2", "kobe-kokugo:2", "tohoku-kokugo:3", "kyushu-kokugo:3"],
+  jpKanbun: ["nagoya-kokugo:3", "kobe-kokugo:3", "tohoku-kokugo:4", "kyushu-kokugo:4", "hokudai-kokugo:4"],
+  // 地理歴史（論述）
+  nihonKochu: ["hokudai-nihonshi:1", "kyushu-nihonshi:1", "kyushu-nihonshi:2", "nagoya-nihonshi:2"],
+  nihonKinsei: ["hokudai-nihonshi:2", "kyushu-nihonshi:3", "nagoya-nihonshi:3"],
+  nihonKingen: ["hokudai-nihonshi:3", "hokudai-nihonshi:4", "kyushu-nihonshi:4", "nagoya-nihonshi:4"],
+  sekaiOushu: ["nagoya-sekaishi:2", "kyushu-sekaishi:2", "hokudai-sekaishi:2"],
+  sekaiAsia: ["nagoya-sekaishi:3", "kyushu-sekaishi:3", "kyushu-sekaishi:1", "hokudai-sekaishi:3"],
+  sekaiGendai: ["nagoya-sekaishi:4", "kyushu-sekaishi:4", "hokudai-sekaishi:4"],
+  geoShizen: ["nagoya-chiri:1", "kyushu-chiri:1", "hokudai-chiri:1"],
+  geoSangyo: ["nagoya-chiri:3", "kyushu-chiri:2", "hokudai-chiri:2"],
+  geoJinko: ["nagoya-chiri:2", "kyushu-chiri:3", "hokudai-chiri:3"],
+  geoChishi: ["nagoya-chiri:4", "kyushu-chiri:4", "hokudai-chiri:4"],
 } as const;
 
 function part(tag: string): { spec: DaimonSpec; pool: ExamPoolSection[] } {
