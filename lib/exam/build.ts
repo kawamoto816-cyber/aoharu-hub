@@ -342,7 +342,7 @@ function assembleWith(spec: ExamSpec, seed: number, avoid: Avoid, weights?: Exam
     const rng = makeRng(hashSeed(`${spec.id}:${seed}:${si}`));
     // 候補 (このシードでの中身: B の pick は元の節のルールで選ぶ。A はこのシードで生成した中身)
     const cands: Cand[] = rng
-      .shuffle(allBlocks().filter((b) => !used.has(b.key) && b.tag === ds.poolTag))
+      .shuffle(allBlocks().filter((b) => !used.has(b.key) && (b.tag === ds.poolTag || (!!ds.alsoTag && b.tag === ds.alsoTag))))
       .map((b) => {
         const picked = b.material?.length && b.sec.pick !== undefined;
         const base = picked ? pickQuestions(b.sec, seed, b.key).map((q) => withUnit(q, b.questions[0].unit!)) : b.questions;
