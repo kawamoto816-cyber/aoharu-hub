@@ -63,6 +63,12 @@ export const CHUKEN_U: U[] = [
   { slug: "tokai", univ: "東海大学", how: "全学部統一選抜・一般選抜", order: 325, min: 70, noB: true, checked: "70分・100点は2027年度の入学試験要項で確認" },
   { slug: "teikyo", univ: "帝京大学", how: "一般選抜", order: 326, noMath: true, checked: "60分は、選択2科目で120分（2026年度の入学試験要項で確認）の半分。100点は同じ要項で確認。本番には記述式もある" },
   { slug: "tcu", univ: "東京都市大学", how: "一般選抜（前期。環境学部など、数学Ⅲをふくまない学部）", order: 352, min: 90, checked: "90分・100点は大学の入試情報サイトで2026年12月に確認" },
+  { slug: "tsuda", univ: "津田塾大学", how: "一般選抜A方式", order: 360, checked: "60分・100点は2027年度の一般選抜要項で確認。本番には記述式の問題もある" },
+  { slug: "twcu", univ: "東京女子大学", how: "一般選抜（個別学力試験型 前期日程）", order: 362, checked: "60分・100点は2027年度の入学試験要項で確認。本番は記述式" },
+  { slug: "jwu", univ: "日本女子大学", how: "一般選抜（個別選抜型）", order: 364, min: 70, checked: "70分・100点は2027年度の募集要項で確認。本番は記述式の問題があり、一部の科目はマーク式も使う" },
+  { slug: "doshishajoshi", univ: "同志社女子大学", how: "一般入学試験（前期日程）", order: 366, noMath: true, checked: "60分・100点は2027年度の大学の入試ページで確認" },
+  { slug: "kobegakuin", univ: "神戸学院大学", how: "一般選抜（前期日程）", order: 368, min: 70, noB: true, checked: "70分・マークセンス方式は2027年度の入学試験要項で確認。本番は150点満点" },
+  { slug: "otemon", univ: "追手門学院大学", how: "一般入試 前期日程（3教科型）", order: 370, checked: "60分・100点・マーク式は2027年度の入試ページで確認" },
 ];
 
 function make(u: U, k: K, ui: number): UnivExam {

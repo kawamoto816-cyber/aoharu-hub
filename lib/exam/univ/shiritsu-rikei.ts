@@ -22,7 +22,7 @@ type M = "diff" | "int" | "limit" | "prob" | "seq" | "complex" | "vector";
 const RI: Record<M, readonly string[]> = { diff: PARTS.riDiff, int: PARTS.riInt, limit: PARTS.riLimit, prob: PARTS.riProb, seq: PARTS.riSeq, complex: PARTS.riComplex, vector: PARTS.riVector };
 const NAME: Record<M, string> = { diff: "微分法とその応用", int: "積分法とその応用", limit: "極限", prob: "場合の数と確率", seq: "数列", complex: "複素数平面", vector: "ベクトル" };
 
-interface U { slug: string; univ: string; tier: UnivTier; order: number; how: string; math?: { min: number; pt: number; d: M[]; note: string }; sci?: { min: number; pt: number; note: string; bio?: boolean } }
+interface U { slug: string; univ: string; tier: UnivTier; order: number; how: string; math?: { min: number; pt: number; d: M[]; note: string }; sci?: { min: number; pt: number; note: string; bio?: boolean; /** 物理を出さない大学 */ noPhy?: boolean } }
 const U: U[] = [
   { slug: "doshisha", univ: "同志社大学", tier: "関関同立", order: 220, how: "全学部日程（理系）", math: { min: 100, pt: 200, d: ["prob", "vector", "diff", "int"], note: "100分・200点は2027年度の入試概要で確認" }, sci: { min: 75, pt: 150, note: "75分・150点は2027年度の入試概要で確認。学部により換算がある", bio: true } },
   { slug: "ritsumei", univ: "立命館大学", tier: "関関同立", order: 222, how: "全学統一方式（理系）", math: { min: 100, pt: 100, d: ["diff", "seq", "complex", "int"], note: "100分・100点は2027年度の入学試験要項で確認" }, sci: { min: 80, pt: 100, note: "80分・100点は2027年度の入学試験要項で確認", bio: true } },
@@ -47,6 +47,12 @@ const U: U[] = [
   { slug: "tcu", univ: "東京都市大学", tier: "産近甲龍・日東駒専など", order: 352, how: "一般選抜（前期。理工学部など、数学Ⅲをふくむ学部）", math: { min: 90, pt: 100, d: ["seq", "complex", "diff", "int"], note: "90分・100点・記述式は大学の入試情報サイトで2026年12月に確認" }, sci: { min: 90, pt: 100, note: "90分・100点は大学の入試情報サイトで2026年12月に確認。本番はマーク式と記述式の両方があり、物理・化学・生物の各3題、合わせて9題から3題を選ぶ", bio: true } },
   { slug: "dendai", univ: "東京電機大学", tier: "産近甲龍・日東駒専など", order: 354, how: "一般選抜（前期）", math: { min: 90, pt: 100, d: ["prob", "seq", "diff", "int"], note: "90分・100点は2027年度の入学者選抜要項で確認。理工学部は、数学Ⅲをふくまない問題も選べる" }, sci: { min: 70, pt: 100, note: "70分・100点は2027年度の入学者選抜要項で確認。受けられる科目は学部・学科によってちがう", bio: true } },
   { slug: "osakakogyo", univ: "大阪工業大学", tier: "産近甲龍・日東駒専など", order: 356, how: "一般入試 前期A日程", math: { min: 70, pt: 150, d: ["vector", "complex", "diff"], note: "70分・150点・記述式は2027年度の募集要項で確認。大学の入試制度一覧に「積分法を除く」とあるので、数学Ⅲの積分は入れていない" }, sci: { min: 70, pt: 150, note: "70分・150点は2027年度の募集要項で確認。物理と化学は記述式、生物はマーク式", bio: true } },
+  { slug: "tsuda", univ: "津田塾大学", tier: "産近甲龍・日東駒専など", order: 360, how: "一般選抜A方式（数学科・情報科学科）", math: { min: 90, pt: 200, d: ["prob", "complex", "diff", "int"], note: "90分・200点は2027年度の一般選抜要項で確認。情報科学科は180点" } },
+  { slug: "twcu", univ: "東京女子大学", tier: "産近甲龍・日東駒専など", order: 362, how: "一般選抜（個別学力試験型 前期日程。情報数理科学科）", math: { min: 60, pt: 100, d: ["complex", "diff", "int"], note: "選択科目「数学イ」の60分・100点・記述式は2027年度の入学試験要項で確認" }, sci: { min: 60, pt: 100, note: "60分・100点・記述式は2027年度の入学試験要項で確認", bio: true } },
+  { slug: "jwu", univ: "日本女子大学", tier: "産近甲龍・日東駒専など", order: 364, how: "一般選抜（個別選抜型。理学部など）", math: { min: 70, pt: 100, d: ["prob", "diff", "int"], note: "70分・100点は2027年度の募集要項で確認。学科・試験日によって、数学Ⅲをふくまない問題もある" }, sci: { min: 70, pt: 100, note: "70分・100点は2027年度の募集要項で確認。受けられる科目は学科によってちがう", bio: true } },
+  { slug: "doshishajoshi", univ: "同志社女子大学", tier: "産近甲龍・日東駒専など", order: 366, how: "一般入学試験（前期日程。薬・看護・生活科学部）", sci: { min: 60, pt: 100, note: "60分・100点と、化学か生物を選ぶことは2027年度の大学の入試ページで確認", bio: true, noPhy: true } },
+  { slug: "kobegakuin", univ: "神戸学院大学", tier: "産近甲龍・日東駒専など", order: 368, how: "一般選抜（前期日程。薬・栄養学部）", sci: { min: 70, pt: 150, note: "70分・150点・マークセンス方式は2027年度の入学試験要項で確認。栄養学部は、化学の範囲に「高分子化合物の性質と合成」をふくまない", noPhy: true } },
+  { slug: "otemon", univ: "追手門学院大学", tier: "産近甲龍・日東駒専など", order: 370, how: "一般入試 前期日程（理工学部）", math: { min: 60, pt: 100, d: ["prob", "diff", "int"], note: "60分・100点・マーク式は2027年度の入試ページで確認。数学Ⅲをふくまない問題も選べる" }, sci: { min: 60, pt: 100, note: "60分・100点・マーク式は2027年度の入試ページで確認", bio: true } },
 ];
 
 const even = (total: number, n: number) => { const x = Math.floor(total / n); return Array.from({ length: n }, (_, i) => (i === 0 ? total - x * (n - 1) : x)); };
@@ -73,7 +79,7 @@ function make(u: U, kind: "sugaku-ri" | "butsuri" | "kagaku" | "seibutsu"): Univ
   });
 }
 
-export const SHIRITSU_RIKEI: UnivExam[] = U.flatMap((u) => [...(u.math ? [make(u, "sugaku-ri")] : []), ...(u.sci ? [make(u, "butsuri"), make(u, "kagaku"), ...(u.sci.bio ? [make(u, "seibutsu")] : [])] : [])]);
+export const SHIRITSU_RIKEI: UnivExam[] = U.flatMap((u) => [...(u.math ? [make(u, "sugaku-ri")] : []), ...(u.sci ? [...(u.sci.noPhy ? [] : [make(u, "butsuri")]), make(u, "kagaku"), ...(u.sci.bio ? [make(u, "seibutsu")] : [])] : [])]);
 
 /** 学習院大学の 数学（文系）。途中の考え方を書く記述の練習 */
 export const GAKUSHUIN_SUGAKU_BUN: UnivExam = fromParts({
