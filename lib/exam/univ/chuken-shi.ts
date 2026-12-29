@@ -12,7 +12,11 @@ import { U_KWANSEI_SEKAISHI } from "./kwansei-sekaishi";
 //   明治学院 https://www.meijigakuin.ac.jp/admission/guidelines/guide_ippan/book.pdf （2027年度 A日程：地歴・公民・数学 11:40〜12:40＝60分）
 //   武蔵 https://www.musashi.ac.jp/admissions/ahdlv30000000p0g-att/2027_yoko.pdf （2027年度 一般方式：選択科目60分・マークシート）
 //   専修 https://www.senshu-u.ac.jp/admission/faq.html （地歴・公民はマーク式）
-// 確かめられなかったこと（目安として書く）: ほかの大学の試験時間、どの大学も大問の数・時代の分け方・配点。
+//   近畿 https://kindai.jp/assets/pdf/exam/2027_nyushiyoko_a4.pdf 、甲南 https://ch.konan-u.ac.jp/themes/konan/admission/assets/pdf/2027/2027_ippan.pdf
+//   京都産業 https://www.kyoto-su.ac.jp/admissions/exam/pdf/adm-yoko.pdf 、東洋 https://www.toyo.ac.jp/nyushi/content/dam/toyowebstyle/admission/admission-data/requirements-general/general_entry-exam_2027.pdf
+//   日本 https://www.nihon-u.ac.jp/assets/ippan_i_260519.pdf 、成蹊・成城は chuken-eigo.ts の要項
+//   國學院 https://www.kokugakuin.ac.jp/assets/uploads/2024/10/2b3f35ad7e154b13b419a8b87c268fe2.pdf （2025年度版）、駒澤 https://www.komazawa-u.ac.jp/exam/files/all_sub.pdf （年度の表記なし）
+// 確かめられなかったこと（目安として書く）: 専修の試験時間、どの大学も大問の数・時代の分け方・配点。
 
 type K = "nihonshi" | "sekaishi";
 const from = (e: UnivExam, ...ns: number[]) => ns.flatMap((n) => e.pool.filter((p) => p.tag === `${e.key}:${n}`));
@@ -32,18 +36,18 @@ const bare = (s?: string) => (s ?? "").replace(/^第\d+問　/, "");
 
 interface U { slug: string; univ: string; how: string; order: number; checked?: string }
 export const CHUKEN_U: U[] = [
-  { slug: "kyosan", univ: "京都産業大学", how: "一般選抜［前期日程］", order: 300 },
-  { slug: "kindai", univ: "近畿大学", how: "一般入試（医学部をのぞく）", order: 301 },
-  { slug: "ryukoku", univ: "龍谷大学", how: "一般選抜", order: 302 },
-  { slug: "konan", univ: "甲南大学", how: "一般選抜（前期日程）", order: 303 },
-  { slug: "kokugakuin", univ: "國學院大学", how: "A日程（全学部統一）", order: 305 },
-  { slug: "seikei", univ: "成蹊大学", how: "A方式（3教科型・学部個別）", order: 306 },
-  { slug: "seijo", univ: "成城大学", how: "A方式（学部別選抜）", order: 307 },
+  { slug: "kyosan", univ: "京都産業大学", how: "一般選抜［前期日程］", order: 300, checked: "60分は2027年度の入学試験要項の時間割から、マーク式は大学の対策資料で確認" },
+  { slug: "kindai", univ: "近畿大学", how: "一般入試（医学部をのぞく）", order: 301, checked: "60分・100点は2027年度の入学試験要項で確認" },
+  { slug: "ryukoku", univ: "龍谷大学", how: "一般選抜前期日程（文系型）", order: 302, checked: "60分・100点は2027年度の入試ガイドで確認。地歴はマーク式、数学は記述式" },
+  { slug: "konan", univ: "甲南大学", how: "一般選抜（前期日程）", order: 303, checked: "60分・100点は2027年度の入学試験要項で確認" },
+  { slug: "kokugakuin", univ: "國學院大学", how: "A日程（全学部統一）", order: 305, checked: "60分・マークセンス方式は2025年度の入学試験要項で確認" },
+  { slug: "seikei", univ: "成蹊大学", how: "A方式（3教科型・学部個別）", order: 306, checked: "60分は2027年度の入学試験要項で確認。経済・経営・法学部は全科目マークシート" },
+  { slug: "seijo", univ: "成城大学", how: "A方式（学部別選抜）", order: 307, checked: "60分・100点は2027年度の学生募集要項で確認。本番は、選択式のほかに記述式もある" },
   { slug: "meigaku", univ: "明治学院大学", how: "一般入学試験（A日程）", order: 308, checked: "60分は2027年度の入学試験要項の時間割で確認" },
   { slug: "musashi", univ: "武蔵大学", how: "一般方式", order: 309, checked: "60分・マークシート方式は2027年度の入学試験要項で確認" },
-  { slug: "nichidai", univ: "日本大学", how: "N全学統一方式", order: 310 },
-  { slug: "toyo", univ: "東洋大学", how: "一般選抜", order: 311 },
-  { slug: "komazawa", univ: "駒澤大学", how: "全学部統一日程選抜", order: 312 },
+  { slug: "nichidai", univ: "日本大学", how: "N全学統一方式", order: 310, checked: "60分・100点は2027年度の入試要項で確認" },
+  { slug: "toyo", univ: "東洋大学", how: "一般選抜", order: 311, checked: "60分・全問マークシート方式は2027年度の入学試験要項で確認" },
+  { slug: "komazawa", univ: "駒澤大学", how: "全学部統一日程選抜", order: 312, checked: "60分・100点・マークセンス方式は大学の科目一覧で確認" },
   { slug: "senshu", univ: "専修大学", how: "一般選抜（前期入学試験）", order: 313, checked: "マーク式は大学のQ&Aで確認" },
 ];
 

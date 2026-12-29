@@ -15,7 +15,7 @@ import { PARTS, fromParts, type PartDaimon } from "./parts";
 //   三重 https://www.mie-u.ac.jp/exam/R08gakuseiboshuuyoukou.pdf 、愛媛 https://www.ehime-u.ac.jp/wp-content/uploads/2026/10/R9_ippanbosyuyoko.pdf
 //   山口 https://www.yamaguchi-u.ac.jp/nyushi/wp-content/uploads/2024/11/r7ippan_boshu_yoko.pdf 、弘前 https://nyushi.hirosaki-u.ac.jp/wp-content/uploads/2025/07/01-R8_sbyk_comm.pdf
 //   信州 https://www.shinshu-u.ac.jp/ad_portal/selection/uploads/R09senbatsuyoukou.pdf 、鹿児島 https://www.kagoshima-u.ac.jp/exam/R09-senbatu.pdf
-// 確かめられなかったこと（目安として書く）: 上に書いていない時間、配点、大問の数。熊本・大阪公立は、要項をまだ読めていないので、全部を目安と書く。
+// 確かめられなかったこと（目安として書く）: 上に書いていない時間、配点、大問の数。大阪公立は、要項をまだ読めていないので、全部を目安と書く。
 
 type D = "H" | "B" | "K" | "C";
 const J: Record<D, { t: string; parts: readonly string[]; count: [number, number]; p: number }> = {
@@ -38,7 +38,7 @@ const KOKUGO: U[] = [
   { slug: "omu", univ: "大阪公立大学", order: 338, who: "文学部・法学部など", min: 120, note: "120分は目安", d: ["H", "B", "K", "C"] },
   { slug: "okayama", univ: "岡山大学", order: 339, who: "文学部・法学部など", min: 120, note: "古文・漢文が範囲に入ることは2027年度の募集要項で確認。120分は目安", d: ["H", "B", "K", "C"] },
   { slug: "hirodai", univ: "広島大学", order: 340, who: "文学部・教育学部など", min: 120, note: "古文・漢文をふくむ範囲の区分があることは2027年度の選抜要項で確認。120分は目安", d: ["H", "B", "K", "C"] },
-  { slug: "kumamoto", univ: "熊本大学", order: 341, who: "文学部・法学部など", min: 120, note: "120分は目安", d: ["H", "B", "K", "C"] },
+  { slug: "kumamoto", univ: "熊本大学", order: 341, who: "文学部・法学部など", min: 120, note: "国語200点（文学部）と、現代文・古典が範囲に入ることは2027年度の募集要項で確認。120分も要項の時間割から", d: ["H", "B", "K", "C"] },
   { slug: "gakugei", univ: "東京学芸大学", order: 342, who: "国語コース", min: 120, note: "120分と、古典探究が範囲に入ることは2027年度の募集要項で確認", d: ["H", "B", "K", "C"] },
   { slug: "mie", univ: "三重大学", order: 343, who: "人文学部", min: 120, note: "120分と、近現代の文章・古文・漢文から出ることは2026年度の募集要項で確認。教育学部は100分", d: ["H", "B", "K", "C"] },
   { slug: "ehime", univ: "愛媛大学", order: 344, who: "法文学部・教育学部", min: 100, note: "100分と、古典探究が範囲に入ることは2027年度の募集要項で確認", d: ["H", "K", "C"] },

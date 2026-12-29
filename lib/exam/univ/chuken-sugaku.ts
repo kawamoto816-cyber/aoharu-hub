@@ -7,7 +7,7 @@ import { U_RIKKYO_SUGAKU_BUN } from "./rikkyo-sugaku-bun";
 import { U_KANKAN_SUGAKU_BUN } from "./kankan-sugaku-bun";
 
 // 産近甲龍・日東駒専・成成明学などの 数学（文系）の型 (2026-12-29)。関関同立・MARCH の型のために書き下ろした、答えの数を書く大問を組み合わせる。
-// 試験時間は、明治学院・武蔵だけ大学の要項で確かめた (chuken-shi.ts)。ほかの時間、どの大学も大問の数・分野・配点・解答方式は目安。
+// 試験時間を確かめた資料は chuken-shi.ts に書いた。どの大学も大問の数・分野・配点・解答方式は目安。
 
 const ALL = [...U_KANKAN_SUGAKU_BUN, U_MEIJI_SUGAKU_BUN, U_AOYAMA_SUGAKU_BUN, U_RIKKYO_SUGAKU_BUN, U_HOSEI_SUGAKU_BUN];
 /** 問いの数が n で、答えの数を書く問いだけの題。同じ題は1つだけ */
