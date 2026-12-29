@@ -10,7 +10,7 @@ import { PARTS, fromParts, type PartDaimon } from "./parts";
 //   明治 https://www.meiji.ac.jp/koho/guidebook/univ/guide2027_11admission.pdf （2027年度 全学部統一入試：数学②60分・100点、理科60分・100点）
 //   早稲田 https://www.waseda.jp/inst/admission/assets/uploads/2025/06/271d31482b459e12ea15d0fccc5cb225.pdf （2026年度 理工3学部：理科2科目で120分・各60点）
 //   慶應 https://www.keio.ac.jp/files/d76245e2bdc5e5a3f397c40b2ae40047b4d41cd3ea399c3b4dbf969c3ad989a7 （2027年度 試験教科・科目・配点：理工学部 物理100点・化学100点）
-//   青山学院・法政 は、理系の時間と配点を大学の資料で確かめられなかったので、目安と書いた
+//   青山学院・法政・立教・学習院・上智 は、理系の時間と配点を大学の資料で確かめられなかったので、目安と書いた
 //   関西 https://www.nyusi.kansai-u.ac.jp/request/img/e_guide.pdf （2023年度の資料に、理系の数学100分とある。2027年度は未確認）
 // 確かめられなかったこと（目安として書く）: 大問の数・分野の並び・解答方式。本番には、マーク式や空所補充がふくまれる大学もある。
 
@@ -28,6 +28,9 @@ const U: U[] = [
   { slug: "meiji", univ: "明治大学", tier: "MARCH", order: 231, how: "全学部統一入試（理工・農・総合数理学部）", math: { min: 60, pt: 100, d: ["prob", "diff", "int"], note: "数学②の60分・100点は2027年度の入試ガイドで確認。学科により換算がある" }, sci: { min: 60, pt: 100, note: "60分・100点（物理・化学・生物から1科目）は2027年度の入試ガイドで確認。学科により換算がある", bio: true } },
   { slug: "aoyama", univ: "青山学院大学", tier: "MARCH", order: 232, how: "理工学部", math: { min: 100, pt: 150, d: ["prob", "vector", "diff", "int"], note: "試験時間・配点は目安。本番の形式は、大学の入試要項で確かめてください" }, sci: { min: 80, pt: 100, note: "試験時間・配点は目安" } },
   { slug: "hosei", univ: "法政大学", tier: "MARCH", order: 233, how: "理系の学部", math: { min: 90, pt: 150, d: ["seq", "complex", "diff", "int"], note: "試験時間・配点は目安。本番の形式は、大学の入試要項で確かめてください" }, sci: { min: 75, pt: 100, note: "試験時間・配点は目安", bio: true } },
+  { slug: "rikkyo", univ: "立教大学", tier: "MARCH", order: 234, how: "理学部", math: { min: 90, pt: 100, d: ["seq", "vector", "diff", "int"], note: "試験時間・配点は目安。本番の形式は、大学の入試要項で確かめてください" }, sci: { min: 75, pt: 100, note: "試験時間・配点は目安", bio: true } },
+  { slug: "gakushuin", univ: "学習院大学", tier: "学習院・東京理科", order: 235, how: "理学部", math: { min: 90, pt: 150, d: ["prob", "complex", "diff", "int"], note: "試験時間・配点は目安。本番の形式は、大学の入試要項で確かめてください" }, sci: { min: 90, pt: 150, note: "試験時間・配点は目安", bio: true } },
+  { slug: "sophia", univ: "上智大学", tier: "早慶上智", order: 239, how: "理工学部", math: { min: 90, pt: 100, d: ["prob", "vector", "limit", "int"], note: "試験時間・配点は目安。本番の形式は、大学の入試要項で確かめてください" }, sci: { min: 90, pt: 100, note: "試験時間・配点は目安", bio: true } },
   { slug: "waseda", univ: "早稲田大学", tier: "早慶上智", order: 240, how: "基幹・創造・先進理工学部", sci: { min: 60, pt: 60, note: "2科目で120分・各60点は2026年度の入試概要で確認。ここでは1科目を60分とした。生物は、受けられる学部・学科がかぎられる", bio: true } },
   { slug: "keio", univ: "慶應義塾大学", tier: "早慶上智", order: 242, how: "理工学部", sci: { min: 60, pt: 100, note: "物理100点・化学100点は2027年度の試験科目・配点の資料で確認。試験時間は目安" } },
 ];
@@ -57,3 +60,12 @@ function make(u: U, kind: "sugaku-ri" | "butsuri" | "kagaku" | "seibutsu"): Univ
 }
 
 export const SHIRITSU_RIKEI: UnivExam[] = U.flatMap((u) => [...(u.math ? [make(u, "sugaku-ri")] : []), ...(u.sci ? [make(u, "butsuri"), make(u, "kagaku"), ...(u.sci.bio ? [make(u, "seibutsu")] : [])] : [])]);
+
+/** 学習院大学の 数学（文系）。途中の考え方を書く記述の練習 */
+export const GAKUSHUIN_SUGAKU_BUN: UnivExam = fromParts({
+  key: "gakushuin-sugaku-bun", univ: "学習院大学", kamoku: "数学（文系）", tier: "学習院・東京理科", order: 153,
+  basis: "法・経済・文学部など（選択科目 数学）を想定した型（試験時間・配点・大問の数・分野は目安。本番の形式は、大学の入試要項で確かめてください）",
+  format: "大問4題・90分（目安）・120点（目安）。確率、数列、ベクトル・図形、微分積分。途中の考え方も書く記述式の練習。",
+  minutes: 90, groups: ["数学Ⅰ", "数学A", "数学Ⅱ", "数学B", "数学C"],
+  daimon: [["確率", PARTS.bunProb], ["数列・整数", PARTS.bunSeq], ["ベクトル・図形", PARTS.bunVector], ["微分積分", PARTS.bunCalc]].map(([t, parts], i) => ({ title: `第${i + 1}問　${t}`, points: 30, parts: parts as readonly string[] })),
+});
