@@ -11,6 +11,10 @@ import { PARTS, fromParts, type PartDaimon } from "./parts";
 //   岡山 https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/bosyuyoko/ippan2027.pdf （国語の範囲に古典探究をふくむ）
 //   お茶の水女子 https://www.ao.ocha.ac.jp/application/faculty/body/application_faculty_d/fil/R09senbatsu.pdf （文教育学部 国語は現代文・古文・漢文）
 //   筑波 https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/10/R9_kobetu_sec-v2.pdf 、広島 https://www.hiroshima-u.ac.jp/system/files/297499/09_senbatsu_youkou.pdf （国語の範囲に古典探究をふくむ区分がある）
+//   東京学芸 https://www.u-gakugei.ac.jp/nyushi/upload/2027_tgu_ippan_appguide.pdf （国語コース 国語120分、社会コース 地理歴史120分）
+//   三重 https://www.mie-u.ac.jp/exam/R08gakuseiboshuuyoukou.pdf 、愛媛 https://www.ehime-u.ac.jp/wp-content/uploads/2026/10/R9_ippanbosyuyoko.pdf
+//   山口 https://www.yamaguchi-u.ac.jp/nyushi/wp-content/uploads/2024/11/r7ippan_boshu_yoko.pdf 、弘前 https://nyushi.hirosaki-u.ac.jp/wp-content/uploads/2025/07/01-R8_sbyk_comm.pdf
+//   信州 https://www.shinshu-u.ac.jp/ad_portal/selection/uploads/R09senbatsuyoukou.pdf 、鹿児島 https://www.kagoshima-u.ac.jp/exam/R09-senbatu.pdf
 // 確かめられなかったこと（目安として書く）: 上に書いていない時間、配点、大問の数。熊本・大阪公立は、要項をまだ読めていないので、全部を目安と書く。
 
 type D = "H" | "B" | "K" | "C";
@@ -35,6 +39,13 @@ const KOKUGO: U[] = [
   { slug: "okayama", univ: "岡山大学", order: 339, who: "文学部・法学部など", min: 120, note: "古文・漢文が範囲に入ることは2027年度の募集要項で確認。120分は目安", d: ["H", "B", "K", "C"] },
   { slug: "hirodai", univ: "広島大学", order: 340, who: "文学部・教育学部など", min: 120, note: "古文・漢文をふくむ範囲の区分があることは2027年度の選抜要項で確認。120分は目安", d: ["H", "B", "K", "C"] },
   { slug: "kumamoto", univ: "熊本大学", order: 341, who: "文学部・法学部など", min: 120, note: "120分は目安", d: ["H", "B", "K", "C"] },
+  { slug: "gakugei", univ: "東京学芸大学", order: 342, who: "国語コース", min: 120, note: "120分と、古典探究が範囲に入ることは2027年度の募集要項で確認", d: ["H", "B", "K", "C"] },
+  { slug: "mie", univ: "三重大学", order: 343, who: "人文学部", min: 120, note: "120分と、近現代の文章・古文・漢文から出ることは2026年度の募集要項で確認。教育学部は100分", d: ["H", "B", "K", "C"] },
+  { slug: "ehime", univ: "愛媛大学", order: 344, who: "法文学部・教育学部", min: 100, note: "100分と、古典探究が範囲に入ることは2027年度の募集要項で確認", d: ["H", "K", "C"] },
+  { slug: "yamaguchi", univ: "山口大学", order: 345, who: "人文学部・教育学部", min: 120, note: "120分と、古典探究が範囲に入ることは2025年度の募集要項で確認", d: ["H", "B", "K", "C"] },
+  { slug: "hirosaki", univ: "弘前大学", order: 346, who: "人文社会科学部", min: 100, note: "古文・漢文から出ることは2026年度の選抜要項で確認。100分は目安", d: ["H", "K", "C"] },
+  { slug: "kagoshima", univ: "鹿児島大学", order: 347, who: "法文学部・教育学部", min: 120, note: "120分は目安", d: ["H", "B", "K", "C"] },
+  { slug: "shinshu", univ: "信州大学", order: 348, who: "サステナブル社会協創学環など", min: 90, note: "90分と、近代以降の文章から出ることは2027年度の選抜要項で確認。人文学部・教育学部の前期は総合問題", d: ["H", "B"] },
 ];
 /** 部品の並びを大学ごとにずらす（第1回に同じ題が並ばないように） */
 const rot = <T,>(xs: readonly T[], n: number) => [...xs.slice(n % xs.length), ...xs.slice(0, n % xs.length)];
@@ -55,6 +66,7 @@ const CHIREKI: { k: "nihonshi" | "sekaishi" | "chiri"; name: "日本史" | "世�
 const CU = [
   { slug: "toritsu", univ: "東京都立大学", order: 332, who: "人文社会学部（地理歴史か数学を選ぶ）", min: 90 },
   { slug: "chiba", univ: "千葉大学", order: 331, who: "国際教養学部など（地理歴史か数学を選ぶ）", min: 80 },
+  { slug: "gakugei", univ: "東京学芸大学", order: 342, who: "社会コース（1科目を選ぶ）", min: 120 },
 ];
 const chireki = CU.flatMap((u, i) => CHIREKI.map((c): UnivExam => {
   const p = c.d.length === 4 ? [25, 25, 25, 25] : [34, 33, 33];
