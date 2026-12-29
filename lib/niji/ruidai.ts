@@ -81,6 +81,7 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "kyushu-2025-phy": { "1": "handai-butsuri-1-shototsu", "2": "kyushu-butsuri-2-jiba-enundo", "3": "handai-butsuri-3-cycle" },
   "kyushu-2025-chem": { "1": "kyushu-kagaku-1-kessho", "2": "tohoku-kagaku-1-nenryo", "3": "nagoya-kagaku-2-ammonia-seiho", "4": "hokudai-kagaku-3-alcohol", "5": "kyushu-kagaku-3-tourui" },
   "kyushu-2025-eigo": { "4": "kyushu-en-es-school", "5": "nagoya-en-d-news" },
+  "kyushu-2025-kokugo": { "三": "kyk-kiritsubo", "四": "kyk-kiyu" },
   "kyushu-2026-math-ri": { "1": "kyushu-sr-3-junen", "2": "kyodai-sri-5-joukowski", "3": "hitotsu-math-5-zenka", "5": "kyushu-sr-2-totsu-sekibun" },
   "kyushu-2026-math-bun": { "1": "kyushu-sb-1-max-min-a", "2": "kyushu-sr-4-naiseki-min", "4": "hitotsu-math-5-zenka" },
   "kyushu-2026-phy": { "2": "kyushu-butsuri-2-jikoyudo", "3": "kyushu-butsuri-3-hakumaku" },
