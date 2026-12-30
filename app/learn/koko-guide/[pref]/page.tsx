@@ -112,7 +112,7 @@ export default async function KokoGuidePage({ params }: P) {
           <Link href={`/learn/koko-moshi/${moshi.slug}`} className="flex min-h-[56px] items-center justify-between gap-2 rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3.5 py-2 text-[#15172B] no-underline">
             <span>
               <b className="block text-[15px]">{g.pref}の入試の型の模試（5教科）</b>
-              <span className="text-[12px] text-[#5A5D75]">時間・満点・大問の並びを寄せたオリジナル問題です（公式の問題ではありません）</span>
+              <span className="text-[12px] text-[#5A5D75]">時間と満点を合わせたオリジナル問題です（公式の問題ではありません）</span>
             </span>
             <span aria-hidden="true" className="font-black text-[#1533B8]">→</span>
           </Link>

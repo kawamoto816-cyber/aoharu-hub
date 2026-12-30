@@ -28,7 +28,7 @@ export default function KokoMoshiPage() {
         {TOC_LIVE.kokoPrefMoshi && (
           <nav aria-label="都道府県の型の模試" className="mt-6 max-w-[720px] rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4">
             <p className="m-0 text-[15px] font-black">受ける都道府県の型で解く（{KOKO_PREFS.length}都道府県）</p>
-            <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">時間・満点・大問の並びを、都道府県の入試に寄せたオリジナル問題です。</p>
+            <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">時間と満点を都道府県の入試に合わせ、大問の並びも寄せたオリジナル問題です（配点が目安の県もあります）。</p>
             <ul className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0">
               {KOKO_PREFS.map((x) => (
                 <li key={x.slug}>

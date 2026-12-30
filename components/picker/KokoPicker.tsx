@@ -131,7 +131,8 @@ export function KokoPicker({ items, moshi = [], guides = {} }: { items: KokoItem
               <span id="koko-s3">{prefLabel(card.pref)}の入試の型の模試をえらぶ</span>
             </StepHead>
             <p className="m-0 mt-1 text-[12.5px] font-bold leading-relaxed text-[#5A5D73]">
-              時間・満点・大問の並びを{prefLabel(card.pref)}の入試に寄せた、オリジナル問題です（過去問ではありません）。各教科に第1回〜第6回とおまかせがあります。
+              {card.meyasu ? `時間と満点を${prefLabel(card.pref)}の入試に合わせた、オリジナル問題です（過去問ではありません）。大問の並びと配点は、目安です。` : `時間・満点・大問の並びを${prefLabel(card.pref)}の入試に寄せた、オリジナル問題です（過去問ではありません）。`}
+              各教科に第1回〜第6回とおまかせがあります。
             </p>
             <ul className="m-0 mt-3 grid list-none gap-2.5 p-0 sm:grid-cols-2">
               {card.subjects.map((s) => (

@@ -5,6 +5,8 @@ export interface KokoMoshiCard {
   pref: string;
   slug: string;
   total: number;
+  /** 大問の並びと配点が目安の県 */
+  meyasu: boolean;
   subjects: { key: string; name: string; minutes: number; daimon: number }[];
 }
 
@@ -13,6 +15,7 @@ export const kokoMoshiCards = (): KokoMoshiCard[] =>
     pref: p.pref,
     slug: p.slug,
     total: p.total,
+    meyasu: p.kosei === "meyasu",
     subjects: KOKO_SUBJECTS.map(([k, name]) => {
       const s = getKokoSpec(`${p.slug}-${k}`)!;
       return { key: k, name, minutes: s.minutes, daimon: s.sections.length };

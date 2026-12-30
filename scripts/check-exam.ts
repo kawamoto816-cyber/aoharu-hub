@@ -48,10 +48,11 @@ for (const l of LEVELS)
       for (const m of [10, 50]) cases.push({ mode: "teiki", choice: { level: l.key as "sho" | "chu" | "ko", subject: s.key, units: us, minutes: m } });
     }
 
-// --only <文字> : その文字をふくむえらび方だけ (例 --only koritsu)
+// --only <文字> : その文字をふくむえらび方だけ (例 --only koritsu)。--suffix -rika で教科もしぼれる
 if (args.includes("--only")) {
   const o = args[args.indexOf("--only") + 1];
-  cases.splice(0, cases.length, ...cases.filter((c) => `${c.mode} ${c.choice.subject}`.includes(o)));
+  const x = args.includes("--suffix") ? args[args.indexOf("--suffix") + 1] : "";
+  cases.splice(0, cases.length, ...cases.filter((c) => `${c.mode} ${c.choice.subject}`.includes(o) && (c.choice.subject ?? "").endsWith(x)));
 }
 
 const shortRows: string[] = [];

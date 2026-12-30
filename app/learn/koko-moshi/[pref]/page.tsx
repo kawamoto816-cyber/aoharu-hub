@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const p = getKokoPref((await params).pref);
   if (!p) return {};
   const url = `${SITE}/learn/koko-moshi/${p.slug}`;
-  const title = `${p.pref}の公立高校入試の型の模試（5教科）｜時間と大問を寄せたオリジナル問題｜アオハルラーン`;
-  const description = `${p.pref}の公立高校入試の時間・満点（各${p.total}点）・大問の並びに寄せた、オリジナルの予想問題です。国語・数学・英語・理科・社会を第1回〜第6回とおまかせで解けます。教育委員会の公式の問題ではありません。`;
+  const title = `${p.pref}の公立高校入試の型の模試（5教科）｜時間と満点を合わせたオリジナル問題｜アオハルラーン`;
+  const description = `${p.pref}の公立高校入試の時間・満点（各${p.total}点）に合わせ${p.kosei === "official" ? "、大問の並びを寄せ" : ""}た、オリジナルの予想問題です。国語・数学・英語・理科・社会を第1回〜第6回とおまかせで解けます。教育委員会の公式の問題ではありません。`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url }, ...(TOC_LIVE.kokoPrefMoshi ? {} : { robots: { index: false } }) };
 }
 
