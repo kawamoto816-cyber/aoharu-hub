@@ -10,6 +10,7 @@ import { AOMORI_2025 } from "./aomori-2025";
 import { AOMORI_2026 } from "./aomori-2026";
 import { GIFU_2026 } from "./gifu-2026";
 import { GUNMA_2023 } from "./gunma-2023";
+import { GUNMA_2023_ZENKI } from "./gunma-2023-zenki";
 import { GUNMA_2024 } from "./gunma-2024";
 import { GUNMA_2025 } from "./gunma-2025";
 import { GUNMA_2026 } from "./gunma-2026";
@@ -70,6 +71,7 @@ export const KOKO: NijiExam[] = [
   ...GUNMA_2025,
   ...GUNMA_2024,
   ...GUNMA_2023,
+  ...GUNMA_2023_ZENKI,
   ...SAITAMA_2026,
   ...SAITAMA_2025,
   ...SAITAMA_2024,
