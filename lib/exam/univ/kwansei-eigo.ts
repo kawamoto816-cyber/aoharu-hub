@@ -2,6 +2,7 @@ import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
 import { pickUniv } from "./kankan-eigo-kit";
+import { TALK_2 } from "./kankan-eigo-talk-2";
 import { READ } from "./kankan-eigo-read";
 import { GRAM_KWANSEI, SEIJO_KWANSEI, TALK } from "./kankan-eigo-talk";
 
@@ -522,5 +523,5 @@ export const U_KWANSEI_EIGO: UnivExam = {
     { title: "第4問　語句整序", lead: "次の各日本文に合うように、語句を並べかえよ。", count: [4, 5], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:4` },
     { title: "第5問　会話文（空所補充）", lead: L5, count: [6, 6], mix: [0.2, 0.5, 0.3], points: 30, prefer: "material", poolTag: `${K}:5` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...pickUniv([...READ, ...TALK], K), ...GRAM_KWANSEI, ...SEIJO_KWANSEI],
+  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...pickUniv([...READ, ...TALK, ...TALK_2], K), ...GRAM_KWANSEI, ...SEIJO_KWANSEI],
 };
