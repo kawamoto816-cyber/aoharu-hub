@@ -52,9 +52,9 @@ export const PARTS = {
   kanji: p("漢字・語句", BASIC, { units: J_KANJI }, single),
   chishiki: p("漢字・語句・文法", BASIC, { units: [...J_KANJI, ...J_BUNPO] }, single),
   bunpo: p("文法・敬語", STD, { units: J_BUNPO }, single),
-  setsumei: p("説明的な文章", STD, { units: SETSUMEI }, { lead: READ, ...material }),
-  bungaku: p("文学的な文章", STD, { units: J_BUNGAKU }, { lead: READ, ...material }),
-  koten: p("古典", STD, { units: J_KOTEN }, { lead: READ, ...material }),
+  setsumei: p("説明的な文章", STD, { units: SETSUMEI }, { lead: READ, ...material, alsoTag: "k-setsumei" }),
+  bungaku: p("文学的な文章", STD, { units: J_BUNGAKU }, { lead: READ, ...material, alsoTag: "k-bungaku" }),
+  koten: p("古典", STD, { units: J_KOTEN }, { lead: READ, ...material, alsoTag: "k-koten" }),
   hanashi: p("話し合い・発表", STD, { units: HANASU }, material),
   sakubun: p("作文", STD, { units: ["j-ja-2-ikenbun"] }, { lead: "次の条件に合わせて、文章を書きなさい。", poolTag: "k-sakubun" }),
   // 社会

@@ -3,6 +3,7 @@
 import { assemble, examSpec } from "@/lib/exam";
 import { KOKO_PREFS, KOKO_SUBJECTS } from "@/lib/exam/koko";
 import { KORITSU_KAKU_POOL } from "@/lib/exam/pool/koritsu-kaku";
+import { KORITSU_YOMU_POOL } from "@/lib/exam/pool/koritsu-yomu";
 import { SERIES } from "@/lib/exam/series";
 import { PREF_TILES } from "@/lib/learn/japan-tiles";
 
@@ -48,6 +49,16 @@ for (const s of KORITSU_KAKU_POOL) for (const q of s.section.questions) {
   const n = limit!.unit === "語" ? model.split(/\s+/).filter(Boolean).length : [...model.replace(/\s/g, "")].length;
   if (n < limit!.min! || n > limit!.max!) err(`${q.id}: 解答例 ${n}${limit!.unit}（${limit!.min}〜${limit!.max}）`);
   if (rubric.reduce((a, r) => a + r.points, 0) !== q.points) err(`${q.id}: 採点基準の合計`);
+}
+for (const s of KORITSU_YOMU_POOL) {
+  const body = (s.section.material ?? []).map((m) => (m.kind === "passage" ? m.body : "")).join("").replace(/[\s　、。「」]/g, "");
+  for (const q of s.section.questions) {
+    if (q.type === "A") continue;
+    if (q.answer.kind === "term" && /ぬき出し|はじめの/.test(q.prompt) && !body.includes(q.answer.accept[0].replace(/[、。]/g, ""))) err(`${s.section.id} ${q.id}: 本文にない「${q.answer.accept[0]}」`);
+    const n = q.prompt.match(/([三四五六七八])字(でぬき|を書き)/);
+    if (n && q.answer.kind === "term" && [...q.answer.accept[0]].length !== "三四五六七八".indexOf(n[1]) + 3) err(`${s.section.id} ${q.id}: 字数 ${q.answer.accept[0]}`);
+    if (q.answer.kind === "written" && [...q.answer.model].length > q.answer.limit!.max!) err(`${s.section.id} ${q.id}: 解答例 ${[...q.answer.model].length}字`);
+  }
 }
 console.log(`県 ${KOKO_PREFS.length}・組み立て ${built}回`);
 for (const [k, v] of Object.entries(rep)) console.log(`  ${k}: 6回の中で重ならない問題の割合 ${Math.min(...v)}〜${Math.max(...v)}%`);
