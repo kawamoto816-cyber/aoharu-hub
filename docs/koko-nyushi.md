@@ -390,3 +390,4 @@
 
 - 出典：r6.html、PDF は documents/107635/r6{suugaku,eigo,rika,shakai,kokugo}_zen_{mon,sei}.pdf。`lib/koko/kanagawa-2024.ts`。先に自分で解き、正答表と一致することを確かめた。
 - 二次利用のきまりは R8・R7 と同じ。公開から1か月以内に e-kanagawa で報告する（入力は Claude、送信はじゅんさん）。
+- 英語（100点）と国語（38点・20分。本文が公開されていない問二・問三・問一(ウ)・問五(ア)を除外）も入れた。5教科。
