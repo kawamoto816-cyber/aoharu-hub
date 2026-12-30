@@ -87,6 +87,7 @@ import { KYUSHU_2025_MATH_RI } from "./kyushu-2025-math-ri";
 import { KYUSHU_2025_MATH_BUN } from "./kyushu-2025-math-bun";
 import { KYUSHU_2025_PHY } from "./kyushu-2025-phy";
 import { KYUSHU_2025_CHEM } from "./kyushu-2025-chem";
+import { KYUSHU_2025_EARTH } from "./kyushu-2025-earth";
 import { KYUSHU_2025_EIGO } from "./kyushu-2025-eigo";
 import { KYUSHU_2025_KOKUGO } from "./kyushu-2025-kokugo";
 import { KYUSHU_2025_CHIRI } from "./kyushu-2025-chiri";
@@ -190,6 +191,7 @@ export const NIJI: NijiExam[] = [
   KYUSHU_2025_MATH_BUN,
   KYUSHU_2025_PHY,
   KYUSHU_2025_CHEM,
+  KYUSHU_2025_EARTH,
   KYUSHU_2025_EIGO,
   KYUSHU_2025_KOKUGO,
   KYUSHU_2025_CHIRI,

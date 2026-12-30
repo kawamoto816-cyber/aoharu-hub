@@ -87,6 +87,7 @@ export const RUIDAI_MAP: Record<string, Record<string, string>> = {
   "kyushu-2025-math-bun": { "1": "tohoku-sb-2-fukusessen", "2": "nagoya-sb-3-naiseki-en", "3": "kyodai-sbun-1-sosu", "4": "tohoku-sb-3-saikoro-hoteishiki" },
   "kyushu-2025-phy": { "1": "handai-butsuri-1-shototsu", "2": "kyushu-butsuri-2-jiba-enundo", "3": "handai-butsuri-3-cycle" },
   "kyushu-2025-chem": { "1": "kyushu-kagaku-1-kessho", "2": "tohoku-kagaku-1-nenryo", "3": "nagoya-kagaku-2-ammonia-seiho", "4": "hokudai-kagaku-3-alcohol", "5": "kyushu-kagaku-3-tourui" },
+  "kyushu-2025-earth": { "1": "kyodai-chigaku-2-taiyo", "2": "kyodai-chigaku-4-kobutsu", "3": "todai-chigaku-2-mizu-junkan", "4": "todai-chigaku-2-chikofu", "5": "nagoya-chigaku-2-netsushushi" },
   "kyushu-2025-eigo": { "4": "kyushu-en-es-school", "5": "nagoya-en-d-news" },
   "kyushu-2025-kokugo": { "三": "kyk-kiritsubo", "四": "kyk-kiyu" },
   "kyushu-2025-chiri": { "1": "kyodai-chiri-1-chikeizu", "2": "kyushu-chiri-2-shigen-boeki" },
