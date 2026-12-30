@@ -3,6 +3,7 @@ import { AICHI_2023 } from "./aichi-2023";
 import { AICHI_2024 } from "./aichi-2024";
 import { AICHI_2025 } from "./aichi-2025";
 import { AICHI_2026 } from "./aichi-2026";
+import { AKITA_2023 } from "./akita-2023";
 import { AKITA_2024 } from "./akita-2024";
 import { AKITA_2025 } from "./akita-2025";
 import { AKITA_2026 } from "./akita-2026";
@@ -82,6 +83,7 @@ export const KOKO: NijiExam[] = [
   ...AKITA_2026,
   ...AKITA_2025,
   ...AKITA_2024,
+  ...AKITA_2023,
   ...GUNMA_2026,
   ...GUNMA_2025,
   ...GUNMA_2024,
