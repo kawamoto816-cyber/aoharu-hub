@@ -61,7 +61,7 @@ export function KokoPicker({ items, moshi = [], guides = {} }: { items: KokoItem
         <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#5A5D73]">
           {moshi.length > 0 ? (
             <>
-              過去問は {kakomonPrefs} 都府県、入試の型の模試（オリジナル問題）は {moshi.length} 都道府県にあります。
+              過去問は {kakomonPrefs} 都道府県、入試の型の模試（オリジナル問題）は {moshi.length} 都道府県にあります。
               {active.size < 47 && "うすい灰色の県は、順に足しています。その県の人も、"}
               {active.size < 47 && (
                 <Link href="/learn/koko-moshi" className="font-black text-[#1533B8]">
@@ -72,7 +72,7 @@ export function KokoPicker({ items, moshi = [], guides = {} }: { items: KokoItem
             </>
           ) : (
             <>
-              うすい灰色の県は、まだありません（いま {active.size} 都府県）。どの県の人も、
+              うすい灰色の県は、まだありません（いま {active.size} 都道府県）。どの県の人も、
               <Link href="/learn/koko-moshi" className="font-black text-[#1533B8]">
                 公立高校入試模試
               </Link>
