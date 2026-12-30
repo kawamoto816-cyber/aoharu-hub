@@ -17,6 +17,8 @@ export const hasInstruction = (s: string) => INSTR.test(s.replace(DIALOGUE, ""))
 /** 指示として中身のない lead (大問の頭にいつもある「次の問いに答えなさい。」) */
 export const isGenericLead = (s: string) => splitSentences(s).every(isGenericSentence);
 const isGenericSentence = (s: string) => /^(次の|あとの|後の)?(各)?問い?に答え(なさい|よ)。?$/.test(s) || /^[^。]{0,40}について、?(次の|あとの|後の)?(各)?問い?に答え(なさい|よ)。?$/.test(s);
+/** 「次の文章を読んで、あとの問いに答えなさい。」のように、資料がすぐ下に出ていれば要らない前置き。途中で切ると「次の文章を読んで。」という変な文が残る */
+const isReadSentence = (s: string) => /^((次|下|上|右)の[^。、]{0,16}を)?(読んで|見て|使って)、?(次の|あとの|後の)?(各)?(問い?|\(\d\)[^。]{0,12})に答え(なさい|よ)。?$/.test(s);
 /** 条件・前置き (分数の答え方・円周率・「〜とする」など)。指示だけの文 (「次の式を因数分解しなさい。」) とは分ける */
 const CONDITION = /とき(は|に)|場合|ただし|とし|として|とします|とする|使わない|大文字|既約|有理化|小数第|円周率|度数法|根号|架空|放送/;
 
@@ -31,8 +33,8 @@ function splitSentences(s: string): string[] {
 export function carriedLead(lead: string, prompts: string[]): string | null {
   const own = prompts.every(hasInstruction);
   const kept = splitSentences(lead)
-    .filter((s) => !isGenericSentence(s))
-    .map((s) => s.replace(/(とし|として)、?(次の|あとの|後の)?(各)?問い?に答え(なさい|よ)。$/, "とします。").replace(/、(次の|あとの|後の)?(各)?問い?に答え(なさい|よ)。$/, "。"))
+    .filter((s) => !isGenericSentence(s) && !isReadSentence(s))
+    .map((s) => s.replace(/(とし|として)、?(次の|あとの|後の)?(各)?問い?に答え(なさい|よ)。$/, "とします。").replace(/、(次の|あとの|後の)?(各)?問い?に答え(なさい|よ)。$/, "。").replace(/を読んで。$/, "を読みなさい。").replace(/を見て。$/, "を見なさい。"))
     .filter((s) => !own || CONDITION.test(s) || !/(なさい|せよ|よ)。?$/.test(s))
     .filter((s) => !prompts.every((p) => p.includes(s.replace(/。$/, ""))));
   return kept.length ? kept.join("") : null;
