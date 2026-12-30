@@ -273,6 +273,9 @@ function dropInnerLeaks(b: Block, ps: Prep[]): Prep[] {
   }
   return keep;
 }
+/** ほかのまとまりの資料 (本文以外) に、語句の答えがそのまま書いてあるか */
+const termInMaterial = (b: Block, p: Prep) => p.body.answer.kind === "term" && !!leakOf(p.body, { prompt: "", answer: { kind: "term", accept: [] }, material: [...(b.sec.lead ? [{ kind: "text" as const, body: b.sec.lead }] : []), ...(b.material ?? []).filter((m) => m.kind !== "passage" && m.kind !== "figure")] }, true);
+const matLeak = (x: { b: Block; ps: Prep[] }, y: { b: Block; ps: Prep[] }) => (!hasPassage(y.b) && y.ps.some((p) => termInMaterial(x.b, p))) || (!hasPassage(x.b) && x.ps.some((p) => termInMaterial(y.b, p)));
 const numLeak = (x: Prep, y: Prep) => (x.body.answer.kind === "num" && !!leakOf(x.body, y.body, true)) || (y.body.answer.kind === "num" && !!leakOf(y.body, x.body, true));
 
 /** 元の節での番号: 書いてある番号 (従来の大問の "(3)") か、節の中の順番 */
@@ -399,6 +402,7 @@ function assembleWith(spec: ExamSpec, seed: number, avoid: Avoid, weights?: Exam
         if (!take) continue;
         // ほかのまとまりの小問と答えがもれあう組み合わせは選ばない
         if (chosen.some((x) => x.take.some((p) => take.some((t) => leaks(p, t, x.c.b.src === c.b.src))))) continue;
+        if (chosen.some((x) => matLeak({ b: x.c.b, ps: x.take }, { b: c.b, ps: take }))) continue;
         best = { c, take };
         break;
       }

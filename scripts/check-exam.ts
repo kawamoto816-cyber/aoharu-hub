@@ -48,6 +48,12 @@ for (const l of LEVELS)
       for (const m of [10, 50]) cases.push({ mode: "teiki", choice: { level: l.key as "sho" | "chu" | "ko", subject: s.key, units: us, minutes: m } });
     }
 
+// --only <文字> : その文字をふくむえらび方だけ (例 --only koritsu)
+if (args.includes("--only")) {
+  const o = args[args.indexOf("--only") + 1];
+  cases.splice(0, cases.length, ...cases.filter((c) => `${c.mode} ${c.choice.subject}`.includes(o)));
+}
+
 const shortRows: string[] = [];
 
 // ---- 問題として読めるか ----
@@ -115,7 +121,7 @@ for (const { mode, choice } of cases) {
     continue;
   }
   const where = spec.title + (choice.units ? `（${choice.units.length}単元・${spec.minutes}分）` : "");
-  if (mode !== "daigaku" && spec.total !== (spec.id === "kyotsu:kokugo" ? 200 : /^kyotsu:(phyb|chemb|biob|earthb)$/.test(spec.id) ? 50 : 100)) err(where, `満点が ${spec.total}`);
+  if (mode !== "daigaku" && !/^koritsu:[a-z]+-/.test(spec.id) && spec.total !== (spec.id === "kyotsu:kokugo" ? 200 : /^kyotsu:(phyb|chemb|biob|earthb)$/.test(spec.id) ? 50 : 100)) err(where, `満点が ${spec.total}`);
   if (!MODES.some((m) => m.id === mode)) err(where, "モードがない");
   for (const ds of spec.sections) if (scopeUnits(spec.scope, ds.from).length === 0) err(where, `大問「${ds.title}」の出題元の単元が範囲にない`);
   let shortOnce = false;

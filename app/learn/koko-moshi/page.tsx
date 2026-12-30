@@ -4,6 +4,8 @@ import Link from "next/link";
 import { SeriesPage } from "@/components/exam/SeriesPage";
 import { JISHU, jishuLive } from "@/lib/station/brand";
 import { MIMAMORI } from "@/lib/station/mimamori";
+import { TOC_LIVE } from "@/lib/toc/flags";
+import { KOKO_PREFS } from "@/lib/exam/koko";
 
 // /learn/koko-moshi: 公立高校入試模試 (中3向け)。公立高校入試型 (lib/exam) の5教科を、第1回〜の回にして出す。
 
@@ -23,6 +25,21 @@ export default function KokoMoshiPage() {
     <SeriesPage
       extra={
         <>
+        {TOC_LIVE.kokoPrefMoshi && (
+          <nav aria-label="都道府県の型の模試" className="mt-6 max-w-[720px] rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4">
+            <p className="m-0 text-[15px] font-black">受ける都道府県の型で解く（{KOKO_PREFS.length}都道府県）</p>
+            <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">時間・満点・大問の並びを、都道府県の入試に寄せたオリジナル問題です。</p>
+            <ul className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0">
+              {KOKO_PREFS.map((x) => (
+                <li key={x.slug}>
+                  <Link href={`/learn/koko-moshi/${x.slug}`} prefetch={false} className="inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-[#15172B] bg-[#F7F6F1] px-3.5 text-[13.5px] font-black text-[#15172B] no-underline">
+                    {x.pref}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <aside aria-label="過去問チャレンジ" className="mt-6 max-w-[720px] rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4">
           <p className="m-0 text-[15px] font-black">公立高校入試の過去問チャレンジ</p>
           <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">本物の入試問題（いまは東京都立高校の令和8年度）を、教育委員会のページの問題で時間を計って解き、答えを入れると正答表の配点で採点します。落とした点を単元に分けて、次にやることを出します。</p>

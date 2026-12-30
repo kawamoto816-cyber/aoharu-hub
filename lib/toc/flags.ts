@@ -34,4 +34,10 @@ export const TOC_LIVE = {
    * false にすると、前の一覧の形にもどる。部品は components/picker。
    */
   examPicker: true,
+  /**
+   * 公立高校入試の「県別の型の模試」（2026-12-30 じゅんさんの決定：47都道府県ぶん作って、地図を埋める）。
+   * true にすると、/learn/koko-nyushi の地図で過去問のない県もえらべるようになり、/learn/koko-moshi と県別ガイドからも行ける。
+   * 県ごとのページは /learn/koko-moshi/<県>。中身は lib/exam/koko。
+   */
+  kokoPrefMoshi: true,
 } as const;

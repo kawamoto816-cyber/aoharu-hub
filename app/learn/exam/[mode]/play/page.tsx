@@ -10,6 +10,7 @@ import { buildExamRound, EXAM_HOME, examPlayHref, getMode, NOTICE_COMMON, type E
 import { hasUnitMoshi, unitMoshiHref, unitView } from "@/lib/moshi/unit";
 import { freshSeed, parseSeed } from "@/lib/moshi/rng";
 import { getUnivExam } from "@/lib/exam/univ";
+import { getKokoSpec } from "@/lib/exam/koko";
 
 // /learn/exam/<mode>/play?s=教科&l=学校&u=単元,単元&m=分&seed=123: 試験モードの本番画面。
 // 組み立て (lib/exam/build.ts) はサーバー側、解く・採点・時間切れの自動提出・結果の保存はクライアント (MoshiPlay の examMode)。
@@ -43,9 +44,13 @@ export default async function ExamPlayPage({ params, searchParams }: { params: P
   const mode = m.id as ModeId;
   // 大学別型は、その大学のページ (科目と回の一覧) へもどす
   const univ = mode === "daigaku" ? UNIV_LIST.find((u) => u.slug === slugOf(choice.subject ?? "")) : undefined;
-  const setupHref = univ ? `/learn/daigaku-moshi/${univ.slug}` : `${EXAM_HOME}/${mode}`;
+  // 公立高校入試の県別の型は、その県のページへもどす
+  const kokoPref = mode === "koritsu" ? getKokoSpec(choice.subject ?? "")?.pref : undefined;
+  const setupHref = univ ? `/learn/daigaku-moshi/${univ.slug}` : kokoPref ? `/learn/koko-moshi/${kokoPref.slug}` : `${EXAM_HOME}/${mode}`;
   const crumbs = univ
     ? [{ href: "/learn", label: "まなぶ" }, { href: "/learn/daigaku-moshi", label: "大学別模試" }, { href: setupHref, label: univ.univ }, { label: "解く" }]
+    : kokoPref
+    ? [{ href: "/learn", label: "まなぶ" }, { href: "/learn/koko-moshi", label: "公立高校入試模試" }, { href: setupHref, label: kokoPref.pref }, { label: "解く" }]
     : [{ href: "/learn", label: "まなぶ" }, { href: EXAM_HOME, label: "入試モード" }, { href: setupHref, label: m.name }, { label: "解く" }];
   const weak = (one(sp.w) ?? "").split(",").map((s) => s.trim()).filter((s) => /^[a-z0-9-]{1,80}$/.test(s)).slice(0, 12);
   const b = buildExamRound(mode, choice, seed, weak.length ? { weak } : undefined);

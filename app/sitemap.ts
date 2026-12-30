@@ -1,3 +1,4 @@
+import { KOKO_PREFS } from "@/lib/exam/koko";
 import { MATSU_HOME, MATSU_KEYS, matsuHref, matsuPrintHref } from "@/lib/course/matsu";
 import { SUGOROKU_KEYS, sugorokuHref } from "@/lib/course/oshogatsu";
 import { shukudaiHref, TOKI_HOME, tokiHref } from "@/lib/course/toki";
@@ -551,6 +552,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    })),
+    ...(TOC_LIVE.kokoPrefMoshi ? KOKO_PREFS : []).map((p) => ({
+      url: `${base}/learn/koko-moshi/${p.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
     ...UNIV_LIST.map((u) => ({
       url: `${base}/learn/daigaku-moshi/${u.slug}`,

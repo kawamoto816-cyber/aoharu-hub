@@ -3,8 +3,11 @@ import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { KOKO } from "@/lib/koko";
 import { KokoPicker, type KokoItem } from "@/components/picker/KokoPicker";
+import { KOKO_PUBLIC } from "@/lib/season/flags";
 import { prefOf } from "@/lib/learn/japan-tiles";
 import { TOC_LIVE } from "@/lib/toc/flags";
+import { KOKO_GUIDES } from "@/lib/koko/guide";
+import { kokoMoshiCards } from "@/lib/exam/koko/cards";
 
 // /learn/koko-nyushi: 公立高校入試の過去問チャレンジの入口。問題は載せず、教育委員会の公開ページへ案内する。
 // 試しの公開なので、検索には出さない。
@@ -25,6 +28,8 @@ export default function KokoHubPage() {
     const pref = prefOf(e.univ);
     return pref ? [{ id: e.id, pref, school: e.univ, year: e.year, subject: e.subject, minutes: e.minutes, total: e.total, daimon: e.daimon.length }] : [];
   });
+  const moshi = TOC_LIVE.kokoPrefMoshi ? kokoMoshiCards() : [];
+  const guides = Object.fromEntries(KOKO_GUIDES.map((g) => [g.pref, g.id]));
   const list = groups.map((g) => (
     <section key={g} className="mt-5">
           <h2 className="m-0 text-[17px] font-black">{g}</h2>
@@ -68,10 +73,10 @@ export default function KokoHubPage() {
       <p className="m-0 mt-2 text-[14px] leading-relaxed text-[#3A3D55]">
         本番の問題を先に解き、画面の解答用紙に答えを入れて（記号や数字はえらび、語句・記述は書きます）、採点します。記号や数字は自動で○×、記述は「書けた項目」のチェック表で部分点を出し、落とした点を単元に分けて、次にやることを出します。
       </p>
-      {picker && <KokoPicker items={items} />}
+      {picker && <KokoPicker items={items} moshi={moshi} guides={KOKO_PUBLIC ? guides : {}} />}
       {picker && (
         <details className="mt-5 rounded-[16px] border-[1.5px] border-[#15172B] bg-white p-4">
-          <summary className="cursor-pointer text-[15px] font-black">一覧で見る（全{KOKO.length}本）</summary>
+          <summary className="cursor-pointer text-[15px] font-black">過去問を一覧で見る（全{KOKO.length}本）</summary>
           {list}
         </details>
       )}
