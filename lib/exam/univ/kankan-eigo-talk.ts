@@ -209,6 +209,74 @@ export const NARABE: ExamPoolSection[] = [
     nx("le", 2, "E", ["B", "C", "D", "F"], "B", ["Her は、E の最後の「若い女性」。その返事の中身が続く。", "C は、手がかりを聞く場面で、E より前。", "D は手紙を見つけたすぐあとの話。", "those words は B の返事を指すので、B のあと。"], "One did (= replied) → Her answer", "E|返事をくれた{{若い女性}}。", "B|{{Her answer}} came ten days later。全体は A→D→C→E→B→F。"),
     c4("ls", 3, CHO, 80, "最後の場面で、伊藤さんが台所を「初めて見るように」見まわしたのはなぜか。", ["She realized that another family had once lived their lives in the same house.", "She had just moved into the house that day.", "She was afraid that someone had entered her kitchen.", "She wanted to clean the kitchen before a guest came."], ["手紙の相手が、1985年までこの家に住んでいたと知ったから。", "前から住んでいる。", "だれかが入った話ではない。", "客が来る話はない。"], "返事の「あなたの家に住んでいた」がかぎ", "返事|He lived in {{your house}} until 1985。", "気持ち|見なれた台所に、{{ほかの家族のくらし}}を思った。"),
   ]),
+  N("stairs", "使われない階段", `[A] The workers in one large office building were asked to use the stairs instead of the elevator. Posters about health were put up on every floor. After a month, almost nothing had changed.
+
+[B] The result surprised even her. Within two weeks, the number of people using the stairs had doubled, although nobody had said another word about health.
+
+[C] The manager first thought that people were simply lazy. But when she stood by the stairs for a day and asked the workers why they did not use them, she heard a different answer: the stairs were dark, and nobody was sure which floor each door opened onto.
+
+[D] The same may be true of many other habits. Before we tell others, or ourselves, to try harder, we should ask what is making the right thing difficult.
+
+[E] Once she knew this, she did not make another poster. Instead, she had bright lights put in and a large floor number painted beside each door.
+
+[F] What made the difference, then, was not a stronger message but an easier choice. The workers had known all along that walking was good for them.`, [
+    nx("sa", 1, "A", ["B", "C", "D", "E"], "C", ["her が指す人が、まだ出てきていない。", "ポスターの効果がなかったので、管理者がその理由を考えた。", "The same が指す内容が、まだない。", "this（階段が使われない理由）が、まだわかっていない。"], "変わらなかった → なぜか", "A の終わり|almost {{nothing had changed}}。", "C|管理者が、{{使わない理由}}をたずねた。"),
+    nx("sc", 2, "C", ["B", "D", "E", "F"], "E", ["The result が指す行動が、まだない。", "The same が指す結論が、まだない。", "Once she knew this の this は、C の「階段が暗く、階がわからない」という答え。", "What made the difference というほどの変化が、まだ起きていない。"], "Once she knew this の this", "C|{{the stairs were dark}}。", "E|{{Once she knew this}}, … 明かりと階の番号。"),
+    nx("se", 2, "E", ["B", "C", "D", "F"], "B", ["明かりと番号をつけた結果（The result）を述べている。", "C は E の前。this の中身になっている。", "The same が指す結論が、まだない。", "then（それでは）とまとめる前に、変化があったことが必要。"], "したこと → その結果", "E|{{bright lights}} と {{floor number}}。", "B|{{The result}} surprised even her。"),
+    nx("sb", 2, "B", ["C", "D", "F", "×"], "F", ["C は、対策の前の話。", "The same が指すのは F の「えらびやすさが大切」ということ。", "人数がふえた理由を、then でまとめている。", "ふえたことの意味が、まだ述べられていない。"], "結果 → 何がきいたのか", "B|使う人が{{2倍}}になった。", "F|{{What made the difference, then}}, …。全体は A→C→E→B→F→D。"),
+    c4("ss", 2, CHO, 70, "並べかえた文章の内容に合うものを選べ。", ["The workers used the stairs more after the stairs became easier to use.", "The workers did not know that walking was good for their health.", "The manager put up more posters after talking with the workers.", "The elevator was stopped so that people would use the stairs."], ["明かりと階の番号をつけたあと、使う人が2倍になった。", "had known all along（ずっと知っていた）とある。", "she did not make another poster とある。", "エレベーターを止めた話はない。"], "段落 E・B・F で確かめる", "原因|強い言葉ではなく、{{えらびやすさ}}。", "選択肢|{{easier to use}} が F の easier choice と合う。"),
+  ]),
+  N("glove", "赤い手ぶくろ", `[A] On the last day of the winter vacation, Mei found a small red glove lying in the snow by the park gate. It was the right size for a child of four or five.
+
+[B] When she passed the park again that evening, there was an answer under her words. "I'm at the bakery on the corner," it said.
+
+[C] "Now they can see each other," said a small voice from under the counter.
+
+[D] The bakery was just about to close. On the counter, next to the bread, lay another red glove, and behind it a man was smiling. "I saw your note this morning," he said, "but my daughter told me that we had to answer it before we took the glove home."
+
+[E] The police box was a long walk away, and she was already late for her piano lesson. So she hung the glove on the fence and tied a piece of paper to it: "I'm waiting for my other half."
+
+[F] Mei had brought the first glove with her. The man put the two side by side. A black button was sewn on each of them like an eye, and for the first time Mei saw that the pair made a face.`, [
+    nx("ga", 1, "A", ["B", "C", "D", "E"], "E", ["her words（彼女の書いたことば）が、まだ出てきていない。", "they が指すものが、まだそろっていない。", "パン屋の話が、まだ出てきていない。", "見つけた手ぶくろを、どうするか考えている。she は A の Mei。"], "見つけた → どうするか", "A|Mei が{{手ぶくろ}}を見つけた。", "E|{{交番}}は遠い。そこで、フェンスにかけた。"),
+    nx("ge", 2, "E", ["B", "C", "D", "F"], "B", ["her words は、E で書いた I'm waiting for my other half. のこと。", "they が指すものが、まだそろっていない。", "The bakery の場所を知るのは B。", "The man が、まだ出てきていない。"], "書いたことば → その返事", "E|{{a piece of paper}} に書いた。", "B|an answer under {{her words}}。"),
+    nx("gb", 2, "B", ["C", "D", "E", "F"], "D", ["だれの声なのかが、まだわからない。", "B の the bakery on the corner へ行った場面。", "E は、メモを書く場面で、B の前。", "The man は D で初めて出てくる a man を指す。"], "the bakery on the corner → The bakery", "B|{{the bakery}} にいる、と書いてあった。", "D|{{The bakery}} was just about to close。"),
+    nx("gd", 2, "D", ["B", "C", "E", "F"], "F", ["B は、パン屋へ行く前の話。", "they（2つの手ぶくろ）が向き合うのは、F で並べたあと。", "E は、メモを書く場面。", "The man は D の a man。2つの手ぶくろがそろう。"], "another red glove → the two", "D|カウンターに{{もう1つの手ぶくろ}}。", "F|{{the two}} side by side。全体は A→E→B→D→F→C。"),
+    c4("gs", 2, CHO, 70, "手ぶくろについて、文章の内容に合うものを選べ。", ["The man did not take the glove home at once because his daughter wanted to answer the note first.", "The man did not see the note until Mei came to the bakery.", "Mei took the glove to the police box before her piano lesson.", "The two gloves belonged to two different children."], ["we had to answer it before we took the glove home とある。", "I saw your note this morning とある。", "交番は遠いので、フェンスにかけた。", "2つで1組の手ぶくろである。"], "D の男の人のことば", "D|{{my daughter told me}} that we had to answer it。", "順番|返事が先、{{持ち帰る}}のはあと。"),
+  ]),
+  N("umami", "五つ目の味", `[A] For a long time, scientists in Europe taught that the human tongue could recognize four basic tastes: sweet, sour, salty, and bitter. Every other taste, they believed, was a mixture of these.
+
+[B] He decided to find out where this taste came from. After boiling down a large amount of the seaweed, he was left with small crystals, and in 1908 he showed that they contained a substance called glutamic acid.
+
+[C] Outside Japan, however, many scientists were not convinced. Some said that umami was not a basic taste but only something that made other tastes stronger.
+
+[D] A Japanese chemist named Ikeda Kikunae was not satisfied with this explanation. Soup made with a seaweed called kombu had a pleasant taste that he could not describe with any of the four words.
+
+[E] The argument was not settled until around 2000, when researchers found that the tongue has sensors that react to glutamic acid. Today the word "umami" can be found in English dictionaries.
+
+[F] He gave the taste a name, "umami," from the Japanese word for "delicious." The substance was soon being sold in Japan as a seasoning.`, [
+    nx("ua", 1, "A", ["B", "C", "D", "E"], "D", ["He が指す人が、まだ出てきていない。", "umami という名が、まだ出てきていない。", "this explanation は、A の「4つの味の組み合わせ」という説明。", "The argument（議論）が、まだ始まっていない。"], "this explanation の this", "A|基本の味は{{4つ}}、という説明。", "D|池田は {{this explanation}} に満足しなかった。"),
+    nx("ud", 2, "D", ["B", "C", "E", "F"], "B", ["He は池田。this taste は、昆布のだしの味。", "umami という名が、まだ出てきていない。", "The argument が、まだ始まっていない。", "名前をつけるのは、もとになる物質を見つけたあと。"], "a pleasant taste → this taste", "D|4つの語では{{言い表せない味}}。", "B|{{this taste}} がどこから来るかを調べた。"),
+    nx("ub", 2, "B", ["C", "D", "E", "F"], "F", ["umami という名を、まだ紹介していない。", "D は、調べ始める前の話。", "The argument が、まだ始まっていない。", "見つけたあとで、the taste に名前をつけた。The substance は glutamic acid。"], "見つけた → 名づけた", "B|{{glutamic acid}} をふくむとわかった。", "F|He gave {{the taste}} a name。"),
+    nx("uf", 2, "F", ["B", "C", "D", "×"], "C", ["B は、名づける前の話。", "日本では売られたが、however（しかし）外国では認められなかった。", "D は、研究の始まりの話。", "このあと、外国での議論が残っている。"], "in Japan ⇔ Outside Japan", "F|{{日本では}}調味料として売られた。", "C|{{Outside Japan, however}}, …。全体は A→D→B→F→C→E。"),
+    c4("us", 2, CHO, 70, "並べかえた文章の内容に合うものを選べ。", ["Ikeda found the substance behind the taste of kombu soup.", "Scientists around the world soon agreed that umami was a basic taste.", "Ikeda thought that umami was a mixture of sweet and salty tastes.", "The word \"umami\" is still used only in Japan."], ["B で、昆布から glutamic acid を見つけている。", "C に many scientists were not convinced とある。", "4つの語では言い表せない、と考えた。", "英語の辞書にものっている。"], "段落 B・C・E で確かめる", "発見|1908年、{{glutamic acid}}。", "広まり|外国で認められたのは{{2000年ごろ}}。"),
+  ]),
+  N("leaves", "葉の色が変わるとき", `[A] Every autumn, people travel to the mountains to see leaves turn yellow and red. Many of them would be surprised to learn that one of these colors has been there all summer.
+
+[B] Why a tree should spend energy on a leaf that is about to fall is still not fully understood. One idea is that the red substance protects the leaf from strong light while the tree takes back useful materials from it.
+
+[C] When the days become shorter and colder, the tree stops making chlorophyll. The green slowly disappears, and the yellow behind it comes into view.
+
+[D] Whatever the reason is, the process ends in the same way. A thin layer forms between the leaf and the branch, and one day a light wind is enough to carry the leaf away.
+
+[E] Red is a different story. In most trees, it is not hidden in the summer leaf; it is made in autumn, from the sugar left in the leaf.
+
+[F] Yellow is that color. A green leaf already contains yellow substances, but they are hidden by a much larger amount of a green one called chlorophyll, which the tree uses to make food from sunlight.`, [
+    nx("va", 1, "A", ["B", "C", "E", "F"], "F", ["the red substance の説明が、まだない。", "chlorophyll の説明が、まだない。", "「ちがう話」と言うには、先に別の色の話が必要。", "that color は、A の「夏の間ずっとあった色」。"], "one of these colors → that color", "A|{{one of these colors}} has been there all summer。", "F|Yellow is {{that color}}。"),
+    nx("vf", 2, "F", ["B", "C", "D", "E"], "C", ["the red substance の説明が、まだない。", "F で説明した chlorophyll を作らなくなると、かくれていた黄色が見えてくる。", "Whatever the reason is の理由が、まだ話題になっていない。", "黄色の話が、まだ終わっていない。"], "かくれていた黄色が見えるまで", "F|黄色は、緑の {{chlorophyll}} にかくれている。", "C|the tree stops making {{chlorophyll}}。"),
+    nx("vc", 2, "C", ["B", "D", "E", "F"], "E", ["the red substance が、まだ出てきていない。", "Whatever the reason is の理由が、まだ話題になっていない。", "黄色の話が終わり、「赤はちがう」と話が変わる。", "F は、chlorophyll を紹介する段落で、C の前。"], "黄色 → 赤", "C|{{the yellow}} comes into view。", "E|{{Red}} is a different story。"),
+    nx("ve", 2, "E", ["B", "C", "D", "F"], "B", ["赤は秋に作られる。なぜ、落ちる前の葉に力を使うのか、と続く。", "C は、黄色の話。", "the reason は、B の「なぜ」を受ける。", "F は、黄色の話。"], "秋に作る → なぜ作るのか", "E|赤は{{秋に作られる}}。", "B|{{Why}} a tree should spend energy …。全体は A→F→C→E→B→D。"),
+    c4("vs", 2, CHO, 70, "並べかえた文章の内容に合うものを選べ。", ["The yellow substances are in the leaf before autumn comes.", "The red color of most leaves is hidden by chlorophyll in summer.", "Scientists fully understand why trees make red leaves.", "Leaves fall only when a strong wind blows."], ["A green leaf already contains yellow substances とある。", "赤は、秋になってから作られる。", "still not fully understood とある。", "a light wind（弱い風）で十分とある。"], "黄色と赤のちがいを整理する", "黄色|夏から{{ある}}。", "赤|秋に{{作られる}}。"),
+  ]),
 ];
 
 // ===== 文法・語彙・整序 =====
