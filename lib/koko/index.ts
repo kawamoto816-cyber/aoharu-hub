@@ -16,6 +16,7 @@ import { GUNMA_2023_ZENKI } from "./gunma-2023-zenki";
 import { GUNMA_2024 } from "./gunma-2024";
 import { GUNMA_2025 } from "./gunma-2025";
 import { GUNMA_2026 } from "./gunma-2026";
+import { HIROSHIMA_2022 } from "./hiroshima-2022";
 import { HIROSHIMA_2023 } from "./hiroshima-2023";
 import { HIROSHIMA_2024 } from "./hiroshima-2024";
 import { HIROSHIMA_2025 } from "./hiroshima-2025";
@@ -97,6 +98,7 @@ export const KOKO: NijiExam[] = [
   ...HIROSHIMA_2025,
   ...HIROSHIMA_2024,
   ...HIROSHIMA_2023,
+  ...HIROSHIMA_2022,
   ...KAGOSHIMA_2026,
   ...KAGOSHIMA_2025,
   ...KAGOSHIMA_2024,
