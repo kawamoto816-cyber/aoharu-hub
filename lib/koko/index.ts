@@ -54,6 +54,7 @@ import { OSAKA_2026 } from "./osaka-2026";
 import { SAITAMA_2024 } from "./saitama-2024";
 import { SAITAMA_2025 } from "./saitama-2025";
 import { SAITAMA_2026 } from "./saitama-2026";
+import { SHIGA_2019 } from "./shiga-2019";
 import { SHIGA_2020 } from "./shiga-2020";
 import { SHIGA_2021 } from "./shiga-2021";
 import { SHIGA_2022 } from "./shiga-2022";
@@ -152,6 +153,7 @@ export const KOKO: NijiExam[] = [
   ...SHIGA_2022,
   ...SHIGA_2021,
   ...SHIGA_2020,
+  ...SHIGA_2019,
   ...AICHI_2026,
   ...AICHI_2025,
   ...AICHI_2024,
