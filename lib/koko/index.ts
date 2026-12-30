@@ -4,8 +4,11 @@ import { AICHI_2024 } from "./aichi-2024";
 import { AICHI_2025 } from "./aichi-2025";
 import { AICHI_2026 } from "./aichi-2026";
 import { AKITA_2020 } from "./akita-2020";
+import { AKITA_2020_ZENKI } from "./akita-2020-zenki";
 import { AKITA_2021 } from "./akita-2021";
+import { AKITA_2021_ZENKI } from "./akita-2021-zenki";
 import { AKITA_2022 } from "./akita-2022";
+import { AKITA_2022_ZENKI } from "./akita-2022-zenki";
 import { AKITA_2023 } from "./akita-2023";
 import { AKITA_2024 } from "./akita-2024";
 import { AKITA_2025 } from "./akita-2025";
@@ -89,8 +92,11 @@ export const KOKO: NijiExam[] = [
   ...AKITA_2024,
   ...AKITA_2023,
   ...AKITA_2022,
+  ...AKITA_2022_ZENKI,
   ...AKITA_2021,
+  ...AKITA_2021_ZENKI,
   ...AKITA_2020,
+  ...AKITA_2020_ZENKI,
   ...GUNMA_2026,
   ...GUNMA_2025,
   ...GUNMA_2024,
