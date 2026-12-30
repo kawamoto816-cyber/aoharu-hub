@@ -5,6 +5,7 @@ import { AICHI_2026 } from "./aichi-2026";
 import { AKITA_2024 } from "./akita-2024";
 import { AKITA_2025 } from "./akita-2025";
 import { AKITA_2026 } from "./akita-2026";
+import { AOMORI_2024 } from "./aomori-2024";
 import { AOMORI_2025 } from "./aomori-2025";
 import { AOMORI_2026 } from "./aomori-2026";
 import { GIFU_2026 } from "./gifu-2026";
@@ -56,6 +57,7 @@ export const KOKO: NijiExam[] = [
   ...HOKKAIDO_2024,
   ...AOMORI_2026,
   ...AOMORI_2025,
+  ...AOMORI_2024,
   ...AKITA_2026,
   ...AKITA_2025,
   ...AKITA_2024,
