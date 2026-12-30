@@ -3,6 +3,7 @@ import type { UnivExam } from "./types";
 import { BUN, HYO, HYOGEN, KANJI, KDOK, kj, kokugoPool, type Bun } from "./kankan-kokugo-tasu";
 import { CHUKEN_BUN } from "./chuken-kokugo-bun";
 import { CHUKEN_BUN_2 } from "./chuken-kokugo-bun-2";
+import { CHUKEN_BUN_3 } from "./chuken-kokugo-bun-3";
 
 // 産近甲龍・日東駒専などの 国語の型 (2026-12-29)。標準的な難しさで新しく書いた文章と、関関同立の型のために書いた文章を使う。
 // 形式を確かめたもの:
@@ -59,7 +60,7 @@ const kanjiPool = (key: string, n: number, size: number): ExamPoolSection[] => A
 type Kind = "評論" | "小説・随筆" | "古文" | "漢字";
 const LIST: Record<Exclude<Kind, "漢字">, Bun[]> = {
   "評論": [...CHUKEN_BUN, ...BUN, ...CHUKEN_BUN_2].filter((b) => b.unit === HYO),
-  "小説・随筆": [...CHUKEN_BUN, ...BUN].filter((b) => b.unit === HYOGEN),
+  "小説・随筆": [...CHUKEN_BUN, ...BUN, ...CHUKEN_BUN_3].filter((b) => b.unit === HYOGEN),
   "古文": [...CHUKEN_BUN, ...BUN].filter((b) => b.unit === KDOK),
 };
 /** 記述 (w) をのぞき、むずかしい問い (difficulty 3) をうしろにして n 問えらぶ。順は文章の中の順にもどす */
