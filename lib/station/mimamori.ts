@@ -195,6 +195,43 @@ export interface DayState {
   late?: boolean;
   /** 当日の報告を送った */
   daily?: boolean;
+  /**
+   * その日に、自習室で集中していた時間（[はじめの知らせ, さいごの知らせ] のミリ秒。画面が1分ごとに知らせるたびに、のばす）。
+   * 2026-12-31：入室を、5分ごとの定時の処理が「たまたま見た」ときだけでなく、知らせが届いたその場で残す
+   * （集中の記録は、ふり返りを書くまで届かない。予定をあとから変えても、その日に座っていた事実は残る）。
+   */
+  sit?: [number, number][];
+}
+
+/** 知らせがこの時間とぎれたら、別の「座っていた時間」として数える */
+const SIT_GAP_MS = 3 * MIN;
+/** 1日に残す数（こえたら、古いものから捨てる） */
+const SIT_MAX = 40;
+
+/** 集中の知らせが1つ届いたときの、その日の「座っていた時間」 */
+export function addSit(sit: [number, number][] | undefined, nowMs: number): [number, number][] {
+  const out = (sit ?? []).map(([a, b]) => [a, b] as [number, number]);
+  const last = out[out.length - 1];
+  if (last && nowMs >= last[1] && nowMs - last[1] <= SIT_GAP_MS) last[1] = nowMs;
+  else if (!last || nowMs > last[1]) out.push([nowMs, nowMs]);
+  return out.slice(-SIT_MAX);
+}
+
+/** 予定の時間（15分前〜終わり）に重なっている「座っていた時間」 */
+const sessionSits = (s: Session, sit: [number, number][] | undefined) => {
+  const w = enterWindow(s);
+  return (sit ?? []).filter(([a, b]) => a <= w.to && b >= w.from);
+};
+
+/** 「座っていた時間」から見た入室の時刻（予定の時間に重なるものの、いちばん早いはじまり）。無ければ null */
+export function sitEnter(s: Session, sit: [number, number][] | undefined): number | null {
+  const xs = sessionSits(s, sit).map(([a]) => a);
+  return xs.length ? Math.min(...xs) : null;
+}
+
+/** 予定の時間に重なる「座っていた時間」の合計（分。短くても1分と数える） */
+export function sitMinutes(s: Session, sit: [number, number][] | undefined): number {
+  return sessionSits(s, sit).reduce((sum, [a, b]) => sum + Math.max(1, Math.floor((b - a) / MIN)), 0);
 }
 
 export interface CycleFact {
@@ -284,11 +321,14 @@ export interface LogFact {
   moshi: number;
 }
 
-/** その日のサイクルと学習ログから、当日の報告の数字を作る。seen：定時の処理が、席にいるのを見た時刻（あれば） */
-export function dailyFacts(s: Session, f: Facts, log: LogFact[], seen?: number): DailyFacts {
+/**
+ * その日のサイクルと学習ログから、当日の報告の数字を作る。seen：定時の処理が、席にいるのを見た時刻（あれば）。
+ * sit：その日の「座っていた時間」。集中の記録がまだ届いていない（ふり返りを書いていない）ときは、ここから集中の分を出す。
+ */
+export function dailyFacts(s: Session, f: Facts, log: LogFact[], seen?: number, sit?: [number, number][]): DailyFacts {
   const w = enterWindow(s);
   const cycles = sessionCycles(s, f.cycles);
-  const first = [enterTime(s, f), seen].filter((x): x is number => typeof x === "number");
+  const first = [enterTime(s, f), seen, sitEnter(s, sit)].filter((x): x is number => typeof x === "number");
   const enterMs = first.length ? Math.min(...first) : null;
   // 学習の記録は、入室（または予定の15分前）から、当日の報告を出す時刻まで
   const from = Math.min(w.from, enterMs ?? w.from);
@@ -297,7 +337,7 @@ export function dailyFacts(s: Session, f: Facts, log: LogFact[], seen?: number):
   for (const l of rows) if (l.unitName && !units.includes(l.unitName)) units.push(l.unitName);
   return {
     enterMs,
-    focusMin: Math.floor(cycles.reduce((a, c) => a + c.focusSec, 0) / 60),
+    focusMin: Math.max(Math.floor(cycles.reduce((a, c) => a + c.focusSec, 0) / 60), cycles.length ? 0 : sitMinutes(s, sit)),
     completed: cycles.filter((c) => c.completed).length,
     solved: rows.reduce((a, l) => a + l.solved, 0),
     correct: rows.reduce((a, l) => a + l.correct, 0),

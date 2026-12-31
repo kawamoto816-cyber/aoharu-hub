@@ -3,7 +3,7 @@
 import type { Mail } from "../lib/plus/mail";
 import type { PlusRecord, PlusSub } from "../lib/plus/rules";
 import { EMPTY_WATCH, WATCH, checkWatch, hasPlan, watchKidIds, watchLabel, watchLinked, watchOn, watchSamples, type WatchConfig, type WatchRecord, WATCH_HOW_IN, WATCH_ROOM_URL, watchTellKid } from "../lib/plus/watch";
-import { allowedWith, runWatchWith, saveWatchWith, watchKidsWith, watchSeatWith, watchTodayWith, watchWeekWith, type WatchIO } from "../lib/plus/watch-core";
+import { allowedWith, noteSeatWith, runWatchWith, saveWatchWith, watchKidsWith, watchSeatWith, watchTodayWith, watchWeekWith, type WatchIO } from "../lib/plus/watch-core";
 import { weeklyMail, weeklyPlan, type WeekKid } from "../lib/plus/weekly";
 import type { CycleFact, DayState, LogFact } from "../lib/station/mimamori";
 
@@ -388,6 +388,46 @@ async function main() {
     ok(weeklyPlan([{ nick: "", facts: empty, watch: { planned: 3, entered: 0 } }], true) === "send" && weeklyPlan([{ nick: "", facts: empty, watch: null }], true) === "skip" && weeklyPlan([{ nick: "", facts: empty }], false) === "quiet", "見守りの予定があった週は、学習の記録が無くても送る");
     const m0 = weeklyMail([{ nick: "", facts: empty, watch: { planned: 3, entered: 0 } }], span, KEY);
     ok(m0.text.includes("・見守りの予定：3回のうち、0回に入室") && m0.text.includes("・この週の、学習の記録は、ありませんでした。"), "予定だけがあった週の文");
+  }
+
+  // ---- 集中の知らせが届いたその場で、入室を残す（2026-12-31 じゅんさんの本番でのテスト：16:19〜16:44 に集中したのに「入室の記録なし」）
+  {
+    const THU = "2027-01-14";
+    const plan: WatchConfig = { days: { 4: "16:15" }, length: 30, paused: false };
+    // (1) 定時の処理が1回も見ていなくても、ふり返りを書いていなくても（集中の記録なし）、入室と集中の分が出る
+    const w = home(plan);
+    for (let m = 0; m <= 25; m++) await noteSeatWith(w.io, "kid", at(THU, "16:19") + m * 60_000);
+    const d1 = w.days.get("kid")?.[THU];
+    ok(d1?.enter === at(THU, "16:19") && d1.sit?.length === 1 && d1.sit[0][1] === at(THU, "16:44"), `知らせが届いたその場で、入室が残る：${JSON.stringify(d1)}`);
+    await runWatchWith(w.io, at(THU, "16:55"));
+    const m1 = w.sent.at(-1)?.mail;
+    ok(w.sent.length === 1 && !!m1 && !m1.subject.includes("入室の記録なし") && m1.text.includes("入室：16:19（予定より4分あと）") && m1.text.includes("集中：25分"), `当日の報告に、入室と集中の分が出る：\n${m1?.subject}\n${m1?.text.split("――")[0]}`);
+    // (2) 予定を、あとから同じ日に変えても、その日に座っていた事実は残る
+    const w2 = home({ days: { 4: "19:00" }, length: 30, paused: false });
+    await runWatchWith(w2.io, at(THU, "16:00"));
+    for (let m = 0; m <= 25; m++) await noteSeatWith(w2.io, "kid", at(THU, "16:19") + m * 60_000);
+    ok(w2.days.get("kid")?.[THU]?.enter === undefined && w2.days.get("kid")?.[THU]?.sit?.length === 1, "予定の時間の外の集中は、入室にしない（座っていた時間だけ残す）");
+    w2.watches.set("kid", { userId: "kid", owner: "kid", config: plan, updatedAt: iso(at(THU, "17:15")) });
+    await runWatchWith(w2.io, at(THU, "17:20"));
+    const m2 = w2.sent.at(-1)?.mail;
+    ok(!!m2 && m2.text.includes("入室：16:19") && !m2.subject.includes("入室の記録なし"), `あとから予定を変えても、入室が出る：${m2?.subject}`);
+    const t2 = await watchTodayWith(w2.io, "kid", at(THU, "17:21"), async () => null);
+    ok(t2.today?.entered === true, "お子さんの画面も「入室」");
+    // (3) 予定の時間に重ならない集中は、入室にならない／予定が無い人は、何も残さない
+    const w3 = home(plan);
+    for (let m = 0; m <= 10; m++) await noteSeatWith(w3.io, "kid", at(THU, "15:28") + m * 60_000);
+    await runWatchWith(w3.io, at(THU, "16:55"));
+    ok(w3.sent.at(-1)?.mail.subject.includes("入室の記録なし") === true, "予定の15分前より前に終わった集中は、入室にならない");
+    const w4 = home(EMPTY_WATCH);
+    await noteSeatWith(w4.io, "kid", at(THU, "16:19"));
+    await noteSeatWith(w4.io, "nobody", at(THU, "16:19"));
+    ok(!w4.days.has("kid") && !w4.days.has("nobody"), "予定が無い人・設定が無い人は、何も残さない");
+    // (4) 知らせがとぎれたら別の時間として数える・定時の処理が書くときに、あいだに届いた知らせを消さない
+    const w5 = home(plan);
+    await noteSeatWith(w5.io, "kid", at(THU, "16:05"));
+    await noteSeatWith(w5.io, "kid", at(THU, "16:06"));
+    await noteSeatWith(w5.io, "kid", at(THU, "16:30"));
+    ok(w5.days.get("kid")?.[THU]?.sit?.length === 2 && w5.days.get("kid")?.[THU]?.enter === at(THU, "16:05"), "とぎれたら別の時間。入室は、いちばん早いもの（予定の15分前から）");
   }
 
   // ---- 見本と、書かない言葉

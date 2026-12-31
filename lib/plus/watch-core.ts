@@ -1,5 +1,5 @@
 import { addDays, jstDate } from "@/lib/station/bin";
-import { dailyFacts, dueActions, enterTime, enterWindow, pruneDays, reportAt, type CycleFact, type DayState, type LogFact } from "@/lib/station/mimamori";
+import { addSit, dailyFacts, dueActions, enterTime, enterWindow, pruneDays, reportAt, sitEnter, type CycleFact, type DayState, type LogFact } from "@/lib/station/mimamori";
 import type { Mail } from "./mail";
 import type { PlusRecord } from "./rules";
 import { EMPTY_WATCH, checkWatch, hasPlan, watchChangedMail, watchDailyMail, watchKidIds, watchLabel, watchLateMail, watchLinked, watchOn, watchSession, watchWeekCounts, type WatchConfig, type WatchRecord } from "./watch";
@@ -149,7 +149,11 @@ export async function runWatchWith(io: WatchIO, nowMs: number, budgetMs = 25_000
       const planKey = planKeyOf(today, w.config, s.length);
       // きょうの予定が、途中で変わったとき（保護者の方が、設定ページで時刻や長さを変えた）は、新しい予定として、はじめから見る。
       // 前の予定で送ったお知らせ・報告や、前の予定の入室を、新しい予定のものとして数えない（2026-12-31：同じ日に時刻を変えると、当日の報告が届かなかった）
-      const st: DayState = before.plan && before.plan !== planKey ? { plan: planKey } : { ...before, plan: planKey };
+      // ただし、その日に座っていた時間（sit）は、予定によらない事実なので、残す
+      const st: DayState = before.plan && before.plan !== planKey ? { plan: planKey, ...(before.sit ? { sit: before.sit } : {}) } : { ...before, plan: planKey };
+      // 集中の知らせが届いたときに残した「座っていた時間」から、入室を数える（定時の処理が見ていない間に座って立った人・予定をあとから変えた人も、もれない）
+      const sat = sitEnter(s, st.sit);
+      if (sat !== null && (st.enter === undefined || sat < st.enter)) st.enter = sat;
       // いま席にいるか（集中の記録は、終わってから届くので、席にいるのを見たら入室と数える）
       if (st.enter === undefined && nowMs <= reportAt(s)) {
         present ??= await io.present(nowMs);
@@ -176,7 +180,7 @@ export async function runWatchWith(io: WatchIO, nowMs: number, budgetMs = 25_000
             if (a === "late") sent = await io.send(owner.mail, watchLateMail(await nickOf(), s, nowMs, owner.key));
             else {
               const log = await io.log(w.userId, win.from - 2 * HOUR, reportAt(s));
-              sent = await io.send(owner.mail, watchDailyMail(await nickOf(), s, dailyFacts(s, { presentSince: null, cycles }, log, st.enter), owner.key));
+              sent = await io.send(owner.mail, watchDailyMail(await nickOf(), s, dailyFacts(s, { presentSince: null, cycles }, log, st.enter, st.sit), owner.key));
             }
           } finally {
             if (!sent) await io.release(mark).catch(() => undefined);
@@ -191,7 +195,12 @@ export async function runWatchWith(io: WatchIO, nowMs: number, budgetMs = 25_000
           }
         }
       }
-      if (JSON.stringify(st) !== JSON.stringify(before)) await io.putDays(w.userId, pruneDays({ ...days, [today]: st }, today));
+      if (JSON.stringify(st) !== JSON.stringify(before)) {
+        // 読んでから書くまでのあいだに届いた集中の知らせを、消さない
+        const latest = await io.days(w.userId);
+        const sit = latest[today]?.sit ?? st.sit;
+        await io.putDays(w.userId, pruneDays({ ...latest, [today]: { ...st, ...(sit ? { sit } : {}) } }, today));
+      }
     } catch (e) {
       out.errors.push(`${w.userId.slice(0, 12)}: ${e instanceof Error ? e.message : String(e)}`);
     }
@@ -200,6 +209,31 @@ export async function runWatchWith(io: WatchIO, nowMs: number, budgetMs = 25_000
 }
 
 // ---------- 週のまとめ・お子さんの画面 ----------
+
+/**
+ * 自習室から、集中の知らせ（1分ごと）が届いたとき：見守りの予定がある人は、その日の「座っていた時間」に残す。
+ * 入室を、5分ごとの定時の処理が見たときだけでなく、その場で残すため（2026-12-31 じゅんさんの本番でのテスト：
+ * 16:19〜16:44 に集中したのに、当日の報告が「入室の記録なし」だった。集中の記録は、ふり返りを書くまで届かない）。
+ * 予定の時間の中なら、入室の時刻も、その場で入れる。
+ */
+export async function noteSeatWith(io: WatchIO, userId: string, nowMs: number): Promise<void> {
+  const rec = await io.get(userId);
+  if (!rec || !hasPlan(rec.config)) return;
+  const today = jstDate(nowMs);
+  const days = await io.days(userId);
+  const before = days[today] ?? {};
+  const st: DayState = { ...before, sit: addSit(before.sit, nowMs) };
+  const s = watchOn(rec.config) ? watchSession(today, rec.config) : null;
+  if (s) {
+    const planKey = planKeyOf(today, rec.config, s.length);
+    const sat = sitEnter(s, st.sit);
+    if (sat !== null && (!st.plan || st.plan === planKey) && (st.enter === undefined || sat < st.enter)) {
+      st.plan = planKey;
+      st.enter = sat;
+    }
+  }
+  if (JSON.stringify(st) !== JSON.stringify(before)) await io.putDays(userId, pruneDays({ ...days, [today]: st }, today));
+}
 
 /** 週のまとめに入れる「予定◯回のうち、◯回に入室」（その週に予定が無かった・この申し込みで設定していない人は null）。ownerId＝週のまとめを受け取る申し込みのアカウント */
 export async function watchWeekWith(io: WatchIO, ownerId: string, userId: string, monday: string): Promise<{ planned: number; entered: number } | null> {
@@ -251,6 +285,8 @@ export async function watchTodayWith(io: WatchIO, userId: string, nowMs: number,
   // 日ごとの記録の入室は、いまの予定のものだけを数える（同じ日に予定が変わったら、前の予定の入室は、新しい予定の入室ではない）
   const day = (await io.days(userId))[date];
   let entered = day?.enter !== undefined && (!day.plan || day.plan === planKeyOf(date, rec.config, s.length));
+  // その日に座っていた時間が、予定の時間に重なっていれば、入室（予定をあとから変えたときも）
+  if (!entered && sitEnter(s, day?.sit) !== null) entered = true;
   // 定時の処理（5分ごと）がまだ見ていなくても、いま席にいれば、入室と出す
   if (!entered && nowMs >= enterWindow(s).from && nowMs <= s.endMs) {
     const since = await presentSince();

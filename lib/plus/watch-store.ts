@@ -9,7 +9,7 @@ import type { PlusRecord } from "./rules";
 import { claimOnce, getPlus, releaseOnce } from "./store";
 import { sendPlusMail } from "./stripe";
 import { checkWatch, type WatchRecord } from "./watch";
-import { runWatchWith, saveWatchWith, watchKidsWith, watchSeatWith, watchTodayWith, watchWeekWith, type SaveResult, type WatchIO, type WatchKidView, type WatchRun, type WatchToday } from "./watch-core";
+import { noteSeatWith, runWatchWith, saveWatchWith, watchKidsWith, watchSeatWith, watchTodayWith, watchWeekWith, type SaveResult, type WatchIO, type WatchKidView, type WatchRun, type WatchToday } from "./watch-core";
 
 // 見守りの設定の、本物の入れ物（決まりは lib/plus/watch.ts、動かし方は lib/plus/watch-core.ts）。
 // 保存先は app_settings（key/value。新しいテーブルは作らない）：
@@ -107,3 +107,6 @@ export function watchToday(userId: string, nowMs: number = Date.now()): Promise<
     return row && Date.parse(row.seen_at) >= nowMs - 150_000 ? Date.parse(row.since) : null;
   });
 }
+
+/** 自習室から集中の知らせが届いたとき、見守りの予定がある人の「座っていた時間」に残す（失敗しても、知らせそのものは通す） */
+export const noteWatchSeat = (userId: string, nowMs: number = Date.now()): Promise<void> => noteSeatWith(io, userId, nowMs).catch(() => undefined);

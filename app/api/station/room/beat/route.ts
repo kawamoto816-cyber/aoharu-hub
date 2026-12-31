@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { readPost } from "@/lib/station/bin-api";
-import { watchSeat } from "@/lib/plus/watch-store";
+import { noteWatchSeat, watchSeat } from "@/lib/plus/watch-store";
 import { beat, getRoomMember } from "@/lib/station/room-store";
 
 // アオハルーム：集中しているあいだ、画面が1分ごとに知らせる（登録してニックネームを決めた人のみ）。
@@ -16,5 +16,7 @@ export async function POST(req: Request) {
   const { userId, body } = got;
   if (!(await getRoomMember(userId)) && !(await watchSeat(userId))) return NextResponse.json({ ok: false, reason: "no_nick" }, { status: 409, headers: { "Cache-Control": "no-store" } });
   const ok = await beat(userId, body.on === true, body.mode === 50 ? 50 : 25);
+  // 見守りの予定がある人は、この知らせを「入室」として、その場で残す（2026-12-31。5分ごとの定時の処理を待たない）
+  if (ok && body.on === true) await noteWatchSeat(userId);
   return NextResponse.json({ ok }, { status: ok ? 200 : 503, headers: { "Cache-Control": "no-store" } });
 }
