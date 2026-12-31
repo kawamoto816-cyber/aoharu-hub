@@ -8,7 +8,7 @@ import { FOCUS_KEY, TEST_NAMES, addFocus, isYmd, parseFocus, seasonTestName, sug
 import { LAST_STAGE } from "@/lib/zukan/schedule";
 import type { RoomProps } from "./PlusRoom";
 import { Empty, INK, Mark, Ring, card, chip, field, h2, hm, mmss, pill, readKey, sub, useLocalText, writeKey } from "./room-ui";
-import { JISHU_FROM_PLUS } from "./RoomStart";
+import { JISHU_FROM_PLUS, watchDue, type WatchView } from "./RoomStart";
 import { WatchNote } from "./WatchNote";
 
 // プラスルームの部屋の、うしろ3つの面：図鑑／作戦室／道具（components/plus/PlusRoom.tsx から使う）。
@@ -664,10 +664,30 @@ function FocusTimer({ today }: { today: number }) {
   );
 }
 
-export function Tools({ m }: RoomProps) {
+export function Tools({ m, watch = null }: RoomProps & { watch?: WatchView | null }) {
   const r = m.report;
+  const due = watchDue(watch);
+  const planned = !!watch?.member && watch.kind === "plus" && !watch.paused && !!watch.plan;
   return (
     <>
+      {/* タイマーが2つある（この部屋の集中タイマーと、自習室のタイマー）ので、見守りの予定がある人には、どちらが「入室」になるかを先に知らせる（2026-12-31） */}
+      {due ? (
+        <section className="rounded-[20px] border-2 border-[#15172B] bg-[#FFF6C4] p-4 shadow-[5px_5px_0_#15172B]">
+          <h2 className={h2}>
+            きょうの自習の予定（{due.start}〜{due.end}）は、自習室で
+          </h2>
+          <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed text-[#15172B]">おうちの人に届く「入室」は、自習室のタイマーで記録されます。下の「集中タイマー」では、入室になりません。</p>
+          <div className="mt-3">
+            <Link href={JISHU_FROM_PLUS} className={`${pill} bg-[#FFE45C] shadow-[2px_2px_0_#15172B]`}>
+              自習室に入る →
+            </Link>
+          </div>
+        </section>
+      ) : planned ? (
+        <p className="m-0 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] px-3 py-2.5 text-[12.5px] font-bold leading-relaxed text-[#15172B]">
+          おうちの人が決めた自習の予定（{watch?.plan}）の「入室」は、自習室のタイマーで記録されます。下の「集中タイマー」は、この部屋でひとりで使うタイマーです。
+        </p>
+      ) : null}
       <FocusTimer today={m.focus.today} />
 
       <section className={card}>

@@ -4,6 +4,7 @@ import { zen } from "@/components/landing/fonts";
 import { SUPERVISION } from "@/lib/learn/types";
 import { HeaderAccount } from "@/components/HeaderAccount";
 import { TokiBand } from "@/components/course/TokiBand";
+import { BackToRoomChip } from "@/components/plus/BackToRoomChip";
 import { PlusHeaderLinks } from "@/components/plus/PlusHeaderLinks";
 import { PlusNotice } from "@/components/plus/PlusNotice";
 import { TOC_LIVE } from "@/lib/toc/flags";
@@ -78,6 +79,8 @@ export function LearnShell({
         <div className={`${crumbs.length > 0 ? "mt-4" : ""} ${printWide ? "relative print:mt-0" : ""}`}>{children}</div>
         <p className={`mb-0 mt-12 text-center text-xs text-[#3A3D55] ${printBare ? "print:hidden" : printWide ? "print:mt-6 print:text-[10px]" : ""}`}>{SUPERVISION}</p>
       </div>
+      {/* あなたの部屋（アオハル プラスルーム）から来た人にだけ、左下に「← あなたの部屋」（来ていない人には、何も出ない） */}
+      <BackToRoomChip />
     </main>
   );
 }

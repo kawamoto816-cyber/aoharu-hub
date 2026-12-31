@@ -16,7 +16,7 @@ import { LAST_STAGE } from "@/lib/zukan/schedule";
 import { ZUKAN_KEY } from "@/lib/zukan/store";
 import { Sakusen, Tools, Zukan } from "./PlusRoomMore";
 import { RoomGuide } from "./RoomGuide";
-import { RoomStart } from "./RoomStart";
+import { RoomStartView, fromPlus, useWatchView } from "./RoomStart";
 import { Empty, INK, LOCAL, Mark, card, chip, h2, pill, sub, useKey, useLocalText, useNow, writeKey } from "./room-ui";
 
 // プラスルームの部屋（本物の記録で動くダッシュボード。2026-12-31。形は見本 components/myjuku/MyJuku.tsx、中身は lib/plus/room.ts）。
@@ -69,6 +69,7 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
   );
   const m = useMemo(() => (input ? buildRoom(input) : null), [input]);
   const tq = useTodayQuests(m, input);
+  const watch = useWatchView();
 
   const [tab, setTab] = useState<Tab>("ステータス");
   const top = useRef<HTMLDivElement>(null);
@@ -90,17 +91,19 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
 
   return (
     <div className="mx-auto max-w-[860px]">
-      {/* ---- 自分のカード ---- */}
-      <section aria-label="自分のカード" className="relative overflow-hidden rounded-[24px] border-2 border-[#15172B] bg-[#15172B] p-4 text-white shadow-[6px_6px_0_#FFE45C] sm:p-6">
+      {/* ---- 自分のカード ----
+          スマホでは、うすくする（2026-12-31：カードだけで最初の画面がうまり、「次にやること」が見えなかった）。
+          1段め＝顔・名前・レベル／2段め＝目標（あと何日）と、今週の足あとを、横に2つ。広い画面は、これまでの形。 */}
+      <section aria-label="自分のカード" className="relative overflow-hidden rounded-[20px] border-2 border-[#15172B] bg-[#15172B] p-3 text-white shadow-[4px_4px_0_#FFE45C] sm:rounded-[24px] sm:p-6 sm:shadow-[6px_6px_0_#FFE45C]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.13] [background-image:radial-gradient(#FFE45C_1.5px,transparent_1.5px)] [background-size:18px_18px]" />
-        <div className="relative flex flex-wrap items-center gap-4">
+        <div className="relative flex flex-wrap items-center gap-x-4 gap-y-2.5 sm:gap-4">
           <div className="relative flex-none">
-            <span className="flex h-[84px] w-[84px] items-center justify-center rounded-[22px] border-[3px] border-[#FFE45C] bg-[#1533B8] text-[40px] font-black">{(nick ?? "あ").slice(0, 1)}</span>
-            <span className="absolute -bottom-2 -right-3 rotate-[-6deg] rounded-[10px] border-2 border-[#15172B] bg-[#FFE45C] px-2 py-0.5 text-[15px] font-black text-[#15172B]">Lv.{m.level.lv}</span>
+            <span className="flex h-[54px] w-[54px] items-center justify-center rounded-[15px] border-[3px] border-[#FFE45C] bg-[#1533B8] text-[25px] font-black sm:h-[84px] sm:w-[84px] sm:rounded-[22px] sm:text-[40px]">{(nick ?? "あ").slice(0, 1)}</span>
+            <span className="absolute -bottom-2 -right-3 rotate-[-6deg] rounded-[9px] border-2 border-[#15172B] bg-[#FFE45C] px-1.5 py-0.5 text-[12px] font-black text-[#15172B] sm:rounded-[10px] sm:px-2 sm:text-[15px]">Lv.{m.level.lv}</span>
           </div>
           <div className="min-w-[180px] flex-1">
-            <p className="m-0 text-[12px] font-bold text-[#FFE45C]">{m.title ? `称号「${m.title.name}」` : "称号は、これから"}</p>
-            <p className="m-0 mt-0.5 flex flex-wrap items-center gap-x-2 text-[24px] font-black leading-tight">
+            <p className="m-0 text-[11px] font-bold text-[#FFE45C] sm:text-[12px]">{m.title ? `称号「${m.title.name}」` : "称号は、これから"}</p>
+            <p className="m-0 mt-0.5 flex flex-wrap items-center gap-x-2 text-[20px] font-black leading-tight sm:text-[24px]">
               {nick ? `${nick}さん` : "あなたの部屋"}
               <label className="text-[12px] font-bold text-[#C9CCE0]">
                 <span className="sr-only">学年</span>
@@ -113,20 +116,20 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
                 </select>
               </label>
             </p>
-            <div className="mt-2">
-              <div className="flex flex-wrap items-center justify-between gap-x-2 text-[11.5px] font-bold text-[#C9CCE0]">
+            <div className="mt-1.5 sm:mt-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 text-[11px] font-bold text-[#C9CCE0] sm:text-[11.5px]">
                 <span>
                   習得した単元 {m.done}／{m.total}
                 </span>
                 <span>次のレベルまで あと{m.level.next}単元</span>
               </div>
-              <div className="mt-1 h-[14px] overflow-hidden rounded-full border-2 border-white bg-[#2A2D4A]">
+              <div className="mt-1 h-[11px] overflow-hidden rounded-full border-2 border-white bg-[#2A2D4A] sm:h-[14px]">
                 <div className="h-full rounded-full bg-[#FFE45C]" style={{ width: `${Math.max(8, m.level.ratio * 100)}%` }} />
               </div>
             </div>
           </div>
-          <div className="flex w-full flex-wrap items-stretch gap-3 sm:w-auto sm:flex-none sm:flex-nowrap">
-            <div className="min-w-[150px] flex-1 rounded-[16px] border-2 border-[#FFE45C] bg-[#1F2240] px-3 py-2 text-center sm:flex-none">
+          <div className="grid w-full grid-cols-2 items-stretch gap-2 sm:flex sm:w-auto sm:flex-none sm:flex-nowrap sm:gap-3">
+            <div className="flex min-w-0 flex-col justify-center rounded-[14px] border-2 border-[#FFE45C] bg-[#1F2240] px-2 py-1.5 text-center sm:min-w-[150px] sm:flex-none sm:rounded-[16px] sm:px-3 sm:py-2">
               {m.goal.shown && m.goal.left !== null ? (
                 <>
                   {both && (
@@ -143,41 +146,45 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
                       ))}
                     </div>
                   )}
-                  <p className="m-0 mt-1 text-[11px] font-bold text-[#C9CCE0]">{m.goal.name}まで</p>
+                  <p className="m-0 mt-0.5 truncate text-[11px] font-bold text-[#C9CCE0] sm:mt-1">{m.goal.name}まで</p>
                   <p className="m-0 text-[13px] font-black">
-                    あと<span className="mx-1 text-[38px] leading-none text-[#FFE45C]">{m.goal.left}</span>日
+                    あと<span className="mx-1 text-[28px] leading-none text-[#FFE45C] sm:text-[38px]">{m.goal.left}</span>日
                   </p>
                 </>
               ) : (
                 <>
-                  <p className="m-0 text-[11px] font-bold text-[#C9CCE0]">テストや入試の日を決めると、「あと何日」が出ます</p>
-                  <button type="button" onClick={() => go("作戦室")} className="mt-1.5 min-h-[36px] cursor-pointer rounded-full border-2 border-[#FFE45C] bg-[#FFE45C] px-3 text-[12.5px] font-black text-[#15172B]">
-                    次のテストの目標を決める →
+                  <p className="m-0 text-[10.5px] font-bold leading-snug text-[#C9CCE0] sm:text-[11px]">
+                    <span className="sm:hidden">テストまで、あと何日？</span>
+                    <span className="hidden sm:inline">テストや入試の日を決めると、「あと何日」が出ます</span>
+                  </p>
+                  <button type="button" onClick={() => go("作戦室")} aria-label="次のテストの目標を決める" className="mt-1 min-h-[34px] cursor-pointer rounded-full border-2 border-[#FFE45C] bg-[#FFE45C] px-2.5 text-[12.5px] font-black text-[#15172B] sm:mt-1.5 sm:min-h-[36px] sm:px-3">
+                    <span className="sm:hidden">目標を決める →</span>
+                    <span className="hidden sm:inline">次のテストの目標を決める →</span>
                   </button>
                 </>
               )}
             </div>
-            <div className="min-w-[204px] flex-1 rounded-[16px] border-2 border-[#3A3D5F] bg-[#1F2240] px-3 py-2 sm:flex-none">
-              <p className="m-0 text-[11px] font-bold text-[#C9CCE0]">今週の足あと</p>
-              <div className="mt-1.5 flex gap-1">
+            <div className="flex min-w-0 flex-col justify-center rounded-[14px] border-2 border-[#3A3D5F] bg-[#1F2240] px-2 py-1.5 sm:min-w-[204px] sm:flex-none sm:rounded-[16px] sm:px-3 sm:py-2">
+              <p className="m-0 text-[10.5px] font-bold text-[#C9CCE0] sm:text-[11px]">今週の足あと</p>
+              <div className="mt-1 flex gap-[3px] sm:mt-1.5 sm:gap-1">
                 {["月", "火", "水", "木", "金", "土", "日"].map((d, i) => {
                   const on = m.week[i];
                   const future = i > m.todayDow;
                   return (
-                    <span key={d} className={`flex h-[26px] min-w-[22px] flex-1 flex-col items-center justify-center rounded-[7px] text-[10px] font-black ${on ? "bg-[#FFE45C] text-[#15172B]" : future ? "border border-dashed border-[#5A5D7F] text-[#8A8DA8]" : "bg-[#2A2D4A] text-[#8A8DA8]"}`}>
+                    <span key={d} className={`flex h-[24px] min-w-0 flex-1 flex-col items-center justify-center rounded-[6px] text-[10px] font-black sm:h-[26px] sm:min-w-[22px] sm:rounded-[7px] ${on ? "bg-[#FFE45C] text-[#15172B]" : future ? "border border-dashed border-[#5A5D7F] text-[#8A8DA8]" : "bg-[#2A2D4A] text-[#8A8DA8]"}`}>
                       {d}
                     </span>
                   );
                 })}
               </div>
-              <p className="m-0 mt-1 text-[10.5px] font-bold text-[#C9CCE0]">休んだ日があっても、記録は消えません</p>
+              <p className="m-0 mt-1 hidden text-[10.5px] font-bold text-[#C9CCE0] sm:block">休んだ日があっても、記録は消えません</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ---- きょう、ここから（つぎのクエスト・自習室・授業への入口。components/plus/RoomStart.tsx） ---- */}
-      <RoomStart tq={tq} go={go} />
+      <RoomStartView tq={tq} go={go} watch={watch} />
 
       {/* ---- はじめての3ステップ・つかいかた（components/plus/RoomGuide.tsx） ---- */}
       <RoomGuide m={m} go={go} />
@@ -202,7 +209,7 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
         {tab === "学習歴" && <Battles {...p} />}
         {tab === "図鑑" && <Zukan {...p} />}
         {tab === "作戦室" && <Sakusen {...p} />}
-        {tab === "道具" && <Tools {...p} />}
+        {tab === "道具" && <Tools {...p} watch={watch} />}
       </div>
 
       <div className="mt-5 flex items-center justify-between gap-2">
@@ -514,7 +521,7 @@ function Quests({ m, tq }: RoomProps & { tq: TodayQuests }) {
                     <span className="mt-0.5 block text-[12px] leading-relaxed text-[#5A5D73]">{q.note}</span>
                   </span>
                   {!ok && (
-                    <Link href={q.href} className={`${pill} w-full flex-none bg-[#FFE45C] shadow-[2px_2px_0_#15172B] sm:w-auto`}>
+                    <Link href={fromPlus(q.href)} className={`${pill} w-full flex-none bg-[#FFE45C] shadow-[2px_2px_0_#15172B] sm:w-auto`}>
                       ひらく →
                     </Link>
                   )}

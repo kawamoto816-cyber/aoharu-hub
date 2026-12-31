@@ -15,6 +15,8 @@ import { chip } from "./room-ui";
 
 /** 自由席（アオハル自習室の、タイマーのある部屋）。from=plus を付けると、自由席の上に「あなたの部屋にもどる」が出る（components/station/MimamoriToday.tsx） */
 export const JISHU_FROM_PLUS = "/station/room?from=plus";
+/** 部屋から、まなぶのページへ行くリンク（行った先の左下に「← あなたの部屋」が出る。components/plus/BackToRoomChip.tsx） */
+export const fromPlus = (href: string) => `${href}${href.includes("?") ? "&" : "?"}from=plus`;
 
 /** 見守りの予定（GET /api/station/mimamori の答えのうち、ここで使うもの） */
 export interface WatchView {
@@ -103,7 +105,7 @@ export function RoomStartView({ tq, go, watch }: { tq: TodayQuests; go: (t: Tab)
             <p className="m-0 mt-1 text-[16.5px] font-black leading-snug">{next.title}</p>
             <p className="m-0 mt-0.5 text-[12px] leading-relaxed text-[#5A5D73]">{next.note}</p>
           </div>
-          <Link href={next.href} className={`${btn} w-full flex-none sm:w-auto`}>
+          <Link href={fromPlus(next.href)} className={`${btn} w-full flex-none sm:w-auto`}>
             はじめる →
           </Link>
         </div>
@@ -122,7 +124,7 @@ export function RoomStartView({ tq, go, watch }: { tq: TodayQuests; go: (t: Tab)
           </Link>
         </li>
         <li className="min-w-0">
-          <Link href="/learn" className={`${tile} bg-[#F7F6F1]`}>
+          <Link href={fromPlus("/learn")} className={`${tile} bg-[#F7F6F1]`}>
             <Entrance icon="book" title="授業をさがす" sub="アオハルラーン" />
           </Link>
         </li>
@@ -131,7 +133,8 @@ export function RoomStartView({ tq, go, watch }: { tq: TodayQuests; go: (t: Tab)
   );
 }
 
-export function RoomStart({ tq, go }: { tq: TodayQuests; go: (t: Tab) => void }) {
+/** 見守りの予定を読む（部屋で1回だけ。「きょう、ここから」と、道具の面の集中タイマーの注意で、同じものを使う） */
+export function useWatchView(): WatchView | null {
   const [watch, setWatch] = useState<WatchView | null>(null);
   useEffect(() => {
     let alive = true;
@@ -153,5 +156,11 @@ export function RoomStart({ tq, go }: { tq: TodayQuests; go: (t: Tab) => void })
       document.removeEventListener("visibilitychange", onShow);
     };
   }, []);
-  return <RoomStartView tq={tq} go={go} watch={watch} />;
+  return watch;
+}
+
+/** きょうの見守りの予定が、まだ「これから」か（入室していない・終わっていない・止めていない） */
+export function watchDue(watch: WatchView | null): { start: string; end: string } | null {
+  const t = watch?.member && watch.kind === "plus" && !watch.paused ? (watch.today ?? null) : null;
+  return t && !t.entered && !t.over ? { start: hm(t.start), end: hm(t.end) } : null;
 }

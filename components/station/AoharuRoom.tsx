@@ -30,6 +30,7 @@ import {
   type Reflect,
   type RoomState,
 } from "@/lib/station/room";
+import { useFromPlus } from "@/components/plus/BackToRoomChip";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { TrackedLink } from "@/components/TrackedLink";
 import { findBins, jstHm, mdwLabel } from "@/lib/station/bin";
@@ -104,11 +105,14 @@ export function AoharuRoom() {
           今日はもう{Math.floor(st.todayFocusMin / 60)}時間以上集中しています。立ち上がって、水を飲んで、少し体を動かしましょう。
         </p>
       )}
-      <Join live={live} s={s} saveProfile={saveProfile} />
-      <Status st={st} />
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+      {/* 入ったら、すぐ始められるように、タイマーをいちばん上に（2026-12-31。前は、ニックネームの箱と数字のあとだった） */}
+      <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
         <Timer s={s} now={now} />
         <Seats s={s} live={live} seated={seated} />
+      </div>
+      <Join live={live} s={s} saveProfile={saveProfile} />
+      <div className="mt-4">
+        <Status st={st} />
       </div>
       <NextBin now={now} />
       <Ranking all={all} grade={s.grade} />
@@ -198,8 +202,7 @@ function Setup({ s }: { s: RoomState }) {
         />
       </label>
       {/* 押すと、そのまま入る（前の回のやることが、いちばん左） */}
-      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-        <span className="text-[12px] font-bold text-[#5A5D73]">押して入れる：</span>
+      <div role="group" aria-label="やることを、押して入れる" className="mt-1.5 flex flex-wrap items-center gap-1.5">
         {picks.map((x, i) => (
           <button key={x} type="button" onClick={() => setPlan(x)} aria-pressed={plan.trim() === x} className={`max-w-full cursor-pointer truncate rounded-full border-[1.5px] border-[#15172B] px-3 py-1.5 text-left text-[12.5px] font-bold text-[#15172B] ${plan.trim() === x ? "bg-[#DCE4FF]" : "bg-[#F7F6F1]"}`}>
             {i === 0 && x === last ? `前と同じ：${x}` : x}
@@ -209,7 +212,7 @@ function Setup({ s }: { s: RoomState }) {
       {/* 押せない理由は、ボタンのすぐ上に、目立つように出す（前は、ボタンの下に小さく出していて、気づきにくかった） */}
       {!ok && (
         <p role="status" className={`m-0 mt-2 text-[13px] font-bold ${plan.trim().length > 0 ? "text-[#B42318]" : "text-[#3A3D55]"}`}>
-          {plan.trim().length > 0 ? `あと${PLAN_MIN - plan.trim().length}字で、始められます（${PLAN_MIN}字以上）。` : `「やること」を${PLAN_MIN}字以上書く（または、上のボタンを押す）と、始められます。`}
+          {plan.trim().length > 0 ? `あと${PLAN_MIN - plan.trim().length}字で、始められます（${PLAN_MIN}字以上）。` : `「やること」を${PLAN_MIN}字以上書く（または、上の「宿題」などを押す）と、始められます。`}
         </p>
       )}
       <button
@@ -241,6 +244,8 @@ function Focus({ s, now }: { s: RoomState; now: number }) {
   const left = r.startAt + m.focus * 60_000 - (now || r.startAt);
   const g = now ? gainsOf(r.snap, takeSnap()) : null;
   const pts = g ? pointsOf(g, false) : 0;
+  // あなたの部屋（アオハル プラスルーム）から来た人には、きょうのクエストへの近道も出す（来ていない人の画面は、変えない）
+  const fromRoom = useFromPlus();
   return (
     <section aria-labelledby="room-timer" className={`${box} bg-[#15172B] text-white`}>
       <h2 id="room-timer" className="m-0 scroll-mt-24 text-[14px] font-black text-[#FFE45C]">
@@ -267,6 +272,11 @@ function Focus({ s, now }: { s: RoomState; now: number }) {
         <Link href="/learn" target="_blank" className={`${btn} bg-[#FFE45C] text-[#15172B] no-underline`}>
           自習ホームを別のタブで開く ↗
         </Link>
+        {fromRoom && (
+          <Link href="/plus" target="_blank" className={`${btn} border-white bg-white text-[#15172B] no-underline`}>
+            あなたの部屋（クエスト）を別のタブで開く ↗
+          </Link>
+        )}
         <button
           type="button"
           onClick={() => updateRoom((v) => ({ ...v, running: null, pending: { running: r, endAt: Date.now(), completed: false } }))}
@@ -612,7 +622,7 @@ function Join({ live, s, saveProfile }: { live: LiveRoom | null; s: RoomState; s
   const [error, setError] = useState<string | null>(null);
   if (!live?.ready) return null;
   if (live.member) return null;
-  const wrap = "mb-3 rounded-[14px] border-[2px] border-[#15172B] bg-[#EEF1FF] p-4";
+  const wrap = "mt-4 rounded-[14px] border-[2px] border-[#15172B] bg-[#EEF1FF] p-4";
   if (!live.signedIn) {
     return (
       <section aria-label="部屋に座るには" className={wrap}>

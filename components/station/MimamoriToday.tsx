@@ -128,11 +128,15 @@ export function TodayStrip({ v, phase = "setup" }: { v: View; phase?: TimerPhase
                   : `きょうの自習は ${span}。「集中をはじめる」を押すと、入室になります`}
         </p>
         {!v.paused && t && !t.entered && !t.over && <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed">{HOW[phase]}</p>}
-        <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#3A3D55]">
-          おうちの人が決めた予定です{v.plan ? `（${v.plan}）` : ""}。
-          {v.paused ? "おうちの人が再開すると、入室の時刻・集中した時間・解いた問題の数・単元の名前が届きます。" : "おうちの人に届くのは、入室の時刻・集中した時間・解いた問題の数・単元の名前です。予定の時刻に入室がないときも、お知らせが届きます。"}
-          点数や、きみが書いた文は、届きません。
-        </p>
+        {/* 何が届くかは、本人にも知らせる。長いので、たたんでおく（題に、いちばん大事な1つを書く）。あなたの部屋の「きょう、ここから」にも、同じことが出ている */}
+        <details className="mt-1">
+          <summary className="cursor-pointer text-[12.5px] font-bold text-[#3A3D55]">おうちの人に届くもの（点数や、きみが書いた文は、届きません）</summary>
+          <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#3A3D55]">
+            おうちの人が決めた予定です{v.plan ? `（${v.plan}）` : ""}。
+            {v.paused ? "おうちの人が再開すると、入室の時刻・集中した時間・解いた問題の数・単元の名前が届きます。" : "おうちの人に届くのは、入室の時刻・集中した時間・解いた問題の数・単元の名前です。予定の時刻に入室がないときも、お知らせが届きます。"}
+            点数や、きみが書いた文は、届きません。
+          </p>
+        </details>
       </section>
     );
   return (

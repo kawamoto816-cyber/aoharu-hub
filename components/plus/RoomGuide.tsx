@@ -114,6 +114,8 @@ function HowTo({ go, onClose }: { go: (t: Tab) => void; onClose: () => void }) {
 export function RoomGuide({ m, go }: { m: RoomModel; go: (t: Tab) => void }) {
   const closed = useKey(GUIDE_KEY) === "x";
   const [how, setHow] = useState(false);
+  // せまい画面では、いまの1つだけを出す（3つならべると、スマホでは画面1枚ぶんになり、下のメニューが遠くなる）。「ぜんぶ見る」で、3つとも出す
+  const [all, setAll] = useState(false);
   const steps = stepsOf(m);
   const doneN = steps.filter((s) => s.done).length;
   const next = steps.find((s) => !s.done) ?? null;
@@ -136,21 +138,57 @@ export function RoomGuide({ m, go }: { m: RoomModel; go: (t: Tab) => void }) {
     );
   }
 
+  const action = (s: Step, cls = "") =>
+    s.href ? (
+      <Link href={s.href} className={`${btn} no-underline ${cls}`}>
+        {s.go} →
+      </Link>
+    ) : (
+      <button type="button" onClick={() => go(s.to)} className={`${btn} ${cls}`}>
+        {s.go} →
+      </button>
+    );
+
   return (
     <section aria-label="はじめての3ステップ" className="mt-3 rounded-[20px] border-2 border-[#15172B] bg-[#FFFBE6] p-3 shadow-[4px_4px_0_#15172B] sm:p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 className="m-0 mr-auto text-[17px] font-black leading-snug">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+        <h2 className="m-0 mr-auto flex items-center gap-2 text-[16px] font-black leading-snug sm:text-[17px]">
           はじめての3ステップ
-          <span className="ml-2 text-[12.5px] font-black text-[#1533B8]">
+          {/* 進み具合（3つの丸） */}
+          <span className="flex items-center gap-1" aria-hidden="true">
+            {steps.map((s) => (
+              <span key={s.title} className={`h-2.5 w-2.5 rounded-full border-[1.5px] border-[#15172B] ${s.done ? "bg-[#11643A]" : "bg-white"}`} />
+            ))}
+          </span>
+          <span className="text-[12.5px] font-black text-[#1533B8]">
             {doneN}／{steps.length} できた
           </span>
         </h2>
+        <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className={`${ghost} sm:hidden`}>
+          {all ? "たたむ" : "ぜんぶ見る"}
+        </button>
         {toggleHow}
-        <button type="button" onClick={() => writeKey(GUIDE_KEY, "x")} className={ghost}>
+        <button type="button" onClick={() => writeKey(GUIDE_KEY, "x")} className={`${ghost} ${all ? "" : "max-sm:hidden"}`}>
           とじる
         </button>
       </div>
-      <ol className="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-3">
+
+      {/* せまい画面：いまの1つだけ */}
+      {!all && (
+        <div className="mt-2.5 flex items-center gap-2.5 rounded-[14px] border-2 border-[#15172B] bg-white p-2.5 sm:hidden">
+          <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[#15172B] text-[14px] font-black text-white" aria-label={`${steps.indexOf(next) + 1}つめ`}>
+            {steps.indexOf(next) + 1}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="m-0 text-[14.5px] font-black leading-snug">{next.title}</p>
+            <p className="m-0 mt-0.5 text-[11.5px] leading-snug text-[#3A3D55]">{next.text}</p>
+            {action(next, "mt-2")}
+          </div>
+        </div>
+      )}
+
+      {/* 3つとも（広い画面は、いつも。せまい画面は「ぜんぶ見る」を押したとき） */}
+      <ol className={`m-0 mt-3 list-none gap-2 p-0 sm:grid sm:grid-cols-3 ${all ? "grid" : "hidden"}`}>
         {steps.map((s, i) => {
           const now = s === next;
           return (
@@ -164,16 +202,7 @@ export function RoomGuide({ m, go }: { m: RoomModel; go: (t: Tab) => void }) {
               <div className="min-w-0 sm:mt-2">
                 <p className="m-0 text-[14.5px] font-black leading-snug">{s.title}</p>
                 <p className="m-0 mt-0.5 text-[12px] leading-relaxed text-[#3A3D55]">{s.text}</p>
-                {now &&
-                  (s.href ? (
-                    <Link href={s.href} className={`${btn} mt-2 no-underline`}>
-                      {s.go} →
-                    </Link>
-                  ) : (
-                    <button type="button" onClick={() => go(s.to)} className={`${btn} mt-2`}>
-                      {s.go} →
-                    </button>
-                  ))}
+                {now && action(s, "mt-2")}
               </div>
             </li>
           );

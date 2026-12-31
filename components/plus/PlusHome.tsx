@@ -150,18 +150,20 @@ export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: D
     return (
       <div className="mx-auto max-w-[860px]">
         {notice}
-        <div className="mb-3 mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h1 className="m-0 text-[22px] font-black leading-tight">
-            {PLUS.name}
-            <span className="ml-2 text-[12.5px] font-bold text-[#3A3D55]">{PLUS.tagline}</span>
-          </h1>
-          <p className="m-0 text-[12px] font-bold text-[#11643A]">
-            とびらは、開いています：{viaLabel(a.via)}
-            {a.endsAt ? `（${untilLabel(a.endsAt)}）` : ""}
-          </p>
+        {/* 題は、読み上げ用にだけ置く（画面では、すぐ下のカードの「あなたの部屋」が題になる）。
+            前は、題と「とびらは、開いています」をカードの上に出していて、スマホの最初の画面で「次にやること」が見えなかった（2026-12-31）。
+            とびらの状態（お試し・月払い と、その期限）は、部屋の下に出す。 */}
+        <h1 className="sr-only">
+          {PLUS.name}：{PLUS.tagline}
+        </h1>
+        <div className={preview ? "mt-3" : ""}>
+          <PlusRoom data={data} oshieru={oshieru} nick={me.member?.nick || null} memberGrade={me.member?.grade || null} />
         </div>
-        <PlusRoom data={data} oshieru={oshieru} nick={me.member?.nick || null} memberGrade={me.member?.grade || null} />
         <SaveStatus />
+        <p className="m-0 mt-3 text-center text-[12px] font-bold text-[#11643A]">
+          とびらは、開いています：{viaLabel(a.via)}
+          {a.endsAt ? `（${untilLabel(a.endsAt)}）` : ""}
+        </p>
         {/* お試し中だけ：おうちの人に見せるページへの入口（値段は、このページには出さない） */}
         {a.via === "trial" && (
           <p className="m-0 mt-3 text-center text-[12.5px] font-bold text-[#3A3D55]">
