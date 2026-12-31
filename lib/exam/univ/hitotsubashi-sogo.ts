@@ -1,4 +1,5 @@
 import { HITOTSUBASHI_SOGO_TASU2 } from "./kokuritsu-tasu-3";
+import { HITOTSUBASHI_SOGO_TASU3 } from "./hitotsubashi-sogo-tasu";
 import { HITOTSUBASHI_SOGO_TASU } from "./kokuritsu-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
@@ -642,5 +643,5 @@ export const U_HITOTSUBASHI_SOGO: UnivExam = {
     { title: "第2問　データと数理モデル", lead: LEAD, count: [4, 4], mix: MIX, points: 33, prefer: "material", poolTag: TAG(2) },
     { title: "第3問　2進数と論理", lead: LEAD, count: [4, 4], mix: MIX, points: 33, prefer: "material", poolTag: TAG(3) },
   ],
-  pool: [...S1, ...S2, ...S3, ...HITOTSUBASHI_SOGO_TASU, ...HITOTSUBASHI_SOGO_TASU2],
+  pool: [...S1, ...S2, ...S3, ...HITOTSUBASHI_SOGO_TASU, ...HITOTSUBASHI_SOGO_TASU2, ...HITOTSUBASHI_SOGO_TASU3],
 };
