@@ -639,7 +639,7 @@ const P4: ExamPoolSection[] = [
   ], [
     WC("translate", 3, U.wabun, TR_PROMPT, { unit: "語" },
       "Rather, the true value of travel may lie in encountering unexpected events and getting a chance to reconsider what we had taken for granted.",
-      trRubric(["the true value of travel may lie in", "-ing"], ["unexpected", "take for granted", "reconsider"], ["思いがけない出来事", "見直すきっかけ", "当たり前"]),
+      trRubric(["the true value of travel may lie in", "-ing"], ["unexpected", "take for granted", "reconsider"], ["unexpected", "reconsider", "for granted"]),
       "「〜にこそ価値がある」＝ the value lies in 〜",
       [
         ["骨組み", "主語を{{the true value of travel}} にして、{{may lie in}} ＋動名詞（〜にあるのかもしれない）。"],
@@ -653,7 +653,7 @@ const P4: ExamPoolSection[] = [
   ], [
     WC("translate", 3, U.wabun, TR_PROMPT, { unit: "語" },
       "The more confident we are that we understand something, the more likely we are to be lost for words when we try to explain it to someone else.",
-      trRubric(["The more …, the more …", "when we try to"], ["be lost for words", "explain it to"], ["知っているつもり", "言葉に詰まる"]),
+      trRubric(["The more …, the more …", "when we try to"], ["be lost for words", "explain it to"], ["confident", "someone else", "somebody else"]),
       "「〜ほど…」は the＋比較級, the＋比較級",
       [
         ["骨組み", "「〜ときほど…ものだ」→ {{The more …, the more likely we are to …}}。"],
@@ -667,7 +667,7 @@ const P4: ExamPoolSection[] = [
   ], [
     WC("translate", 2, U.wabun, TR_PROMPT, { unit: "語" },
       "we are sometimes surprised to find that a street which seemed wide in our memory looks much narrower than we expected.",
-      trRubric(["be surprised to find that", "which seemed"], ["in our memory", "narrower than we expected"], ["記憶の中で広い", "意外なほど狭い", "驚く"]),
+      trRubric(["be surprised to find that", "which seemed"], ["in our memory", "narrower than we expected"], ["memory", "narrower", "surprised"]),
       "「意外なほど」は than we expected で表せる",
       [
         ["骨組み", "「驚くことがある」＝ {{we are sometimes surprised to find that …}}。"],
@@ -681,7 +681,7 @@ const P4: ExamPoolSection[] = [
   ], [
     WC("translate", 2, U.wabun, TR_PROMPT, { unit: "語" },
       "Isn't it possible that, as we get more and more convenient tools, there are actually fewer things we can do with our own hands?",
-      trRubric(["as …", "Isn't it possible that"], ["convenient tools", "with our own hands"], ["増えるにつれて", "かえって減っている"]),
+      trRubric(["as …", "Isn't it possible that"], ["convenient tools", "with our own hands"], ["as we get", "fewer", "less"]),
       "「〜につれて」＝ as ＋比較・変化の表現",
       [
         ["骨組み", "「〜のではないだろうか」＝ {{Isn't it possible that …?}} / I wonder if …。"],

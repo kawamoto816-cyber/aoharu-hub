@@ -1204,7 +1204,7 @@ const PROMPT3 = "In about 100 English words (80–120 words), first summarize th
 const RUB = (claim: string, kw: string[]) => [
   { label: `課題文の主張（${claim}）を、本文の文を写さず自分のことばで1〜2文にまとめている`, points: 10, keywords: kw },
   { label: "賛成か反対かをはっきり示し、それを支える理由や具体例を少なくとも1つ書いている", points: 12, keywords: ["I agree", "I disagree", "because", "For example"] },
-  { label: "語数（80〜120語）を守り、文法・語法・つづりの誤りが少なく、つなぎの語で論理が追える", points: 8, keywords: ["However", "Therefore", "In conclusion"] },
+  { label: "語数（80〜120語）を守り、文法・語法・つづりの誤りが少なく、つなぎの語で論理が追える", points: 8, keywords: ["However", "Therefore", "In conclusion", "If ", "so ", "Although", "Because"] },
 ];
 const STEPS3: St = [
   ["要約（1〜2文）", "課題文の {{主張の1文}} を見つけ、本文の語を言いかえてまとめます（The writer argues that ...）。"],

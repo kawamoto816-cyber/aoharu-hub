@@ -144,7 +144,7 @@ Of course, names can also make us lazy. Once we have labeled something, we may s
   ], [
     WC("translate", 3, WABUN, TR_PROMPT, { unit: "語" },
       "By seeing the world through the eyes of people who lead lives completely different from our own, we are made to realize that our way of thinking is not the only one.",
-      trRubric(["By seeing the world through the eyes of", "we are made to realize that"], ["lead lives", "completely different from", "the only one"], ["まったく違う人生", "気づかされる", "唯一のものではない"]),
+      trRubric(["By seeing the world through the eyes of", "we are made to realize that"], ["lead lives", "completely different from", "the only one"], ["completely different", "realize", "not the only"]),
       "「〜することで」＝ By ～ing ／「気づかされる」＝ be made to realize",
       [
         ["骨組み", "「〜することで」＝ {{By ～ing}}。「気づかされる」＝ {{we are made to realize}}。無生物主語で … makes us realize としてもよい。"],
@@ -158,7 +158,7 @@ Of course, names can also make us lazy. Once we have labeled something, we may s
   ], [
     WC("translate", 3, WABUN, TR_PROMPT, { unit: "語" },
       "In reality, however, the same things probably happen even when we are not in a hurry, and we simply do not remember them.",
-      trRubric(["the same things probably happen even when", "we simply do not remember"], ["In reality", "in a hurry", "simply"], ["実際には", "急いでいないときにも", "覚えていないだけ"]),
+      trRubric(["the same things probably happen even when", "we simply do not remember"], ["In reality", "in a hurry", "simply"], ["In reality", "not in a hurry", "remember"]),
       "長い日本文は、主語と動詞のまとまりごとに、2つに分ける",
       [
         ["骨組み", "「同じことは起きている」と「覚えていないだけ」を、{{and}} でつないだ2つの文にする。"],

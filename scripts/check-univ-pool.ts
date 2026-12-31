@@ -8,6 +8,7 @@
 //   ⑥ 第1回〜第6回と、おまかせ20通りが組めるか（第1回が組めないと、一覧にも出ない）
 //   ⑦ 「大学をえらぶ」画面の地方・種別 (lib/exam/univ/area.ts) に書いてあるか
 // 使い方: npx tsx scripts/check-univ-pool.ts
+import { keywordHits } from "@/lib/moshi/grade";
 import { assemble, examSpec } from "../lib/exam";
 import { scopeUnits } from "../lib/exam/build";
 import { SERIES } from "../lib/exam/series";
@@ -21,6 +22,29 @@ const ng = (m: string) => {
 };
 
 for (const x of UNLISTED) ng(`${x}：lib/exam/univ/area.ts の AREA_OF にないので、「大学をえらぶ」画面に出ません`);
+
+/** 記述の解答例が、その問いの字数（語数）の決まりと、採点の手がかりの語に合っているか */
+const models = new Set<string>();
+for (const e of UNIV_EXAMS) {
+  for (const p of e.pool) {
+    for (const q of p.section.questions) {
+      if (!("answer" in q)) continue;
+      const a = q.answer;
+      if (a.kind !== "written" || models.has(a.model)) continue;
+      models.add(a.model);
+      const at = `${e.key} ${p.section.id} ${q.id}`;
+      if (a.limit) {
+        const len = a.limit.unit === "語" ? a.model.trim().split(/\s+/).length : [...a.model.replace(/\s/g, "")].length;
+        if ((a.limit.max && len > a.limit.max) || (a.limit.min && len < a.limit.min)) ng(`${at}：解答例が ${len}${a.limit.unit} です（決まりは ${a.limit.min ?? ""}〜${a.limit.max}${a.limit.unit}）`);
+      }
+      // 字数の決まりがある記述（文章で答えるもの）だけ。数式の解答は書き方がいろいろあるので見ない
+      if (!a.limit) continue;
+      for (const r of a.rubric) {
+        if (r.keywords?.length && keywordHits(a.model, r.keywords).length === 0) ng(`${at}：解答例に、採点の手がかりの語がありません（${r.keywords.join("・")}）`);
+      }
+    }
+  }
+}
 
 const seen = new Set<string>();
 for (const e of UNIV_EXAMS) {

@@ -393,7 +393,7 @@ A third approach looks less at blame and more at learning. In aviation, accident
         ["間接疑問", "{{who should be held responsible}}：hold O responsible「Oに責任を負わせる」の受け身。"],
       ], U.kandai),
     EX("ex-gap", 3, "本文中の the \"handover gap\" とはどのような問題か。説明せよ。", 50,
-      "自動運転の車を見張るよう言われた人がすぐ集中を失い、警告が鳴っても状況を理解して対応するまでに時間がかかりすぎる問題。",
+      "自動運転の車を見張る人がすぐ集中を失い、警告が鳴っても対応するまでに時間がかかりすぎる問題。",
       exRubric(["監視役の人がすぐ集中を失うことを書いている", ["集中", "見張", "監視"]], ["警告後、状況を理解して対応するのが間に合わないことを書いている", ["警告", "時間", "間に合わ", "遅"]]),
       "呼び名（this problem）の直前の数文が内容", [
         ["原因", "people who are told to monitor an automated car {{quickly lose concentration}}。"],
@@ -621,7 +621,7 @@ const fillRubric = (fit: string[]): Rub => [
 /** 会話をふまえた意見の英作文 (10点) */
 const opRubric = (stance: string[]): Rub => [
   ["問いに正面から答え、立場がはっきりしている", 3, stance],
-  ["理由・具体例で支えている（会話の内容をそのまま写していない）", 3, ["because", "For example"]],
+  ["理由・具体例で支えている（会話の内容をそのまま写していない）", 3, ["because", "For example", "so ", "As a result", "If ", "To prevent"]],
   ["文法・語法・つづりの誤りが少ない", 3, []],
   ["語数（30〜50語）を守っている", 1, []],
 ];
@@ -911,14 +911,14 @@ const DATA_LEAD = "次の表を見て、下の問いに英語で答えよ（表�
 const trendRubric = (trend: string[], exc: string[]): Rub => [
   ["表の全体の傾向を正しく読み取っている", 4, trend],
   ["傾向にあてはまらない例を正しく挙げている", 3, exc],
-  ["その理由を自分の考えとして筋道立てて述べている", 3, ["because", "probably", "may"]],
+  ["その理由を自分の考えとして筋道立てて述べている", 3, ["because", "probably", "may", "Perhaps"]],
   ["文法・語法の誤りが少ない", 3, []],
   ["語数（50〜70語）を守っている", 1, []],
 ];
 /** 利点・欠点 (10点) */
 const proRubric = (key: string[]): Rub => [
   ["問われた点（利点／欠点）を一つ、はっきり示している", 3, key],
-  ["理由・具体例で支えている", 3, ["because", "For example"]],
+  ["理由・具体例で支えている", 3, ["because", "For example", "so ", "As a result", "If ", "To prevent"]],
   ["文法・語法・つづりの誤りが少ない", 3, []],
   ["語数（30〜40語）を守っている", 1, []],
 ];

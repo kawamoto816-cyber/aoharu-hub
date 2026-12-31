@@ -803,7 +803,7 @@ The question, then, is not simply whether a machine can care. In the full sense 
 const ES_LEAD = "次の問いについて、あなたの考えを100語程度の英語で述べよ。";
 const esRubric = (stance: string[]): Rub => [
   ["問いに正面から答え、立場・主張がはっきりしている", 4, stance],
-  ["理由・具体例で主張を支え、段落として論理がつながっている", 5, ["First", "For example", "However", "because"]],
+  ["理由・具体例で主張を支え、段落として論理がつながっている", 5, ["First", "For example", "However", "because", "As a result", "In addition"]],
   ["文法・語法・つづりの誤りが少なく、表現が適切", 4, []],
   ["語数（100語程度）を守り、結論でまとめている", 2, []],
 ];

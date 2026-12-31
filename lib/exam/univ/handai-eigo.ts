@@ -603,7 +603,7 @@ Of course, a handful of volunteers cannot solve the problem of waste on their ow
 const ES_LEAD = "次の問いについて、あなたの考えを80語程度の英語で書け。";
 const esRubric = (stance: string[]): Rub => [
   ["問いに正面から答え、立場・主張がはっきりしている", 4, stance],
-  ["理由・具体例で主張を支え、論理がつながっている", 5, ["because", "For example", "However"]],
+  ["理由・具体例で主張を支え、論理がつながっている", 5, ["because", "For example", "However", "For instance", "In addition", "Moreover", "Thanks to", "but", "These"]],
   ["文法・語法・つづりの誤りが少ない", 4, []],
   ["語数（80語程度）を守り、まとまりがある", 2, []],
 ];

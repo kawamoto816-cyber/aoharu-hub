@@ -513,7 +513,7 @@ Today, many laboratories are moving from paper notebooks to electronic ones. The
         ["主節", "{{there is no way of going back to find out what made the difference}}：「何が違いを生んだのかを知るためにさかのぼる方法はない」。"],
       ]),
     WS("ex-b", "下線部(B)のような場合に、元の実験ノートが重要になるのはなぜか。本文に即して説明せよ。", 60,
-      "論文には実験の細部がすべては書かれていないので、再現に必要なのに論文から抜けている情報が元のノートにしか残っていないことがあるから。",
+      "論文には実験の細部がすべては書かれておらず、再現に必要な情報が元のノートにしか残っていないことがあるから。",
       ex(["論文には実験の細部がすべては書かれていないことを書いている", ["論文", "細部", "すべて"]], ["抜けている情報がノートにしか残っていないことを書いている", ["ノート", "しか", "抜けて"]]),
       "直後の In such cases の文が答えの中心", [
         ["問題", "a published paper {{rarely contains every detail}} → 再現できないことがある。"],
@@ -617,7 +617,7 @@ The results have been striking. Recorders have detected rare species in places w
         ["後半", "{{which is why}} researchers have {{turned to}} computer programs {{trained to recognize}} …。"],
       ]),
     WS("ex-b", "下線部(B)で、機械に置きかえられるはずだった専門家がかえって重要になったと言えるのはなぜか。本文に即して説明せよ。", 70,
-      "プログラムは鳴き声の似た種を取り違えたり遠くの声を聞き逃したりするので、プログラムを訓練することにも誤りを直すことにも専門家の判断が必要だから。",
+      "プログラムは似た種の声を取り違えたり、遠くの声を聞き逃したりするので、その訓練にも誤りの修正にも、専門家の判断が必要だから。",
       ex(["プログラムを訓練し、誤りを直すのに専門家の判断が必要なことを書いている", ["訓練", "直す", "修正", "判断"]], ["プログラムが似た種を取り違えたり聞き逃したりすることを書いている", ["似た", "取り違え", "混同", "聞き逃"]]),
       "For this reason の this（前の文）と、直後の文の両方を使う", [
         ["理由", "直前：{{confuse two species with similar calls}}・{{miss a bird}} far from the microphone。"],
