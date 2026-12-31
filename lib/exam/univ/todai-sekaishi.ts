@@ -1,4 +1,5 @@
 import type { UnivExam } from "./types";
+import { TODAI_SEKAISHI_TASU } from "./rekishi-ronjutsu-tasu";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, QuestionB, QuestionC } from "@/lib/moshi/types";
 
@@ -578,5 +579,5 @@ export const U_TODAI_SEKAISHI: UnivExam = {
     { title: "第2問　地域とテーマの小論述", lead: LEAD2, count: [3, 3], mix: [0, 0.4, 0.6], points: 21, prefer: "material", poolTag: TAG(2) },
     { title: "第3問　一問一答", lead: LEAD3, count: [10, 10], mix: [0.3, 0.5, 0.2], points: 14, prefer: "material", poolTag: TAG(3) },
   ],
-  pool: [...S1, ...S2, ...S3],
+  pool: [...S1, ...S2, ...S3, ...TODAI_SEKAISHI_TASU],
 };

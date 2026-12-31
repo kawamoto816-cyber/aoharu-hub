@@ -1,4 +1,5 @@
 import type { UnivExam } from "./types";
+import { HITOTSUBASHI_SEKAISHI_TASU } from "./rekishi-ronjutsu-tasu";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, QuestionC } from "@/lib/moshi/types";
 
@@ -673,5 +674,5 @@ export const U_HITOTSUBASHI_SEKAISHI: UnivExam = {
     { title: "第2問　近代の欧米", lead: LEAD, count: [2, 2], mix: [0, 0.4, 0.6], points: 33, prefer: "material", poolTag: TAG2 },
     { title: "第3問　アジアと近現代", lead: LEAD, count: [2, 2], mix: [0, 0.4, 0.6], points: 33, prefer: "material", poolTag: TAG3 },
   ],
-  pool: [...S1, ...S2, ...S3],
+  pool: [...S1, ...S2, ...S3, ...HITOTSUBASHI_SEKAISHI_TASU],
 };

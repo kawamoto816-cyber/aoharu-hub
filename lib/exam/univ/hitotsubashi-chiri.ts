@@ -1,3 +1,4 @@
+import { HITOTSUBASHI_CHIRI_RON } from "./chiri-ronjutsu-tasu";
 import { HITOTSUBASHI_CHIRI_TASU2 } from "./kokuritsu-tasu-3";
 import { HITOTSUBASHI_CHIRI_TASU } from "./kokuritsu-tasu";
 import type { UnivExam } from "./types";
@@ -589,5 +590,5 @@ export const U_HITOTSUBASHI_CHIRI: UnivExam = {
     { title: "第2問　地誌", lead: LEAD, count: [4, 4], mix: [0, 0.5, 0.5], points: 33, prefer: "material", poolTag: TAG(2) },
     { title: "第3問　国家と人の移動", lead: LEAD, count: [3, 3], mix: [0, 0, 1], points: 33, prefer: "material", poolTag: TAG(3) },
   ],
-  pool: [...S1, ...S2, ...S3, ...HITOTSUBASHI_CHIRI_TASU, ...HITOTSUBASHI_CHIRI_TASU2],
+  pool: [...S1, ...S2, ...S3, ...HITOTSUBASHI_CHIRI_TASU, ...HITOTSUBASHI_CHIRI_TASU2, ...HITOTSUBASHI_CHIRI_RON],
 };
