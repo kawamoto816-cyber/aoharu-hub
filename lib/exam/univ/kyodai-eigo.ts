@@ -1,4 +1,5 @@
 import type { UnivExam } from "./types";
+import { KYODAI_EIGO_KIJUTSU } from "./eigo-kijutsu-tasu";
 import type { ExamPoolSection } from "../pool/types";
 import type { QuestionB, Skill, SolutionStep } from "@/lib/moshi/types";
 
@@ -801,5 +802,5 @@ export const U_KYODAI_EIGO: UnivExam = {
     { title: "第3問　和文英訳", lead: TR_LEAD, count: [2, 2], mix: [0, 0.4, 0.6], points: 25, prefer: "material", poolTag: "kyodai-eigo:3" },
     { title: "第4問　条件英作文", lead: ES_LEAD, count: [1, 1], mix: [0, 0.4, 0.6], points: 25, prefer: "material", poolTag: "kyodai-eigo:4" },
   ],
-  pool: [...P1, ...P2, ...P3, ...P4],
+  pool: [...P1, ...P2, ...P3, ...P4, ...KYODAI_EIGO_KIJUTSU],
 };
