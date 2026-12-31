@@ -1610,6 +1610,45 @@ B：{{ウ　それなら、弟も誘ってみるね。人手は多いほうが�
       ["経験", "現在完了で {{have ever waited days for a reply to a letter}}。"],
     ]),
   ], 2),
+  // 2027-01-01：和文英訳の題を6つにした（第1〜6回がぜんぶちがう題になるように。文章は書き下ろし）
+  wsec(4, "tr-seat", U.wabun, "会話文の和文英訳（図書館の自習席）", TR_LEAD, {
+    lang: "ja",
+    body: `同じ学校の二人の会話。
+A：最近、図書館の自習席がいつもいっぱいだね。
+B：そうなんだ。{{ア　開館の三十分前に並ばないと、席が取れないこともあるよ。}}
+A：{{イ　家で勉強すればいいのに、と母にはいつも言われるんだけど。}}
+B：{{ウ　まわりの人が集中しているのを見ると、自分もがんばろうという気になるんだよね。}}`,
+  }, [
+    TR("a", 2, "ア", "Sometimes you can't get a seat unless you line up thirty minutes before the library opens.", ["There are times when you cannot find a seat if you don't get in line half an hour before opening time."], trRubric(["can't get", "unless"], ["line up", "before the library opens"], ["三十分前", "席が取れない", "こともある"]), "「～しないと…ない」は unless か if … not", [
+      ["条件", "並ばないと＝ {{unless you line up}} / if you don't line up。"],
+      ["こともある", "{{Sometimes}} … / There are times when …。"],
+    ]),
+    TR("i", 2, "イ", "My mother always tells me that I could just study at home, though.", ["My mother keeps saying, \"Why don't you simply study at home?\""], trRubric(["tells me that", "could"], ["just", "at home", "though"], ["家で勉強すればいい", "母に言われる"]), "「言われる」は、言う人を主語にすると書きやすい", [
+      ["主語", "母に言われる＝ {{My mother tells me}} that …（能動で書く）。"],
+      ["すればいいのに", "{{I could just}} study at home：could で「〜できるのに」。"],
+    ]),
+    TR("u", 3, "ウ", "When I see the people around me concentrating, I feel like working hard, too.", ["Seeing others around me concentrate makes me want to do my best as well."], trRubric(["see", "concentrating", "feel like"], ["the people around me", "work hard"], ["集中しているのを見る", "がんばろうという気になる"]), "see＋O＋-ing で「Oが〜しているのを見る」", [
+      ["知覚動詞", "{{see the people around me concentrating}}。"],
+      ["気になる", "〜したい気になる＝ {{feel like -ing}} / makes me want to do。"],
+    ]),
+  ], 2),
+  wsec(4, "tr-failure", U.wabun, "論評文の和文英訳（失敗を語る）", TR_LEAD, {
+    lang: "ja",
+    body: `{{ア　成功した人の話は数多く語られるが、失敗した人の話を聞く機会はめったにない。}}しかし、同じ失敗をくり返さないためには、後者のほうが役に立つことが多い。{{イ　ある会社では、うまくいかなかった企画について、だれも責めずに話し合う場を月に一度設けているという。}}{{ウ　失敗を隠さずに共有できるかどうかが、組織の強さを決めるのかもしれない。}}`,
+  }, [
+    TR("a", 2, "ア", "Many stories of successful people are told, but we seldom have a chance to hear from those who have failed.", ["While we hear countless stories about people who succeeded, we rarely get the opportunity to listen to those who failed."], trRubric(["are told", "but", "seldom"], ["have a chance to", "those who have failed"], ["数多く語られる", "めったにない"]), "「めったに〜ない」は seldom・rarely", [
+      ["受け身", "語られる＝ {{are told}}。"],
+      ["人々", "失敗した人＝ {{those who have failed}}。"],
+    ]),
+    TR("i", 3, "イ", "I hear that one company holds a meeting once a month where people discuss projects that did not go well without blaming anyone.", ["One company is said to set aside time once a month to talk, without blaming anybody, about plans that failed."], trRubric(["I hear that", "where", "without blaming"], ["once a month", "go well", "discuss"], ["うまくいかなかった企画", "責めずに", "月に一度"]), "「～という」は I hear that／is said to", [
+      ["伝聞", "{{I hear that}} … / One company {{is said to}} …。"],
+      ["責めずに", "{{without blaming anyone}}。discuss は about をつけない。"],
+    ]),
+    TR("u", 3, "ウ", "Whether failures can be shared without being hidden may determine how strong an organization is.", ["It may be whether its members can share their failures openly that decides the strength of an organization."], trRubric(["Whether", "may determine"], ["share", "without being hidden", "organization"], ["共有できるかどうか", "組織の強さ", "かもしれない"]), "「～かどうか」を主語にするなら Whether …（if は不可）", [
+      ["主語", "{{Whether failures can be shared}} … が主語（単数あつかい）。"],
+      ["強さ", "組織の強さ＝ {{how strong an organization is}} / the strength of …。"],
+    ]),
+  ], 2),
 ];
 
 // =====================================================================
@@ -1708,6 +1747,47 @@ Some may argue, as Reyes (2021) does, that limited budgets should be used to tea
 For example, a club in a farming town could invite grandparents to teach the local names of vegetables while the children help prepare a meal. Some may argue, like Reyes (2021), that children would be better off spending that time learning English. However, a club that meets once or twice a week would hardly prevent anyone from studying other languages, and learning one language does not stop a child from learning another. Most importantly, such clubs would connect generations and give children pride in where they come from.`, ["Okonkwo (2019)", "Reyes (2021)"], "「日常で使う場」をつくる提案にする", [
       ["提案", "録音ではなく、子どもと話者が{{実際に話す場}}をつくる。"],
       ["反論", "「英語の時間が減る」に、{{週1〜2回}}なら妨げにならないと答える。"],
+    ]),
+  ], 1),
+  // 2027-01-01：自由英作文の題を6つにした（資料の見解と著者名は、この問題のために作った架空のもの）
+  wsec(5, "es-cash", U.jiyu, "自由英作文（現金を受け取らない店）", ES_LEAD, {
+    lang: "en",
+    title: "Two Views on Shops That Do Not Accept Cash",
+    body: `View 1 — Halloran (2020): Handling cash costs shops time and money. It must be counted, stored and carried to the bank, and it attracts theft. Customers also pay faster with cards or phones. Shops should be free to stop accepting cash if they wish.
+
+View 2 — Amadi (2022): Not everyone can pay electronically. Some elderly people, children and people without bank accounts depend on cash, and electronic systems stop working during power cuts and disasters. A shop that refuses cash is refusing some of its customers.`,
+  }, [
+    ES("opinion", 3, "Should shops be allowed to refuse cash payments?", `I believe that shops which sell everyday necessities should not be allowed to refuse cash. Amadi (2022) points out that some people, such as the elderly, children and those without bank accounts, cannot pay electronically, so a cashless shop in effect turns them away. I agree, because buying food or medicine is not a luxury that people can simply give up.
+
+For example, if a strong earthquake cuts off electricity for two days, card readers and phone payments stop working, and only shops that accept cash can sell water and batteries. Some may argue, as Halloran (2020) does, that counting and storing cash is expensive and that owners should be free to decide how they are paid. However, a shop open to the public has a responsibility to serve the public, and the cost of keeping one cash register is small compared with the harm of excluding customers. In my view, shops should be free to encourage electronic payment, but not to make it the only choice.`, ["Amadi (2022)", "Halloran (2020)"], "全部に反対せず、範囲をしぼって主張する", [
+      ["範囲", "{{shops which sell everyday necessities}} にしぼると、主張が守りやすい。"],
+      ["反論", "Halloran の「費用」に、{{レジ1台の費用は小さい}}と答える。"],
+    ]),
+    ES("policy", 2, "What can be done so that people who are not used to electronic payment are not left behind? Propose one measure and explain why it would work.", `In my view, the best measure is for local governments to hold free practice sessions at community centers, where people who have never used electronic payment can try it with small amounts of money. Amadi (2022) warns that some elderly people and others depend on cash and may be shut out when shops stop accepting it. I agree, but I think the main reason they avoid cards and phones is fear of making a mistake, not lack of ability.
+
+For example, a session could let participants buy a cup of tea with a phone while a volunteer stands beside them and explains each step. Some may argue, as Halloran (2020) suggests, that shops should simply be free to go cashless and that customers will learn by themselves. However, people rarely learn something new while a line of impatient customers is waiting behind them. A calm place to practice would give them confidence, and shops would benefit too, because payments would become faster without anyone being turned away.`, ["Amadi (2022)", "Halloran (2020)"], "原因（こわさ）を言ってから、対策を出す", [
+      ["原因", "使わない理由は {{fear of making a mistake}} → だから練習の場。"],
+      ["両方の利益", "客は{{自信}}、店は{{速い支払い}}：反対側にも得がある、と示す。"],
+    ]),
+  ], 1),
+  wsec(5, "es-tourism", U.jiyu, "自由英作文（観光客が多すぎる町）", ES_LEAD, {
+    lang: "en",
+    title: "Two Views on Cities with Too Many Visitors",
+    body: `View 1 — Castellan (2018): Too many visitors damage the very places they come to see. Buses are full, rents rise, and quiet streets become noisy. A city has the right to charge visitors a fee, or to limit their number, in order to protect the daily lives of its residents.
+
+View 2 — Nwosu (2023): Tourism provides jobs and income, especially for small shops and young workers. Fees and limits turn travel into a privilege for the rich, and they simply send visitors, and their money, to other cities.`,
+  }, [
+    ES("opinion", 3, "Should popular tourist cities charge visitors an entrance fee?", `I believe that popular tourist cities should charge day visitors a small entrance fee. Castellan (2018) argues that too many visitors harm the places they come to see, filling buses and pushing up rents, and that a city may protect the daily lives of its residents. I agree, because the people who live in a city pay for its streets, toilets and garbage collection, while day visitors use them for free.
+
+For example, if a city charged each day visitor about five hundred yen, it could use the money to run extra buses and clean crowded areas. Some may argue, as Nwosu (2023) does, that fees turn travel into a privilege for the rich and drive customers away from small shops. However, a fee no higher than the price of a cup of coffee would hardly stop anyone who has already paid for a train ticket. In my view, a modest fee is a fair way to share the costs of tourism, as long as the city explains clearly how the money is spent.`, ["Castellan (2018)", "Nwosu (2023)"], "金額の例を出すと、反論に答えやすい", [
+      ["根拠", "住民は{{道・トイレ・ごみ}}の費用を払い、日帰り客は{{無料}}で使う。"],
+      ["反論", "Nwosu の「金持ちだけの旅」に、{{コーヒー1杯ほど}}の額だと答える。"],
+    ]),
+    ES("policy", 2, "Propose one measure, other than charging a fee, to reduce the problems caused by too many tourists, and explain why it would work.", `In my view, the most effective measure is to spread visitors out by time, using a free reservation system for the most crowded places. Castellan (2018) points out that too many visitors spoil the places they come to see and make daily life hard for residents. However, the problem is usually not the total number of tourists but the fact that they all arrive at the same spot at the same hour.
+
+For example, a famous temple could accept two hundred visitors every thirty minutes and show on its website which times are still open. People who cannot get a morning ticket would come in the late afternoon or visit a less famous place nearby. Some may argue, like Nwosu (2023), that any limit will send tourists elsewhere and hurt local shops. However, a reservation system does not reduce the number of visitors in a day; it only prevents them from coming all at once. Shops would in fact gain customers at quiet hours, and residents could use their buses again.`, ["Castellan (2018)", "Nwosu (2023)"], "問題を「数」ではなく「集中」ととらえ直す", [
+      ["とらえ直し", "not {{the total number}} but … {{the same spot at the same hour}}。"],
+      ["反論", "予約制は{{1日の人数をへらさない}}：店の客はへらない、と答える。"],
     ]),
   ], 1),
 ];
