@@ -1,3 +1,4 @@
+import { HANDAI_NIHONSHI_TASU } from "./nihonshi-ronjutsu-tasu-2";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { QuestionC } from "@/lib/moshi/types";
@@ -467,5 +468,5 @@ export const U_HANDAI_NIHONSHI: UnivExam = {
     { title: "第3問　近世（200字論述）", lead: LEAD, count: [1, 1], mix: [0, 0.4, 0.6], points: 25, prefer: "material", poolTag: TAG(3) },
     { title: "第4問　近現代（200字論述）", lead: LEAD, count: [1, 1], mix: [0, 0.4, 0.6], points: 25, prefer: "material", poolTag: TAG(4) },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4],
+  pool: [...S1, ...S2, ...S3, ...S4, ...HANDAI_NIHONSHI_TASU],
 };

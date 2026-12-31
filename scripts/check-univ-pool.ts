@@ -37,6 +37,12 @@ for (const e of UNIV_EXAMS) {
         const len = a.limit.unit === "語" ? a.model.trim().split(/\s+/).length : [...a.model.replace(/\s/g, "")].length;
         if ((a.limit.max && len > a.limit.max) || (a.limit.min && len < a.limit.min)) ng(`${at}：解答例が ${len}${a.limit.unit} です（決まりは ${a.limit.min ?? ""}〜${a.limit.max}${a.limit.unit}）`);
       }
+      // 字数を問いの文だけに書いたもの（「100字程度で」など）も、解答例の長さを見る
+      const said = a.limit ? null : q.prompt.match(/([0-9]+)\s*字(程度|以内)/);
+      if (said) {
+        const len = [...a.model.replace(/\s/g, "")].length;
+        if (len > Number(said[1]) * (said[2] === "以内" ? 1 : 1.2)) ng(`${at}：解答例が ${len}字です（問いは ${said[0]}）`);
+      }
       // 字数の決まりがある記述（文章で答えるもの）だけ。数式の解答は書き方がいろいろあるので見ない
       if (!a.limit) continue;
       for (const r of a.rubric) {

@@ -1,3 +1,4 @@
+import { HOKUDAI_NIHONSHI_TASU } from "./nihonshi-ronjutsu-tasu-2";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, QuestionC } from "@/lib/moshi/types";
@@ -689,5 +690,5 @@ export const U_HOKUDAI_NIHONSHI: UnivExam = {
     { title: "第3問　近代", lead: LEAD, count: [3, 3], mix: MIX, points: 25, prefer: "material", poolTag: TAG(3) },
     { title: "第4問　現代", lead: LEAD, count: [3, 3], mix: MIX, points: 25, prefer: "material", poolTag: TAG(4) },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4],
+  pool: [...S1, ...S2, ...S3, ...S4, ...HOKUDAI_NIHONSHI_TASU],
 };

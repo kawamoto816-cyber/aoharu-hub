@@ -1,3 +1,4 @@
+import { NAGOYA_SEKAISHI_TASU3 } from "./sekaishi-ronjutsu-tasu-2";
 import { NAGOYA_SEKAISHI_TASU2 } from "./kokuritsu-tasu-3";
 import { NAGOYA_SEKAISHI_TASU } from "./kokuritsu-tasu-2";
 import type { UnivExam } from "./types";
@@ -607,5 +608,5 @@ export const U_NAGOYA_SEKAISHI: UnivExam = {
     { title: "第3問　中国史", lead: LEAD, count: [3, 3], mix: MIX, points: 25, prefer: "material", poolTag: TAG(3) },
     { title: "第4問　近現代のアジアと世界", lead: LEAD, count: [3, 3], mix: MIX, points: 20, prefer: "material", poolTag: TAG(4) },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4, ...NAGOYA_SEKAISHI_TASU, ...NAGOYA_SEKAISHI_TASU2],
+  pool: [...S1, ...S2, ...S3, ...S4, ...NAGOYA_SEKAISHI_TASU, ...NAGOYA_SEKAISHI_TASU2, ...NAGOYA_SEKAISHI_TASU3],
 };

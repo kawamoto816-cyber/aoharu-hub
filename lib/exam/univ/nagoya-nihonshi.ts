@@ -1,3 +1,4 @@
+import { NAGOYA_NIHONSHI_TASU2 } from "./nihonshi-ronjutsu-tasu-2";
 import { NAGOYA_NIHONSHI_TASU } from "./kokuritsu-tasu-2";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
@@ -618,5 +619,5 @@ export const U_NAGOYA_NIHONSHI: UnivExam = {
     { title: "第3問　近世", lead: LEAD, count: [3, 3], mix: MIX, points: 25, prefer: "material", poolTag: TAG(3) },
     { title: "第4問　近現代", lead: LEAD, count: [3, 3], mix: MIX, points: 20, prefer: "material", poolTag: TAG(4) },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4, ...NAGOYA_NIHONSHI_TASU],
+  pool: [...S1, ...S2, ...S3, ...S4, ...NAGOYA_NIHONSHI_TASU, ...NAGOYA_NIHONSHI_TASU2],
 };
