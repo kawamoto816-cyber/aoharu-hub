@@ -422,6 +422,91 @@ Sophie: I will. ( 6 ) I want to be in the second row.`,
         [["「大切なのは～することだ」を The important thing is to ～／What is important is ～ などで表している", 5, ["important", "matters"]], ["「はっきりさせておく」を be clear about／make clear／know clearly などで表している", 5, ["clear"]], ["「何を伝えたいか」を what I want to say などの間接疑問で表している", 5, ["what i want", "what you want", "what to say"]], ["語順・時制などが正しい", 3, []]],
         "What matters is ～／what I want to say", [["主語", "{{The important thing is}} to … ／ {{What matters is}} to …。"], ["間接疑問", "what I want to say（疑問文の語順にしない）。"], ["別解", "What is important is to know clearly what you want to tell people."]], { max: 30, unit: "語" }),
     ]),
+  // 2027-01-01：会話文の題を2つ足した（6回のうち、同じ題に当たる回を減らす。文章は書き下ろし）
+  P(3, "bike", KAIWA, "自転車の工房", L3, "The Bicycle Workshop",
+    `Aya, an exchange student from Japan, visits the student bicycle workshop on campus. Ben, a volunteer, is working there.
+
+Ben: Hi there. ( 1 )
+Aya: Yes, please. I bought this bicycle from a student who was leaving, but the back wheel makes a strange noise.
+Ben: Let me see. Ah, the chain is dry, and the brake is touching the wheel. ( 2 )
+Aya: Only twenty dollars. Was that too much?
+Ben: Not at all. The frame is in good shape. It just hasn't been looked after.
+Aya: Can you fix it today? I'm happy to pay.
+Ben: ( 3 ) This is a workshop, not a shop. We lend you the tools and show you what to do, and you do the work yourself.
+Aya: Myself? I've never repaired anything. ①{{もっと悪くしてしまうのではないかと心配です。}}
+Ben: Everybody says that the first time. ( 4 ) I'll be standing right next to you.
+Aya: All right, I'll try. Where do I start?
+Ben: Turn the bicycle upside down. Now put a little oil on the chain while you turn the pedal. Slowly.
+Aya: Like this? Oh, the noise is getting quieter!
+Ben: See? ( 5 ) Now loosen this screw and move the brake a little to the left.
+Aya: It's done. The wheel turns freely now. I can't believe I did that.
+Ben: You did. ( 6 ) We always need people on Saturdays.
+Aya: I'd like that. Then I can show the next beginner where to put the oil.`,
+    [
+      bl("k1", 1, KAIWA, 1, ["Do you need a hand with that?", "Are you looking for the library?", "Did you come here by bus?", "Is this your first year here?"],
+        ["正しい。Yes, please.（お願いします）と答えて、自転車のぐあいを話している。", "誤り。図書館の話ではない。", "誤り。Yes, please. と合わない。", "誤り。Yes, please. と合わない。"],
+        "Yes, please. で受けられる申し出", [["返事", "{{Yes, please.}} ＝ お願いします。"], ["申し出", "need a hand＝{{手伝い}}がいる。"]]),
+      bl("k2", 1, KAIWA, 2, ["How much did you pay for it?", "How long have you had it?", "How far do you ride every day?", "How often do you clean it?"],
+        ["正しい。「たった20ドルです」と答えている。", "誤り。期間の答えではない。", "誤り。きょりの答えではない。", "誤り。回数の答えではない。"],
+        "答えの単位を見る", [["答え", "Only twenty {{dollars}}."], ["質問", "{{いくら}}はらったか。"]]),
+      bl("k3", 2, KAIWA, 3, ["We don't do repairs for people here.", "We are closed on weekdays.", "We only sell new bicycles.", "We charge fifty dollars an hour."],
+        ["正しい。あとで「ここは工房で、店ではない。道具を貸してやり方を見せるので、自分で直す」と説明している。", "誤り。曜日の話ではない。", "誤り。売る話ではない。", "誤り。お金は取らない（not a shop）。"],
+        "次の文が説明になっている", [["次の文", "This is a workshop, {{not a shop}}."], ["つまり", "かわりに{{直してあげる}}ことはしない。"]]),
+      bl("k4", 2, KAIWA, 4, ["You can't do much harm with a little oil.", "You should buy a new one instead.", "You had better come back next year.", "You must finish within five minutes."],
+        ["正しい。「少しの油で、ひどいことにはならない」。心配する Aya を安心させている。", "誤り。新しいのを買え、では、はげましにならない。", "誤り。来年また来い、では、あとの「となりに立っている」と合わない。", "誤り。急がせる話ではない。"],
+        "心配（I'm afraid …）への返事", [["前", "Everybody says that {{the first time}}."], ["あと", "I'll be standing {{right next to you}}. → 安心させる発言。"]]),
+      bl("k5", 2, KAIWA, 5, ["You're a faster learner than you think.", "You should have asked someone else.", "That's why I told you not to touch it.", "It will probably get worse tomorrow."],
+        ["正しい。音が小さくなったのを受けて、ほめている。", "誤り。うまくいっているので、合わない。", "誤り。さわるなとは言っていない。", "誤り。うまくいっている場面に合わない。"],
+        "See?（ほらね）のあとは、うまくいったことへの一言", [["前", "the noise is getting {{quieter}}!"], ["一言", "自分で思っているより、{{のみこみが早い}}。"]]),
+      bl("k6", 3, KAIWA, 6, ["Why don't you come and help out some time?", "Why didn't you bring your friends?", "Why do you want to sell it?", "Why were you late today?"],
+        ["正しい。「土曜日はいつも人手がいる」と続き、Aya が I'd like that. と答えている。", "誤り。友だちの話ではない。", "誤り。売る話ではない。", "誤り。おくれた話ではない。"],
+        "Why don't you ～?＝～しませんか（さそい）", [["あと", "We always {{need people}} on Saturdays."], ["返事", "{{I'd like that.}} → さそいを受けている。"]]),
+      wr("kw", 3, WABUN, "下線部①の日本語を英語に訳せ。", "I'm afraid I will make it worse.",
+        [["「～ではないかと心配です」を I'm afraid (that) ～／I'm worried (that) ～ などで表している", 5, ["afraid", "worried"]], ["「もっと悪くする」を make it worse などで表している", 5, ["worse"]], ["これからのことを will／might などで表している", 5, ["will", "might", "may"]], ["語順などが正しい", 3, []]],
+        "I'm afraid (that) S will ～", [["心配", "{{I'm afraid (that)}} … ／ {{I'm worried (that)}} …。"], ["中身", "I will {{make it worse}}（make O C：O を C にする）。"], ["別解", "I'm worried that I might make things worse."]], { max: 30, unit: "語" }),
+    ]),
+
+  P(3, "potluck", KAIWA, "持ちよりの夕食会", L3, "The Potluck Dinner",
+    `Kenta is staying with a host family in New Zealand. He is talking with his host mother, Mrs. Grant, in the kitchen.
+
+Kenta: Mrs. Grant, my class is having a potluck dinner on Friday. ( 1 )
+Mrs. Grant: It's a party where everyone brings a dish to share. Nobody has to cook everything alone.
+Kenta: I see. Then I have to bring something too. But I can only make instant noodles.
+Mrs. Grant: ( 2 ) What did your family eat at home when you were small?
+Kenta: My grandmother often made rice balls. She put salted salmon inside.
+Mrs. Grant: That sounds perfect. ( 3 )
+Kenta: Just rice, salt, fish and dried seaweed. But I've never made them without her.
+Mrs. Grant: Then call her tonight and ask. ①{{彼女は、あなたから頼られたら、きっと喜びますよ。}}
+Kenta: Maybe. It's early morning in Japan now, though. ( 4 )
+Mrs. Grant: Good idea. Now, how many people are coming?
+Kenta: About twenty. Do I have to make twenty rice balls?
+Mrs. Grant: ( 5 ) People take a little of everything. Twelve small ones will be plenty.
+Kenta: That's a relief. Could I use the kitchen on Thursday evening to practice?
+Mrs. Grant: Of course. ( 6 ) I've always wanted to learn.
+Kenta: Then you'll be my first student, and my first customer.`,
+    [
+      bl("t1", 1, KAIWA, 1, ["What exactly is that?", "Where is it held?", "Who is going to come?", "When does it start?"],
+        ["正しい。Mrs. Grant が、potluck とは何かを説明している。", "誤り。場所の答えではない。", "誤り。人の答えではない。", "誤り。時刻の答えではない。"],
+        "答えが、ことばの説明になっている", [["答え", "It's a party {{where everyone brings a dish}} to share."], ["質問", "それは{{何}}ですか。"]]),
+      bl("t2", 2, KAIWA, 2, ["I'm sure you can do better than that.", "Then you had better stay home.", "Instant noodles are my favorite.", "You should ask your teacher to cancel it."],
+        ["正しい。「もっといいものが作れるはず」と言って、子どものころ家で食べたものをたずねている。", "誤り。家にいろ、では、あとの質問と合わない。", "誤り。あとで別の料理をさがしている。", "誤り。中止の話ではない。"],
+        "あとの質問につながる一言", [["あと", "What did your family eat {{at home}} when you were small?"], ["つまり", "ほかに作れそうなものを、いっしょに{{さがす}}。"]]),
+      bl("t3", 1, KAIWA, 3, ["What do you need to make them?", "How do you say that in Japanese?", "Why don't you like them?", "Where did she live?"],
+        ["正しい。「米・塩・魚・のりだけです」と材料を答えている。", "誤り。言い方の答えではない。", "誤り。きらいだとは言っていない。", "誤り。場所の答えではない。"],
+        "答えにならんでいるものを見る", [["答え", "Just {{rice, salt, fish and dried seaweed}}."], ["質問", "作るのに{{何がいる}}か。"]]),
+      bl("t4", 2, KAIWA, 4, ["I'll send her a message and call her later.", "I'll forget about the whole thing.", "I'll ask her to come here on Friday.", "I'll buy some at the supermarket instead."],
+        ["正しい。日本はいま早朝なので、先にメッセージを送って、あとで電話する。Good idea. と合う。", "誤り。Good idea. と合わない。", "誤り。時差の話とつながらない。", "誤り。あとで作る数の相談をしている。"],
+        "though（でも）のあとの解決策", [["問題", "It's {{early morning}} in Japan now."], ["解決", "先にメッセージ、{{あとで}}電話。"]]),
+      bl("t5", 2, KAIWA, 5, ["You don't need one for each person.", "You need at least forty.", "You should make one for each teacher.", "You had better bring nothing."],
+        ["正しい。「みんな、少しずつ取る。小さいのが12こあれば十分」と続く。", "誤り。40こでは、あとの「12こで十分」と合わない。", "誤り。先生の話ではない。", "誤り。何も持っていかない、ではない。"],
+        "あとの数（twelve）と合うもの", [["質問", "Do I have to make {{twenty}} rice balls?"], ["答え", "1人に1こは{{いらない}} → {{Twelve}} small ones will be plenty."]]),
+      bl("t6", 3, KAIWA, 6, ["As long as you let me help.", "As long as you clean the garden.", "Unless you make rice balls.", "Even though I hate cooking."],
+        ["正しい。「わたしにも手伝わせてくれるなら」。あとの「ずっと習いたかった」とつながる。", "誤り。庭の話ではない。", "誤り。おにぎりを作る練習なので、意味が通らない。", "誤り。「ずっと習いたかった」と合わない。"],
+        "as long as ～＝～するなら（条件）", [["あと", "I've always wanted to {{learn}}."], ["条件", "台所は使ってよい。ただし、{{手伝わせて}}ほしい。"]]),
+      wr("tw", 3, WABUN, "下線部①の日本語を英語に訳せ。", "I'm sure she will be glad if you ask her for help.",
+        [["「きっと～しますよ」を I'm sure ～／She will surely ～ などで表している", 5, ["sure", "surely", "certainly"]], ["「喜ぶ」を be glad／be happy／be pleased などで表している", 5, ["glad", "happy", "pleased"]], ["「あなたから頼られたら」を if you ask her for help／if you rely on her などで表している", 5, ["ask her", "rely on", "depend on"]], ["語順・時制などが正しい", 3, []]],
+        "I'm sure S will ～／if you ask …", [["きっと", "{{I'm sure}} she will … ／ She will {{surely}} …。"], ["条件", "{{if you ask her for help}}（条件の文の中は現在形）。"], ["別解", "She will surely be happy if you rely on her."]], { max: 30, unit: "語" }),
+    ]),
 ];
 
 export const U_DOSHISHA_EIGO: UnivExam = {
