@@ -6,13 +6,41 @@ import { SENSEI_DOCS, senseiHref } from "@/lib/learn/sensei";
 import { CopyBox } from "@/components/season/CopyBox";
 import { LECTURES } from "@/lib/lecture";
 import { LINK_GUIDE } from "@/lib/season/flags";
+import { Poster, type PosterStep } from "@/components/toc/OnePage";
+import { TeacherPriceMap } from "@/components/toc/TeacherPriceMap";
+import { FigHandout, FigPick, FigReport, FigRoster, FigScore, FigThree } from "@/components/toc/figs";
+import { TRIAL } from "@/lib/donyu/content";
+import { PLAN_NAME, SEAT_KEYS, SEATS } from "@/lib/team-pass/pricing";
+import { siteNumbers } from "@/lib/toc/numbers";
 
-// /learn/sensei: 先生・学校向けの無料のひな形 3 種の入口。
+// /learn/sensei: 先生の方へ（学校・塾・教室）。
+//   2026-11-30：先生・学校向けの無料のひな形 3 種の入口として作った。
+//   2026-12-31：じゅんさんの依頼「わかりにくい。料金体系もアップデートして」で、作り直した。
+//     上から：ひとこと → 1枚でわかる使い方（6こま）→ 料金のしくみ（図：0円の土台＋教室版）→ 無料のひな形 → 道具 → 使い方の決まり → 学校で使うとき。
+//     値段は lib/team-pass/pricing.ts、お試しの形は lib/donyu/content.ts から読む（ここに数字を書かない）。
+//     書き方の決まり：事実だけ。成績・合格は約束しない。「無料」には「一部の機能は有料」を添える。学校あての文には「対面での指導は行っていない」「出席の扱いは校長先生のご判断」。
 const URL = "https://app.bluespring.co.jp/learn/sensei";
-const TITLE =
-  "先生向けの無料のひな形｜授業ガイド・保護者へのお知らせ・学校に出す記録｜アオハルラーン｜アオハルOS";
+const TITLE = "先生の方へ｜授業での使い方・無料のひな形・教室版の料金｜アオハルラーン｜アオハルOS";
 const DESC =
-  "アオハルラーンを授業や家庭学習で使う先生へ。授業で使う1枚ガイド、保護者向けお知らせのひな形、学校に出す記録のひな形を、無料で印刷・PDF保存できます。登録は要りません。";
+  "アオハルラーンを授業や家庭学習で使う先生へ。プリントを配る・教室の画面に映すことは、申し込みなしでできます（無料。一部の機能は有料）。授業で使う1枚ガイド・保護者向けお知らせ・学校に出す記録のひな形と、生徒さんの進み具合を見る「教室版」の料金を、1ページにまとめました。";
+
+const fig = "block h-auto w-full";
+const MIN_SEAT = Math.min(...SEAT_KEYS.map((k) => SEATS[k].price));
+const STEPS: PosterStep[] = [
+  { fig: <FigPick className={fig} />, title: "単元を、えらぶ", text: "学年と教科から。登録も、申し込みも要りません。", pill: "free", label: "0円" },
+  { fig: <FigHandout className={fig} />, title: "配る・映す", text: "プリントを印刷して配る。図解を、教室の画面に映す。", pill: "free", label: "0円" },
+  { fig: <FigThree className={fig} />, title: "生徒さんが、学ぶ", text: "ためす → わかる → 教える。タブレットやスマホで、登録なしでも。", pill: "free", label: "0円" },
+  { fig: <FigScore className={fig} />, title: "たしかめる", text: "単元模試と入試の形の模試は、画面で自動採点。紙の確認テスト（答えつき）も作れます。", pill: "free", label: "0円" },
+  { fig: <FigRoster className={fig} />, title: "進み具合を、見る", text: "招待コードを配ると、先生用のページに、生徒さんの一覧が出ます。", pill: "paid", label: PLAN_NAME },
+  { fig: <FigReport className={fig} />, title: "保護者に、伝える", text: "月ごとの学習レポート（1枚）と、報告文の下書きを作れます。", pill: "paid", label: PLAN_NAME },
+];
+const JUMPS: [string, string, boolean?][] = [
+  ["#tsukaikata", "1枚でわかる使い方", true],
+  ["#ryokin", "料金のしくみ"],
+  ["#hinagata", "無料のひな形"],
+  ["#dogu", "授業の道具"],
+  ["#riyo", "使い方の決まり"],
+];
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -27,17 +55,54 @@ export default function Page() {
       crumbs={[
         { href: "/", label: "アオハルOS" },
         { href: "/learn", label: "まなぶ" },
-        { label: "先生向けのひな形" },
+        { label: "先生の方へ" },
       ]}
     >
-      <h1 className="m-0 text-[28px] font-black leading-[1.35]">
-        先生向けの、無料のひな形
+      <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">先生の方へ（学校・塾・教室）</p>
+      {/* 2行め（14字）が、せまい画面ではみ出さない大きさに */}
+      <h1 className="m-0 mt-1 text-[min(27px,6.4vw)] font-black leading-[1.35] sm:text-[34px]">
+        <span className="whitespace-nowrap">授業で配る・映すは、0円。</span>
+        <wbr />
+        <span className="whitespace-nowrap">
+          進み具合を見るなら、<span className="bg-[linear-gradient(transparent_62%,#FFE45C_62%)]">{PLAN_NAME}</span>。
+        </span>
       </h1>
-      <p className="m-0 mt-3 max-w-[640px] text-[14px] leading-[1.9]">
+      <p className="m-0 mt-3 max-w-[720px] text-[14.5px] leading-[1.9] text-[#3A3D55]">
+        図解の授業・プリント・確認テストは、授業や宿題に、申し込みなしで使えます（無料。一部の機能は有料です）。生徒さんの進み具合を一覧で見たい・課題を出したいときは、「{PLAN_NAME}」（生徒1人 月{MIN_SEAT}円から・先生は無料・{TRIAL.days}日間の無料お試し）があります。
+      </p>
+      <p className="m-0 mt-3 flex flex-wrap gap-2 print:hidden">
+        {JUMPS.map(([href, label, main]) => (
+          <a key={href} href={href} className={`inline-flex min-h-[44px] items-center rounded-full border-2 border-[#15172B] px-4 text-[13.5px] font-black text-[#15172B] no-underline ${main ? "bg-[#FFE45C] shadow-[3px_3px_0_#15172B]" : "bg-white"}`}>
+            {label} ↓
+          </a>
+        ))}
+      </p>
+
+      {/* 1枚でわかる使い方 */}
+      <div id="tsukaikata" className="mt-7 max-w-[860px] scroll-mt-4">
+        <Poster
+          id="sensei-ichimai"
+          title="授業での使い方"
+          steps={STEPS}
+          wide
+          foot={`1〜4は、申し込みなし・0円です（のせるときは、出典を書いてください）。5・6は「${PLAN_NAME}」（生徒1人 月${MIN_SEAT}円から・先生は無料）。${TRIAL.days}日間の無料お試しがあります。`}
+        />
+      </div>
+
+      {/* 料金のしくみ（図） */}
+      <div id="ryokin" className="mt-9 max-w-[860px] scroll-mt-4">
+        <TeacherPriceMap units={siteNumbers().lecture} />
+      </div>
+
+      {/* 無料のひな形（3種） */}
+      <h2 id="hinagata" className="m-0 mt-10 scroll-mt-4 text-[21px] font-black leading-snug">
+        先生向けの、無料のひな形
+      </h2>
+      <p className="m-0 mt-2 max-w-[640px] text-[14px] leading-[1.9]">
         アオハルラーンを授業や家庭学習で使うときの資料です。開いて【
         】の欄を画面で書きこみ、そのまま印刷するか、PDFで保存して配ってください。登録は要りません。
       </p>
-      <ul className="m-0 mt-6 grid list-none gap-3 p-0 sm:grid-cols-3">
+      <ul className="m-0 mt-4 grid max-w-[860px] list-none gap-3 p-0 sm:grid-cols-3">
         {SENSEI_DOCS.map((d) => (
           <li key={d.slug}>
             <Link
@@ -61,7 +126,7 @@ export default function Page() {
         ))}
       </ul>
       {/* 授業・宿題・学級で使える道具（2026-12-20 第5便 M5）。どれも無料・登録なしのページへの案内だけ。使い方の決まりは、下の「使い方」のまま */}
-      <section aria-labelledby="dogu-h" className="mt-10 max-w-[640px]">
+      <section id="dogu" aria-labelledby="dogu-h" className="mt-10 max-w-[640px] scroll-mt-4">
         <h2 id="dogu-h" className="m-0 text-[18px] font-black">
           授業・宿題・学級で使える道具
         </h2>
@@ -133,8 +198,19 @@ export default function Page() {
           </div>
         )}
       </section>
+      {/* 学校で使うとき（学校あての文の決まり：対面での指導は行っていない・出席の扱いは校長先生のご判断） */}
+      <section id="gakko" aria-labelledby="gakko-h" className="mt-6 max-w-[640px] scroll-mt-4 rounded-[16px] border-[1.5px] border-[#15172B] bg-[#F7F6F1] p-5">
+        <h2 id="gakko-h" className="m-0 text-[16px] font-black">
+          学校で使うとき
+        </h2>
+        <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[13.5px] leading-[1.8]">
+          <li>アオハルOSは、生徒さんが自分の端末で使う学習の場で、対面での指導は行っていません。</li>
+          <li>在籍する学校での出席の扱いは、校長先生のご判断になります。</li>
+          <li>生徒さんの名簿の提出は要りません。授業で配る・映すだけなら、生徒さんの登録も要りません。</li>
+        </ul>
+      </section>
       <p className="m-0 mt-8 text-[13px] leading-[1.8] text-[#3A3D55]">
-        先生用のページで生徒さんの進み具合を見る・課題を出すしくみ（教室版）は、
+        先生用のページで生徒さんの進み具合を見る・課題を出すしくみ（{PLAN_NAME}）は、
         <Link href="/donyu" className="font-bold text-[#1533B8] underline underline-offset-2">
           塾・教室・学校向け 導入のご案内
         </Link>

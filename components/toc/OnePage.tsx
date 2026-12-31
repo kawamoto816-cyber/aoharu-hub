@@ -10,14 +10,15 @@ import { FigCard, FigFork, FigPick, FigScore, FigSend, FigThree } from "./figs";
 // アオハル プラスルームの公開のあと（TOC_LIVE.plusRoom）にだけ、呼ぶ側が出す。値は lib/toc/price-map.ts。
 // 生徒も見る面（start）には、値段を書かない（値段は、下の「料金のしくみ」と、保護者の方のページに）。
 
-type Pill = "free" | "trial" | "paid";
-interface Step {
+export type Pill = "free" | "trial" | "paid";
+export interface PosterStep {
   fig: ReactNode;
   title: string;
   text: string;
   pill: Pill;
   label: string;
 }
+type Step = PosterStep;
 
 const PILL: Record<Pill, string> = {
   free: "bg-[#E7F6EC] text-[#11643A]",
@@ -47,28 +48,34 @@ function steps(face: "start" | "parent", d: PriceMapData): Step[] {
   ];
 }
 
-export function OnePage({
-  face,
-  d,
+/**
+ * 1枚の形（紺の帯の題 → 番号つきのこま → 下の1行 → その下に置くもの）。こまの中身は、呼ぶ側が決める。
+ * /start・/parents は下の OnePage から、先生のページ（/learn/sensei）は、じかに使う。
+ */
+export function Poster({
+  id,
+  title,
+  steps: list,
+  foot,
   wide = false,
   children,
   className = "",
 }: {
-  face: "start" | "parent";
-  d: PriceMapData;
-  /** 広いページ（/parents）：3つずつ、2段にならべる */
+  id: string;
+  title: string;
+  steps: PosterStep[];
+  /** こまの下の1行（どこまでが0円か、など） */
+  foot: ReactNode;
+  /** 広いページ：3つずつ、2段にならべる */
   wide?: boolean;
-  /** 1枚の下に置くもの（お子さんに送る文とボタン など） */
   children?: ReactNode;
   className?: string;
 }) {
-  const list = steps(face, d);
-  const title = face === "start" ? "アオハルの使い方" : "はじめ方から、届くものまで";
   return (
-    <section aria-labelledby={`ichimai-${face}`} className={`overflow-hidden rounded-[20px] border-2 border-[#15172B] bg-white text-[#15172B] shadow-[4px_4px_0_#15172B] print:shadow-none ${className}`}>
+    <section aria-labelledby={id} className={`overflow-hidden rounded-[20px] border-2 border-[#15172B] bg-white text-[#15172B] shadow-[4px_4px_0_#15172B] print:shadow-none ${className}`}>
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 bg-[#15172B] px-3.5 py-2.5 text-white sm:px-4">
         <span className="rounded-full bg-[#FFE45C] px-2.5 py-0.5 text-[11.5px] font-black text-[#15172B]">1枚でわかる</span>
-        <h2 id={`ichimai-${face}`} className="m-0 text-[18px] font-black leading-snug">
+        <h2 id={id} className="m-0 text-[18px] font-black leading-snug">
           {title}
         </h2>
       </div>
@@ -85,12 +92,41 @@ export function OnePage({
           </li>
         ))}
       </ol>
-      <p className="m-0 border-t border-[#15172B]/15 bg-[#FBF8EE] px-3.5 py-2.5 text-[12.5px] font-bold leading-relaxed sm:px-4 print:bg-white">
-        {face === "start"
-          ? `1〜4は、ずっと0円です。5・6は「${d.plus.name}」の機能で、無料登録から${d.plus.trialDays}日のあいだ使えます。そのあとのことは、下の「料金のしくみ」に書いています。`
-          : `1〜5は、0円です。料金がかかるのは、6で「つづける」をえらんだときだけ（月${d.plus.monthly}円・税込。家族プラン 月${d.plus.family}円・1年パス ${d.plus.year}円）。`}
-      </p>
+      <p className="m-0 border-t border-[#15172B]/15 bg-[#FBF8EE] px-3.5 py-2.5 text-[12.5px] font-bold leading-relaxed sm:px-4 print:bg-white">{foot}</p>
       {children && <div className="border-t border-[#15172B]/15 p-3.5 sm:p-4">{children}</div>}
     </section>
+  );
+}
+
+export function OnePage({
+  face,
+  d,
+  wide = false,
+  children,
+  className = "",
+}: {
+  face: "start" | "parent";
+  d: PriceMapData;
+  /** 広いページ（/parents）：3つずつ、2段にならべる */
+  wide?: boolean;
+  /** 1枚の下に置くもの（お子さんに送る文とボタン など） */
+  children?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Poster
+      id={`ichimai-${face}`}
+      title={face === "start" ? "アオハルの使い方" : "はじめ方から、届くものまで"}
+      steps={steps(face, d)}
+      wide={wide}
+      className={className}
+      foot={
+        face === "start"
+          ? `1〜4は、ずっと0円です。5・6は「${d.plus.name}」の機能で、無料登録から${d.plus.trialDays}日のあいだ使えます。そのあとのことは、下の「料金のしくみ」に書いています。`
+          : `1〜5は、0円です。料金がかかるのは、6で「つづける」をえらんだときだけ（月${d.plus.monthly}円・税込。家族プラン 月${d.plus.family}円・1年パス ${d.plus.year}円）。`
+      }
+    >
+      {children}
+    </Poster>
   );
 }

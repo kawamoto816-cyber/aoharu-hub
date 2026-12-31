@@ -9,6 +9,8 @@ import { TSUKKOMI_UNITS } from "@/lib/tsukkomi";
 import { OSHIERU_UNITS } from "@/lib/oshieru";
 import { OSHIERU_LIMITS } from "@/lib/oshieru/limits";
 import { PLUS } from "@/lib/plus/config";
+import { wipeDayLabel } from "@/lib/plus/notice";
+import { PLAN_NAME } from "@/lib/team-pass/pricing";
 import { TOC_LIVE } from "@/lib/toc/flags";
 import { SENSEI_DOCS, SENSEI_HOME, getSenseiDoc } from "@/lib/learn/sensei";
 
@@ -172,6 +174,11 @@ function Guide() {
           オシエルでAIと話す回数には上限があります（登録なし：{per(g.per)}
           {g.n}回、{second}）。登録なしの回数は、同じネットワークからの利用でまとめて数えるため、校内のネットワークではすぐに上限になることがあります。読む・聞く・ツッコむに回数の上限はありません。
         </li>
+        {TOC_LIVE.plusRoom && (
+          <li>
+            学習の記録（読んだ授業・模試の点など）は、お申し込みのない人は、{wipeDayLabel()}から、その日かぎりです（朝{PLUS.dayStartsAtHour}時に消えます）。その日の学習は、「きょうの記録」のカードや、記録用紙（ひな形）で残せます。{PLAN_NAME}の席がある生徒さんは、記録が残ります。
+          </li>
+        )}
         <li>画面は開発中のものをふくみ、表示が変わることがあります。</li>
       </ul>
       <p className={p}>
@@ -212,8 +219,15 @@ function Oshirase() {
           を開くだけで使えます。登録は要りません。
         </li>
         <li>
-          無料で始められます。一部の機能（作文のAI添削など）は有料です。学校からお願いする学習で、有料の機能を使っていただく必要はありません。
+          {TOC_LIVE.plusRoom
+            ? "無料で始められます。一部の機能（学習の記録を残して続けるための部屋、作文のAI添削など）は有料で、保護者の方が申し込んだときだけ、料金がかかります。学校からお願いする学習で、有料の機能を使っていただく必要はありません。"
+            : "無料で始められます。一部の機能（作文のAI添削など）は有料です。学校からお願いする学習で、有料の機能を使っていただく必要はありません。"}
         </li>
+        {TOC_LIVE.plusRoom && (
+          <li>
+            学習の記録（読んだ授業・模試の点など）は、お申し込みがないときは、{wipeDayLabel()}から、その日かぎりです（朝{PLUS.dayStartsAtHour}時に消えます）。授業・ドリル・模試は、そのまま使えます。
+          </li>
+        )}
         <li>
           AIの生徒に説明する「オシエル」の会話は、サーバーに保存されません。お子さまの名前などを入れる必要もありません。
         </li>

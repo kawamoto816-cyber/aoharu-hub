@@ -262,3 +262,32 @@ export function FigRoster({ className = "", title }: FigProps) {
     </svg>
   );
 }
+
+/** 保護者に伝える：月ごとの学習レポート（1枚） */
+export function FigReport({ className = "", title }: FigProps) {
+  return (
+    <svg viewBox="0 0 240 150" className={className} {...base(title)}>
+      <rect x="0" y="0" width="240" height="150" rx="16" fill={PAPER} />
+      <rect x="58" y="12" width="124" height="126" rx="8" fill="#fff" stroke={INK} strokeWidth="3" />
+      <rect x="70" y="24" width="74" height="12" rx="6" fill={YELLOW} stroke={INK} strokeWidth="1.5" />
+      <text x="107" y="34" textAnchor="middle" fontSize="9.5" fill={INK} {...bold}>
+        月のレポート
+      </text>
+      {/* 棒グラフ */}
+      <path d="M72 92 h96" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
+      {[
+        [78, 24],
+        [98, 38],
+        [118, 30],
+        [138, 46],
+      ].map(([x, h], i) => (
+        <rect key={x} x={x} y={90 - h} width="13" height={h} rx="3" fill={i === 3 ? YELLOW : BLUE} stroke={i === 3 ? INK : "none"} strokeWidth="1.5" />
+      ))}
+      {[104, 116, 128].map((y, i) => (
+        <rect key={y} x="72" y={y} width={i === 1 ? 70 : 96} height="6" rx="3" fill={SOFT} />
+      ))}
+      <circle cx="190" cy="34" r="15" fill={GREEN} stroke={INK} strokeWidth="3" />
+      <path d="M183 34 l5 6 l9 -11" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
