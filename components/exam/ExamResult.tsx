@@ -5,7 +5,7 @@ import Link from "next/link";
 import { card } from "@/components/drill/DrillPlay";
 import { canSeeTimeAnalysis, PRICING_HREF } from "@/lib/exam/access";
 import { daimonNo } from "@/lib/exam/daimon-no";
-import { useExamPlan } from "./plan-context";
+import { useExamPlan, useExamQuiet } from "./plan-context";
 import { RootFinderLink } from "@/components/sakanobori/RootFinderLink";
 import type { JudgeResult } from "@/lib/exam/judge";
 
@@ -50,6 +50,9 @@ export function ExamResultPanel({ data }: { data: ExamResultData }) {
   const pct = data.total ? Math.round((data.parts.reduce((a, p) => a + p.score, 0) / data.total) * 100) : 0;
   const plan = useExamPlan();
   const locked = plan !== null && !canSeeTimeAnalysis(plan);
+  // 中学生・小学生が解く型では、見られない人に、ぼかした見本と有料の案内を出さない（スイッチが入っているときだけ。lib/exam/kids.ts）
+  const quiet = useExamQuiet();
+  const noSample = locked && quiet;
   return (
     <div className="mt-4 grid gap-4">
       {data.judge && (
@@ -88,6 +91,7 @@ export function ExamResultPanel({ data }: { data: ExamResultData }) {
             </span>
           )}
         </p>
+        {!noSample && (
         <div className={locked ? "relative min-h-[150px]" : "relative"}>
           <div aria-hidden={locked || undefined} inert={locked || undefined} className={locked ? "pointer-events-none select-none blur-[5px]" : undefined}>
             <ul className="m-0 mt-3 grid list-none gap-3 p-0">
@@ -127,6 +131,7 @@ export function ExamResultPanel({ data }: { data: ExamResultData }) {
             </div>
           )}
         </div>
+        )}
       </section>
 
       <section aria-labelledby="ex-weak" className={`${card} min-w-0`}>

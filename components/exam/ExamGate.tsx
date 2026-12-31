@@ -6,7 +6,8 @@ import Link from "next/link";
 import { MoshiPlay, type MoshiExamMode } from "@/components/moshi/MoshiPlay";
 import { card } from "@/components/drill/DrillPlay";
 import { deviceTrialUsed, examLimit, PRICING_HREF, recordDeviceTrial, type ExamPlan, type ExamQuota } from "@/lib/exam/access";
-import { ExamPlanContext } from "./plan-context";
+import { hidePaidFor } from "@/lib/exam/kids";
+import { ExamPlanContext, ExamQuietContext } from "./plan-context";
 
 // 入試モード・共通テストモードの本番画面の「回数の門」(2026-11-04 承認のプランの決まり。lib/exam/access.ts)。
 //   始める前に残りの回数を出し、使いきっていればやさしいお知らせ (料金とプランへ) に差しかえる。
@@ -108,20 +109,25 @@ export function ExamGate({ examMode, ...play }: PlayProps & { examMode: MoshiExa
   const s = st === "loading" ? null : st;
   const exhausted = !started && s !== null && s.remaining !== null && s.remaining <= 0 && (s.plan === "guest" || s.plan === "free");
 
-  if (exhausted && s) return <ExamBlocked plan={s.plan === "guest" ? "guest" : "free"} limit={s.limit} />;
+  // 中学生・小学生が解く型では、有料の案内を出さない（スイッチが入っているときだけ。lib/exam/kids.ts）
+  const quiet = hidePaidFor(examMode.mode);
+
+  if (exhausted && s) return <ExamBlocked plan={s.plan === "guest" ? "guest" : "free"} limit={s.limit} quiet={quiet} />;
 
   return (
     <ExamPlanContext.Provider value={s?.plan ?? null}>
-      {!started && s && <QuotaLine st={s} />}
-      <MoshiPlay {...play} examMode={{ ...examMode, beforeStart }} />
+      <ExamQuietContext.Provider value={quiet}>
+        {!started && s && <QuotaLine st={s} quiet={quiet} />}
+        <MoshiPlay {...play} examMode={{ ...examMode, beforeStart }} />
+      </ExamQuietContext.Provider>
     </ExamPlanContext.Provider>
   );
 }
 
-function QuotaLine({ st }: { st: GateState }) {
+function QuotaLine({ st, quiet }: { st: GateState; quiet: boolean }) {
   let text: string | null = null;
   if (st.plan === "guest") text = `登録なしで ${st.limit ?? 1}回分 体験できます（この端末であと${st.remaining ?? 0}回）。無料登録（0円）すると何回でも解けます。`;
-  else if (st.plan === "free") text = st.limit === null ? `何回でも解けます。大問ごとの時間配分の分析は ${PAID_PLANS} で見られます。` : st.remaining === null ? `無料登録は月${st.limit}回まで解けます。` : `今月あと${st.remaining}回（無料登録は月${st.limit}回）。「はじめる」を押すと1回分として数えます。`;
+  else if (st.plan === "free") text = st.limit === null ? (quiet ? "何回でも解けます。" : `何回でも解けます。大問ごとの時間配分の分析は ${PAID_PLANS} で見られます。`) : st.remaining === null ? `無料登録は月${st.limit}回まで解けます。` : `今月あと${st.remaining}回（無料登録は月${st.limit}回）。「はじめる」を押すと1回分として数えます。`;
   else if (st.plan === "pro" || st.plan === "max") text = `${st.plan === "pro" ? "Pro プラン" : MAX_OPEN ? "Max プラン" : "ご利用中のプラン"}：何回でも解けます。結果で時間配分の分析も見られます。`;
   if (!text) return null;
   return (
@@ -131,18 +137,22 @@ function QuotaLine({ st }: { st: GateState }) {
   );
 }
 
-function ExamBlocked({ plan, limit }: { plan: "guest" | "free"; limit: number | null }) {
+function ExamBlocked({ plan, limit, quiet }: { plan: "guest" | "free"; limit: number | null; quiet: boolean }) {
   return (
     <div role="status" className={card}>
       <p className="m-0 text-[17px] font-black">{plan === "guest" ? "体験の1回分を使いました" : `今月の${limit ?? 2}回を使いきりました`}</p>
       <p className="m-0 mt-2 text-[14px] leading-relaxed text-[#3A3D55]">
         {plan === "guest"
           ? "ここまで解いてくれてありがとう。無料登録（メールアドレスだけ・0円）すると、入試モード・共通テストモードを何回でも解けます。"
-          : `来月1日（日本時間）にまた解けるようになります。${PAID_PLANS} なら何回でも解けて、大問ごとの時間配分の分析も見られます。`}
+          : quiet
+            ? "来月1日（日本時間）にまた解けるようになります。"
+            : `来月1日（日本時間）にまた解けるようになります。${PAID_PLANS} なら何回でも解けて、大問ごとの時間配分の分析も見られます。`}
       </p>
-      <Link href={PRICING_HREF} className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-[#1533B8] text-[17px] font-black text-white no-underline shadow-[0_4px_0_#0B1F7A]">
-        {plan === "guest" ? "無料登録して続ける →" : `${PAID_PLANS} を見る →`}
-      </Link>
+      {!(quiet && plan === "free") && (
+        <Link href={PRICING_HREF} className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-[#1533B8] text-[17px] font-black text-white no-underline shadow-[0_4px_0_#0B1F7A]">
+          {plan === "guest" ? "無料登録して続ける →" : `${PAID_PLANS} を見る →`}
+        </Link>
+      )}
       <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#3A3D55]">
         単元模試と教科書（図解レクチャー）は、いつでも何回でも使えます。
         <Link href="/learn/moshi" className="ml-1 font-black text-[#1533B8] underline">
