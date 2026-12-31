@@ -631,6 +631,195 @@ Some communities have begun to combine the two kinds of knowledge. Farmers conti
       ]),
     ],
   ),
+  // 2027-01-01：第2問の題を6つにした（書き下ろし）。海氷の広さ（NSIDC）と、種子の保管庫（2008年開設・所有は預けた側・2015年からの引き出し。Crop Trust と NPR の記事）は、2026-12-31 に確かめた。
+  reading(
+    2,
+    "white-mirror",
+    "海の氷が地球を冷やすしくみを論じた文章",
+    "The White Mirror",
+    `Seen from space, the top of the world is white for much of the year. The ice that floats on the Arctic Ocean is only a few meters thick, yet at the end of winter it covers an area larger than Europe. For a long time, people in warmer countries thought of it, if they thought of it at all, as empty. In fact, this thin white cover is [ A ] to keeping the whole planet cool.
+
+The reason is simple. A white surface sends most of the sunlight that falls on it back into space, while a dark surface takes most of it in. Anyone who has walked barefoot on a white-painted line and then on black asphalt in summer has felt the difference. Sea ice is one of the brightest natural surfaces on earth. The open ocean is one of the darkest.
+
+This contrast leads to a worrying chain of events. When the air becomes a little warmer, some of the ice melts, and dark water appears where there was white ice. The dark water takes in more of the sun's energy and grows warmer. The warmer water melts more ice, which uncovers more dark water, and so on. {{(1) What begins as a small change is thus made larger by its own results, in the way that a microphone placed too close to a speaker turns a faint sound into a scream.}} Scientists call a process of this kind a feedback.
+
+[ B ], the same process can work in the opposite direction. If the air cools slightly, more ice forms, more sunlight is sent back, and the cooling is strengthened. This is one reason why the earth's climate has swung between long cold periods and warmer ones in the distant past. The ice does not simply record the temperature, as a thermometer does. It pushes the temperature further in whichever direction it is already moving.
+
+For people who live far to the south, the lesson is that the Arctic is not a distant stage on which events can be watched in safety. The energy taken in by the dark northern water does not stay there. It is carried by winds and ocean currents and eventually influences weather thousands of kilometers away. A change that begins with a few more weeks of open water each summer may, many scientists think, be felt years later in places where no one has ever seen the sea freeze.
+
+It is tempting to think of ice as a result: something that appears when it is cold and disappears when it is warm. That is only half the story. Ice is also a cause. A region covered by it is helping to keep itself, and the rest of us, cooler than we would otherwise be.`,
+    [
+      C("blank-a", 2, U.vocab, "空所［ A ］に入る最も適切な語を選べ。", ["essential", "opposed", "similar", "new"], [
+        "正解。be essential to ～ing で「～するのに欠かせない」。In fact で、「何もない」という思いこみを打ち消している。",
+        "be opposed to は「～に反対している」で、あとの段落の説明と逆になる。",
+        "be similar to は「～に似ている」で、意味が通らない。",
+        "be new to は「～に不慣れだ」で、意味が通らない。",
+      ], "In fact のあとは、前の思いこみ（empty）の打ち消し", [
+        ["前", "people … thought of it … as {{empty}}。"],
+        ["あと", "{{In fact}} → 地球を冷やすのに{{欠かせない}}。"],
+      ], K),
+      C("blank-b", 2, U.setsuzoku, "空所［ B ］に入る最も適切なものを選べ。", ["On the other hand", "As a result", "For this reason", "In short"], [
+        "正解。前の段落は「あたたまる向き」、この段落は「冷える向き」。向きを変えるつなぎが入る。",
+        "前の段落の結果を述べているのではない。",
+        "理由から結論を導いているのではない。",
+        "まとめの段落ではない。",
+      ], "あとの in the opposite direction が手がかり", [
+        ["前", "あたたまる → 氷がとける → さらにあたたまる。"],
+        ["あと", "the same process … {{in the opposite direction}}（冷える向き）。"],
+      ], K),
+      C("feedback", 2, U.vocab, "第3段落の feedback とは、この文章ではどのようなしくみのことか。最も適切なものを選べ。", [
+        "A change produces results that make the change itself larger.",
+        "A change is cancelled by the results that it produces.",
+        "A change is recorded by instruments and reported to scientists.",
+        "A change stops as soon as all the ice has melted.",
+      ], [
+        "正解。下線部(1)：a small change is … made larger by its own results。",
+        "打ち消されるのではなく、大きくなる。",
+        "記録や報告の話ではない。",
+        "止まる話ではなく、and so on と続いていく。",
+      ], "a process of this kind の this は、直前の文を指す", [
+        ["直前", "a small change is {{made larger by its own results}}。"],
+        ["たとえ", "マイクとスピーカー：小さな音が大きな音になる。"],
+      ], K),
+      WY("tr1", 1, 3, U.kankei, "小さな変化として始まったものが、このようにして、それ自身の結果によってより大きくされる。ちょうど、スピーカーに近づけすぎたマイクが、かすかな音をかん高い大きな音に変えてしまうのと同じである。", [
+        ["What begins as a small change を「小さな変化として始まったもの」と訳す", 4, ["始まった", "もの"]],
+        ["is thus made larger by its own results を訳す", 4, ["結果", "大きく"]],
+        ["in the way that … のたとえを訳す", 4, ["マイク", "同じ", "ように"]],
+      ], "What … change までが主語。動詞は is made", [
+        ["骨組み", "{{What begins as a small change}} is thus {{made larger}} by its own results。"],
+        ["たとえ", "{{in the way that}} a microphone {{placed too close to a speaker}} turns A into B。"],
+      ]),
+      WS("cause", 3, "最終段落で筆者が、氷は「結果」であるだけでなく「原因」でもあると述べるのはなぜか。本文全体をふまえて説明せよ。", 80,
+        "氷は寒いからできるだけでなく、日光を宇宙へはね返すことで、その地域と地球全体を、氷がない場合よりもすずしく保つはたらきをしているから。", [
+          ["氷が日光をはね返すことを書いている", 5, ["日光", "はね返"]],
+          ["その地域や地球をすずしく保つはたらきを書いている", 5, ["すずしく", "冷や", "保"]],
+        ], "result（寒いからできる）と cause（冷やす）を分けて書く", [
+          ["結果", "appears when it is cold and disappears when it is warm。"],
+          ["原因", "helping to keep itself, and the rest of us, {{cooler than we would otherwise be}}。"],
+        ]),
+      C("match", 2, U.chobun, "本文の内容と一致するものを選べ。", [
+        "Dark water takes in more of the sun's energy than white ice does.",
+        "The ice on the Arctic Ocean is several hundred meters thick.",
+        "A feedback can make the earth warmer but never cooler.",
+        "Energy taken in by Arctic water stays there and does not affect other regions.",
+      ], [
+        "正解。第2・3段落：a dark surface takes most of it in／The dark water takes in more of the sun's energy。",
+        "第1段落：only a few meters thick。",
+        "第4段落：the same process can work in the opposite direction。",
+        "第5段落：does not stay there … influences weather thousands of kilometers away。",
+      ], "数字と、never・not のような強い語をたしかめる", [
+        ["根拠", "{{The dark water takes in more}} of the sun's energy。"],
+        ["誤りの確認", "{{a few meters}}・{{in the opposite direction}}・{{does not stay there}}。"],
+      ]),
+      C("summary", 3, U.chobun, "次は本文の要約である。空所に入る最も適切なものを選べ。\nSea ice sends sunlight back into space, while open water takes it in. Because of this, a small warming or cooling in the Arctic tends to (　　　).", [
+        "grow larger and influence the climate far beyond the region",
+        "disappear before anyone can measure it",
+        "remain inside the Arctic without affecting other places",
+        "make the ice thicker every summer",
+      ], [
+        "正解。第3・4段落（変化が大きくなる）と、第5段落（遠くの天気に影響する）をまとめている。",
+        "消えるのではなく、大きくなる。",
+        "第5段落：エネルギーは風と海流で運ばれる。",
+        "夏に氷が厚くなるという記述はない。",
+      ], "Because of this の後は、第3〜5段落の内容", [
+        ["大きくなる", "{{made larger by its own results}}（どちらの向きにも）。"],
+        ["広がる", "{{influences weather thousands of kilometers away}}。"],
+      ]),
+    ],
+  ),
+  reading(
+    2,
+    "seed-store",
+    "種子を保管する施設の役割と限界を論じた文章",
+    "A Library of Seeds",
+    `Deep inside a frozen mountain on a Norwegian island, about 1,300 kilometers from the North Pole, there is a storeroom that almost nobody visits. Its shelves hold not gold or documents but seeds: small packets of wheat, rice, beans and thousands of other crops, sent from collections all over the world. The building, which opened in 2008, is sometimes called a library, but it is a library of an unusual kind. Its books are meant, if all goes well, never to be [ A ].
+
+To understand why such a place exists, we need to know what has happened to farming over the last hundred years. Farmers once grew a great variety of local types of each crop, and saved their own seed from year to year. Today a small number of highly productive types are planted across enormous areas. This has helped to feed a growing population, but it carries a risk. {{(1) When the same plant is grown everywhere, a single new disease to which it has no resistance can destroy harvests on a scale that was unknown when every valley had its own variety.}}
+
+The older types, although they produce less, often carry qualities that the modern ones lack: the ability to survive a dry summer, for example, or to resist a certain insect. Plant scientists therefore keep them in collections called gene banks, of which there are many hundreds around the world. But gene banks themselves can be lost. Some have been damaged by floods and fires, others by war, and many suffer from something less dramatic: a shortage of money to keep the freezers running.
+
+The storeroom in the mountain is a backup for these collections. Each gene bank sends copies of its seeds and remains their owner; nobody else may open the boxes. The cold of the surrounding rock would keep the seeds frozen for a long time even if the machines stopped. [ B ], the system has already been tested. In 2015, a research center whose own collection in Syria could no longer be used because of the war asked for its seeds back. They were sent, planted and multiplied in other countries, and new copies were later returned to the mountain.
+
+It would be a mistake, however, to see the frozen storeroom as a complete answer. A seed in a freezer does not change, while the world outside does. Diseases develop, the climate shifts, and a variety that has slept for fifty years may wake to conditions that it has never met. Many scientists argue that the old types must also be kept alive in farmers' fields, where they can go on adapting. The mountain protects the past. Only living fields can prepare for the future.`,
+    [
+      C("blank-a", 2, U.vocab, "空所［ A ］に入る最も適切な語を選べ。", ["borrowed", "stored", "frozen", "counted"], [
+        "正解。図書館にたとえているので、本（種子）が「借り出される」ことがないのが理想、という意味になる。",
+        "「保管されない」では、保管庫の説明と食いちがう。",
+        "「こおらされない」では、こおった山の中に置くという説明と食いちがう。",
+        "「数えられない」では、たとえの意味が通らない。",
+      ], "library・books のたとえに合う動詞", [
+        ["たとえ", "{{a library}} of an unusual kind／{{Its books}}＝種子。"],
+        ["理想", "if all goes well（何ごともなければ）→ {{借り出されない}}。"],
+      ], K),
+      C("blank-b", 2, U.setsuzoku, "空所［ B ］に入る最も適切なものを選べ。", ["In fact", "Instead", "Otherwise", "By contrast"], [
+        "正解。予備としてのしくみを説明したあと、「実際に、すでに使われたことがある」と事実を加えている。",
+        "前の内容の代わりを述べているのではない。",
+        "「さもなければ」では、あとの文とつながらない。",
+        "前後は対比ではない。",
+      ], "あとに、実際の例（In 2015 …）が続く", [
+        ["前", "予備（backup）としてのしくみの説明。"],
+        ["あと", "has {{already been tested}} → 2015年の例。"],
+      ], K),
+      C("dramatic", 2, U.vocab, "第3段落の something less dramatic とは何か。最も適切なものを選べ。", [
+        "a lack of money to keep the freezers working",
+        "damage caused by floods and fires",
+        "the loss of a collection in a war",
+        "a new disease that attacks wheat",
+      ], [
+        "正解。コロンのあとの a shortage of money to keep the freezers running を言いかえたもの。",
+        "洪水や火事は、前に挙げられた「目立つ」ほうの原因。",
+        "戦争も、前に挙げられた「目立つ」ほうの原因。",
+        "病気の話は第2段落で、ここではない。",
+      ], "コロン（:）のあとが、something の中身", [
+        ["目立つ原因", "floods・fires・war。"],
+        ["目立たない原因", "{{a shortage of money}} to keep the freezers running。"],
+      ], K),
+      WY("tr1", 1, 3, U.kankei, "同じ植物がどこでも栽培されていると、その植物が抵抗力を持たない新しい病気がたった一つあるだけで、どの谷にもそれぞれの品種があったころには見られなかった規模で、収穫がだめになることがある。", [
+        ["When the same plant is grown everywhere を訳す", 3, ["どこでも", "栽培"]],
+        ["a single new disease to which it has no resistance を訳す", 5, ["抵抗力", "病気"]],
+        ["on a scale that was unknown when … を訳す", 4, ["規模", "品種"]],
+      ], "to which … resistance は disease の説明", [
+        ["主語", "a single new disease {{to which it has no resistance}}：it＝the same plant。"],
+        ["規模", "{{on a scale that was unknown}} when every valley had its own variety。"],
+      ]),
+      WS("fields", 3, "最終段落で、冷凍の保管庫だけでは十分でないと多くの科学者が考える理由を説明せよ。", 80,
+        "冷凍された種は変化しないが、外の世界では病気や気候が変わっていくので、古い品種は畑で育てつづけ、変化に適応させていく必要があるから。", [
+          ["冷凍の種は変わらないが、外の世界（病気・気候）は変わることを書いている", 5, ["変化しない", "変わらない", "気候", "病気"]],
+          ["畑で育てつづけて適応させる必要があることを書いている", 5, ["畑", "適応"]],
+        ], "does not change, while … の対比が理由", [
+          ["対比", "種は{{変わらない}}／世界は{{変わる}}（Diseases develop, the climate shifts）。"],
+          ["必要", "kept alive in farmers' fields, where they can {{go on adapting}}。"],
+        ]),
+      C("match", 2, U.chobun, "本文の内容と一致するものを選べ。", [
+        "A gene bank that sends seeds to the storeroom remains the owner of those seeds.",
+        "The storeroom was built in order to sell rare seeds to farmers.",
+        "Modern types of crops usually produce less than the older types.",
+        "No seeds have ever been taken out of the storeroom.",
+      ], [
+        "正解。第4段落：Each gene bank sends copies of its seeds and remains their owner。",
+        "売るためではなく、予備（backup）として保管する。",
+        "第3段落：The older types, although they produce less とあり、逆。",
+        "第4段落：2015年に、種子が返された例がある。",
+      ], "although they produce less の they をたしかめる", [
+        ["根拠", "{{remains their owner}}; nobody else may open the boxes。"],
+        ["誤りの確認", "they＝{{The older types}}。2015年に引き出しがあった。"],
+      ]),
+      C("summary", 3, U.chobun, "次は本文の要約である。空所に入る最も適切なものを選べ。\nA storeroom in a frozen mountain keeps copies of seeds from gene banks around the world as a backup. However, the author points out that (　　　).", [
+        "old varieties also need to be grown in fields so that they can keep adapting",
+        "the storeroom has never been of any practical use",
+        "frozen seeds adapt to new diseases faster than living plants do",
+        "gene banks are no longer necessary now that the storeroom exists",
+      ], [
+        "正解。最終段落：the old types must also be kept alive in farmers' fields, where they can go on adapting。",
+        "2015年に実際に役立った例が述べられている。",
+        "冷凍の種は変化しない、と述べている。",
+        "保管庫は遺伝子銀行の予備で、代わりではない。",
+      ], "However の後は、最終段落の内容", [
+        ["前半", "第1〜4段落：保管庫の役割。"],
+        ["後半", "{{Only living fields}} can prepare for the future。"],
+      ]),
+    ],
+  ),
 ];
 
 // =====================================================================
