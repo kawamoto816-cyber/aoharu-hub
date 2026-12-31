@@ -1,4 +1,5 @@
 import type { UnivExam } from "./types";
+import { TODAI_NIHONSHI_TASU } from "./todai-nihonshi-tasu";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, QuestionC } from "@/lib/moshi/types";
 
@@ -877,5 +878,5 @@ export const U_TODAI_NIHONSHI: UnivExam = {
     { title: "第3問　近世の政治と経済", lead: LEAD, count: [2, 2], mix: [0, 0.4, 0.6], points: 15, prefer: "material", poolTag: TAG(3) },
     { title: "第4問　近現代の政治と社会", lead: LEAD, count: [2, 2], mix: [0, 0.4, 0.6], points: 15, prefer: "material", poolTag: TAG(4) },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4],
+  pool: [...S1, ...S2, ...S3, ...S4, ...TODAI_NIHONSHI_TASU],
 };
