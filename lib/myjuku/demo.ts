@@ -36,12 +36,15 @@ export const HERO = {
   nickname: "ハル",
   grade: "中学3年",
   /** 称号（いま付けているもの） */
-  title: "リベンジャー",
+  title: "ぬりかえ名人",
   /** 志望校（架空） */
   wish: "あおぞら高校",
   /** 見本の「きょう」と「入試の日」（どちらも作りもの。日数は下の daysBetween で数える） */
   today: "2026-12-31",
   examDay: "2027-03-09",
+  /** 定期テスト（見本）。日は、画面で自分で変えられる（端末の中だけに残す） */
+  teikiName: "学年末テスト",
+  teikiDay: "2027-01-28",
   /** 今週、学習した日（月〜日）。見本の「きょう」は木曜なので、金〜日はまだ来ていない */
   week: [true, true, false, true, false, false, false] as boolean[],
   /** きょうの曜日（月＝0） */
@@ -94,7 +97,8 @@ export interface Quest {
 }
 
 export const QUESTS: Quest[] = [
-  { id: "q1", kind: "omoidasu", label: "思い出しクエスト", title: "一次関数のグラフ　3問", note: "12日前に学んだ単元。忘れかけたころに、もう一度。", subject: "sugaku", minutes: 6 },
+  // 「◯日前に学んだ単元。」は、画面で、めあての日までの日数から出す（reviewGapDays）
+  { id: "q1", kind: "omoidasu", label: "思い出しクエスト", title: "一次関数のグラフ　3問", note: "忘れかけたころに、もう一度。", subject: "sugaku", minutes: 6 },
   { id: "q2", kind: "atarashii", label: "あたらしい単元", title: "三平方の定理", note: "図解の授業 → たしかめの3問。", subject: "sugaku", minutes: 15 },
   { id: "q3", kind: "mazeru", label: "まぜまぜ復習", title: "方程式・関数・図形から5問", note: "ちがう種類をまぜると、どの解き方を使うかをえらぶ練習になる。", subject: "sugaku", minutes: 10 },
   { id: "q4", kind: "oshieru", label: "教えるクエスト（週に1度）", title: "「電流と電圧」を、だれかに説明する", note: "AI の生徒でも、おうちの人でも。説明できたら、わかっている。", subject: "rika", minutes: 8 },
@@ -108,7 +112,7 @@ export interface Battle {
   score: number;
   /** 自己ベスト */
   best?: boolean;
-  /** リベンジ：前より上がった点。0＝リベンジ待ち */
+  /** ぬりかえ：もう一度挑戦して、前より上がった点。0＝もう一度まち（まだ、こえていない） */
   revenge?: number;
 }
 
@@ -137,7 +141,7 @@ export interface Title {
 export const TITLES: Title[] = [
   { name: "はじめの一歩", how: "最初の単元を習得した", got: true },
   { name: "7日の旅人", how: "合わせて7日、学習した", got: true },
-  { name: "リベンジャー", how: "前より高い点で、同じ模試をこえた", got: true },
+  { name: "ぬりかえ名人", how: "もう一度挑戦して、前の自分の点をこえた", got: true },
   { name: "教える人", how: "だれかに10回、説明した", got: true },
   { name: "まぜまぜ名人", how: "まぜまぜ復習を20回", got: true },
   { name: "？？？", how: "ヒント：47都道府県", got: false },
@@ -159,6 +163,42 @@ export const TSUMAZUKI: { name: string; subject: SubjectStat["key"]; cleared: bo
 ];
 /** 出会ったつまずきの数と、のりこえた数（見本） */
 export const TSUMAZUKI_COUNT = { met: 31, cleared: 23 };
+
+/**
+ * 定期テストのめあて（見本。2026-12-31 じゅんさんの依頼：ふだんは「定期テストまであと何日」。教科ごとの範囲と目標点、自動のおすすめ）。
+ * units＝範囲の単元の数、done＝そのうち習得した数、last＝前のテストの点、goal＝目標点（はじめは「前回より5〜10点上」をおすすめする）。
+ */
+export interface TeikiSubject {
+  key: SubjectStat["key"];
+  range: string;
+  units: number;
+  done: number;
+  last: number;
+}
+export const TEIKI: TeikiSubject[] = [
+  { key: "kokugo", range: "故郷／古今和歌集・新古今和歌集", units: 4, done: 2, last: 68 },
+  { key: "sugaku", range: "相似な図形／円周角／三平方の定理", units: 6, done: 3, last: 71 },
+  { key: "eigo", range: "関係代名詞／仮定法", units: 5, done: 3, last: 62 },
+  { key: "rika", range: "天体の動き／自然と人間", units: 5, done: 2, last: 57 },
+  { key: "shakai", range: "経済のしくみ／国際社会", units: 6, done: 2, last: 55 },
+];
+/** 目標点のおすすめ：前回より5〜10点上（前回が低いほど、上げ幅を大きく。100点はこえない）。決めるのは本人 */
+export function suggestGoal(last: number): number {
+  const up = last < 60 ? 10 : last < 80 ? 8 : 5;
+  return Math.min(100, last + up);
+}
+/** テストまでの日数で、おすすめの中身を切りかえる（3つの時期） */
+export function teikiStage(daysLeft: number): { name: string; what: string } {
+  if (daysLeft < 0) return { name: "テストのあと", what: "点を入れて、3つの問いでふりかえる。次のテストのめあてを作る" };
+  if (daysLeft <= 3) return { name: "しあげ（前の3日）", what: "範囲で作る定期テスト型の模試と、つまずきの解き直し" };
+  if (daysLeft <= 14) return { name: "かためる（2週間前から）", what: "思い出しクエストと、まぜまぜ復習" };
+  return { name: "すすめる（2週間前まで）", what: "範囲のあたらしい単元を、1日1つ" };
+}
+/** きょう多めにする教科：目標と前回の差が大きい順（同じなら、範囲の残りが多い順） */
+export function teikiFocus(goals: Record<string, number>): TeikiSubject[] {
+  const gap = (s: TeikiSubject) => (goals[s.key] ?? suggestGoal(s.last)) - s.last;
+  return [...TEIKI].sort((a, b) => gap(b) - gap(a) || b.units - b.done - (a.units - a.done));
+}
 
 /** 5つの「ちから」（行動の記録から出す。点数ではない） */
 export const POWERS: { name: string; value: number; how: string }[] = [

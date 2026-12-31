@@ -11,6 +11,7 @@ import {
   PREF_CLEARED,
   QUESTS,
   SUBJECTS,
+  TEIKI,
   TITLES,
   TSUMAZUKI,
   TSUMAZUKI_COUNT,
@@ -20,6 +21,9 @@ import {
   levelOf,
   reviewGapDays,
   reviewPlan,
+  suggestGoal,
+  teikiFocus,
+  teikiStage,
   totalDone,
   totalUnits,
   unitStates,
@@ -28,7 +32,8 @@ import {
 
 // 「自分のページ」（呼び名：マイジュク）の見本。数字は lib/myjuku/demo.ts の架空のデータ。
 // 生徒が見る画面なので、値段・申し込み・ランキングは置かない。書きこむ欄（作戦・やりたいこと・ふりかえり）は、この端末の中だけに残す。
-// 6つの面：ステータス／クエスト／戦歴／図鑑／作戦室／道具。考え方は docs/myjuku.md。
+// 6つの面：ステータス／クエスト／学習歴／図鑑／作戦室／道具。考え方は docs/myjuku.md。
+// 言葉は、たたかいの重さを出さない（2026-12-31 じゅんさん：「戦歴」→「学習歴」、「たたかいの記録」→「挑戦の書」）。「冒険の書」は他社の登録商標なので使わない。
 
 const INK = "#15172B";
 const card = "rounded-[20px] border-2 border-[#15172B] bg-white p-4 shadow-[5px_5px_0_#15172B] sm:p-5";
@@ -74,7 +79,7 @@ function useStored(k: string, initial: string): [string, (v: string) => void] {
 const TABS = [
   { key: "ステータス", sub: "いまのちから" },
   { key: "クエスト", sub: "きょうやること" },
-  { key: "戦歴", sub: "模試の記録" },
+  { key: "学習歴", sub: "模試とテスト" },
   { key: "図鑑", sub: "あつめる" },
   { key: "作戦室", sub: "めあてと計画" },
   { key: "道具", sub: "タイマーなど" },
@@ -91,7 +96,14 @@ export function MyJuku() {
   };
   const done = totalDone();
   const lv = levelOf(done);
-  const left = daysBetween(HERO.today, HERO.examDay);
+  // めあては2つ（定期テスト・入試）。カードの「あと何日」は、近いほうを先に出す。テストの日は自分で変えられる
+  const [teikiDay, setTeikiDay] = useStored("teiki.day", HERO.teikiDay);
+  const teikiLeft = daysBetween(HERO.today, isYmd(teikiDay) ? teikiDay : HERO.teikiDay);
+  const examLeft = daysBetween(HERO.today, HERO.examDay);
+  const [picked, setPicked] = useStored("goal", "");
+  const goal: "teiki" | "exam" = picked === "teiki" || picked === "exam" ? picked : teikiLeft >= 0 && teikiLeft <= examLeft ? "teiki" : "exam";
+  const left = goal === "teiki" ? teikiLeft : examLeft;
+  const goalName = goal === "teiki" ? HERO.teikiName : `${HERO.wish}の入試`;
   const idx = TABS.findIndex((t) => t.key === tab);
   const prev = TABS[idx - 1]?.key;
   const next = TABS[idx + 1]?.key;
@@ -130,10 +142,22 @@ export function MyJuku() {
             </div>
           </div>
           <div className="flex w-full flex-wrap items-stretch gap-3 sm:w-auto sm:flex-none sm:flex-nowrap">
-            <div className="min-w-[150px] flex-1 rounded-[16px] border-2 border-[#FFE45C] bg-[#1F2240] px-4 py-2 text-center sm:flex-none">
-              <p className="m-0 text-[11px] font-bold text-[#C9CCE0]">{HERO.wish}の入試まで</p>
+            <div className="min-w-[150px] flex-1 rounded-[16px] border-2 border-[#FFE45C] bg-[#1F2240] px-3 py-2 text-center sm:flex-none">
+              <div role="group" aria-label="めあてをえらぶ" className="flex justify-center gap-1">
+                {(
+                  [
+                    ["teiki", "定期テスト"],
+                    ["exam", "入試"],
+                  ] as const
+                ).map(([k, label]) => (
+                  <button key={k} type="button" aria-pressed={goal === k} onClick={() => setPicked(k)} className={`min-h-[28px] cursor-pointer rounded-full border px-2.5 text-[11px] font-black ${goal === k ? "border-[#FFE45C] bg-[#FFE45C] text-[#15172B]" : "border-[#5A5D7F] bg-transparent text-[#C9CCE0]"}`}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p className="m-0 mt-1 text-[11px] font-bold text-[#C9CCE0]">{goalName}まで</p>
               <p className="m-0 text-[13px] font-black">
-                あと<span className="mx-1 text-[38px] leading-none text-[#FFE45C]">{left}</span>日
+                あと<span className="mx-1 text-[38px] leading-none text-[#FFE45C]">{Math.max(0, left)}</span>日
               </p>
             </div>
             <div className="min-w-[204px] flex-1 rounded-[16px] border-2 border-[#3A3D5F] bg-[#1F2240] px-3 py-2 sm:flex-none">
@@ -171,10 +195,10 @@ export function MyJuku() {
 
       <div id="myjuku-panel" role="tabpanel" aria-labelledby={`myjuku-tab-${idx}`} className="mt-3 grid gap-4">
         {tab === "ステータス" && <Status go={go} />}
-        {tab === "クエスト" && <Quests left={left} />}
-        {tab === "戦歴" && <Battles />}
+        {tab === "クエスト" && <Quests left={left} goalName={goalName} />}
+        {tab === "学習歴" && <Battles />}
         {tab === "図鑑" && <Zukan />}
-        {tab === "作戦室" && <Sakusen left={left} />}
+        {tab === "作戦室" && <Sakusen left={left} goalName={goalName} teikiDay={isYmd(teikiDay) ? teikiDay : HERO.teikiDay} setTeikiDay={setTeikiDay} teikiLeft={teikiLeft} examLeft={examLeft} />}
         {tab === "道具" && <Tools />}
       </div>
 
@@ -201,6 +225,8 @@ export function MyJuku() {
     </div>
   );
 }
+
+const isYmd = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00+09:00`));
 
 function Mark({ s, size = 34 }: { s: SubjectStat; size?: number }) {
   return (
@@ -411,7 +437,7 @@ function Status({ go }: { go: (t: Tab) => void }) {
 // =====================================================================
 const QUEST_COLOR: Record<string, string> = { omoidasu: "#FFE45C", atarashii: "#DCE4FF", mazeru: "#D5F0E0", oshieru: "#EBDDFB" };
 
-function Quests({ left }: { left: number }) {
+function Quests({ left, goalName }: { left: number; goalName: string }) {
   const [doneRaw, setDone] = useStored("quests", "");
   const done = useMemo(() => new Set(doneRaw.split(",").filter(Boolean)), [doneRaw]);
   const toggle = (id: string) => {
@@ -431,7 +457,7 @@ function Quests({ left }: { left: number }) {
           <div>
             <h2 className={h2}>きょうのクエスト</h2>
             <p className={sub}>
-              入試まで{left}日なので、復習は約{gap}日あけて出しています。
+              {goalName}まで{Math.max(0, left)}日なので、復習は約{gap}日あけて出しています。
             </p>
           </div>
           <span className={`${chip} ${all ? "bg-[#D5F0E0]" : "bg-[#FFE45C]"}`}>
@@ -458,7 +484,10 @@ function Quests({ left }: { left: number }) {
                       </span>
                     </span>
                     <span className={`mt-1 block text-[15.5px] font-black leading-snug ${ok ? "text-[#8A8C9E] line-through" : ""}`}>{q.title}</span>
-                    <span className="mt-0.5 block text-[12px] leading-relaxed text-[#5A5D73]">{q.note}</span>
+                    <span className="mt-0.5 block text-[12px] leading-relaxed text-[#5A5D73]">
+                      {q.kind === "omoidasu" ? `${gap}日前に学んだ単元。` : ""}
+                      {q.note}
+                    </span>
                   </span>
                 </button>
               </li>
@@ -494,14 +523,14 @@ function Quests({ left }: { left: number }) {
             1,284時間
           </div>
         </div>
-        <p className="m-0 mt-1.5 text-[12px] font-bold">今週のゴール 1,500時間まで、あと216時間。とどいたら、全員に称号「冬の陣」。</p>
+        <p className="m-0 mt-1.5 text-[12px] font-bold">今週のゴール 1,500時間まで、あと216時間。とどいたら、全員に称号「冬のなかま」。</p>
       </section>
     </>
   );
 }
 
 // =====================================================================
-// 戦歴
+// 学習歴（模試・過去問チャレンジ・テストの記録。たたかいの言葉は使わない）
 // =====================================================================
 function Trend() {
   const W = 300;
@@ -523,7 +552,7 @@ function Trend() {
             {v}
           </text>
           <text x={xs[i]} y={H - 4} textAnchor="middle" fontSize={10} fontWeight={700} fill="#5A5D73">
-            第{i + 1}戦
+            {i + 1}回め
           </text>
         </g>
       ))}
@@ -536,13 +565,13 @@ function Battles() {
   return (
     <>
       <section className={card}>
-        <h2 className={h2}>戦歴</h2>
-        <p className={sub}>模試と過去問チャレンジの記録です。くらべる相手は、前の自分の点だけです。</p>
+        <h2 className={h2}>学習歴</h2>
+        <p className={sub}>模試・過去問チャレンジ・テストの記録です。くらべる相手は、前の自分の点だけです。</p>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           {[
-            ["出陣", "14", "回", "#DCE4FF"],
+            ["挑戦", "14", "回", "#DCE4FF"],
             ["自己ベスト", "5", "回", "#FFE45C"],
-            ["リベンジ成功", "3", "回", "#D5F0E0"],
+            ["ぬりかえ", "3", "回", "#D5F0E0"],
           ].map(([a, b, c, bg]) => (
             <div key={a} className="rounded-[14px] border-2 border-[#15172B] px-2 py-2" style={{ background: bg }}>
               <p className="m-0 text-[11.5px] font-black">{a}</p>
@@ -555,7 +584,7 @@ function Battles() {
         </div>
         {waiting.map((b) => (
           <p key={b.name} className="m-0 mt-3 rounded-[12px] border-[1.5px] border-dashed border-[#15172B] bg-white px-3 py-2 text-[12.5px] font-bold leading-relaxed">
-            リベンジ待ち：{b.name}（{SUBJECTS.find((x) => x.key === b.subject)!.name} {b.score}点）。もう一度いどんで前の点をこえると、「リベンジ成功」に変わります。
+            もう一度まち：{b.name}（{SUBJECTS.find((x) => x.key === b.subject)!.name} {b.score}点）。もう一度挑戦して前の点をこえると、「ぬりかえ」に変わります。
           </p>
         ))}
         <div className="mt-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-3">
@@ -565,7 +594,8 @@ function Battles() {
       </section>
 
       <section className={card}>
-        <h2 className={h2}>たたかいの記録</h2>
+        <h2 className={h2}>挑戦の書</h2>
+        <p className={sub}>挑戦した順に、1行ずつ書きたされます。</p>
         <ul className="m-0 mt-3 grid list-none gap-2 p-0">
           {BATTLES.map((b) => {
             const s = SUBJECTS.find((x) => x.key === b.subject)!;
@@ -579,8 +609,8 @@ function Battles() {
                   <p className="m-0 text-[14px] font-black leading-snug">{b.name}</p>
                   <p className="m-0 mt-1 flex flex-wrap gap-1 empty:hidden">
                     {b.best && <span className={`${chip} bg-[#FFE45C]`}>自己ベスト</span>}
-                    {b.revenge !== undefined && b.revenge > 0 && <span className={`${chip} bg-[#D5F0E0]`}>リベンジ成功 +{b.revenge}点</span>}
-                    {b.revenge === 0 && <span className={`${chip} bg-white`}>リベンジ待ち</span>}
+                    {b.revenge !== undefined && b.revenge > 0 && <span className={`${chip} bg-[#D5F0E0]`}>ぬりかえ +{b.revenge}点</span>}
+                    {b.revenge === 0 && <span className={`${chip} bg-white`}>もう一度まち</span>}
                   </p>
                 </div>
                 <p className="m-0 flex-none text-right text-[26px] font-black leading-none">
@@ -796,14 +826,98 @@ function WishList() {
   );
 }
 
-function Sakusen({ left }: { left: number }) {
+function TeikiGoal({ teikiDay, setTeikiDay, teikiLeft }: { teikiDay: string; setTeikiDay: (v: string) => void; teikiLeft: number }) {
+  const [raw, setRaw] = useStored("teiki.goals", "");
+  const goals = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const s of TEIKI) out[s.key] = suggestGoal(s.last);
+    for (const part of raw.split(",")) {
+      const [k, v] = part.split(":");
+      const n = Number(v);
+      if (k in out && Number.isInteger(n) && n >= 0 && n <= 100) out[k] = n;
+    }
+    return out;
+  }, [raw]);
+  const setGoal = (k: string, v: number) => setRaw(Object.entries({ ...goals, [k]: Math.max(0, Math.min(100, v)) }).map(([a, b]) => `${a}:${b}`).join(","));
+  const stage = teikiStage(teikiLeft);
+  const focus = teikiFocus(goals)[0];
+  const fs = SUBJECTS.find((x) => x.key === focus.key)!;
+  const step = "flex h-[32px] w-[32px] flex-none cursor-pointer items-center justify-center rounded-full border-[1.5px] border-[#15172B] bg-white text-[16px] font-black text-[#15172B]";
+  return (
+    <section className={card}>
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 className={h2}>テストのめあて</h2>
+          <p className={sub}>テストの日・範囲・目標点を決めると、きょうやることが自動で出ます。</p>
+        </div>
+        <span className={`${chip} bg-[#FFE45C]`}>
+          {HERO.teikiName}まで あと{Math.max(0, teikiLeft)}日
+        </span>
+      </div>
+      <label className="mt-3 flex flex-wrap items-center gap-2 rounded-[14px] border-2 border-[#15172B] bg-[#DCE4FF] p-3">
+        <span className="text-[13px] font-black">{HERO.teikiName}の日</span>
+        <input type="date" value={teikiDay} min={HERO.today} max="2027-12-31" onChange={(e) => e.target.value && setTeikiDay(e.target.value)} className="min-h-[40px] rounded-[10px] border-[1.5px] border-[#15172B] bg-white px-3 text-[15px] font-bold" />
+        <span className="text-[12px] font-bold text-[#3A3D55]">日を変えると、カードの「あと何日」と復習の間隔も変わります。</span>
+      </label>
+      <ul className="m-0 mt-3 grid list-none gap-2 p-0">
+        {TEIKI.map((t) => {
+          const s = SUBJECTS.find((x) => x.key === t.key)!;
+          const g = goals[t.key];
+          const hint = suggestGoal(t.last);
+          return (
+            <li key={t.key} className="rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-2.5">
+              <div className="flex items-center gap-2.5">
+                <Mark s={s} size={30} />
+                <div className="min-w-0 flex-1">
+                  <p className="m-0 text-[13.5px] font-black leading-snug">{t.range}</p>
+                  <p className="m-0 text-[11.5px] font-bold text-[#5A5D73]">
+                    範囲の単元 {t.done}／{t.units} 習得
+                  </p>
+                </div>
+              </div>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <div className="flex h-[10px] basis-full overflow-hidden rounded-full border-[1.5px] border-[#15172B] bg-[#F1EFE6] sm:min-w-[80px] sm:flex-1 sm:basis-0">
+                  <div style={{ width: `${(t.done / t.units) * 100}%`, background: s.color }} />
+                </div>
+                <span className="text-[12px] font-bold text-[#5A5D73]">前回 {t.last}点 →</span>
+                <button type="button" onClick={() => setGoal(t.key, g - 1)} aria-label={`${s.name}の目標点を1点下げる`} className={step}>
+                  −
+                </button>
+                <span className="w-[62px] text-center text-[15px] font-black tabular-nums">目標 {g}</span>
+                <button type="button" onClick={() => setGoal(t.key, g + 1)} aria-label={`${s.name}の目標点を1点上げる`} className={step}>
+                  ＋
+                </button>
+                {g !== hint && (
+                  <button type="button" onClick={() => setGoal(t.key, hint)} className="min-h-[32px] cursor-pointer rounded-full border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] px-2.5 text-[11.5px] font-black text-[#15172B]">
+                    おすすめ {hint}点にもどす
+                  </button>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-3 rounded-[14px] border-2 border-[#15172B] bg-[#FFE45C] p-3">
+        <p className="m-0 text-[12px] font-black">きょうのおすすめ（自動）：{stage.name}</p>
+        <p className="m-0 mt-0.5 text-[14.5px] font-black leading-snug">
+          {teikiLeft < 0 ? stage.what : `${fs.name}を多めに。${stage.what}。`}
+        </p>
+        <p className="m-0 mt-1 text-[11.5px] font-bold text-[#3A3D55]">目標と前回の差がいちばん大きい教科を、多めにしています。範囲と目標点のはじめの印は、おすすめです（学年と時期、前回の点から）。決めるのは自分です。</p>
+      </div>
+    </section>
+  );
+}
+
+function Sakusen({ left, goalName, teikiDay, setTeikiDay, teikiLeft, examLeft }: { left: number; goalName: string; teikiDay: string; setTeikiDay: (v: string) => void; teikiLeft: number; examLeft: number }) {
   const now = SUBJECTS.reduce((a, s) => a + s.now, 0);
   const goal = SUBJECTS.reduce((a, s) => a + s.goal, 0);
-  const weeks = Math.max(1, Math.floor(left / 7));
-  const plan = reviewPlan(left);
+  const weeks = Math.max(1, Math.floor(examLeft / 7));
+  const plan = reviewPlan(Math.max(1, left));
   const widest = [...SUBJECTS].sort((a, b) => b.goal - b.now - (a.goal - a.now))[0];
   return (
     <>
+      <TeikiGoal teikiDay={teikiDay} setTeikiDay={setTeikiDay} teikiLeft={teikiLeft} />
+
       <section className={card}>
         <h2 className={h2}>志望校到達ゲージ</h2>
         <p className={sub}>
@@ -854,7 +968,7 @@ function Sakusen({ left }: { left: number }) {
       <section className={card}>
         <h2 className={h2}>復習カレンダー（これから14日）</h2>
         <p className={sub}>
-          入試までの日数から、復習の間隔を決めています。いまは約{reviewGapDays(left)}日おきです。入試が近づくと、間隔は短くなります。「+3日」は、3日後のことです。
+          {goalName}までの日数から、復習の間隔を決めています。いまは約{reviewGapDays(Math.max(1, left))}日おきです。その日が近づくと、間隔は短くなります。「+3日」は、3日後のことです。
         </p>
         <div className="mt-3 grid grid-cols-7 gap-1.5">
           {plan.map((p) => (

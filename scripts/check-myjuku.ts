@@ -2,7 +2,7 @@
 //   npx tsx scripts/check-myjuku.ts
 // 見るもの：合計・レベル・日数の数え方／復習の間隔が、もとにした研究の幅（テストまでの日数の5〜40%）に入っているか／
 //   図鑑のマスの数が、習得・学習中の数と合っているか／画面に出す文が、見本のデータと食いちがっていないか。
-import { BATTLES, HERO, MATH_TREND, POWERS, PREF_CLEARED, QUESTS, SUBJECTS, TITLES, TSUMAZUKI, TSUMAZUKI_COUNT, WEEK_REPORT, daysBetween, heat, levelOf, reviewGapDays, reviewPlan, totalDone, totalUnits, unitStates } from "../lib/myjuku/demo";
+import { BATTLES, HERO, MATH_TREND, POWERS, PREF_CLEARED, QUESTS, SUBJECTS, TEIKI, TITLES, TSUMAZUKI, TSUMAZUKI_COUNT, WEEK_REPORT, daysBetween, heat, levelOf, reviewGapDays, reviewPlan, suggestGoal, teikiFocus, teikiStage, totalDone, totalUnits, unitStates } from "../lib/myjuku/demo";
 import { PREF_TILES } from "../lib/learn/japan-tiles";
 
 const errors: string[] = [];
@@ -47,10 +47,23 @@ ok(plan.length === 14 && plan[0].day === 0 && plan[0].n > 0, "復習カレンダ
 
 // 画面の文と、見本のデータ
 ok(heat().length === 84 && heat().every((m) => m >= 0 && m <= 240), "学習の足あとは84日ぶん");
-ok(QUESTS[0].note.includes(`${reviewGapDays(left)}日前`), "思い出しクエストの「◯日前」が、復習の間隔と合わない");
+ok(QUESTS[0].kind === "omoidasu" && !/\d+日前/.test(QUESTS[0].note), "思い出しクエストの「◯日前」は画面で出す（文に数字を書かない）");
+
+// 定期テストのめあて
+const teikiLeft = daysBetween(HERO.today, HERO.teikiDay);
+ok(teikiLeft === 28 && teikiLeft < left, `定期テストまでの日数が28日でない、または入試よりあと（${teikiLeft}）`);
+ok(reviewGapDays(teikiLeft) === 6, `定期テストまで28日のときの復習の間隔が6日でない（${reviewGapDays(teikiLeft)}）`);
+ok(TEIKI.length === 5 && TEIKI.every((t) => SUBJECTS.some((s) => s.key === t.key) && t.done <= t.units && t.last >= 0 && t.last <= 100), "定期テストの教科・範囲の数");
+for (let last = 0; last <= 100; last++) {
+  const g = suggestGoal(last);
+  ok(g <= 100 && g >= last && (last > 95 || (g - last >= 5 && g - last <= 10)), `目標点のおすすめが「前回より5〜10点上」でない（前回${last}点→${g}点）`);
+}
+ok(teikiStage(28).name.startsWith("すすめる") && teikiStage(14).name.startsWith("かためる") && teikiStage(4).name.startsWith("かためる") && teikiStage(3).name.startsWith("しあげ") && teikiStage(0).name.startsWith("しあげ") && teikiStage(-1).name === "テストのあと", "テストまでの日数と、おすすめの時期");
+ok(teikiFocus({})[0].key === "shakai", `はじめのおすすめで多めにする教科が社会でない（${teikiFocus({})[0].key}）`);
+ok(teikiFocus({ kokugo: 100 })[0].key === "kokugo", "目標を上げた教科が、多めにする教科になる");
 ok(MATH_TREND.at(-1) === BATTLES[0].score && MATH_TREND.at(-1) === SUBJECTS.find((s) => s.key === "sugaku")!.now, "数学のいちばん新しい点が、戦歴・グラフ・到達ゲージで合わない");
-ok(BATTLES[0].revenge === MATH_TREND.at(-1)! - MATH_TREND.at(-2)!, "リベンジ成功の点差が、グラフと合わない");
-ok(WEEK_REPORT.exams.includes(String(BATTLES[0].score)), "週の報告の点が、戦歴と合わない");
+ok(BATTLES[0].revenge === MATH_TREND.at(-1)! - MATH_TREND.at(-2)!, "ぬりかえの点差が、グラフと合わない");
+ok(WEEK_REPORT.exams.includes(String(BATTLES[0].score)), "週の報告の点が、学習歴と合わない");
 ok(TITLES.some((t) => t.got && t.name === HERO.title), "付けている称号が、持っている称号の中にない");
 ok(POWERS.length === 5 && POWERS.every((p) => p.value >= 0 && p.value <= 100), "5つのちからは0〜100");
 const prefNames = new Set(PREF_TILES.map((p) => p.name));
