@@ -268,6 +268,29 @@ Numbers might seem to offer a way out. In a city whose streets are called First,
     T("garbage", 2, "キ", "g", ["garbage"], "collect garbage＝ごみを集める", "意味|ペットボトルがへる → {{ごみ}}の収集費がへる。"),
     T("follow", 2, "ク", "f", ["follow"], "follow an example＝手本にならう", "熟語|{{follow this example}}＝この例にならう。", "形|plan to の後は{{原形}}。"),
   ], 5),
+  // ===== 立教大 第5問（適語記述）2027-01-01：題を6つにした（書き下ろし。村・市・人物は架空） =====
+  sec("rikkyo-eigo:5", "fill-bus", V, "適語記述（走る図書館）", en(
+    `In a mountain village where the nearest bookstore is two hours （ア）a________, a small bus arrives on the first Tuesday of every month. It is a library on wheels, and it carries about two thousand books. The children （イ）w________ in line for it long before it comes. Each person may （ウ）b________ up to five books and keep them until the next visit. The driver, who is also the librarian, remembers what each reader likes and often （エ）r________ a new title. Older people who cannot walk far are not forgotten: the bus stops in （オ）f________ of their houses. Running the service costs the town a great deal of money, and some people say it should be （カ）r________ by electronic books. But the mayor points out that many of the villagers are not used to reading words on a glass （キ）s________, and that the bus also gives neighbors a chance to （ク）m________ and talk.`, "A Library on Wheels"), [
+    T("away", 1, "ア", "a", ["away"], "two hours away＝2時間はなれた所に", "意味|きょり・時間＋{{away}}＝それだけはなれて。"),
+    T("wait", 1, "イ", "w", ["wait"], "wait in line＝列に並んで待つ", "熟語|{{wait in line}} for ～。", "形|主語 The children は複数、現在形。"),
+    T("borrow", 1, "ウ", "b", ["borrow"], "borrow＝（無料で）借りる", "形|may の後は{{原形}}。", "意味|5冊まで{{借りて}}、次の回まで持っていられる。"),
+    T("recommends", 2, "エ", "r", ["recommends"], "三人称単数の -s をわすれない", "形|主語 The driver は{{単数}}。remembers と並ぶ現在形。", "意味|新しい本を{{すすめる}}。"),
+    T("front", 1, "オ", "f", ["front"], "in front of＝～の前に", "熟語|{{in front of}} their houses＝家の前に。"),
+    T("replaced", 2, "カ", "r", ["replaced"], "be replaced by＝～に取りかえられる", "形|should be の後は{{過去分詞}}。", "意味|電子の本に{{取りかえる}}。"),
+    T("screen", 2, "キ", "s", ["screen"], "read on a screen＝画面で読む", "意味|電子の本を読む、ガラスの{{画面}}。"),
+    T("meet", 1, "ク", "m", ["meet"], "a chance to do＝～する機会", "形|to の後は{{原形}}。", "意味|近所の人が{{会って}}話す。"),
+  ], 5),
+  sec("rikkyo-eigo:5", "fill-market", V, "適語記述（金曜の夜の市）", en(
+    `Every Friday evening, the open space behind the city hall turns （ア）i________ a market. About fifty stalls sell vegetables, bread, and hot food, and the smell of grilled fish （イ）f________ the air. The market began five years ago, when a group of young farmers were looking for a way to sell their products （ウ）d________ to customers, without going through large stores. At first, only a few people came, and the farmers thought of （エ）q________. Then a local radio station introduced the market, and the number of visitors （オ）d________ in a single month. Today the market is so popular that it is hard to find a place to （カ）p________ a bicycle nearby. The city does not charge the farmers any rent. In （キ）r________, they give the vegetables they could not sell to a group that cooks meals for elderly people living （ク）a________.`, "The Friday Night Market"), [
+    T("into", 1, "ア", "i", ["into"], "turn into＝～に変わる", "熟語|{{turn into}} a market＝市場に変わる。"),
+    T("fills", 2, "イ", "f", ["fills"], "fill the air＝あたりに満ちる", "形|主語 the smell は{{単数}}、現在形。", "意味|においが空気を{{満たす}}。"),
+    T("directly", 2, "ウ", "d", ["directly"], "sell directly to＝～に直接売る", "意味|大きな店を通さずに＝{{直接}}。", "形|動詞 sell を説明する{{副詞}}。"),
+    T("quitting", 2, "エ", "q", ["quitting"], "think of -ing＝～しようかと考える", "形|前置詞 of の後は{{動名詞}}。", "意味|客が少ない → {{やめる}}ことを考えた。"),
+    T("doubled", 2, "オ", "d", ["doubled"], "double＝2倍になる", "意味|ラジオで紹介 → 客が{{2倍に}}。次の文の so popular と合う。", "形|introduced と並ぶ{{過去形}}。"),
+    T("park", 1, "カ", "p", ["park", "put"], "a place to park＝とめる場所", "形|to の後は{{原形}}。", "意味|自転車を{{とめる}}場所。"),
+    T("return", 2, "キ", "r", ["return"], "in return＝お返しに", "熟語|{{In return}}＝そのお返しに。場所代をとらない代わり。"),
+    T("alone", 1, "ク", "a", ["alone"], "live alone＝ひとりで暮らす", "意味|{{ひとりで}}暮らす高齢の人。"),
+  ], 5),
   // ===== 中央大 第3問 =====
   sec("chuo-eigo:3", "poly-4", V, "多義語の空所補充（4）", [{ kind: "text", body: "各組の(a)(b)には、同じ綴りの語が入る（意味や品詞はちがってよい）。" }], [
     C("charge", 2, V, "(a) There is no (　) for using this room.\n(b) My sister is in (　) of the project.", ["charge", "price", "cost", "control"], ["正解。(a) 料金、(b) in charge of ～＝～を担当して。", "(b) が成り立たない。", "(b) が成り立たない。", "(a) が成り立たない。"], "charge＝料金／in charge of＝担当して", "(a)|{{料金}}。", "(b)|{{in charge of}}。"),
