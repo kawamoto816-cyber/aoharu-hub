@@ -16,6 +16,8 @@ import { trialEndsFor, type PlusRecord } from "./rules";
 //   plus_open:<ユーザーID>  → そのアカウントで開いた支払いの画面（25時間ぶん・5つまで。支払いのあとの写しもれを、次に開いたときに直す）
 //   plus_applies:<ユーザーID> → 支払いの画面を開いた回数（1日10回まで）
 //   plus_count:<名前>        → 数（1年パスが売れた数 など）
+//   plus_mailreq:<あいことば> → 保護者の方のメールアドレスの登録の、確かめ待ち（lib/plus/parent-mail-store.ts。7日）
+//   plus_watch:<アカウント>・plus_watch_days:<アカウント> → 見守りの設定（lib/plus/watch-store.ts）
 // お子さんの本名・学校名は持たない（ニックネームと学年は、自習室の登録 station_members を使う）。
 
 const recKey = (userId: string) => `plus:${userId}`;
@@ -37,6 +39,9 @@ export async function getPlus(userId: string): Promise<PlusRecord | null> {
       ...(typeof r.mail === "string" && r.mail ? { mail: r.mail } : {}),
       ...(r.welcomed === true ? { welcomed: true } : {}),
       ...(r.reportOff === true ? { reportOff: true } : {}),
+      ...(r.mailBy === "pay" || r.mailBy === "form" ? { mailBy: r.mailBy } : {}),
+      ...(typeof r.mailAt === "string" && r.mailAt ? { mailAt: r.mailAt } : {}),
+      ...(r.newsOff === true ? { newsOff: true } : {}),
       ...(typeof r.familyCode === "string" && r.familyCode ? { familyCode: r.familyCode } : {}),
       ...(Array.isArray(r.kids) && r.kids.length ? { kids: r.kids.filter((x): x is string => typeof x === "string") } : {}),
       ...(typeof r.family === "string" && r.family ? { family: r.family } : {}),
@@ -119,6 +124,11 @@ export async function registerPlus(rec: PlusRecord): Promise<void> {
     const list = await listSubUsers();
     if (!list.includes(rec.userId)) await setSetting("plus_subs", JSON.stringify([...list, rec.userId]));
   }
+}
+
+/** 設定ページの鍵を、使えなくする（送り先の登録を消したとき） */
+export async function dropKey(key: string): Promise<void> {
+  await getSupabaseAdmin().from("app_settings").delete().eq("key", `plus_key:${key}`);
 }
 
 /**

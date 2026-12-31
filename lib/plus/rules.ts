@@ -42,6 +42,12 @@ export interface PlusRecord {
   welcomed?: boolean;
   /** 週の報告を止めている */
   reportOff?: boolean;
+  /** 送り先を、どこで受け取ったか：pay＝支払いの画面／form＝保護者の方のページでの登録（確認のメールのリンクを開いて「登録する」を押した。lib/plus/parent-mail.ts） */
+  mailBy?: "pay" | "form";
+  /** 送り先が決まった時刻（ISO）。form のときは、登録を確かめた時刻（同意の記録） */
+  mailAt?: string;
+  /** プラスルームからのお知らせ（お試しの終わりのご案内 など）を止めている */
+  newsOff?: boolean;
   /** 家族プランを契約しているアカウント：きょうだい用のコード・つないだきょうだいのアカウント（申し込んだアカウントのほかに familyKids − 1 人まで） */
   familyCode?: string;
   kids?: string[];

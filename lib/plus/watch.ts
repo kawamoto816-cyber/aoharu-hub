@@ -2,7 +2,7 @@ import { jstHm, mdwLabel } from "@/lib/station/bin";
 import { MIMAMORI, checkConfig, scheduleLabel, sessionOn, type Checked, type DailyFacts, type DayState, type LengthMin, type MimamoriConfig, type Session } from "@/lib/station/mimamori";
 import { PLUS } from "./config";
 import { manageUrl, type Mail } from "./mail";
-import { familyCovers, subAlive, type PlusRecord } from "./rules";
+import { familyCovers, type PlusRecord } from "./rules";
 import { SAMPLE_NICK } from "./weekly";
 
 // アオハル プラスルームの「見守りの設定」（2026-12-31 じゅんさん決定：見守りコースは、プラスルームの「見守りの設定」にまとめる）。
@@ -15,11 +15,12 @@ import { SAMPLE_NICK } from "./weekly";
 //   4. 予定の終わりの10分後に「当日の報告」（入室の時刻・集中した時間・解いた問題の数・単元の名前）
 //   5. 月曜の朝の「週のまとめ」（lib/plus/weekly.ts）に、「予定◯回のうち、◯回に入室」の1行が入る
 // 見守りコースとちがうところ：
-//   - 送り先は、お申し込みのときのメールアドレス（設定ページの送り先）。見守りのために、新しく集める個人情報は無い
+//   - 送り先は、プラスルームの保護者の方の送り先（設定ページの送り先）。見守りのためだけに、べつのアドレスは集めない
 //   - メールに、正解の数・点数は入れない（プラスルームのメールは「数だけ。点数は届かない」と、お子さんの画面に書いてあるため）
 //   - 図でみる1枚レポート（単元ごとの理解度の目安）は、付けない（同じ理由）
-// 使える人：お申し込み（月払い・家族プラン・1年パス）のある保護者の方。家族プランは、つないであるきょうだいの分も、お子さんごとに決められる。
-// お試し・コード・教室の席・ほかのプランだけの人は、保護者の方の送り先が無いので、使えない（お子さんの部屋の「今週のまとめ」で見る）。
+// 使える人：保護者の方の送り先（メールアドレス）があって、お子さんのアカウントがプラスルームを使えていること。
+//   送り先は、お申し込み（月払い・家族プラン・1年パス）のときのアドレスか、保護者の方のページで登録したアドレス（lib/plus/parent-mail.ts。お試し中でも登録できる）。
+//   家族プランは、つないであるきょうだいの分も、お子さんごとに決められる。
 // 約束しないこと：人は同席しない／教科は教えない／成績の向上は約束しない。メールに書くのは事実と数字だけ。
 // お子さんにも、予定と、何が届くかを知らせる（自由席の画面の帯 components/station/MimamoriToday.tsx・部屋の「今週のまとめ」）。
 
@@ -37,7 +38,7 @@ export const EMPTY_WATCH: WatchConfig = { days: {}, length: 60, paused: false };
 export interface WatchRecord {
   /** お子さんのアカウント */
   userId: string;
-  /** お申し込みのあるアカウント（送り先と鍵を持っている。自分自身か、家族プランの契約者） */
+  /** 送り先と鍵を持っているアカウント（自分自身か、家族プランの契約者） */
   owner: string;
   config: WatchConfig;
   updatedAt: string;
@@ -64,21 +65,21 @@ export const watchLabel = (c: WatchConfig) => scheduleLabel(toConfig(c));
 export const watchSession = (date: string, c: WatchConfig): Session | null => sessionOn(date, toConfig(c));
 
 /**
- * この申し込みで、このお子さんの見守りのお知らせを届けてよいか。
- * 送り先と設定ページの鍵があって、申し込み（月払い・家族プラン・1年パス）が生きていること。
- * きょうだいのアカウントは、家族プランにつないであるあいだだけ。
+ * この送り先（保護者の方）と、このお子さんが、つながっているか。
+ * 送り先と設定ページの鍵があって、お子さんが、そのアカウント本人か、家族プランにつないであるきょうだいであること。
+ * お知らせを届けてよいかは、これに加えて「そのアカウントが、いまプラスルームを使えるか」を見る（lib/plus/watch-core.ts の allowedWith。
+ * お試し・コード・教室の席・ほかのプランでも、使えていればよい。きょうだいは、家族プランが続いていれば使えている）。
  */
-export function watchAllowed(owner: PlusRecord | null, kidId: string, now: number): owner is PlusRecord & { mail: string; key: string } {
+export function watchLinked(owner: PlusRecord | null, kidId: string): owner is PlusRecord & { mail: string; key: string } {
   if (!owner?.mail || !owner.key) return false;
-  if (owner.userId !== kidId) return familyCovers(owner, kidId);
-  return subAlive(owner.sub) || (owner.passKind === "year" && !!owner.passEnds && Date.parse(owner.passEnds) > now);
+  return owner.userId === kidId || familyCovers(owner, kidId);
 }
 
-/** 設定ページでえらべるお子さん（申し込んだアカウントと、家族プランにつないであるきょうだい）。順番は、いつも同じ */
-export function watchKidIds(owner: PlusRecord, now: number): string[] {
+/** 設定ページでえらべるかもしれないお子さん（そのアカウント本人と、家族プランにつないであるきょうだい）。順番は、いつも同じ。使えるかは、このあと確かめる */
+export function watchKidIds(owner: PlusRecord): string[] {
   const ids: string[] = [];
-  if (watchAllowed(owner, owner.userId, now)) ids.push(owner.userId);
-  for (const k of owner.kids ?? []) if (k !== owner.userId && watchAllowed(owner, k, now) && !ids.includes(k)) ids.push(k);
+  if (watchLinked(owner, owner.userId)) ids.push(owner.userId);
+  for (const k of owner.kids ?? []) if (k !== owner.userId && watchLinked(owner, k) && !ids.includes(k)) ids.push(k);
   return ids;
 }
 

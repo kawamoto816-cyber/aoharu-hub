@@ -7,6 +7,7 @@ import { hasUnitMoshi } from "@/lib/moshi/unit";
 import { OSHIERU_UNITS } from "@/lib/oshieru";
 import { getSetting, setSetting } from "@/lib/social/store";
 import { getRoomMember } from "@/lib/station/room-store";
+import { plusAccess } from "./access";
 import { subAlive, type PlusRecord } from "./rules";
 import { rowKey } from "./save-server";
 import { claimOnce, getPlus, listMailUsers, releaseOnce } from "./store";
@@ -16,7 +17,7 @@ import { weeklyDue, weeklyMail, weeklyPlan, type WeekKid, type WeekSpan } from "
 import { WEEKLY_KEYS, weekFacts, type WeeklySaved } from "./weekly-facts";
 
 // 保護者の方への「週のまとめ」を送る（月曜の朝7時〜。決まりと文は lib/plus/weekly.ts）。5分ごとの定時処理 app/internal/jishu/run から呼ぶ。
-// 送り先のある（＝申し込みのあった）アカウントを順に見て、申し込みが生きていて、止めていない人に送る。同じ週のメールは、二度送らない（plus_once:weekly:<ユーザーID>:<月曜>）。
+// 送り先のある（＝申し込みのあった・保護者の方のページで登録した）アカウントを順に見て、いまプラスルームを使えていて、止めていない人に送る。同じ週のメールは、二度送らない（plus_once:weekly:<ユーザーID>:<月曜>）。
 // 家族プランは、つないであるきょうだいの分も、同じ1通に入れる。
 // 保存先：plus_weekly:<ユーザーID> → { monday, quiet }（さいごに決めた週と、その週に記録が無かったか）／plus_weekly_done → 送り終わった週の月曜。
 
@@ -45,10 +46,9 @@ async function savedOf(userId: string): Promise<WeeklySaved> {
   return out;
 }
 
-/** いま、報告を送る相手か（申し込みが生きている・送り先と鍵がある・止めていない） */
-function wants(rec: PlusRecord | null, now: number): rec is PlusRecord & { mail: string; key: string } {
-  if (!rec?.mail || !rec.key || rec.reportOff) return false;
-  return subAlive(rec.sub) || (rec.passKind === "year" && !!rec.passEnds && Date.parse(rec.passEnds) > now);
+/** 報告の送り先があって、止めていない人か（このあと、いまプラスルームを使えているかを見る） */
+function wants(rec: PlusRecord | null): rec is PlusRecord & { mail: string; key: string } {
+  return !!rec?.mail && !!rec.key && !rec.reportOff;
 }
 
 async function lastQuiet(userId: string, span: WeekSpan): Promise<boolean> {
@@ -86,7 +86,9 @@ export async function runPlusWeekly(nowMs: number = Date.now()): Promise<WeeklyR
     const mark = `weekly:${userId}:${span.monday}`;
     try {
       const rec = await getPlus(userId);
-      if (!wants(rec, nowMs)) continue;
+      if (!wants(rec)) continue;
+      // いまプラスルームを使えている人にだけ送る（お申し込みのある人のほか、保護者の方のページで送り先を登録した、お試し中の人など。lib/plus/parent-mail.ts）
+      if (!(await plusAccess(userId, nowMs)).ok) continue;
       if (!(await claimOnce(mark))) continue;
       handled++;
       try {

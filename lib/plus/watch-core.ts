@@ -2,7 +2,7 @@ import { addDays, jstDate } from "@/lib/station/bin";
 import { dailyFacts, dueActions, enterTime, enterWindow, pruneDays, reportAt, type CycleFact, type DayState, type LogFact } from "@/lib/station/mimamori";
 import type { Mail } from "./mail";
 import type { PlusRecord } from "./rules";
-import { EMPTY_WATCH, checkWatch, hasPlan, watchAllowed, watchChangedMail, watchDailyMail, watchKidIds, watchLabel, watchLateMail, watchOn, watchSession, watchWeekCounts, type WatchConfig, type WatchRecord } from "./watch";
+import { EMPTY_WATCH, checkWatch, hasPlan, watchChangedMail, watchDailyMail, watchKidIds, watchLabel, watchLateMail, watchLinked, watchOn, watchSession, watchWeekCounts, type WatchConfig, type WatchRecord } from "./watch";
 
 // 見守りの設定の「動かし方」（決まりと文は lib/plus/watch.ts）。DB・メールには、入れ物 WatchIO をとおして触る
 // （本番の入れ物は lib/plus/watch-store.ts。点検 scripts/check-plus-watch.ts は、にせの入れ物で同じ関数を動かす）。
@@ -19,6 +19,8 @@ export interface WatchIO {
   putDays(userId: string, days: Record<string, DayState>): Promise<void>;
   /** プラスルームの記録（送り先・鍵・申し込み） */
   plus(userId: string): Promise<PlusRecord | null>;
+  /** そのアカウントが、いまプラスルームを使えるか（お試し・コード・教室の席・ほかのプランもふくむ） */
+  access(userId: string): Promise<boolean>;
   /** ニックネーム（決めていなければ空） */
   nick(userId: string): Promise<string>;
   /** いま自由席にいる人（アカウント → 座った時刻） */
@@ -32,6 +34,23 @@ export interface WatchIO {
   release(name: string): Promise<void>;
 }
 
+/**
+ * このお子さんの見守りのお知らせを、この送り先に届けてよいか。
+ * 送り先とつながっていて（lib/plus/watch.ts の watchLinked）、そのアカウントが、いまプラスルームを使えること。
+ * きょうだいは、家族プランが続いていれば使えている（watchLinked が見ている）ので、もう一度は読まない。
+ */
+export async function allowedWith(io: WatchIO, owner: PlusRecord | null, kidId: string): Promise<boolean> {
+  if (!watchLinked(owner, kidId)) return false;
+  return owner.userId !== kidId || (await io.access(kidId));
+}
+
+/** 設定ページでえらべるお子さん（順番は、いつも同じ） */
+async function kidIdsWith(io: WatchIO, owner: PlusRecord): Promise<string[]> {
+  const out: string[] = [];
+  for (const id of watchKidIds(owner)) if (await allowedWith(io, owner, id)) out.push(id);
+  return out;
+}
+
 // ---------- 設定ページ（保護者の方） ----------
 
 export interface WatchKidView {
@@ -40,10 +59,10 @@ export interface WatchKidView {
   config: WatchConfig;
 }
 
-/** 設定ページに出す、お子さんごとの見守りの設定（申し込みが生きていなければ、空） */
-export async function watchKidsWith(io: WatchIO, owner: PlusRecord, now: number): Promise<WatchKidView[]> {
+/** 設定ページに出す、お子さんごとの見守りの設定（プラスルームを使えていなければ、空） */
+export async function watchKidsWith(io: WatchIO, owner: PlusRecord): Promise<WatchKidView[]> {
   const out: WatchKidView[] = [];
-  for (const id of watchKidIds(owner, now)) {
+  for (const id of await kidIdsWith(io, owner)) {
     const rec = await io.get(id);
     // ほかの申し込みで決めた設定（前につないでいた家族プラン など）は、見せない・引きつがない
     out.push({ nick: await io.nick(id), config: rec && rec.owner === owner.userId ? rec.config : EMPTY_WATCH });
@@ -58,8 +77,8 @@ export type SaveResult = { ok: true; config: WatchConfig } | { ok: false; error:
  * 変わったときは、控えのメールを送り先に送る。
  */
 export async function saveWatchWith(io: WatchIO, owner: PlusRecord, kid: unknown, input: unknown, now: number): Promise<SaveResult> {
-  const ids = watchKidIds(owner, now);
-  if (!ids.length) return { ok: false, error: "見守りの設定は、お申し込み（月払い・家族プラン・1年パス）が続いているあいだ、使えます。" };
+  const ids = await kidIdsWith(io, owner);
+  if (!ids.length) return { ok: false, error: "見守りの設定は、プラスルームを使えているあいだ、使えます。" };
   if (typeof kid !== "number" || !Number.isInteger(kid) || kid < 0 || kid >= ids.length) return { ok: false, error: "お子さんをえらび直してください。" };
   const c = checkWatch(input);
   if (!c.ok) return c;
@@ -116,7 +135,7 @@ export async function runWatchWith(io: WatchIO, nowMs: number, budgetMs = 25_000
     try {
       if (!owners.has(w.owner)) owners.set(w.owner, await io.plus(w.owner));
       const owner = owners.get(w.owner) ?? null;
-      if (!watchAllowed(owner, w.userId, nowMs)) continue;
+      if (!watchLinked(owner, w.userId) || !(await allowedWith(io, owner, w.userId))) continue;
       out.checked++;
       const s = watchSession(today, w.config)!;
       const win = enterWindow(s);
@@ -201,7 +220,7 @@ export async function watchTodayWith(io: WatchIO, userId: string, nowMs: number,
   const none: WatchToday = { member: false, today: null, plan: "", paused: false };
   const rec = await io.get(userId);
   if (!rec || !hasPlan(rec.config)) return none;
-  if (!watchAllowed(await io.plus(rec.owner), userId, nowMs)) return none;
+  if (!(await allowedWith(io, await io.plus(rec.owner), userId))) return none;
   const base = { member: true, plan: watchLabel(rec.config), paused: rec.config.paused };
   // 止めているあいだも、予定があることは、お子さんに見せる（再開したときに、知らないうちに始まっていた、とならないように）
   if (rec.config.paused) return { ...base, today: null };

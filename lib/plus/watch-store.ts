@@ -4,6 +4,7 @@ import { getSetting, setSetting } from "@/lib/social/store";
 import type { DayState } from "@/lib/station/mimamori";
 import { loadCycles, loadLog, presentNow } from "@/lib/station/mimamori-store";
 import { getRoomMember } from "@/lib/station/room-store";
+import { plusAccess } from "./access";
 import type { PlusRecord } from "./rules";
 import { claimOnce, getPlus, releaseOnce } from "./store";
 import { sendPlusMail } from "./stripe";
@@ -17,7 +18,7 @@ import { runWatchWith, saveWatchWith, watchKidsWith, watchTodayWith, watchWeekWi
 //   plus_once:watch:<アカウント>:<日付>:<late|daily> → そのメールを送った印
 // 一覧は、行の名前の頭（plus_watch:）で引く（別の一覧を持たないので、同時に保存しても、もれない）。
 // 入室と学習の記録は、いまある表を読むだけ（見守りコースと同じ：station_room_presence・station_room_cycles・station_learn_log）。
-// 見守りのために、新しく集める個人情報は無い（送り先は、お申し込みのときのメールアドレス）。
+// 送り先は、プラスルームの保護者の方の送り先（お申し込みのときのアドレスか、保護者の方のページで登録したアドレス）。
 
 const recKey = (userId: string) => `plus_watch:${userId}`;
 const daysKey = (userId: string) => `plus_watch_days:${userId}`;
@@ -39,8 +40,8 @@ function parse(userId: string, raw: string | null): WatchRecord | null {
 async function list(): Promise<WatchRecord[]> {
   const out: WatchRecord[] = [];
   for (let from = 0; from < 20_000; from += 1000) {
-    // 「_」は、どの1文字にも当たる記号なので、文字どおりの「_」にする
-    const { data, error } = await getSupabaseAdmin().from("app_settings").select("key,value").like("key", "plus\\_watch:%").order("key").range(from, from + 999);
+    // 「_」は、どの1文字にも当たる記号。行の名前の頭は、下でもう一度たしかめる（記号の書き方のちがいで、1行も引けなくなることを避ける）
+    const { data, error } = await getSupabaseAdmin().from("app_settings").select("key,value").like("key", "plus_watch:%").order("key").range(from, from + 999);
     if (error) throw new Error(`app_settings select: ${error.message}`);
     const rows = (data ?? []) as { key: string; value: string }[];
     for (const r of rows) {
@@ -69,6 +70,7 @@ const io: WatchIO = {
   days,
   putDays: (userId, d) => setSetting(daysKey(userId), JSON.stringify(d)),
   plus: getPlus,
+  access: async (userId) => (await plusAccess(userId)).ok,
   nick: async (userId) => (await getRoomMember(userId))?.nick ?? "",
   present: presentNow,
   cycles: loadCycles,
@@ -79,7 +81,7 @@ const io: WatchIO = {
 };
 
 /** 設定ページに出す、お子さんごとの見守りの設定 */
-export const watchKids = (owner: PlusRecord, now: number = Date.now()): Promise<WatchKidView[]> => watchKidsWith(io, owner, now);
+export const watchKids = (owner: PlusRecord): Promise<WatchKidView[]> => watchKidsWith(io, owner);
 
 /** 設定ページからの保存（kid＝画面に出した順の番号） */
 export const saveWatch = (owner: PlusRecord, kid: unknown, input: unknown, now: number = Date.now()): Promise<SaveResult> => saveWatchWith(io, owner, kid, input, now);

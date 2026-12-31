@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { claimIfVercelCron } from "@/lib/cron-lock";
 import { isAdminToken } from "@/lib/metrics/admin-auth";
+import { runPlusNews } from "@/lib/plus/parent-mail-store";
 import { runPlusWatch } from "@/lib/plus/watch-store";
 import { runPlusWeekly } from "@/lib/plus/weekly-run";
 import { runMimamori } from "@/lib/station/mimamori-store";
@@ -38,7 +39,10 @@ export async function GET(req: Request) {
         ? { deferred: true as const, errors: [] as string[] }
         : await runPlusWeekly().catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
     if ("error" in plus || plus.errors.length) console.error("[plus] weekly", "error" in plus ? plus.error : plus.errors.join(" / "));
-    return NextResponse.json({ ok: r.errors.length === 0, ...r, plusWatch: watch, plusWeekly: plus }, noStore);
+    // プラスルームからのお知らせ（お試しの終わりのご案内。日本時間の朝10時〜夕方6時に、1日1回。lib/plus/parent-mail.ts）。時間を使いすぎた回は、次の5分に回す
+    const news = Date.now() - started > 40_000 ? { deferred: true as const, errors: [] as string[] } : await runPlusNews().catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
+    if ("error" in news || news.errors.length) console.error("[plus] news", "error" in news ? news.error : news.errors.join(" / "));
+    return NextResponse.json({ ok: r.errors.length === 0, ...r, plusWatch: watch, plusWeekly: plus, plusNews: news }, noStore);
   } catch (e) {
     console.error("[mimamori] run", e instanceof Error ? e.message : e);
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 500, ...noStore });

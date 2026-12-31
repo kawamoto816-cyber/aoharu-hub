@@ -122,7 +122,7 @@ function Mimamori({ offer }: { /** 見守りコースのご案内を出すか */
               </p>
               <p className="m-0 mt-1.5 text-[13px] font-black">
                 {plusPriceLine()}・入会金なし
-                <span className="ml-1 font-bold text-[#5A5D73]">（自習室の「{JISHU.free}」は無料。見守りの設定は、お申し込みのあとに使えます）</span>
+                <span className="ml-1 font-bold text-[#5A5D73]">（自習室の「{JISHU.free}」は無料。はじめの{PLUS.trialDays}日は、お試しです）</span>
               </p>
             </div>
             <TrackedLink href={PAID.href} event="jishu_cta_click" params={{ to: PAID.to, place: "parents_mimamori" }} className="mt-3 inline-flex min-h-[52px] w-full flex-none items-center justify-center rounded-[14px] bg-[#1533B8] px-5 text-[15.5px] font-black text-white no-underline shadow-[0_4px_0_#0B1F7A] sm:mt-0 sm:w-auto">

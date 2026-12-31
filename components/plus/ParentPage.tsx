@@ -5,6 +5,7 @@ import { useState } from "react";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { PLUS, PLUS_AI } from "@/lib/plus/config";
 import { PAY_PLANS, planPrice, untilLabel, viaLabel, yen, type PayPlan, type PlusVia } from "@/lib/plus/rules";
+import { MAILREG, MAIL_ITEMS } from "@/lib/plus/parent-mail";
 import { WATCH } from "@/lib/plus/watch";
 import { sampleText } from "@/lib/plus/weekly";
 import { ParentWatch, type WatchKid } from "./ParentWatch";
@@ -19,6 +20,10 @@ export interface ParentView {
   paid: { state: "done" | "pending" | "unknown" | "cancel"; plan: PayPlan | null } | null;
   /** メールのリンク（鍵）の状態：open＝設定ページが開いている／bad＝リンクが古い・ちがう／none＝リンクからではない */
   linkState: "open" | "bad" | "none";
+  /** 確認のメールのリンクを開いた人（保護者の方のメールアドレスの登録）：登録しようとしているアドレス（伏せた形） */
+  confirm: { mail: string } | null;
+  /** 確認のメールのリンクが、使えなかった（古い・もう登録が済んでいる） */
+  confirmBad: boolean;
   /** ログイン中のアカウントの、いまの状態（ログインしていなければ null） */
   account: { ok: boolean; via: PlusVia; endsAt: string | null; monthly: boolean; hasLink: boolean } | null;
   /** 設定ページ（メールのリンクを開いた人にだけ） */
@@ -30,6 +35,12 @@ export interface ParentView {
     passEnds: string | null;
     mail: string;
     reportOff: boolean;
+    /** プラスルームからのお知らせ（お試しの終わりのご案内 など）を止めている */
+    newsOff: boolean;
+    /** そのアカウントが、いまプラスルームを使えているか（お申し込みが無くても、お試しなどで） */
+    access: { ok: boolean; via: PlusVia; endsAt: string | null } | null;
+    /** 送り先の登録を消せるか（お申し込みが続いているあいだは、消せない） */
+    canDrop: boolean;
     /** 家族プランの契約が続いているとき：きょうだい用のコードと、つないである人数 */
     family: { code: string | null; kids: number; max: number } | null;
     /** 見守りの設定（お申し込みが続いているあいだ。お子さんごと。使えないときは空） */
@@ -59,6 +70,26 @@ async function post(body: Record<string, unknown>): Promise<{ ok: boolean; data:
 }
 const errorOf = (d: Record<string, unknown>) => (typeof d.error === "string" ? d.error : "うまくいきませんでした。少し待って、もう一度おためしください。");
 
+/** 「いまは、◯◯」の言い方（設定ページ。お申し込みが無くても使えているとき） */
+function usingLabel(via: PlusVia): string {
+  switch (via) {
+    case "trial":
+      return "お試しで使えています";
+    case "code":
+      return "コードで使えています";
+    case "team":
+      return "教室のコードで使えています";
+    case "plan":
+      return "ご利用中のプランにふくまれています";
+    case "course":
+      return "直前コースにふくまれています";
+    case "family":
+      return "家族プランで使えています";
+    default:
+      return "プラスルームを使えています";
+  }
+}
+
 type SubPatch = { plan?: "monthly" | "family"; cancelAtPeriodEnd?: boolean; periodEnd?: string | null; status?: string } | null;
 type Family = NonNullable<ParentView["manage"]>["family"];
 
@@ -67,7 +98,7 @@ function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
   /** 確かめの途中：cancel＝解約／upgrade＝家族プランに変える／reset＝きょうだいの登録を外す */
-  const [sure, setSure] = useState<"" | "cancel" | "upgrade" | "reset">("");
+  const [sure, setSure] = useState<"" | "cancel" | "upgrade" | "reset" | "drop">("");
   const [agree, setAgree] = useState(false);
   const run = async (body: Record<string, unknown>, after: (d: Record<string, unknown>) => void) => {
     setBusy(true);
@@ -107,7 +138,12 @@ function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
             <dd className="m-0 inline">{day(state.passEnds)}まで使えます。自動では更新しません。</dd>
           </div>
         )}
-        {ended && !state.passEnds && <div>月払いのご契約は、ありません（終わっています）。</div>}
+        {ended && !state.passEnds && (
+          <div>
+            {state.status ? "月払いのご契約は、終わっています。" : "お申し込みは、まだありません。"}
+            {m.access?.ok ? ` いまは、${usingLabel(m.access.via)}${m.access.endsAt ? `（${untilLabel(m.access.endsAt)}）` : ""}。` : " いまは、プラスルームを使っていません。"}
+          </div>
+        )}
       </dl>
 
       {/* 家族プラン：きょうだい用のコード */}
@@ -189,14 +225,159 @@ function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
         <button type="button" disabled={busy} onClick={() => run({ action: "report", off: !state.reportOff }, (d) => setState((cur) => ({ ...cur, reportOff: d.reportOff === true })))} className={sub}>
           {state.reportOff ? "週の報告のメールを、もう一度受け取る" : "週の報告のメールを止める"}
         </button>
+        <button type="button" disabled={busy} onClick={() => run({ action: "news", off: !state.newsOff }, (d) => setState((cur) => ({ ...cur, newsOff: d.newsOff === true })))} className={sub}>
+          {state.newsOff ? "お知らせのメールを、もう一度受け取る" : "お知らせのメールを止める"}
+        </button>
+        {state.canDrop &&
+          (sure === "drop" ? (
+            <button type="button" disabled={busy} onClick={() => run({ action: "mail_drop" }, () => { window.location.href = PLUS.parentPath; })} className={`${sub} !border-[#B3261E] !text-[#B3261E]`}>
+              登録を消す（確定）
+            </button>
+          ) : (
+            <button type="button" disabled={busy} onClick={() => setSure("drop")} className={sub}>
+              メールアドレスの登録を消す
+            </button>
+          ))}
         <button type="button" disabled={busy} onClick={() => run({ action: "close" }, () => { window.location.href = PLUS.parentPath; })} className={sub}>
           設定ページを閉じる
         </button>
       </div>
       {note && <p className="m-0 mt-3 text-[13.5px] font-bold text-[#15172B]">{note}</p>}
-      <p className={small}>
-        解約すると、お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません。日割りの返金は、ありません。記録は、終わったあとも{PLUS.keepDays}日とっておきます。家族プランから月払いにもどすときは、{PLUS.replyTo} までご連絡ください。
+      {on ? (
+        <p className={small}>
+          解約すると、お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません。日割りの返金は、ありません。記録は、終わったあとも{PLUS.keepDays}日とっておきます。家族プランから月払いにもどすときは、{PLUS.replyTo} までご連絡ください。
+        </p>
+      ) : (
+        state.canDrop && <p className={small}>登録を消すと、週のまとめ・見守りの設定・お知らせは、どれも届かなくなり、この設定ページも使えなくなります。もう一度使うときは、保護者の方のページから、登録し直してください。</p>
+      )}
+    </section>
+  );
+}
+
+/** 確認のメールのリンクを開いた人：「登録する」を押すと、登録が終わる（lib/plus/parent-mail.ts） */
+function ConfirmMail({ mail }: { mail: string }) {
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+  const go = async (action: "mail_confirm" | "mail_cancel") => {
+    setBusy(true);
+    setNote("");
+    const r = await post({ as: "confirm", action });
+    if (r.ok) {
+      // 登録が済んだら、設定ページが開く（鍵は、クッキーに入っている）
+      window.location.href = action === "mail_confirm" ? `${PLUS.parentPath}?m=1` : PLUS.parentPath;
+      return;
+    }
+    setBusy(false);
+    setNote(errorOf(r.data));
+  };
+  return (
+    <section className="min-w-0 rounded-[16px] border-2 border-[#1533B8] bg-[#F4F8FF] p-4 sm:p-5" aria-live="polite">
+      <h2 className={h2}>このメールアドレスを、登録しますか</h2>
+      <p className={p}>
+        保護者の方の送り先として、<b>{mail}</b> を登録します。登録すると、次のものが、このアドレスに届きます。
       </p>
+      <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[14px] leading-relaxed text-[#2A2D45]">
+        {MAIL_ITEMS.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+      <p className={small}>どれも、登録のあとに開く「設定ページ」から、いつでも止められます。登録も消せます。登録に、お金はかかりません。</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" disabled={busy} onClick={() => go("mail_confirm")} className={btn}>
+          {busy ? "お待ちください…" : "登録する"}
+        </button>
+        <button type="button" disabled={busy} onClick={() => go("mail_cancel")} className={sub}>
+          登録しない
+        </button>
+      </div>
+      {note && <p className="m-0 mt-3 text-[14px] font-bold text-[#B3261E]">{note}</p>}
+    </section>
+  );
+}
+
+/** 保護者の方のメールアドレスの登録（お申し込みが無くてもできる。ログイン中のアカウント＝お子さんが使うアカウントで、保護者の方が行う） */
+function MailBox({ view }: { view: ParentView }) {
+  const [email, setEmail] = useState("");
+  const [agree, setAgree] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const a = view.account;
+  const send = async () => {
+    setBusy(true);
+    setNote(null);
+    const r = await post({ action: "mail_request", email, agree });
+    setBusy(false);
+    if (!r.ok) return setNote({ ok: false, text: errorOf(r.data) });
+    setNote({
+      ok: true,
+      text:
+        r.data.already === true
+          ? "このアドレスは、もう登録されています。設定ページのリンクを、メールでお送りしました。"
+          : `確認のメールをお送りしました。メールの中のリンクを開いて、「登録する」を押すと、登録が終わります（リンクは、${MAILREG.tokenDays}日のあいだ使えます）。届かないときは、迷惑メールのフォルダもごらんください。`,
+    });
+  };
+  const resend = async () => {
+    setBusy(true);
+    setNote(null);
+    const r = await post({ action: "resend" });
+    setBusy(false);
+    setNote(r.ok ? { ok: true, text: "登録してある保護者の方のメールアドレスに、設定ページのリンクをお送りしました。" } : { ok: false, text: errorOf(r.data) });
+  };
+  return (
+    <section className={box} id="mail" aria-live="polite">
+      <h2 className={h2}>保護者の方のメールアドレスを登録する（0円）</h2>
+      <p className={p}>お申し込みが無くても、保護者の方のメールアドレスを登録すると、次のものが届きます。お試しのあいだも使えます。</p>
+      <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[14px] leading-relaxed text-[#2A2D45]">
+        {MAIL_ITEMS.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+      <p className={small}>
+        登録のしかた：下にアドレスを入れると、確認のメールが届きます。メールの中のリンクを開いて「登録する」を押すと、登録が終わります。どのメールも、登録のあとに開ける「設定ページ」で止められます。登録も消せます。
+      </p>
+      {!view.signedIn ? (
+        <p className="m-0 mt-3 rounded-[12px] bg-[#F7F6F1] p-3 text-[14px] font-bold leading-relaxed">登録は、お子さんが使うアカウントにログインした状態で行います。下の「料金とお申し込み」の「登録・ログインする」から、ログインしてください。</p>
+      ) : a?.hasLink ? (
+        <div className="mt-3 rounded-[12px] bg-[#F7F6F1] p-3">
+          <p className="m-0 text-[14px] font-bold leading-relaxed">このアカウントには、もう送り先が登録されています。メールを止める・見守りの設定は、届いているメールの「設定ページ」のリンクから開けます。</p>
+          <button type="button" disabled={busy} onClick={resend} className={`${sub} mt-2`}>
+            設定ページのリンクを、メールで送り直す
+          </button>
+        </div>
+      ) : !a?.ok ? (
+        <p className="m-0 mt-3 rounded-[12px] bg-[#F7F6F1] p-3 text-[14px] font-bold leading-relaxed">このアカウントは、いまプラスルームを使っていません（お試しが終わっています）。お申し込みのあとは、控えのメールが届き、そのアドレスが送り先になります。</p>
+      ) : (
+        <div className="mt-3">
+          <label className="block text-[14px] font-black" htmlFor="parent-mail">
+            保護者の方のメールアドレス
+          </label>
+          <input
+            id="parent-mail"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="例：hogosha@example.com"
+            maxLength={120}
+            className="mt-1 block w-full max-w-[420px] rounded-[10px] border-[1.5px] border-[#15172B] bg-white px-3 py-2.5 text-[16px]"
+          />
+          <label className="mt-3 flex cursor-pointer items-start gap-2 text-[14px] font-bold leading-relaxed">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-[18px] w-[18px] flex-none accent-[#1533B8]" />
+            <span>
+              保護者（または18歳以上の本人）のメールアドレスです。上の3つのメール（お試しの終わりや、料金・お申し込みのご案内をふくみます）を受け取ることと、
+              <Link href="/legal/privacy" className="text-[#1533B8]">
+                プライバシーポリシー
+              </Link>
+              を確かめました。
+            </span>
+          </label>
+          <button type="button" disabled={busy || !agree || !email.trim()} onClick={send} className={`${btn} mt-3`}>
+            {busy ? "お待ちください…" : "確認のメールを送る"}
+          </button>
+        </div>
+      )}
+      {note && <p className={`m-0 mt-3 text-[14px] font-bold ${note.ok ? "text-[#11643A]" : "text-[#B3261E]"}`}>{note.text}</p>}
     </section>
   );
 }
@@ -325,7 +506,8 @@ const FAQ: [string, string][] = [
   ["申し込まないと、何が使えなくなりますか", "学習の記録が残らなくなります（その日の分だけ端末に置き、朝4時に消えます）。部屋（めあて・クエスト・学習歴・図鑑）も使えません。授業・ドリル・単元模試・模試・過去問チャレンジは、申し込みがなくても使えます。"],
   ["先生はいますか", "人の先生はいません。教材と、記録・めあてのしくみを提供するサービスです。学習の結果を、お約束するものではありません。"],
   ["お試しの途中で申し込むと、どうなりますか", `お申し込みの日が、1回目のお支払いの日になります（お試しの残りの日数は、あとに足されません）。お試しが終わってから申し込んでも、記録はそのまま続きから使えます（終わったあとも${PLUS.keepDays}日とっておきます）。`],
-  ["子どもの個人情報は、どうなりますか", "聞くのは、ニックネームと学年だけです。本名・学校名は聞きません。サーバーに保存するのは、学習の記録（どの単元を読んだか・模試の点・まちがえた問題と、記述の問題に書いた答え・めあての日と点 など）です。部屋の「自由に書く欄」（作戦・やりたいこと・ふりかえり・めざす学校）は、端末の中だけに残り、サーバーには送りません。見守りの設定を使うときは、決めた予定と、予定の日に自習室に入った時刻・お知らせを送ったかどうかを、100日ぶん記録します。"],
+  ["子どもの個人情報は、どうなりますか", "聞くのは、ニックネームと学年だけです。本名・学校名は聞きません。サーバーに保存するのは、学習の記録（どの単元を読んだか・模試の点・まちがえた問題と、記述の問題に書いた答え・めあての日と点 など）です。部屋の「自由に書く欄」（作戦・やりたいこと・ふりかえり・めざす学校）は、端末の中だけに残り、サーバーには送りません。見守りの設定を使うときは、決めた予定と、予定の日に自習室に入った時刻・お知らせを送ったかどうかを、100日ぶん記録します。保護者の方のメールアドレスは、上に書いたメールを送るためだけに使います。登録を消すと、アドレスも消えます（確認のメールを送ったまま登録しなかったアドレスは、8日で消えます）。"],
+  ["お申し込みの前でも、メールは届きますか", `保護者の方のメールアドレスを登録すると、お試しのあいだも、週のまとめが届き、見守りの設定を使えます。登録は0円です。アドレスを入れると確認のメールが届き、そのリンクを開いて「登録する」を押すと、登録が終わります。お試しが終わる前には、終わりの日をメールでお知らせします。自動でお支払いが始まることは、ありません。メールは、設定ページで、いつでも止められます。登録も消せます。`],
   ["週のまとめのメールには、何が書かれますか", "月曜の朝に、前の週（月曜〜日曜）の、学習した日数・読んだ授業の数と名前（5つまで）・受けた模試やテストの回数・集中タイマーの時間が届きます。点数、まちがえた問題、お子さんが書いた文、めあては入りません。評価や注意の言葉も入りません。記録が無かった週は、はじめの1回だけお知らせして、そのあとはお休みします。設定ページで、いつでも止められます。"],
   ["見守りの設定では、何が届きますか", `設定ページで、お子さんごとに、自習の曜日と時刻（1回30分・60分・90分）を決めると、その時刻にアオハル自習室の自由席に入ったかを記録します。予定の時刻から${WATCH.lateMin}分たっても入室がないときに「未着のお知らせ」、予定の終わりの${WATCH.reportAfterMin}分後に「当日の報告」（入室の時刻・集中した時間・解いた問題の数・単元の名前）が、保護者の方に届きます。点数や、お子さんが書いた文は入りません。人は同席しません。お子さんの画面にも、同じ予定と、何が届くかが出ます。予定を決めなければ、何も届きません。いつでも止められます。`],
   ["きょうだいで使えますか", `家族プラン（月${yen(PLUS.price.family)}円・税込）は、お子さん${PLUS.familyKids}人まで使えます。お子さんごとに、別のアカウント（別のメールアドレス）で登録し、お申し込みのあとに設定ページで出せる「きょうだい用のコード」を、それぞれのアカウントで入れてください。月払いから家族プランへは、設定ページで変えられます。`],
@@ -338,7 +520,7 @@ export function ParentPage({ view }: { view: ParentView }) {
     ["学習の記録", `その日かぎり（朝${PLUS.dayStartsAtHour}時に消えます）`, "残ります。どの端末でも、続きから使えます"],
     ["部屋（ステータス・クエスト・学習歴・図鑑・作戦室・道具）", "—", "使えます"],
     ["直前コース（大学入試・高校入試）の、2週目からの伴走", "—", "使えます"],
-    ["保護者の方へのメール（週のまとめ・見守りの設定）", "—", "お申し込み（月払い・家族プラン・1年パス）のあと、使えます。お試し中は、お子さんの部屋の「今週のまとめ」で見られます"],
+    ["保護者の方へのメール（週のまとめ・見守りの設定）", "—", "保護者の方のメールアドレスを登録すると、届きます（お申し込みのときのアドレスは、そのまま送り先になります）"],
     ["教科のAI（なぜなぜ先生・ツッコミAI・声で説明・オシエル）", `1日${PLUS_AI.guest.daily}回ずつ（オシエルは1日${PLUS_AI.guest.oshieruDaily}回）`, `1日${PLUS_AI.plus.daily}回ずつ（オシエルは1日${PLUS_AI.plus.oshieruDaily}回）。合わせて月${PLUS_AI.plus.monthlyCap}回まで`],
   ];
   return (
@@ -375,6 +557,9 @@ export function ParentPage({ view }: { view: ParentView }) {
       {view.paid?.state === "cancel" && <p className="m-0 rounded-[14px] border border-[#C9CCE0] bg-white p-3 text-[14px] font-bold leading-relaxed">お支払いは、行われませんでした。</p>}
       {view.linkState === "bad" && <p className="m-0 rounded-[14px] border-2 border-[#B3261E] bg-white p-3 text-[14px] font-bold leading-relaxed">このリンクは、使えません（古いリンクか、URL がちがいます）。いちばん新しいメールのリンクを開いてください。</p>}
 
+      {view.confirmBad && <p className="m-0 rounded-[14px] border-2 border-[#B3261E] bg-white p-3 text-[14px] font-bold leading-relaxed">このリンクは、使えません（古いリンクか、もう登録が済んでいます）。下の「保護者の方のメールアドレスを登録する」から、もう一度お送りください。</p>}
+      {view.confirm && <ConfirmMail mail={view.confirm.mail} />}
+
       {view.manage && <Manage m={view.manage} />}
 
       <section className={box}>
@@ -395,7 +580,7 @@ export function ParentPage({ view }: { view: ParentView }) {
         <div className="mt-3 rounded-[12px] border border-[#D4D2C6] p-3">
           <p className="m-0 text-[13.5px] font-black">週のまとめのメール（見本。数字は架空です）</p>
           <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#5A5D73]">
-            お申し込みのあるアカウントには、月曜の朝に、前の週のまとめが保護者の方に届きます。入っているのは、数だけです。点数や、お子さんが書いた文は、入りません。設定ページで、いつでも止められます。見守りの設定で予定を決めた週は、「予定◯回のうち、◯回に入室」の1行が入ります。
+            保護者の方のメールアドレスを登録したアカウント（お申し込みのあるアカウントも）には、月曜の朝に、前の週のまとめが保護者の方に届きます。入っているのは、数だけです。点数や、お子さんが書いた文は、入りません。設定ページで、いつでも止められます。見守りの設定で予定を決めた週は、「予定◯回のうち、◯回に入室」の1行が入ります。
           </p>
           <pre className="m-0 mt-2 overflow-x-auto whitespace-pre-wrap rounded-[10px] bg-[#F7F6F1] p-3 font-sans text-[13px] leading-[1.8] text-[#2A2D45]">{WEEKLY_TEXT}</pre>
         </div>
@@ -441,6 +626,9 @@ export function ParentPage({ view }: { view: ParentView }) {
           で見られます（数字は架空です）。
         </p>
       </section>
+
+      {/* 設定ページを開いている人・確かめの途中の人には、出さない */}
+      {!view.manage && !view.confirm && <MailBox view={view} />}
 
       <Apply view={view} />
 

@@ -86,6 +86,15 @@ export async function sendPlusMail(to: string | undefined, mail: Mail): Promise<
   return true;
 }
 
+/**
+ * 送り先を、支払いの画面のアドレスに入れかえたときの印（どこで受け取ったか・いつ）。
+ * 支払いの画面でアドレスが取れなかったとき・前と同じアドレスのときは、前の印のまま（保護者の方のページで登録した、という記録を消さない）。
+ */
+function mailFrom(mail: string | undefined, cur: PlusRecord | null | undefined): Pick<PlusRecord, "mailBy" | "mailAt"> {
+  if (!mail || (cur?.mail && cur.mail.toLowerCase() === mail.toLowerCase())) return {};
+  return { mailBy: "pay", mailAt: new Date(Date.now()).toISOString() };
+}
+
 /** 支払いの画面を開いた回数（1つのアカウントで、1日 APPLY_PER_DAY 回まで。控えの行が、際限なく増えないように）。数えられないときは通す */
 const APPLY_PER_DAY = 10;
 async function countApply(userId: string): Promise<boolean> {
@@ -230,7 +239,7 @@ export async function ensureForSession(sessionId: string): Promise<{ state: "don
     if (await claimOnce(`year:${sessionId}`)) {
       try {
         const cur = (await getPlus(a.userId)) ?? blank(a.userId);
-        const next: PlusRecord = { ...extendPass(cur, "year", PLUS.yearDays, Date.now()), key: cur.key ?? a.key, mail: mail ?? cur.mail };
+        const next: PlusRecord = { ...extendPass(cur, "year", PLUS.yearDays, Date.now()), key: cur.key ?? a.key, mail: mail ?? cur.mail, ...mailFrom(mail, cur) };
         await registerPlus(next);
         await bumpCount("year_sold").catch(() => null);
         await sendPlusMail(next.mail, yearMail(next.passEnds!, next.key)).catch((e) => console.error("[plus] year mail", e instanceof Error ? e.message : e));
@@ -259,7 +268,7 @@ export async function ensureForSession(sessionId: string): Promise<{ state: "don
     await notifyStaff("プラスルームで、申し込みが二重に入りました", `同じアカウントで、月払いの申し込みが2つ進みました。先の契約を残し、あとの契約（${subId}）は止めました。1回目のお支払いが二重になっていないか、Stripe で確かめて、必要なら返金してください。`).catch(() => null);
     return { state: "done", rec: current, plan: a.plan };
   }
-  const rec: PlusRecord = { ...(current ?? blank(a.userId)), sub: subFrom(sub as unknown as Parameters<typeof subFrom>[0], a.plan), key: current?.key ?? a.key, mail: mail ?? current?.mail, welcomed: false };
+  const rec: PlusRecord = { ...(current ?? blank(a.userId)), sub: subFrom(sub as unknown as Parameters<typeof subFrom>[0], a.plan), key: current?.key ?? a.key, mail: mail ?? current?.mail, ...mailFrom(mail, current), welcomed: false };
   await registerPlus(rec);
   // 控えのメールと社内へのお知らせは、1つの契約に1回だけ（Webhook と、戻ってきた画面が重なっても）
   if (await claimOnce(`welcome:${subId}`)) {

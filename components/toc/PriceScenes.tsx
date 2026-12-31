@@ -47,7 +47,7 @@ export function PriceScenes({
       {list.some((s) => s.key === "docs") && list.some((s) => s.key === "jishu") && (
         <p className="m-0 mt-3 text-[12.5px] leading-relaxed text-[#5A5D75]">
           {mimamoriMoved()
-            ? `書類と面接の「Pro」・受験シーズンパスの方は、${PLUS.full}の部屋と記録も使えます。保護者の方へのメール（週のまとめ・見守りの設定）は、${PLUS.name}にお申し込みの方に届きます。`
+            ? `書類と面接の「Pro」・受験シーズンパスの方は、${PLUS.full}の部屋と記録も使えます。保護者の方へのメール（週のまとめ・見守りの設定）は、${PLUS.name}の保護者の方のページで、メールアドレスを登録すると届きます。`
             : `書類と面接の「Pro」と、「${JISHU.paid}」は、別のお申し込みです（片方に申し込んでも、もう片方は付きません）。`}
         </p>
       )}

@@ -9,6 +9,8 @@ import { plusAccess } from "@/lib/plus/access";
 import { PLUS } from "@/lib/plus/config";
 import { familyView } from "@/lib/plus/code-store";
 import { maskMail } from "@/lib/plus/mail";
+import { MAILREG } from "@/lib/plus/parent-mail";
+import { pendingParentMail } from "@/lib/plus/parent-mail-store";
 import { subAlive } from "@/lib/plus/rules";
 import { getPlusByKey } from "@/lib/plus/store";
 import { watchKids } from "@/lib/plus/watch-store";
@@ -38,7 +40,9 @@ export default async function PlusParentPage({ searchParams }: { searchParams: P
   // 設定ページ（メールのリンクを開いた保護者の方）は、公開の前でも見られる（公開の前に、ためしに申し込んだ分の解約ができるように）
   const jar = await cookies();
   const rec = await getPlusByKey(jar.get(PLUS.cookie)?.value).catch(() => null);
-  if (!TOC_LIVE.plusRoom && !rec && !(await isAdminUser().catch(() => ({ ok: false }))).ok) notFound();
+  // 確認のメールのリンクを開いた人（保護者の方のメールアドレスの登録。あいことばは、30分だけクッキーにある）
+  const pend = await pendingParentMail(jar.get(MAILREG.cookie)?.value).catch(() => null);
+  if (!TOC_LIVE.plusRoom && !rec && !pend && !(await isAdminUser().catch(() => ({ ok: false }))).ok) notFound();
   const sp = await searchParams;
   const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
 
@@ -56,12 +60,16 @@ export default async function PlusParentPage({ searchParams }: { searchParams: P
   // 支払いが済んでいるのに写せていない分があれば、ここで写す（支払いのあと、このページに戻らずに閉じたとき）
   if (userId && !paid) await healPlus(userId).catch(() => false);
   const access = userId ? await plusAccess(userId).catch(() => null) : null;
+  // 設定ページのアカウントが、いまプラスルームを使えているか（お申し込みが無くても、お試しなどで使えていることがある）
+  const recAccess = rec ? await plusAccess(rec.userId).catch(() => null) : null;
 
   const view: ParentView = {
     preview: !TOC_LIVE.plusRoom,
     signedIn: !!userId,
     paid,
     linkState: one(sp.m) === "x" ? "bad" : rec ? "open" : "none",
+    confirm: pend ? { mail: maskMail(pend.mail) } : null,
+    confirmBad: !pend && one(sp.c) === "x",
     account: access ? { ok: access.ok, via: access.via, endsAt: access.endsAt, monthly: subAlive(access.rec?.sub ?? null), hasLink: !!(access.rec?.key && access.rec.mail) } : null,
     manage: rec
       ? {
@@ -72,6 +80,10 @@ export default async function PlusParentPage({ searchParams }: { searchParams: P
           passEnds: stillOn(rec.passEnds) ? rec.passEnds : null,
           mail: maskMail(rec.mail),
           reportOff: rec.reportOff === true,
+          newsOff: rec.newsOff === true,
+          access: recAccess ? { ok: recAccess.ok, via: recAccess.via, endsAt: recAccess.endsAt } : null,
+          // お申し込み（月払い・家族プラン・1年パス）が続いているあいだは、送り先の登録を消せない
+          canDrop: !subAlive(rec.sub) && !(rec.passKind === "year" && stillOn(rec.passEnds)),
           family: subAlive(rec.sub) && rec.sub?.plan === "family" ? familyView(rec) : null,
           // 見守りの設定（お申し込みが続いているあいだ。読めなかったときは、出さない）
           watch: await watchKids(rec).catch(() => []),

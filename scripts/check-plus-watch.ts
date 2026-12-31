@@ -2,8 +2,8 @@
 //   npx tsx scripts/check-plus-watch.ts
 import type { Mail } from "../lib/plus/mail";
 import type { PlusRecord, PlusSub } from "../lib/plus/rules";
-import { EMPTY_WATCH, WATCH, checkWatch, hasPlan, watchAllowed, watchKidIds, watchLabel, watchOn, watchSamples, type WatchConfig, type WatchRecord } from "../lib/plus/watch";
-import { runWatchWith, saveWatchWith, watchKidsWith, watchTodayWith, watchWeekWith, type WatchIO } from "../lib/plus/watch-core";
+import { EMPTY_WATCH, WATCH, checkWatch, hasPlan, watchKidIds, watchLabel, watchLinked, watchOn, watchSamples, type WatchConfig, type WatchRecord } from "../lib/plus/watch";
+import { allowedWith, runWatchWith, saveWatchWith, watchKidsWith, watchTodayWith, watchWeekWith, type WatchIO } from "../lib/plus/watch-core";
 import { weeklyMail, weeklyPlan, type WeekKid } from "../lib/plus/weekly";
 import type { CycleFact, DayState, LogFact } from "../lib/station/mimamori";
 
@@ -31,9 +31,11 @@ function world() {
   const cycles = new Map<string, CycleFact[]>();
   const logs = new Map<string, LogFact[]>();
   const once = new Set<string>();
+  /** プラスルームを使えないアカウント（お試しが終わった・解約が済んだ） */
+  const noAccess = new Set<string>();
   const sent: { to: string; mail: Mail }[] = [];
   const fail = { send: false, putDays: false };
-  const calls = { present: 0, cycles: 0, log: 0, plus: 0 };
+  const calls = { present: 0, cycles: 0, log: 0, plus: 0, access: 0 };
   const io: WatchIO = {
     list: async () => [...watches.values()].map((w) => structuredClone(w)),
     get: async (id) => (watches.has(id) ? structuredClone(watches.get(id)!) : null),
@@ -44,6 +46,7 @@ function world() {
       days.set(id, structuredClone(d));
     },
     plus: async (id) => (calls.plus++, plus.has(id) ? structuredClone(plus.get(id)!) : null),
+    access: async (id) => (calls.access++, !noAccess.has(id)),
     nick: async (id) => nicks.get(id) ?? "",
     present: async () => (calls.present++, new Map(present)),
     cycles: async (id, from, to) => (calls.cycles++, (cycles.get(id) ?? []).filter((c) => c.atMs >= from && c.atMs <= to)),
@@ -56,7 +59,7 @@ function world() {
     claim: async (name) => (once.has(name) ? false : (once.add(name), true)),
     release: async (name) => void once.delete(name),
   };
-  return { io, watches, days, plus, nicks, present, cycles, logs, once, sent, fail, calls };
+  return { io, watches, days, plus, nicks, present, cycles, logs, once, noAccess, sent, fail, calls };
 }
 
 /** 月払いの家庭（お子さん1人）で、月・水・金の19時から60分 */
@@ -79,25 +82,35 @@ async function main() {
   ok(!hasPlan(EMPTY_WATCH) && !watchOn(EMPTY_WATCH) && watchOn(MWF) && !watchOn({ ...MWF, paused: true }) && hasPlan({ ...MWF, paused: true }), "予定があるか・動いているか");
   ok(watchLabel(MWF) === "月・水・金 19:00〜20:00" && watchLabel(EMPTY_WATCH) === "まだ決めていません", `予定の書き方：${watchLabel(MWF)}`);
 
-  // ---- だれに届けてよいか
+  // ---- だれに届けてよいか（送り先とのつながり＋そのアカウントがプラスルームを使えること）
   const monthly = rec("a", { sub: sub("monthly"), key: KEY, mail: "p@example.com" });
-  ok(watchAllowed(monthly, "a", T0) && !watchAllowed(monthly, "b", T0), "月払い：申し込んだアカウントだけ");
-  ok(!watchAllowed(rec("a", { sub: sub("monthly"), key: KEY }), "a", T0) && !watchAllowed(rec("a", { sub: sub("monthly"), mail: "p@example.com" }), "a", T0) && !watchAllowed(null, "a", T0), "送り先か鍵が無ければ、届けない");
-  ok(!watchAllowed(rec("a", { sub: sub("monthly", { status: "canceled" }), key: KEY, mail: "p@example.com" }), "a", T0), "解約が済んだ申し込みには、届けない");
-  ok(watchAllowed(rec("a", { passKind: "year", passEnds: iso(T0 + DAY), key: KEY, mail: "p@example.com" }), "a", T0) && !watchAllowed(rec("a", { passKind: "year", passEnds: iso(T0 - DAY), key: KEY, mail: "p@example.com" }), "a", T0), "1年パス：期限まで");
-  ok(!watchAllowed(rec("a", { passKind: "otameshi", passEnds: iso(T0 + DAY), trialEnds: iso(T0 + DAY), key: KEY, mail: "p@example.com" }), "a", T0), "お試し・コードだけの人には、届けない");
+  ok(watchLinked(monthly, "a") && !watchLinked(monthly, "b"), "送り先とつながっているのは、そのアカウント本人");
+  ok(!watchLinked(rec("a", { sub: sub("monthly"), key: KEY }), "a") && !watchLinked(rec("a", { sub: sub("monthly"), mail: "p@example.com" }), "a") && !watchLinked(null, "a"), "送り先か鍵が無ければ、つながっていない");
   const fam = rec("a", { sub: sub("family"), key: KEY, mail: "p@example.com", kids: ["b", "c"] });
   const famToMonthly: PlusRecord = { ...fam, sub: sub("monthly") };
-  const famB = watchAllowed(fam, "b", T0);
-  const famZ = watchAllowed(fam, "z", T0);
-  ok(famB && !famZ && !watchAllowed(famToMonthly, "b", T0), "家族プラン：つないであるきょうだいだけ");
-  ok(JSON.stringify(watchKidIds(fam, T0)) === '["a","b","c"]' && JSON.stringify(watchKidIds(monthly, T0)) === '["a"]' && watchKidIds(rec("a", { key: KEY, mail: "p@example.com" }), T0).length === 0, "設定ページに出すお子さんの順番");
+  const famEnded: PlusRecord = { ...fam, sub: sub("family", { status: "canceled" }) };
+  const famB = watchLinked(fam, "b");
+  const famZ = watchLinked(fam, "z");
+  ok(famB && !famZ && !watchLinked(famToMonthly, "b") && !watchLinked(famEnded, "b"), "家族プラン：つないであるきょうだいだけ（家族プランが続いているあいだ）");
+  ok(JSON.stringify(watchKidIds(fam)) === '["a","b","c"]' && JSON.stringify(watchKidIds(monthly)) === '["a"]' && watchKidIds(rec("a", { trialEnds: iso(T0 + DAY) })).length === 0, "設定ページに出すお子さんの順番（送り先が無ければ、出さない）");
+  {
+    const w = world();
+    // お試し中に、保護者の方のページで送り先を登録した人（申し込みは無い）
+    const trial = rec("t", { trialEnds: iso(T0 + 10 * DAY), key: KEY, mail: "p@example.com", mailBy: "form" });
+    ok((await allowedWith(w.io, trial, "t")) === true, "お試し中でも、送り先を登録してあれば、届けてよい");
+    w.noAccess.add("t");
+    ok((await allowedWith(w.io, trial, "t")) === false, "プラスルームを使えなくなったら（お試しが終わった）、届けない");
+    w.noAccess.add("b");
+    const before = w.calls.access;
+    ok((await allowedWith(w.io, fam, "b")) === true && w.calls.access === before, "きょうだいは、家族プランが続いていればよい（もう一度は読まない）");
+    ok((await allowedWith(w.io, fam, "z")) === false && (await allowedWith(w.io, null, "a")) === false, "つながっていない人には、届けない");
+  }
 
   // ---- 定時の処理：予定の時刻より前は、何もしない
   {
     const w = home();
     let r = await runWatchWith(w.io, at(WED, "18:40"));
-    ok(r.watched === 1 && r.checked === 0 && w.sent.length === 0 && w.calls.plus === 0, "予定の15分前より前は、見にいかない");
+    ok(r.watched === 1 && r.checked === 0 && w.sent.length === 0 && w.calls.plus === 0 && w.calls.access === 0, "予定の15分前より前は、見にいかない");
     r = await runWatchWith(w.io, at("2027-01-14", "19:10")); // 木曜（予定の無い日）
     ok(r.checked === 0 && w.sent.length === 0, "予定の無い曜日は、何もしない");
   }
@@ -164,8 +177,22 @@ async function main() {
   {
     const w = home();
     w.plus.set("kid", rec("kid", { sub: sub("monthly", { status: "canceled" }), key: KEY, mail: "parent@example.com" }));
+    w.noAccess.add("kid");
     const r = await runWatchWith(w.io, at(WED, "19:10"));
-    ok(r.checked === 0 && w.sent.length === 0, "申し込みが終わっていたら、送らない");
+    ok(r.checked === 0 && w.sent.length === 0, "プラスルームを使えなくなっていたら（解約が済んだ）、送らない");
+  }
+  {
+    // お試し中に送り先を登録した人にも、届く
+    const w = home();
+    w.plus.set("kid", rec("kid", { trialEnds: iso(T0 + 10 * DAY), key: KEY, mail: "parent@example.com", mailBy: "form" }));
+    const r = await runWatchWith(w.io, at(WED, "19:10"));
+    ok(r.checked === 1 && r.late === 1 && w.sent.length === 1, "お試し中でも、送り先を登録してあれば、未着のお知らせが届く");
+  }
+  {
+    const w = home();
+    w.plus.set("kid", rec("kid", { sub: sub("monthly") }));
+    const r = await runWatchWith(w.io, at(WED, "19:10"));
+    ok(r.checked === 0 && w.sent.length === 0, "送り先が無くなっていたら（登録を消した）、送らない");
   }
   {
     const w = world();
@@ -216,7 +243,7 @@ async function main() {
     const owner = rec("dad", { sub: sub("family"), key: KEY, mail: "parent@example.com", kids: ["k2"] });
     w.plus.set("dad", owner);
     w.nicks.set("k2", "ウミ");
-    let kids = await watchKidsWith(w.io, owner, T0);
+    let kids = await watchKidsWith(w.io, owner);
     ok(kids.length === 2 && kids[0].nick === "" && kids[1].nick === "ウミ" && !hasPlan(kids[0].config), "設定ページに出すお子さん（はじめは、予定なし）");
     let s = await saveWatchWith(w.io, owner, 1, { days: { "2": "17:30" }, length: 90, paused: false }, T0);
     ok(s.ok && w.watches.get("k2")?.owner === "dad" && w.watches.get("k2")?.config.days[2] === "17:30" && w.sent.length === 1 && w.sent[0].mail.subject === "【アオハル プラスルーム】見守りの設定を変更しました", "保存すると、控えのメールが送り先に届く");
@@ -231,11 +258,14 @@ async function main() {
     ok(!s.ok, "番号の形がちがうときは、保存できない");
     s = await saveWatchWith(w.io, owner, 0, { days: { "1": "23:00" }, length: 60 }, T0);
     ok(!s.ok && !w.watches.has("dad"), "時刻のはばの外は、保存できない");
-    s = await saveWatchWith(w.io, rec("x", { key: KEY, mail: "p@example.com", trialEnds: iso(T0 + DAY) }), 0, MWF, T0);
-    ok(!s.ok && s.error.includes("お申し込み"), "申し込みの無い人は、保存できない");
+    w.noAccess.add("x");
+    s = await saveWatchWith(w.io, rec("x", { key: KEY, mail: "p@example.com", trialEnds: iso(T0 - DAY) }), 0, MWF, T0);
+    ok(!s.ok && s.error.includes("使えているあいだ"), "プラスルームを使えていない人は、保存できない");
+    s = await saveWatchWith(w.io, rec("y", { key: KEY, mail: "p@example.com", trialEnds: iso(T0 + DAY), mailBy: "form" }), 0, MWF, T0);
+    ok(s.ok && w.watches.get("y")?.owner === "y", "お試し中でも、送り先を登録してあれば、保存できる");
     // ほかの申し込みで決めた設定は、見せない
     w.watches.set("dad", { userId: "dad", owner: "someone-else", config: MWF, updatedAt: iso(T0) });
-    kids = await watchKidsWith(w.io, owner, T0);
+    kids = await watchKidsWith(w.io, owner);
     ok(!hasPlan(kids[0].config) && kids[1].config.paused === true, "ほかの申し込みで決めた設定は、設定ページに出さない");
   }
 
@@ -260,9 +290,9 @@ async function main() {
     v = await watchTodayWith(w.io, "nobody", at(WED, "18:00"), none);
     ok(!v.member && v.plan === "", "設定の無い人には、何も出さない");
     w.watches.set("kid", { userId: "kid", owner: "kid", config: MWF, updatedAt: iso(T0) });
-    w.plus.set("kid", rec("kid", { sub: sub("monthly", { status: "canceled" }), key: KEY, mail: "parent@example.com" }));
+    w.noAccess.add("kid");
     v = await watchTodayWith(w.io, "kid", at(WED, "18:00"), none);
-    ok(!v.member, "申し込みが終わったら、お子さんの画面にも出さない");
+    ok(!v.member, "プラスルームを使えなくなったら、お子さんの画面にも出さない");
   }
 
   // ---- 週のまとめ
