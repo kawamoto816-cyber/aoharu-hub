@@ -3,30 +3,43 @@
 import { useEffect, useRef } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { takeSnap, type Snap } from "@/lib/station/room";
+import { GEN_KEY } from "@/lib/plus/save";
 
 // 学習便の学習ログを、登録した人だけアカウントに送る（見た目は何も出さない）。
 // 端末の記録（さかのぼりの習熟度・模試の結果）が前回送ったときから増えた分だけを /api/station/log に送る。
 // はじめて動いたときは、いまの記録を出発点にするだけで送らない（過去の分をまとめて1日分にしないため）。
 // 送れなかったときは出発点を動かさないので、次の回にまとめて送られる。
+// プラスルームの「セーブ」が、ほかの端末の記録を受け取ったとき・「その日かぎり」で記録を消したとき（GEN_KEY が進む）は、
+// いまの記録を出発点にし直す（受け取った過去の分を、きょうの学習として送らないため）。
 
 const KEY = "aoharu.station.logsync.v1";
 const ROOM_KEY = "aoharu-room-v1";
 const EVERY_MS = 60 * 1000;
 
-function readBase(): Snap | null {
+type Base = Snap & { g: string };
+
+function readGen(): string {
+  try {
+    return window.localStorage.getItem(GEN_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function readBase(): Base | null {
   try {
     const raw = window.localStorage.getItem(KEY);
     if (!raw) return null;
-    const v = JSON.parse(raw) as Partial<Snap>;
-    return { n: v.n ?? {}, ok: v.ok ?? {}, moshi: v.moshi ?? {} };
+    const v = JSON.parse(raw) as Partial<Base>;
+    return { n: v.n ?? {}, ok: v.ok ?? {}, moshi: v.moshi ?? {}, g: typeof v.g === "string" ? v.g : "" };
   } catch {
     return null;
   }
 }
 
-function writeBase(s: Snap) {
+function writeBase(s: Snap, g: string) {
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(s));
+    window.localStorage.setItem(KEY, JSON.stringify({ ...s, g }));
   } catch {
     // 保存できなくても続ける
   }
@@ -63,10 +76,11 @@ export function LearnLogSync() {
 
     async function sync() {
       if (busy.current || stopped) return;
+      const gen = readGen();
       const cur = takeSnap();
       const base = readBase();
-      if (!base) {
-        writeBase(cur);
+      if (!base || base.g !== gen) {
+        writeBase(cur, gen);
         return;
       }
       const entries = diffSnap(base, cur);
@@ -81,7 +95,11 @@ export function LearnLogSync() {
         });
         if (res.status === 401) stopped = true;
         const json = res.ok ? ((await res.json()) as { saved?: boolean }) : null;
-        if (json?.saved) writeBase(cur);
+        // 送っているあいだに記録がまとめて書きかわっていたら、いまの記録を出発点にする
+        if (json?.saved) {
+          const g = readGen();
+          writeBase(g === gen ? cur : takeSnap(), g);
+        }
         // 保存できない状態（テーブルが無いなど）のときは、このページを開いている間はもう送らない
         else stopped = true;
       } catch {

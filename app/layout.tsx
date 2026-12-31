@@ -19,6 +19,8 @@ import { AccountCorner } from "@/components/AccountCorner";
 import { RefCapture } from "@/components/billing/RefCapture";
 import { LearnLogSync } from "@/components/station/LearnLogSync";
 import { ScoreSync } from "@/components/juku/ScoreSync";
+import { PlusSync } from "@/components/plus/PlusSync";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -86,6 +88,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <RefCapture />
           <LearnLogSync />
           <ScoreSync />
+          {/* プラスルームの「セーブ」（公開の前は、管理者が /plus を開いた端末でだけ動く。components/plus/PlusSync.tsx） */}
+          <PlusSync live={TOC_LIVE.plusRoom} />
           {/* GA4計測タグ(gtag.js): コンバージョン計測(sign_up_click / begin_checkout /
               purchase)の土台。ページの見た目には一切影響しない。 */}
           <Script

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
+import { SaveStatus } from "@/components/plus/SaveStatus";
 import { PLUS } from "@/lib/plus/config";
+import { PREVIEW_KEY } from "@/lib/plus/save";
 import { untilLabel, viaLabel, type PlusVia } from "@/lib/plus/rules";
 
 // /plus の入口（とびら）。いまの状態（使えるか・いつまでか）を出す。ダッシュボードの本体は、このあとここに入る（docs/plus-room.md の作る順番）。
@@ -30,7 +32,16 @@ export function PlusHome({ preview }: { preview: boolean }) {
     fetch("/api/plus/me", { cache: "no-store" })
       .then((res) => (res.ok ? (res.json() as Promise<Me>) : Promise.reject(new Error(String(res.status)))))
       .then((j) => {
-        if (alive) setMe(j);
+        if (!alive) return;
+        setMe(j);
+        // 公開の前：管理者として開いた端末でだけ、「セーブ」の同期をためせるように印を付ける（components/plus/PlusSync.tsx）
+        if (preview && j.signedIn) {
+          try {
+            window.localStorage.setItem(PREVIEW_KEY, "1");
+          } catch {
+            // 書けなくても、画面はそのまま使える
+          }
+        }
       })
       .catch(() => {
         if (alive) setError("いまの状態を読みこめませんでした。少し待って、もう一度ひらいてください。");
@@ -38,7 +49,7 @@ export function PlusHome({ preview }: { preview: boolean }) {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [preview]);
 
   const start = async () => {
     setBusy(true);
@@ -103,6 +114,7 @@ export function PlusHome({ preview }: { preview: boolean }) {
                 中の見本を見る
               </Link>
             </div>
+            <SaveStatus />
           </>
         )}
 

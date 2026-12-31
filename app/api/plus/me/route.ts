@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
-import { currentUser } from "@clerk/nextjs/server";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
-import { plusAccess } from "@/lib/plus/access";
+import { plusAccess, startTrial } from "@/lib/plus/access";
 import { accessOf } from "@/lib/plus/rules";
-import { ensureTrial } from "@/lib/plus/store";
 import { getRoomMember } from "@/lib/station/room-store";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
@@ -26,11 +24,6 @@ async function allowed(): Promise<boolean> {
 
 const pick = (a: { ok: boolean; via: string | null; endsAt: string | null; canStartTrial: boolean; keepUntil: string | null }) => ({ ok: a.ok, via: a.via, endsAt: a.endsAt, canStartTrial: a.canStartTrial, keepUntil: a.keepUntil });
 
-async function start(userId: string) {
-  const u = await currentUser().catch(() => null);
-  return ensureTrial(userId, typeof u?.createdAt === "number" ? u.createdAt : Date.now());
-}
-
 export async function GET() {
   if (!(await allowed())) return json({ live: false }, 404);
   const userId = await getCurrentUserId().catch(() => null);
@@ -38,7 +31,7 @@ export async function GET() {
   let a = await plusAccess(userId);
   // 公開のあと：まだお試しを始めていない人は、ここで始める（ほかの道でもう使えている人も、お試しの期限だけ先に決めておく）
   if (TOC_LIVE.plusRoom && a.canStartTrial) {
-    await start(userId).catch(() => null);
+    await startTrial(userId).catch(() => null);
     a = await plusAccess(userId);
   }
   return json({ live: TOC_LIVE.plusRoom, signedIn: true, access: pick(a), member: await getRoomMember(userId) });
@@ -59,7 +52,7 @@ export async function POST(req: Request) {
   if (body.action !== "start") return json({ error: "できない操作です。" }, 400);
   const before = await plusAccess(userId);
   if (!before.canStartTrial) return json({ ok: true, access: pick(before) });
-  const rec = await start(userId);
+  const rec = await startTrial(userId);
   // いま集めたほかの契約はそのまま使い、新しい記録で判定し直す
   const after = accessOf(rec, { planActive: before.via === "plan", seat: before.via === "team", courseEnds: before.via === "course" ? before.endsAt : null }, Date.now());
   return json({ ok: true, access: pick(after) });
