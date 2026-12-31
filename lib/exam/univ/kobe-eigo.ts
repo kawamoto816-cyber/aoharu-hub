@@ -1095,6 +1095,41 @@ const P4: ExamPoolSection[] = [
         ["理由", "{{However}} で一つ目（協力する力）、{{Moreover}} で二つ目（気分転換）。"],
       ]),
   ]),
+  // 2027-01-01：自由英作文の題を6つにした（書き下ろし。解答例の体験は、例として作ったもの）
+  wsec("es-helmet", "自由英作文（自転車のヘルメット）", {
+    lang: "ja",
+    body: "自転車に乗るときにヘルメットをかぶることは、日本では、年齢にかかわらず「努めなければならない」こととされている。しかし、高校生や大学生のあいだでは、かぶる人はまだ多くないと言われる。",
+  }, [
+    ESS("q1", "高校生や大学生がヘルメットをかぶらない理由として考えられることを、一つ挙げて英語で述べよ。",
+      `I think many young people do not wear helmets because they worry about their appearance. A helmet ruins their hairstyle, and they feel embarrassed when none of their friends are wearing one on the way to school.`,
+      esShort(["appearance", "hairstyle", "embarrassed"]), "理由を一つにしぼり、because で言い切る", [
+        ["構成", "① 理由（{{because they worry about their appearance}}）② その中身（かみがた・まわりの目）。"],
+        ["語数", "30〜40語なら二文。二文目で具体的にする。"],
+      ]),
+    ESL("q2", "若い人のヘルメットの着用をふやすために、学校や自治体は何をすればよいと思うか。理由を含めて英語で述べよ。",
+      `I think schools should let students choose helmets that look good and give them a safe place to keep them. First, many students avoid helmets because the standard ones look childish. If they could wear a design they like, they would feel less embarrassed. In addition, carrying a helmet around all day is troublesome, so lockers near the bicycle parking area would help. Therefore, making helmets attractive and convenient would work better than simply ordering students to wear them.`,
+      esLong(["helmets", "choose", "lockers"], ["First", "In addition", "Therefore"]), "提案→理由1→理由2→結論", [
+        ["提案", "冒頭で {{schools should let students choose}} … と、することをはっきり示す。"],
+        ["展開", "{{First}}（見た目）→ {{In addition}}（置き場所）→ {{Therefore}}。命令より工夫、とまとめる。"],
+      ]),
+  ]),
+  wsec("es-shops", "自由英作文（商店街の空き店舗）", {
+    lang: "ja",
+    body: "地方の町では、駅前の商店街に空き店舗がふえている。空き店舗を、学生や若い人が期間をかぎって安く借りられるようにする取り組みを始めた町もある。",
+  }, [
+    ESS("q1", "もしあなたが商店街の空き店舗を1か月借りられるとしたら、そこで何をしたいか。英語で述べよ。",
+      `If I could use an empty shop for a month, I would open a small study space for junior high school students. University students like me could help them with homework there after school for free.`,
+      esShort(["empty shop", "would", "study space"]), "If I could ～, I would … で答える", [
+        ["構成", "① したいこと（{{I would open}} …）② だれが、何をするか。"],
+        ["仮定法", "実際には借りていないので {{could}}・{{would}} を使う。"],
+      ]),
+    ESL("q2", "このような取り組みは、町を元気にするのに役立つと思うか。あなたの考えを、理由を含めて英語で述べよ。",
+      `I think this kind of project can help a town become lively again. First, an open shop, even a small one, brings people back to a street where shutters were closed. For example, if students run a café, their friends and families will come and may visit nearby shops too. However, a month is too short to change a town. Therefore, the town should also help popular shops stay longer after the trial period ends.`,
+      esLong(["project", "town", "shop"], ["First", "For example", "However", "Therefore"]), "賛成→理由→例→弱点→それへの答え", [
+        ["立場", "冒頭で {{I think this kind of project can help}} … と示す。"],
+        ["展開", "{{For example}}（学生のカフェ）→ {{However}}（1か月は短い）→ {{Therefore}}（続けられる支え）。"],
+      ]),
+  ]),
 ];
 
 // =====================================================================
