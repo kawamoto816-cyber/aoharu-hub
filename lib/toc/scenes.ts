@@ -2,7 +2,7 @@ import { seasonPrice, yen, SEASON_ENDS_LABEL } from "@/lib/aoharu-entitlements/c
 import { COURSE_PRICE_JPY, COURSES, KYOTSU_EXAM_DAY, type CourseKind } from "@/lib/station/course-kinds";
 import { NEXT } from "@/lib/station/gakushubin";
 import { JISHU } from "@/lib/station/brand";
-import { MIMAMORI } from "@/lib/station/mimamori";
+import { MIMAMORI, mimamoriMoved } from "@/lib/station/mimamori";
 import { PLUS } from "@/lib/plus/config";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
@@ -116,6 +116,20 @@ const PLUS_TERMS = {
  * 無料＝自由席、有料＝見守りコース（月額・自動更新）。申し込みを受けつける前（MIMAMORI.open が false）は「準備中」と書く。
  */
 export function jishuScene(): Scene {
+  // アオハル プラスルームの公開のあと：見守りコースは、プラスルームの「見守りの設定」にまとめた（2026-12-31 決定。lib/station/paid.ts・lib/plus/watch.ts）
+  if (mimamoriMoved())
+    return {
+      key: "jishu",
+      grades: ["sho", "chu", "ko"],
+      when: "小学生〜高校生・家で自習する時刻を決めたいとき",
+      title: "家でできる、見守りつきの自習室",
+      studentTitle: `無料の自習室「${JISHU.free}」`,
+      studentNote: "おうちの人に記録が届く「見守りの設定」は、おうちの人のページに書いています。",
+      free: `「${JISHU.free}」：無料登録で、いつでも入れる自習室。授業・単元模試・プリントも無料（一部の機能は有料）`,
+      step: { label: `${JISHU.free}を見る`, href: JISHU.room },
+      paid: `${PLUS.full}の「見守りの設定」：決めた時刻に入室したかを記録し、未着のお知らせ・当日の報告を、保護者の方にメールで届けます。月曜の朝には、週のまとめも届きます（人は同席しません）`,
+      ...PLUS_TERMS,
+    };
   return {
     key: "jishu",
     grades: ["sho", "chu", "ko"],

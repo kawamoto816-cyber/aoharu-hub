@@ -232,7 +232,24 @@ function Shelf({ shelf, readIds, from }: { shelf: TopShelf; readIds: Record<stri
   );
 }
 
-export function LearnTop({ shelves, books, figures, units, place }: { shelves: TopShelf[]; books: TopBook[]; /** books と同じ順の、図（サーバーで描いたもの） */ figures: ReactNode[]; units: number; /** 計測の印（v2_preview・live） */ place: string }) {
+export function LearnTop({
+  shelves,
+  books,
+  figures,
+  units,
+  place,
+  after,
+}: {
+  shelves: TopShelf[];
+  books: TopBook[];
+  /** books と同じ順の、図（サーバーで描いたもの） */
+  figures: ReactNode[];
+  units: number;
+  /** 計測の印（v2_preview・live） */
+  place: string;
+  /** 本棚のすぐ下（「1冊、ひらいてみる」の前）に置くもの。アオハル プラスルームの公開のあとの、とびらへの入口 */
+  after?: ReactNode;
+}) {
   const [grade, setGrade] = useState<string | null>(null);
   const [level, setLevel] = useState<TopBook["level"]>("chu");
   const tana = useRef<HTMLElement>(null);
@@ -324,6 +341,8 @@ export function LearnTop({ shelves, books, figures, units, place }: { shelves: T
           <Shelf key={shelf.grade} shelf={shelf} readIds={log.read} from={from} />
         </section>
       )}
+
+      {after}
 
       {/* 3. 1冊ひらいてみる */}
       <OpenBook books={books} figures={figures} level={level} onLevel={setLevel} />

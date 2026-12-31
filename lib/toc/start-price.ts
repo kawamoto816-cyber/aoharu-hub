@@ -4,7 +4,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 import { SEASON_ENDS_LABEL, seasonPrice, yen } from "@/lib/aoharu-entitlements/config/season-price";
 import { COURSES, COURSE_PRICE_JPY } from "@/lib/station/course-kinds";
 import { JISHU } from "@/lib/station/brand";
-import { MIMAMORI } from "@/lib/station/mimamori";
+import { MIMAMORI, mimamoriMoved } from "@/lib/station/mimamori";
 import { PRO_JPY, SEASON_ENDS_AT, TICKET_JPY } from "./scenes";
 
 // /start の料金（2026-12-29 じゅんさん「料金設定が古いまま。最新のものへ」）。
@@ -51,7 +51,7 @@ export function startPrice(now: number = Date.now()): StartPrice {
     rows.push({
       name: PLUS.full,
       price: `月${yen(PLUS.price.monthly)}円（家族 月${yen(PLUS.price.family)}円／1年パス ${yen(PLUS.price.year)}円）`,
-      body: `小学生〜高校生。保護者の方のお申し込みです。学習の記録を残し、めあてを決めて続けるための、お子さんの部屋です${on.length ? "。直前コースの2週目からの伴走も、ふくまれます" : ""}。はじめの${PLUS.trialDays}日は、お試しです（カードの登録は要りません）。`,
+      body: `小学生〜高校生。保護者の方のお申し込みです。学習の記録を残し、めあてを決めて続けるための、お子さんの部屋です${on.length ? "。直前コースの2週目からの伴走も、ふくまれます" : ""}。保護者の方には、週のまとめがメールで届き、決めた時刻に自習室へ入ったかを知らせる「見守りの設定」も使えます（人は同席しません）。はじめの${PLUS.trialDays}日は、お試しです（カードの登録は要りません）。`,
     });
   if (on.length && !moved) {
     // 期限：同じ日のコースはまとめる（例「共通テストは1月31日まで、ほかは3月31日まで」）
@@ -64,16 +64,21 @@ export function startPrice(now: number = Date.now()): StartPrice {
       body: `${on.map((c) => c.short).join("、")}の${on.length}コース。診断・作戦表・最初の1週間は無料で、2週目からの計画の作り直しと進み具合の管理が有料です。使えるのは、${until}。自動更新はありません。高校入試のコースのお申し込みは、保護者の方からです。`,
     });
   }
-  rows.push({
-    name: `${JISHU.name}「${JISHU.paid}」`,
-    price: mimamoriPrice,
-    body: `小学生〜高校生。保護者の方のお申し込みです。決めた時刻に自習室へ入ったかと、学習の記録が、保護者の方にメールで届きます（人は同席しません）。自習室の「${JISHU.free}」は無料です。`,
-  });
+  // 見守りコースも、プラスルームの「見守りの設定」にまとめた（行は出さない。プラスルームの行に書いてある）
+  const watchMoved = mimamoriMoved();
+  if (!watchMoved)
+    rows.push({
+      name: `${JISHU.name}「${JISHU.paid}」`,
+      price: mimamoriPrice,
+      body: `小学生〜高校生。保護者の方のお申し込みです。決めた時刻に自習室へ入ったかと、学習の記録が、保護者の方にメールで届きます（人は同席しません）。自習室の「${JISHU.free}」は無料です。`,
+    });
   return {
-    scope: `受験の書類と面接${moved ? `、学習の記録を残して続ける「${PLUS.full}」` : on.length ? "、直前コースの2週目からの伴走" : ""}、それに保護者の方に記録が届く「${JISHU.paid}」${MIMAMORI.open ? "" : "（受付は準備中）"}だけです。`,
+    scope: watchMoved
+      ? `受験の書類と面接と、学習の記録を残して続ける「${PLUS.full}」（保護者の方に記録が届く「見守りの設定」も、ふくまれます）だけです。`
+      : `受験の書類と面接${moved ? `、学習の記録を残して続ける「${PLUS.full}」` : on.length ? "、直前コースの2週目からの伴走" : ""}、それに保護者の方に記録が届く「${JISHU.paid}」${MIMAMORI.open ? "" : "（受付は準備中）"}だけです。`,
     rows,
     courses: on.map((c) => ({ label: c.short, href: c.href })),
     coursePrice: moved ? `${PLUS.full}にふくまれます` : `各${yen(COURSE_PRICE_JPY)}円`,
-    mimamoriPrice,
+    mimamoriPrice: watchMoved ? `${PLUS.full}にふくまれます` : mimamoriPrice,
   };
 }

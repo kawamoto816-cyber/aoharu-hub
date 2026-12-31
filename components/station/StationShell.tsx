@@ -4,6 +4,7 @@ import { LearnShell } from "@/components/learn/LearnShell";
 import { JISHU, jishuHomeHref, jishuLive, stationName } from "@/lib/station/brand";
 import { jishuPreviewNow } from "@/lib/station/preview";
 import { StationNav } from "./StationNav";
+import { paidWatch } from "@/lib/station/paid";
 
 // ラーニングステーションの各ページの外枠：まなぶの外枠＋駅の中の案内（部屋の切りかえ）＋試作の注意
 // 注意書きは「この画面は試作（お金はかからない）」と「学習便だけは実際の有料モニター」を分けて書く。
@@ -48,7 +49,7 @@ export function StationShell({
         この画面は試作です。サークル・教壇・格付け・コインはためしに動かせますが、お金はかかりません。記録はこのブラウザにだけ残ります。仲間や先生役、授業や点数は見本のデータ（架空のニックネーム）です。
         {jishu ? (
           <span className="mt-1 block text-[#15172B]">
-            ただし「{JISHU.free}」（無料の自習室）と「{JISHU.paid}」は、試作ではありません。
+            ただし「{JISHU.free}」（無料の自習室）と「{paidWatch().name}」は、試作ではありません。
             <Link href={jishuHomeHref()} className="ml-1 font-black text-[#1533B8]">{JISHU.name}のご案内 →</Link>
           </span>
         ) : (

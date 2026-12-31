@@ -7,6 +7,8 @@ import { LectureFigure } from "@/components/lecture/Figure";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { TrackedLink } from "@/components/TrackedLink";
 import { topBooks, topCounts, topShelves } from "@/lib/learn/top";
+import { PLUS } from "@/lib/plus/config";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import { Covers } from "./Covers";
 import { LearnTop } from "./LearnTop";
 
@@ -42,7 +44,36 @@ export function LearnTopPage({ place }: { place: "live" | "v2_preview" }) {
       <style>{motion}</style>
       <LegacyHashRedirect />
       <SeasonLand event="learn_top_view" id={place} />
-      <LearnTop shelves={shelves} books={books} figures={books.map((b) => <LectureFigure key={b.unit} fig={b.figure} no={b.figureNo} />)} units={c.units} place={place} />
+      <LearnTop
+        shelves={shelves}
+        books={books}
+        figures={books.map((b) => <LectureFigure key={b.unit} fig={b.figure} no={b.figureNo} />)}
+        units={c.units}
+        place={place}
+        // アオハル プラスルームの公開のあと：本棚のすぐ下に、とびら（/plus）への入口。値段・申し込みは出さない
+        after={
+          TOC_LIVE.plusRoom ? (
+            <TrackedLink
+              href={PLUS.path}
+              event="learn_top_cover"
+              params={{ row: "plus", href: PLUS.path }}
+              className="mt-6 flex items-center gap-3 rounded-[18px] border-[1.5px] border-[#15172B] bg-white px-4 py-3 text-[#15172B] no-underline shadow-[4px_4px_0_#1533B8] transition hover:-translate-y-0.5"
+            >
+              <span aria-hidden="true" className="flex h-11 w-11 flex-none items-center justify-center rounded-[12px] bg-[#1533B8] text-[22px] font-black leading-none text-white">
+                ＋
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[12px] font-black text-[#1533B8]">{PLUS.tagline}</span>
+                <span className="block text-[17px] font-black leading-snug">{PLUS.full}</span>
+                <span className="block text-[13px] leading-relaxed text-[#3A3D55]">読んだ授業・模試の点・まちがえた問題が、記録に残ります。めあてを決めると、きょうやることが出ます。</span>
+              </span>
+              <span aria-hidden="true" className="flex-none text-[18px] font-black text-[#1533B8]">
+                →
+              </span>
+            </TrackedLink>
+          ) : undefined
+        }
+      />
 
       <div className="mt-6">
         <Covers />

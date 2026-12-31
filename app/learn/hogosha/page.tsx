@@ -10,7 +10,7 @@ import { reportHref } from "@/lib/report/card";
 import { BIN, NEXT } from "@/lib/station/gakushubin";
 import { JISHU, jishuLive } from "@/lib/station/brand";
 import { COURSE_PRICE_JPY } from "@/lib/station/course-kinds";
-import { MIMAMORI } from "@/lib/station/mimamori";
+import { MIMAMORI, mimamoriMoved } from "@/lib/station/mimamori";
 
 // /learn/hogosha：保護者の方への3画面（2026-12-16 戦略キュー S41）。
 //   ① お子さんがすること ② 届く記録 ③ 無料と有料の線。
@@ -92,7 +92,8 @@ export default function HogoshaPage() {
         </p>
         <p className="m-0 mt-4 text-[14px] font-black text-[#1533B8]">有料（必要なときだけ）</p>
         <ul className="m-0 mt-1.5 grid list-none gap-2 p-0">
-          {jishuLive() && (
+          {/* 見守りコース（アオハル プラスルームの公開のあとは、下のプラスルームの行に「見守りの設定」として書く） */}
+          {jishuLive() && !mimamoriMoved() && (
             <li className="rounded-[12px] bg-[#F6F5EE] px-3.5 py-2.5 text-[14px] leading-relaxed">
               <b>{JISHU.paid}</b>（小学生〜高校生）決めた時刻に自習室に入ったかを記録し、未着のお知らせ・当日の報告・週の報告を、保護者の方にメールで届けます。毎週、図でみる1枚レポートも。月額{yen(MIMAMORI.priceJpy)}円（税込）・いつでも解約。人は同席しません{MIMAMORI.open ? "" : "。お申し込みの受付は、準備中です"}
               <Link href={JISHU.mimamori} className="ml-1 text-[#1533B8] underline underline-offset-2">くわしく</Link>
@@ -105,7 +106,7 @@ export default function HogoshaPage() {
           <li className="rounded-[12px] bg-[#F6F5EE] px-3.5 py-2.5 text-[14px] leading-relaxed">
             {TOC_LIVE.plusRoom ? (
               <>
-                <b>{PLUS.full}</b>（小学生〜高校生）月{yen(PLUS.price.monthly)}円・家族 月{yen(PLUS.price.family)}円・1年パス {yen(PLUS.price.year)}円。学習の記録を残し、めあてを決めて続けるための部屋です。直前コース（共通テスト・大学入試・公立高校入試・私立高校入試）の2週目からの伴走も、ふくまれます
+                <b>{PLUS.full}</b>（小学生〜高校生）月{yen(PLUS.price.monthly)}円・家族 月{yen(PLUS.price.family)}円・1年パス {yen(PLUS.price.year)}円。学習の記録を残し、めあてを決めて続けるための部屋です。保護者の方には、週のまとめがメールで届き、決めた時刻に自習室へ入ったかを知らせる「見守りの設定」（未着のお知らせ・当日の報告。人は同席しません）も使えます。直前コース（共通テスト・大学入試・公立高校入試・私立高校入試）の2週目からの伴走も、ふくまれます
                 <Link href={PLUS.parentPath} className="ml-1 text-[#1533B8] underline underline-offset-2">くわしく</Link>
               </>
             ) : (

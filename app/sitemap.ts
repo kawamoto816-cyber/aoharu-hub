@@ -471,7 +471,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     // 見守りコース（アオハル自習室の保護者の方のページ）。新しい名前に切りかえたあとだけ入れる（lib/toc/flags.ts の jishushitsu）
-    ...(TOC_LIVE.jishushitsu ? [{ url: `${base}/station/mimamori`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 }] : []),
+    // アオハル プラスルームの公開のあとは、見守りコースのページを外して、プラスルームの2つのページ（とびら・保護者の方へ）を入れる
+    ...(TOC_LIVE.jishushitsu && !TOC_LIVE.plusRoom ? [{ url: `${base}/station/mimamori`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 }] : []),
+    ...(TOC_LIVE.plusRoom
+      ? [
+          { url: `${base}/plus`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
+          { url: `${base}/plus/hogosha`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
+        ]
+      : []),
     {
       url: `${base}/station/staff`,
       lastModified: now,

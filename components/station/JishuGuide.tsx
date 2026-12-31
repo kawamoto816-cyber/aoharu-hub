@@ -3,6 +3,8 @@ import { StationShell } from "@/components/station/StationShell";
 import { TrackedLink } from "@/components/TrackedLink";
 import { JISHU, jishuHomeHref } from "@/lib/station/brand";
 import { FLYER_PDF, LENGTHS, MIMAMORI } from "@/lib/station/mimamori";
+import { paidWatch } from "@/lib/station/paid";
+import { PLUS } from "@/lib/plus/config";
 import { stHref } from "@/lib/station/preview";
 import { ROOM_MODES, ROOM_NIGHT_FROM, ROOM_NIGHT_TO, ROOM_POINT_RULE, ROOM_REFLECT } from "@/lib/station/room-rules";
 
@@ -43,11 +45,25 @@ const POINTS: [string, string][] = [
   ["最後まで集中して、1問でも解く", `+${ROOM_POINT_RULE.cycle}`],
 ];
 
-/** 保護者の方：見守りコースのはじめ方（3つ）。値段は書かない */
+/** 有料の見守り（公開の前＝見守りコース／公開のあと＝アオハル プラスルームの「見守りの設定」。lib/station/paid.ts） */
+const PAID = paidWatch();
+const MOVED = PAID.moved;
+
+/** 保護者の方：見守りコース（公開のあとは、見守りの設定）のはじめ方（3つ）。値段は書かない */
 const HOGOSHA: [string, string][] = [
   ["お子さんが、無料登録する", `${JISHU.free}に入れるように、お子さんが使うアカウントで無料登録をして、ニックネームと学年を決めます（本名・学校名は書きません）。`],
-  ["保護者の方が、曜日と時刻を決める", `お子さんが使うアカウントでログインして、ご案内のページから保護者の方が申し込みます。自習の曜日と時刻・1回の長さ（${LENGTHS.map((l) => l.label).join("・")}）・報告を受け取るメールアドレスを決めます。あとから、メールで届く設定ページで変えられます。`],
-  ["その時刻に、お子さんが集中をはじめる", `予定の${MIMAMORI.earlyMin}分前から、${JISHU.free}で集中をはじめると「入室」と記録します。入室がないときは、予定の${MIMAMORI.lateMin}分後に「未着のお知らせ」。終わりの${MIMAMORI.reportAfterMin}分後に「当日の報告」、月曜の朝${WEEKLY_HOUR}時に「週の報告」が、メールで届きます。`],
+  MOVED
+    ? [
+        "保護者の方が、申し込んで、曜日と時刻を決める",
+        `お子さんが使うアカウントでログインして、保護者の方のページから「${PLUS.full}」に申し込みます。届いたメールの「設定ページ」で、自習の曜日と時刻・1回の長さ（${LENGTHS.map((l) => l.label).join("・")}）を決めます。あとから、同じ設定ページで変えられます。`,
+      ]
+    : ["保護者の方が、曜日と時刻を決める", `お子さんが使うアカウントでログインして、ご案内のページから保護者の方が申し込みます。自習の曜日と時刻・1回の長さ（${LENGTHS.map((l) => l.label).join("・")}）・報告を受け取るメールアドレスを決めます。あとから、メールで届く設定ページで変えられます。`],
+  [
+    "その時刻に、お子さんが集中をはじめる",
+    MOVED
+      ? `予定の${MIMAMORI.earlyMin}分前から、${JISHU.free}で集中をはじめると「入室」と記録します。入室がないときは、予定の${MIMAMORI.lateMin}分後に「未着のお知らせ」。終わりの${MIMAMORI.reportAfterMin}分後に「当日の報告」が、メールで届きます。月曜の朝の「週のまとめ」には、予定のうち何回に入室したかが入ります。`
+      : `予定の${MIMAMORI.earlyMin}分前から、${JISHU.free}で集中をはじめると「入室」と記録します。入室がないときは、予定の${MIMAMORI.lateMin}分後に「未着のお知らせ」。終わりの${MIMAMORI.reportAfterMin}分後に「当日の報告」、月曜の朝${WEEKLY_HOUR}時に「週の報告」が、メールで届きます。`,
+  ],
 ];
 
 /** そのほかのページ（名前・ひとこと・行き先） */
@@ -78,7 +94,7 @@ function Steps({ items }: { items: [string, string][] }) {
 }
 
 export function JishuGuide() {
-  const closed = !MIMAMORI.open;
+  const closed = PAID.closed;
   return (
     <StationShell here="使い方" notice={<></>} preview>
       {/* 最初の画面：何のページか・だれが、どこを読むか */}
@@ -99,7 +115,7 @@ export function JishuGuide() {
           <li>
             <a href="#hogosha" className={`${card} block h-full !bg-[#FFF6C4] text-[#15172B] no-underline hover:!bg-[#FFEE99]`}>
               <span className="inline-block rounded-full bg-[#FFE45C] px-2.5 py-0.5 text-[12px] font-black">保護者の方</span>
-              <span className="mt-1.5 block text-[18px] font-black">{JISHU.paid}のはじめ方 ↓</span>
+              <span className="mt-1.5 block text-[18px] font-black">{PAID.name}のはじめ方 ↓</span>
               <span className="block text-[13.5px] leading-relaxed text-[#3A3D55]">決めた時刻の入室と、学習の記録が、メールで届きます。</span>
             </a>
           </li>
@@ -140,17 +156,21 @@ export function JishuGuide() {
       {/* 保護者の方：見守りコース（値段は、保護者の方のページに） */}
       <section id="hogosha" className="mt-12 scroll-mt-4">
         <p className={eyebrow}>保護者の方へ</p>
-        <h2 className={`${h2} mt-1`}>{JISHU.paid}のはじめ方</h2>
+        <h2 className={`${h2} mt-1`}>
+          {PAID.name}のはじめ方
+          {MOVED && <span className="ml-1.5 text-[14px] font-black text-[#3A3D55]">（{PLUS.full}）</span>}
+        </h2>
         <p className={lead}>
           部屋は、{JISHU.free}と同じです。ちがいは、ご家庭で決めた時刻の「約束」と、保護者の方への「お知らせ」です。人は同席しません。入室と学習を、システムが記録します。
         </p>
         <Steps items={HOGOSHA} />
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <TrackedLink href={JISHU.mimamori} event="jishu_cta_click" params={{ to: "mimamori", place: "guide" }} className={`${primary} w-full sm:w-auto`}>
-            {JISHU.paid}のご案内（保護者の方のページ）
+          <TrackedLink href={PAID.href} event="jishu_cta_click" params={{ to: PAID.to, place: "guide" }} className={`${primary} w-full sm:w-auto`}>
+            {PAID.guide}（保護者の方のページ）
           </TrackedLink>
           {/* はじめ方の1枚（PDF）は、お申し込みの受付を始めてから出す（紙に「申し込む」と書いてあるため。見守りコースのご案内のページと同じ決まり） */}
-          {!closed && (
+          {/* プラスルームにまとめたあとは、出さない（紙は、見守りコースのもの） */}
+          {!closed && !MOVED && (
             <a href={FLYER_PDF} target="_blank" rel="noopener" className={`${secondary} w-full sm:w-auto`}>
               はじめ方の1枚（PDF）
             </a>

@@ -9,11 +9,13 @@ import { examPlayHref } from "@/lib/exam";
 import { UNIV_EXAMS } from "@/lib/exam/univ";
 import { hasUnitMoshi, unitMoshiHref, unitView } from "@/lib/moshi/unit";
 import { todayJst, type CourseSubject, type CourseUniv, type UnitInfo } from "@/lib/station/course";
-import { JISHU } from "@/lib/station/brand";
 import { COURSES, type CourseKind } from "@/lib/station/course-kinds";
 import { courseSubjects } from "@/lib/station/course-server";
-import { MIMAMORI } from "@/lib/station/mimamori";
 import { jishuNow } from "@/lib/station/preview";
+import { paidWatch } from "@/lib/station/paid";
+
+/** 有料の見守り（公開の前＝見守りコース／アオハル プラスルームの公開のあと＝プラスルームの「見守りの設定」） */
+const PAID_WATCH = paidWatch();
 
 // 直前コース4ページ（共通テスト・大学入試・公立高校入試・私立高校入試）の中身（2026-12-28 に、4つの page.tsx から1つにまとめた）。
 //   top=false … いままでの形（文と見た目は変えていない）：注意書き → 駅のメニュー → コースの切りかえ → 題と説明 → コース
@@ -110,8 +112,8 @@ export function CoursePageView({ kind, top }: { kind: CourseKind; top: boolean }
   const forParent =
     kind !== "koko" ? null : jishuNow() ? (
       <p className="m-0 mt-5 rounded-[12px] border-[1.5px] border-dashed border-[#5A5D73] bg-white px-4 py-3 text-[13px] leading-relaxed text-[#3A3D55]">
-        保護者の方へ：計画どおりに机に向かう時間をつくるために、決めた時刻の入室と学習の記録がメールで届く「{JISHU.paid}」があります（人は同席しません{MIMAMORI.open ? "" : "。お申し込みの受付は、準備中です"}）。
-        <TrackedLink href={JISHU.mimamori} event="jishu_cta_click" params={{ to: "mimamori", place: "course_koko" }} className="ml-1 font-black text-[#1533B8]">{JISHU.paid}のご案内を見る →</TrackedLink>
+        保護者の方へ：計画どおりに机に向かう時間をつくるために、決めた時刻の入室と学習の記録がメールで届く{PAID_WATCH.label}があります（人は同席しません{PAID_WATCH.closed ? "。お申し込みの受付は、準備中です" : ""}）。
+        <TrackedLink href={PAID_WATCH.href} event="jishu_cta_click" params={{ to: PAID_WATCH.to, place: "course_koko" }} className="ml-1 font-black text-[#1533B8]">{PAID_WATCH.guide}を見る →</TrackedLink>
       </p>
     ) : (
       <p className="m-0 mt-5 rounded-[12px] border-[1.5px] border-dashed border-[#5A5D73] bg-white px-4 py-3 text-[13px] leading-relaxed text-[#3A3D55]">

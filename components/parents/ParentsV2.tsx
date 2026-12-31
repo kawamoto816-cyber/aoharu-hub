@@ -8,6 +8,8 @@ import { scenesFor, type Grade } from "@/lib/toc/scenes";
 import { TrackedLink } from "@/components/TrackedLink";
 import { JISHU, jishuLive } from "@/lib/station/brand";
 import { MIMAMORI } from "@/lib/station/mimamori";
+import { paidWatch, plusPriceLine } from "@/lib/station/paid";
+import { PLUS } from "@/lib/plus/config";
 
 // 保護者の方へ（新しい形。2026-12-28 じゅんさん OK）。
 //   最初の画面（ParentsTop）：1つの文 → 学年 → ①すること ②届くもの ③お金がかかる場面 → はじめ方
@@ -82,6 +84,7 @@ const WORDS: [string, string][] = [
 ];
 
 function Mimamori({ offer }: { /** 見守りコースのご案内を出すか */ offer: boolean }) {
+  const PAID = paidWatch();
   return (
     <section id="mimamori" className="scroll-mt-16 border-t border-[#15172B]/15 bg-[#FFFBE6] py-10 text-[#15172B] print:bg-white">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
@@ -108,7 +111,26 @@ function Mimamori({ offer }: { /** 見守りコースのご案内を出すか */
           ))}
         </ul>
         {/* 見守りコース（2026-12-30 受付を始めた）。「見守り方」を読んだ保護者の方に、記録で見守る方法として出す。受付の前・前の名前のときは出さない */}
-        {offer && (
+        {/* アオハル プラスルームの公開のあと：見守りコースのかわりに、プラスルームの「見守りの設定」を出す（lib/station/paid.ts。中身は lib/plus/watch.ts） */}
+        {offer && PAID.moved && (
+          <div className="mt-5 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-4 shadow-[4px_4px_0_#15172B] sm:flex sm:items-center sm:gap-5 sm:p-5 print:hidden">
+            <div className="min-w-0 flex-1">
+              <p className="m-0 text-[12px] font-black text-[#1533B8]">{PLUS.full}｜小学生〜高校生</p>
+              <h3 className="m-0 mt-0.5 text-[18px] font-black leading-snug">声をかけるかわりに、記録で見守る「{PAID.name}」</h3>
+              <p className="m-0 mt-1.5 text-[13.5px] leading-relaxed text-[#3A3D55]">
+                学習の記録を残して続ける「{PLUS.full}」では、ご家庭で決めた時刻に、お子さんが自習室に入ったかを記録して、未着のお知らせ・当日の報告を、保護者の方にメールでお届けします。月曜の朝には、週のまとめも届きます。書くのは、入室の時刻と数だけです。人は同席せず、教科は教えません。
+              </p>
+              <p className="m-0 mt-1.5 text-[13px] font-black">
+                {plusPriceLine()}・入会金なし
+                <span className="ml-1 font-bold text-[#5A5D73]">（自習室の「{JISHU.free}」は無料。見守りの設定は、お申し込みのあとに使えます）</span>
+              </p>
+            </div>
+            <TrackedLink href={PAID.href} event="jishu_cta_click" params={{ to: PAID.to, place: "parents_mimamori" }} className="mt-3 inline-flex min-h-[52px] w-full flex-none items-center justify-center rounded-[14px] bg-[#1533B8] px-5 text-[15.5px] font-black text-white no-underline shadow-[0_4px_0_#0B1F7A] sm:mt-0 sm:w-auto">
+              届くメールと料金を見る →
+            </TrackedLink>
+          </div>
+        )}
+        {offer && !PAID.moved && (
           <div className="mt-5 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-4 shadow-[4px_4px_0_#15172B] sm:flex sm:items-center sm:gap-5 sm:p-5 print:hidden">
             <div className="min-w-0 flex-1">
               <p className="m-0 text-[12px] font-black text-[#1533B8]">{JISHU.name}｜小学生〜高校生</p>

@@ -21,9 +21,14 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 // 公開の前（TOC_LIVE.plusRoom が false）は、管理者にだけ見える。公開まで、検索には出さない。
 export const dynamic = "force-dynamic";
 
+// 公開のあとは、検索に出す（設定ページ・支払いから戻った画面は、URL に「?」が付くので、正規のURLをこのページにそろえる）
+const DESC = `保護者の方へ：${PLUS.full}（${PLUS.tagline}）のご案内です。学習の記録を残し、めあてを決めて続けるための、お子さんの部屋。月${PLUS.price.monthly.toLocaleString("ja-JP")}円（税込）・家族プラン 月${PLUS.price.family.toLocaleString("ja-JP")}円・1年パス ${PLUS.price.year.toLocaleString("ja-JP")}円。はじめの${PLUS.trialDays}日は、お試しです（カードの登録は要りません）。`;
 export const metadata: Metadata = {
   title: `保護者の方へ｜${PLUS.full}（${PLUS.tagline}）`,
-  robots: { index: false, follow: false },
+  description: DESC,
+  alternates: { canonical: `${PLUS.site}${PLUS.parentPath}` },
+  robots: { index: TOC_LIVE.plusRoom, follow: TOC_LIVE.plusRoom },
+  openGraph: { title: `保護者の方へ｜${PLUS.full}（${PLUS.tagline}）`, description: DESC, url: `${PLUS.site}${PLUS.parentPath}` },
 };
 
 /** 期限が、まだ先か（リクエストのたびに見る） */

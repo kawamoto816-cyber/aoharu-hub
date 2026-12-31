@@ -2,6 +2,8 @@ import type { GuideArticle } from "../types";
 import { JISHU } from "@/lib/station/brand";
 import { NEXT } from "@/lib/station/gakushubin";
 import { LENGTHS, MIMAMORI } from "@/lib/station/mimamori";
+import { paidWatch, plusPriceIn } from "@/lib/station/paid";
+import { PLUS } from "@/lib/plus/config";
 
 // オンライン自習室とは（2026-12-16 戦略キュー S50 の6本目）。保護者向け。
 // 2026-12-29：/station を「アオハル自習室」に切りかえたので、中身を、自由席・見守りコース・人が進行する回（旧称：ラーニングトレイン）の3つに書き直した。
@@ -12,6 +14,8 @@ const yen = MIMAMORI.priceJpy.toLocaleString("ja-JP");
 const lengths = LENGTHS.map((l) => l.label).join("・");
 /** 受付を始めたら、この1文は自動で消える */
 const notYet = MIMAMORI.open ? "" : "お申し込みの受付は、いま準備中です。";
+/** 有料の見守り（公開の前＝見守りコース／アオハル プラスルームの公開のあと＝プラスルームの「見守りの設定」。lib/station/paid.ts） */
+const PAID = paidWatch();
 
 export const article: GuideArticle = {
   slug: "online-jishushitsu",
@@ -61,23 +65,23 @@ export const article: GuideArticle = {
       blocks: [
         {
           type: "p",
-          text: `「${JISHU.name}」（旧称：${JISHU.formerName}）は、小学生から高校生までが、家から入れる自習室です。だれでも入れる「${JISHU.free}」は無料で、入室と学習の記録が保護者の方に届く「${JISHU.paid}」は有料です。${notYet}`,
+          text: `「${JISHU.name}」（旧称：${JISHU.formerName}）は、小学生から高校生までが、家から入れる自習室です。だれでも入れる「${JISHU.free}」は無料で、入室と学習の記録が保護者の方に届く${PAID.label}は有料です。${notYet}`,
         },
         {
           type: "table",
-          header: ["項目", `${JISHU.free}（無料）`, `${JISHU.paid}（月額${yen}円・税込）`],
+          header: ["項目", `${JISHU.free}（無料）`, PAID.moved ? `${PAID.name}（${PLUS.full}。${PAID.priceIn} など）` : `${JISHU.paid}（月額${yen}円・税込）`],
           rows: [
             ["入れる時間", "いつでも（無料登録が要ります）", "いつでも（同じ部屋です）"],
             ["曜日と時刻の約束", "ありません", `ご家庭で決めます（1回${lengths}）`],
             ["入室がないとき", "お知らせはありません", `予定の${MIMAMORI.lateMin}分後に、保護者の方へメール`],
-            ["保護者に届くもの", "ありません", "当日の報告（入室の時刻・集中した時間・解いた数）と、週の報告。毎週、図でみる1枚レポートも"],
-            ["やめるとき", "いつでも", "毎月自動で更新。保護者の方の設定ページから、いつでも解約"],
+            ["保護者に届くもの", "ありません", PAID.moved ? "当日の報告（入室の時刻・集中した時間・解いた数）と、月曜の朝の、週のまとめ" : "当日の報告（入室の時刻・集中した時間・解いた数）と、週の報告。毎週、図でみる1枚レポートも"],
+            ["やめるとき", "いつでも", PAID.moved ? "月払いは、毎月自動で更新。保護者の方の設定ページから、いつでも解約" : "毎月自動で更新。保護者の方の設定ページから、いつでも解約"],
           ],
         },
         {
           type: "list",
           items: [
-            `人は同席しません。${JISHU.paid}も、入室と学習をシステムが記録して、お届けする形です。`,
+            `人は同席しません。${PAID.name}も、入室と学習をシステムが記録して、お届けする形です。`,
             "声・映像・チャットはありません。ほかの人に見えるのは、ニックネームと「集中中」の表示、数字だけです。",
             "教科は教えません。分からない所は、無料の図解の授業と、前の学年の単元に戻る道で進めます（一部の機能は有料）。",
           ],
@@ -97,8 +101,18 @@ export const article: GuideArticle = {
   ],
   faq: [
     { q: "オンライン自習室では、勉強を教えてもらえますか？", a: `サービスによってちがいます。「${JISHU.name}」では、人が教科を教えることはありません。分からない所は、図解の授業と、答えを言わずに問い返すAIで進めます。` },
-    { q: "無料で使えますか？", a: `「${JISHU.free}」は、無料登録で使えます。保護者の方に記録が届く「${JISHU.paid}」は、月額${yen}円（税込）です。${notYet}` },
-    { q: "保護者には何が届きますか？", a: `「${JISHU.paid}」では、入室がないときのお知らせ、当日の報告、週の報告がメールで届きます。毎週、学んだ単元と理解度の目安が1枚にまとまったレポートも開けます。` },
+    {
+      q: "無料で使えますか？",
+      a: PAID.moved
+        ? `「${JISHU.free}」は、無料登録で使えます。保護者の方に記録が届く「${PAID.name}」は、${PLUS.full}（${plusPriceIn()}）にふくまれます。`
+        : `「${JISHU.free}」は、無料登録で使えます。保護者の方に記録が届く「${JISHU.paid}」は、月額${yen}円（税込）です。${notYet}`,
+    },
+    {
+      q: "保護者には何が届きますか？",
+      a: PAID.moved
+        ? `${PAID.label}では、入室がないときのお知らせと、当日の報告がメールで届きます。月曜の朝には、前の週のまとめ（学習した日・読んだ授業・受けた模試の数と、予定のうち何回に入室したか）が届きます。点数は入りません。`
+        : `「${JISHU.paid}」では、入室がないときのお知らせ、当日の報告、週の報告がメールで届きます。毎週、学んだ単元と理解度の目安が1枚にまとまったレポートも開けます。`,
+    },
     { q: "カメラやマイクは要りますか？", a: `「${JISHU.name}」では使いません。声・映像・チャットのない自習室です。` },
   ],
   sources: [],

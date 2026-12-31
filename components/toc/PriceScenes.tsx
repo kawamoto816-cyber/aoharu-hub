@@ -2,6 +2,8 @@ import { DocsChooser } from "@/components/toc/DocsChooser";
 import { SceneCard } from "@/components/toc/SceneCard";
 import { JISHU } from "@/lib/station/brand";
 import { priceScenes } from "@/lib/toc/scenes";
+import { PLUS } from "@/lib/plus/config";
+import { mimamoriMoved } from "@/lib/station/mimamori";
 
 // 料金を、場面で見せる（2026-12-28 じゅんさん OK の提案）。「お金がかかるのは、この場面だけです。」
 //   受験の書類と面接（その場で申し込める）／入試直前の伴走（直前コース）／見守りつきの自習（ラーニングトレイン。新しい名前に切りかえたあとは、アオハル自習室）
@@ -44,7 +46,9 @@ export function PriceScenes({
       {/* 同じ「月980円」が2つ並ぶときは、別のものだと書く（2026-12-29） */}
       {list.some((s) => s.key === "docs") && list.some((s) => s.key === "jishu") && (
         <p className="m-0 mt-3 text-[12.5px] leading-relaxed text-[#5A5D75]">
-          書類と面接の「Pro」と、「{JISHU.paid}」は、別のお申し込みです（片方に申し込んでも、もう片方は付きません）。
+          {mimamoriMoved()
+            ? `書類と面接の「Pro」・受験シーズンパスの方は、${PLUS.full}の部屋と記録も使えます。保護者の方へのメール（週のまとめ・見守りの設定）は、${PLUS.name}にお申し込みの方に届きます。`
+            : `書類と面接の「Pro」と、「${JISHU.paid}」は、別のお申し込みです（片方に申し込んでも、もう片方は付きません）。`}
         </p>
       )}
     </div>

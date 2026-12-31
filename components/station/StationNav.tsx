@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { JISHU, jishuHomeHref, jishuHref, jishuLive, jishuLivePath } from "@/lib/station/brand";
 import { balance, useStation } from "@/lib/station/store";
+import { paidWatch } from "@/lib/station/paid";
 
 // 駅の中の案内。ラーニングトレインの案内ページは別の外枠 BinDoc で開く。募集中のときだけ hot で目立たせる。
 // 2026-11-29：学習便を「ラーニングトレイン（ラートレ）」に改名。実験室はナビから外し、入口のいちばん下から行く（コインは実験室の中でだけ出す）。
@@ -20,10 +21,12 @@ const ROOMS: { href: string; label: string; hot?: boolean }[] = [
 ];
 // 新しい名前（アオハル自習室。lib/station/brand.ts）のときの案内。駅・列車の言葉は使わない。
 // 人が進行する回（旧称：ラーニングトレイン）のご案内は、入口のページの下から行く。
+const PAID = paidWatch();
 const ROOMS_JISHU: { href: string; label: string; hot?: boolean }[] = [
   { href: jishuHomeHref(), label: "入口" },
   { href: JISHU.room, label: `${JISHU.free}（無料）` },
-  { href: JISHU.mimamori, label: `${JISHU.paid}（保護者の方）` },
+  // 保護者の方のページ（公開の前＝見守りコース／アオハル プラスルームの公開のあと＝プラスルームの保護者の方のページ。lib/station/paid.ts）
+  { href: PAID.href, label: `${PAID.name}（保護者の方）` },
   { href: "/station/passport", label: "パスポート" },
   { href: "/station/staff", label: "職員室" },
   { href: "/station/course", label: "直前コース" },

@@ -5,6 +5,8 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { JISHU } from "@/lib/station/brand";
 import { NEXT } from "@/lib/station/gakushubin";
 import { MIMAMORI } from "@/lib/station/mimamori";
+import { paidWatch } from "@/lib/station/paid";
+import { PLUS } from "@/lib/plus/config";
 import { jishuNow, stHref } from "@/lib/station/preview";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
@@ -116,11 +118,19 @@ const FAQS: [string, string][] = [
   ],
 ];
 
+/** 有料の見守り（公開の前＝見守りコース／アオハル プラスルームの公開のあと＝プラスルームの「見守りの設定」。lib/station/paid.ts） */
+const PAID = paidWatch();
+
 /** 新しい名前のときだけ足す質問（共有リンクと、見守りコースのちがい） */
-const FAQ_MIMAMORI: [string, string] = [
-  `共有リンクと「${JISHU.paid}」は、どうちがいますか`,
-  `共有リンクは、お子さまが見せると決めたときに、保護者の方や先生が開いて見るものです（無料）。「${JISHU.paid}」は、ご家庭で決めた時刻の入室と、その日の学習の記録が、保護者の方にメールで届きます（月額${MIMAMORI.priceJpy}円・税込。お申し込みは保護者の方から）。どちらも、人は同席しません。`,
-];
+const FAQ_MIMAMORI: [string, string] = PAID.moved
+  ? [
+      `共有リンクと「${PAID.name}」は、どうちがいますか`,
+      `共有リンクは、お子さまが見せると決めたときに、保護者の方や先生が開いて見るものです（無料）。${PAID.label}は、ご家庭で決めた時刻の入室と、その日の学習の記録（数だけ）が、保護者の方にメールで届きます（${PLUS.name}の料金にふくまれます。お申し込みは保護者の方から）。どちらも、人は同席しません。`,
+    ]
+  : [
+      `共有リンクと「${JISHU.paid}」は、どうちがいますか`,
+      `共有リンクは、お子さまが見せると決めたときに、保護者の方や先生が開いて見るものです（無料）。「${JISHU.paid}」は、ご家庭で決めた時刻の入室と、その日の学習の記録が、保護者の方にメールで届きます（月額${MIMAMORI.priceJpy}円・税込。お申し込みは保護者の方から）。どちらも、人は同席しません。`,
+    ];
 
 function Steps({ items }: { items: [string, string][] }) {
   return (
@@ -222,16 +232,18 @@ export default function Page() {
           <div className={card}>
             <h2 className="m-0 text-[17px] font-black">保護者の方</h2>
             <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
-              「{JISHU.paid}」では、ご家庭で決めた曜日と時刻に、お子さんが入室したかを記録します。未着のお知らせ・当日の報告・週の報告が、保護者の方にメールで届きます（月額{MIMAMORI.priceJpy}円・税込）。人は同席せず、教科は教えません。
+              {PAID.moved
+                ? `${PAID.label}では、ご家庭で決めた曜日と時刻に、お子さんが入室したかを記録します。未着のお知らせ・当日の報告が、保護者の方にメールで届きます（${PLUS.name}の料金にふくまれます。${PAID.priceIn} など）。人は同席せず、教科は教えません。`
+                : `「${JISHU.paid}」では、ご家庭で決めた曜日と時刻に、お子さんが入室したかを記録します。未着のお知らせ・当日の報告・週の報告が、保護者の方にメールで届きます（月額${MIMAMORI.priceJpy}円・税込）。人は同席せず、教科は教えません。`}
             </p>
-            {!MIMAMORI.open && <p className="m-0 mt-2 text-[12.5px] font-bold text-[#5A4A00]">お申し込みの受付は、準備中です。</p>}
+            {PAID.closed && <p className="m-0 mt-2 text-[12.5px] font-bold text-[#5A4A00]">お申し込みの受付は、準備中です。</p>}
             <TrackedLink
-              href={JISHU.mimamori}
+              href={PAID.href}
               event="jishu_cta_click"
-              params={{ to: "mimamori", place: "staff" }}
+              params={{ to: PAID.to, place: "staff" }}
               className={`${secondary} mt-3`}
             >
-              {JISHU.paid}のご案内
+              {PAID.guide}
             </TrackedLink>
             <p className="m-0 mt-3 text-[12.5px] leading-relaxed text-[#4A4D63]">
               見守り役（人）が進行する回（旧称：ラーニングトレイン）は、いまは募集していません。次は{NEXT.season}の予定です。
@@ -300,7 +312,7 @@ export default function Page() {
           </li>
           <li>
             {jishu
-              ? `無料の「${JISHU.free}」から、保護者の方へ報告を送ることはありません。報告のメールが届くのは、保護者の方がお申し込みになった「${JISHU.paid}」だけです`
+              ? `無料の「${JISHU.free}」から、保護者の方へ報告を送ることはありません。報告のメールが届くのは、保護者の方がお申し込みになった「${PAID.moved ? PLUS.full : JISHU.paid}」だけです`
               : "無料の自習室「アオハルーム」から、保護者の方へ報告を送ることはありません"}
           </li>
         </ul>

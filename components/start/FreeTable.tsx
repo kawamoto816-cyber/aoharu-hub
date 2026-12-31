@@ -1,7 +1,10 @@
 import { MAX_OPEN } from "@/lib/billing/sale";
 import { TOC_LIVE } from "@/lib/toc/flags";
 import Link from "next/link";
+import { PLUS } from "@/lib/plus/config";
+import { wipeDayLabel } from "@/lib/plus/notice";
 import { JISHU } from "@/lib/station/brand";
+import { paidWatch } from "@/lib/station/paid";
 import type { StartPrice } from "@/lib/toc/start-price";
 
 // /start の「無料でできること・有料でできること」の表と、有料の選び方。A・B・C どの案でも同じものを出す。
@@ -51,13 +54,23 @@ const table = (p: StartPrice): { group: string; note?: string; rows: [string, Ce
     group: JISHU.name,
     rows: [
       [`${JISHU.free}（ひとりで集中する自習室）`, "—", true, true],
-      [`${JISHU.paid}（保護者の方に記録が届く）`, "—", "—", p.mimamoriPrice],
+      [`${paidWatch().name}（保護者の方に記録が届く）`, "—", "—", p.mimamoriPrice],
     ],
   },
-  {
-    group: "記録",
-    rows: [["どこまで進んだか", "この端末だけ", true, true]],
-  },
+  // アオハル プラスルームの公開のあと：学習の記録は、切りかえの日（lib/plus/config.ts の wipeFrom）から、プラスルームの人だけに残る
+  TOC_LIVE.plusRoom
+    ? {
+        group: "学習の記録",
+        note: `${wipeDayLabel()}から（その前の日までは、いままでどおり、この端末に残ります）`,
+        rows: [
+          ["読んだ授業・模試の点・まちがいノートなど", `その日かぎり（朝${PLUS.dayStartsAtHour}時に消えます）`, `お試しの${PLUS.trialDays}日のあいだ、残ります`, `${PLUS.full}で残ります（どの端末でも、続きから）`],
+          ["部屋（めあて・クエスト・学習歴・図鑑）", "—", "お試しのあいだ", PLUS.full],
+        ] as [string, Cell, Cell, Cell][],
+      }
+    : {
+        group: "記録",
+        rows: [["どこまで進んだか", "この端末だけ", true, true]] as [string, Cell, Cell, Cell][],
+      },
 ];
 
 function Mark({ c }: { c: Cell }) {

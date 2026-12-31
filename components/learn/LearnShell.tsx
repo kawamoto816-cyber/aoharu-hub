@@ -4,6 +4,7 @@ import { zen } from "@/components/landing/fonts";
 import { SUPERVISION } from "@/lib/learn/types";
 import { HeaderAccount } from "@/components/HeaderAccount";
 import { TokiBand } from "@/components/course/TokiBand";
+import { PlusHeaderLinks } from "@/components/plus/PlusHeaderLinks";
 import { PlusNotice } from "@/components/plus/PlusNotice";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
@@ -43,9 +44,14 @@ export function LearnShell({
           <Link href={homeHref} className="whitespace-nowrap rounded-full border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 py-1 text-sm font-black text-[#15172B] no-underline">
             まなぶ
           </Link>
-          <Link href="/start" className="whitespace-nowrap py-2 text-[12.5px] font-bold text-[#1533B8] max-[359px]:hidden sm:text-[13px] underline-offset-2 hover:underline">
-            はじめての方へ
-          </Link>
+          {/* アオハル プラスルームの公開のあと：とびら（/plus）への入口を足す（スマホの幅では、ログイン中の人にだけ。components/plus/PlusHeaderLinks.tsx） */}
+          {TOC_LIVE.plusRoom ? (
+            <PlusHeaderLinks />
+          ) : (
+            <Link href="/start" className="whitespace-nowrap py-2 text-[12.5px] font-bold text-[#1533B8] max-[359px]:hidden sm:text-[13px] underline-offset-2 hover:underline">
+              はじめての方へ
+            </Link>
+          )}
           <HeaderAccount />
         </div>
       </header>

@@ -16,9 +16,14 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 // 公開まで、検索には出さない。
 export const dynamic = "force-dynamic";
 
+// 公開のあとは、検索に出す（値段は書かない）
+const DESC = `${PLUS.tagline}。読んだ授業・模試の点・まちがえた問題の記録が残り、めあてを決めると、きょうやることが出ます。登録すると、お試し（${PLUS.trialDays}日）が始まります。`;
 export const metadata: Metadata = {
   title: `${PLUS.full}｜${PLUS.tagline}`,
-  robots: { index: false, follow: false },
+  description: DESC,
+  alternates: { canonical: `${PLUS.site}${PLUS.path}` },
+  robots: { index: TOC_LIVE.plusRoom, follow: TOC_LIVE.plusRoom },
+  openGraph: { title: `${PLUS.full}｜${PLUS.tagline}`, description: DESC, url: `${PLUS.site}${PLUS.path}` },
 };
 
 export default async function PlusPage() {

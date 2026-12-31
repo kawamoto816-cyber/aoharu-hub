@@ -6,6 +6,7 @@ import { TourSteps } from "@/components/station/TourSteps";
 import { JISHU } from "@/lib/station/brand";
 import { jishuNow } from "@/lib/station/preview";
 import { TOC_LIVE } from "@/lib/toc/flags";
+import { paidWatch } from "@/lib/station/paid";
 
 // /station/guide：アオハルステーションの使い方ツアー。駅に入ってから先生になるまでを10のステップで見せ、
 // 各ステップの「やってみる」から、その場所へ直接とぶ。サークルと教壇は準備中（試作）。実際に動かす有料モニターは学習便だけ。
@@ -15,7 +16,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 export const metadata: Metadata = TOC_LIVE.jishushitsu
   ? {
       title: `使い方｜${JISHU.name}`,
-      description: `${JISHU.name}の使い方です。無料の「${JISHU.free}」の使い方（生徒の方）と、「${JISHU.paid}」のはじめ方（保護者の方）をまとめています。`,
+      description: `${JISHU.name}の使い方です。無料の「${JISHU.free}」の使い方（生徒の方）と、「${paidWatch().name}」のはじめ方（保護者の方）をまとめています。`,
     }
   : {};
 

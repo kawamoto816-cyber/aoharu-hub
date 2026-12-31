@@ -2,10 +2,13 @@ import { TrackedLink } from "@/components/TrackedLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SeriesPage } from "@/components/exam/SeriesPage";
-import { JISHU, jishuLive } from "@/lib/station/brand";
-import { MIMAMORI } from "@/lib/station/mimamori";
+import { jishuLive } from "@/lib/station/brand";
 import { TOC_LIVE } from "@/lib/toc/flags";
 import { KOKO_PREFS } from "@/lib/exam/koko";
+import { paidWatch } from "@/lib/station/paid";
+
+/** 有料の見守り（公開の前＝見守りコース／アオハル プラスルームの公開のあと＝プラスルームの「見守りの設定」） */
+const PAID_WATCH = paidWatch();
 
 // /learn/koko-moshi: 公立高校入試模試 (中3向け)。公立高校入試型 (lib/exam) の5教科を、第1回〜の回にして出す。
 
@@ -55,8 +58,8 @@ export default function KokoMoshiPage() {
           </Link>
           {jishuLive() ? (
             <p className="m-0 mt-3 border-t border-[#E4E2D8] pt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
-              保護者の方へ：決めた時刻の入室と学習の記録がメールで届く「{JISHU.paid}」があります（人は同席しません{MIMAMORI.open ? "" : "。お申し込みの受付は、準備中です"}）。
-              <TrackedLink href={JISHU.mimamori} event="jishu_cta_click" params={{ to: "mimamori", place: "koko_moshi" }} className="ml-1 font-black text-[#1533B8]">{JISHU.paid}のご案内を見る →</TrackedLink>
+              保護者の方へ：決めた時刻の入室と学習の記録がメールで届く{PAID_WATCH.label}があります（人は同席しません{PAID_WATCH.closed ? "。お申し込みの受付は、準備中です" : ""}）。
+              <TrackedLink href={PAID_WATCH.href} event="jishu_cta_click" params={{ to: PAID_WATCH.to, place: "koko_moshi" }} className="ml-1 font-black text-[#1533B8]">{PAID_WATCH.guide}を見る →</TrackedLink>
             </p>
           ) : (
             <p className="m-0 mt-3 border-t border-[#E4E2D8] pt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">

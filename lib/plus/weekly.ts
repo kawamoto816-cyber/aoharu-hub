@@ -142,7 +142,10 @@ export const WEEKLY_SAMPLE: { kids: WeekKid[]; span: Pick<WeekSpan, "monday" | "
   kids: [{ nick: SAMPLE_NICK, facts: { days: 5, readN: 6, read: ["連立方程式", "一次関数", "不定詞", "化学変化と原子・分子", "奈良時代"], tests: 3, minutes: 172 } }],
   span: { monday: "2027-01-11", sunday: "2027-01-17" },
 };
-/** 見本の本文（設定ページのリンクなどの、下の部分を外したもの） */
-export function sampleText(): string {
-  return weeklyMail(WEEKLY_SAMPLE.kids, WEEKLY_SAMPLE.span, "x".repeat(32)).text.split("\n――――――――")[0].trim();
+/** 見本の本文（設定ページのリンクなどの、下の部分を外したもの）。withWatch＝見守りの設定の1行（予定3回のうち、3回に入室）を足した見本 */
+export function sampleText(withWatch = false): string {
+  const kids = withWatch ? WEEKLY_SAMPLE.kids.map((k) => ({ ...k, watch: { planned: 3, entered: 3 } })) : WEEKLY_SAMPLE.kids;
+  return weeklyMail(kids, WEEKLY_SAMPLE.span, "x".repeat(32)).text.split("\n――――――――")[0].trim();
 }
+/** 見本の件名 */
+export const sampleSubject = (): string => weeklyMail(WEEKLY_SAMPLE.kids, WEEKLY_SAMPLE.span, "x".repeat(32)).subject;

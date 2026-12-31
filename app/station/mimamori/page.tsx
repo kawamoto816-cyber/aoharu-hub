@@ -41,7 +41,8 @@ const DESC = `決めた時刻に入室したかを記録し、未着のお知ら
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }): Promise<Metadata> {
   const sp = await searchParams;
   // 新しい名前に切りかえる前・設定や支払いの画面は、検索に出さない
-  const index = TOC_LIVE.jishushitsu && !sp.m && !sp.checkout && !sp.mihon;
+  // アオハル プラスルームにまとめたあと（受付を終えたあと）も、検索に出さない
+  const index = TOC_LIVE.jishushitsu && !mimamoriMoved() && !sp.m && !sp.checkout && !sp.mihon;
   return {
     title: TITLE,
     description: DESC,
@@ -266,6 +267,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
   // 申し込める人（受付中で、まだ使っていない・設定ページでも支払いの直後でもない）にだけ、条件の札・よくある質問・下の申し込みの帯を出す
   const canApply = mimamoriOpen() && !paid && !paidPending && !parent && !using && !mihon && !sp.m;
+  // アオハル プラスルームにまとめたあと：これから申し込む人（使っていない人）には、案内を短くする
+  const closedForNew = mimamoriMoved() && !paid && !paidPending && !parent && !using;
 
   return (
     <StationShell here={JISHU.paid} notice={<></>} preview>
@@ -278,7 +281,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <span className="block text-[15px] font-black leading-snug text-[#3A3D55] sm:ml-2 sm:inline sm:align-middle">{JISHU.name}</span>
       </h1>
       <p className="m-0 mt-2 max-w-[44em] text-[15px] leading-relaxed text-[#3A3D55]">
-        決めた時刻に、お子さんが家から自習室に入ったかを記録して、保護者の方にメールでお届けします。「勉強したの？」と聞くかわりに、記録で確かめられます。
+        {closedForNew
+          ? `見守りコースは、「${PLUS.full}」の「見守りの設定」にまとめました。新しいお申し込みは、${PLUS.name}のページからお願いします。`
+          : "決めた時刻に、お子さんが家から自習室に入ったかを記録して、保護者の方にメールでお届けします。「勉強したの？」と聞くかわりに、記録で確かめられます。"}
         <Link href={HOME} className="ml-1 font-black text-[#1533B8]">
           {JISHU.name}の入口へ →
         </Link>
@@ -392,7 +397,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         )}
       </div>
 
-      {!parent && mihon !== "manage" && <Guide />}
+      {/* プラスルームにまとめたあとは、これから申し込む人に、前のコースの説明（値段・届くメール・1枚レポート）を出さない。もう使っている人には、そのまま出す */}
+      {!parent && mihon !== "manage" && !closedForNew && <Guide />}
 
       {canApply && (
         <>
