@@ -37,6 +37,9 @@ for (const e of UNIV_EXAMS) {
         const len = a.limit.unit === "語" ? a.model.trim().split(/\s+/).length : [...a.model.replace(/\s/g, "")].length;
         if ((a.limit.max && len > a.limit.max) || (a.limit.min && len < a.limit.min)) ng(`${at}：解答例が ${len}${a.limit.unit} です（決まりは ${a.limit.min ?? ""}〜${a.limit.max}${a.limit.unit}）`);
       }
+      // 問いの文の「○字以内」と、画面の字数の上限が食いちがっていないか
+      const words = a.limit?.unit === "字" ? q.prompt.match(/([0-9]+)\s*字以内/) : null;
+      if (words && a.limit?.max !== Number(words[1])) ng(`${at}：問いは ${words[0]}、画面の上限は ${a.limit?.max}字です`);
       // 字数を問いの文だけに書いたもの（「100字程度で」など）も、解答例の長さを見る
       const said = a.limit ? null : q.prompt.match(/([0-9]+)\s*字(程度|以内)/);
       if (said) {

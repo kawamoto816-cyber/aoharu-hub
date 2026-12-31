@@ -1,3 +1,4 @@
+import { KOBE_SEIBUTSU_TASU } from "./seibutsu-chigaku-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, NumQ, QuestionC } from "@/lib/moshi/types";
@@ -851,5 +852,5 @@ export const U_KOBE_SEIBUTSU: UnivExam = {
     { title: "第3問　植物の生殖と環境応答", lead: LEAD, count: [4, 4], mix: MIX, points: 25, prefer: "material", poolTag: TAG(3) },
     { title: "第4問　種分化と生物多様性", lead: LEAD, count: [4, 4], mix: MIX, points: 25, prefer: "material", poolTag: TAG(4) },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4],
+  pool: [...S1, ...S2, ...S3, ...S4, ...KOBE_SEIBUTSU_TASU],
 };

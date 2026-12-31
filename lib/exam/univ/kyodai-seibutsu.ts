@@ -1,3 +1,4 @@
+import { KYODAI_SEIBUTSU_TASU } from "./seibutsu-chigaku-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, NumQ, QuestionC } from "@/lib/moshi/types";
@@ -857,5 +858,5 @@ export const U_KYODAI_SEIBUTSU: UnivExam = {
     { title: "第3問　植物の環境応答", lead: LEAD, count: [4, 4], mix: MIX, points: 25, prefer: "material", poolTag: TAG(3) },
     { title: "第4問　動物の恒常性と生態", lead: LEAD, count: [4, 4], mix: MIX, points: 25, prefer: "material", poolTag: TAG(4) },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4],
+  pool: [...S1, ...S2, ...S3, ...S4, ...KYODAI_SEIBUTSU_TASU],
 };

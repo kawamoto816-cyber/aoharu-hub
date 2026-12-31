@@ -1,3 +1,4 @@
+import { HANDAI_SEIBUTSU_TASU } from "./seibutsu-chigaku-tasu";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, NumQ, QuestionC } from "@/lib/moshi/types";
@@ -797,5 +798,5 @@ export const U_HANDAI_SEIBUTSU: UnivExam = {
     { title: "第3問　遺伝・進化", lead: LEAD, count: [4, 4], mix: MIX, points: 25, prefer: "material", poolTag: TAG(3) },
     { title: "第4問　生態", lead: LEAD, count: [4, 4], mix: MIX, points: 25, prefer: "material", poolTag: TAG(4) },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4],
+  pool: [...S1, ...S2, ...S3, ...S4, ...HANDAI_SEIBUTSU_TASU],
 };
