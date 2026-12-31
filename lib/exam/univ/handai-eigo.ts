@@ -659,6 +659,236 @@ Of course, a handful of volunteers cannot solve the problem of waste on their ow
       ["選ぶ", "一部だけの話題（トースター・電子ごみ）は狭すぎる。"],
     ]),
   ], 7, "reading"),
+  // 2027-01-01：長文総合読解の題を6つにした（書き下ろし。筆者の意見文で、調査や数字は出していない）
+  sec(2, "lr-shelf", U.chobun, "長文読解（読んでいない本の棚）", LR_LEAD, {
+    lang: "en",
+    title: "The Shelf of Unread Books",
+    body: `Most people who love reading own books they have not read. Some own a great many. The Japanese language even has a word, tsundoku, for the habit of buying books and letting them pile up. Visitors who notice such a shelf often ask, with a smile, "Have you read all of these?" The question is meant kindly, but it rests on an assumption that deserves to be examined: that a book which has not been read has, so far, been [ 1 ].
+
+{{(A) If a private library were nothing more than a record of what its owner had already finished, the visitor's question would be a fair one.}} But that is not what a library is for. A shelf of read books looks backward. It tells us where a mind has been. A shelf of unread books looks forward. It is a list of questions the owner has thought worth asking, and a promise, not always kept, to return to them.
+
+There is a practical side to this as well. We cannot know in advance which book we will need. A problem at work, a conversation with a friend, or a sleepless night may suddenly make a neglected volume the very one we want. {{(B) The reader who buys only what she intends to read this month will find, when that moment comes, that the book is not there.}} A shelf that contains more than we can use is, in this sense, not a sign of [ 2 ] but a kind of preparation, like a medicine cabinet in which most of the bottles are, fortunately, never opened.
+
+Unread books do something else, too: they keep us modest. A person surrounded only by books he has mastered may come to feel that he knows a great deal. {{(C) It is hard to hold that opinion for long in a room where every wall reminds you how much remains that you have not even begun.}} The unread shelf is a daily, silent correction. It says: this, too, exists, and you know nothing about it yet.
+
+None of this is an argument for buying without limit. Money and space are real, and there is a kind of collector who enjoys owning books more than opening them. For such a person, the shelf has stopped being a list of questions and become a piece of furniture. {{(D) The test is simple enough: when you look at an unread spine, do you feel curiosity, or only the satisfaction of possession?}} If curiosity has gone, it may be time to [ 3 ] the book to someone in whom it is still alive.
+
+For the rest of us, the visitor's question has an honest answer. "No," we can say, "and I hope I never will. A person who has read everything on his shelves has stopped looking for anything new."`,
+    notes: [{ word: "spine", meaning: "（本の）背" }, { word: "possession", meaning: "所有" }],
+  }, [
+    C("blank1", 2, U.vocab, "空所［ 1 ］に入る最も適切なものを選べ。", ["useless", "priceless", "harmless", "endless"], 0, [
+      "正解。「全部読んだのですか」という問いは、読んでいない本は今のところ役に立っていない（useless）という前提に立っている。",
+      "priceless は「値段がつけられないほど貴重な」で、問いの前提と逆。",
+      "harmless は「害のない」で、話の流れに合わない。",
+      "endless は「終わりのない」で、本の説明にならない。",
+    ], "-less の語は、もとの語（use・price・harm・end）から考える", [
+      ["前提", "問いの裏にある考え＝読んでいない本は{{役に立っていない}}。"],
+      ["筆者", "この前提を examine（検討）して、あとで打ち消していく。"],
+    ], K),
+    C("blank2", 2, U.meishi, "空所［ 2 ］に入る最も適切なものを選べ。", ["waste", "wisdom", "poverty", "courage"], 0, [
+      "正解。not a sign of waste but a kind of preparation で「むだのしるしではなく、一種の備え」。",
+      "wisdom（知恵）では、but 以下の preparation と対比にならない。",
+      "poverty（貧しさ）は、使い切れないほど本がある棚の説明に合わない。",
+      "courage（勇気）は、話の流れに合わない。",
+    ], "not A but B は、A と B が対になる", [
+      ["対比", "使い切れない＝{{むだ}}に見える → いや、{{備え}}だ。"],
+      ["たとえ", "薬箱のびんは、ほとんど開けられないが、むだではない。"],
+    ], K),
+    C("blank3", 2, U.vocab, "空所［ 3 ］に入る最も適切なものを選べ。", ["give", "hide", "compare", "prefer"], 0, [
+      "正解。give the book to someone で「その本をだれかにゆずる」。好奇心が今も生きている人にわたす。",
+      "hide A to B という形はなく、意味も合わない。",
+      "compare A to B は「AをBにたとえる」で、意味が合わない。",
+      "prefer A to B は「BよりAを好む」で、意味が合わない。",
+    ], "to someone のあとの関係詞節が手がかり", [
+      ["条件", "If {{curiosity has gone}}（好奇心がなくなったら）。"],
+      ["相手", "someone {{in whom it is still alive}}＝好奇心がまだ生きている人 → ゆずる。"],
+    ], K),
+    Wr("tr-a", 2, U.tokushu, "下線部(A)を日本語に訳せ。", undefined,
+      "もし個人の蔵書が、持ち主がすでに読み終えたものの記録にすぎないのなら、その訪問者の問いはもっともなものだろう。",
+      jtRubric("仮定法過去 If S were …, S would be・nothing more than", ["にすぎない", "だろう"], "a private library・what its owner had finished・a fair one", ["蔵書", "読み終えた", "もっとも"]),
+      "If S were … は、事実とちがう仮定（仮定法過去）", [
+        ["仮定", "{{If a private library were}} nothing more than …：「…にすぎないのなら」。実際はそうではない。"],
+        ["代名詞", "a fair {{one}}＝a fair question（もっともな問い）。"],
+      ], 360),
+    EX("ex-b", 2, "下線部(B)の that moment とは、どのような時か。説明せよ。", 60,
+      "仕事上の問題や友人との会話、ねむれない夜などをきっかけに、放っておいた本が急に必要になる時。",
+      exRubric(["放っておいた本が急に必要になる時であることを書いている", ["必要", "ほしく"]], ["きっかけ（仕事の問題・友人との会話・ねむれない夜）にふれている", ["仕事", "会話", "夜", "きっかけ"]]),
+      "that は直前の文の内容を指す", [
+        ["指す内容", "直前：… may suddenly make {{a neglected volume the very one we want}}。"],
+        ["まとめる", "「{{きっかけ}}」＋「放っておいた本が{{急に必要になる}}」。"],
+      ]),
+    Wr("tr-c", 3, U.kandai, "下線部(C)を日本語に訳せ。", undefined,
+      "まだ手をつけてさえいないものがどれほど多く残っているかを、どの壁もが思い出させる部屋では、その考えを長く持ちつづけるのはむずかしい。",
+      jtRubric("It is hard to do（形式主語）・a room where …・remind O how much remains", ["むずかしい", "思い出させ"], "hold that opinion・for long・have not even begun", ["考え", "手をつけて", "さえ"]),
+      "where 以下は a room の説明。remind の目的語は how 節", [
+        ["骨組み", "{{It is hard to hold that opinion}} for long in a room …。"],
+        ["部屋の説明", "where every wall {{reminds you how much remains}} that you have not even begun。"],
+      ], 420),
+    EX("ex-d", 3, "下線部(D)の The test とは、何を見分けるためのものか。説明せよ。", 60,
+      "未読の本に今も好奇心を感じるのか、所有する満足しか感じないのかを見分けるためのもの。",
+      exRubric(["好奇心を感じるかどうかを書いている", ["好奇心", "知りたい"]], ["所有の満足だけになっていないかを書いている", ["所有", "満足", "持っているだけ"]]),
+      "コロン（:）のあとが、test の中身", [
+        ["中身", "do you feel {{curiosity}}, or only {{the satisfaction of possession}}?"],
+        ["背景", "棚が「問いの一覧」か、「{{家具}}」になったか。"],
+      ]),
+    C("assume", 2, U.chobun, "第1段落で、訪問者の問いが立っている「前提」として本文に合うものを選べ。", [
+      "読まれていない本は、今のところ役に立っていない、という考え。",
+      "本をたくさん持つ人は、読むのが速い、という考え。",
+      "本は、買うより借りるほうがよい、という考え。",
+      "日本語には、本にかんする言葉が多い、という考え。",
+    ], 0, [
+      "正解。an assumption … : that a book which has not been read has, so far, been useless に一致。",
+      "読む速さの話は出てこない。",
+      "借りる話は出てこない。",
+      "tsundoku は例として出ただけで、問いの前提ではない。",
+    ], "an assumption のあとのコロン（:）以下を読む", [
+      ["根拠", "{{an assumption}} that deserves to be examined: that …。"],
+      ["筆者", "この前提を、第2段落から打ち消していく。"],
+    ]),
+    C("agree", 3, U.chobun, "本文の内容と一致するものを選べ。", [
+      "The author thinks unread books can remind their owner how limited his or her knowledge is.",
+      "The author advises readers to buy only the books they can finish within a month.",
+      "The author believes that collectors who never open their books are ideal readers.",
+      "The author says that visitors should not be allowed to see private libraries.",
+    ], 0, [
+      "正解。they keep us modest／The unread shelf is a daily, silent correction に一致。",
+      "今月読むものしか買わない読者は、必要な時に本がない、と述べている。逆。",
+      "そのような収集家にとって、棚は家具になってしまった、と批判している。",
+      "訪問者を入れるな、とは述べていない。",
+    ], "keep us modest＝私たちをけんきょにしておく", [
+      ["根拠", "{{they keep us modest}}・this, too, exists, and {{you know nothing about it yet}}。"],
+      ["誤りの根拠", "{{the book is not there}}・{{a piece of furniture}}。"],
+    ]),
+    C("title", 3, U.chobun, "本文の内容を最もよく表す題を選べ。", [
+      "The Value of the Books We Have Not Yet Read",
+      "How to Read a Hundred Books a Year",
+      "Why Libraries Should Lend More Books",
+      "The History of Book Collecting in Japan",
+    ], 0, [
+      "正解。読んでいない本の棚の値打ち（問いの一覧・備え・けんきょさ）を述べた文章。",
+      "たくさん読む方法の話ではない。",
+      "図書館の貸し出しの話ではない。",
+      "tsundoku という語にふれただけで、歴史は述べていない。",
+    ], "全体をつらぬく話題（unread books の値打ち）で選ぶ", [
+      ["3つの値打ち", "{{問いの一覧}}・{{備え}}・{{けんきょさ}}。"],
+      ["ただし", "買いすぎへの注意（第5段落）もあるが、中心ではない。"],
+    ]),
+  ], 7, "reading"),
+
+  sec(2, "lr-retrans", U.chobun, "長文読解（翻訳はなぜ古くなるか）", LR_LEAD, {
+    lang: "en",
+    title: "Why Translations Grow Old",
+    body: `A reader of English who opens a play written four hundred years ago must struggle with words that have changed their meaning and with jokes that no longer raise a smile. A reader in another country, meeting the same play in a translation made last year, has no such difficulty. The characters speak the language of today. In this one respect, the foreign reader seems to have the [ 1 ] over the native one.
+
+The advantage has a price. {{(A) An original work is fixed at the moment of its completion, whereas a translation is always an answer to the question of how that work should sound now.}} And "now" does not stay still. The slang that made a translation feel fresh in one generation makes it feel dusty in the next. Polite forms of address fall out of use; a word that was neutral becomes rude. Within fifty years or so, readers begin to complain that the old version sounds [ 2 ], and a publisher asks someone to do the work again.
+
+It may seem strange that the copy should age faster than the thing copied. The explanation lies in what we ask of each. From an old original we expect distance. Its strangeness is part of its authority, and we are willing to consult notes and dictionaries in order to approach it. {{(B) From a translation, on the other hand, we expect the very thing that the original can no longer give us: the feeling of being addressed directly.}} When a translation loses that, it has nothing left to offer, for it never had the authority of being the author's own words.
+
+This does not mean that translators fail. {{(C) It would be truer to say that they succeed for a limited time, as a performer does, and that each performance makes room for the next.}} Nobody thinks that a pianist who plays a famous piece has made earlier recordings worthless, or that the piece is exhausted because it has been played before. A great book, like a great piece of music, is one that can [ 3 ] many different readings without being used up.
+
+There is even something to be gained from the need to begin again. Each new translator has to read every sentence more slowly than any ordinary reader, and to decide what it means. In doing so, translators notice things that earlier generations passed over, sometimes because they were not looking for them. {{(D) A work that is retranslated every half century is, in effect, reread from the first word to the last by someone who cannot afford to skip.}} Few books in their original language ever receive such attention.
+
+So when an old translation is replaced, we need not feel sorry for it. It has done what it was made to do. It carried a book across a border and across a few decades, and then handed it on.`,
+    notes: [{ word: "slang", meaning: "俗語・くだけた言い方" }, { word: "authority", meaning: "権威" }],
+  }, [
+    C("blank1", 2, U.meishi, "空所［ 1 ］に入る最も適切なものを選べ。", ["advantage", "control", "victory", "priority"], 0, [
+      "正解。have the advantage over ～ で「～より有利である」。次の段落の The advantage has a price. が受けている。",
+      "have control over は「支配する」で、読者どうしの関係に合わない。",
+      "the victory over は「～への勝利」で、読みやすさの話に合わない。",
+      "priority over は「～より優先されること」で、意味が合わない。",
+    ], "次の段落の1文目が、空所の語を受けている", [
+      ["熟語", "{{have the advantage over}} ～：～より有利。"],
+      ["手がかり", "次の段落：{{The advantage}} has a price。"],
+    ], K),
+    C("blank2", 1, U.vocab, "空所［ 2 ］に入る最も適切なものを選べ。", ["old-fashioned", "well-known", "long-awaited", "brand-new"], 0, [
+      "正解。言葉が変わり、50年ほどで古い訳は「古くさく」聞こえる、と読者が不満を言う。",
+      "well-known（有名な）は、不満の中身にならない。",
+      "long-awaited（待ちに待った）は、古い訳の説明に合わない。",
+      "brand-new（真新しい）は、逆。",
+    ], "前の dusty（ほこりっぽい）と同じ向きの語", [
+      ["流れ", "fresh → {{dusty}} → 不満 → 訳し直し。"],
+      ["語", "{{old-fashioned}}：時代おくれの。"],
+    ], K),
+    C("blank3", 3, U.vocab, "空所［ 3 ］に入る最も適切なものを選べ。", ["bear", "avoid", "forbid", "repeat"], 0, [
+      "正解。bear は「～にたえる」。すぐれた本は、多くのちがった読み方にたえて、使いつくされない。",
+      "avoid（さける）では、何度も訳され、演奏されるという話と逆。",
+      "forbid（禁じる）も、逆。",
+      "repeat（くり返す）は、different（ちがった）readings と合わない。",
+    ], "あとの without being used up と合う動詞", [
+      ["たとえ", "名曲は、前に演奏されたからといって{{つきない}}。"],
+      ["語", "{{bear}} ＝ たえる・受けとめる。"],
+    ], K),
+    Wr("tr-a", 2, U.setsuzoku, "下線部(A)を日本語に訳せ。", undefined,
+      "原作はそれが完成した瞬間に固定されるが、一方、翻訳はいつでも、その作品が今どのように聞こえるべきかという問いへの一つの答えである。",
+      jtRubric("A, whereas B（対比）・the question of how S should sound", ["一方", "という問い"], "be fixed・completion・now", ["固定", "完成", "今"]),
+      "whereas は「…だが一方」と、2つを対比する", [
+        ["対比", "{{An original work}} is fixed …, {{whereas}} {{a translation}} is always …。"],
+        ["同格", "the question {{of how that work should sound now}}：「…かという問い」。"],
+      ], 360),
+    EX("ex-b", 2, "下線部(B)の the very thing とは何か。説明せよ。", 50,
+      "古い原作からはもう得られない、作品が自分に直接語りかけてくるという感じ。",
+      exRubric(["直接語りかけられている感じであることを書いている", ["直接", "語りかけ"]], ["原作からはもう得られないものであることを書いている", ["原作", "得られない", "与えられない"]]),
+      "コロン（:）のあとが、the very thing の中身", [
+        ["中身", "{{the feeling of being addressed directly}}。"],
+        ["関係詞節", "that the original {{can no longer give us}}。"],
+      ]),
+    Wr("tr-c", 3, U.hikaku, "下線部(C)を日本語に訳せ。", undefined,
+      "翻訳者は、演奏家がそうであるように、かぎられた期間だけ成功するのであり、一つ一つの演奏が次の演奏に場所をゆずるのだ、と言うほうが真実に近いだろう。",
+      jtRubric("It would be truer to say that A, and that B・as S does", ["ほうが", "ように"], "for a limited time・make room for", ["かぎられた", "場所をゆず", "余地"]),
+      "say の目的語は、that 節が2つ（and that）", [
+        ["骨組み", "It would be truer to say {{that}} they succeed …, {{and that}} each performance …。"],
+        ["熟語", "{{make room for}} ～：～のために場所をあける。as a performer does＝演奏家がそうするように。"],
+      ], 420),
+    EX("ex-d", 3, "下線部(D)の someone who cannot afford to skip とはだれのことか。また、なぜ読みとばせないのか。説明せよ。", 60,
+      "新しく訳す翻訳者のこと。すべての文をゆっくり読み、意味を決めなければ訳せないから。",
+      exRubric(["翻訳者のことだと書いている", ["翻訳者", "訳す人"]], ["すべての文を読み、意味を決める必要があることを書いている", ["すべての文", "意味を決め", "一文"]]),
+      "同じ段落の Each new translator has to … が理由", [
+        ["だれ", "{{Each new translator}}。"],
+        ["理由", "read {{every sentence}} … and {{decide what it means}}。"],
+      ]),
+    C("age", 2, U.chobun, "第3段落によると、翻訳が原作より早く古くなるのはなぜか。", [
+      "翻訳には「今の自分に直接語りかける感じ」が求められ、それは言葉の変化とともに失われるから。",
+      "翻訳者は、原作者よりも力がおとるから。",
+      "原作は、注や辞書がなくても読めるから。",
+      "出版社が、50年ごとに新しい本を売りたがるから。",
+    ], 0, [
+      "正解。From a translation … we expect … the feeling of being addressed directly／When a translation loses that, it has nothing left to offer に一致。",
+      "翻訳者の力の問題だとは述べていない（第4段落で、失敗ではないと述べる）。",
+      "原作は、注や辞書を引いてでも近づこうとする、とある。",
+      "出版社の都合が理由だとは述べていない。",
+    ], "The explanation lies in … のあとを読む", [
+      ["原作に求める", "{{distance}}（へだたり）。古さは権威の一部。"],
+      ["翻訳に求める", "{{直接語りかけられる感じ}} → 失うと何も残らない。"],
+    ]),
+    C("agree", 3, U.chobun, "本文の内容と一致するものを選べ。", [
+      "Retranslation can bring out aspects of a work that earlier translators did not notice.",
+      "The author thinks that old translations should never be replaced.",
+      "A pianist who plays a famous piece makes earlier recordings worthless.",
+      "Readers expect a translation to sound as distant as an old original.",
+    ], 0, [
+      "正解。translators notice things that earlier generations passed over に一致。",
+      "古い訳が取りかえられても、気の毒に思うことはない、と述べている。",
+      "Nobody thinks that … とあり、だれもそうは考えない、という例。",
+      "翻訳には、へだたりではなく、直接語りかけられる感じを求める。",
+    ], "Nobody thinks that ～ は、「～とはだれも考えない」", [
+      ["根拠", "notice things that earlier generations {{passed over}}。"],
+      ["誤りの根拠", "{{we need not feel sorry}}・{{Nobody thinks}} …。"],
+    ]),
+    C("title", 3, U.chobun, "本文の内容を最もよく表す題を選べ。", [
+      "Why Every Generation Needs Its Own Translations",
+      "How to Become a Professional Translator",
+      "The Decline of Reading in the Modern World",
+      "Why Originals Are Always Better Than Translations",
+    ], 0, [
+      "正解。翻訳は「今」への答えなので古くなり、世代ごとに訳し直される。それには得るものもある、という文章。",
+      "翻訳者になる方法の話ではない。",
+      "読書がへったという話ではない。",
+      "原作と翻訳の優劣を決める文章ではない。翻訳の役目をみとめている。",
+    ], "「古くなる理由」と「訳し直す値打ち」の両方をふくむ題", [
+      ["理由", "翻訳＝{{今}}どう聞こえるべきかへの答え。"],
+      ["値打ち", "訳し直し＝最初から最後まで{{読み直す}}こと。"],
+    ]),
+  ], 7, "reading"),
 ];
 
 // =====================================================================
