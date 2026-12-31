@@ -97,7 +97,7 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     sections: [
       tsec("第1問　{t}", "次の問いに答えよ。", 15, [3, 5], STD, [["三角関数", ["h-math-2-sankaku", "h-math-2-kahou"]], ["図形と方程式", ["h-math-2-chokusen", "h-math-2-en", "h-math-2-kiseki"]]], { kinds: MARK }),
       tsec("第2問　{t}", "次の問いに答えよ。", 15, [3, 5], STD, [["指数関数", ["h-math-2-shisu"]], ["対数関数", ["h-math-2-taisu"]], ["式と証明", ["h-math-2-shomei"]], ["複素数と方程式", ["h-math-2-fukuso", "h-math-2-koji"]]], { kinds: MARK }),
-      tsec("第3問　{t}", "次の問いに答えよ。", 22, [4, 6], STD, [["微分法", ["h-math-2-bibun"]], ["積分法", ["h-math-2-sekibun"]]], { kinds: MARK }),
+      tsec("第3問　{t}", "次の問いに答えよ。", 22, [4, 6], STD, [["微分法", ["h-math-2-bibun"]], ["積分法", ["h-math-2-sekibun"]]], { kinds: MARK, alsoTag: "kt-bibun" }),
       sec("第4問　数列", "次の問いに答えよ。", 16, [3, 5], STD, { units: ["h-math-b-tosa", "h-math-b-sigma", "h-math-b-zenka", "h-math-b-kino"] }, { kinds: MARK }),
       sec("第5問　統計的な推測", "次の問いに答えよ。", 16, [3, 5], STD, { units: ["h-math-b-bunpu", "h-math-b-nikou", "h-math-b-suitei", "h-math-b-kentei"] }, { kinds: MARK }),
       tsec("第6問　{t}", "次の問いに答えよ。", 16, [3, 5], STD, [["ベクトル", ["h-math-c-heimen", "h-math-c-kukan", "h-math-c-zukei"]], ["平面上の曲線", ["h-math-c-nijikyokusen", "h-math-c-baikai"]], ["複素数平面", ["h-math-c-fukuso"]]], { kinds: MARK }),
@@ -144,7 +144,7 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     sections: [
       sec("第1問　小問集合（情報社会・デジタル・ネットワーク）", "次の問いに答えよ。", 20, [4, 6], BASIC, { units: ["h-info-1-media", "h-info-1-moral", "h-info-1-chizai", "h-info-1-digital", "h-info-1-assyuku", "h-info-1-network", "h-info-1-computer"] }, { kinds: MARK, prefer: "single" }),
       tsec("第2問　{t}", "次の問いに答えよ。", 30, [3, 6], STD, [["情報デザイン", ["h-info-1-design", "h-info-1-hyogen"]], ["モデル化とシミュレーション", ["h-info-1-model", "h-info-1-system"]]], { kinds: MARK }),
-      sec("第3問　アルゴリズムとプログラミング", "次の問いに答えよ。", 25, [3, 5], STD, { units: ["h-info-1-algorithm", "h-info-1-program"] }, { kinds: MARK }),
+      sec("第3問　アルゴリズムとプログラミング", "次の問いに答えよ。", 25, [3, 5], STD, { units: ["h-info-1-algorithm", "h-info-1-program"] }, { kinds: MARK, alsoTag: "kt-program" }),
       sec("第4問　データの活用", "次の問いに答えよ。", 25, [3, 5], STD, { units: ["h-info-1-data"] }, { kinds: MARK, alsoTag: "joho-4" }),
     ],
   },
@@ -262,7 +262,7 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     sections: [
       sec("第1問　分野をまたぐ総合問題", "次の問いに答えよ。", 18, [4, 5], STD, { units: ["h-sci-earth-kozo", "h-sci-earth-plate", "h-sci-earth-henseki", "h-sci-earth-kobutsu", "h-sci-earth-chishi", "h-sci-earth-koseibutsu", "h-sci-earth-taiki", "h-sci-earth-kisho", "h-sci-earth-kaiyo", "h-sci-earth-wakusei", "h-sci-earth-kosei", "h-sci-earth-ginga"] }, { kinds: MARK, prefer: "single" }),
       sec("第2問　固体地球", "次の問いに答えよ。", 15, [3, 4], STD, { units: ["h-sci-earth-kozo", "h-sci-earth-plate", "h-sci-earth-henseki", "h-sci-earth-kobutsu"] }, { kinds: MARK }),
-      tsec("第3問　{t}", "次の問いに答えよ。", 28, [6, 7], STD, [["地質", ["h-sci-earth-chishi"]], ["地球の歴史", ["h-sci-earth-koseibutsu"]]], { kinds: MARK }),
+      tsec("第3問　{t}", "次の問いに答えよ。", 28, [6, 7], STD, [["地質", ["h-sci-earth-chishi"]], ["地球の歴史", ["h-sci-earth-koseibutsu"]]], { kinds: MARK, alsoTag: "kt-chishi" }),
       tsec("第4問　{t}", "次の問いに答えよ。", 21, [5, 6], STD, [["大気", ["h-sci-earth-taiki", "h-sci-earth-kisho"]], ["海洋", ["h-sci-earth-kaiyo"]]], { kinds: MARK }),
       sec("第5問　宇宙", "次の問いに答えよ。", 18, [4, 5], STD, { units: ["h-sci-earth-wakusei", "h-sci-earth-kosei", "h-sci-earth-ginga"] }, { kinds: MARK }),
     ],
