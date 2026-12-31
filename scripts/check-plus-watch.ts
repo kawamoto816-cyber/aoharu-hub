@@ -2,8 +2,8 @@
 //   npx tsx scripts/check-plus-watch.ts
 import type { Mail } from "../lib/plus/mail";
 import type { PlusRecord, PlusSub } from "../lib/plus/rules";
-import { EMPTY_WATCH, WATCH, checkWatch, hasPlan, watchKidIds, watchLabel, watchLinked, watchOn, watchSamples, type WatchConfig, type WatchRecord } from "../lib/plus/watch";
-import { allowedWith, runWatchWith, saveWatchWith, watchKidsWith, watchTodayWith, watchWeekWith, type WatchIO } from "../lib/plus/watch-core";
+import { EMPTY_WATCH, WATCH, checkWatch, hasPlan, watchKidIds, watchLabel, watchLinked, watchOn, watchSamples, type WatchConfig, type WatchRecord, WATCH_HOW_IN, WATCH_ROOM_URL } from "../lib/plus/watch";
+import { allowedWith, runWatchWith, saveWatchWith, watchKidsWith, watchSeatWith, watchTodayWith, watchWeekWith, type WatchIO } from "../lib/plus/watch-core";
 import { weeklyMail, weeklyPlan, type WeekKid } from "../lib/plus/weekly";
 import type { CycleFact, DayState, LogFact } from "../lib/station/mimamori";
 
@@ -122,6 +122,7 @@ async function main() {
     r = await runWatchWith(w.io, at(WED, "19:10"));
     ok(r.late === 1 && w.sent.length === 1 && w.sent[0].to === "parent@example.com" && w.sent[0].mail.subject === "【アオハル プラスルーム】未着のお知らせ：ソラさん・19:00からの自習", `予定の10分後：未着のお知らせ（${w.sent[0]?.mail.subject}）`);
     ok(w.sent[0].mail.text.includes("まだ入室していません（19:10現在）") && w.sent[0].mail.text.includes(`/plus/hogosha/k/${KEY}`) && w.sent[0].mail.text.includes("人は同席していません"), "未着のお知らせの文");
+    ok(w.sent[0].mail.text.includes("「自習室に入る」") && w.sent[0].mail.text.includes("「集中をはじめる」") && w.sent[0].mail.text.includes("https://app.bluespring.co.jp/station/room"), "未着のお知らせに、お子さんの入り方（ボタンの名前と、自習室の場所）が入る");
     r = await runWatchWith(w.io, at(WED, "19:15"));
     r = await runWatchWith(w.io, at(WED, "19:55"));
     ok(w.sent.length === 1, "未着のお知らせは、1回だけ");
@@ -129,6 +130,7 @@ async function main() {
     ok(w.sent.length === 1, "予定の終わりの10分後より前は、当日の報告を送らない");
     r = await runWatchWith(w.io, at(WED, "20:10"));
     ok(r.daily === 1 && w.sent.length === 2 && w.sent[1].mail.subject.includes("当日の報告") && w.sent[1].mail.subject.includes("入室の記録なし") && w.sent[1].mail.text.includes("入室の記録がありませんでした"), "当日の報告（入室の記録なし）");
+    ok(w.sent[1].mail.text.includes("「集中をはじめる」を押したとき") && w.sent[1].mail.text.includes("開いただけでは、入室になりません"), "入室の記録なしの報告には、何を入室と数えるかを添える");
     r = await runWatchWith(w.io, at(WED, "20:15"));
     r = await runWatchWith(w.io, at(WED, "22:55"));
     ok(w.sent.length === 2, "当日の報告は、1回だけ");
@@ -248,6 +250,7 @@ async function main() {
     let s = await saveWatchWith(w.io, owner, 1, { days: { "2": "17:30" }, length: 90, paused: false }, T0);
     ok(s.ok && w.watches.get("k2")?.owner === "dad" && w.watches.get("k2")?.config.days[2] === "17:30" && w.sent.length === 1 && w.sent[0].mail.subject === "【アオハル プラスルーム】見守りの設定を変更しました", "保存すると、控えのメールが送り先に届く");
     ok(w.sent[0].mail.text.includes("ウミさんの、見守りの設定を変更しました。") && w.sent[0].mail.text.includes("自習の予定：火 17:30〜19:00") && w.sent[0].mail.text.includes("お届けします"), `控えの文：\n${w.sent[0]?.mail.text}`);
+    ok(w.sent[0].mail.text.includes("「自習室に入る」") && w.sent[0].mail.text.includes("「集中をはじめる」") && w.sent[0].mail.text.includes("/station/room"), "予定が動いているときの控えには、お子さんの入り方が入る");
     s = await saveWatchWith(w.io, owner, 1, { days: { "2": "17:30" }, length: 90, paused: false }, T0);
     ok(s.ok && w.sent.length === 1, "同じ内容の保存では、控えを送らない");
     s = await saveWatchWith(w.io, owner, 1, { days: { "2": "17:30" }, length: 90, paused: true }, T0);
@@ -295,6 +298,42 @@ async function main() {
     ok(!v.member, "プラスルームを使えなくなったら、お子さんの画面にも出さない");
   }
 
+  // ---- 自由席が、ニックネームなしでも入室と集中の記録を受け取るか（見守りの予定が動いている人だけ）
+  {
+    const w = home();
+    ok((await watchSeatWith(w.io, "kid")) === true, "見守りの予定が動いていれば、ニックネームなしでも記録を受け取る");
+    ok((await watchSeatWith(w.io, "nobody")) === false, "設定の無い人は、受け取らない（これまでどおり、ニックネームが要る）");
+    w.watches.set("kid", { userId: "kid", owner: "kid", config: { ...MWF, paused: true }, updatedAt: iso(T0) });
+    ok((await watchSeatWith(w.io, "kid")) === false, "止めているあいだは、受け取らない（保護者の方に何も届かないので、集めない）");
+    w.watches.set("kid", { userId: "kid", owner: "kid", config: EMPTY_WATCH, updatedAt: iso(T0) });
+    ok((await watchSeatWith(w.io, "kid")) === false, "予定が無ければ、受け取らない");
+    w.watches.set("kid", { userId: "kid", owner: "kid", config: MWF, updatedAt: iso(T0) });
+    w.noAccess.add("kid");
+    ok((await watchSeatWith(w.io, "kid")) === false, "プラスルームを使えなくなったら、受け取らない");
+    w.noAccess.delete("kid");
+    w.plus.set("kid", rec("kid", { sub: sub("monthly"), key: KEY }));
+    ok((await watchSeatWith(w.io, "kid")) === false, "送り先が無ければ、受け取らない");
+    // 家族プランのきょうだい（申し込んだのは別のアカウント）
+    const f = world();
+    f.plus.set("a", rec("a", { sub: sub("family"), key: KEY, mail: "p@example.com", kids: ["b"] }));
+    f.watches.set("b", { userId: "b", owner: "a", config: MWF, updatedAt: iso(T0) });
+    f.watches.set("z", { userId: "z", owner: "a", config: MWF, updatedAt: iso(T0) });
+    ok((await watchSeatWith(f.io, "b")) === true && (await watchSeatWith(f.io, "z")) === false, "家族プラン：つないであるきょうだいだけ、受け取る");
+  }
+  // ---- ニックネームを決めていないお子さん：席にいれば入室になり、メールは「お子さん」で届く
+  {
+    const w = home();
+    w.nicks.delete("kid");
+    w.present.set("kid", at(WED, "19:02"));
+    let r = await runWatchWith(w.io, at(WED, "19:12"));
+    ok(r.late === 0 && w.sent.length === 0 && w.days.get("kid")?.[WED]?.enter === at(WED, "19:02"), "ニックネームなし：席にいれば入室と数え、未着のお知らせは送らない");
+    w.present.delete("kid");
+    w.cycles.set("kid", [{ atMs: at(WED, "19:02"), focusSec: 25 * 60, completed: true }]);
+    r = await runWatchWith(w.io, at(WED, "20:12"));
+    const m = w.sent[0]?.mail;
+    ok(r.daily === 1 && !!m && m.subject.includes("お子さん") && !m.subject.includes("入室の記録なし") && m.text.includes("入室：19:02") && m.text.includes("集中：25分"), `ニックネームなし：当日の報告は「お子さん」で、入室と集中が入る（${m?.subject ?? "なし"}）`);
+  }
+
   // ---- 週のまとめ
   {
     const w = home();
@@ -316,7 +355,9 @@ async function main() {
 
   // ---- 見本と、書かない言葉
   const samples = watchSamples();
-  ok(samples.length === 2 && samples.every((s) => !s.mail.text.includes("http") && !s.mail.text.includes("設定ページ") && s.mail.text.includes("ソラさん")), "見本には、リンクと設定ページの行が入らない");
+  // 見本に出してよいリンクは、自習室の場所（だれでも開けるページ）だけ。設定ページのリンク（鍵つき）は、出さない
+  ok(samples.length === 2 && samples.every((s) => !s.mail.text.replaceAll(WATCH_ROOM_URL, "").includes("http") && !s.mail.text.includes("/plus/hogosha") && !s.mail.text.includes("設定ページ") && s.mail.text.includes("ソラさん")), "見本には、設定ページのリンクと行が入らない");
+  ok(samples[0].mail.text.includes(WATCH_HOW_IN), "未着のお知らせの見本に、お子さんの入り方が入る");
   const all = [...samples.map((s) => `${s.mail.subject}\n${s.mail.text}`)].join("\n");
   ok(!/No\.?1|合格|成績が上が|最短|最速|塾|個別指導|オンライン自習室|ラーニング/.test(all), "見本に、書かない言葉が入っていない");
   ok(WATCH.lateMin === 10 && WATCH.reportAfterMin === 10 && WATCH.earlyMin === 15, "時刻の決まり（未着10分・報告は終わりの10分後・15分前から入室）");

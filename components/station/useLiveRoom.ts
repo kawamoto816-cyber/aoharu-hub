@@ -9,9 +9,12 @@ import type { LiveRoom } from "@/lib/station/room-store";
 //   ・集中しているあいだ、1分ごとに「いる」と知らせる。終えたら「立った」と知らせる
 //   ・終わったサイクルの記録を送る（やることの文・ひとことは送らない。送ったものは端末に覚えておき、二重に送らない）
 // 登録していない人・ニックネームを決めていない人は、見るだけ（送らない）。
+// ただし、見守りの予定がある人（live.watch）は、ニックネームを決めていなくても、入室と集中の記録だけは送る（ほかの人には見えない。2026-12-31）。
 // サーバーが使えないときは live.ready が false のままになり、画面はこの端末だけの表示で動く。
 
 const SENT_KEY = "aoharu-room-sent-v1";
+/** 集中を始めて、席にいることがサーバーに届いたときの合図 */
+export const SEATED_EVENT = "aoharu-room-seated";
 const POLL_MS = 60_000;
 /** これより古いサイクルは送らない（サーバーも受け取らない） */
 const SEND_WITHIN_MS = 7 * 24 * 60 * 60 * 1000;
@@ -70,13 +73,15 @@ export function useLiveRoom(s: RoomState) {
   }, [refresh]);
 
   const seated = !!live?.ready && live.signedIn && !!live.member;
+  /** 記録を送ってよい人（席が見える人と、見守りの予定がある人） */
+  const recording = seated || (!!live?.ready && live.signedIn && live.watch === true);
   const running = s.running;
   const runningKey = running ? `${running.startAt}-${running.mode}` : "";
 
   // 集中しているあいだ「いる」と知らせる。終えたら「立った」と知らせる
   const wasOn = useRef(false);
   useEffect(() => {
-    if (!seated) return;
+    if (!recording) return;
     if (!runningKey) {
       if (wasOn.current) {
         wasOn.current = false;
@@ -86,16 +91,20 @@ export function useLiveRoom(s: RoomState) {
     }
     const mode = Number(runningKey.split("-")[1]);
     wasOn.current = true;
-    void post("/api/station/room/beat", { on: true, mode }).then(() => refresh());
+    void post("/api/station/room/beat", { on: true, mode }).then((r) => {
+      void refresh();
+      // 見守りの予定の帯（components/station/MimamoriToday.tsx）が、すぐに「入室を記録しました」と出せるように知らせる
+      if (r.ok) window.dispatchEvent(new Event(SEATED_EVENT));
+    });
     const t = window.setInterval(() => void post("/api/station/room/beat", { on: true, mode }), POLL_MS);
     return () => window.clearInterval(t);
-  }, [seated, runningKey, refresh]);
+  }, [recording, runningKey, refresh]);
 
   // 終わったサイクルの記録を送る
   const sending = useRef(false);
   const cycles = s.cycles;
   useEffect(() => {
-    if (!seated || sending.current) return;
+    if (!recording || sending.current) return;
     const sent = new Set(readSent());
     const todo = cycles.filter((c: Cycle) => !sent.has(c.id) && Date.now() - Date.parse(c.at) < SEND_WITHIN_MS).slice(0, 20);
     if (!todo.length) return;
@@ -120,7 +129,7 @@ export function useLiveRoom(s: RoomState) {
       sending.current = false;
       if (any) void refresh();
     })();
-  }, [seated, cycles, refresh]);
+  }, [recording, cycles, refresh]);
 
   /** 部屋で見せるニックネームと学年を決める。だめなら理由の文を返す */
   const saveProfile = useCallback(
@@ -135,5 +144,5 @@ export function useLiveRoom(s: RoomState) {
     [refresh],
   );
 
-  return { live, seated, saveProfile };
+  return { live, seated, recording, saveProfile };
 }

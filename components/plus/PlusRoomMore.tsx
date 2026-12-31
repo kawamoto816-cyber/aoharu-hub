@@ -8,6 +8,7 @@ import { FOCUS_KEY, TEST_NAMES, addFocus, isYmd, parseFocus, seasonTestName, sug
 import { LAST_STAGE } from "@/lib/zukan/schedule";
 import type { RoomProps } from "./PlusRoom";
 import { Empty, INK, Mark, Ring, card, chip, field, h2, hm, mmss, pill, readKey, sub, useLocalText, writeKey } from "./room-ui";
+import { JISHU_FROM_PLUS } from "./RoomStart";
 import { WatchNote } from "./WatchNote";
 
 // プラスルームの部屋の、うしろ3つの面：図鑑／作戦室／道具（components/plus/PlusRoom.tsx から使う）。
@@ -671,10 +672,10 @@ export function Tools({ m }: RoomProps) {
 
       <section className={card}>
         <h2 className={h2}>アオハル自習室</h2>
-        <p className={sub}>同じ時間に学習している人といっしょに、だまって集中する部屋です。声・映像・チャットはありません。</p>
+        <p className={sub}>同じ時間に学習している人といっしょに、だまって集中する部屋です。声・映像・チャットはありません。「やること」を書いて「集中をはじめる」を押すと、25分のタイマーが動きます。</p>
         <div className="mt-3">
-          <Link href="/station" className={`${pill} bg-[#DCE4FF] shadow-[2px_2px_0_#15172B]`}>
-            アオハル自習室をひらく →
+          <Link href={JISHU_FROM_PLUS} className={`${pill} bg-[#DCE4FF] shadow-[2px_2px_0_#15172B]`}>
+            自習室に入る →
           </Link>
         </div>
       </section>

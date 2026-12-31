@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { RoomModel } from "@/lib/plus/room";
 import { StepIcon, type IconName } from "./figures";
 import type { Tab } from "./PlusRoom";
+import { JISHU_FROM_PLUS } from "./RoomStart";
 import { LOCAL, useKey, writeKey } from "./room-ui";
 
 // プラスルームの部屋の「はじめての3ステップ」と「つかいかた」（2026-12-31 じゅんさんの依頼：何をどう始めて、毎日どう使うかを、わかりやすく）。
@@ -82,6 +83,17 @@ function HowTo({ go, onClose }: { go: (t: Tab) => void; onClose: () => void }) {
         ))}
       </ol>
       <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#5A5D73]">休んだ日があっても、記録は消えません。くらべる相手は、前の自分だけです。</p>
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#DCE4FF] p-3">
+        <StepIcon name="door" className="h-10 w-10 flex-none" />
+        <div className="min-w-0 flex-1 basis-[180px]">
+          <p className="m-0 text-[14px] font-black leading-snug">集中したいときは、自習室へ</p>
+          <p className="m-0 mt-0.5 text-[12px] leading-relaxed text-[#2A2D45]">同じ時間に学習している人と、だまって集中する部屋です（声・映像・チャットなし）。「やること」を書いて「集中をはじめる」を押すと、25分のタイマーが動きます。</p>
+        </div>
+        <Link href={JISHU_FROM_PLUS} className={`${ghost} no-underline`}>
+          自習室に入る →
+        </Link>
+      </div>
 
       <h3 className="m-0 mt-4 text-[15px] font-black leading-snug">6つの面の、つかいどころ</h3>
       <ul className="m-0 mt-2 grid list-none gap-1.5 p-0 sm:grid-cols-2">

@@ -34,6 +34,8 @@ export interface LiveRoom {
   /** 保存先が使えるか（false なら、画面はこの端末だけの表示にする） */
   ready: boolean;
   member: { nick: string; grade: string } | null;
+  /** ニックネームは決めていないが、見守りの予定がある（入室と集中の記録だけ、受け取る。ほかの人には見えない）。app/api/station/room が足す */
+  watch?: boolean;
   /** いま集中している人 */
   present: { nick: string; mode: number; me: boolean }[];
   /** 今週、記録のある人（上位と自分） */

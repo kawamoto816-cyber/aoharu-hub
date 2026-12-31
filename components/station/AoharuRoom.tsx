@@ -161,7 +161,7 @@ function Setup({ s }: { s: RoomState }) {
   const ok = plan.trim().length >= 4;
   return (
     <section aria-labelledby="room-timer" className={`${box} bg-white`}>
-      <h2 id="room-timer" className="m-0 text-[18px] font-black">
+      <h2 id="room-timer" className="m-0 scroll-mt-24 text-[18px] font-black">
         集中タイマー
       </h2>
       <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">始める前に「この時間でやること」を決めます。終わったら、できたかを自分でふり返ります。</p>
@@ -221,7 +221,7 @@ function Focus({ s, now }: { s: RoomState; now: number }) {
   const pts = g ? pointsOf(g, false) : 0;
   return (
     <section aria-labelledby="room-timer" className={`${box} bg-[#15172B] text-white`}>
-      <h2 id="room-timer" className="m-0 text-[14px] font-black text-[#FFE45C]">
+      <h2 id="room-timer" className="m-0 scroll-mt-24 text-[14px] font-black text-[#FFE45C]">
         集中しています（{m.label}）
       </h2>
       <p className="m-0 mt-1 text-[56px] font-black leading-none tabular-nums" aria-live="off">
@@ -270,7 +270,7 @@ function Look({ s }: { s: RoomState }) {
   const pts = pointsOf(g, p.completed);
   return (
     <section aria-labelledby="room-timer" className={`${box} bg-white`}>
-      <h2 id="room-timer" className="m-0 text-[18px] font-black">
+      <h2 id="room-timer" className="m-0 scroll-mt-24 text-[18px] font-black">
         {p.completed ? "おつかれさま。ふり返りましょう" : "途中で終えました。ふり返りましょう"}
       </h2>
       <p className="m-0 mt-1 text-[14px]">
@@ -321,7 +321,7 @@ function Look({ s }: { s: RoomState }) {
 function Rest({ s, now }: { s: RoomState; now: number }) {
   return (
     <section aria-labelledby="room-timer" className={`${box} bg-[#E9F7EF]`}>
-      <h2 id="room-timer" className="m-0 text-[14px] font-black text-[#11643A]">
+      <h2 id="room-timer" className="m-0 scroll-mt-24 text-[14px] font-black text-[#11643A]">
         休憩
       </h2>
       <p className="m-0 mt-1 text-[44px] font-black leading-none tabular-nums">{now ? mmss(s.restUntil! - now) : "--:--"}</p>
@@ -597,8 +597,10 @@ function Join({ live, s, saveProfile }: { live: LiveRoom | null; s: RoomState; s
   }
   return (
     <section aria-label="ニックネームを決める" className={wrap}>
-      <p className="m-0 text-[15px] font-black">部屋で使うニックネームを決めてください</p>
+      <p className="m-0 text-[15px] font-black">{live.watch ? "ニックネームを決めると、部屋に席が出ます（あとからでもOK）" : "部屋で使うニックネームを決めてください"}</p>
       <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">ほかの人に見える名前です。本名・学校名・連絡先は書かないでください。</p>
+      {/* 見守りの予定がある人：ニックネームが無くても、入室と集中の記録は残る（2026-12-31） */}
+      {live.watch && <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed text-[#15172B]">決めなくても、下のタイマーは使えます。見守りの入室の記録も残ります（ほかの人には、あなたの席は見えません）。</p>}
       <div className="mt-2 flex flex-wrap items-end gap-2">
         <label className="block text-[12.5px] font-bold">
           ニックネーム（12字まで）

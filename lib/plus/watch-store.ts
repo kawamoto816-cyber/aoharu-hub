@@ -9,7 +9,7 @@ import type { PlusRecord } from "./rules";
 import { claimOnce, getPlus, releaseOnce } from "./store";
 import { sendPlusMail } from "./stripe";
 import { checkWatch, type WatchRecord } from "./watch";
-import { runWatchWith, saveWatchWith, watchKidsWith, watchTodayWith, watchWeekWith, type SaveResult, type WatchIO, type WatchKidView, type WatchRun, type WatchToday } from "./watch-core";
+import { runWatchWith, saveWatchWith, watchKidsWith, watchSeatWith, watchTodayWith, watchWeekWith, type SaveResult, type WatchIO, type WatchKidView, type WatchRun, type WatchToday } from "./watch-core";
 
 // 見守りの設定の、本物の入れ物（決まりは lib/plus/watch.ts、動かし方は lib/plus/watch-core.ts）。
 // 保存先は app_settings（key/value。新しいテーブルは作らない）：
@@ -94,6 +94,9 @@ export async function runPlusWatch(nowMs: number = Date.now(), budgetMs = 25_000
 
 /** 週のまとめに入れる「予定◯回のうち、◯回に入室」 */
 export const watchWeek = (ownerId: string, userId: string, monday: string) => watchWeekWith(io, ownerId, userId, monday);
+
+/** いま動いている見守りの予定があるか（自由席が、ニックネームなしでも入室と集中の記録を受け取るかを決める）。読めないときは false */
+export const watchSeat = (userId: string): Promise<boolean> => watchSeatWith(io, userId).catch(() => false);
 
 /** お子さんの画面に出す、見守りの予定 */
 export function watchToday(userId: string, nowMs: number = Date.now()): Promise<WatchToday> {

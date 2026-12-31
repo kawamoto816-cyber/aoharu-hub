@@ -100,11 +100,18 @@ function foot(key: string): string {
   ].join("\n");
 }
 
+/** 自習室（自由席）の場所 */
+export const WATCH_ROOM_URL = `${PLUS.site}/station/room`;
+/** お子さんの入り方（保護者の方が、そのままお子さんに伝えられるように、ボタンの名前で書く。2026-12-31） */
+export const WATCH_HOW_IN = `入り方：お子さんのアカウントでログイン →「自習室に入る」→ やることを書いて「集中をはじめる」を押す（自習室：${WATCH_ROOM_URL}）`;
+/** 何を「入室」と数えるか（入室の記録がなかった日の報告に添える） */
+export const WATCH_WHAT_COUNTS = "入室と数えるのは、予定の時間に、自習室で「集中をはじめる」を押したときです（自習室のページを開いただけでは、入室になりません）。";
+
 /** 未着のお知らせ */
 export function watchLateMail(nick: string, s: Session, nowMs: number, key: string): Mail {
   return {
     subject: `【${PLUS.full}】未着のお知らせ：${nameOf(nick)}・${jstHm(s.startMs)}からの自習`,
-    text: [`${nameOf(nick)}は、予定の${jstHm(s.startMs)}からの自習に、まだ入室していません（${jstHm(nowMs)}現在）。`, `${jstHm(s.endMs)}までに入室すると、きょうの記録になります。`, foot(key)].join("\n"),
+    text: [`${nameOf(nick)}は、予定の${jstHm(s.startMs)}からの自習に、まだ入室していません（${jstHm(nowMs)}現在）。`, `${jstHm(s.endMs)}までに入室すると、きょうの記録になります。`, WATCH_HOW_IN, foot(key)].join("\n"),
   };
 }
 
@@ -120,7 +127,7 @@ export function watchDailyMail(nick: string, s: Session, d: DailyFacts, key: str
   if (d.enterMs === null)
     return {
       subject: `【${PLUS.full}】当日の報告：${nameOf(nick)}・${mdwLabel(s.date)}（入室の記録なし）`,
-      text: [`${nameOf(nick)}の、${head}：入室の記録がありませんでした。`, foot(key)].join("\n"),
+      text: [`${nameOf(nick)}の、${head}：入室の記録がありませんでした。`, WATCH_WHAT_COUNTS, foot(key)].join("\n"),
     };
   const lines = [
     `${nameOf(nick)}の、${head}の記録です。`,
@@ -137,7 +144,16 @@ export function watchChangedMail(nick: string, c: WatchConfig, key: string): Mai
   const state = !hasPlan(c) ? "予定がないので、お届けしません" : c.paused ? "止めています（予定は、残してあります）" : "お届けします（未着のお知らせ・当日の報告）";
   return {
     subject: `【${PLUS.full}】見守りの設定を変更しました`,
-    text: [`${nameOf(nick)}の、見守りの設定を変更しました。`, `自習の予定：${watchLabel(c)}`, `お知らせ：${state}`, "", "お心あたりがないときは、このメールに返信してお知らせください。", foot(key)].join("\n"),
+    text: [
+      `${nameOf(nick)}の、見守りの設定を変更しました。`,
+      `自習の予定：${watchLabel(c)}`,
+      `お知らせ：${state}`,
+      // 予定が動いているときは、お子さんの入り方を添える（保護者の方が、そのまま伝えられるように）
+      ...(watchOn(c) ? ["", "お子さんには、予定の時刻に、次のようにしてもらってください。", WATCH_HOW_IN] : []),
+      "",
+      "お心あたりがないときは、このメールに返信してお知らせください。",
+      foot(key),
+    ].join("\n"),
   };
 }
 

@@ -128,6 +128,43 @@ export function WatchLine({ className = "" }: { className?: string }) {
   );
 }
 
+/** お子さんがすること（見守りの時刻に。3つの絵と矢印）。保護者の方が、お子さんに伝えられるように、ボタンの名前をそのまま書く */
+const KID_HOW: { icon: IconName; title: string; text: string }[] = [
+  { icon: "login", title: "ログインして、部屋を開く", text: `${PLUS.name}（お子さんのアカウント）` },
+  { icon: "door", title: "「自習室に入る」を押す", text: "部屋のいちばん上に、きょうの予定と出ます" },
+  { icon: "clock", title: "「集中をはじめる」を押す", text: "やることを書いて押すと、入室になります" },
+];
+
+export function KidHow({ className = "" }: { className?: string }) {
+  return (
+    <div className={`rounded-[12px] border border-[#C9CCE0] bg-white p-3 ${className}`}>
+      <p className="m-0 text-[13.5px] font-black leading-snug">お子さんがすること（予定の時刻に）</p>
+      {/* せまい画面：絵を左・文を右にして、上から下へ。広い画面：3つを横にならべて、矢印でつなぐ */}
+      <ol className="m-0 mt-2 grid list-none gap-1.5 p-0 sm:grid-cols-3 sm:gap-3">
+        {KID_HOW.map((k, i) => (
+          <li key={k.title} className="relative flex min-w-0 items-center gap-2.5 rounded-[10px] bg-[#F7F6F1] px-2.5 py-2 sm:block sm:px-1.5 sm:py-2.5 sm:text-center">
+            <StepIcon name={k.icon} className="block h-9 w-9 flex-none sm:mx-auto" />
+            <div className="min-w-0">
+              <p className="m-0 text-[13px] font-black leading-snug sm:mt-1">
+                {i + 1}. {k.title}
+              </p>
+              <p className="m-0 mt-0.5 text-[11.5px] leading-snug text-[#3A3D55]">{k.text}</p>
+            </div>
+            {i < KID_HOW.length - 1 && (
+              <span aria-hidden="true" className="absolute -right-3 top-[20px] z-[1] hidden text-[15px] font-black text-[#1533B8] sm:block">
+                →
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#5A5D73]">
+        予定の{WATCH.earlyMin}分前から、予定の終わりまでに始めると、入室と数えます。ニックネームは、決めなくても記録されます。自習室の場所：{PLUS.site.replace("https://", "")}/station/room
+      </p>
+    </div>
+  );
+}
+
 const SAMPLES = [...watchSamples().map((s) => ({ label: s.label, subject: s.mail.subject, text: s.mail.text })), { label: "週のまとめ", subject: sampleSubject(), text: sampleText(true) }];
 
 /** 届くメールの見本（たたんである。数字は架空） */
@@ -165,6 +202,7 @@ export function WatchFlow() {
           </span>
         </p>
       </div>
+      <KidHow className="mt-3" />
       <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]">届くのは、入室の時刻と数だけです。点数や、お子さんが書いた文は入りません。人は同席しません。予定を決めなければ、見守りのお知らせは届きません。</p>
       <MailSamples />
     </section>

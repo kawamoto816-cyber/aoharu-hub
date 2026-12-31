@@ -16,6 +16,7 @@ import { LAST_STAGE } from "@/lib/zukan/schedule";
 import { ZUKAN_KEY } from "@/lib/zukan/store";
 import { Sakusen, Tools, Zukan } from "./PlusRoomMore";
 import { RoomGuide } from "./RoomGuide";
+import { RoomStart } from "./RoomStart";
 import { Empty, INK, LOCAL, Mark, card, chip, h2, pill, sub, useKey, useLocalText, useNow, writeKey } from "./room-ui";
 
 // プラスルームの部屋（本物の記録で動くダッシュボード。2026-12-31。形は見本 components/myjuku/MyJuku.tsx、中身は lib/plus/room.ts）。
@@ -67,6 +68,7 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
     [data, oshieru, now, grade, attendance, read, moshi, exam, tsukkomi, zukan, mistakes, oshieruRaw, goal, focusRaw],
   );
   const m = useMemo(() => (input ? buildRoom(input) : null), [input]);
+  const tq = useTodayQuests(m, input);
 
   const [tab, setTab] = useState<Tab>("ステータス");
   const top = useRef<HTMLDivElement>(null);
@@ -174,6 +176,9 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
         </div>
       </section>
 
+      {/* ---- きょう、ここから（つぎのクエスト・自習室・授業への入口。components/plus/RoomStart.tsx） ---- */}
+      <RoomStart tq={tq} go={go} />
+
       {/* ---- はじめての3ステップ・つかいかた（components/plus/RoomGuide.tsx） ---- */}
       <RoomGuide m={m} go={go} />
 
@@ -193,7 +198,7 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
 
       <div id="plusroom-panel" role="tabpanel" aria-labelledby={`plusroom-tab-${idx}`} className="mt-3 grid gap-4">
         {tab === "ステータス" && <Status {...p} />}
-        {tab === "クエスト" && <Quests {...p} input={input} />}
+        {tab === "クエスト" && <Quests {...p} tq={tq} />}
         {tab === "学習歴" && <Battles {...p} />}
         {tab === "図鑑" && <Zukan {...p} />}
         {tab === "作戦室" && <Sakusen {...p} />}
@@ -416,30 +421,57 @@ function parseFrozen(raw: string | null): Frozen | null {
   return null;
 }
 
-function Quests({ m, input }: RoomProps & { input: RoomInput }) {
-  // きょうのクエストは、その日にはじめて開いたときの中身で止める（1つ終えるたびに、次のものにすりかわらないように）。端末の中だけの覚え書き
-  const QKEY = LOCAL("quests.v1");
+/** きょうのクエスト（その日にはじめて部屋を開いたときの中身で止めたもの）と、済んだ数 */
+export interface TodayQuests {
+  list: RoomQuest[];
+  isDone: (q: RoomQuest) => boolean;
+  doneN: number;
+  /** ぜんぶクリア */
+  all: boolean;
+  /** 夜10時〜朝7時（クエストを出さない） */
+  night: boolean;
+  /** まだ済んでいない、最初のクエスト（無ければ null） */
+  next: RoomQuest | null;
+  /** 自分でチェックを付ける・外す */
+  toggle: (id: string) => void;
+}
+
+const QKEY = LOCAL("quests.v1");
+
+/**
+ * きょうのクエストは、その日にはじめて開いたときの中身で止める（1つ終えるたびに、次のものにすりかわらないように）。端末の中だけの覚え書き。
+ * クエストの面と「きょう、ここから」（components/plus/RoomStart.tsx）で、同じものを使うので、部屋で1回だけ読む。
+ */
+function useTodayQuests(m: RoomModel | null, input: RoomInput | null): TodayQuests {
   const raw = useKey(QKEY);
   const saved = useMemo(() => parseFrozen(raw), [raw]);
-  const fresh = !saved || saved.day !== m.today;
+  const today = m?.today ?? "";
+  const quests = m?.quests;
+  const fresh = !saved || saved.day !== today;
   useEffect(() => {
-    if (fresh && m.quests.length) writeKey(QKEY, JSON.stringify({ day: m.today, list: m.quests, done: [] } satisfies Frozen));
-  }, [fresh, m.quests, m.today, QKEY]);
-  const list = fresh ? m.quests : saved.list;
+    if (today && fresh && quests?.length) writeKey(QKEY, JSON.stringify({ day: today, list: quests, done: [] } satisfies Frozen));
+  }, [fresh, quests, today]);
+  const list = fresh ? (quests ?? []) : saved.list;
   const manual = useMemo(() => new Set(fresh ? [] : saved.done), [fresh, saved]);
   const toggle = (id: string) => {
+    if (!today) return;
     const next = new Set(manual);
     if (next.has(id)) next.delete(id);
     else next.add(id);
-    writeKey(QKEY, JSON.stringify({ day: m.today, list, done: [...next] } satisfies Frozen));
+    writeKey(QKEY, JSON.stringify({ day: today, list, done: [...next] } satisfies Frozen));
   };
-  const [moshi, setMoshi] = useLocalText("if");
-  const [nara, setNara] = useLocalText("then");
-  const hour = new Date(input.now + 9 * 3_600_000).getUTCHours();
+  const hour = input ? new Date(input.now + 9 * 3_600_000).getUTCHours() : 12;
   const night = hour >= 22 || hour < 7;
-  const isDone = (q: RoomQuest) => manual.has(q.id) || questDone(q, input);
+  const isDone = (q: RoomQuest) => manual.has(q.id) || (!!input && questDone(q, input));
   const doneN = list.filter(isDone).length;
   const all = list.length > 0 && doneN >= list.length;
+  return { list, isDone, doneN, all, night, next: list.find((q) => !isDone(q)) ?? null, toggle };
+}
+
+function Quests({ m, tq }: RoomProps & { tq: TodayQuests }) {
+  const { list, isDone, doneN, all, night, toggle } = tq;
+  const [moshi, setMoshi] = useLocalText("if");
+  const [nara, setNara] = useLocalText("then");
 
   return (
     <>

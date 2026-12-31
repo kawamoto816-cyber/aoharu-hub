@@ -4,7 +4,7 @@ import { useState } from "react";
 import { SchedulePicker } from "@/components/station/Mimamori";
 import { PLUS } from "@/lib/plus/config";
 import { WATCH, hasPlan, toConfig, watchLabel, type WatchConfig } from "@/lib/plus/watch";
-import { MailSamples, WatchLine } from "./ParentIntro";
+import { KidHow, MailSamples, WatchLine } from "./ParentIntro";
 
 // アオハル プラスルームの、保護者の方の設定ページに出す「見守りの設定」（決まりは lib/plus/watch.ts）。
 // お子さんごとに、自習の曜日と時刻・1回の長さを決める。決めなければ、何も届かない。
@@ -102,6 +102,8 @@ export function ParentWatch({ kids }: { kids: WatchKid[] }) {
           <Kid key={i} index={i} total={kids.length} kid={k} />
         ))}
       </ul>
+      {/* お子さんがすること（保護者の方が、お子さんに伝えられるように） */}
+      <KidHow className="mt-3" />
       <details className="mt-3">
         <summary className="cursor-pointer text-[13.5px] font-black text-[#1533B8]">くわしい説明（届くもの・お子さんにしていただくこと）</summary>
         <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed text-[#2A2D45]">
@@ -115,9 +117,9 @@ export function ParentWatch({ kids }: { kids: WatchKid[] }) {
         <div className="mt-2 rounded-[10px] bg-[#F7F6F1] p-3 text-[13px] leading-relaxed text-[#2A2D45]">
           <p className="m-0 font-black">お子さんにしていただくこと</p>
           <p className="m-0 mt-1">
-            予定の時刻に、自由席（{PLUS.site.replace("https://", "")}/station/room）をひらき、{PLUS.name}と同じアカウントでログインして、集中を始めます。予定の{WATCH.earlyMin}分前から、予定の終わりまでに始めると、入室と数えます。はじめての日は、ニックネームを決めます（本名・学校名は、入れないでください）。
+            予定の時刻に、自由席（{PLUS.site.replace("https://", "")}/station/room）をひらき、{PLUS.name}と同じアカウントでログインして、集中を始めます。予定の{WATCH.earlyMin}分前から、予定の終わりまでに始めると、入室と数えます。ニックネームは、決めなくても記録されます（決めるときは、本名・学校名を入れないでください。ほかの人に見える名前です）。
           </p>
-          <p className="m-0 mt-1.5">予定は、お子さんと相談して決めてください。お子さんの画面（自由席と、{PLUS.name}の「今週のまとめ」）にも、同じ予定と、何が届くかが出ます。</p>
+          <p className="m-0 mt-1.5">予定は、お子さんと相談して決めてください。お子さんの画面（{PLUS.name}の部屋のいちばん上と、自由席）にも、同じ予定と、何が届くかが出ます。</p>
         </div>
       </details>
       <MailSamples />

@@ -204,6 +204,17 @@ export async function watchWeekWith(io: WatchIO, ownerId: string, userId: string
   return counts.planned > 0 ? counts : null;
 }
 
+/**
+ * このアカウントに、いま動いている見守りの予定があるか（予定が決めてあり、止めておらず、届けてよい送り先がある）。
+ * 自由席は、ニックネームを決めた人だけ、入室と集中の記録を受け取っていた。見守りの予定がある人は、ニックネームを決めていなくても受け取る
+ * （2026-12-31。お子さんが自習室に入ったのに、保護者の方に「入室の記録なし」と届くのを防ぐ。ほかの人の画面には、ニックネームが無い席は出ない）。
+ */
+export async function watchSeatWith(io: WatchIO, userId: string): Promise<boolean> {
+  const rec = await io.get(userId);
+  if (!rec || !watchOn(rec.config)) return false;
+  return allowedWith(io, await io.plus(rec.owner), userId);
+}
+
 export interface WatchToday {
   /** 見守りの予定があるか（無ければ、画面には何も出さない） */
   member: boolean;
