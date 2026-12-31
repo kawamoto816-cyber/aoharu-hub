@@ -482,6 +482,77 @@ Another useful practice is to run a model many times with slightly different sta
       ["誤りの根拠", "{{Far from being a weakness}}・if they disagree widely … {{uncertain}}・{{Used without it}}（条件つき）。"],
     ]),
   ], [{ word: "lift", meaning: "揚力" }, { word: "wind tunnel", meaning: "風洞" }, { word: "crystal ball", meaning: "（占いに使う）水晶玉" }]),
+  // 2027-01-01：第1問の題を6つにした（第1〜6回がぜんぶちがう題になるように。文章は書き下ろし）
+  reading(1, "r-margin", "長文読解（安全率という考え方）", "The Margin of Safety", `When an engineer designs a bridge to carry trucks weighing forty tons, she does not design it to fail at forty-one. She designs it to carry several times the expected load. The ratio between the load a structure can actually bear and the load it is expected to meet is called the factor of safety, and choosing it is one of the oldest problems in engineering.
+
+Why is such a margin needed at all, if the calculations are correct? The answer is that calculations describe an ideal world. Real steel contains small flaws that differ from one beam to the next. Real concrete is mixed by people working in the rain. Real loads are not the tidy numbers in a design manual: a traffic jam of fully loaded trucks may one day stand on the bridge during a storm. {{(A) The factor of safety is, in effect, an admission that the engineer does not know everything about the materials, the loads, or the future.}}
+
+It might seem that the safest policy is simply to make the margin as large as possible. But margins are not free. A bridge built to carry twenty times its expected load would need far more steel, and the extra steel would itself be a load that the bridge has to carry. [ 1 ], the money spent on it could not be spent on other things that also save lives, such as better roads or hospitals. {{(B) An excessive margin does not remove risk from the world; it merely moves the risk to places where it is harder to see.}}
+
+Aircraft show how (a){{delicate}} this balance can be. An aircraft built with the margins used for bridges would be too heavy to leave the ground. Aircraft designers therefore work with much smaller margins, and they make up for this in other ways: every material is tested, every important part is inspected on a fixed schedule, and parts are replaced long before they are expected to wear out. {{(D) 余裕が小さいからこそ、何が起こりうるかを前もって詳しく知っておかなければならないのである。}}
+
+This points to a danger in large margins. Because a generous factor of safety hides small mistakes, it can allow engineers to remain ignorant of how their structures really behave. Several famous failures happened not because the margin was too small but because the structure was loaded in a way that nobody had thought of, a way that the margin was never meant to cover. {{(C) A margin protects us against the errors we know we might make; it offers little protection against the questions we never thought to ask.}}
+
+The factor of safety, then, is best seen not as a guarantee but as a measure of honesty about uncertainty. Good engineers try to reduce that uncertainty by testing and observation, and they keep a margin for what remains.`, [
+    V("vocab-a", "(a)", ["difficult to get exactly right", "easy to break by hand", "pleasant to look at", "quick to change"], [
+      "正解。delicate は、ここでは「（つりあいを取るのが）むずかしい・微妙な」。余裕が大きすぎると飛べず、小さいと危ない。",
+      "「こわれやすい」の意味もあるが、balance（つりあい）の説明には合わない。",
+      "見た目の話ではない。",
+      "変わりやすさの話ではない。",
+    ], "delicate balance＝微妙なつりあい", [
+      ["語", "{{delicate}}：①こわれやすい ②{{微妙な・扱いがむずかしい}}。"],
+      ["文脈", "橋の余裕では{{重すぎて飛べない}} → 小さい余裕と、ほかの手だての組み合わせ。"],
+    ]),
+    C("blank1", 2, U.setsuzoku, "空所［ 1 ］に入る最も適切なものを選べ。", ["Moreover", "However", "Otherwise", "For example"], [
+      "正解。「鋼材が余分に要る」に、「その費用をほかに使えなくなる」という2つめの不利益を足している。",
+      "前後は、どちらも大きな余裕の不利益。逆接ではない。",
+      "「さもなければ」では、前の文とつながらない。",
+      "後ろの文は、前の文の具体例ではない（別の不利益）。",
+    ], "同じ向きの内容を足すときは Moreover", [
+      ["前", "{{far more steel}}：鋼材が余分に要り、それ自体が荷重になる。"],
+      ["後", "{{the money … could not be spent on other things}}：費用の面の不利益 → 追加。"],
+    ], K),
+    WY("tr-a", "(A)", U.chobun, "安全率とは、事実上、技術者が材料や荷重や将来についてすべてを知っているわけではないと認めることである。",
+      jt("in effect・an admission that SV（同格）・not … everything（部分否定）", ["事実上", "認める", "わけではない"], "factor of safety・materials・loads", ["安全率", "材料", "荷重"]),
+      "not … everything は「すべてを〜わけではない」", [
+        ["骨組み", "The factor of safety is {{an admission that}} …：「…と認めること」。that 節は admission の中身（同格）。"],
+        ["部分否定", "does {{not}} know {{everything}} about …：「すべてを知っているわけではない」。"],
+      ]),
+    WS("ex-b", "下線部(B)で、筆者が、大きすぎる余裕は危険を見えにくい所へ移すだけだと述べるのはなぜか。本文に即して説明せよ。", 80,
+      "余裕を大きくするには多くの鋼材と費用が要り、その費用は道路や病院など、ほかに人命を救うものに使えなくなるので、別の所に危険が残るから。",
+      ex(["余裕を大きくするには鋼材や費用が余分に要ることを書いている", ["鋼材", "費用"]], ["その費用が、人命を救うほかのものに使えなくなることを書いている", ["道路", "病院", "人命"]]),
+      "直前の2つの不利益（鋼材・費用）を使う", [
+        ["不利益1", "{{far more steel}}：余分な鋼材は、それ自体が荷重。"],
+        ["不利益2", "the money … could not be spent on {{other things that also save lives}}。"],
+      ]),
+    TR("en-d", 3, "(D)", "It is precisely because the margins are small that designers must know in detail beforehand what can happen.",
+      ["Precisely because the margin is small, they have to know in advance and in detail what might happen."],
+      tr(["because SV（からこそ）", "must / have to", "間接疑問（what can happen）"], ["margin", "beforehand / in advance", "in detail"], ["余裕が小さいからこそ", "前もって", "何が起こりうるか"]),
+      "「〜だからこそ」は precisely because", [
+        ["理由の強調", "{{It is precisely because}} the margins are small {{that}} …（強調構文）／{{Precisely because}} …, ～。"],
+        ["目的語", "何が起こりうるか＝ {{what can happen}}：間接疑問は〈疑問詞＋V〉の語順。"],
+      ]),
+    WY("tr-c", "(C)", U.kandai, "余裕は、自分たちが犯すかもしれないとわかっている誤りからは私たちを守ってくれるが、たずねようと思いもしなかった問いに対しては、ほとんど守りにならない。",
+      jt("the errors (that) we know we might make・little（ほとんど〜ない）・never thought to ask", ["かもしれない", "ほとんど", "思いもしなかった"], "margin・protect against・errors", ["余裕", "守", "誤り"]),
+      "little は「ほとんど〜ない」（否定）", [
+        ["前半", "the errors {{(that) we know we might make}}：「犯すかもしれないとわかっている誤り」。we know がはさまっている。"],
+        ["後半", "it offers {{little protection}} against the questions {{we never thought to ask}}：「ほとんど守ってくれない」。"],
+      ]),
+    C("agree", 2, U.chobun, "本文の内容と一致するものを選べ。", [
+      "Aircraft designers make up for small margins by testing materials and inspecting parts on a fixed schedule.",
+      "A bridge is usually designed to fail just above the load it is expected to meet.",
+      "Making the margin as large as possible costs nothing.",
+      "The writer says that famous failures were always caused by margins that were too small.",
+    ], [
+      "正解。第4段落 they make up for this in other ways: every material is tested, every important part is inspected on a fixed schedule に一致。",
+      "予想される荷重の何倍にも耐えるように設計する、とあり逆。",
+      "margins are not free とあり、逆。",
+      "not because the margin was too small but because … とあり、逆。",
+    ], "not because A but because B の A を選ばない", [
+      ["正解の根拠", "{{every material is tested}}・{{inspected on a fixed schedule}}。"],
+      ["誤りの根拠", "{{several times the expected load}}・{{margins are not free}}・{{not because the margin was too small}}。"],
+    ]),
+  ], [{ word: "factor of safety", meaning: "安全率" }, { word: "flaw", meaning: "きず・欠陥" }, { word: "margin", meaning: "余裕・ゆとり" }]),
 ];
 
 // =====================================================================
@@ -749,6 +820,58 @@ Robots, which lack this long history, must have such skills built or learned fro
       ["誤りの根拠", "{{the ease is an illusion}}・{{lack this long history}}・{{can now beat}}。"],
     ]),
   ], [{ word: "slipperiness", meaning: "滑りやすさ" }, { word: "from scratch", meaning: "ゼロから" }]),
+  // 2027-01-01：第2問の題を6つにした（文章は書き下ろし）
+  reading(2, "r-fish", "長文読解（つかまえずに魚を数える）", "Counting Fish Without Catching Them All", `How many fish live in a lake? The question sounds simple, but nobody can drain the lake and count. Biologists have therefore developed a method that requires catching only a small part of the population, twice.
+
+First, they catch a number of fish, say two hundred, attach a small tag to each, and release them. After waiting long enough for the tagged fish to mix with the others, they catch a second sample. Suppose that this sample also contains two hundred fish and that twenty of them carry tags. One tenth of the second sample is tagged. {{(A) If the tagged fish have spread evenly through the lake, one tenth of all the fish in the lake should be tagged as well.}} Since two hundred fish were tagged in total, the whole population must be about two thousand.
+
+The calculation takes a few seconds. The difficulty lies in the conditions that must hold for it to be trusted. [ 1 ] some of the tags fall off, the second sample will contain too few tagged fish, and the population will be overestimated. The same error appears if fish that have been caught once learn to avoid the net. {{(B) And if young fish are born, or new fish swim in from a river, between the two catches, the lake being measured is no longer the lake that was sampled the first time.}}
+
+For these reasons, careful researchers repeat the procedure several times and report not a single number but a range. {{(C) 重要なのは、数字そのものよりも、その数字がどのような仮定のもとで得られたかを知っておくことである。}} An estimate whose assumptions are understood can be improved; an estimate that is simply believed cannot.`, [
+    C("blank1", 2, U.setsuzoku, "空所［ 1 ］に入る最も適切なものを選べ。", ["If", "Unless", "Although", "Until"], [
+      "正解。「もし標識がいくつか落ちれば、2回目の標本にふくまれる標識つきの魚が少なくなりすぎる」。",
+      "「落ちないかぎり少なくなりすぎる」では、逆の意味になる。",
+      "「落ちるけれども」では、あとの結果とつながらない。",
+      "「落ちるまでは」では、意味が通らない。",
+    ], "条件 → 結果（will）の形", [
+      ["主節", "the second sample {{will contain too few}} tagged fish：条件の結果。"],
+      ["接続詞", "標識が落ちる{{なら}} → {{If}}。"],
+    ], K),
+    WY("tr-a", "(A)", U.chobun, "もし標識をつけた魚が湖全体に均等に広がっているなら、湖のすべての魚の10分の1にも、同じように標識がついているはずである。",
+      jt("If S have done・should（はずだ）・as well", ["なら", "はず"], "spread evenly・one tenth・tagged", ["均等", "10分の1", "標識"]),
+      "should は「〜のはずだ」（当然の推量）", [
+        ["条件", "{{If the tagged fish have spread evenly through the lake}}：「均等に広がっているなら」。"],
+        ["主節", "one tenth of all the fish … {{should be tagged as well}}：「同じように標識がついているはずだ」。"],
+      ]),
+    WS("ex-b", "下線部(B)のような場合に、この方法が信頼できなくなるのはなぜか。本文に即して説明せよ。", 60,
+      "2回の捕獲のあいだに魚がふえると、測っている湖が、1回目に標本をとった湖と同じではなくなるから。",
+      ex(["2回の捕獲のあいだに魚がふえることを書いている", ["あいだ", "ふえ", "生まれ"]], ["1回目に標本をとった湖と同じではなくなることを書いている", ["1回目", "同じではな"]]),
+      "no longer（もはや〜ない）の前後を言いかえる", [
+        ["条件", "young fish are {{born}}／new fish {{swim in}}：魚がふえる。"],
+        ["結果", "{{no longer}} the lake that was sampled {{the first time}}。"],
+      ]),
+    TR("en-c", 2, "(C)", "What matters is not so much the number itself as knowing under what assumptions it was obtained.",
+      ["It is more important to know what assumptions the number is based on than to know the number itself."],
+      tr(["not so much A as B / more … than", "間接疑問（under what assumptions S was obtained）"], ["the number itself", "assumption", "obtain / be based on"], ["数字そのものよりも", "どのような仮定", "知っておく"]),
+      "「A よりも B」は not so much A as B", [
+        ["骨組み", "{{What matters is not so much}} the number itself {{as}} knowing …。"],
+        ["間接疑問", "どのような仮定のもとで得られたか＝ {{under what assumptions it was obtained}}。"],
+      ]),
+    C("agree", 2, U.chobun, "本文の内容と一致するものを選べ。", [
+      "If fish learn to avoid the net after being caught once, the population will be estimated as larger than it really is.",
+      "The method requires catching most of the fish in the lake.",
+      "In the example, the lake is estimated to contain about twenty thousand fish.",
+      "Careful researchers carry out the procedure only once and report a single number.",
+    ], [
+      "正解。The same error appears if fish that have been caught once learn to avoid the net。the same error＝実際より多く見積もること。",
+      "only a small part of the population とあり、逆。",
+      "about two thousand。",
+      "repeat the procedure several times and report not a single number but a range とあり、逆。",
+    ], "the same error が何を指すかを確かめる", [
+      ["正解の根拠", "the population will be {{overestimated}} → {{The same error}} appears if …。"],
+      ["誤りの根拠", "{{only a small part}}・{{about two thousand}}・{{not a single number but a range}}。"],
+    ]),
+  ], [{ word: "tag", meaning: "標識（をつける）" }, { word: "overestimate", meaning: "実際より多く見積もる" }]),
 ];
 
 // =====================================================================
