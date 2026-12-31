@@ -172,17 +172,24 @@ export function useWatchView(): WatchView | null {
   const [watch, setWatch] = useState<WatchView | null>(null);
   useEffect(() => {
     let alive = true;
-    const load = () =>
-      fetch("/api/station/mimamori", { cache: "no-store" })
+    let member = false;
+    let last = 0;
+    const load = () => {
+      last = Date.now();
+      return fetch("/api/station/mimamori", { cache: "no-store" })
         .then((r) => (r.ok ? (r.json() as Promise<WatchView>) : null))
         .then((j) => {
-          if (alive && j) setWatch(j);
+          if (!alive || !j) return;
+          member = !!j.member;
+          setWatch(j);
         })
         .catch(() => undefined);
+    };
     void load();
-    // 自習室からもどってきたときに、「入室を記録しました」に変わるように、画面にもどったら読み直す
+    // 自習室からもどってきたときに、「入室を記録しました」に変わるように、画面にもどったら読み直す。
+    // 読み直すのは、見守りの予定がある人だけ・30秒に1回まで（タブを行き来するたびに、サーバーに聞きにいかない）
     const onShow = () => {
-      if (document.visibilityState === "visible") void load();
+      if (document.visibilityState === "visible" && member && Date.now() - last > 30_000) void load();
     };
     document.addEventListener("visibilitychange", onShow);
     return () => {

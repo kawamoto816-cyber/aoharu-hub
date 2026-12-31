@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 // 部屋の「今週のまとめ」の下に出す、見守りの予定（アオハル プラスルームの「見守りの設定」。決まりは lib/plus/watch.ts）。
 // 保護者の方が設定ページで予定を決めているときだけ出す。何が届くかを、お子さん本人にも知らせる。予定が無い人には、何も出さない（値段・申し込みの案内は出さない）。
 interface View {
@@ -11,20 +9,8 @@ interface View {
   paused?: boolean;
 }
 
-export function WatchNote({ className = "" }: { className?: string }) {
-  const [v, setV] = useState<View | null>(null);
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/station/mimamori", { cache: "no-store" })
-      .then((r) => (r.ok ? (r.json() as Promise<View>) : null))
-      .then((j) => {
-        if (alive && j) setV(j);
-      })
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, []);
+/** 見た目だけ（部屋が読んだ見守りの予定を、そのまま受け取る。components/plus/RoomStart.tsx の useWatchView。2026-12-31：同じことを、部屋の中で何度も聞きにいかない） */
+export function WatchNoteView({ v, className = "" }: { v: View | null; className?: string }) {
   if (!v?.member || v.kind !== "plus" || !v.plan) return null;
   return (
     <p className={className}>
