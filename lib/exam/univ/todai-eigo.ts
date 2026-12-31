@@ -2032,6 +2032,139 @@ I still have the scarf. It is too warm for most of the year where I live now, bu
       ["関係詞節", "the ones {{(that) we never planned for}}：plan for 〜 の for が文末に残る。"],
     ]),
   ], "reading", 6),
+  // 2027-01-01：第5問の題を足した（文章は書き下ろし）
+  sec(9, "long-clock", U.chobun, "長文読解（こわれていない時計）", LONG_LEAD, [
+    en("The Clock That Was Never Broken", `The summer I turned seventeen, I worked in my uncle's clock repair shop. I had imagined the job would be full of tiny, beautiful machines. ［X］, most of my time was spent sweeping the floor, answering the telephone and writing out receipts in my best handwriting.
+
+On the first Monday of every month, an old man named Mr. Arai came in with the same clock: a cheap plastic alarm clock, the kind you can buy at any supermarket. He would place it on the counter as carefully as if it were made of glass and say that it was losing time again. My uncle would nod seriously, write the man's name in the book, and tell him to come back on Friday.
+
+The first time this happened, I opened the clock myself after Mr. Arai had gone. I was proud of the little I had learned, and I wanted to find the problem before my uncle did. There was nothing wrong with it. The battery was new. The hands moved exactly as they should. I told my uncle, expecting him to be pleased with me. He only smiled and said, "Leave it on the shelf until Friday."
+
+On Friday, Mr. Arai returned. My uncle handed him the clock, and then the two of them talked for almost an hour — about the weather, about the baseball team they both supported, about Mr. Arai's wife, who had died the winter before. {{(A) It was not until he had left that I noticed my uncle had not charged him anything.}}
+
+"But you didn't repair it," I said. "It wasn't even broken."
+
+My uncle was quiet for a moment. He was a man who chose his words as ［Y］ as he chose his tools. "The clock belonged to his wife," he said at last. "She set it every night for forty years. He doesn't need it to wake him up. He needs a reason to walk here, and someone to tell him that it is running well."
+
+I have thought about that answer many times since. At school I had been taught that a good worker finds the fault and removes it. {{(B) In that shop I learned that sometimes the thing a customer carries in is not the thing that needs attention.}}
+
+My uncle closed the shop years ago, and I became an engineer, not a clockmaker. But on my desk there is a cheap plastic alarm clock. It keeps perfect time. I keep it there to remind me that ［並べかえ：listening / is / also / a / kind / of / repair］.`),
+  ], [
+    C("blank-x", 1, U.setsuzoku, "空所［X］に入る最も適切な語句を選べ。", ["In reality", "In addition", "As a result", "For example"], 0, [
+      "正解。「小さく美しい機械でいっぱいの仕事だと想像していた。実際には、床をはいたり電話に出たりしていた」。",
+      "「そのうえ」では、想像とちがう内容をつなげない。",
+      "「その結果」では、想像→そうじ、の因果にならない。",
+      "前の文の例ではない。",
+    ], "had imagined（想像していた）の後は、現実との食いちがい", [
+      ["前後", "前：{{tiny, beautiful machines}} を想像。後：{{sweeping the floor}} などの雑用。"],
+      ["語句", "想像と現実の対比 → {{In reality}}。"],
+    ], K),
+    C("blank-y", 2, U.vocab, "空所［Y］に入る最も適切な語を選べ。", ["carefully", "carelessly", "quickly", "rarely"], 0, [
+      "正解。少し黙ってから「ついに（at last）」答えている。道具を選ぶのと同じくらい注意深く言葉を選ぶ人。",
+      "carelessly（不注意に）では、黙って考えてから話すようすに合わない。",
+      "quickly（すばやく）では、was quiet for a moment・at last と合わない。",
+      "rarely（めったに〜ない）は as … as の形で意味が通らない。",
+    ], "前後（was quiet／at last）のようすに合う語", [
+      ["ようす", "{{was quiet for a moment}} → {{he said at last}}。"],
+      ["語", "言葉を{{注意深く}}選ぶ → carefully。"],
+    ], K),
+    C("open", 1, U.chobun, "語り手が、荒井さんの帰ったあとで時計を開けたのはなぜか。", [
+      "少し覚えたことが得意で、おじより先に故障を見つけたかったから",
+      "おじに、時計を調べるよう言われたから",
+      "荒井さんに、急いで直してほしいと頼まれたから",
+      "時計が止まっているのに気づいたから",
+    ], 0, [
+      "正解。I was proud of the little I had learned, and I wanted to find the problem before my uncle did。",
+      "おじは何も指示していない。",
+      "荒井さんは金曜日に来るよう言われただけ。",
+      "針は正しく動いていた。",
+    ], "行動の直後の文に理由がある", [
+      ["根拠", "{{proud of the little I had learned}}・{{before my uncle did}}。"],
+    ]),
+    C("found", 2, U.chobun, "時計を開けた語り手にわかったことは何か。", [
+      "どこもこわれておらず、電池も新しかった。",
+      "電池が切れていて、針が止まっていた。",
+      "部品が1つなくなっていた。",
+      "安い時計なので、直すことができなかった。",
+    ], 0, [
+      "正解。There was nothing wrong with it. The battery was new。",
+      "The battery was new。針も正しく動いていた。",
+      "部品の話はない。",
+      "直せないのではなく、直す所がなかった。",
+    ], "短い文が3つ続く所を読む", [
+      ["根拠", "{{nothing wrong}}・{{battery was new}}・{{hands moved exactly as they should}}。"],
+    ], K),
+    C("uncle", 2, U.chobun, "こわれていないと聞いたおじは、どうしたか。", [
+      "ほほえんだだけで、金曜日まで棚に置いておくように言った。",
+      "よく見つけたと、語り手をほめた。",
+      "すぐに荒井さんに電話をかけた。",
+      "もう一度、自分で時計を調べた。",
+    ], 0, [
+      "正解。He only smiled and said, “Leave it on the shelf until Friday.”",
+      "語り手はほめられると期待したが（expecting him to be pleased）、ほめられてはいない。",
+      "電話の話はない。",
+      "おじが調べたとは書かれていない。",
+    ], "expecting 〜（〜を期待して）と、実際の反応のちがい", [
+      ["期待", "{{expecting him to be pleased with me}}。"],
+      ["実際", "{{He only smiled}}：only に注意。"],
+    ]),
+    WB("translate-a", 2, U.wabun, "下線部(A)を和訳せよ。", "彼が帰ってはじめて、私はおじが彼に何も請求していなかったことに気づいた。",
+      [
+        ["It was not until … that 〜（…してはじめて〜）", 3, ["はじめて"]],
+        ["he had left（彼が帰った）", 1, ["帰って"]],
+        ["had not charged him anything（何も請求していなかった）", 2, ["請求"]],
+      ],
+      "It was not until … that 〜＝…してはじめて〜した", [
+        ["骨組み", "{{It was not until he had left that}} I noticed …：彼が帰るまで気づかなかった＝帰って{{はじめて}}気づいた。"],
+        ["noticed の中身", "{{my uncle had not charged him anything}}：charge＝（代金を）請求する。"],
+      ], 300),
+    C("reason", 3, U.chobun, "おじによれば、荒井さんが毎月この時計を持ってくるのはなぜか。", [
+      "亡くなった妻の時計を持って店まで歩いてくる理由と、「よく動いている」と言ってくれる相手が必要だから",
+      "朝、起きるために、その時計がどうしても必要だから",
+      "時計がほんとうに毎月おくれるから",
+      "修理の代金がかからないことを知っているから",
+    ], 0, [
+      "正解。He needs a reason to walk here, and someone to tell him that it is running well。時計は亡くなった妻のものだった。",
+      "He doesn't need it to wake him up。",
+      "時計は正しく動いている。",
+      "代金のことを荒井さんが知っているとは書かれていない。",
+    ], "He doesn't need … . He needs … の対比", [
+      ["否定", "{{He doesn't need it to wake him up}}。"],
+      ["肯定", "He needs {{a reason to walk here}} と {{someone to tell him that it is running well}}。"],
+    ]),
+    C("meaning-b", 3, U.chobun, "下線部(B)の内容として最も適切なものを選べ。", [
+      "客が持ちこむ品物ではなく、客その人のほうに気を配らなければならないこともある。",
+      "客が持ちこむ品物は、たいてい客が思うよりひどくこわれている。",
+      "腕のよい職人は、故障を見つけてそれを取りのぞくものだ。",
+      "客が持ちこむ品物には、注意して扱わなければならない高価なものもある。",
+    ], 0, [
+      "正解。the thing a customer carries in（時計）is not the thing that needs attention。気を配るべきなのは、妻を亡くした荒井さん自身。",
+      "時計はこわれていなかった。逆。",
+      "これは学校で教わったこと（At school I had been taught …）。(B)はそれと対比されている。",
+      "時計は安いプラスチックのもの。値段の話ではない。",
+    ], "直前の At school … と、In that shop … の対比", [
+      ["学校", "{{finds the fault and removes it}}：故障を見つけて取りのぞく。"],
+      ["店", "持ちこまれた物（{{the clock}}）≠ 気を配るべきもの（{{Mr. Arai}}）。"],
+    ]),
+    C("content", 2, U.chobun, "本文の内容に合うものを選べ。", [
+      "語り手は時計職人にはならなかったが、机の上に安いプラスチックの目覚まし時計を置いている。",
+      "荒井さんは、毎週月曜日に高価な置き時計を持って店に来た。",
+      "おじは、荒井さんと話すのは5分ほどで切り上げた。",
+      "語り手の机の上の時計は、いつも少しおくれる。",
+    ], 0, [
+      "正解。I became an engineer, not a clockmaker. But on my desk there is a cheap plastic alarm clock。",
+      "毎月の第1月曜日（the first Monday of every month）に、安い目覚まし時計を持ってきた。",
+      "ほぼ1時間話した（talked for almost an hour）。",
+      "It keeps perfect time（正確に動く）。",
+    ], "細部は本文の該当箇所で一つずつ確かめる", [
+      ["照合", "{{an engineer, not a clockmaker}}・{{on my desk … a cheap plastic alarm clock}}。"],
+      ["逆の選択肢", "{{every month}}・{{almost an hour}}・{{keeps perfect time}}。"],
+    ]),
+    O("order", 2, U.chobun, "［並べかえ］の語を、意味が通るように正しく並べかえよ。", ["listening", "is", "also", "a", "kind", "of", "repair"], "動名詞の主語＋a kind of 〜（一種の〜）", [
+      ["骨組み", "{{listening is}}：動名詞 listening が主語。"],
+      ["補語", "{{also a kind of repair}}：聞くことも、一種の修理である。"],
+    ]),
+  ], "reading", 6),
 ];
 
 // =====================================================================
