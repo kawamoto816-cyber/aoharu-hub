@@ -88,3 +88,10 @@ export const isSaleKind = (k: unknown): k is SaleKind => k === "kyotsu" || k ===
 
 /** 令和9年度の共通テスト（2027年1月16日・17日）。画面で変えられる */
 export const KYOTSU_EXAM_DAY = "2027-01-16";
+
+/**
+ * 説明文の「2週目からの伴走」のところ。アオハル プラスルームの公開のあと（moved）は、値段を書かない（直前コースは、プラスルームにまとめた。2026-12-31 決定）。
+ *   extra … 値段のうしろに足す言葉（例「・全大学で使えます」）
+ */
+export const coursePaidNote = (moved: boolean, extra = ""): string =>
+  moved ? "2週目からの伴走は、アオハル プラスルームにふくまれます。" : `2週目からの伴走は${COURSE_PRICE_JPY.toLocaleString("ja-JP")}円（1回払い・自動更新なし${extra}）。`;

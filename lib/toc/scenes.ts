@@ -3,6 +3,7 @@ import { COURSE_PRICE_JPY, COURSES, KYOTSU_EXAM_DAY, type CourseKind } from "@/l
 import { NEXT } from "@/lib/station/gakushubin";
 import { JISHU } from "@/lib/station/brand";
 import { MIMAMORI } from "@/lib/station/mimamori";
+import { PLUS } from "@/lib/plus/config";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
 // ToC（生徒・保護者）に見せる「お金がかかる場面」（2026-12-28。じゅんさん OK）。
@@ -99,7 +100,16 @@ export function daysLeftJst(day: string, now: number = Date.now()): number {
   return Math.floor(Date.parse(`${day}T00:00:00Z`) / DAY) - today;
 }
 const md = (day: string) => `${Number(day.slice(5, 7))}月${Number(day.slice(8, 10))}日`;
-const STUDENT_NOTE = "2週目からの伴走は有料です。くわしくは、おうちの人のページに書いています。";
+/** アオハル プラスルームの公開のあと：直前コースは、プラスルームにまとめた（2026-12-31 決定。値段・払い方・案内の先を入れかえる） */
+const MOVED: boolean = TOC_LIVE.plusRoom;
+const STUDENT_NOTE = MOVED ? `2週目からの伴走は、${PLUS.name}のとびらが開いていると使えます。` : "2週目からの伴走は有料です。くわしくは、おうちの人のページに書いています。";
+/** まとめたあとの、④いくら・いつまで・⑤だれが払う・くわしく */
+const PLUS_TERMS = {
+  price: `月${yen(PLUS.price.monthly)}円（${PLUS.full}にふくまれます）`,
+  terms: `税込。毎月自動で更新・いつでも解約できます。1年パス ${yen(PLUS.price.year)}円（1回払い・自動更新なし）もあります。はじめの${PLUS.trialDays}日は、お試しです`,
+  payer: "保護者の方（お申し込みは、保護者の方のページから）",
+  more: { label: `${PLUS.full}について`, href: PLUS.parentPath },
+};
 
 /**
  * 見守りつきの自習（アオハル自習室）。小学生〜高校生。
@@ -177,16 +187,16 @@ export function scenes(now: number = Date.now(), opt: SceneOpt = {}): Scene[] {
       free: "模試で診断 → 作戦表 → 最初の1週間の計画",
       step: { label: "模試で診断する", href: (kyotsu ?? daigaku)!.href },
       paid: "2週目からの伴走（毎週の計画の作り直し・週のふり返り・保護者の方に見せる週の報告）",
-      price: `${ko.length > 1 ? "各" : ""}${yen(COURSE_PRICE_JPY)}円`,
-      terms: [
+      price: MOVED ? PLUS_TERMS.price : `${ko.length > 1 ? "各" : ""}${yen(COURSE_PRICE_JPY)}円`,
+      terms: MOVED ? PLUS_TERMS.terms : [
         "1回払い・自動更新なし",
         kyotsu ? `共通テストは${kyotsu.sale!.endsLabel}まで` : "",
         daigaku ? `国公立2次・私大は${daigaku.sale!.endsLabel}まで` : "",
       ]
         .filter(Boolean)
         .join("。"),
-      payer: "本人、または保護者の方（保護者の方が払えるリンクを送れます）",
-      more: { label: "直前コースについて", href: "/parents#course" },
+      payer: MOVED ? PLUS_TERMS.payer : "本人、または保護者の方（保護者の方が払えるリンクを送れます）",
+      more: MOVED ? PLUS_TERMS.more : { label: "直前コースについて", href: "/parents#course" },
     });
   }
 
@@ -203,10 +213,10 @@ export function scenes(now: number = Date.now(), opt: SceneOpt = {}): Scene[] {
       free: "5教科の模試で診断 → 作戦表 → 最初の1週間の計画",
       step: { label: "入試の日を入れてみる", href: COURSES.koko.href },
       paid: "2週目からの伴走（毎週の計画の作り直し・週のふり返り・保護者の方に見せる週の報告）",
-      price: `${chu.length > 1 ? "各" : ""}${yen(COURSE_PRICE_JPY)}円`,
-      terms: `公立高校入試・私立高校入試。1回払い・${chu[0].sale!.endsLabel}まで・自動更新なし`,
-      payer: "保護者の方（お子さんがコースの画面で作る、保護者の方あての支払いリンクから）",
-      more: { label: "直前コースについて", href: "/parents#course" },
+      price: MOVED ? PLUS_TERMS.price : `${chu.length > 1 ? "各" : ""}${yen(COURSE_PRICE_JPY)}円`,
+      terms: MOVED ? PLUS_TERMS.terms : `公立高校入試・私立高校入試。1回払い・${chu[0].sale!.endsLabel}まで・自動更新なし`,
+      payer: MOVED ? PLUS_TERMS.payer : "保護者の方（お子さんがコースの画面で作る、保護者の方あての支払いリンクから）",
+      more: MOVED ? PLUS_TERMS.more : { label: "直前コースについて", href: "/parents#course" },
     });
 
   // 見守りつきの自習。新しい名前（アオハル自習室）に切りかえたあとは、自由席と見守りコースの場面を出す
@@ -282,10 +292,10 @@ export function priceScenes(now: number = Date.now(), opt: SceneOpt = {}): Scene
       free: "模試で診断 → 作戦表 → 最初の1週間の計画",
       step: { label: "直前コースを見る", href: (count?.href ?? on[0].href) as string },
       paid: "2週目からの伴走（毎週の計画の作り直し・週のふり返り・保護者の方に見せる週の報告）",
-      price: `${on.length > 1 ? "各" : ""}${yen(COURSE_PRICE_JPY)}円`,
-      terms: `${on.map((c) => c.short).join("／")}。1回払い・自動更新なし。${ends}`,
-      payer: [hasKo ? "高校生は本人か保護者の方" : "", hasChu ? "中学生は保護者の方（お子さんが作る、保護者の方あての支払いリンクから）" : ""].filter(Boolean).join("、"),
-      more: { label: "直前コースについて", href: "/parents#course" },
+      price: MOVED ? PLUS_TERMS.price : `${on.length > 1 ? "各" : ""}${yen(COURSE_PRICE_JPY)}円`,
+      terms: MOVED ? PLUS_TERMS.terms : `${on.map((c) => c.short).join("／")}。1回払い・自動更新なし。${ends}`,
+      payer: MOVED ? PLUS_TERMS.payer : [hasKo ? "高校生は本人か保護者の方" : "", hasChu ? "中学生は保護者の方（お子さんが作る、保護者の方あての支払いリンクから）" : ""].filter(Boolean).join("、"),
+      more: MOVED ? PLUS_TERMS.more : { label: "直前コースについて", href: "/parents#course" },
     });
   }
 

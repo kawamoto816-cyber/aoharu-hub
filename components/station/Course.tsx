@@ -9,7 +9,9 @@ import { DayHead } from "./DayHead";
 import { StLink, useJishu } from "./StLink";
 import { JISHU } from "@/lib/station/brand";
 import { courseDay, daysUntil, fromYmd, TODAY_KEY, weeksBetween, ymd, type TodayList, daysToZenki, firstWeek, laterWeeks, HISTORY, latestBySpec, strategy, subjectsFor, type CourseSubject, type CourseUniv, type Line, type UnitInfo } from "@/lib/station/course";
+import { PLUS } from "@/lib/plus/config";
 import { KYOTSU_EXAM_DAY, type CourseDef } from "@/lib/station/course-kinds";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // 直前コースの画面（共通テスト・大学入試（国公立2次・私大）・公立高校入試・私立高校入試。どれも販売中。種類は lib/station/course-kinds.ts）。
 // ① 志望校（2次）または受ける科目・試験日（共通テスト・高校入試） ② 診断 ③ 作戦表 ④ 最初の週の計画 ⑤ 2週目から（有料の伴走。components/station/CoursePaid.tsx）。
@@ -540,7 +542,22 @@ function CourseTop({
         >
           {stepLabel} <span aria-hidden="true">↓</span>
         </a>
-        {sale && (
+        {/* アオハル プラスルームの公開のあと：直前コースは、プラスルームにまとめた（値段と「有料」の言葉は出さない） */}
+        {sale && TOC_LIVE.plusRoom && (
+          <div className="grid grid-cols-[auto_1fr] items-start gap-x-2 border-t border-dashed border-[#1533B8] pt-3 text-[13px] leading-relaxed">
+            <span className={`${tag} bg-[#1533B8] text-white`}>{PLUS.name}</span>
+            <span>
+              <b>2週目からの伴走</b>（毎週の計画の作り直し・週のふり返り）
+              <span className="mt-0.5 block text-[12.5px] text-[#3A3D55]">
+                {PLUS.name}のとびらが開いていると、使えます。模試・授業・さかのぼりは、これまでどおり使えます。
+                <Link href={PLUS.path} onClick={() => trackEvent("course_top_step", { kind: def.kind, to: "plus" })} className="ml-1 font-black text-[#1533B8] underline underline-offset-2">
+                  {PLUS.name} →
+                </Link>
+              </span>
+            </span>
+          </div>
+        )}
+        {sale && !TOC_LIVE.plusRoom && (
           <div className="grid grid-cols-[auto_1fr] items-start gap-x-2 border-t border-dashed border-[#1533B8] pt-3 text-[13px] leading-relaxed">
             <span className={`${tag} bg-[#1533B8] text-white`}>有料</span>
             <span>

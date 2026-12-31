@@ -5,7 +5,10 @@ import { useEffect, useState } from "react";
 import { useClerk } from "@clerk/nextjs";
 import { openSignUpWithRecovery } from "@/lib/authReloadGuard";
 import { trackEvent } from "@/lib/analytics";
+import Link from "next/link";
+import { PLUS } from "@/lib/plus/config";
 import type { CourseDef } from "@/lib/station/course-kinds";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // 直前コース（共通テスト・大学入試・公立高校入試・私立高校入試）の申し込み。
 //   共通テスト・大学入試 … 自分で払う ／ 保護者にお願いする（支払いリンクを作って送る）
@@ -18,7 +21,7 @@ export interface CourseAccess {
   loading: boolean;
   signedIn: boolean;
   access: boolean;
-  via: "max" | "course" | null;
+  via: "max" | "course" | "plus" | null;
   /** いま支払いから戻ってきた */
   justPaid: boolean;
 }
@@ -38,7 +41,7 @@ export function useCourseAccess(def: CourseDef): CourseAccess {
     if (paid && sessionId) q.set("session_id", sessionId);
     fetch(`/api/station/course/access?${q.toString()}`, { cache: "no-store" })
       .then((r) => r.json())
-      .then((j: { signedIn?: boolean; access?: boolean; via?: "max" | "course" | null }) => {
+      .then((j: { signedIn?: boolean; access?: boolean; via?: "max" | "course" | "plus" | null }) => {
         if (alive) setA({ loading: false, signedIn: !!j.signedIn, access: !!j.access, via: j.via ?? null, justPaid: paid && !!j.access });
       })
       .catch(() => {
@@ -87,7 +90,33 @@ function parentMessage(def: CourseDef, url: string): string {
   ].join("\n");
 }
 
+/** プラスルームにまとめたあとの札（値段と申し込みは出さない。とびらへ案内する） */
+function CourseInPlus({ signedIn }: { signedIn: boolean }) {
+  return (
+    <div className="mt-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4">
+      <p className="m-0 text-[15px] font-black">2週目からの伴走は、「{PLUS.full}」にふくまれています</p>
+      <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#3A3D55]">
+        {PLUS.name}のとびらが開いていると、そのまま使えます。{signedIn ? "" : `登録すると、お試し（${PLUS.trialDays}日）のあいだ使えます。`}模試・授業・さかのぼりは、これまでどおり使えます。
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link href={PLUS.path} className="inline-flex min-h-[48px] items-center rounded-xl bg-[#15172B] px-4 text-sm font-bold text-white no-underline">
+          {PLUS.name}をひらく
+        </Link>
+        <Link href={PLUS.parentPath} className="inline-flex min-h-[48px] items-center rounded-xl border-[1.5px] border-[#15172B] bg-white px-4 text-sm font-bold text-[#15172B] no-underline">
+          おうちの人に見せる
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 export function CourseOffer({ def, signedIn }: { def: CourseDef; signedIn: boolean }) {
+  // アオハル プラスルームの公開のあとは、新しい販売をしない（lib/station/course-pass.ts の courseMoved と同じスイッチ）
+  if (TOC_LIVE.plusRoom) return <CourseInPlus signedIn={signedIn} />;
+  return <CourseSale def={def} signedIn={signedIn} />;
+}
+
+function CourseSale({ def, signedIn }: { def: CourseDef; signedIn: boolean }) {
   const s = def.sale!;
   const clerk = useClerk();
   const [loading, setLoading] = useState<"self" | "parent" | null>(null);

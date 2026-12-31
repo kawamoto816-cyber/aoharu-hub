@@ -329,6 +329,7 @@ export function ParentPage({ view }: { view: ParentView }) {
     ["授業・ドリル・単元模試・模試・過去問チャレンジ", "使えます", "使えます"],
     ["学習の記録", `その日かぎり（朝${PLUS.dayStartsAtHour}時に消えます）`, "残ります。どの端末でも、続きから使えます"],
     ["部屋（ステータス・クエスト・学習歴・図鑑・作戦室・道具）", "—", "使えます"],
+    ["直前コース（大学入試・高校入試）の、2週目からの伴走", "—", "使えます"],
     ["教科のAI（なぜなぜ先生・ツッコミAI・声で説明・オシエル）", `1日${PLUS_AI.guest.daily}回ずつ（オシエルは1日${PLUS_AI.guest.oshieruDaily}回）`, `1日${PLUS_AI.plus.daily}回ずつ（オシエルは1日${PLUS_AI.plus.oshieruDaily}回）。合わせて月${PLUS_AI.plus.monthlyCap}回まで`],
   ];
   return (

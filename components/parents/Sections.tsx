@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PLUS } from "@/lib/plus/config";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { ShareToChild } from "@/components/ShareToChild";
 import { TrackedLink } from "@/components/TrackedLink";
@@ -36,6 +38,24 @@ const FAQ: { q: string; a: string }[] = [
 
 /** 直前コース（共通テスト・大学入試・公立高校入試・私立高校入試）の説明。お子さんから届く支払いリンクの文面から #course で来る */
 export function CourseForParents() {
+  // アオハル プラスルームの公開のあと：直前コースは、プラスルームにまとめた（新しい販売はしない。もう買った方は、期限までそのまま使える）
+  if (TOC_LIVE.plusRoom)
+    return (
+      <section id="course" className="scroll-mt-16 border-b border-slate-200 bg-white py-12">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="text-xl font-bold text-slate-900">直前コース（大学入試・高校入試）について</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+            直前コースの「2週目からの伴走」（毎週の計画の作り直し・進み具合の管理）は、「{PLUS.full}」にふくめました。直前コースだけの新しいお申し込みは、終わりました。
+            すでにお申し込みいただいた方は、お申し込みのときの期限まで、そのままお使いいただけます。模試・授業・さかのぼり学習、診断・作戦表・最初の1週間の計画は、これまでどおり、お申し込みがなくても使えます。
+          </p>
+          <p className="mt-3 text-sm font-bold">
+            <Link href={PLUS.parentPath} className="text-indigo-600 underline underline-offset-2">
+              {PLUS.full}（保護者の方へ）
+            </Link>
+          </p>
+        </div>
+      </section>
+    );
   const rows: [string, string][] = [
     ["値段", "各コース 4,980円（税込・1回払い）"],
     ["コースの種類", "共通テスト／大学入試（国公立2次・私大。1回のお申し込みで、大学別模試のある全ての大学で使えます）／公立高校入試／私立高校入試"],

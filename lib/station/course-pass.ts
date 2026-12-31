@@ -1,5 +1,7 @@
 import { getStripe, getOrCreateSubscription } from "@bluespring/aoharu-entitlements";
+import { plusOk } from "@/lib/plus/access";
 import { getSetting, setSetting } from "@/lib/social/store";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import { COURSES, isSaleKind, type SaleKind } from "./course-kinds";
 
 // 直前コース（共通テスト・大学入試・公立高校入試・私立高校入試）の利用権。1回払い 4,980円・自動更新なし（2026-11-23 代表の判断）。
@@ -12,14 +14,21 @@ export const COURSE_PASS_KIND = "course_pass";
 
 const passKey = (kind: SaleKind, userId: string) => `course_pass:${kind}:${userId}`;
 
-export type CourseVia = "max" | "course" | null;
+export type CourseVia = "max" | "course" | "plus" | null;
 
-/** そのコースの有料部分を使えるか。via: max＝Max・受験シーズンパス、course＝コースを買った */
+/**
+ * 直前コースを、アオハル プラスルームにまとめたか（2026-12-31 じゅんさん決定。プラスルームの公開のあと）。
+ * まとめたあとは、新しい販売をやめ、プラスルームの人（お試し中もふくむ）は、どのコースの「2週目から」も使える。もう買った人は、買ったときの期限まで、そのまま使える。
+ */
+export const courseMoved = (): boolean => TOC_LIVE.plusRoom;
+
+/** そのコースの有料部分を使えるか。via: course＝コースを買った、max＝Max・受験シーズンパス、plus＝プラスルーム（まとめたあと） */
 export async function courseAccess(userId: string, kind: SaleKind): Promise<{ access: boolean; via: CourseVia; endsAt: string | null }> {
   const ends = await getSetting(passKey(kind, userId)).catch(() => null);
   if (ends && Date.parse(ends) > Date.now()) return { access: true, via: "course", endsAt: ends };
   const row = await getOrCreateSubscription(userId).catch(() => null);
   if (row && row.plan === "max" && (row.status === "active" || row.status === "trialing")) return { access: true, via: "max", endsAt: row.current_period_end ?? null };
+  if (courseMoved() && (await plusOk(userId).catch(() => null))) return { access: true, via: "plus", endsAt: null };
   return { access: false, via: null, endsAt: null };
 }
 

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { PLUS } from "@/lib/plus/config";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import { TrackedLink } from "@/components/TrackedLink";
 import { Course } from "@/components/station/Course";
 import { CourseTabs } from "@/components/station/CourseTabs";
@@ -45,6 +47,15 @@ function daigakuData(): { univs: CourseUniv[]; units: Record<string, UnitInfo> }
 }
 
 const MODE = { kyotsu: "kyotsu", koko: "koritsu", shikoko: "shiritsu" } as const;
+
+/**
+ * アオハル プラスルームの公開のあと：直前コースは、プラスルームにまとめた。注意書きの「2週目からの伴走だけが有料（4,980円…）です。」を、値段の無い文に入れかえる。
+ * （公開の前は、そのまま返す）
+ */
+function movedNotice(notice: string): string {
+  if (!TOC_LIVE.plusRoom) return notice;
+  return notice.replace(/2週目からの伴走だけが有料（[^）]*）です。/, `2週目からの伴走は、「${PLUS.full}」のとびらが開いていると使えます。`);
+}
 
 const TEXT: Record<CourseKind, { here: string; eyebrow: string; h1: string; notice: string; intro: string }> = {
   daigaku: {
@@ -116,7 +127,7 @@ export function CoursePageView({ kind, top }: { kind: CourseKind; top: boolean }
         here={t.here}
         notice={
           <p className="m-0 mb-3 rounded-[10px] border border-[#C9C7BD] bg-white px-3 py-2 text-[12px] font-bold leading-relaxed text-[#3A3D55]">
-            {t.notice}
+            {movedNotice(t.notice)}
           </p>
         }
       >

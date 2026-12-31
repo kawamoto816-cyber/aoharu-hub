@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { coursePaidNote } from "@/lib/station/course-kinds";
 import { CoursePageView } from "@/components/station/CoursePageView";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
@@ -11,7 +12,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 const URL = "https://app.bluespring.co.jp/station/course";
 const TITLE = "大学入試 直前コース（国公立2次・私大）｜大学別模試で診断して、試験日までの計画を毎週作り直す｜アオハルラーン";
 const DESC =
-  "志望大学の出題形式に寄せた大学別模試（国公立・早慶上智・MARCH・関関同立）で科目ごとに診断し、目標まであと何点・どの大問・どの単元かを作戦表に。試験日までの計画を作ります。診断・作戦表・最初の1週間は無料、2週目からの伴走は4,980円（1回払い・自動更新なし・全大学で使えます）。";
+  "志望大学の出題形式に寄せた大学別模試（国公立・早慶上智・MARCH・関関同立）で科目ごとに診断し、目標まであと何点・どの大問・どの単元かを作戦表に。試験日までの計画を作ります。診断・作戦表・最初の1週間は無料、" + coursePaidNote(TOC_LIVE.plusRoom, "・全大学で使えます");
 
 export const metadata: Metadata = {
   title: TITLE,

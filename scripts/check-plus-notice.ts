@@ -3,6 +3,7 @@
 import { PLUS } from "../lib/plus/config";
 import { NOTICE_HIDE_DAYS, noticeCopy, noticeOn, noticePhase, wipeDayLabel } from "../lib/plus/notice";
 import { inNotice, wipeList, wipeStart } from "../lib/plus/save";
+import { COURSE_PRICE_JPY, coursePaidNote } from "../lib/station/course-kinds";
 import { MIMAMORI, mimamoriMoved, mimamoriOpen } from "../lib/station/mimamori";
 import { TOC_LIVE } from "../lib/toc/flags";
 
@@ -41,6 +42,11 @@ ok(NOTICE_HIDE_DAYS === 7, "閉じたら7日は出さない");
 // ---- 見守りコースの受付：プラスルームの公開のあとは、終える
 ok(mimamoriOpen() === (MIMAMORI.open && !TOC_LIVE.plusRoom) && mimamoriMoved() === (MIMAMORI.open && TOC_LIVE.plusRoom), "見守りコースの受付は、プラスルームの公開で終える");
 ok(TOC_LIVE.plusRoom ? !mimamoriOpen() : mimamoriOpen() === MIMAMORI.open, "公開の前は、いままでどおり");
+
+// ---- 直前コース：プラスルームにまとめたあとは、説明文に値段を書かない
+ok(coursePaidNote(false) === "2週目からの伴走は4,980円（1回払い・自動更新なし）。" && coursePaidNote(false, "・全大学で使えます").includes("自動更新なし・全大学で使えます）"), `公開の前の説明文は、いままでどおり：${coursePaidNote(false)}`);
+ok(coursePaidNote(true) === "2週目からの伴走は、アオハル プラスルームにふくまれます。" && !/円/.test(coursePaidNote(true, "・全大学で使えます")), "まとめたあとの説明文には、値段が無い");
+ok(COURSE_PRICE_JPY === 4980, "直前コースの値段（公開の前）");
 
 if (errors.length) {
   console.error(`✗ ${errors.length}件`);

@@ -7,7 +7,12 @@ import type { ExamAttempt } from "@/lib/exam/results";
 import { laterWeeks, trends, type CourseSubject, type Row, type UnitInfo } from "@/lib/station/course";
 import type { CourseState, Review } from "./Course";
 import { DayHead } from "./DayHead";
+import { PLUS } from "@/lib/plus/config";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import { CourseOffer, useCourseAccess } from "./CourseOffer";
+
+/** 直前コースを、アオハル プラスルームにまとめたあと（公開のあと）。値段と「有料」の言葉は、生徒の画面に出さない */
+const MOVED: boolean = TOC_LIVE.plusRoom;
 import type { CourseDef } from "@/lib/station/course-kinds";
 
 // 直前コースの有料部分：2週目からの計画・週のふり返り・進み具合・保護者に見せる報告。無料と有料の境目を画面ではっきり見せる。
@@ -46,9 +51,9 @@ export function CoursePaid({
   const open = def.sale ? acc.access : !!s.paid;
   return (
     <>
-      <div role="separator" aria-label="ここから有料" className="flex items-center gap-2 py-1">
+      <div role="separator" aria-label={MOVED && def.sale ? `ここから${PLUS.name}` : "ここから有料"} className="flex items-center gap-2 py-1">
         <span className="h-0 flex-1 border-t-[2px] border-dashed border-[#1533B8]" />
-        <span className="rounded-full bg-[#1533B8] px-3 py-1 text-[12.5px] font-black text-white">ここまで無料 ／ ここから有料（伴走）</span>
+        <span className="rounded-full bg-[#1533B8] px-3 py-1 text-[12.5px] font-black text-white">{MOVED && def.sale ? `ここまでは、だれでも ／ ここからは、${PLUS.name}（伴走）` : "ここまで無料 ／ ここから有料（伴走）"}</span>
         <span className="h-0 flex-1 border-t-[2px] border-dashed border-[#1533B8]" />
       </div>
       <section aria-label="2週目から" className="rounded-[14px] border-[2px] border-[#1533B8] bg-[#F3F5FF] p-4">
@@ -56,7 +61,7 @@ export function CoursePaid({
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1533B8] text-[14px] font-black text-white">5</span>
           <h2 className="m-0 text-[18px] font-black">2週目〜{weeks > 2 ? `${weeks}週目` : "試験日"}：伴走</h2>
           {def.sale ? (
-            <span className="text-[12px] font-bold text-[#1533B8]">{acc.loading ? "確かめています…" : open ? (acc.via === "max" ? MAX_OPEN ? "ご利用中（Max・受験シーズンパス）" : "ご利用中（受験シーズンパスなど）" : `ご利用中（${def.sale.endsLabel}まで）`) : "有料"}</span>
+            <span className="text-[12px] font-bold text-[#1533B8]">{acc.loading ? "確かめています…" : open ? (acc.via === "plus" ? `ご利用中（${PLUS.name}）` : acc.via === "max" ? MAX_OPEN ? "ご利用中（Max・受験シーズンパス）" : "ご利用中（受験シーズンパスなど）" : `ご利用中（${def.sale.endsLabel}まで）`) : MOVED ? `${PLUS.name}で使えます` : "有料"}</span>
           ) : (
             <>
               <span className="text-[12px] font-bold text-[#1533B8]">有料（値段は未定）</span>

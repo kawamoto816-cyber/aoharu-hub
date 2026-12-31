@@ -1,4 +1,5 @@
 import { MAX_OPEN } from "@/lib/billing/sale";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import Link from "next/link";
 import { JISHU } from "@/lib/station/brand";
 import type { StartPrice } from "@/lib/toc/start-price";
@@ -41,7 +42,7 @@ const table = (p: StartPrice): { group: string; note?: string; rows: [string, Ce
           note: "模試で診断して、試験日までの計画を作ります",
           rows: [
             ["診断・作戦表・最初の1週間の計画", "診断の模試は1回まで", true, true],
-            ["2週目からの伴走（毎週の計画の作り直し・進み具合）", "—", "—", `${p.coursePrice}（${MAX_OPEN ? "Max・パス" : "受験シーズンパス"}なら追加なし）`],
+            ["2週目からの伴走（毎週の計画の作り直し・進み具合）", "—", "—", TOC_LIVE.plusRoom ? p.coursePrice : `${p.coursePrice}（${MAX_OPEN ? "Max・パス" : "受験シーズンパス"}なら追加なし）`],
           ] as [string, Cell, Cell, Cell][],
         },
       ]

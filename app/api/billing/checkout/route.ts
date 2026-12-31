@@ -7,7 +7,7 @@ import { resolveShareToken } from "@/lib/parent-share/store";
 import { createTicketCheckoutSession, TICKET } from "@/lib/tensaku/ticket";
 import { discounted, getReferral } from "@/lib/referral/store";
 import { COURSES, isSaleKind, type SaleKind } from "@/lib/station/course-kinds";
-import { courseAccess, createCoursePassCheckoutSession } from "@/lib/station/course-pass";
+import { courseAccess, courseMoved, createCoursePassCheckoutSession } from "@/lib/station/course-pass";
 import {
   getCurrentUserId,
   createCheckoutSession,
@@ -149,6 +149,8 @@ async function seasonPass(req: Request, userId: string, forParent: boolean, refC
 /** 直前コースの支払い画面。もう使える人（買った人・Max・受験シーズンパス）には出さない（二重に払わせない） */
 async function coursePass(req: Request, userId: string, kindRaw: unknown, forParent: boolean) {
   if (!isSaleKind(kindRaw)) return NextResponse.json({ error: "コースの種類がちがいます" }, { status: 400 });
+  // アオハル プラスルームにまとめたあとは、新しい販売をしない（lib/station/course-pass.ts の courseMoved）
+  if (courseMoved()) return NextResponse.json({ error: "直前コースの新しいお申し込みは、終わりました。アオハル プラスルームにふくまれています。", reason: "moved" }, { status: 410 });
   const kind: SaleKind = kindRaw;
   const c = COURSES[kind];
   // 高校入試の2コース（中学生向け）は、保護者あての支払いリンクだけ
