@@ -511,6 +511,35 @@ const T4: ExamPoolSection[] = [
     od("mind", 2, G("domeishi"), "「窓を開けてもかまいませんか。」", ["Would", "you", "mind", "my", "opening", "the window"],
       "Would you mind my ～ing?", [["語法", "mind のあとは{{動名詞}}。"], ["意味上の主語", "{{my}} opening：私が開けること。"]]),
   ]),
+  // 2027-01-01：語句整序の組を2つ足した（書き下ろし。前の組と同じ構文は使っていない）
+  X("seijo-c", G("bunshi"), "語句整序（3）", [
+    od("prevent", 2, G("domeishi"), "「大雨のために、私たちは時間どおりに出発できなかった。」", ["The heavy rain", "prevented", "us", "from", "leaving", "on time"],
+      "prevent O from ～ing", [["主語", "{{The heavy rain}}（物が主語）。"], ["語法", "prevent 人 {{from ～ing}}＝人が～するのをさまたげる。"]]),
+    od("seen", 2, G("bunshi"), "「遠くから見ると、その岩は人の顔のように見える。」", ["Seen", "from a distance,", "the rock", "looks", "like", "a human face"],
+      "過去分詞で始まる分詞構文", [["分詞構文", "岩は「見られる」側 → {{Seen}} from a distance,。"], ["主節", "the rock {{looks like}} ～。"]]),
+    od("hardly", 3, G("tokushu"), "「家を出たとたんに、雨が降りはじめた。」", ["Hardly", "had I", "left home", "when", "it", "began", "to rain"],
+      "Hardly had S p.p. when ～", [["倒置", "{{Hardly had I}} left …：否定の語が文頭 → 疑問文の語順。"], ["組", "hardly … {{when}} ～＝…したとたんに～。"]]),
+    od("worth", 2, G("domeishi"), "「この博物館は、二度おとずれる価値が十分にある。」", ["This museum", "is", "well", "worth", "visiting", "twice"],
+      "be worth ～ing＝～する価値がある", [["語法", "worth のあとは{{動名詞}}。"], ["強め", "{{well}} worth＝十分に価値がある。"]]),
+    od("made", 2, G("bunkei"), "「何があなたの考えを変えさせたのですか。」", ["What", "made", "you", "change", "your", "mind"],
+      "make O 原形＝Oに～させる", [["主語", "{{What}} が主語の疑問文（do はいらない）。"], ["使役", "made you {{change}}：原形。"]]),
+    od("itwas", 3, G("tokushu"), "「私が初めて彼に会ったのは、この公園でだった。」", ["It was", "in this park", "that", "I", "first met", "him"],
+      "It was ～ that …（強調構文）", [["強調", "{{It was}} in this park {{that}} …。"], ["強めるもの", "場所（in this park）を前に出す。"]]),
+  ]),
+  X("seijo-d", G("hikaku"), "語句整序（4）", [
+    od("times", 2, G("hikaku"), "「この橋は、あの橋の3倍の長さがある。」", ["This bridge", "is", "three times", "as long", "as", "that one"],
+      "X times as … as ～＝～のX倍…", [["倍数", "{{three times}} as long as。"], ["代名詞", "that {{one}}＝that bridge。"]]),
+    od("wish", 2, G("kateiho"), "「もっと早くあなたに相談していればよかったのに。」", ["I wish", "I", "had", "asked", "your advice", "earlier"],
+      "I wish S had p.p.（過去への願い）", [["仮定法", "過去のこと → {{had asked}}。"], ["語句", "ask your advice＝相談する。"]]),
+    od("too", 1, G("futeishi"), "「この箱は重すぎて、私ひとりでは運べない。」", ["This box", "is", "too heavy", "for me", "to carry", "alone"],
+      "too … for 人 to do", [["組", "{{too}} heavy … {{to carry}}。"], ["意味上の主語", "{{for me}} を to の前に。"]]),
+    od("whether", 2, G("setsuzokushi"), "「彼が来るかどうかは、問題ではない。」", ["It", "doesn't matter", "whether", "he", "comes", "or not"],
+      "It doesn't matter whether ～ or not", [["形式主語", "{{It}} doesn't matter …。"], ["名詞節", "{{whether}} he comes {{or not}}。"]]),
+    od("what", 2, G("kandai"), "「大切なのは、何を言うかではなく、どう言うかだ。」", ["What matters", "is", "not", "what you say", "but", "how you say it"],
+      "not A but B＝AではなくB", [["主語", "{{What matters}}＝大切なこと。"], ["対", "not {{what you say}} but {{how you say it}}。"]]),
+    od("having", 3, G("bunshi"), "「何度も読んだことがあるので、私はその本をよく知っている。」", ["Having", "read", "the book", "many times,", "I", "know it", "well"],
+      "Having p.p.（主節より前のこと）", [["分詞構文", "読んだのは前 → {{Having read}} …。"], ["主節", "I {{know it well}}。"]]),
+  ]),
 ];
 
 // =====================================================================
