@@ -1,5 +1,6 @@
 "use client";
 
+import { MAX_OPEN, PAID_PLANS } from "@/lib/billing/sale";
 import { useCallback, useEffect, useRef, useState, type ComponentProps } from "react";
 import Link from "next/link";
 import { MoshiPlay, type MoshiExamMode } from "@/components/moshi/MoshiPlay";
@@ -120,8 +121,8 @@ export function ExamGate({ examMode, ...play }: PlayProps & { examMode: MoshiExa
 function QuotaLine({ st }: { st: GateState }) {
   let text: string | null = null;
   if (st.plan === "guest") text = `登録なしで ${st.limit ?? 1}回分 体験できます（この端末であと${st.remaining ?? 0}回）。無料登録（0円）すると何回でも解けます。`;
-  else if (st.plan === "free") text = st.limit === null ? "何回でも解けます。大問ごとの時間配分の分析は Pro・Max で見られます。" : st.remaining === null ? `無料登録は月${st.limit}回まで解けます。` : `今月あと${st.remaining}回（無料登録は月${st.limit}回）。「はじめる」を押すと1回分として数えます。`;
-  else if (st.plan === "pro" || st.plan === "max") text = `${st.plan === "pro" ? "Pro" : "Max"} プラン：何回でも解けます。結果で時間配分の分析も見られます。`;
+  else if (st.plan === "free") text = st.limit === null ? `何回でも解けます。大問ごとの時間配分の分析は ${PAID_PLANS} で見られます。` : st.remaining === null ? `無料登録は月${st.limit}回まで解けます。` : `今月あと${st.remaining}回（無料登録は月${st.limit}回）。「はじめる」を押すと1回分として数えます。`;
+  else if (st.plan === "pro" || st.plan === "max") text = `${st.plan === "pro" ? "Pro プラン" : MAX_OPEN ? "Max プラン" : "ご利用中のプラン"}：何回でも解けます。結果で時間配分の分析も見られます。`;
   if (!text) return null;
   return (
     <p role="status" className="m-0 mb-3 rounded-[12px] bg-[#EEF1FF] px-3 py-2 text-[13px] font-bold leading-relaxed text-[#1533B8]">
@@ -137,10 +138,10 @@ function ExamBlocked({ plan, limit }: { plan: "guest" | "free"; limit: number | 
       <p className="m-0 mt-2 text-[14px] leading-relaxed text-[#3A3D55]">
         {plan === "guest"
           ? "ここまで解いてくれてありがとう。無料登録（メールアドレスだけ・0円）すると、入試モード・共通テストモードを何回でも解けます。"
-          : "来月1日（日本時間）にまた解けるようになります。Pro・Max なら何回でも解けて、大問ごとの時間配分の分析も見られます。"}
+          : `来月1日（日本時間）にまた解けるようになります。${PAID_PLANS} なら何回でも解けて、大問ごとの時間配分の分析も見られます。`}
       </p>
       <Link href={PRICING_HREF} className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-[#1533B8] text-[17px] font-black text-white no-underline shadow-[0_4px_0_#0B1F7A]">
-        {plan === "guest" ? "無料登録して続ける →" : "Pro・Max を見る →"}
+        {plan === "guest" ? "無料登録して続ける →" : `${PAID_PLANS} を見る →`}
       </Link>
       <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#3A3D55]">
         単元模試と教科書（図解レクチャー）は、いつでも何回でも使えます。

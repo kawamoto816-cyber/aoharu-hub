@@ -1,3 +1,4 @@
+import { MAX_OPEN } from "@/lib/billing/sale";
 import { SEASON_ENDS_LABEL, seasonPrice, yen } from "@/lib/aoharu-entitlements/config/season-price";
 import { COURSES, COURSE_PRICE_JPY } from "@/lib/station/course-kinds";
 import { JISHU } from "@/lib/station/brand";
@@ -6,6 +7,7 @@ import { PRO_JPY, SEASON_ENDS_AT, TICKET_JPY } from "./scenes";
 
 // /start の料金（2026-12-29 じゅんさん「料金設定が古いまま。最新のものへ」）。
 // 値段・期限は、もとの定義（scenes.ts と同じ場所）から読む。ここに数字を直に書くのは Max だけ（components/PricingTable.tsx と同じ）。
+// 2026-12-31：Max は新しい受付を止めたので、行を出さない（lib/billing/sale.ts の MAX_OPEN）。
 // 売る期間をすぎたものは、日付で自動に消える。見守りコースは、受付を始める前（MIMAMORI.open が false）は「受付は準備中」と書く。
 export const MAX_JPY = 2980;
 
@@ -32,13 +34,14 @@ export function startPrice(now: number = Date.now()): StartPrice {
   const rows: PaidRow[] = [
     { name: "1通ずつ", price: `${yen(TICKET_JPY)}円`, body: "志望理由書・小論文の添削を1通。書き直したあと1回見直します。" },
     { name: "Pro", price: `月${yen(PRO_JPY)}円`, body: "志望理由書・小論文の添削と面接練習が、回数の制限なし。模試の時間配分の分析もつきます。いつでも解約できます。直前コースは入りません。" },
-    { name: "Max", price: `月${yen(MAX_JPY)}円`, body: `Pro の中身に加えて、アオハルOSの全アプリ${on.length ? "と直前コース" : ""}が使えます。いつでも解約できます。` },
   ];
+  // Max は、新しい受付を止めた（lib/billing/sale.ts）。売っているあいだだけ、行を出す
+  if (MAX_OPEN) rows.push({ name: "Max", price: `月${yen(MAX_JPY)}円`, body: `Pro の中身に加えて、アオハルOSの全アプリ${on.length ? "と直前コース" : ""}が使えます。いつでも解約できます。` });
   if (season)
     rows.push({
       name: "受験シーズンパス",
       price: `${yen(sp.jpy)}円・1回払い`,
-      body: `受験生向け。${SEASON_ENDS_LABEL}まで、Max と同じ中身が使えます。月額ではなく、自動更新もありません${sp.early ? `（${sp.earlyLabel}までの早割。通常は${yen(sp.regularJpy)}円）` : ""}。`,
+      body: `受験生向け。${SEASON_ENDS_LABEL}まで、アオハルOSの全部のアプリ${on.length ? "と直前コース" : ""}が使えます。月額ではなく、自動更新もありません${sp.early ? `（${sp.earlyLabel}までの早割。通常は${yen(sp.regularJpy)}円）` : ""}。`,
     });
   if (on.length) {
     // 期限：同じ日のコースはまとめる（例「共通テストは1月31日まで、ほかは3月31日まで」）

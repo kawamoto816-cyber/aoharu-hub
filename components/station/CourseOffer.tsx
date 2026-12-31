@@ -1,5 +1,6 @@
 "use client";
 
+import { MAX_OPEN } from "@/lib/billing/sale";
 import { useEffect, useState } from "react";
 import { useClerk } from "@clerk/nextjs";
 import { openSignUpWithRecovery } from "@/lib/authReloadGuard";
@@ -169,7 +170,7 @@ export function CourseOffer({ def, signedIn }: { def: CourseDef; signedIn: boole
         <span className="ml-2 text-[12px] font-bold text-[#5A5D73]">{s.endsLabel}まで使えます</span>
       </p>
       <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#3A3D55]">
-        模試・授業・さかのぼりは、申し込まなくても無料のまま使えます。Max・受験シーズンパスをお使いの方は、追加の支払いなしでこのコースも使えます。
+        模試・授業・さかのぼりは、申し込まなくても無料のまま使えます。{MAX_OPEN ? "Max・" : ""}受験シーズンパスをお使いの方は、追加の支払いなしでこのコースも使えます。
       </p>
       {s.parentOnly ? (
         <>

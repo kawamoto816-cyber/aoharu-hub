@@ -53,7 +53,7 @@ export function SeasonPassOffer({ location, lead, compact = false }: { location:
         <ul className="m-0 mt-3 grid list-none gap-1.5 p-0 text-[13.5px] leading-[1.7]">
           <li>✓ 志望理由書・小論文・自己推薦書の添削が、回数の制限なし</li>
           <li>✓ 志望理由書の構成づくり（しぼりゆ）・AI面接官の面接練習（メンサツ）も使い放題</li>
-          <li>✓ {SEASON_ENDS_LABEL}まで、アオハルOSの全機能（Max と同じ）</li>
+          <li>✓ {SEASON_ENDS_LABEL}まで、アオハルOSの全機能</li>
           <li>✓ 自動更新なし。期限が来たら無料プランにもどるだけで、追加の請求はありません</li>
         </ul>
       )}

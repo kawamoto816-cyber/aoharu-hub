@@ -1,5 +1,6 @@
 // app/api/billing/checkout/route.ts
 // Pro/MaxプランへのアップグレードのためのStripe Checkoutセッションを作成する。
+import { MAX_OPEN } from "@/lib/billing/sale";
 import { NextResponse } from "next/server";
 import { currentUser } from "@clerk/nextjs/server";
 import { resolveShareToken } from "@/lib/parent-share/store";
@@ -72,6 +73,10 @@ export async function POST(req: Request) {
         { error: "planはpro/maxのいずれかを指定してください" },
         { status: 400 }
       );
+    }
+    // Max は、新しいお申し込みの受付を止めた（lib/billing/sale.ts）。画面からは出ないが、古い画面や直接の呼び出しにも、ここで答える。
+    if (plan === "max" && !MAX_OPEN) {
+      return NextResponse.json({ error: "Max プランの新しいお申し込みは、受付を終了しました。", reason: "closed" }, { status: 410 });
     }
 
     // payer: "parent" は、本人が保護者に送る支払いリンク。保護者が開いて支払うので、

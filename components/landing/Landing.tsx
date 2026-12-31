@@ -1,3 +1,4 @@
+import { MAX_OPEN } from "@/lib/billing/sale";
 import Link from "next/link";
 import { ART_HOME, ART_WORKS } from "@/lib/art";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
@@ -325,7 +326,7 @@ export function Landing({ season = "sogo", pricing = false, preview = false }: {
             <p className="m-0 text-sm font-bold text-[#1533B8]">料金</p>
             <PriceScenes place="lp" jishu={jishu} className="mt-2" />
             <details className="mt-8 rounded-[18px] border-[1.5px] border-[#15172B] bg-white px-5 py-4">
-              <summary className="min-h-[32px] cursor-pointer text-[15px] font-black">プランの名前で見る（Free・Pro・Max・受験シーズンパス）</summary>
+              <summary className="min-h-[32px] cursor-pointer text-[15px] font-black">プランの名前で見る（Free・{MAX_OPEN ? "Pro・Max・受験シーズンパス" : "Pro・受験シーズンパス"}）</summary>
               <PricingTable />
             </details>
             <p className="mt-3.5 text-xs text-[#5A5D73]">表示価格は税込です。月額のプランは、いつでも変更・解約できます。</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PAID_PLANS } from "@/lib/billing/sale";
 import Link from "next/link";
 import { card } from "@/components/drill/DrillPlay";
 import { canSeeTimeAnalysis, PRICING_HREF } from "@/lib/exam/access";
@@ -118,7 +119,7 @@ export function ExamResultPanel({ data }: { data: ExamResultData }) {
           {locked && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-3 text-center">
               <p className="m-0 rounded-[10px] bg-white/90 px-3 py-2 text-[13px] font-bold leading-relaxed text-[#15172B]">
-                Pro・Max では、大問ごとに使った時間と配点から見た目安を比べる「時間配分の分析」が見られます。
+                {PAID_PLANS} では、大問ごとに使った時間と配点から見た目安を比べる「時間配分の分析」が見られます。
               </p>
               <Link href={PRICING_HREF} className="inline-flex min-h-[44px] items-center rounded-[10px] border-[1.5px] border-[#15172B] bg-[#1533B8] px-3 text-[13px] font-black text-white no-underline">
                 プランを見る →

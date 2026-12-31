@@ -4,6 +4,7 @@
 // エンジン（public/media/unizeb/v3/engine.js）は .uz-v3 の中の #bizbar と #main に描く。
 // ここでやるのは「つなぎ目」だけ：データを渡す・保存を client.ts の saveState へ・AI を client.ts の grade / askAi へ・URL とカードの対応。
 
+import { TOP_PLAN } from "@/lib/billing/sale";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Dela_Gothic_One, IBM_Plex_Mono } from "next/font/google";
 import { zen } from "@/components/landing/fonts";
@@ -251,14 +252,14 @@ export function V3App({ startId, startBoard = false, pro = false, lectureIds = [
         {status === "error" && <p className="dim" style={{ margin: 0 }}>読み込めませんでした。通信を確かめて、もう一度開いてください。</p>}
         {proMissing && (
           <p className="uzsample" style={{ margin: 0 }}>
-            Lv4〜15 のカードは Max で開きます。いまは Lv1〜3 のカードを出しています。
+            Lv4〜15 のカードは {TOP_PLAN} で開きます。いまは Lv1〜3 のカードを出しています。
           </p>
         )}
         <div id="bizbar" />
         <div id="main" />
         {status === "ready" && !pro && (
           <p className="dim" style={{ margin: 0 }}>
-            Lv1〜3 の24枚はだれでも使えます。Lv4〜15 のカードは Max で開きます（図解レクチャーは Pro で読めます）。
+            Lv1〜3 の24枚はだれでも使えます。Lv4〜15 のカードは {TOP_PLAN} で開きます（図解レクチャーは Pro で読めます）。
           </p>
         )}
       </div>

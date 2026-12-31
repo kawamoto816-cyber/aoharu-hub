@@ -7,6 +7,7 @@
 // AI昇進試験（kind "shoshin"）：ミッションごとに データパック → 出題 → Unicorn と Zebra の言い分（左右、スマホでは上下）→ 第3の答え。
 // 結果に Feedback_U・Feedback_Z・Next_Action（AIメンターの次の一歩）と軸ごとの点を出し、合格なら昇進の記録としてスキルアセットへ。
 
+import { TOP_PLAN } from "@/lib/billing/sale";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import type { Enshu, EnshuMaterial, EnshuTask } from "@/lib/unizeb/types";
@@ -329,7 +330,7 @@ export function EnshuPage({ e, skillNames }: { e: Enshu; skillNames: SkillName }
         </p>
         {!allowed ? (
           <div className="mt-4 rounded-[14px] border-[1.5px] border-dashed border-[#15172B] bg-white p-4 text-[14px] leading-relaxed">
-            <p className="m-0 font-black">{sho ? "この昇進試験" : "この演習"}は Max プランで取り組めます。</p>
+            <p className="m-0 font-black">{sho ? "この昇進試験" : "この演習"}は {TOP_PLAN} で取り組めます。</p>
             <p className="m-0 mt-1">Lv1〜3 の演習と修了演習 I は、登録しなくても取り組めます。</p>
           </div>
         ) : (

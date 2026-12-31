@@ -1,3 +1,4 @@
+import { TOP_PLAN } from "@/lib/billing/sale";
 import { NextResponse } from "next/server";
 import { cardInfo, getEnshu } from "@/lib/unizeb";
 import { canUseCard, canUseEnshu } from "@/lib/unizeb/access";
@@ -64,7 +65,7 @@ export async function POST(req: Request) {
       const info = cardInfo(id);
       const card = getCardData(id);
       if (!info || !card) return NextResponse.json({ error: "unknown" }, { status: 404, headers: NO_STORE });
-      if (!canUseCard(v.plan, info.lv)) return say("このカードは Max のプランで採点できます。");
+      if (!canUseCard(v.plan, info.lv)) return say(`このカードは ${TOP_PLAN} で採点できます。`);
       const q = await checkGradeQuota(v);
       if (!q.allowed) return q.reason === "guest" ? NextResponse.json({ error: "guest" }, { status: 404, headers: NO_STORE }) : say(q.reason!);
       const f = parseJ(answers._f, {});
@@ -95,7 +96,7 @@ export async function POST(req: Request) {
     if (body.kind === "enshu") {
       const e = getEnshu(id);
       if (!e) return NextResponse.json({ error: "unknown" }, { status: 404, headers: NO_STORE });
-      if (!canUseEnshu(v.plan, e.lv)) return say("この演習は Max のプランで採点できます。");
+      if (!canUseEnshu(v.plan, e.lv)) return say(`この演習は ${TOP_PLAN} で採点できます。`);
       const q = await checkGradeQuota(v);
       if (!q.allowed) return q.reason === "guest" ? NextResponse.json({ error: "guest" }, { status: 404, headers: NO_STORE }) : say(q.reason!);
       const vi = Number.isInteger(body.variant) ? Number(body.variant) : 0;

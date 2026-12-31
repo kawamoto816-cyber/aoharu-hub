@@ -1,3 +1,4 @@
+import { MAX_OPEN } from "@/lib/billing/sale";
 import Link from "next/link";
 import { SeasonPassOffer } from "@/components/billing/SeasonPassOffer";
 import { DocsChooser } from "@/components/toc/DocsChooser";
@@ -29,7 +30,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: "月額のサブスクリプションですか？", a: `いいえ。1回払うだけです。${SEASON_ENDS_LABEL}が来たら無料プランにもどるだけで、自動で更新されたり追加で請求されたりすることはありません。` },
   { q: "親に払ってもらえますか？", a: "はい。「保護者にお願いする」を押すと、保護者の方が支払えるリンク（24時間有効）ができるので、LINEやメールで送れます。保護者の方が支払うと、あなたのアカウントがすぐに使い放題になります。" },
   { q: "どんな払い方ができますか？", a: "クレジットカード・PayPay・Apple Pay・Google Pay が使えます（端末によって出る払い方が変わります）。決済は Stripe という決済サービスで行います。" },
-  { q: "Pro（月980円）とどちらがいいですか？", a: "添削・構成づくり・面接練習の3つだけを使うなら、Pro（月980円・毎月自動で更新・いつでも解約可）がいちばん安く済みます。シーズンパスは、1回払いで解約の手続きが要らないこと、全アプリ（Max と同じ）が使えること、保護者の方が PayPay などでまとめて払いやすいことが良いところです。" },
+  { q: "Pro（月980円）とどちらがいいですか？", a: "添削・構成づくり・面接練習の3つだけを使うなら、Pro（月980円・毎月自動で更新・いつでも解約可）がいちばん安く済みます。シーズンパスは、1回払いで解約の手続きが要らないこと、全アプリが使えること、保護者の方が PayPay などでまとめて払いやすいことが良いところです。" },
 ];
 
 /** 今日から期限までの月数（小数第1位で切り上げ） */
@@ -66,7 +67,8 @@ export function SeasonPassPage({ from, scene }: { from?: string; scene: boolean 
             <DocsChooser scene={docs} location={`season_page${fromKey ? `_${fromKey}` : ""}`} initial="season" bare className="mt-5" />
             {hasPass && (
               <p className="mt-3 text-[12.5px] leading-relaxed text-[#3A3D55]">
-                受験シーズンパスは、{SEASON_ENDS_LABEL}までの約{months}か月で、1か月あたり約{yen(perMonth)}円。全アプリが使える Max（月2,980円）で{maxMonths}か月分払うと{yen(maxTotal)}円なので、{yen(maxTotal - sp.jpy)}円おトクです。
+                受験シーズンパスは、{SEASON_ENDS_LABEL}までの約{months}か月で、1か月あたり約{yen(perMonth)}円。
+                {MAX_OPEN ? `全アプリが使える Max（月2,980円）で${maxMonths}か月分払うと${yen(maxTotal)}円なので、${yen(maxTotal - sp.jpy)}円おトクです。` : "全アプリが使えます。自動更新はありません。"}
               </p>
             )}
           </>
@@ -85,7 +87,8 @@ export function SeasonPassPage({ from, scene }: { from?: string; scene: boolean 
             )}
             <SeasonPassOffer location={`season_page${fromKey ? `_${fromKey}` : ""}`} />
             <p className="mt-3 text-[12.5px] leading-relaxed text-[#3A3D55]">
-              {SEASON_ENDS_LABEL}までの約{months}か月で、1か月あたり約{yen(perMonth)}円。全アプリが使える Max（月2,980円）で{maxMonths}か月分払うと{yen(maxTotal)}円なので、{yen(maxTotal - sp.jpy)}円おトクです。
+              {SEASON_ENDS_LABEL}までの約{months}か月で、1か月あたり約{yen(perMonth)}円。
+              {MAX_OPEN ? `全アプリが使える Max（月2,980円）で${maxMonths}か月分払うと${yen(maxTotal)}円なので、${yen(maxTotal - sp.jpy)}円おトクです。` : "全アプリが使えます。自動更新はありません。"}
             </p>
           </>
         )}

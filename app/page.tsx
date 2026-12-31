@@ -1,3 +1,4 @@
+import { TOP_PLAN } from "@/lib/billing/sale";
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
 import { getEntitlement, getOrCreateSubscription } from "@bluespring/aoharu-entitlements";
@@ -217,7 +218,7 @@ function Hub({
         )}
         {plan === "pro" && (
           <p className="mt-4 text-xs text-slate-500">
-            Proプランの対象外アプリも、各アプリ月3回まで無料でお試しいただけます。全アプリを回数制限なく使うにはMaxプランへのアップグレードをご案内します。
+            Proプランの対象外アプリも、各アプリ月3回まで無料でお試しいただけます。全アプリを回数制限なく使うには、{TOP_PLAN}をご利用ください。
           </p>
         )}
       </section>

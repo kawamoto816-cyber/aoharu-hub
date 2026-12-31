@@ -2,6 +2,7 @@
 
 // アオハルOS: LP(未ログイン)の料金プランセクション。
 // Free/Pro/Maxの各カードから、そのままお申し込み(Stripe Checkout)まで進めるようにする。
+// 2026-12-31：Max は新しい受付を止めたので、カードを出さない（lib/billing/sale.ts の MAX_OPEN）。
 //
 // - 未ログインでPro/Maxをクリック → 選んだプランをsessionStorageに一時保存してから
 //   Clerkの新規登録モーダルを開く(既存のClerkProvider設定どおり、登録完了後は"/"に戻る)。
@@ -10,6 +11,7 @@
 // - 万一すでにログイン中の状態でこのセクションが表示された場合(通常はHome()の
 //   分岐によりあり得ないが念のため)も、直接Checkoutを呼び出せるようにしている。
 
+import { MAX_OPEN } from "@/lib/billing/sale";
 import { useCallback, useState } from "react";
 import { useClerk, useUser } from "@clerk/nextjs";
 import { PENDING_PLAN_STORAGE_KEY } from "@/lib/checkout-intent";
@@ -72,7 +74,7 @@ function seasonTier(): Tier {
     price: `¥${yen(sp.jpy)}`,
     period: "（1回払い）",
     description: `${SEASON_ENDS_LABEL}まで。出願・面接が終わるまでの受験生に`,
-    features: ["全アプリ使い放題（Max と同じ）", "添削・構成づくり・面接練習が回数制限なし", "自動更新なし・追加の請求なし", "保護者の方が支払えるリンクも作れます"],
+    features: [MAX_OPEN ? "全アプリ使い放題（Max と同じ）" : "全アプリ使い放題", "添削・構成づくり・面接練習が回数制限なし", "自動更新なし・追加の請求なし", "保護者の方が支払えるリンクも作れます"],
     highlight: false,
     was: sp.early ? `¥${yen(sp.regularJpy)}` : undefined,
     badge: sp.early ? `早割 ${sp.earlyLabel}まで` : "受験生におすすめ",
@@ -164,8 +166,8 @@ export function PricingTable() {
   );
 
   return (
-    <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {[...PRICING, seasonTier()].map((tier) => (
+    <div className={`mt-8 grid gap-4 sm:grid-cols-2 ${MAX_OPEN ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+      {[...PRICING.filter((t) => MAX_OPEN || t.key !== "max"), seasonTier()].map((tier) => (
         <div
           key={tier.key}
           className={`relative flex flex-col rounded-[18px] bg-white p-7 text-[#15172B] ${

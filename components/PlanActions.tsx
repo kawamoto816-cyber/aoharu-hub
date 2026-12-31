@@ -1,5 +1,6 @@
 "use client";
 
+import { MAX_OPEN } from "@/lib/billing/sale";
 import { useCallback, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 
@@ -45,7 +46,8 @@ export function PlanActions({ plan }: { plan: "free" | "pro" | "max" }) {
 
   return (
     <div className="flex flex-wrap gap-2">
-      {plan !== "max" && (
+      {/* Max は新しい受付を止めた（lib/billing/sale.ts）。Pro の人に、Max への案内は出さない */}
+      {(plan === "free" || (plan === "pro" && MAX_OPEN)) && (
         <button
           onClick={() => goToCheckout(plan === "free" ? "pro" : "max")}
           disabled={loading !== null}

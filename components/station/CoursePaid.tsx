@@ -1,5 +1,6 @@
 "use client";
 
+import { MAX_OPEN } from "@/lib/billing/sale";
 import Link from "next/link";
 import { useState } from "react";
 import type { ExamAttempt } from "@/lib/exam/results";
@@ -55,7 +56,7 @@ export function CoursePaid({
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1533B8] text-[14px] font-black text-white">5</span>
           <h2 className="m-0 text-[18px] font-black">2週目〜{weeks > 2 ? `${weeks}週目` : "試験日"}：伴走</h2>
           {def.sale ? (
-            <span className="text-[12px] font-bold text-[#1533B8]">{acc.loading ? "確かめています…" : open ? (acc.via === "max" ? "ご利用中（Max・受験シーズンパス）" : `ご利用中（${def.sale.endsLabel}まで）`) : "有料"}</span>
+            <span className="text-[12px] font-bold text-[#1533B8]">{acc.loading ? "確かめています…" : open ? (acc.via === "max" ? MAX_OPEN ? "ご利用中（Max・受験シーズンパス）" : "ご利用中（受験シーズンパスなど）" : `ご利用中（${def.sale.endsLabel}まで）`) : "有料"}</span>
           ) : (
             <>
               <span className="text-[12px] font-bold text-[#1533B8]">有料（値段は未定）</span>

@@ -33,7 +33,7 @@ const sections: Section[] = [
     heading: "第3条(料金および支払方法)",
     body: (
       <>
-        本サービスには無料プランと有料プラン(Pro・Max)が存在し、有料プランの料金・支払方法の詳細は
+        本サービスには無料プランと有料プラン(Pro など)が存在し、有料プランの料金・支払方法の詳細は
         <Link
           href="/legal/tokushoho"
           className="text-indigo-600 underline underline-offset-2 hover:text-indigo-500"

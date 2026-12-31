@@ -12,6 +12,7 @@
 //   2. 各画面のコンポーネントで const { showUpgradeModal } = useUpgradeModal();
 //   3. API呼び出しのcatchで、ApiAccessErrorだったら showUpgradeModal(error.reason) を呼ぶ
 
+import { MAX_OPEN } from "@/lib/billing/sale";
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { useClerk } from "@clerk/nextjs";
 import type { UpgradeReason } from "@/lib/api-error";
@@ -162,13 +163,15 @@ export function UpgradeModalProvider({ children }: { children: React.ReactNode }
                   >
                     {loadingAction === "pro" ? "Checkoutへ移動しています…" : "Proプランにアップグレード (¥980/月)"}
                   </button>
-                  <button
-                    onClick={() => goToCheckout("max")}
-                    disabled={loadingAction !== null}
-                    className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-100 disabled:opacity-50"
-                  >
-                    {loadingAction === "max" ? "Checkoutへ移動しています…" : "Maxプランにアップグレード (¥2,980/月)"}
-                  </button>
+                  {MAX_OPEN && (
+                    <button
+                      onClick={() => goToCheckout("max")}
+                      disabled={loadingAction !== null}
+                      className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-100 disabled:opacity-50"
+                    >
+                      {loadingAction === "max" ? "Checkoutへ移動しています…" : "Maxプランにアップグレード (¥2,980/月)"}
+                    </button>
+                  )}
                 </>
               )}
 

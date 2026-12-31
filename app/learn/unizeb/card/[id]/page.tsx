@@ -1,3 +1,4 @@
+import { PAID_PLANS, TOP_PLAN } from "@/lib/billing/sale";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,13 +35,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <LearnShell narrow crumbs={crumbs}>
         <Kicker>スキルカード　Lv{c.lv}・{deptLabel(c.dept)}・{id.toUpperCase()}</Kicker>
         <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">{c.name}</h1>
-        <p className="m-0 mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3.5 text-[15px] font-black leading-relaxed">このカードは Max で使えます。</p>
+        <p className="m-0 mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3.5 text-[15px] font-black leading-relaxed">このカードは {TOP_PLAN} で使えます。</p>
         <p className="m-0 mt-3 text-[14px] leading-relaxed">
-          Lv4〜15 のスキルカード（4段とAI採点）は Max のプランで開きます。Lv1〜3 の24枚は、登録しなくても使えます。
+          Lv4〜15 のスキルカード（4段とAI採点）は {TOP_PLAN} で開きます。Lv1〜3 の24枚は、登録しなくても使えます。
         </p>
         {lec && (
           <Link href={`${UZ_HOME}/lec/${id}`} className="mt-4 block rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] p-3.5 text-[15px] font-black text-[#15172B] no-underline">
-            図解レクチャーを読む →{!canReadLecture(plan, c.lv) && <span className="mt-1 block text-[12.5px] font-bold text-[#3A3D55]">Lv4 以降のレクチャーは Pro・Max で読めます</span>}
+            図解レクチャーを読む →{!canReadLecture(plan, c.lv) && <span className="mt-1 block text-[12.5px] font-bold text-[#3A3D55]">Lv4 以降のレクチャーは {PAID_PLANS} で読めます</span>}
           </Link>
         )}
         <Link href={`${UZ_HOME}/card/z1-01`} className="mt-3 inline-block text-[14px] font-bold text-[#1533B8]">
