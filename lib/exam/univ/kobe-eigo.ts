@@ -825,6 +825,168 @@ Professor Wren: That's where I'd like to start next time. I'll bring the record 
       ]),
     ],
   ),
+  // 2027-01-01：会話文の題を6つにした（書き下ろし。鉄道会社・大学・人物はすべて架空）
+  reading(
+    3,
+    "station-name",
+    "新しい駅の名前をめぐる議論",
+    TALK_LEAD,
+    "Seminar: Who Should Name a New Station?",
+    `Professor Hale: This week's case is a small one, but I think it's revealing. A railway company is building a new station between two existing ones. It asked the public to suggest names, and the most popular suggestion, by a wide margin, was the old name of the neighborhood. The company then announced a completely different name, one that includes the name of a shopping center it owns nearby. People were angry. Were they right to be?
+Mina: I think so. If you ask people for their opinion and then ignore it, you shouldn't be surprised when they get upset. {{(1) It would have been more honest not to ask at all than to ask and then behave as though the answers had never been given.}}
+Arjun: I see it differently. The company never promised to choose the most popular name. It's a private company, it paid for the station, and the name is part of its business. Nobody votes on what a shop calls itself.
+Sofia: But a station isn't quite like a shop, is it? Its name goes on maps and road signs. People will give it as their address for the next hundred years. In that sense, the name belongs to everyone who has to use it.
+Professor Hale: Arjun, does that distinction work for you?
+Arjun: [ A ] A station name does become a public thing in a way that a shop's name doesn't. Still, I'm not sure the public should have the final word. Popular choices aren't always good ones. The old neighborhood name is hard to read, even for people who live there.
+Mina: That's an argument for explaining the decision, not for hiding it. The company gave no reasons at all.
+Professor Hale: So your complaint, Mina, is less about the result than about the process.
+Mina: Yes. I could accept a name I don't like if I understood how it was chosen.
+Sofia: Could there be a middle way? The company could have picked three names it could live with and let people choose among them.
+Arjun: I'd support that. The company keeps control over what is possible, and the public still makes a real choice.
+Professor Hale: Good. Notice that nobody here has defended the company's actual behavior, not even Arjun, who defended its rights. For next week, find another case in which an organization asked for opinions it was not prepared to follow.`,
+    [
+      C("blank-a", 2, U.vocab, "空所［ A ］に入る最も適切なものを選べ。", ["I have to admit it does.", "I couldn't care less.", "That's beside the point.", "You must be joking."], [
+        "正解。教授の does that distinction work for you? に「みとめざるをえない」と答え、次の文で Sofia の区別を受け入れている。",
+        "「まったくどうでもいい」では、次の文で区別をみとめる流れと合わない。",
+        "「それは論点からはずれている」では、次の文と合わない。",
+        "「じょうだんでしょう」は、議論の場にふさわしくなく、次の文とも合わない。",
+      ], "次の文の does become（たしかに〜になる）と合わせる", [
+        ["問い", "does that distinction {{work for you}}?"],
+        ["次の文", "A station name {{does become}} a public thing … → みとめている。Still, で自分の考えにもどる。"],
+      ], K),
+      C("intent", 2, U.chobun, "教員の発言 So your complaint, Mina, is less about the result than about the process. の意図として最も適切なものを選べ。", [
+        "He makes clear what Mina is really objecting to.",
+        "He tells Mina that her complaint is mistaken.",
+        "He asks Arjun to explain the company's reasons.",
+        "He suggests that the name the company chose was a good one.",
+      ], [
+        "正解。Mina の不満が、名前そのものより決め方に向いていることを言い直している。Mina も Yes と答えている。",
+        "So で相手の発言をまとめており、まちがいだとは言っていない。",
+        "Arjun に向けた発言ではない。",
+        "名前のよしあしについては、何も言っていない。",
+      ], "less A than B＝AというよりむしろB", [
+        ["直前", "Mina：The company {{gave no reasons at all}}。"],
+        ["言い直し", "{{result}}（結果）より {{process}}（決め方）。Mina：Yes。"],
+      ]),
+      WY("tr1", 1, 3, U.hikaku, "意見を求めておきながら、その答えがまるで出されなかったかのようにふるまうよりは、はじめから何もたずねないほうが、もっと誠実だっただろう。", [
+        ["It would have been more honest not to ask … than to ask … の比較と仮定を訳す", 4, ["ほうが", "だっただろう"]],
+        ["not to ask at all を「何もたずねない」と訳す", 3, ["たずねない", "聞かない", "求めない"]],
+        ["behave as though the answers had never been given を訳す", 3, ["かのように", "ふるまう"]],
+      ], "It は形式主語。not to ask と to ask … の比較", [
+        ["比較", "more honest {{not to ask at all}} than {{to ask and then behave}} …。"],
+        ["as though", "{{as though}} the answers {{had never been given}}：実際は出されたのに、出されなかったかのように。"],
+      ]),
+      WS("arjun", 3, "Arjun が、駅名が公共のものだとみとめたあとも、利用者に最終的な決定をまかせることに賛成しないのはなぜか。説明せよ。", 60,
+        "人気のある案がいつもよい案とはかぎらず、実際に昔の地名は住民にとっても読みにくいから。", [
+          ["人気のある案がよい案とはかぎらない", 5, ["人気", "かぎらない"]],
+          ["昔の地名は、住んでいる人にも読みにくい", 5, ["読みにく"]],
+        ], "Still, のあとの2文をまとめる", [
+          ["一般論", "{{Popular choices aren't always good ones.}}"],
+          ["具体例", "The old neighborhood name is {{hard to read}}, even for people who live there。"],
+        ]),
+      WE("summary", "Sofia が出した「中間の案」と、Arjun がそれを支持する理由を英語でまとめよ。",
+        "Sofia suggests that the company should have chosen three names it could accept and let the public choose among them. Arjun supports this because the company would keep control over the possible names while the public would still make a real choice.",
+        weRubric(["Sofia", "three names", "choose", "Arjun", "control", "real choice"]), "案と、支持の理由を because でつなぐ", [
+          ["Sofia", "会社が受け入れられる{{3つの名前}}を出し、人々が{{その中から選ぶ}}。"],
+          ["Arjun", "会社は{{選べる範囲}}をにぎり、人々は{{本当に選べる}}。"],
+        ]),
+      C("match", 2, U.chobun, "本文の内容と一致するものを選べ。", [
+        "The company gave no explanation for the name it announced.",
+        "The company had promised to use the most popular name.",
+        "Sofia thinks that a station name is no different from a shop name.",
+        "Arjun believes that the company behaved well in every respect.",
+      ], [
+        "正解。Mina：The company gave no reasons at all。",
+        "Arjun：The company never promised to choose the most popular name。",
+        "Sofia は a station isn't quite like a shop と、ちがいを述べている。",
+        "教授が、Arjun でさえ会社の実際のふるまいは弁護していない、とまとめている。",
+      ], "「権利を弁護する」と「ふるまいを弁護する」を区別する", [
+        ["根拠", "{{gave no reasons at all}}。"],
+        ["誤りの確認", "Arjun は会社の{{権利}}を弁護したが、{{ふるまい}}は弁護していない。"],
+      ]),
+    ],
+  ),
+  reading(
+    3,
+    "night-library",
+    "図書館を夜どおし開けるかをめぐる議論",
+    TALK_LEAD,
+    "Seminar: Should the Library Stay Open All Night?",
+    `Professor Lund: The student council has asked the university to keep the main library open twenty-four hours a day during exam periods. The university has refused, mainly for reasons of cost and student health. I'd like to hear what you think.
+Daniel: I signed the request. I share a small apartment with two other people, and it's noisy until late. The library is the only place where I can concentrate. When it closes at ten, my studying is over for the day.
+Yui: I understand that, but I'm not sure staying open all night is the answer. {{(1) If the library never closed, some students would feel that they ought to be there at three in the morning simply because others were.}} I've seen that happen with friends at another university. Nobody decided to stop sleeping. It just became normal.
+Amara: Isn't that their own choice, though? We're adults. The university doesn't tell us when to go to bed.
+Yui: It doesn't, but it does shape what feels normal. A building with its lights on all night sends a message.
+Professor Lund: Amara, what do you make of that?
+Amara: [ A ] I hadn't thought of a building as sending a message. But Daniel's problem is still real. He isn't asking to study at three in the morning. He's asking for a quiet place after ten.
+Daniel: That's right. Honestly, if it stayed open until midnight, that would be enough for me.
+Professor Lund: So what Daniel needs and what the council asked for are not quite the same thing.
+Yui: Then maybe the council asked for too much. A request for two more hours would cost far less, and it wouldn't raise the health question in the same way.
+Amara: And the university might have found it harder to say no.
+Daniel: I'd be happy to help rewrite the request. I'd also add that the extra hours should be for silent study only, with no group rooms, so fewer staff would be needed.
+Professor Lund: That sounds like a proposal. Before you send it, try to state the university's two objections as fairly as you can, and check whether your new version actually answers them.`,
+    [
+      C("blank-a", 2, U.vocab, "空所［ A ］に入る最も適切なものを選べ。", ["I suppose she has a point.", "I couldn't disagree more.", "That's what I said earlier.", "It doesn't matter either way."], [
+        "正解。次の文で「建物がメッセージを送るとは考えていなかった」と、Yui の指摘をみとめている。",
+        "「まったく反対だ」では、次の文と合わない。",
+        "Amara は前に、そのようなことは言っていない。",
+        "「どちらでもかまわない」では、次の文で考えを改める流れと合わない。",
+      ], "次の文の I hadn't thought of … と合わせる", [
+        ["問い", "what do you make of that?（それをどう思うか）"],
+        ["次の文", "{{I hadn't thought of}} a building as sending a message → 相手の指摘をみとめる。"],
+      ], K),
+      C("intent", 2, U.chobun, "教員の発言 So what Daniel needs and what the council asked for are not quite the same thing. の意図として最も適切なものを選べ。", [
+        "He points out a gap between the request and the actual need.",
+        "He criticizes Daniel for having signed the request.",
+        "He shows that he agrees with the university's refusal.",
+        "He asks the students to stop discussing the council.",
+      ], [
+        "正解。Daniel に必要なのは「10時のあとの静かな場所」で、要望は「24時間」。そのずれを指摘している。",
+        "Daniel を責めてはいない。",
+        "大学の判断に賛成だとは言っていない。",
+        "議論をやめさせてはいない。このあと、要望を書き直す話に進む。",
+      ], "what A needs と what B asked for の対比", [
+        ["Daniel", "{{until midnight}} … would be enough for me。"],
+        ["要望", "{{twenty-four hours a day}} → 同じではない。"],
+      ]),
+      WY("tr1", 1, 3, U.kateiho, "もし図書館がけっして閉まらないとしたら、ただほかの人がそこにいるというだけの理由で、午前3時にそこにいなければならないと感じる学生も出てくるだろう。", [
+        ["If the library never closed, … would feel … の仮定法過去を訳す", 4, ["としたら", "だろう"]],
+        ["feel that they ought to be there を「そこにいなければならないと感じる」と訳す", 3, ["いなければ", "いるべき"]],
+        ["simply because others were を「ほかの人がいるというだけで」と訳す", 3, ["ほかの人", "だけ"]],
+      ], "others were のあとに there が省かれている", [
+        ["仮定", "{{If}} the library {{never closed}}, some students {{would feel}} …。"],
+        ["省略", "simply because others {{were (there)}}：ほかの人がいるというだけで。"],
+      ]),
+      WS("yui", 3, "Yui が、図書館を夜どおし開けることに賛成しないのはなぜか。説明せよ。", 80,
+        "夜どおし明かりのついた建物が、夜中まで勉強するのがふつうだという空気をつくり、ほかの人がいるというだけで、ねむらずに残る学生が出るから。", [
+          ["大学（建物）が、何をふつうと感じるかを形づくる", 5, ["ふつう", "空気", "当たり前"]],
+          ["ほかの人がいるからと、夜中まで残る学生が出る", 5, ["ほかの人", "夜中", "ねむら"]],
+        ], "下線部(1)と、sends a message の発言をまとめる", [
+          ["一点目", "some students would feel that they {{ought to be there}} … simply because others were。"],
+          ["二点目", "it does {{shape what feels normal}}。A building with its lights on all night {{sends a message}}。"],
+        ]),
+      WE("summary", "議論の結果、学生たちが考えた新しい要望の内容と、その利点を英語でまとめよ。",
+        "The students decide to ask for only two more hours, until midnight, for silent study without group rooms. This would cost much less, need fewer staff, and avoid the health problem, so the university would find it harder to refuse.",
+        weRubric(["two more hours", "midnight", "silent", "cost", "staff", "health"]), "内容（何をたのむか）→ 利点（なぜ通りやすいか）の順", [
+          ["内容", "{{2時間}}の延長（真夜中まで）・{{静かに勉強するだけ}}。"],
+          ["利点", "{{費用}}と{{職員}}が少ない・{{健康}}の問題が起きにくい → ことわりにくい。"],
+        ]),
+      C("match", 2, U.chobun, "本文の内容と一致するものを選べ。", [
+        "Daniel says that keeping the library open until midnight would be enough for him.",
+        "Daniel wants to study in the library at three in the morning.",
+        "The university refused the request only because of the cost.",
+        "Amara thinks that the university should decide when students go to bed.",
+      ], [
+        "正解。Daniel：if it stayed open until midnight, that would be enough for me。",
+        "Amara：He isn't asking to study at three in the morning。",
+        "理由は cost and student health の2つ。",
+        "Amara：The university doesn't tell us when to go to bed. と、自分で決めることだと述べている。",
+      ], "only のような言いすぎの語に注意する", [
+        ["根拠", "{{until midnight}} … would be enough。"],
+        ["誤りの確認", "大学の理由は{{2つ}}（cost・health）。"],
+      ]),
+    ],
+  ),
 ];
 
 // =====================================================================
