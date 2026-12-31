@@ -45,6 +45,9 @@ export const SAVE_ITEMS = [
   { key: "aoharu-course-today", label: "直前コース（きょうの分）" },
   { key: "aoharu.kyoto.stamp.v1", label: "京都スタンプ" },
   { key: "aoharu_fuyu_v1", label: "冬期講習（スタンプと修了証）" },
+  // プラスルームの部屋で決めたもの（lib/plus/goal.ts。えらんだもの・日付・数字だけ。自由に書いた文は入っていない）
+  { key: "aoharu.plus.goal.v1", label: "めあて（テストの日・範囲・目標点）" },
+  { key: "aoharu.plus.focus.v1", label: "集中タイマーの記録" },
 ] as const;
 
 export type SaveKey = (typeof SAVE_ITEMS)[number]["key"];

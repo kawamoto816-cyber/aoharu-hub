@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
+import { PlusRoom } from "@/components/plus/PlusRoom";
 import { SaveStatus } from "@/components/plus/SaveStatus";
+import type { DashData } from "@/lib/gakko/dashboard";
 import { PLUS } from "@/lib/plus/config";
 import { PREVIEW_KEY } from "@/lib/plus/save";
 import { untilLabel, viaLabel, type PlusVia } from "@/lib/plus/rules";
 
-// /plus の入口（とびら）。いまの状態（使えるか・いつまでか）を出す。ダッシュボードの本体は、このあとここに入る（docs/plus-room.md の作る順番）。
+// /plus の入口（とびら）。いまの状態（使えるか・いつまでか）を見て、開いていれば部屋（components/plus/PlusRoom.tsx）を出す。
 // 生徒が見る画面なので、値段と申し込みは出さない。
 
 interface Me {
@@ -22,7 +24,7 @@ const card = "rounded-[20px] border-2 border-[#15172B] bg-white p-5 shadow-[5px_
 const btn = "inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[14px] border-2 border-[#15172B] bg-[#FFE45C] px-6 text-[15.5px] font-black text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]";
 const sub = "inline-flex min-h-[44px] items-center justify-center rounded-[14px] border-2 border-[#15172B] bg-white px-5 text-[14px] font-black text-[#15172B] no-underline";
 
-export function PlusHome({ preview }: { preview: boolean }) {
+export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: DashData; oshieru: string[] }) {
   const [me, setMe] = useState<Me | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -67,13 +69,33 @@ export function PlusHome({ preview }: { preview: boolean }) {
   };
 
   const a = me?.access ?? null;
+  const notice = preview && (
+    <p className="m-0 rounded-[12px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] px-3 py-2 text-[12.5px] font-bold leading-relaxed">公開の前の確認用です。このページは、管理者にだけ見えています。</p>
+  );
+
+  // とびらが開いている：部屋（ダッシュボード）を出す
+  if (me?.signedIn && a?.ok)
+    return (
+      <div className="mx-auto max-w-[860px]">
+        {notice}
+        <div className="mb-3 mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h1 className="m-0 text-[22px] font-black leading-tight">
+            {PLUS.name}
+            <span className="ml-2 text-[12.5px] font-bold text-[#3A3D55]">{PLUS.tagline}</span>
+          </h1>
+          <p className="m-0 text-[12px] font-bold text-[#11643A]">
+            とびらは、開いています：{viaLabel(a.via)}
+            {a.endsAt ? `（${untilLabel(a.endsAt)}）` : ""}
+          </p>
+        </div>
+        <PlusRoom data={data} oshieru={oshieru} nick={me.member?.nick || null} memberGrade={me.member?.grade || null} />
+        <SaveStatus />
+      </div>
+    );
+
   return (
     <div className="mx-auto max-w-[720px]">
-      {preview && (
-        <p className="m-0 rounded-[12px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] px-3 py-2 text-[12.5px] font-bold leading-relaxed">
-          公開の前の確認用です。このページは、管理者にだけ見えています。
-        </p>
-      )}
+      {notice}
       <h1 className="m-0 mt-4 text-center text-[28px] font-black leading-tight">{PLUS.name}</h1>
       <p className="m-0 mt-1.5 text-center text-[14.5px] font-bold text-[#3A3D55]">{PLUS.tagline}</p>
 
@@ -95,26 +117,6 @@ export function PlusHome({ preview }: { preview: boolean }) {
                 中の見本を見る
               </Link>
             </div>
-          </>
-        )}
-
-        {me?.signedIn && a?.ok && (
-          <>
-            <p className="m-0 text-[12.5px] font-black text-[#11643A]">とびらは、開いています</p>
-            <h2 className="m-0 mt-0.5 text-[20px] font-black leading-snug">
-              {me.member?.nick ? `${me.member.nick}さんの部屋` : "あなたの部屋"}
-            </h2>
-            <p className="m-0 mt-1.5 text-[14px] font-bold leading-relaxed text-[#3A3D55]">
-              {viaLabel(a.via)}
-              {a.endsAt ? `（${untilLabel(a.endsAt)}）` : ""}
-            </p>
-            <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#5A5D73]">部屋の中（ステータス・クエスト・学習歴・図鑑・作戦室・道具）は、いま作っています。形は、見本で見られます。</p>
-            <div className="mt-3">
-              <Link href="/learn/myjuku" className={sub}>
-                中の見本を見る
-              </Link>
-            </div>
-            <SaveStatus />
           </>
         )}
 

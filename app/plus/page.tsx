@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { PlusHome } from "@/components/plus/PlusHome";
+import { gakkoData } from "@/lib/gakko";
+import type { DashData } from "@/lib/gakko/dashboard";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
+import { hasUnitMoshi } from "@/lib/moshi/unit";
+import { OSHIERU_UNITS } from "@/lib/oshieru";
 import { PLUS } from "@/lib/plus/config";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
@@ -19,9 +23,12 @@ export const metadata: Metadata = {
 
 export default async function PlusPage() {
   if (!TOC_LIVE.plusRoom && !(await isAdminUser().catch(() => ({ ok: false }))).ok) notFound();
+  // 単元の情報（名前・教科・学年）と、単元模試・オシエルのある単元は、ここ（サーバー）で引いて部屋へ渡す（あたらしいがっこうのダッシュボードと同じ形）
+  const base = gakkoData();
+  const data: DashData = { ...base, moshi: Object.keys(base.units).filter(hasUnitMoshi) };
   return (
     <LearnShell crumbs={[{ href: "/learn", label: "まなぶ" }, { label: PLUS.name }]}>
-      <PlusHome preview={!TOC_LIVE.plusRoom} />
+      <PlusHome preview={!TOC_LIVE.plusRoom} data={data} oshieru={OSHIERU_UNITS} />
     </LearnShell>
   );
 }
