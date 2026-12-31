@@ -5,6 +5,7 @@ import { useState } from "react";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { PLUS, PLUS_AI } from "@/lib/plus/config";
 import { PAY_PLANS, planPrice, untilLabel, viaLabel, yen, type PayPlan, type PlusVia } from "@/lib/plus/rules";
+import { sampleText } from "@/lib/plus/weekly";
 
 // アオハル プラスルームの、保護者の方のページ（app/plus/hogosha/page.tsx）。値段と申し込みは、ここだけに出す。
 // 書くのは、事実だけ（順位・合格・成績の向上を約束する言葉は書かない。ほかの会社の名前は出さない）。「無料」と書くところには、「一部の機能は有料」を添える。
@@ -39,6 +40,8 @@ const small = "m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]";
 const btn = "inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-[#1533B8] px-6 text-[15px] font-black text-white no-underline disabled:opacity-50";
 const sub = "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-5 text-[14px] font-black text-[#15172B] no-underline disabled:opacity-50";
 const day = (iso: string | null) => untilLabel(iso).replace(/まで$/, "");
+/** 週のまとめのメールの見本（lib/plus/weekly.ts と同じ文） */
+const WEEKLY_TEXT = sampleText();
 /** 家族プランで、申し込んだアカウントのほかに使える人数 */
 const FAMILY_MORE = PLUS.familyKids - 1;
 
@@ -316,6 +319,7 @@ const FAQ: [string, string][] = [
   ["先生はいますか", "人の先生はいません。教材と、記録・めあてのしくみを提供するサービスです。学習の結果を、お約束するものではありません。"],
   ["お試しの途中で申し込むと、どうなりますか", `お申し込みの日が、1回目のお支払いの日になります（お試しの残りの日数は、あとに足されません）。お試しが終わってから申し込んでも、記録はそのまま続きから使えます（終わったあとも${PLUS.keepDays}日とっておきます）。`],
   ["子どもの個人情報は、どうなりますか", "聞くのは、ニックネームと学年だけです。本名・学校名は聞きません。サーバーに保存するのは、学習の記録（どの単元を読んだか・模試の点・まちがえた問題と、記述の問題に書いた答え・めあての日と点 など）です。部屋の「自由に書く欄」（作戦・やりたいこと・ふりかえり・めざす学校）は、端末の中だけに残り、サーバーには送りません。"],
+  ["週のまとめのメールには、何が書かれますか", "月曜の朝に、前の週（月曜〜日曜）の、学習した日数・読んだ授業の数と名前（5つまで）・受けた模試やテストの回数・集中タイマーの時間が届きます。点数、まちがえた問題、お子さんが書いた文、めあては入りません。評価や注意の言葉も入りません。記録が無かった週は、はじめの1回だけお知らせして、そのあとはお休みします。設定ページで、いつでも止められます。"],
   ["きょうだいで使えますか", `家族プラン（月${yen(PLUS.price.family)}円・税込）は、お子さん${PLUS.familyKids}人まで使えます。お子さんごとに、別のアカウント（別のメールアドレス）で登録し、お申し込みのあとに設定ページで出せる「きょうだい用のコード」を、それぞれのアカウントで入れてください。月払いから家族プランへは、設定ページで変えられます。`],
   ["解約は、どこからできますか", "お申し込みのあとに届くメールの「設定ページ」のリンクから、いつでもできます。メールが見つからないときは、このページから、リンクを送り直せます。"],
 ];
@@ -369,7 +373,7 @@ export function ParentPage({ view }: { view: ParentView }) {
           {[
             ["記録が残る", "読んだ授業・模試の点・まちがえた問題などの記録を、サーバーに写します。スマホでもパソコンでも、ログインすると続きから使えます。"],
             ["めあてと作戦の部屋", "テストの日・範囲・目標点を決めると、きょうやること（クエスト）が自動で出ます。点のうつりかわりは、前の自分とだけくらべます。順位はありません。"],
-            ["今週のまとめ", "学習した日・読んだ授業・受けた模試の数を、事実と数字だけでまとめます。評価や注意の言葉は入りません。"],
+            ["週のまとめ", "学習した日・読んだ授業・受けた模試の数を、事実と数字だけでまとめます。お子さんの部屋に出るほか、週に1回、保護者の方にメールで届きます。評価や注意の言葉は入りません。"],
           ].map(([t, d]) => (
             <li key={t} className="list-none rounded-[12px] bg-[#F7F6F1] p-3">
               <p className="m-0 text-[14.5px] font-black">{t}</p>
@@ -377,6 +381,13 @@ export function ParentPage({ view }: { view: ParentView }) {
             </li>
           ))}
         </ul>
+        <div className="mt-3 rounded-[12px] border border-[#D4D2C6] p-3">
+          <p className="m-0 text-[13.5px] font-black">週のまとめのメール（見本。数字は架空です）</p>
+          <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#5A5D73]">
+            お申し込みのあるアカウントには、月曜の朝に、前の週のまとめが保護者の方に届きます。入っているのは、数だけです。点数や、お子さんが書いた文は、入りません。設定ページで、いつでも止められます。
+          </p>
+          <pre className="m-0 mt-2 overflow-x-auto whitespace-pre-wrap rounded-[10px] bg-[#F7F6F1] p-3 font-sans text-[13px] leading-[1.8] text-[#2A2D45]">{WEEKLY_TEXT}</pre>
+        </div>
         {/* せまい画面：行ごとに、2つをならべて書く */}
         <dl className="m-0 mt-3 grid gap-2 sm:hidden">
           {rows.map(([a, b, c]) => (

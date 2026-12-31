@@ -8,6 +8,7 @@ import { trialEndsFor, type PlusRecord } from "./rules";
 //   plus_key:<鍵>           → ユーザーID（保護者の方の設定ページのリンクから引く）
 //   plus_sub:<契約のID>      → ユーザーID（Stripe の通知から引く）
 //   plus_subs               → 月払いの契約がある（あった）ユーザーIDの一覧（毎日の定時処理が見る）
+//   plus_mails              → 保護者の方の送り先があるユーザーIDの一覧（週のまとめを送るときに見る。1年パスだけの人も入る）
 //   plus_apply:<id>         → 申し込みの控え（支払いの前）
 //   plus_once:<名前>         → 1回だけの印
 //   plus_sent:<契約のID>     → 申し込みの控えのメールを送った時刻
@@ -93,10 +94,26 @@ export async function listSubUsers(): Promise<string[]> {
   }
 }
 
+/** 保護者の方の送り先があるアカウントの一覧（週のまとめを送るときに見る） */
+export async function listMailUsers(): Promise<string[]> {
+  const raw = await getSetting("plus_mails");
+  if (!raw) return [];
+  try {
+    const v = JSON.parse(raw) as unknown;
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
 /** 記録を保存して、鍵と契約から引けるようにする */
 export async function registerPlus(rec: PlusRecord): Promise<void> {
   await savePlus(rec);
   if (rec.key) await setSetting(`plus_key:${rec.key}`, rec.userId);
+  if (rec.mail) {
+    const mails = await listMailUsers();
+    if (!mails.includes(rec.userId)) await setSetting("plus_mails", JSON.stringify([...mails, rec.userId]));
+  }
   if (rec.sub) {
     await setSetting(`plus_sub:${rec.sub.subId}`, rec.userId);
     const list = await listSubUsers();
