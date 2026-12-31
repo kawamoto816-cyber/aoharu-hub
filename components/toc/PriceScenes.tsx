@@ -43,6 +43,12 @@ export function PriceScenes({
           ),
         )}
       </div>
+      {/* アオハル プラスルームの公開のあと：同じ「月500円」のカードが2つ並ぶので、べつべつの料金ではないと書く（2026-12-31） */}
+      {mimamoriMoved() && list.filter((s) => s.key === "nyushi" || s.key === "jishu").length > 1 && (
+        <p className="m-0 mt-3 rounded-[12px] border-[1.5px] border-[#15172B] bg-[#FFFBE6] px-3.5 py-2.5 text-[13px] font-bold leading-relaxed text-[#15172B]">
+          「入試直前の伴走」と「見守りの設定」は、どちらも{PLUS.full}（月{PLUS.price.monthly.toLocaleString("ja-JP")}円・税込）にふくまれます。べつべつの料金では、ありません。
+        </p>
+      )}
       {/* 同じ「月980円」が2つ並ぶときは、別のものだと書く（2026-12-29） */}
       {list.some((s) => s.key === "docs") && list.some((s) => s.key === "jishu") && (
         <p className="m-0 mt-3 text-[12.5px] leading-relaxed text-[#5A5D75]">

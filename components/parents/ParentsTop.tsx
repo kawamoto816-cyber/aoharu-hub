@@ -6,6 +6,9 @@ import { MiniReport, MiniTry } from "@/components/toc/Minis";
 import { SceneCard } from "@/components/toc/SceneCard";
 import { TrackedLink } from "@/components/TrackedLink";
 import { trackEvent } from "@/lib/analytics";
+import { OnePage } from "@/components/toc/OnePage";
+import { PriceMap } from "@/components/toc/PriceMap";
+import type { PriceMapData } from "@/lib/toc/price-map";
 import { GRADES, isGrade, type Grade, type Scene } from "@/lib/toc/scenes";
 
 // 保護者の方へ（新しい形）の、最初の画面（2026-12-28。じゅんさん OK）。
@@ -24,6 +27,8 @@ export interface GradeView {
   none: string | null;
   /** ③の下に小さく書く文 */
   note: string;
+  /** 料金の図の、プラスルームの箱の下に出す「お子さんの画面を見る」（新しい料金の図のときだけ使う） */
+  kidLinks?: { label: string; href: string }[];
 }
 
 export interface ParentsTopData {
@@ -32,6 +37,8 @@ export interface ParentsTopData {
   reportHref: string;
   /** お子さんに送る文 */
   message: string;
+  /** 新しい料金の図と「1枚でわかる」に出す値（アオハル プラスルームの公開のあとだけ。それまでは null で、前の形のまま） */
+  map?: PriceMapData | null;
 }
 
 const card = "rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-4 shadow-[4px_4px_0_#15172B] sm:p-5 print:shadow-none";
@@ -75,6 +82,31 @@ export function ParentsTop({ data }: { data: ParentsTopData }) {
     }
   }
 
+  // お子さんに送るボタン（LINE・コピー）と、先に自分で見るリンク
+  const sendButtons = (
+    <>
+      <a
+        href={`https://line.me/R/share?text=${encodeURIComponent(data.message)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackEvent("share_to_child", { method: "line", grade, place: "parents_top" })}
+        className="flex min-h-[52px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-[#06C755] px-4 text-[15px] font-black text-white no-underline"
+      >
+        LINEで、お子さんに送る
+      </a>
+      <button type="button" onClick={copy} className="flex min-h-[52px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 text-[15px] font-black text-[#15172B]">
+        {copied ? "コピーしました" : "文をコピーする"}
+      </button>
+      <Link
+        href={`/learn/lecture/${data.grades[grade].sample.unit}`}
+        onClick={() => trackEvent("parents_cta_click", { target: "sample_unit", grade })}
+        className="flex min-h-[52px] items-center justify-center px-2 text-[14px] font-black text-[#15172B] underline underline-offset-2"
+      >
+        先に、自分で1単元見てみる →
+      </Link>
+    </>
+  );
+
   return (
     <div className="bg-[#FBF8EE] text-[#15172B] print:bg-white">
       <section className="mx-auto max-w-4xl px-4 pb-6 pt-14 sm:px-6 sm:pt-16">
@@ -85,8 +117,19 @@ export function ParentsTop({ data }: { data: ParentsTopData }) {
           払うのは、<span className="bg-[linear-gradient(transparent_62%,#FFE45C_62%)]">必要なときだけ。</span>
         </h1>
         <p className="m-0 mt-3 max-w-2xl text-[14.5px] leading-[1.85] text-[#3A3D55]">
-          小学校から高校までの授業・テスト・プリントは、無料です（一部の機能は有料）。有料になるのは、下の「お金がかかる場面」だけ。申し込まないかぎり、請求はありません。登録はメールアドレスだけで、カードの登録は要りません。
+          小学校から高校までの授業・テスト・プリントは、無料です（一部の機能は有料）。有料になるのは、下の「{data.map ? "料金のしくみ" : "お金がかかる場面"}」{data.map ? "にあるもの" : ""}だけ。申し込まないかぎり、請求はありません。登録はメールアドレスだけで、カードの登録は要りません。
         </p>
+
+        {data.map && (
+          <p className="m-0 mt-3 flex flex-wrap gap-2 print:hidden">
+            <a href="#hajimekata" className="inline-flex min-h-[44px] items-center rounded-full border-2 border-[#15172B] bg-[#FFE45C] px-4 text-[13.5px] font-black text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]">
+              1枚でわかる：はじめ方 ↓
+            </a>
+            <a href={`#oya-ryokin-${grade}`} className="inline-flex min-h-[44px] items-center rounded-full border-2 border-[#15172B] bg-white px-4 text-[13.5px] font-black text-[#15172B] no-underline">
+              料金のしくみ（図）↓
+            </a>
+          </p>
+        )}
 
         <p id="gakunen-h" className="m-0 mt-5 text-[15px] font-black">
           お子さんの学年
@@ -166,25 +209,44 @@ export function ParentsTop({ data }: { data: ParentsTopData }) {
               </div>
             </div>
 
-            <div className={card}>
-              <h2 className={h2}>
-                <span className={num}>3</span>お金がかかるのは、この場面だけ
-              </h2>
-              {v.none && <p className="m-0 mt-3 rounded-[12px] bg-[#E7F6EC] px-3.5 py-3 text-[13.5px] font-bold leading-relaxed">{v.none}</p>}
-              {v.scenes.length > 0 && (
-                <div className="mt-3 grid gap-2.5 md:grid-cols-2">
-                  {v.scenes.map((s) => (
-                    <SceneCard key={s.key} scene={s} face="parent" place={`parents_${g.key}`} />
-                  ))}
-                </div>
-              )}
-              <p className="m-0 mt-2.5 text-[12px] leading-relaxed text-[#5A5D75]">{v.note}</p>
-            </div>
+            {data.map ? (
+              // アオハル プラスルームの公開のあと：場面ごとのカードのかわりに、料金の図（0円の土台＋必要な人だけ）。学年で、関係するものだけ出す
+              <div id={`oya-ryokin-${g.key}`} className={`${card} scroll-mt-16`}>
+                <h2 className={h2}>
+                  <span className={num}>3</span>料金のしくみ（図）
+                </h2>
+                <PriceMap d={data.map} face="parent" grade={g.key} wide bare kidLinks={v.kidLinks} className="mt-2.5" />
+                <p className="m-0 mt-2.5 text-[12px] leading-relaxed text-[#5A5D75]">{v.note}</p>
+              </div>
+            ) : (
+              <div className={card}>
+                <h2 className={h2}>
+                  <span className={num}>3</span>お金がかかるのは、この場面だけ
+                </h2>
+                {v.none && <p className="m-0 mt-3 rounded-[12px] bg-[#E7F6EC] px-3.5 py-3 text-[13.5px] font-bold leading-relaxed">{v.none}</p>}
+                {v.scenes.length > 0 && (
+                  <div className="mt-3 grid gap-2.5 md:grid-cols-2">
+                    {v.scenes.map((s) => (
+                      <SceneCard key={s.key} scene={s} face="parent" place={`parents_${g.key}`} />
+                    ))}
+                  </div>
+                )}
+                <p className="m-0 mt-2.5 text-[12px] leading-relaxed text-[#5A5D75]">{v.note}</p>
+              </div>
+            )}
           </section>
         );
       })}
 
-      <section className="mx-auto max-w-4xl px-4 pb-10 sm:px-6">
+      <section id="hajimekata" className="mx-auto max-w-4xl scroll-mt-16 px-4 pb-10 sm:px-6">
+        {data.map ? (
+          // アオハル プラスルームの公開のあと：「はじめ方」を、1枚の図に（送る → 1単元 → カード → 登録 → メール → つづけるかを決める）。送る文とボタンは、その下に
+          <OnePage face="parent" d={data.map} wide>
+            <p className="m-0 text-[14px] font-black">1 で、お子さんに送る文</p>
+            <p className="m-0 mt-1.5 rounded-[12px] border border-[#15172B]/20 bg-[#FBF8EE] px-3 py-2.5 text-[13px] leading-relaxed">{data.message}</p>
+            <div className="mt-2.5 grid gap-2 sm:grid-cols-[1fr_1fr_auto] print:hidden">{sendButtons}</div>
+          </OnePage>
+        ) : (
         <div className="rounded-[18px] border-[1.5px] border-[#15172B] bg-[#FFE45C] p-4 sm:p-5 print:bg-white">
           <h2 className="m-0 text-[17px] font-black">はじめ方</h2>
           <ol className="m-0 mt-2 grid list-none gap-1.5 p-0 text-[13.5px] font-bold leading-relaxed sm:grid-cols-3">
@@ -198,28 +260,9 @@ export function ParentsTop({ data }: { data: ParentsTopData }) {
             ))}
           </ol>
           <p className="m-0 mt-3 rounded-[12px] bg-white px-3 py-2.5 text-[13px] leading-relaxed">{data.message}</p>
-          <div className="mt-2.5 grid gap-2 sm:grid-cols-[1fr_1fr_auto] print:hidden">
-            <a
-              href={`https://line.me/R/share?text=${encodeURIComponent(data.message)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("share_to_child", { method: "line", grade, place: "parents_top" })}
-              className="flex min-h-[52px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-[#06C755] px-4 text-[15px] font-black text-white no-underline"
-            >
-              LINEで、お子さんに送る
-            </a>
-            <button type="button" onClick={copy} className="flex min-h-[52px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 text-[15px] font-black text-[#15172B]">
-              {copied ? "コピーしました" : "文をコピーする"}
-            </button>
-            <Link
-              href={`/learn/lecture/${data.grades[grade].sample.unit}`}
-              onClick={() => trackEvent("parents_cta_click", { target: "sample_unit", grade })}
-              className="flex min-h-[52px] items-center justify-center px-2 text-[14px] font-black text-[#15172B] underline underline-offset-2"
-            >
-              先に、自分で1単元見てみる →
-            </Link>
-          </div>
+          <div className="mt-2.5 grid gap-2 sm:grid-cols-[1fr_1fr_auto] print:hidden">{sendButtons}</div>
         </div>
+        )}
         <p className="m-0 mt-3 text-[12.5px] leading-relaxed text-[#3A3D55] print:hidden">
           塾・学校の先生は、
           <Link href="/donyu" className="font-bold text-[#1533B8] underline underline-offset-2">

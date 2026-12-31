@@ -6,6 +6,7 @@ import { MiniTry } from "@/components/toc/Minis";
 import { SceneCard } from "@/components/toc/SceneCard";
 import { trackEvent } from "@/lib/analytics";
 import { sendStartEvent, type StartVariant } from "@/lib/start/ab";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import type { Grade, Scene } from "@/lib/toc/scenes";
 
 // /start の D 案「えらぶ形」（2026-12-28 じゅんさん OK の提案）。
@@ -98,14 +99,19 @@ export function StartChooser({ d, v }: { d: ChooserData; v: StartVariant }) {
   return (
     <>
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">アオハルOS ／ はじめての方へ</p>
-      <h1 className="m-0 mt-1 text-[28px] font-black leading-[1.35] sm:text-[36px]">
+      {/* 幅 360 の画面で「小・中・高の授業とテスト。」（13字）が、はみ出していた（28px × 13字）。せまい画面では、幅に合わせて小さくする */}
+      <h1 className="m-0 mt-1 text-[min(28px,6.9vw)] font-black leading-[1.35] sm:text-[36px]">
         <span className="whitespace-nowrap">小・中・高の授業とテスト。</span>
         <wbr />
         <span className="whitespace-nowrap">
           無料で、<span className="bg-[linear-gradient(transparent_62%,#FFE45C_62%)]">きょうから。</span>
         </span>
       </h1>
-      <p className="m-0 mt-3 text-[15px] leading-[1.9] text-[#3A3D55]">登録なしで始められます。お金がかかるのは、受験の書類・面接の添削や、入試直前の伴走など一部だけ。必要になったときに、おうちの人が決められます。</p>
+      <p className="m-0 mt-3 text-[15px] leading-[1.9] text-[#3A3D55]">
+        {TOC_LIVE.plusRoom
+          ? "登録なしで始められます。お金がかかるのは、学習の記録を残して続けるための部屋と、受験の書類・面接の添削だけ。必要になったときに、おうちの人が決められます。"
+          : "登録なしで始められます。お金がかかるのは、受験の書類・面接の添削や、入試直前の伴走など一部だけ。必要になったときに、おうちの人が決められます。"}
+      </p>
 
       <ul className="m-0 mt-4 grid list-none grid-cols-3 gap-2 p-0">
         {[

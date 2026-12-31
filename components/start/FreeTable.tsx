@@ -6,6 +6,9 @@ import { wipeDayLabel } from "@/lib/plus/notice";
 import { JISHU } from "@/lib/station/brand";
 import { paidWatch } from "@/lib/station/paid";
 import type { StartPrice } from "@/lib/toc/start-price";
+import type { PriceMapData } from "@/lib/toc/price-map";
+import { OnePage } from "@/components/toc/OnePage";
+import { PriceMap } from "@/components/toc/PriceMap";
 
 // /start の「無料でできること・有料でできること」の表と、有料の選び方。A・B・C どの案でも同じものを出す。
 
@@ -79,7 +82,116 @@ function Mark({ c }: { c: Cell }) {
   return <>{c}</>;
 }
 
-export function FreeTable({ price }: { price: StartPrice }) {
+// アオハル プラスルームの公開のあとの「こまかい表」（2026-12-31）。料金の3つの箱（lib/toc/price-map.ts）ごとに、列を分ける
+//   （前の表は、プラスルームと Pro を1つの「有料」の列に入れていて、どれを買うと何が使えるのかが読めなかった）。
+type Small = { title: string; note?: string; cols: string[]; rows: [string, ...Cell[]][] };
+const smallTables = (p: StartPrice, m: PriceMapData): Small[] => [
+  {
+    title: "教科の勉強と模試（0円）",
+    cols: ["登録なし", "無料登録"],
+    rows: [
+      ["授業・図解・ドリル・単元模試", true, true],
+      ["さかのぼり（前の学年の原因へ戻る）", true, true],
+      ["公立高校入試模試・共通テスト模試", "1回", "何回でも"],
+      [`${JISHU.name}の「${JISHU.free}」`, "—", true],
+      ...(p.courses.length ? ([["直前コースの診断・作戦表・最初の1週間の計画", "診断の模試は1回まで", true]] as [string, ...Cell[]][]) : []),
+    ],
+  },
+  {
+    title: `${m.plus.name}（月${m.plus.monthly}円・はじめの${m.plus.trialDays}日は0円）`,
+    note: m.plus.wiped ? undefined : `学習の記録が「その日かぎり」になるのは、${m.plus.wipeDay}からです（その前の日までは、いままでどおり、この端末に残ります）`,
+    cols: ["申し込みなし", "プラスルーム（お試し中も）"],
+    rows: [
+      ["学習の記録（読んだ授業・模試の点・まちがいノート）", `その日かぎり（朝${m.plus.wipeHour}時に消えます）`, "残ります（どの端末でも、続きから）"],
+      ["部屋（目標・クエスト・学習歴・図鑑）", "—", true],
+      ["保護者の方へのメール（週のまとめ・見守りの設定）", "—", "保護者の方がメールアドレスを登録すると、届きます"],
+      ...(m.plus.course ? ([["直前コースの、2週目からの伴走", "—", true]] as [string, ...Cell[]][]) : []),
+      ["教科のAI（なぜなぜ先生・ツッコミAI・声で説明）の回数", `1日${m.plus.ai.guest}回ずつ`, `1日${m.plus.ai.plus}回ずつ（合わせて月${m.plus.ai.cap}回まで）`],
+    ],
+  },
+  {
+    title: `受験の書類と面接（1通${m.docs.ticket}円から・主に高校生）`,
+    cols: ["登録なし", "無料登録", m.docs.season ? "Pro・受験シーズンパス" : "Pro"],
+    rows: [
+      ["志望理由書・小論文の添削（AI）", "3つの指摘まで", "月2本（2本目は点数と指摘1つまで）", "何本でも"],
+      ["面接練習（AI）", "—", "月1回（1問の体験と評価レポート）", "何回でも"],
+      ["入試形式の模試の、時間配分の分析", "—", "—", true],
+      [m.plus.name, "—", `お試しの${m.plus.trialDays}日`, "ふくまれます"],
+    ],
+  },
+];
+
+function SmallTable({ t }: { t: Small }) {
+  return (
+    <div className="mt-3 overflow-hidden rounded-[14px] border-[1.5px] border-[#15172B] bg-white first:mt-2">
+      <p className="m-0 bg-[#EEF1FF] px-2.5 py-1.5 text-[12.5px] font-black text-[#1533B8]">{t.title}</p>
+      <table className="w-full table-fixed border-collapse text-[12.5px] leading-snug">
+        <thead>
+          <tr className="border-t-[1.5px] border-[#15172B]/20 bg-[#F7F6F1] text-left align-bottom">
+            <th scope="col" className={t.cols.length === 3 ? "w-[34%] px-2.5 py-1.5" : "w-[40%] px-2.5 py-1.5"}></th>
+            {t.cols.map((c, i) => (
+              <th key={c} scope="col" className={`px-1.5 py-1.5 font-black ${i === t.cols.length - 1 ? "bg-[#FFE45C]" : ""}`}>
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {t.rows.map(([a, ...cs]) => (
+            <tr key={a} className="border-t border-[#15172B]/10 align-top">
+              <th scope="row" className="break-words px-2.5 py-2 text-left font-bold">
+                {a}
+              </th>
+              {cs.map((c, i) => (
+                <td key={i} className={`break-words px-1.5 py-2 ${i === cs.length - 1 ? "bg-[#FFFBE6] font-bold" : ""}`}>
+                  <Mark c={c} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {t.note && <p className="m-0 border-t border-[#15172B]/10 px-2.5 py-1.5 text-[11.5px] leading-relaxed text-[#5A5D73]">{t.note}</p>}
+    </div>
+  );
+}
+
+/** アオハル プラスルームの公開のあとの形：1枚でわかる使い方 → 料金のしくみ（図）→ こまかい表（たたむ） */
+function NewPrice({ price, map }: { price: StartPrice; map: PriceMapData }) {
+  return (
+    <>
+      <OnePage face="start" d={map} className="mt-8" />
+      <section aria-label="料金のしくみ" id="ryokin" className="mt-8 scroll-mt-4">
+        <PriceMap d={map} face="start" />
+        <details className="mt-3 rounded-[14px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] px-3.5 py-1">
+          <summary className="cursor-pointer py-2 text-[14px] font-black marker:text-[#1533B8]">こまかい表で見る（登録なし・無料登録・有料のちがい）</summary>
+          <div className="pb-3">
+            {smallTables(price, map).map((t) => (
+              <SmallTable key={t.title} t={t} />
+            ))}
+            {price.courses.length > 0 && (
+              <p className="m-0 mt-2.5 text-[12.5px] font-bold">
+                直前コースを見る：
+                {price.courses.map((c, i) => (
+                  <span key={c.href}>
+                    {i > 0 && " ／ "}
+                    <Link href={c.href} className="text-[#1533B8] underline">
+                      {c.label}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
+            <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#5A5D73]">値段は、どれも税込です。登録はメールアドレスだけ。カードの登録はいらず、勝手に有料になることはありません。</p>
+          </div>
+        </details>
+      </section>
+    </>
+  );
+}
+
+export function FreeTable({ price, map = null }: { price: StartPrice; /** 新しい料金の図に出す値（アオハル プラスルームの公開のあとだけ。lib/toc/price-map.ts） */ map?: PriceMapData | null }) {
+  if (map) return <NewPrice price={price} map={map} />;
   return (
     <section aria-labelledby="free-h" className="mt-8">
       <h2 id="free-h" className="m-0 text-[19px] font-black">

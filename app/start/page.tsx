@@ -8,6 +8,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 import { siteNumbers } from "@/lib/toc/numbers";
 import { sampleOf } from "@/lib/toc/samples";
 import { scenes } from "@/lib/toc/scenes";
+import { priceMap } from "@/lib/toc/price-map";
 import { startPrice } from "@/lib/toc/start-price";
 
 // /start：はじめての人の入口 (ABC テスト。lib/start/ab.ts)。塾とは名乗らず、授業・演習・模試が無料でそろうことを見せて無料登録へ。
@@ -70,7 +71,9 @@ function chooser(): StartData["chooser"] {
 
 export default async function Start({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
   const { v } = await searchParams;
-  const data: StartData = { jugyo: UNITS.length, lectures: LECTURES.length, today: today(), sample: JUGYO_HOME, price: startPrice(), chooser: chooser() };
+  const pick = chooser();
+  // 新しい料金の図（アオハル プラスルームの公開のあとだけ。それまでは、前の表のまま）
+  const data: StartData = { jugyo: UNITS.length, lectures: LECTURES.length, today: today(), sample: JUGYO_HOME, price: startPrice(), map: TOC_LIVE.plusRoom ? priceMap(pick.numbers.lecture) : null, chooser: pick };
   return (
     <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { label: "はじめての方へ" }]}>
       <StartPage data={data} preview={v} />

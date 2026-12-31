@@ -3,6 +3,8 @@ import { ParentsTop, type GradeView, type ParentsTopData } from "@/components/pa
 import { ParentsLower } from "@/components/parents/Sections";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { reportHref } from "@/lib/report/card";
+import { siteNumbers } from "@/lib/toc/numbers";
+import { priceMap } from "@/lib/toc/price-map";
 import { sampleOf } from "@/lib/toc/samples";
 import { scenesFor, type Grade } from "@/lib/toc/scenes";
 import { TrackedLink } from "@/components/TrackedLink";
@@ -49,12 +51,21 @@ const GETS_PAID = MOVED
 function buildData(jishu: boolean): ParentsTopData {
   const view = (grade: Grade, v: Omit<GradeView, "sample" | "scenes">): GradeView => {
     const scenes = scenesFor(grade, undefined, { jishu });
+    // 料金の図（アオハル プラスルームの公開のあと）の、プラスルームの箱の下に出す「お子さんの画面を見る」。入試直前の伴走は、コースを出している学年だけ
+    const course = scenes.find((s) => s.key === "nyushi-chu" || s.key === "nyushi-ko");
+    const kidLinks = [
+      { label: "あなたの部屋", href: PLUS.path },
+      { label: `自習室の「${JISHU.free}」`, href: JISHU.room },
+      ...(course ? [{ label: course.step.label, href: course.step.href }] : []),
+    ];
     // 場面が1つでもあれば、「有料のコースは、ありません」とは書かない
-    return { sample: sampleOf(grade), scenes, ...v, none: scenes.length ? null : v.none };
+    return { sample: sampleOf(grade), scenes, ...v, none: scenes.length ? null : v.none, kidLinks };
   };
   return {
     reportHref: SAMPLE_REPORT,
     message: CHILD_MESSAGE,
+    // 新しい料金の図と「1枚でわかる」（アオハル プラスルームの公開のあとだけ。それまでは、前の形のまま）
+    map: MOVED ? priceMap(siteNumbers().lecture) : null,
     grades: {
       sho: view("sho", {
         does: [...DOES_COMMON, "単元模試と、印刷できるプリントで、もう一度たしかめる"],
@@ -187,7 +198,9 @@ export function ParentsV2({ preview = false }: { /** 確認用のURL（/parents/
       <nav aria-label="くわしい説明" className="border-t border-slate-200 bg-white py-6 print:hidden">
         <div className="mx-auto max-w-4xl px-6">
           <h2 className="text-base font-bold text-slate-900">くわしい説明</h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-500">お子さんから「保護者にお願いする」のリンクが届いた方は、ここから。</p>
+          <p className="mt-1 text-xs leading-relaxed text-slate-500">
+            お子さんから「保護者にお願いする」のリンクが届いた方は、ここから。{MOVED ? "「受験シーズンパス」と「費用の比較」は、高校生の「受験の書類と面接」のくわしい説明です。" : ""}
+          </p>
           <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
             {INDEX.map(([href, label]) => (
               <li key={href}>

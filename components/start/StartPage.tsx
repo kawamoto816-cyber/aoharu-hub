@@ -7,6 +7,7 @@ import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { trackEvent } from "@/lib/analytics";
 import { FreeTable } from "@/components/start/FreeTable";
 import type { StartPrice } from "@/lib/toc/start-price";
+import type { PriceMapData } from "@/lib/toc/price-map";
 import { StartChooser, type ChooserData } from "./StartChooser";
 import { StartLenses } from "./StartLenses";
 import { assignVariant, isVariant, sendStartEvent, setStartCounting, type StartVariant } from "@/lib/start/ab";
@@ -29,6 +30,8 @@ export interface StartData {
   sample: string;
   /** 料金（lib/toc/start-price.ts。値段・期限はもとの定義から） */
   price: StartPrice;
+  /** 新しい料金の図と「1枚でわかる使い方」に出す値（アオハル プラスルームの公開のあとだけ。それまでは null で、前の表のまま） */
+  map: PriceMapData | null;
   /** D 案（えらぶ形）に出す数・見本の単元・場面 */
   chooser: ChooserData;
 }
@@ -166,7 +169,7 @@ function VariantA({ d, v }: { d: StartData; v: StartVariant }) {
           </li>
         ))}
       </ol>
-      <FreeTable price={d.price} />
+      <FreeTable price={d.price} map={d.map} />
       <section aria-labelledby="cmp-h" className="mt-8">
         <h2 id="cmp-h" className="m-0 text-[19px] font-black">
           塾とくらべると
@@ -230,7 +233,7 @@ function VariantB({ d, v }: { d: StartData; v: StartVariant }) {
           </li>
         ))}
       </ul>
-      <FreeTable price={d.price} />
+      <FreeTable price={d.price} map={d.map} />
     </>
   );
 }
@@ -251,7 +254,7 @@ function VariantC({ d, v }: { d: StartData; v: StartVariant }) {
       <p className="m-0 mt-6 text-[14px] leading-relaxed">
         ちょっと待った授業 <b>{d.jugyo}本</b>・図解レクチャー <b>{d.lectures}単元</b>・公立高校入試模試と共通テスト模試。登録なしで、いますぐ使えます。
       </p>
-      <FreeTable price={d.price} />
+      <FreeTable price={d.price} map={d.map} />
     </>
   );
 }
@@ -261,7 +264,7 @@ function VariantD({ d, v }: { d: StartData; v: StartVariant }) {
   return (
     <>
       <StartChooser d={d.chooser} v={v} />
-      <FreeTable price={d.price} />
+      <FreeTable price={d.price} map={d.map} />
     </>
   );
 }
