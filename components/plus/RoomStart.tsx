@@ -9,7 +9,7 @@ import { chip } from "./room-ui";
 // 部屋の「きょう、ここから」（2026-12-31 じゅんさんの指摘：「あなたの部屋」から自習室への道がない。何をどう始めたらいいか、分からない）。
 // 自分のカードのすぐ下に、きょうの入口をまとめる：
 //   1) 見守りの予定がある日は、時刻と「自習室に入る」（保護者の方が、設定ページで決めた予定。予定の無い人には、何も出さない）
-//   2) つぎのクエスト（1つだけ。「はじめる」で、その授業・単元模試へ行く）
+//   2) つぎのクエスト（1つだけ。「はじめる」で、その授業・単元模試へ行く）。学年をまだえらんでいない人には、先に「学年をえらんでください」
 //   3) 入口 3つ：クエストを見る／自習室に入る／授業をさがす
 // 生徒が見る画面なので、値段・申し込みは書かない。保護者の方に何が届くかは、本人にも見せる。
 
@@ -44,7 +44,20 @@ function Entrance({ icon, title, sub }: { icon: IconName; title: string; sub: st
 }
 
 /** 見た目だけ（読みこみと分けてある：画面の確認で、見守りの予定のあり・なしを確かめられるように） */
-export function RoomStartView({ tq, go, watch }: { tq: TodayQuests; go: (t: Tab) => void; watch: WatchView | null }) {
+export function RoomStartView({
+  tq,
+  go,
+  watch,
+  grades = null,
+  onGrade,
+}: {
+  tq: TodayQuests;
+  go: (t: Tab) => void;
+  watch: WatchView | null;
+  /** 学年をまだえらんでいない人にだけ渡す（えらべる学年）。えらぶまで、クエストのかわりに、学年のボタンを出す */
+  grades?: readonly string[] | null;
+  onGrade?: (g: string) => void;
+}) {
   const plan = watch?.member && watch.kind === "plus" && !watch.paused ? (watch.plan ?? "") : "";
   const t = plan ? (watch?.today ?? null) : null;
   const span = t ? `${hm(t.start)}〜${hm(t.end)}` : "";
@@ -83,8 +96,21 @@ export function RoomStartView({ tq, go, watch }: { tq: TodayQuests; go: (t: Tab)
         ))}
       {plan && !t && <p className="m-0 mt-2 text-[12.5px] font-bold leading-relaxed text-[#5A5D73]">自習の予定（おうちの人が決めた予定）：{plan}。きょうは、予定の日ではありません。</p>}
 
-      {/* ---- つぎのクエスト（1つだけ） ---- */}
-      {tq.night ? (
+      {/* ---- つぎのクエスト（1つだけ）。学年をえらんでいない人には、先に学年 ---- */}
+      {grades && onGrade ? (
+        <div className="mt-2.5 rounded-[14px] border-2 border-[#15172B] bg-[#FFFBE6] p-3">
+          <p className="m-0 text-[12px] font-black text-[#1533B8]">はじめに</p>
+          <p className="m-0 mt-0.5 text-[16.5px] font-black leading-snug">学年をえらんでください</p>
+          <p className="m-0 mt-0.5 text-[12px] leading-relaxed text-[#5A5D73]">えらんだ学年の単元から、きょうのクエストを出します。あとで、上のカードで、いつでも変えられます。</p>
+          <div role="group" aria-label="学年をえらぶ" className="mt-2 grid grid-cols-5 gap-1.5">
+            {grades.map((g) => (
+              <button key={g} type="button" onClick={() => onGrade(g)} className="min-h-[44px] cursor-pointer rounded-[10px] border-2 border-[#15172B] bg-white px-0.5 text-[14px] font-black text-[#15172B]">
+                {g}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : tq.night ? (
         <p className="m-0 mt-2.5 rounded-[14px] bg-[#F1EFE6] px-3 py-2.5 text-[13.5px] font-bold leading-relaxed text-[#3A3D55]">夜10時から朝7時は、クエストを出しません。ゆっくり休んで、つづきは朝に。</p>
       ) : tq.list.length === 0 ? (
         <p className="m-0 mt-2.5 rounded-[14px] bg-[#F1EFE6] px-3 py-2.5 text-[13.5px] font-bold leading-relaxed text-[#3A3D55]">きょうのクエストは、ありません。下の「授業をさがす」から、気になる単元をえらべます。</p>

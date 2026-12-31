@@ -62,13 +62,16 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
   const focusRaw = useKey(FOCUS_KEY);
 
   const goal = useMemo(() => parseGoal(goalRaw), [goalRaw]);
-  const grade = GAKKO_GRADES.includes(gradeRaw ?? "") ? (gradeRaw as string) : GAKKO_GRADES.includes(memberGrade ?? "") ? (memberGrade as string) : "";
+  // 学年：この端末でえらんだもの → 自習室で決めた学年（高1・高2・高3 は「高校」）→ まだ（空）。
+  // まだのときは、「きょう、ここから」で、はじめに学年をえらんでもらう（えらばないと、中1 のクエストが出てしまう。2026-12-31）
+  const memberG = memberGrade?.startsWith("高") ? "高校" : (memberGrade ?? "");
+  const grade = GAKKO_GRADES.includes(gradeRaw ?? "") ? (gradeRaw as string) : GAKKO_GRADES.includes(memberG) ? memberG : "";
   const input: RoomInput | null = useMemo(
     () => (now ? { data, oshieru, now, grade, raw: { attendance, read, moshi, exam, tsukkomi, zukan, mistakes, oshieru: oshieruRaw }, goal, focus: parseFocus(focusRaw) } : null),
     [data, oshieru, now, grade, attendance, read, moshi, exam, tsukkomi, zukan, mistakes, oshieruRaw, goal, focusRaw],
   );
   const m = useMemo(() => (input ? buildRoom(input) : null), [input]);
-  const tq = useTodayQuests(m, input);
+  const tq = useTodayQuests(m, input, grade !== "");
   const watch = useWatchView();
 
   const [tab, setTab] = useState<Tab>("ステータス");
@@ -184,7 +187,7 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
       </section>
 
       {/* ---- きょう、ここから（つぎのクエスト・自習室・授業への入口。components/plus/RoomStart.tsx） ---- */}
-      <RoomStartView tq={tq} go={go} watch={watch} />
+      <RoomStartView tq={tq} go={go} watch={watch} grades={grade === "" ? GAKKO_GRADES : null} onGrade={(g) => writeKey(GRADE_KEY, g)} />
 
       {/* ---- はじめての3ステップ・つかいかた（components/plus/RoomGuide.tsx） ---- */}
       <RoomGuide m={m} go={go} />
@@ -415,13 +418,15 @@ const QUEST_COLOR: Record<RoomQuest["kind"], string> = { omoidasu: "#FFE45C", at
 
 interface Frozen {
   day: string;
+  /** 止めたときの学年（学年を変えたら、その学年のクエストに作り直す） */
+  grade?: string;
   list: RoomQuest[];
   done: string[];
 }
 function parseFrozen(raw: string | null): Frozen | null {
   try {
     const v = raw ? (JSON.parse(raw) as Partial<Frozen>) : null;
-    if (v && typeof v.day === "string" && Array.isArray(v.list) && Array.isArray(v.done)) return { day: v.day, list: v.list.filter((q) => q && typeof q.id === "string" && typeof q.href === "string" && q.href.startsWith("/learn/") && q.check), done: v.done.filter((x) => typeof x === "string") };
+    if (v && typeof v.day === "string" && Array.isArray(v.list) && Array.isArray(v.done)) return { day: v.day, grade: typeof v.grade === "string" ? v.grade : "", list: v.list.filter((q) => q && typeof q.id === "string" && typeof q.href === "string" && q.href.startsWith("/learn/") && q.check), done: v.done.filter((x) => typeof x === "string") };
   } catch {
     // こわれていたら、作り直す
   }
@@ -448,16 +453,18 @@ const QKEY = LOCAL("quests.v1");
 /**
  * きょうのクエストは、その日にはじめて開いたときの中身で止める（1つ終えるたびに、次のものにすりかわらないように）。端末の中だけの覚え書き。
  * クエストの面と「きょう、ここから」（components/plus/RoomStart.tsx）で、同じものを使うので、部屋で1回だけ読む。
+ * 学年を変えたら、その学年のクエストに作り直す。学年をまだえらんでいない人（gradeChosen が false）のぶんは、止めない（えらんだあとに、その学年で止める）。
  */
-function useTodayQuests(m: RoomModel | null, input: RoomInput | null): TodayQuests {
+function useTodayQuests(m: RoomModel | null, input: RoomInput | null, gradeChosen: boolean): TodayQuests {
   const raw = useKey(QKEY);
   const saved = useMemo(() => parseFrozen(raw), [raw]);
   const today = m?.today ?? "";
+  const grade = m?.grade ?? "";
   const quests = m?.quests;
-  const fresh = !saved || saved.day !== today;
+  const fresh = !saved || saved.day !== today || (saved.grade ?? "") !== grade;
   useEffect(() => {
-    if (today && fresh && quests?.length) writeKey(QKEY, JSON.stringify({ day: today, list: quests, done: [] } satisfies Frozen));
-  }, [fresh, quests, today]);
+    if (today && fresh && gradeChosen && quests?.length) writeKey(QKEY, JSON.stringify({ day: today, grade, list: quests, done: [] } satisfies Frozen));
+  }, [fresh, gradeChosen, quests, today, grade]);
   const list = fresh ? (quests ?? []) : saved.list;
   const manual = useMemo(() => new Set(fresh ? [] : saved.done), [fresh, saved]);
   const toggle = (id: string) => {
@@ -465,7 +472,7 @@ function useTodayQuests(m: RoomModel | null, input: RoomInput | null): TodayQues
     const next = new Set(manual);
     if (next.has(id)) next.delete(id);
     else next.add(id);
-    writeKey(QKEY, JSON.stringify({ day: today, list, done: [...next] } satisfies Frozen));
+    writeKey(QKEY, JSON.stringify({ day: today, grade, list, done: [...next] } satisfies Frozen));
   };
   const hour = input ? new Date(input.now + 9 * 3_600_000).getUTCHours() : 12;
   const night = hour >= 22 || hour < 7;
