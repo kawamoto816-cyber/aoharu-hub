@@ -90,6 +90,15 @@ export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: D
         </div>
         <PlusRoom data={data} oshieru={oshieru} nick={me.member?.nick || null} memberGrade={me.member?.grade || null} />
         <SaveStatus />
+        {/* お試し中だけ：おうちの人に見せるページへの入口（値段は、このページには出さない） */}
+        {a.via === "trial" && (
+          <p className="m-0 mt-3 text-center text-[12.5px] font-bold text-[#3A3D55]">
+            おうちの人へ：
+            <Link href={PLUS.parentPath} className="text-[#1533B8]">
+              {PLUS.name}の説明のページ
+            </Link>
+          </p>
+        )}
       </div>
     );
 
@@ -141,7 +150,16 @@ export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: D
             <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-[#3A3D55]">
               授業・ドリル・模試は、これまでどおり全部使えます。
               {a.keepUntil ? `これまでの記録は、${untilLabel(a.keepUntil).replace("まで", "")}までとってあります。` : ""}
+              とびらをもう一度開けるには、おうちの人に、下のページを見せてください。
             </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link href={PLUS.parentPath} className={btn}>
+                おうちの人に見せる
+              </Link>
+              <Link href="/learn/myjuku" className={sub}>
+                中の見本を見る
+              </Link>
+            </div>
           </>
         )}
       </section>

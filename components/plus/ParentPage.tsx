@@ -1,0 +1,373 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { SmartSignUpButton } from "@/components/SmartSignUpButton";
+import { PLUS, PLUS_AI } from "@/lib/plus/config";
+import { PAY_PLANS, planPrice, untilLabel, viaLabel, yen, type PayPlan, type PlusVia } from "@/lib/plus/rules";
+
+// アオハル プラスルームの、保護者の方のページ（app/plus/hogosha/page.tsx）。値段と申し込みは、ここだけに出す。
+// 書くのは、事実だけ（順位・合格・成績の向上を約束する言葉は書かない。ほかの会社の名前は出さない）。「無料」と書くところには、「一部の機能は有料」を添える。
+
+export interface ParentView {
+  preview: boolean;
+  signedIn: boolean;
+  /** 支払いの画面から戻ってきたときの結果 */
+  paid: { state: "done" | "pending" | "unknown" | "cancel"; plan: PayPlan | null } | null;
+  /** メールのリンク（鍵）の状態：open＝設定ページが開いている／bad＝リンクが古い・ちがう／none＝リンクからではない */
+  linkState: "open" | "bad" | "none";
+  /** ログイン中のアカウントの、いまの状態（ログインしていなければ null） */
+  account: { ok: boolean; via: PlusVia; endsAt: string | null; monthly: boolean; hasLink: boolean } | null;
+  /** 設定ページ（メールのリンクを開いた人にだけ） */
+  manage: { plan: "monthly" | "family" | null; status: string | null; periodEnd: string | null; cancelAtPeriodEnd: boolean; passEnds: string | null; mail: string; reportOff: boolean } | null;
+}
+
+const box = "min-w-0 rounded-[16px] border border-[#C9CCE0] bg-white p-4 sm:p-5";
+const h2 = "m-0 text-[18px] font-black leading-snug text-[#15172B]";
+const p = "m-0 mt-2 text-[14.5px] leading-[1.85] text-[#2A2D45]";
+const small = "m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]";
+const btn = "inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-[#1533B8] px-6 text-[15px] font-black text-white no-underline disabled:opacity-50";
+const sub = "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-5 text-[14px] font-black text-[#15172B] no-underline disabled:opacity-50";
+const day = (iso: string | null) => untilLabel(iso).replace(/まで$/, "");
+
+async function post(body: Record<string, unknown>): Promise<{ ok: boolean; data: Record<string, unknown> }> {
+  try {
+    const res = await fetch("/api/plus/pay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    return { ok: res.ok, data: (await res.json().catch(() => ({}))) as Record<string, unknown> };
+  } catch {
+    return { ok: false, data: {} };
+  }
+}
+const errorOf = (d: Record<string, unknown>) => (typeof d.error === "string" ? d.error : "うまくいきませんでした。少し待って、もう一度おためしください。");
+
+function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
+  const [state, setState] = useState(m);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+  const [sure, setSure] = useState(false);
+  const run = async (body: Record<string, unknown>, after: (d: Record<string, unknown>) => void) => {
+    setBusy(true);
+    setNote("");
+    const r = await post({ as: "parent", ...body });
+    setBusy(false);
+    if (!r.ok) return setNote(errorOf(r.data));
+    after(r.data);
+  };
+  const ended = !state.plan || ["canceled", "unpaid", "incomplete_expired"].includes(state.status ?? "");
+  return (
+    <section className="min-w-0 rounded-[16px] border-2 border-[#1533B8] bg-[#F4F8FF] p-4 sm:p-5" aria-live="polite">
+      <h2 className={h2}>設定ページ（保護者の方）</h2>
+      <p className={small}>メールのリンクから開いています。2時間たつと、自動で閉じます。送り先：{state.mail || "—"}</p>
+      <dl className="m-0 mt-3 grid gap-1.5 text-[14.5px] leading-relaxed">
+        {state.plan && !ended && (
+          <div>
+            <dt className="inline font-black">プラン：</dt>
+            <dd className="m-0 inline">
+              {PAY_PLANS[state.plan].name}（{planPrice(state.plan)}）。
+              {state.cancelAtPeriodEnd ? `解約の手続きずみです。${day(state.periodEnd)}まで使えます。そのあとのお支払いは、ありません。` : `次のお支払いは、${day(state.periodEnd) || "次の更新日"}です。`}
+              {state.status === "past_due" ? " いま、お支払いが確認できていません。カードをご確認ください。" : ""}
+            </dd>
+          </div>
+        )}
+        {state.passEnds && (
+          <div>
+            <dt className="inline font-black">1年パス・コード：</dt>
+            <dd className="m-0 inline">{day(state.passEnds)}まで使えます。自動では更新しません。</dd>
+          </div>
+        )}
+        {ended && !state.passEnds && <div>月払いのご契約は、ありません（終わっています）。</div>}
+      </dl>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {state.plan && !ended && !state.cancelAtPeriodEnd && !sure && (
+          <button type="button" disabled={busy} onClick={() => setSure(true)} className={sub}>
+            解約する
+          </button>
+        )}
+        {state.plan && !ended && !state.cancelAtPeriodEnd && sure && (
+          <button type="button" disabled={busy} onClick={() => run({ action: "cancel" }, (d) => { const s = d.sub as { cancelAtPeriodEnd?: boolean; periodEnd?: string | null; status?: string } | null; setState({ ...state, cancelAtPeriodEnd: s?.cancelAtPeriodEnd ?? true, periodEnd: s?.periodEnd ?? state.periodEnd, status: s?.status ?? state.status }); setSure(false); setNote("解約の手続きを受けつけました。控えのメールをお送りしました。"); })} className={`${sub} border-[#B3261E] text-[#B3261E]`}>
+            解約を確定する（{day(state.periodEnd) || "期間の終わり"}まで使えます）
+          </button>
+        )}
+        {state.plan && !ended && state.cancelAtPeriodEnd && (
+          <button type="button" disabled={busy} onClick={() => run({ action: "resume" }, (d) => { const s = d.sub as { cancelAtPeriodEnd?: boolean; periodEnd?: string | null; status?: string } | null; setState({ ...state, cancelAtPeriodEnd: s?.cancelAtPeriodEnd ?? false, periodEnd: s?.periodEnd ?? state.periodEnd, status: s?.status ?? state.status }); setNote("解約を取り消しました。"); })} className={sub}>
+            解約を取り消す
+          </button>
+        )}
+        {state.plan && !ended && (
+          <button type="button" disabled={busy} onClick={() => run({ action: "card" }, (d) => { if (typeof d.url === "string") window.location.href = d.url; })} className={sub}>
+            カードを変える
+          </button>
+        )}
+        <button type="button" disabled={busy} onClick={() => run({ action: "report", off: !state.reportOff }, (d) => setState({ ...state, reportOff: d.reportOff === true }))} className={sub}>
+          {state.reportOff ? "週の報告のメールを、もう一度受け取る" : "週の報告のメールを止める"}
+        </button>
+        <button type="button" disabled={busy} onClick={() => run({ action: "close" }, () => { window.location.href = PLUS.parentPath; })} className={sub}>
+          設定ページを閉じる
+        </button>
+      </div>
+      {note && <p className="m-0 mt-3 text-[13.5px] font-bold text-[#15172B]">{note}</p>}
+      <p className={small}>解約すると、お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません。日割りの返金は、ありません。記録は、終わったあとも{PLUS.keepDays}日とっておきます。</p>
+    </section>
+  );
+}
+
+function Apply({ view }: { view: ParentView }) {
+  const [plan, setPlan] = useState<PayPlan>("monthly");
+  const [agree, setAgree] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+  const apply = async () => {
+    setBusy(true);
+    setNote("");
+    const r = await post({ action: "apply", plan, agree });
+    if (r.ok && typeof r.data.url === "string") {
+      window.location.href = r.data.url;
+      return;
+    }
+    setBusy(false);
+    setNote(errorOf(r.data));
+  };
+  const resend = async () => {
+    setBusy(true);
+    setNote("");
+    const r = await post({ action: "resend" });
+    setBusy(false);
+    setNote(r.ok ? "登録してある保護者の方のメールアドレスに、設定ページのリンクをお送りしました。" : errorOf(r.data));
+  };
+  const a = view.account;
+  return (
+    <section className={box} id="moushikomi" aria-live="polite">
+      <h2 className={h2}>料金とお申し込み</h2>
+      <p className={p}>
+        はじめの{PLUS.trialDays}日は、お試しです（0円。カードの登録は要りません）。お試しが終わっても、自動でお支払いが始まることはありません。続けるときに、下からお申し込みください。
+      </p>
+      <div role="radiogroup" aria-label="プランをえらぶ" className="mt-3 grid gap-2 sm:grid-cols-3">
+        {(Object.keys(PAY_PLANS) as PayPlan[]).map((k) => {
+          const on = plan === k;
+          return (
+            <label key={k} className={`block cursor-pointer rounded-[14px] border-2 p-3 ${on ? "border-[#1533B8] bg-[#F4F8FF]" : "border-[#C9CCE0] bg-white"}`}>
+              <span className="flex items-center gap-2">
+                <input type="radio" name="plan" checked={on} onChange={() => setPlan(k)} className="h-[18px] w-[18px] accent-[#1533B8]" />
+                <span className="text-[15px] font-black">{PAY_PLANS[k].name}</span>
+              </span>
+              <span className="mt-1.5 block text-[22px] font-black leading-tight">
+                {yen(PAY_PLANS[k].price)}
+                <span className="ml-0.5 text-[12px] font-bold">円（税込）／{PAY_PLANS[k].per}</span>
+              </span>
+              <span className="mt-1 block text-[12.5px] leading-relaxed text-[#3A3D55]">{PAY_PLANS[k].note}</span>
+            </label>
+          );
+        })}
+      </div>
+
+      {!view.signedIn ? (
+        <div className="mt-4 rounded-[12px] bg-[#F7F6F1] p-3">
+          <p className="m-0 text-[14px] font-bold leading-relaxed">お申し込みは、お子さんが使うアカウントにログインした状態で行います。まだアカウントがないときは、保護者の方のメールアドレスで登録してください（登録すると、お試しが始まります）。</p>
+          <div className="mt-2">
+            <SmartSignUpButton className={btn} analyticsLocation="plus_parent" redirectUrl={PLUS.parentPath}>
+              登録・ログインする
+            </SmartSignUpButton>
+          </div>
+        </div>
+      ) : a?.monthly && plan !== "year" ? (
+        <div className="mt-4 rounded-[12px] bg-[#F7F6F1] p-3">
+          <p className="m-0 text-[14px] font-bold leading-relaxed">このアカウントは、もう月払いでご利用中です。解約・カードの変更は、お申し込みのときに届いたメールの「設定ページ」のリンクからできます。</p>
+          {a.hasLink && (
+            <button type="button" disabled={busy} onClick={resend} className={`${sub} mt-2`}>
+              設定ページのリンクを、メールで送り直す
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="mt-4">
+          {a?.ok && (
+            <p className="m-0 mb-2 text-[13.5px] font-bold leading-relaxed text-[#11643A]">
+              いまログインしているアカウントは、プラスルームを使えています（{viaLabel(a.via)}
+              {a.endsAt ? `・${untilLabel(a.endsAt)}` : ""}）。
+              {a.via === "trial" ? "お試しが終わってから申し込んでも、記録はそのまま続きます。" : ""}
+              {a.via === "year" || a.via === "code" || a.via === "team" || a.via === "plan" || a.via === "course" ? "この期間のあいだは、お申し込みは要りません。" : ""}
+            </p>
+          )}
+          {a?.monthly && plan === "year" && <p className="m-0 mb-2 text-[13.5px] font-bold leading-relaxed text-[#B3261E]">月払いは、1年パスを買っても自動では止まりません。お支払いが重ならないように、メールの「設定ページ」から月払いを解約してください。</p>}
+          <label className="flex cursor-pointer items-start gap-2 text-[14px] font-bold leading-relaxed">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-[18px] w-[18px] flex-none accent-[#1533B8]" />
+            <span>
+              保護者（または18歳以上の本人）が申し込みます。{plan === "year" ? `${planPrice("year")}の1回払いで、自動では更新しないこと` : `${planPrice(plan)}が、解約するまで毎月自動でお支払いになること`}
+              、下の「お支払いと解約」と
+              <Link href="/legal/terms" className="text-[#1533B8]">
+                利用規約
+              </Link>
+              ・
+              <Link href="/legal/privacy" className="text-[#1533B8]">
+                プライバシーポリシー
+              </Link>
+              を確かめました。
+            </span>
+          </label>
+          <button type="button" disabled={busy || !agree} onClick={apply} className={`${btn} mt-3`}>
+            {busy ? "お待ちください…" : "お支払いの画面へ進む"}
+          </button>
+          <p className={small}>いまログインしているアカウント（お子さんが使うアカウント）で、使えるようになります。お支払いの画面は、決済会社 Stripe のページです。カードの番号は、当社には保存されません。</p>
+        </div>
+      )}
+      {note && <p className="m-0 mt-3 text-[14px] font-bold text-[#B3261E]">{note}</p>}
+
+      <h3 className="m-0 mt-5 text-[15px] font-black">お支払いと解約</h3>
+      <ul className="m-0 mt-1.5 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed text-[#2A2D45]">
+        <li>月払い・家族プラン：お申し込みの日に1回目をお支払いいただき、その後は毎月同じ日に、自動でお支払いになります（クレジットカード）。</li>
+        <li>解約：いつでもできます。お申し込みのあとに届くメールの「設定ページ」から、手続きします。お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません。日割りの返金は、ありません。</li>
+        <li>1年パス：1回払いです。お支払いが確認できた日から{PLUS.yearDays}日のあいだ使えます。自動では更新しません。デジタルのサービスのため、お支払いのあとの返金はありません。</li>
+        <li>使えなくなったあとも、学習の記録は{PLUS.keepDays}日とっておきます。そのあいだに申し込むと、続きから使えます。</li>
+        <li>
+          くわしくは、
+          <Link href="/legal/tokushoho" className="text-[#1533B8]">
+            特定商取引法に基づく表記
+          </Link>
+          をごらんください。
+        </li>
+      </ul>
+    </section>
+  );
+}
+
+const FAQ: [string, string][] = [
+  ["お試しが終わると、自動でお金がかかりますか", "かかりません。お試しにカードの登録は要りません。終わったあとは、お申し込みがあるまで、記録が増えなくなるだけです。授業・ドリル・模試は、そのまま使えます。"],
+  ["申し込まないと、何が使えなくなりますか", "学習の記録が残らなくなります（その日の分だけ端末に置き、朝4時に消えます）。部屋（めあて・クエスト・学習歴・図鑑）も使えません。授業・ドリル・単元模試・模試・過去問チャレンジは、申し込みがなくても使えます。"],
+  ["先生はいますか", "人の先生はいません。教材と、記録・めあてのしくみを提供するサービスです。学習の結果を、お約束するものではありません。"],
+  ["お試しの途中で申し込むと、どうなりますか", `お申し込みの日が、1回目のお支払いの日になります（お試しの残りの日数は、あとに足されません）。お試しが終わってから申し込んでも、記録はそのまま続きから使えます（終わったあとも${PLUS.keepDays}日とっておきます）。`],
+  ["子どもの個人情報は、どうなりますか", "聞くのは、ニックネームと学年だけです。本名・学校名は聞きません。サーバーに保存するのは、学習の記録（どの単元を読んだか・模試の点・まちがえた問題と、記述の問題に書いた答え・めあての日と点 など）です。部屋の「自由に書く欄」（作戦・やりたいこと・ふりかえり・めざす学校）は、端末の中だけに残り、サーバーには送りません。"],
+  ["きょうだいで使えますか", `家族プラン（月${yen(PLUS.price.family)}円・税込）は、お子さん${PLUS.familyKids}人まで使えます。お子さんごとに、別のアカウント（別のメールアドレス）で登録してください。`],
+  ["解約は、どこからできますか", "お申し込みのあとに届くメールの「設定ページ」のリンクから、いつでもできます。メールが見つからないときは、このページから、リンクを送り直せます。"],
+];
+
+export function ParentPage({ view }: { view: ParentView }) {
+  const rows: [string, string, string][] = [
+    ["授業・ドリル・単元模試・模試・過去問チャレンジ", "使えます", "使えます"],
+    ["学習の記録", `その日かぎり（朝${PLUS.dayStartsAtHour}時に消えます）`, "残ります。どの端末でも、続きから使えます"],
+    ["部屋（ステータス・クエスト・学習歴・図鑑・作戦室・道具）", "—", "使えます"],
+    ["教科のAI（なぜなぜ先生・ツッコミAI・声で説明・オシエル）", `1日${PLUS_AI.guest.daily}回ずつ（オシエルは1日${PLUS_AI.guest.oshieruDaily}回）`, `1日${PLUS_AI.plus.daily}回ずつ（オシエルは1日${PLUS_AI.plus.oshieruDaily}回）。合わせて月${PLUS_AI.plus.monthlyCap}回まで`],
+  ];
+  return (
+    <div className="mx-auto grid max-w-[760px] grid-cols-[minmax(0,1fr)] gap-4 text-[#15172B]">
+      {view.preview && <p className="m-0 rounded-[12px] border border-dashed border-[#15172B] bg-[#FFFBE6] px-3 py-2 text-[12.5px] font-bold leading-relaxed">公開の前の確認用です。このページは、管理者にだけ見えています。ここからの申し込みは、本物のお支払いになります。</p>}
+
+      <header>
+        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">保護者の方へ</p>
+        <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">{PLUS.full}</h1>
+        <p className="m-0 mt-2 text-[15px] leading-[1.85] text-[#2A2D45]">
+          {PLUS.tagline}です。アオハルの授業・ドリル・模試は、申し込みがなくても使えます（無料。一部の機能は有料です）。プラスルームは、学習の記録を残し、めあてを決めて続けるための、有料のしくみです。
+        </p>
+      </header>
+
+      {view.paid?.state === "done" && (
+        <p className="m-0 rounded-[14px] border-2 border-[#11643A] bg-[#E9F7EF] p-3 text-[14.5px] font-bold leading-relaxed" role="status">
+          お申し込みを受けつけました。控えのメールをお送りしました（解約・カードの変更ができる「設定ページ」のリンクが入っています）。お子さんの画面では、
+          <Link href={PLUS.path} className="text-[#1533B8]">
+            {PLUS.name}
+          </Link>
+          を開き直すと、使えるようになっています。
+        </p>
+      )}
+      {view.paid?.state === "pending" && (
+        <p className="m-0 rounded-[14px] border-2 border-[#B26A00] bg-[#FFF6E0] p-3 text-[14.5px] font-bold leading-relaxed" role="status">
+          お申し込みを受けつけました。お支払い（コンビニなど）が確認できたら、メールでお知らせし、使えるようになります。お支払いの方法は、決済会社からのメールをごらんください。
+        </p>
+      )}
+      {view.paid?.state === "unknown" && (
+        <p className="m-0 rounded-[14px] border-2 border-[#B26A00] bg-[#FFF6E0] p-3 text-[14.5px] font-bold leading-relaxed" role="status">
+          お支払いの確認に、少し時間がかかっています。数分たってから、お子さんの画面で{PLUS.name}を開き直してください。使えるようにならないときは、{PLUS.replyTo} までお知らせください。
+        </p>
+      )}
+      {view.paid?.state === "cancel" && <p className="m-0 rounded-[14px] border border-[#C9CCE0] bg-white p-3 text-[14px] font-bold leading-relaxed">お支払いは、行われませんでした。</p>}
+      {view.linkState === "bad" && <p className="m-0 rounded-[14px] border-2 border-[#B3261E] bg-white p-3 text-[14px] font-bold leading-relaxed">このリンクは、使えません（古いリンクか、URL がちがいます）。いちばん新しいメールのリンクを開いてください。</p>}
+
+      {view.manage && <Manage m={view.manage} />}
+
+      <section className={box}>
+        <h2 className={h2}>できること</h2>
+        <ul className="m-0 mt-2 grid gap-2 p-0 sm:grid-cols-3">
+          {[
+            ["記録が残る", "読んだ授業・模試の点・まちがえた問題などの記録を、サーバーに写します。スマホでもパソコンでも、ログインすると続きから使えます。"],
+            ["めあてと作戦の部屋", "テストの日・範囲・目標点を決めると、きょうやること（クエスト）が自動で出ます。点のうつりかわりは、前の自分とだけくらべます。順位はありません。"],
+            ["今週のまとめ", "学習した日・読んだ授業・受けた模試の数を、事実と数字だけでまとめます。評価や注意の言葉は入りません。"],
+          ].map(([t, d]) => (
+            <li key={t} className="list-none rounded-[12px] bg-[#F7F6F1] p-3">
+              <p className="m-0 text-[14.5px] font-black">{t}</p>
+              <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#2A2D45]">{d}</p>
+            </li>
+          ))}
+        </ul>
+        {/* せまい画面：行ごとに、2つをならべて書く */}
+        <dl className="m-0 mt-3 grid gap-2 sm:hidden">
+          {rows.map(([a, b, c]) => (
+            <div key={a} className="rounded-[12px] border border-[#D4D2C6] p-3">
+              <dt className="text-[13.5px] font-black leading-snug">{a}</dt>
+              <dd className="m-0 mt-1.5 grid grid-cols-[6.5em_minmax(0,1fr)] gap-x-2 gap-y-1 text-[13px] leading-relaxed">
+                <span className="font-bold text-[#5A5D73]">申し込みなし</span>
+                <span>{b}</span>
+                <span className="font-bold text-[#1533B8]">{PLUS.name}</span>
+                <span>{c}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-3 hidden sm:block">
+          <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed">
+            <thead>
+              <tr>
+                <th className="border-b-2 border-[#15172B] p-2" />
+                <th className="border-b-2 border-[#15172B] p-2 font-black">申し込みなし</th>
+                <th className="border-b-2 border-[#15172B] p-2 font-black">{PLUS.name}（お試し中もふくむ）</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([a, b, c]) => (
+                <tr key={a}>
+                  <th className="w-[34%] border-b border-[#D4D2C6] p-2 align-top font-bold">{a}</th>
+                  <td className="w-[28%] border-b border-[#D4D2C6] p-2 align-top">{b}</td>
+                  <td className="border-b border-[#D4D2C6] p-2 align-top">{c}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={small}>
+          「学習の記録が、その日かぎりになる」のは、{Number(PLUS.wipeFrom.slice(5, 7))}月{Number(PLUS.wipeFrom.slice(8, 10))}日からです。画面の形は、
+          <Link href="/learn/myjuku" className="text-[#1533B8]">
+            見本のページ
+          </Link>
+          で見られます（数字は架空です）。
+        </p>
+      </section>
+
+      <Apply view={view} />
+
+      <section className={box}>
+        <h2 className={h2}>よくある質問</h2>
+        <dl className="m-0 mt-2 grid gap-3">
+          {FAQ.map(([q, a]) => (
+            <div key={q}>
+              <dt className="text-[14.5px] font-black">Q. {q}</dt>
+              <dd className="m-0 mt-0.5 text-[13.5px] leading-[1.8] text-[#2A2D45]">{a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <p className="m-0 text-[12.5px] leading-relaxed text-[#5A5D73]">
+        運営：株式会社ブルースプリング　お問い合わせ：{PLUS.replyTo}　／
+        <Link href="/legal/tokushoho" className="text-[#1533B8]">
+          特定商取引法に基づく表記
+        </Link>
+        ・
+        <Link href="/legal/terms" className="text-[#1533B8]">
+          利用規約
+        </Link>
+        ・
+        <Link href="/legal/privacy" className="text-[#1533B8]">
+          プライバシーポリシー
+        </Link>
+      </p>
+    </div>
+  );
+}

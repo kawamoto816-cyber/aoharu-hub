@@ -34,6 +34,46 @@ export interface PlusRecord {
   passKind: PassKind | null;
   /** 月払いの契約の写し（いつも Stripe から読み直して写す） */
   sub: PlusSub | null;
+  /** 保護者の方の設定ページの鍵（申し込みのときに決まる。メールのリンクに入れる） */
+  key?: string;
+  /** お知らせ・報告の送り先（支払いの画面で入れたメールアドレス。保護者の方のもの） */
+  mail?: string;
+  /** 申し込みの控えのメールを送った */
+  welcomed?: boolean;
+  /** 週の報告を止めている */
+  reportOff?: boolean;
+}
+
+/** 申し込める3つ（保護者の方のページにだけ出す） */
+export type PayPlan = "monthly" | "family" | "year";
+export const PAY_PLANS: Record<PayPlan, { name: string; price: number; per: string; note: string }> = {
+  monthly: { name: "月払い", price: PLUS.price.monthly, per: "月", note: "毎月、自動で更新します。いつでも解約できます。" },
+  family: { name: "家族プラン", price: PLUS.price.family, per: "月", note: `お子さん${PLUS.familyKids}人まで。毎月、自動で更新します。いつでも解約できます。` },
+  year: { name: "1年パス", price: PLUS.price.year, per: "1年", note: "1回払いです。自動では更新しません。" },
+};
+export const isPayPlan = (v: unknown): v is PayPlan => v === "monthly" || v === "family" || v === "year";
+export const yen = (n: number) => n.toLocaleString("ja-JP");
+/** 例「月500円（税込）」「5,000円（税込・1年ぶん）」 */
+export const planPrice = (plan: PayPlan) => (plan === "year" ? `${yen(PAY_PLANS.year.price)}円（税込・1年ぶん）` : `月${yen(PAY_PLANS[plan].price)}円（税込）`);
+
+/** 契約が終わっている（もう請求が無い） */
+export const subEnded = (sub: PlusSub | null | undefined): boolean => !sub || ["canceled", "unpaid", "incomplete_expired"].includes(sub.status);
+
+/** Stripe の契約（使う項目だけ）→ 契約の写し。期間の終わりが読めないときは、前の写しのものを残す */
+export function subFrom(
+  s: { id: string; status: string; customer?: string | { id: string } | null; current_period_end?: number | null; cancel_at_period_end?: boolean | null },
+  plan: "monthly" | "family",
+  before?: PlusSub | null,
+): PlusSub {
+  const customer = !s.customer ? "" : typeof s.customer === "string" ? s.customer : s.customer.id;
+  return {
+    status: s.status,
+    subId: s.id,
+    customerId: customer || before?.customerId || "",
+    plan,
+    periodEnd: s.current_period_end ? new Date(s.current_period_end * 1000).toISOString() : (before?.periodEnd ?? null),
+    cancelAtPeriodEnd: s.cancel_at_period_end === true,
+  };
 }
 
 /** ほかの契約から来る「使える理由」（lib/plus/access.ts が集める） */

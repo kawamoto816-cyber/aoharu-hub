@@ -4,6 +4,7 @@ import { publishMetricsDoc } from "@/lib/metrics/publish";
 import { expireSeasonPasses } from "@bluespring/aoharu-entitlements";
 import { syncAllMonthly } from "@/lib/team-pass/monthly";
 import { syncAllMimamori } from "@/lib/station/mimamori-stripe";
+import { syncAllPlus } from "@/lib/plus/stripe";
 
 // 指標レポートを Google ドキュメント「指標レポート YYYY-MM-DD」として承認キューフォルダに書き出す。
 //   GET /internal/metrics/publish?token=...        (管理トークン)
@@ -25,11 +26,13 @@ export async function GET(req: Request) {
   const jukuMonthly = await syncAllMonthly().catch((e) => `error: ${e instanceof Error ? e.message : String(e)}`);
   // 見守りコース（アオハル自習室）の月額：同じく、契約の状態を1日1回合わせる
   const mimamori = await syncAllMimamori().catch((e) => `error: ${e instanceof Error ? e.message : String(e)}`);
+  // アオハル プラスルームの月払い・コンビニ払い待ちの1年パス：同じく、1日1回合わせる
+  const plus = await syncAllPlus().catch((e) => `error: ${e instanceof Error ? e.message : String(e)}`);
   // 毎日の定時処理のついでに、期限の過ぎた受験シーズンパスを無料プランにもどす（失敗してもレポートは出す）
   const expiredPasses = await expireSeasonPasses().catch((e) => `error: ${e instanceof Error ? e.message : String(e)}`);
   try {
     const result = await publishMetricsDoc(days);
-    return NextResponse.json({ ok: true, expiredPasses, jukuMonthly, mimamori, ...result }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ ok: true, expiredPasses, jukuMonthly, mimamori, plus, ...result }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
     return NextResponse.json({ ok: false, error: message }, { status: 502, headers: { "Cache-Control": "no-store" } });

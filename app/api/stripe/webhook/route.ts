@@ -12,6 +12,8 @@ import { recordReferralSale } from "@/lib/referral/store";
 import { COURSE_PASS_KIND, grantCoursePassForSession } from "@/lib/station/course-pass";
 import { MIMAMORI } from "@/lib/station/mimamori";
 import { ensureForSession as ensureMimamoriForSession, syncBySubscription as syncMimamoriBySubscription } from "@/lib/station/mimamori-stripe";
+import { PLUS } from "@/lib/plus/config";
+import { ensureForSession as ensurePlusForSession, syncPlusBySubscription } from "@/lib/plus/stripe";
 
 export async function POST(req: Request) {
   const signature = req.headers.get("stripe-signature");
@@ -68,6 +70,17 @@ export async function POST(req: Request) {
       event.data.object.metadata?.kind === MIMAMORI.metadataKind
     ) {
       await syncMimamoriBySubscription(event.data.object.id);
+      return NextResponse.json({ received: true });
+    }
+    // アオハル プラスルーム（月払い・家族プラン・1年パス）：Pro とは別の契約。見守りコースと同じく、ここで受けて終わる（lib/plus/stripe.ts が記録に写す）。
+    // 1年パスのコンビニ払いは、お支払いの確認があとから来る（async_payment_succeeded）
+    if ((event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") && event.data.object.metadata?.kind === PLUS.metadataKind) {
+      await ensurePlusForSession(event.data.object.id);
+      return NextResponse.json({ received: true });
+    }
+    if (event.type === "checkout.session.async_payment_failed" && event.data.object.metadata?.kind === PLUS.metadataKind) return NextResponse.json({ received: true });
+    if ((event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") && event.data.object.metadata?.kind === PLUS.metadataKind) {
+      await syncPlusBySubscription(event.data.object.id);
       return NextResponse.json({ received: true });
     }
     // 1通分の添削（300円）：その人の添削の回数を2つ足す

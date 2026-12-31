@@ -31,6 +31,16 @@ export const PLUS = {
   fuyuKeepUntil: "2027-01-31",
   /** Stripe の metadata.kind（Webhook で、ほかの契約と見分ける） */
   metadataKind: "plus",
+  /** 保護者の方のページ（値段と申し込みは、ここだけに出す） */
+  parentPath: "/plus/hogosha",
+  site: "https://app.bluespring.co.jp",
+  mailFrom: "アオハル プラスルーム（株式会社ブルースプリング） <pr@bluespring.co.jp>",
+  replyTo: "pr@bluespring.co.jp",
+  /** 保護者の方の設定ページの鍵を入れるクッキー（メールのリンクを開いてから2時間） */
+  cookie: "aoharu_plus_k",
+  cookieMaxAgeSec: 2 * 60 * 60,
+  /** 1年パスの日数 */
+  yearDays: 365,
 } as const;
 
 /**
