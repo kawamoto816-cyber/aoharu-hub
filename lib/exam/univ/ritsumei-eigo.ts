@@ -4,6 +4,7 @@ import type { Question } from "@/lib/moshi/types";
 import { pickUniv } from "./kankan-eigo-kit";
 import { TALK_2 } from "./kankan-eigo-talk-2";
 import { READ } from "./kankan-eigo-read";
+import { READ_2 } from "./kankan-eigo-read-2";
 import { GRAM_RITSUMEI, TALK } from "./kankan-eigo-talk";
 
 // 立命館大学型 英語（関関同立）。全学統一方式（文系）の傾向を参考にした練習用の形式。
@@ -453,6 +454,59 @@ const T5: ExamPoolSection[] = [
       ["正しい。alternative「代わりの」。", "誤り。「とても安い」。", "誤り。「とても古い」。", "誤り。「まったく安全な」。"],
       "alternative＝代わりになる", [["結びつき", "{{alternative}} energy＝代替エネルギー。"], ["名詞", "an alternative＝代わりのもの・選択肢。"]]),
   ]),
+  // 2026-12-31 に足した2組（書き下ろし）
+  Gs(5, "voc-c", V2000, "語彙（3）", [
+    fill("x1", 2, V2000, "Instead of competing, the two companies decided to (　　) on the development of a new battery.", ["cooperate", "quarrel", "hesitate", "apologize"],
+      ["正しい。cooperate「協力する」。", "誤り。quarrel「言い争う」。", "誤り。hesitate「ためらう」。", "誤り。apologize「あやまる」。"],
+      "cooperate＝協力する", [["手がかり", "{{Instead of competing}}（争う代わりに）。"], ["語", "co-（いっしょに）＋ operate（働く）。"]]),
+    fill("x2", 2, V2000, "The heavy snow (　　) us from leaving the hotel for two days.", ["prevented", "protected", "persuaded", "promised"],
+      ["正しい。prevent A from doing「A が～するのをさまたげる」。", "誤り。protect A from B は「A を B から守る」。出発から守る、では意味が通らない。", "誤り。persuade は persuade A to do の形。", "誤り。promise は from doing をとらない。"],
+      "prevent A from doing", [["形", "動詞＋us＋{{from leaving}}。"], ["同じ形", "{{keep・stop}} A from doing。"]]),
+    fill("x3", 2, V2000, "He made a great (　　) to the team by scoring three goals in the final.", ["contribution", "conclusion", "condition", "competition"],
+      ["正しい。make a contribution to ～「～に貢献する」。", "誤り。conclusion「結論」。", "誤り。condition「条件・状態」。", "誤り。competition「競争」。"],
+      "make a contribution to ～＝～に貢献する", [["結びつき", "make a {{contribution}} to ～。"], ["動詞", "{{contribute}} to ～。"]]),
+    fill("x4", 2, JUKU, "She has lived abroad for years, but she still keeps in (　　) with her old classmates.", ["touch", "hand", "mind", "sight"],
+      ["正しい。keep in touch with ～「～と連絡を取り合っている」。", "誤り。in hand は「手もとに」。", "誤り。keep ～ in mind は「～を心にとめておく」。", "誤り。keep ～ in sight は「～を見失わないようにする」。"],
+      "keep in touch with ～", [["決まった言い方", "keep in {{touch}} with ～。"], ["反対", "{{lose touch}} with ～＝連絡がとだえる。"]]),
+    syn("x5", 3, V2000, "The mayor's speech was so {{tedious}} that several people fell asleep.", ["boring", "moving", "surprising", "brief"],
+      ["正しい。tedious「たいくつな」。", "誤り。moving「感動的な」。", "誤り。surprising「おどろくような」。", "誤り。brief「短い」。"],
+      "tedious＝boring", [["手がかり", "何人かが{{ねむった}}。"], ["語", "{{tedious}}＝長くてたいくつな。"]]),
+    syn("x6", 2, V2000, "The government plans to {{abolish}} the old tax next year.", ["put an end to", "raise", "collect", "explain"],
+      ["正しい。abolish「廃止する」。", "誤り。raise「上げる」。", "誤り。collect「集める」。", "誤り。explain「説明する」。"],
+      "abolish＝廃止する", [["目的語", "制度・法律・{{税}}など。"], ["言いかえ", "{{do away with}} ～。"]]),
+    syn("x7", 2, V2000, "Her story was so {{vivid}} that I felt as if I had been there myself.", ["clear and lively", "long and difficult", "sad", "false"],
+      ["正しい。vivid「生き生きとした・あざやかな」。", "誤り。「長くてむずかしい」ではない。", "誤り。「悲しい」ではない。", "誤り。「うその」ではない。"],
+      "vivid＝生き生きとした", [["手がかり", "その場に{{いた}}ように感じた。"], ["結びつき", "a vivid {{memory}} / color。"]]),
+    syn("x8", 1, V2000, "The village is {{remote}}, and it takes five hours to get there by bus.", ["far away", "crowded", "famous", "wealthy"],
+      ["正しい。remote「遠くはなれた」。", "誤り。「こみ合った」。", "誤り。「有名な」。", "誤り。「ゆたかな」。"],
+      "remote＝遠くはなれた", [["手がかり", "バスで{{5時間}}。"], ["結びつき", "a remote {{island}} / area。"]]),
+  ]),
+  Gs(5, "voc-d", V2000, "語彙（4）", [
+    fill("y1", 1, V2000, "The new bridge will (　　) the island with the mainland.", ["connect", "collect", "correct", "contain"],
+      ["正しい。connect A with B「A を B とつなぐ」。", "誤り。collect「集める」。", "誤り。correct「直す」。", "誤り。contain「ふくむ」。"],
+      "connect A with B", [["主語", "{{bridge}}（橋）。"], ["形", "connect the island {{with}} the mainland。"]]),
+    fill("y2", 2, V2000, "I'm sorry to (　　) you, but could you tell me the way to the station?", ["bother", "blame", "bury", "borrow"],
+      ["正しい。I'm sorry to bother you, but ～「おじゃましてすみませんが」。", "誤り。blame「せめる」。", "誤り。bury「うめる」。", "誤り。borrow「借りる」。"],
+      "bother＝めいわくをかける", [["場面", "知らない人に{{道}}をたずねる。"], ["決まった言い方", "I'm sorry to {{bother}} you, but …。"]]),
+    fill("y3", 3, V2000, "She is very (　　) about her health and never eats late at night.", ["particular", "popular", "peculiar", "partial"],
+      ["正しい。be particular about ～「～にこだわる・うるさい」。", "誤り。popular「人気のある」。", "誤り。peculiar「変わった」。be peculiar to ～ で「～に特有の」。", "誤り。partial「部分的な」。be partial to ～ で「～が大好きだ」。"],
+      "be particular about ～＝～にこだわる", [["手がかり", "夜おそくには、けっして{{食べない}}。"], ["前置詞", "particular {{about}} ～。"]]),
+    fill("y4", 2, JUKU, "The plan looks good in (　　), but it may not work in practice.", ["theory", "trouble", "public", "turn"],
+      ["正しい。in theory「理くつの上では」⇔ in practice「実際には」。", "誤り。in trouble「困って」。", "誤り。in public「人前で」。", "誤り。in turn「順番に」。"],
+      "in theory ⇔ in practice", [["対になる語", "in {{practice}}（実際には）。"], ["意味", "理くつではよいが、{{実際}}はわからない。"]]),
+    syn("y5", 2, V2000, "The two reports are {{identical}}; one of the students must have copied the other.", ["exactly the same", "completely wrong", "very long", "hard to read"],
+      ["正しい。identical「まったく同じ」。", "誤り。「完全にまちがった」ではない。", "誤り。「とても長い」ではない。", "誤り。「読みにくい」ではない。"],
+      "identical＝まったく同じ", [["手がかり", "一方がもう一方を{{写した}}にちがいない。"], ["結びつき", "identical {{twins}}＝一卵性のふたご。"]]),
+    syn("y6", 2, JUKU, "We had to {{postpone}} the game because of the rain.", ["put off", "call for", "take over", "look into"],
+      ["正しい。postpone「延期する」＝ put off。", "誤り。call for「必要とする・求める」。", "誤り。take over「引きつぐ」。", "誤り。look into「調べる」。"],
+      "postpone＝put off", [["理由", "{{雨}}。"], ["区別", "{{call off}}＝中止する。"]]),
+    syn("y7", 2, V2000, "The company will {{launch}} a new product next month.", ["start selling", "stop making", "buy back", "look for"],
+      ["正しい。launch「（新しい製品を）売り出す」。", "誤り。「作るのをやめる」は逆。", "誤り。「買いもどす」ではない。", "誤り。「さがす」ではない。"],
+      "launch＝始める・売り出す", [["目的語", "a new {{product}}（新製品）。"], ["もとの意味", "ロケットや船を{{送り出す}}。"]]),
+    syn("y8", 2, V2000, "It is {{vital}} that everyone should arrive on time.", ["extremely important", "quite unlikely", "rather rude", "perfectly natural"],
+      ["正しい。vital「きわめて重要な」。", "誤り。「まずありそうにない」ではない。", "誤り。「失礼な」ではない。", "誤り。「まったく自然な」ではない。"],
+      "vital＝きわめて重要な", [["形", "It is vital {{that}} S (should) do。"], ["同じ仲間", "essential・{{crucial}}。"]]),
+  ]),
 ];
 
 export const U_RITSUMEI_EIGO: UnivExam = {
@@ -472,5 +526,5 @@ export const U_RITSUMEI_EIGO: UnivExam = {
     { title: "第4問　文法・語法", lead: "次の各問いに答えよ。", count: [8, 8], mix: [0.2, 0.6, 0.2], points: 18, prefer: "single", poolTag: `${K}:4` },
     { title: "第5問　語彙", lead: "次の各問いに答えよ。", count: [8, 8], mix: [0.2, 0.6, 0.2], points: 18, prefer: "single", poolTag: `${K}:5` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...pickUniv([...READ, ...TALK, ...TALK_2], K), ...GRAM_RITSUMEI],
+  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...pickUniv([...READ, ...READ_2, ...TALK, ...TALK_2], K), ...GRAM_RITSUMEI],
 };

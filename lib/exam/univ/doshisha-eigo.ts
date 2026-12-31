@@ -3,6 +3,7 @@ import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
 import { pickUniv } from "./kankan-eigo-kit";
 import { READ } from "./kankan-eigo-read";
+import { READ_2 } from "./kankan-eigo-read-2";
 import { TALK } from "./kankan-eigo-talk";
 
 // 同志社大学型 英語（関関同立）。全学部日程（文系）・学部個別日程の傾向を参考にした練習用の形式。
@@ -438,5 +439,5 @@ export const U_DOSHISHA_EIGO: UnivExam = {
     { title: "第2問　長文読解", lead: L1, count: [12, 12], mix: [0.3, 0.5, 0.2], points: 75, prefer: "material", poolTag: `${K}:2` },
     { title: "第3問　会話文（空所補充・和文英訳）", lead: L3, count: [7, 7], mix: [0.3, 0.5, 0.2], points: 50, prefer: "material", poolTag: `${K}:3` },
   ],
-  pool: [...T1, ...T2, ...T3, ...pickUniv([...READ, ...TALK], K)],
+  pool: [...T1, ...T2, ...T3, ...pickUniv([...READ, ...READ_2, ...TALK], K)],
 };

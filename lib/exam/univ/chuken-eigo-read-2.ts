@@ -83,4 +83,32 @@ Hana learned two things that day. One was how to make the cake. The other was th
       c("c5", 2, "ハナが学んだこととして最も適切なものを選べ。", ["Experts may leave out important steps because these are natural to them.", "Experts do not like to teach beginners.", "Beginners should not use notebooks.", "Old recipes are always better than new ones."], ["よく知っている人は、初心者が知らないことに気づきにくい、という内容に合う。", "祖母は、よろこんで教えた。", "ノートを使うなとは言っていない。", "新しいものと比べてはいない。"], "最後の段落：One was … The other was …", "1つ|ケーキの{{作り方}}。", "もう1つ|{{くわしい人}}ほど、気づかずに省く。"),
     ],
   },
+  // 2026-12-31 の夕方に足した1題（架空の話）。南山の空所補充の長文が3題しかなかったので、この位置（18番目）に置いた
+  {
+    id: "glove", title: "さくの上の手ぶくろ", ptitle: "The Glove on the Fence", uses: [],
+    body: `On winter mornings in my town, you often see a single glove on top of a fence or a low wall. Somebody dropped it, and somebody else picked it up and put it where it could easily be [[b1:seen]]. The person who finds a glove almost never knows the owner. They will never meet. [[b2:Still]], the finder stops, bends down, and lifts the glove out of the snow.
+
+I used to think that this was a very small kindness, hardly worth noticing. Then, last January, I lost one of the gloves that my grandmother had knitted for me. I looked for it on the way home from school, but it was already dark, and I gave up. I felt terrible. The gloves were not expensive, but nothing could <<u1:replace>> them.
+
+The next morning I walked the same way, looking at the ground. It was not on the ground. It was on the gate of the park, placed carefully on one of the posts, [[b3:with]] its fingers pointing up as if it were waving to me. Someone had even brushed off the snow. I put it on. It was cold and a little wet, and I do not think I have ever been so happy to wear a wet glove.
+
+Since then I have looked at those lonely gloves differently. Each of them is a message from a stranger. It says, "I do not know you, but I know how you feel." The finder gets nothing [[b4:in return]], not even a word of thanks. Most of the time, the owner never comes back, and the glove stays on the fence until spring. The finder knows this, too, and picks it up [[b5:anyway]].
+
+People sometimes say that a town is made of buildings and roads. I think it is also made of <<u2:countless>> small acts like this one, done for people we will never meet. Last week I found a child's mitten in front of the station. I put it on the nearest wall, on top, where the morning sun would [[b6:reach]] it.`,
+    qs: [
+      b("b1", 1, G("judo"), ["seen", "seeing", "saw", "to see"], ["手ぶくろは「見られる」側。be ＋過去分詞。", "be seeing では「見ている」になる。", "be のあとに過去形は置けない。", "be to see では意味が合わない。"], "受け身＝be＋過去分詞", "主語|{{it}}＝手ぶくろ。", "関係|手ぶくろは{{見られる}}。"),
+      b("b2", 2, V2000, ["Still", "Therefore", "For example", "In other words"], ["持ち主とは会わない。「それでも」拾う。", "「だから」では、会わないことが拾う理由になってしまう。", "例を挙げているのではない。", "言いかえているのではない。"], "会わない ⇔ それでも拾う", "前|持ち主と会うことは{{ない}}。", "あと|立ち止まって{{拾う}}。"),
+      b("b3", 2, G("bunshi"), ["with", "for", "by", "at"], ["with ＋名詞＋分詞「～が…している状態で」。", "for では、この形にならない。", "by では、この形にならない。", "at では、この形にならない。"], "付帯状況の with＋O＋分詞", "形|with its fingers {{pointing}} up。", "意味|指を{{上に向けて}}。"),
+      b("b4", 2, JUKU, ["in return", "in advance", "on time", "by heart"], ["拾った人は「お返しに」何ももらわない。", "「前もって」では意味が通らない。", "「時間どおりに」では意味が通らない。", "「暗記して」では意味が通らない。"], "in return＝お返しに", "あと|お礼の{{ことば}}さえない。", "つまり|{{見返り}}はない。"),
+      b("b5", 2, V2000, ["anyway", "instead", "either", "already"], ["持ち主は来ないかもしれないと知っている。「それでも」拾う。", "「その代わりに」では、何の代わりかがない。", "either は、否定の文で「～も」。", "「すでに」では意味が通らない。"], "知っている ⇔ それでも拾う", "知っていること|持ち主は、たいてい{{もどらない}}。", "それでも|{{拾って}}置く。"),
+      b("b6", 2, V2000, ["reach", "arrive", "go", "come"], ["reach は、前置詞なしで「～にとどく」。", "arrive は、at などが必要。", "go は、to が必要。", "come は、to が必要。"], "reach＋場所・物（前置詞なし）", "形|would ( ) {{it}}（すぐあとに目的語）。", "意味|朝日が{{とどく}}。"),
+      u("u1", 2, "replace", ["take the place of", "look for", "pay for", "give back"], ["祖母が編んだ手ぶくろの「代わりになる」ものはない。", "「さがす」ではない。", "「代金をはらう」ではない。", "「返す」ではない。"], "replace＝～の代わりになる", "手ぶくろ|{{祖母}}が編んだ。", "だから|ほかの物では{{代わり}}にならない。"),
+      u("u2", 1, "countless", ["very many", "very few", "not important", "easy to count"], ["数えきれないほど「多い」。", "「とても少ない」は逆。", "「大切でない」ではない。", "「数えやすい」は逆。"], "count（数える）＋ less（できない）", "語|count＋{{less}}＝数えられない。", "意味|とても{{多い}}。"),
+      c("c1", 1, "筆者の町で、冬の朝によく見られるものは何か。", ["A lost glove placed where its owner can find it", "A pair of gloves sold at a low price", "A fence covered with snow by children", "A stranger looking for the owner of a glove"], ["落とした手ぶくろが、見つけやすい所に置いてある。", "売っている話ではない。", "子どもが雪をのせる話ではない。", "拾った人は、持ち主をさがしはしない。"], "第1段落", "だれかが|{{落とす}}。", "別のだれかが|拾って、{{見える所}}に置く。"),
+      c("c2", 1, "筆者がなくした手ぶくろについて、本文の内容に合うものを選べ。", ["It was special because the writer's grandmother had made it.", "It was very expensive.", "It was found on the ground the next morning.", "It was lost in spring."], ["祖母が編んでくれた手ぶくろだった。", "高くはなかった、とある。", "地面ではなく、公園の門の柱の上にあった。", "1月のこと。"], "The gloves were not expensive, but …", "ねだん|{{高くない}}。", "それでも|祖母が{{編んだ}}ので、代わりがない。"),
+      c("c3", 1, "次の朝、手ぶくろはどこにあったか。", ["On a post of the park gate", "In the snow on the road", "In front of the station", "At the writer's school"], ["公園の門の柱の上に、ていねいに置いてあった。", "地面にはなかった。", "駅前は、筆者がミトンを見つけた場所。", "学校の話ではない。"], "It was on the gate of the park", "地面|{{なかった}}。", "門の柱|指を{{上に}}向けて置いてあった。"),
+      c("c4", 2, "手ぶくろを拾って置く人について、本文の内容に合うものを選べ。", ["The person expects nothing from the owner.", "The person usually knows who the owner is.", "The person waits until the owner comes back.", "The person takes the glove home in spring."], ["お礼のことばさえ、もらわない。", "持ち主を知らないのがふつう。", "待ってはいない。", "手ぶくろは、春までさくの上にある。"], "第4段落", "見返り|{{ない}}。", "それでも|拾って{{置く}}。"),
+      c("c5", 2, "この文章で筆者が最も伝えたいことは何か。", ["A town is supported by small acts of kindness between strangers.", "People should be more careful not to lose their things.", "Hand-made gloves are warmer than those sold in shops.", "Children should not walk alone on winter mornings."], ["町は、会うことのない人のための小さな行いでもできている。", "なくさないように、という話ではない。", "あたたかさを比べてはいない。", "子どもの1人歩きの話ではない。"], "最後の段落", "町|建物と道{{だけ}}ではない。", "もう1つ|知らない人への{{小さな親切}}。"),
+    ],
+  },
 ];

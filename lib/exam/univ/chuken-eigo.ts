@@ -7,6 +7,7 @@ import { READ } from "./kankan-eigo-read";
 import { GRAM_KWANSEI, GRAM_RITSUMEI, NARABE, SEIJO_KWANSEI, TALK } from "./kankan-eigo-talk";
 import { CHUKEN_READ, CHUKEN_TALK } from "./chuken-eigo-read";
 import { CHUKEN_READ_2 } from "./chuken-eigo-read-2";
+import { READ_2 } from "./kankan-eigo-read-2";
 import { C_GRAM, C_IDIOM, C_SEIJO, C_VOCAB } from "./chuken-eigo-gram";
 
 // 産近甲龍・日東駒専などの 英語の型 (2026-12-29)。新しく書いた標準的な英文を中心に、関関同立の型のために書いた英文も使う。
@@ -78,7 +79,8 @@ const zip = <T,>(a: T[], b: T[]) => { const out: T[] = []; for (let i = 0; i < M
 const GRAM_ALL = zip(C_GRAM, [...qsOf(GRAM_KWANSEI), ...qsOf(GRAM_RITSUMEI.slice(0, 2))]);
 const VOCAB_ALL = zip(C_VOCAB, qsOf(GRAM_RITSUMEI.slice(2)));
 const SEIJO_ALL = zip(C_SEIJO, qsOf(SEIJO_KWANSEI));
-const ALL_READ = [...CHUKEN_READ, ...READ, ...CHUKEN_READ_2];
+// 新しい英文は、かならず最後に足す（並び順で大問に分けているので、途中に入れると、これまでの回の組み合わせが変わる）
+const ALL_READ = [...CHUKEN_READ, ...READ, ...CHUKEN_READ_2, ...READ_2];
 const ALL_TALK = [...CHUKEN_TALK, ...TALK];
 const count = (t: Text, c: string) => t.qs.filter((q) => q.id.startsWith(c)).length;
 
