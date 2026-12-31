@@ -493,6 +493,56 @@ async function main() {
     ok(kids[0].recent.length === 1 && kids[0].recent[0].state === "soon", "設定ページに、さいきんの記録が出る");
   }
 
+  // ---- ケーススタディ（2026-12-31 夜。保護者・お子さんの両方の目線で、通しで確かめた場面を、点検に残す）
+  {
+    // (あ) 予定より前（18:30）から集中していて、そのまま予定の時間に入った：入室は、始めた時刻。未着のお知らせは出ない
+    const w = home();
+    for (let m = 0; m <= 10; m++) await noteSeatWith(w.io, "kid", at(WED, "18:30") + m * 60_000);
+    const before = await watchTodayWith(w.io, "kid", at(WED, "18:41"), async () => null);
+    ok(before.today?.entered === false, "予定の15分前より前：まだ、入室ではない");
+    for (let m = 11; m <= 50; m++) await noteSeatWith(w.io, "kid", at(WED, "18:30") + m * 60_000);
+    const after = await watchTodayWith(w.io, "kid", at(WED, "18:46"), async () => null);
+    ok(after.today?.entered === true, "予定の15分前をこえて集中が続いたら、入室");
+    await runWatchWith(w.io, at(WED, "19:10"));
+    ok(w.sent.length === 0, "前から集中していた日は、未着のお知らせを出さない");
+    await runWatchWith(w.io, at(WED, "20:10"));
+    const d = w.sent[0]?.mail;
+    ok(w.sent.length === 1 && !!d && d.text.includes("入室：18:30（予定より30分まえ）") && d.text.includes("集中：約50分"), `前から集中していた日の報告：\n${d?.text.split("――")[0]}`);
+
+    // (い) 予定の終わりの1分前（19:59）に入室：未着のお知らせ → 入室のお知らせ → 当日の報告（入室 19:59）
+    const w2 = home();
+    await runWatchWith(w2.io, at(WED, "19:10"));
+    await noteSeatWith(w2.io, "kid", at(WED, "19:59"));
+    await runWatchWith(w2.io, at(WED, "20:00"));
+    await runWatchWith(w2.io, at(WED, "20:10"));
+    ok(w2.sent.length === 3 && w2.sent[1].mail.subject.includes("19:59に入室") && w2.sent[2].mail.text.includes("入室：19:59（予定より59分あと）"), `終わりの1分前の入室：${w2.sent.map((x) => x.mail.subject).join(" / ")}`);
+
+    // (う) 予定の終わりをすぎてから（20:01）始めた集中は、入室にしない
+    const w3 = home();
+    await noteSeatWith(w3.io, "kid", at(WED, "20:01"));
+    await runWatchWith(w3.io, at(WED, "20:10"));
+    ok(w3.sent.at(-1)?.mail.subject.includes("入室の記録なし") === true, "予定の終わりをすぎてからの集中は、入室にしない");
+
+    // (え) 家族プラン：きょうだい2人が同じ予定。1人だけ入室 → 未着のお知らせは、入室していない子の分だけ。当日の報告は、1人ずつ
+    const f = world();
+    f.plus.set("dad", rec("dad", { sub: sub("family"), key: KEY, mail: "parent@example.com", kids: ["k1", "k2"] }));
+    f.plus.set("k1", rec("k1", { family: "dad" }));
+    f.plus.set("k2", rec("k2", { family: "dad" }));
+    f.nicks.set("k1", "ソラ");
+    f.nicks.set("k2", "ウミ");
+    f.watches.set("k1", { userId: "k1", owner: "dad", config: MWF, updatedAt: iso(T0) });
+    f.watches.set("k2", { userId: "k2", owner: "dad", config: MWF, updatedAt: iso(T0) });
+    await noteSeatWith(f.io, "k1", at(WED, "18:55"));
+    await runWatchWith(f.io, at(WED, "19:10"));
+    ok(f.sent.length === 1 && f.sent[0].to === "parent@example.com" && f.sent[0].mail.subject.includes("ウミさん") && !f.sent[0].mail.subject.includes("ソラ"), `家族プラン：未着のお知らせは、入室していない子の分だけ：${f.sent.map((x) => x.mail.subject).join(" / ")}`);
+    await runWatchWith(f.io, at(WED, "20:10"));
+    const subs = f.sent.slice(1).map((x) => x.mail.subject);
+    ok(f.sent.length === 3 && subs.some((x) => x.includes("ソラさん") && !x.includes("入室の記録なし")) && subs.some((x) => x.includes("ウミさん") && x.includes("入室の記録なし")), `家族プラン：当日の報告は、1人ずつ：${subs.join(" / ")}`);
+    const kids = await watchKidsWith(f.io, f.plus.get("dad")!, at(WED, "20:11"));
+    // 設定ページ：申し込んだアカウント（1人め。ここでは予定なし）と、きょうだい2人
+    ok(kids.length === 3 && kids[0].recent.length === 0 && kids[1].nick === "ソラ" && kids[1].recent[0]?.state === "in" && kids[2].nick === "ウミ" && kids[2].recent[0]?.state === "none", `家族プラン：設定ページの「さいきんの記録」も、1人ずつ：${JSON.stringify(kids.map((k) => [k.nick, k.recent[0]]))}`);
+  }
+
   // ---- 見本と、書かない言葉
   const samples = watchSamples();
   // 見本に出してよいリンクは、自習室の場所（だれでも開けるページ）だけ。設定ページのリンク（鍵つき）は、出さない

@@ -562,6 +562,7 @@ export function ParentPage({ view }: { view: ParentView }) {
 
       {/* いちばん上から、メールの登録（0円）と料金へ、1回で行けるように（下まで読まないと、何をすればいいか分からなかった。2026-12-31） */}
       <Hero
+        compact={!!view.manage}
         jumps={
           view.manage || view.confirm
             ? undefined
@@ -599,16 +600,31 @@ export function ParentPage({ view }: { view: ParentView }) {
 
       {view.manage && <Manage m={view.manage} />}
 
-      <Figs />
+      {/* 設定ページを開いている人（もう使っている保護者の方）には、ご案内をたたんでおく：設定のすぐ下に、料金とお申し込みが来る（2026-12-31 通しテスト：設定の下に、ご案内がぜんぶ並んで長かった） */}
+      {view.manage ? (
+        <details className={box}>
+          <summary className={sum}>{PLUS.name}のご案内を見る（できること・はじめ方・見守りの流れ）</summary>
+          <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-4">
+            <Figs />
+            <Steps />
+            <WatchFlow />
+          </div>
+        </details>
+      ) : (
+        <>
+          <Figs />
 
-      <Steps mailHref={!view.manage && !view.confirm && view.signedIn && view.account?.ok && !view.account.hasLink ? "#mail" : undefined} />
+          <Steps mailHref={!view.confirm && view.signedIn && view.account?.ok && !view.account.hasLink ? "#mail" : undefined} />
 
-      <WatchFlow />
+          <WatchFlow />
+        </>
+      )}
 
       {/* 設定ページを開いている人・確かめの途中の人には、出さない */}
       {!view.manage && !view.confirm && <MailBox view={view} />}
 
-      <Apply view={view} />
+      {/* 月払い・家族プランが続いている方の設定ページには、出さない（プランの変更・解約は、上の「お支払い」から。申し込みの箱が下にあると、もう一度申し込むように読めた） */}
+      {!(view.manage?.plan && !["canceled", "unpaid", "incomplete_expired"].includes(view.manage.status ?? "")) && <Apply view={view} />}
 
       {/* こまかい説明は、たたんでおく（読みたい人だけ開く） */}
       <section className={box}>

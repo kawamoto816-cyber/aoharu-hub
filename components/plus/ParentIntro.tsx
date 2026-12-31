@@ -16,18 +16,22 @@ const card = "min-w-0 rounded-[16px] border border-[#C9CCE0] bg-white p-4 sm:p-5
 const h2 = "m-0 text-[18px] font-black leading-snug text-[#15172B]";
 
 /** jumps＝このページの中の近道（いちばん上から、メールの登録や料金へ、1回で行けるように。設定ページを開いているときは、出さない） */
-export function Hero({ jumps }: { jumps?: { href: string; label: string; primary?: boolean }[] }) {
+export function Hero({ jumps, compact = false }: { jumps?: { href: string; label: string; primary?: boolean }[]; /** 設定ページを開いている方には、値段の札を出さない（題と一言だけ） */ compact?: boolean }) {
   return (
     <header>
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">保護者の方へ</p>
       <h1 className="m-0 mt-1 text-[28px] font-black leading-tight sm:text-[32px]">{PLUS.full}</h1>
       <p className="m-0 mt-2 text-[16px] font-bold leading-relaxed text-[#2A2D45]">学習の記録が残り、続けやすくなる、お子さんの部屋です。</p>
-      <ul className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0 text-[12.5px] font-black">
-        <li className="rounded-full border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 py-1">はじめの{PLUS.trialDays}日は0円（カードの登録なし）</li>
-        <li className="rounded-full border-[1.5px] border-[#15172B] bg-white px-3 py-1">そのあと 月{yen(PLUS.price.monthly)}円（税込）</li>
-        <li className="rounded-full border-[1.5px] border-[#15172B] bg-white px-3 py-1">いつでも解約</li>
-      </ul>
-      <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]">授業・ドリル・模試は、申し込みがなくても使えます（無料。一部の機能は有料です）。</p>
+      {!compact && (
+        <>
+          <ul className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0 text-[12.5px] font-black">
+            <li className="rounded-full border-[1.5px] border-[#15172B] bg-[#FFE45C] px-3 py-1">はじめの{PLUS.trialDays}日は0円（カードの登録なし）</li>
+            <li className="rounded-full border-[1.5px] border-[#15172B] bg-white px-3 py-1">そのあと 月{yen(PLUS.price.monthly)}円（税込）</li>
+            <li className="rounded-full border-[1.5px] border-[#15172B] bg-white px-3 py-1">いつでも解約</li>
+          </ul>
+          <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]">授業・ドリル・模試は、申し込みがなくても使えます（無料。一部の機能は有料です）。</p>
+        </>
+      )}
       {jumps && jumps.length > 0 && (
         <p className="m-0 mt-3 flex flex-wrap gap-2">
           {jumps.map((j) => (
