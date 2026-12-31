@@ -855,6 +855,36 @@ const P4: ExamPoolSection[] = [
         ["譲歩", "{{Of course}}, world history is also necessary, {{but}} …：反論を先取りして結論へ。"],
       ]),
   ], 1, "writing"),
+  // 2027-01-01：自由英作文の題を足した（書き下ろし。解答例の人物や体験は、例として作ったもの）
+  sec(4, "es-work", U.jiyu, "自由英作文（働くことと進路）", ES_LEAD, null, [
+    ES("job", 2, "Is it better to choose a job you love or a job that pays well? Explain your opinion.",
+      "I think it is better to choose a job you love, as long as it pays enough to live on. We spend about eight hours a day at work, so a job we dislike makes a large part of life unhappy. For example, my uncle left a well-paid office job to become a carpenter. He earns less now, but he says that he no longer dreads Monday mornings. In addition, people who enjoy their work usually keep improving, which can lead to a better income later. Of course, money matters, because nobody can enjoy a job while worrying about rent. However, beyond that point, interest is more important than salary.",
+      ["I think", "a job you love"], "二者択一は、as long as で条件をつけて答える", [
+        ["立場", "{{as long as it pays enough to live on}}：好きな仕事。ただし生活できること。"],
+        ["構成", "① 理由（1日8時間）② {{For example}} ③ {{In addition}} ④ {{Of course}} … {{However}}。"],
+      ]),
+    ES("visit", 3, "Should high school students visit workplaces before they choose what to study at university? Explain your opinion.",
+      "Yes, I think high school students should visit workplaces before they choose what to study. Many students decide on a university department knowing almost nothing about the jobs it leads to. For example, a friend of mine wanted to become a nurse until she spent a day at a hospital and realized that the night shifts would be too hard for her. A short visit can prevent this kind of mistake, or it can make a vague dream more concrete. Some may say that students are too busy studying for exams. However, a single day is a small price for choosing the next four years more wisely.",
+      ["Yes, I think", "should visit"], "反対意見（いそがしい）を出して、数字で答える", [
+        ["問題", "{{knowing almost nothing about the jobs}}：仕事を知らずに学部を決めている。"],
+        ["反論への答え", "{{a single day}} と {{the next four years}} をくらべる。"],
+      ]),
+  ], 1, "writing"),
+
+  sec(4, "es-body", U.jiyu, "自由英作文（学校生活と体）", ES_LEAD, null, [
+    ES("late-start", 2, "Should schools start later in the morning so that students can sleep longer? Explain your opinion.",
+      "I agree that schools should start later in the morning. Teenagers need a great deal of sleep, but many of them cannot fall asleep early even when they try. As a result, they sit in the first class half asleep and remember little of it. If school started one hour later, students would be more awake and could learn more in less time. For example, on days when my school begins late because of exams, I notice that my classmates are much more cheerful. Some people worry that club activities would end too late. However, schools could shorten the lunch break slightly to solve that problem.",
+      ["I agree", "should start later"], "If S 過去形, S would …（仮定法）で効果を述べる", [
+        ["原因→結果", "ねむれない → {{As a result}}, 1時間目は半分ねている。"],
+        ["仮定", "{{If school started}} one hour later, students {{would be}} more awake。"],
+      ]),
+    ES("team-sports", 3, "Do you think team sports should be a required part of school life? Explain your opinion.",
+      "I do not think team sports should be a required part of school life. It is true that playing on a team teaches cooperation, and many students make close friends through sports. However, students who are not good at sports often feel that they are letting their teammates down, and this can make them dislike exercise for the rest of their lives. For example, I enjoyed running alone much more than playing basketball, where I was always afraid of making mistakes. Schools should therefore require regular exercise but let students choose its form, such as swimming, dance, or hiking. Cooperation can also be learned in music or group projects.",
+      ["I do not think", "required"], "It is true that … However, … で、みとめてから反対", [
+        ["ゆずる", "{{It is true that}} playing on a team teaches cooperation。"],
+        ["代わりの案", "require {{regular exercise}} but let students {{choose its form}}。"],
+      ]),
+  ], 1, "writing"),
 ];
 
 // =====================================================================
