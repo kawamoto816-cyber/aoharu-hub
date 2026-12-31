@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { jstDateKey } from "@/lib/gakko/timetable";
+import { FOCUS_KEY, addFocus, parseFocus } from "@/lib/plus/goal";
 import { checkCourseTask, TODAY_KEY, ymd, type TodayList } from "@/lib/station/course";
 import {
   board,
@@ -61,6 +63,25 @@ const hm = (iso: string) => {
   return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
 
+/** 数えずみの集中（始めた時刻）。同じ集中を、2つのタブで二度数えないための印 */
+const COUNTED_KEY = "aoharu-room-counted-v1";
+/**
+ * 自習室で集中した分を、プラスルームの「集中した時間」（部屋の足あと・保護者の方への週のまとめ）にも足す。
+ * 2026-12-31：自習室で25分集中しても、部屋にもどると「集中した時間 0分」のままだった（部屋のタイマーの分しか数えていなかった）。
+ * 集中が終わったとき（走りきった・ここで終える）に足す。ふり返りを書いたかには、よらない。
+ */
+function countFocus(startAt: number, endAt: number) {
+  try {
+    if (window.localStorage.getItem(COUNTED_KEY) === String(startAt)) return;
+    const min = Math.floor((endAt - startAt) / 60_000);
+    if (min < 1) return;
+    window.localStorage.setItem(COUNTED_KEY, String(startAt));
+    window.localStorage.setItem(FOCUS_KEY, JSON.stringify(addFocus(parseFocus(window.localStorage.getItem(FOCUS_KEY)), jstDateKey(startAt), min)));
+  } catch {
+    // 保存できない端末でも、タイマーはそのまま使える
+  }
+}
+
 export function AoharuRoom() {
   const s = useRoom();
   // 時計（サーバーで描くときは 0。ブラウザで動き出してから時刻を使う）
@@ -75,6 +96,7 @@ export function AoharuRoom() {
     if (!now) return;
     if (s.running && now >= s.running.startAt + modeOf(s.running.mode).focus * 60_000) {
       const r = s.running;
+      countFocus(r.startAt, r.startAt + modeOf(r.mode).focus * 60_000);
       updateRoom((v) => ({ ...v, running: null, pending: { running: r, endAt: r.startAt + modeOf(r.mode).focus * 60_000, completed: true } }));
     } else if (s.restUntil && now >= s.restUntil) {
       updateRoom((v) => ({ ...v, restUntil: null }));
@@ -279,7 +301,11 @@ function Focus({ s, now }: { s: RoomState; now: number }) {
         )}
         <button
           type="button"
-          onClick={() => updateRoom((v) => ({ ...v, running: null, pending: { running: r, endAt: Date.now(), completed: false } }))}
+          onClick={() => {
+            const endAt = Date.now();
+            countFocus(r.startAt, endAt);
+            updateRoom((v) => ({ ...v, running: null, pending: { running: r, endAt, completed: false } }));
+          }}
           className={`${btn} border-white bg-transparent text-white`}
         >
           ここで終える

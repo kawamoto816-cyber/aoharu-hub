@@ -1,5 +1,6 @@
 "use client";
 
+import { watchFromHm } from "@/lib/plus/watch";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { StepIcon, type IconName } from "./figures";
@@ -85,7 +86,7 @@ export function RoomStartView({
               <div className="min-w-0 flex-1">
                 <p className="m-0 text-[11.5px] font-black text-[#1533B8]">おうちの人が決めた、自習の予定</p>
                 <p className="m-0 mt-0.5 text-[17px] font-black leading-snug">きょうは {span}</p>
-                <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed">自習室で「集中をはじめる」を押すと、入室になります（{hm(t.end)}まで）。</p>
+                <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed">自習室で「集中をはじめる」を押すと、入室になります（{watchFromHm(t.start)} から {hm(t.end)} までに始めたとき）。</p>
                 <p className="m-0 mt-1 text-[11.5px] leading-relaxed text-[#3A3D55]">おうちの人に届くもの：入室の時刻・集中した時間・解いた問題の数・単元の名前。点数や、きみが書いた文は、届きません。</p>
               </div>
             </div>

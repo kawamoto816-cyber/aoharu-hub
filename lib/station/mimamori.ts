@@ -311,6 +311,8 @@ export interface DailyFacts {
   moshi: number;
   /** 学んだ単元の名前（多いときは、はじめの5つ） */
   units: string[];
+  /** 集中の分を「座っていた時間」から出した（やりきった回数は、わからない） */
+  rough?: boolean;
 }
 
 export interface LogFact {
@@ -339,6 +341,8 @@ export function dailyFacts(s: Session, f: Facts, log: LogFact[], seen?: number, 
     enterMs,
     focusMin: Math.max(Math.floor(cycles.reduce((a, c) => a + c.focusSec, 0) / 60), cycles.length ? 0 : sitMinutes(s, sit)),
     completed: cycles.filter((c) => c.completed).length,
+    // 集中の記録がまだ届いていない（ふり返りを書いていない）：分は「座っていた時間」から出した。やりきった回数は、わからない
+    ...(!cycles.length && sitMinutes(s, sit) > 0 ? { rough: true } : {}),
     solved: rows.reduce((a, l) => a + l.solved, 0),
     correct: rows.reduce((a, l) => a + l.correct, 0),
     moshi: rows.reduce((a, l) => a + l.moshi, 0),

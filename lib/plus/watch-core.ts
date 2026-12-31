@@ -2,7 +2,7 @@ import { addDays, jstDate } from "@/lib/station/bin";
 import { addSit, dailyFacts, dueActions, enterTime, enterWindow, pruneDays, reportAt, sitEnter, type CycleFact, type DayState, type LogFact } from "@/lib/station/mimamori";
 import type { Mail } from "./mail";
 import type { PlusRecord } from "./rules";
-import { EMPTY_WATCH, checkWatch, hasPlan, watchChangedMail, watchDailyMail, watchKidIds, watchLabel, watchLateMail, watchLinked, watchOn, watchSession, watchWeekCounts, type WatchConfig, type WatchRecord } from "./watch";
+import { EMPTY_WATCH, checkWatch, hasPlan, watchChangedMail, watchDailyMail, watchKidIds, watchLabel, watchLateMail, watchLinked, watchOn, watchRecent, watchSession, watchWeekCounts, type WatchConfig, type WatchRecent, type WatchRecord } from "./watch";
 
 // 見守りの設定の「動かし方」（決まりと文は lib/plus/watch.ts）。DB・メールには、入れ物 WatchIO をとおして触る
 // （本番の入れ物は lib/plus/watch-store.ts。点検 scripts/check-plus-watch.ts は、にせの入れ物で同じ関数を動かす）。
@@ -57,15 +57,18 @@ export interface WatchKidView {
   /** ニックネーム（決めていなければ空） */
   nick: string;
   config: WatchConfig;
+  /** さいきん7日の予定と入室（新しい日が上。無ければ空） */
+  recent: WatchRecent[];
 }
 
 /** 設定ページに出す、お子さんごとの見守りの設定（プラスルームを使えていなければ、空） */
-export async function watchKidsWith(io: WatchIO, owner: PlusRecord): Promise<WatchKidView[]> {
+export async function watchKidsWith(io: WatchIO, owner: PlusRecord, nowMs: number = Date.now()): Promise<WatchKidView[]> {
   const out: WatchKidView[] = [];
   for (const id of await kidIdsWith(io, owner)) {
     const rec = await io.get(id);
     // ほかの申し込みで決めた設定（前につないでいた家族プラン など）は、見せない・引きつがない
-    out.push({ nick: await io.nick(id), config: rec && rec.owner === owner.userId ? rec.config : EMPTY_WATCH });
+    const mine = !!rec && rec.owner === owner.userId;
+    out.push({ nick: await io.nick(id), config: mine ? rec.config : EMPTY_WATCH, recent: mine ? watchRecent(await io.days(id).catch(() => ({})), nowMs) : [] });
   }
   return out;
 }
@@ -89,7 +92,7 @@ export async function saveWatchWith(io: WatchIO, owner: PlusRecord, kid: unknown
   const same = JSON.stringify(before ?? EMPTY_WATCH) === JSON.stringify(c.value);
   if (!same && owner.mail && owner.key) {
     // 控えが送れなくても、保存は済んでいる
-    await io.send(owner.mail, watchChangedMail(await io.nick(id), c.value, owner.key)).catch(() => false);
+    await io.send(owner.mail, watchChangedMail(await io.nick(id), c.value, owner.key, now)).catch(() => false);
   }
   return { ok: true, config: c.value };
 }
@@ -107,6 +110,14 @@ export interface WatchRun {
   /** 時間切れで、次の回に回した */
   cut: boolean;
 }
+
+/**
+ * きょうの予定を、始まりの時刻をすぎてから決めた（変えた）か。そのときは、きょうの分は数えない
+ * （お子さんが知らないうちに、未着のお知らせや「入室の記録なし」が届くのを防ぐ。2026-12-31）。
+ * 前から同じ時刻で見ていた日（日ごとの記録の plan の時刻が同じ）は、ほかの曜日や長さを変えただけなので、そのまま続ける。
+ */
+const setTooLate = (rec: WatchRecord, s: { startMs: number }, day: DayState | undefined, planKey: string) =>
+  day?.plan?.split("/")[0] !== planKey.split("/")[0] && Date.parse(rec.updatedAt) > s.startMs;
 
 /** その日の予定の印（始める時刻と長さ。「19:00/60」の形）。日ごとの記録の plan と、送った印の名前に使う */
 function planKeyOf(date: string, c: WatchConfig, length: number): string {
@@ -141,12 +152,13 @@ export async function runWatchWith(io: WatchIO, nowMs: number, budgetMs = 25_000
       if (!owners.has(w.owner)) owners.set(w.owner, await io.plus(w.owner));
       const owner = owners.get(w.owner) ?? null;
       if (!watchLinked(owner, w.userId) || !(await allowedWith(io, owner, w.userId))) continue;
-      out.checked++;
       const s = watchSession(today, w.config)!;
       const win = enterWindow(s);
       const days = await io.days(w.userId);
       const before = days[today] ?? {};
       const planKey = planKeyOf(today, w.config, s.length);
+      if (setTooLate(w, s, days[today], planKey)) continue;
+      out.checked++;
       // きょうの予定が、途中で変わったとき（保護者の方が、設定ページで時刻や長さを変えた）は、新しい予定として、はじめから見る。
       // 前の予定で送ったお知らせ・報告や、前の予定の入室を、新しい予定のものとして数えない（2026-12-31：同じ日に時刻を変えると、当日の報告が届かなかった）
       // ただし、その日に座っていた時間（sit）は、予定によらない事実なので、残す
@@ -223,7 +235,8 @@ export async function noteSeatWith(io: WatchIO, userId: string, nowMs: number): 
   const days = await io.days(userId);
   const before = days[today] ?? {};
   const st: DayState = { ...before, sit: addSit(before.sit, nowMs) };
-  const s = watchOn(rec.config) ? watchSession(today, rec.config) : null;
+  const s0 = watchOn(rec.config) ? watchSession(today, rec.config) : null;
+  const s = s0 && !setTooLate(rec, s0, days[today], planKeyOf(today, rec.config, s0.length)) ? s0 : null;
   if (s) {
     const planKey = planKeyOf(today, rec.config, s.length);
     const sat = sitEnter(s, st.sit);
@@ -284,6 +297,8 @@ export async function watchTodayWith(io: WatchIO, userId: string, nowMs: number,
   const end = new Date(s.endMs + 9 * HOUR).toISOString().slice(11, 16);
   // 日ごとの記録の入室は、いまの予定のものだけを数える（同じ日に予定が変わったら、前の予定の入室は、新しい予定の入室ではない）
   const day = (await io.days(userId))[date];
+  // 始まりの時刻をすぎてから決めた予定は、きょうは数えないので、きょうの予定としては出さない
+  if (setTooLate(rec, s, day, planKeyOf(date, rec.config, s.length))) return { ...base, today: null };
   let entered = day?.enter !== undefined && (!day.plan || day.plan === planKeyOf(date, rec.config, s.length));
   // その日に座っていた時間が、予定の時間に重なっていれば、入室（予定をあとから変えたときも）
   if (!entered && sitEnter(s, day?.sit) !== null) entered = true;

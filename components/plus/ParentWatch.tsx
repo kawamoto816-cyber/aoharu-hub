@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { SchedulePicker } from "@/components/station/Mimamori";
 import { PLUS } from "@/lib/plus/config";
-import { WATCH, hasPlan, toConfig, watchLabel, watchTellKid, type WatchConfig } from "@/lib/plus/watch";
+import { WATCH, hasPlan, toConfig, watchLabel, watchTellKid, type WatchConfig, type WatchRecent } from "@/lib/plus/watch";
 import { KidHow, MailSamples, WatchLine } from "./ParentIntro";
 
 // アオハル プラスルームの、保護者の方の設定ページに出す「見守りの設定」（決まりは lib/plus/watch.ts）。
@@ -15,6 +15,35 @@ export interface WatchKid {
   /** ニックネーム（決めていなければ空） */
   nick: string;
   config: WatchConfig;
+  /** さいきん7日の予定と入室（新しい日が上） */
+  recent?: WatchRecent[];
+}
+
+/** さいきんの記録（メールを開かなくても、設定ページで、入室したかがわかるように。2026-12-31） */
+function Recent({ rows }: { rows: WatchRecent[] }) {
+  if (!rows.length) return null;
+  return (
+    <div className="mt-3 rounded-[10px] bg-[#F7F6F1] p-3">
+      <p className="m-0 text-[13px] font-black">さいきんの記録（7日ぶん）</p>
+      <ul className="m-0 mt-1.5 grid list-none gap-1 p-0">
+        {rows.map((r) => (
+          <li key={`${r.day}-${r.span}`} className="flex flex-wrap items-baseline gap-x-2 text-[13.5px] leading-relaxed">
+            <span className="font-bold tabular-nums">
+              {r.day} {r.span}
+            </span>
+            {r.state === "in" ? (
+              <span className="font-black text-[#11643A]">✓ 入室 {r.enter}</span>
+            ) : r.state === "soon" ? (
+              <span className="font-bold text-[#3A3D55]">これから（まだ入室していません）</span>
+            ) : (
+              <span className="font-black text-[#B3261E]">入室の記録なし</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="m-0 mt-1.5 text-[12px] leading-relaxed text-[#5A5D73]">入室は、予定の{WATCH.earlyMin}分前から、予定の終わりまでに、お子さんが自習室で「集中をはじめる」を押したときに、記録されます。</p>
+    </div>
+  );
 }
 
 const sub = "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline disabled:opacity-50";
@@ -29,6 +58,13 @@ async function save(kid: number, config: WatchConfig): Promise<{ ok: boolean; da
   } catch {
     return { ok: false, data: { error: "通信できませんでした。電波のよいところで、もう一度おためしください。" } };
   }
+}
+
+/** きょうの予定の始まりを、もうすぎているか（保存したときの案内に使う。日本時間） */
+function todayPassed(c: WatchConfig): boolean {
+  const j = new Date(Date.now() + 9 * 3_600_000);
+  const hm = c.days[j.getUTCDay()];
+  return !!hm && !c.paused && hm <= j.toISOString().slice(11, 16);
 }
 
 /** お子さんに伝える文（予定が動いているときだけ）。コピーして、LINE などで送れるように */
@@ -91,7 +127,7 @@ function Kid({ index, total, kid }: { index: number; total: number; kid: WatchKi
         <div className="mt-3">
           <SchedulePicker name={`watch-length-${index}`} value={toConfig(draft)} onChange={(c) => setDraft({ days: c.days, length: c.length, paused: draft.paused })} />
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" disabled={busy} onClick={() => put(draft, hasPlan(draft) ? "保存しました。控えのメールをお送りしました。" : "予定をなくしました。お知らせは、届きません。")} className={main}>
+            <button type="button" disabled={busy} onClick={() => put(draft, hasPlan(draft) ? `保存しました。控えのメールをお送りしました。${todayPassed(draft) ? "きょうの分は、始まりの時刻をすぎているので、数えません（次の予定から、お知らせします）。" : ""}` : "予定をなくしました。お知らせは、届きません。")} className={main}>
               {busy ? "お待ちください…" : "この予定で保存する"}
             </button>
             <button type="button" disabled={busy} onClick={() => setDraft(null)} className={sub}>
@@ -115,6 +151,7 @@ function Kid({ index, total, kid }: { index: number; total: number; kid: WatchKi
         </div>
       )}
       {note && <p className={`m-0 mt-2 text-[13.5px] font-bold ${note.ok ? "text-[#11643A]" : "text-[#B3261E]"}`}>{note.text}</p>}
+      {!draft && <Recent rows={kid.recent ?? []} />}
       {/* 予定が動いているとき：お子さんに伝える文（予定を決めても、お子さんが知らなければ、入室は起きない） */}
       {!draft && planned && !saved.paused && <TellKid config={saved} />}
     </li>

@@ -1,4 +1,4 @@
-import { jstHm, mdwLabel } from "@/lib/station/bin";
+import { addDays, jstDate, jstHm, mdwLabel } from "@/lib/station/bin";
 import { MIMAMORI, checkConfig, scheduleLabel, sessionOn, type Checked, type DailyFacts, type DayState, type LengthMin, type MimamoriConfig, type Session } from "@/lib/station/mimamori";
 import { PLUS } from "./config";
 import { manageUrl, type Mail } from "./mail";
@@ -140,22 +140,49 @@ export function watchDailyMail(nick: string, s: Session, d: DailyFacts, key: str
   const lines = [
     `${nameOf(nick)}の、${head}の記録です。`,
     `入室：${jstHm(d.enterMs)}（${gapLabel(d.enterMs, s.startMs)}）`,
-    `集中：${d.focusMin}分（最後までやりきった集中 ${d.completed}回）`,
+    d.rough ? `集中：約${d.focusMin}分` : `集中：${d.focusMin}分（最後までやりきった集中 ${d.completed}回）`,
     `問題：${d.solved}問を解きました${d.moshi ? `。単元模試${d.moshi}回` : ""}`,
     `単元：${d.units.length ? d.units.join("、") : "（記録なし）"}`,
   ];
   return { subject: `【${PLUS.full}】当日の報告：${nameOf(nick)}・${mdwLabel(s.date)}`, text: [...lines, foot(key)].join("\n") };
 }
 
-/** 設定を変えたときの控え（設定ページを開いたままの端末で、ほかの人が変えたときに、保護者の方が気づけるように） */
-export function watchChangedMail(nick: string, c: WatchConfig, key: string): Mail {
+/** 入室と数えはじめる時刻（予定の時刻「HH:MM」の15分前。お子さんの画面に「20:45 から」と出すため） */
+export function watchFromHm(start: string): string {
+  const [h, m] = start.split(":").map(Number);
+  const t = Math.max(0, h * 60 + m - MIMAMORI.earlyMin);
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+}
+
+/** いまより後に始まる、いちばん近い予定（8日先まで。無ければ null） */
+export function nextWatchSession(c: WatchConfig, nowMs: number): Session | null {
+  if (!watchOn(c)) return null;
+  for (let i = 0; i < 8; i++) {
+    const s = watchSession(addDays(jstDate(nowMs), i), c);
+    if (s && s.startMs > nowMs) return s;
+  }
+  return null;
+}
+
+/** 入室と数える時間の説明（「18:45〜20:00」の形の例つき） */
+export const watchWindowLine = (s: Session) =>
+  `入室と数える時間：予定の${MIMAMORI.earlyMin}分前から、予定の終わりまで（次の予定なら ${jstHm(s.startMs - MIMAMORI.earlyMin * 60_000)}〜${jstHm(s.endMs)}。このあいだに「集中をはじめる」を押すと、入室です）`;
+
+/** 設定を変えたときの控え（設定ページを開いたままの端末で、ほかの人が変えたときに、保護者の方が気づけるように）。nowMs＝保存した時刻 */
+export function watchChangedMail(nick: string, c: WatchConfig, key: string, nowMs: number = Date.now()): Mail {
   const state = !hasPlan(c) ? "予定がないので、お届けしません" : c.paused ? "止めています（予定は、残してあります）" : "お届けします（未着のお知らせ・当日の報告）";
+  const next = nextWatchSession(c, nowMs);
+  // きょうの予定の時刻を、もうすぎてから決めたとき：きょうの分は数えない（お子さんが知らないうちに「入室の記録なし」と届くのを防ぐ）
+  const today = watchOn(c) ? watchSession(jstDate(nowMs), c) : null;
+  const missed = today && today.startMs <= nowMs;
   return {
     subject: `【${PLUS.full}】見守りの設定を変更しました`,
     text: [
       `${nameOf(nick)}の、見守りの設定を変更しました。`,
       `自習の予定：${watchLabel(c)}`,
       `お知らせ：${state}`,
+      ...(next ? [`次の予定：${mdwLabel(next.date)} ${jstHm(next.startMs)}〜${jstHm(next.endMs)}`, watchWindowLine(next)] : []),
+      ...(missed ? [`きょう（${jstHm(today.startMs)}〜）の分は、始まりの時刻をすぎてから決めたので、数えません。お知らせも届きません。`] : []),
       // 予定が動いているときは、お子さんの入り方を添える（保護者の方が、そのまま伝えられるように）
       ...(watchOn(c) ? ["", "お子さんには、予定の時刻に、次のようにしてもらってください。", WATCH_HOW_IN] : []),
       "",
@@ -163,6 +190,36 @@ export function watchChangedMail(nick: string, c: WatchConfig, key: string): Mai
       foot(key),
     ].join("\n"),
   };
+}
+
+/** 設定ページに出す「さいきんの記録」の1行 */
+export interface WatchRecent {
+  /** 「12月31日(木)」 */
+  day: string;
+  /** 「21:00〜21:30」 */
+  span: string;
+  /** 入室した・入室の記録なし・これから（まだ終わっていない） */
+  state: "in" | "none" | "soon";
+  /** 入室の時刻（「20:47」。入室したときだけ） */
+  enter?: string;
+}
+
+/** 日ごとの記録から、さいきん7日の予定と入室（新しい日が上）。plan＝「19:00/60」の形 */
+export function watchRecent(days: Record<string, DayState>, nowMs: number): WatchRecent[] {
+  const today = jstDate(nowMs);
+  const out: WatchRecent[] = [];
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(today, -i);
+    const st = days[d];
+    const m = st?.plan ? /^(\d{2}:\d{2})\/(\d+)$/.exec(st.plan) : null;
+    if (!st || !m) continue;
+    const startMs = Date.parse(`${d}T${m[1]}:00+09:00`);
+    const endMs = startMs + Number(m[2]) * 60_000;
+    const base = { day: mdwLabel(d), span: `${m[1]}〜${jstHm(endMs)}` };
+    if (st.enter !== undefined) out.push({ ...base, state: "in", enter: jstHm(st.enter) });
+    else out.push({ ...base, state: nowMs <= endMs ? "soon" : "none" });
+  }
+  return out;
 }
 
 /** 「予定◯回のうち◯回に入室」を、日ごとの記録から数える（その週の月曜から7日） */

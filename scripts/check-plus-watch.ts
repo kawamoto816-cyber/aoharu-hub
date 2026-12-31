@@ -2,7 +2,7 @@
 //   npx tsx scripts/check-plus-watch.ts
 import type { Mail } from "../lib/plus/mail";
 import type { PlusRecord, PlusSub } from "../lib/plus/rules";
-import { EMPTY_WATCH, WATCH, checkWatch, hasPlan, watchKidIds, watchLabel, watchLinked, watchOn, watchSamples, type WatchConfig, type WatchRecord, WATCH_HOW_IN, WATCH_ROOM_URL, watchTellKid } from "../lib/plus/watch";
+import { EMPTY_WATCH, WATCH, watchChangedMail, watchRecent, nextWatchSession, checkWatch, hasPlan, watchKidIds, watchLabel, watchLinked, watchOn, watchSamples, type WatchConfig, type WatchRecord, WATCH_HOW_IN, WATCH_ROOM_URL, watchTellKid } from "../lib/plus/watch";
 import { allowedWith, noteSeatWith, runWatchWith, saveWatchWith, watchKidsWith, watchSeatWith, watchTodayWith, watchWeekWith, type WatchIO } from "../lib/plus/watch-core";
 import { weeklyMail, weeklyPlan, type WeekKid } from "../lib/plus/weekly";
 import type { CycleFact, DayState, LogFact } from "../lib/station/mimamori";
@@ -401,18 +401,22 @@ async function main() {
     ok(d1?.enter === at(THU, "16:19") && d1.sit?.length === 1 && d1.sit[0][1] === at(THU, "16:44"), `知らせが届いたその場で、入室が残る：${JSON.stringify(d1)}`);
     await runWatchWith(w.io, at(THU, "16:55"));
     const m1 = w.sent.at(-1)?.mail;
-    ok(w.sent.length === 1 && !!m1 && !m1.subject.includes("入室の記録なし") && m1.text.includes("入室：16:19（予定より4分あと）") && m1.text.includes("集中：25分"), `当日の報告に、入室と集中の分が出る：\n${m1?.subject}\n${m1?.text.split("――")[0]}`);
-    // (2) 予定を、あとから同じ日に変えても、その日に座っていた事実は残る
-    const w2 = home({ days: { 4: "19:00" }, length: 30, paused: false });
-    await runWatchWith(w2.io, at(THU, "16:00"));
+    ok(w.sent.length === 1 && !!m1 && !m1.subject.includes("入室の記録なし") && m1.text.includes("入室：16:19（予定より4分あと）") && m1.text.includes("集中：約25分") && !m1.text.includes("やりきった"), `当日の報告に、入室と集中の分が出る：\n${m1?.subject}\n${m1?.text.split("――")[0]}`);
+    // (2) 同じ日に、あとから長さを変えても（日ごとの記録が、新しい予定として始めから見直される）、座っていた事実は残る
+    const w2 = home(plan);
+    w2.watches.set("kid", { userId: "kid", owner: "kid", config: plan, updatedAt: iso(at(THU, "16:03")) });
+    await runWatchWith(w2.io, at(THU, "16:05"));
     for (let m = 0; m <= 25; m++) await noteSeatWith(w2.io, "kid", at(THU, "16:19") + m * 60_000);
-    ok(w2.days.get("kid")?.[THU]?.enter === undefined && w2.days.get("kid")?.[THU]?.sit?.length === 1, "予定の時間の外の集中は、入室にしない（座っていた時間だけ残す）");
-    w2.watches.set("kid", { userId: "kid", owner: "kid", config: plan, updatedAt: iso(at(THU, "17:15")) });
-    await runWatchWith(w2.io, at(THU, "17:20"));
+    w2.watches.set("kid", { userId: "kid", owner: "kid", config: { ...plan, length: 60 }, updatedAt: iso(at(THU, "16:50")) });
+    await runWatchWith(w2.io, at(THU, "17:30"));
     const m2 = w2.sent.at(-1)?.mail;
     ok(!!m2 && m2.text.includes("入室：16:19") && !m2.subject.includes("入室の記録なし"), `あとから予定を変えても、入室が出る：${m2?.subject}`);
-    const t2 = await watchTodayWith(w2.io, "kid", at(THU, "17:21"), async () => null);
+    const t2 = await watchTodayWith(w2.io, "kid", at(THU, "17:31"), async () => null);
     ok(t2.today?.entered === true, "お子さんの画面も「入室」");
+    // 予定の時間の外の集中は、入室にしない（座っていた時間だけ残す）
+    const w2b = home({ days: { 4: "19:00" }, length: 30, paused: false });
+    await noteSeatWith(w2b.io, "kid", at(THU, "16:19"));
+    ok(w2b.days.get("kid")?.[THU]?.enter === undefined && w2b.days.get("kid")?.[THU]?.sit?.length === 1, "予定の時間の外の集中は、入室にしない");
     // (3) 予定の時間に重ならない集中は、入室にならない／予定が無い人は、何も残さない
     const w3 = home(plan);
     for (let m = 0; m <= 10; m++) await noteSeatWith(w3.io, "kid", at(THU, "15:28") + m * 60_000);
@@ -428,6 +432,39 @@ async function main() {
     await noteSeatWith(w5.io, "kid", at(THU, "16:06"));
     await noteSeatWith(w5.io, "kid", at(THU, "16:30"));
     ok(w5.days.get("kid")?.[THU]?.sit?.length === 2 && w5.days.get("kid")?.[THU]?.enter === at(THU, "16:05"), "とぎれたら別の時間。入室は、いちばん早いもの（予定の15分前から）");
+  }
+
+  // ---- 始まりの時刻をすぎてから決めた予定は、きょうは数えない（2026-12-31）
+  {
+    const THU = "2027-01-14";
+    const plan: WatchConfig = { days: { 4: "16:15" }, length: 30, paused: false };
+    const w = home(plan);
+    w.watches.set("kid", { userId: "kid", owner: "kid", config: plan, updatedAt: iso(at(THU, "17:00")) });
+    await runWatchWith(w.io, at(THU, "17:05"));
+    ok(w.sent.length === 0 && !w.days.get("kid")?.[THU]?.plan, "すぎてから決めた日は、当日の報告も出さず、予定の日にも数えない");
+    const t0 = await watchTodayWith(w.io, "kid", at(THU, "17:06"), async () => null);
+    ok(t0.member && t0.today === null, "お子さんの画面にも、きょうの予定としては出さない");
+    await runWatchWith(w.io, at("2027-01-21", "16:55"));
+    ok(w.sent.length === 1 && w.sent[0].mail.subject.includes("入室の記録なし"), "次の週からは、いつもどおり");
+    // 始まる前に決めた予定は、その日から数える。前から同じ予定の日に、ほかの曜日だけ変えても、そのまま続く
+    const w2 = home(plan);
+    w2.watches.set("kid", { userId: "kid", owner: "kid", config: plan, updatedAt: iso(at(THU, "16:03")) });
+    await runWatchWith(w2.io, at(THU, "16:05"));
+    w2.watches.set("kid", { userId: "kid", owner: "kid", config: { ...plan, days: { 4: "16:15", 6: "10:00" } }, updatedAt: iso(at(THU, "16:20")) });
+    await runWatchWith(w2.io, at(THU, "16:25"));
+    ok(w2.sent.length === 1 && w2.sent[0].mail.subject.includes("未着のお知らせ"), `ほかの曜日を変えただけなら、きょうの分は続く：${w2.sent.map((x) => x.mail.subject).join(" / ")}`);
+    // 控えのメール：次の予定と、入室と数える時間。すぎてから決めたときは、そのことを書く
+    const before = watchChangedMail("ソラ", plan, KEY, at(THU, "16:03")).text;
+    ok(before.includes("次の予定：1月14日(木) 16:15〜16:45") && before.includes("16:00〜16:45") && !before.includes("数えません"), `控え（始まる前）：\n${before.split("――")[0]}`);
+    const after = watchChangedMail("ソラ", plan, KEY, at(THU, "17:00")).text;
+    ok(after.includes("次の予定：1月21日(木) 16:15〜16:45") && after.includes("きょう（16:15〜）の分は、始まりの時刻をすぎてから決めたので、数えません"), `控え（すぎてから）：\n${after.split("――")[0]}`);
+    ok(nextWatchSession({ ...plan, paused: true }, at(THU, "10:00")) === null && !watchChangedMail("", { ...plan, paused: true }, KEY, at(THU, "10:00")).text.includes("次の予定"), "止めているあいだは、次の予定を書かない");
+    // 設定ページの「さいきんの記録」
+    const rows = watchRecent({ "2027-01-14": { plan: "16:15/30", enter: at(THU, "16:19") }, "2027-01-12": { plan: "19:00/60" }, "2027-01-13": { sit: [[1, 2]] }, "2027-01-01": { plan: "19:00/60" } }, at(THU, "18:00"));
+    ok(rows.length === 2 && rows[0].state === "in" && rows[0].enter === "16:19" && rows[0].span === "16:15〜16:45" && rows[1].state === "none" && rows[1].day.startsWith("1月12日"), `さいきんの記録：${JSON.stringify(rows)}`);
+    ok(watchRecent({ "2027-01-14": { plan: "19:00/60" } }, at(THU, "18:00"))[0].state === "soon", "まだ終わっていない予定は「これから」");
+    const kids = await watchKidsWith(w2.io, w2.plus.get("kid")!, at(THU, "16:30"));
+    ok(kids[0].recent.length === 1 && kids[0].recent[0].state === "soon", "設定ページに、さいきんの記録が出る");
   }
 
   // ---- 見本と、書かない言葉

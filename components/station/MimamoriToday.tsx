@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@clerk/nextjs";
+import { watchFromHm } from "@/lib/plus/watch";
 import { hmLabel } from "@/lib/station/mimamori";
 import { useRoom } from "@/lib/station/room";
 import { SEATED_EVENT } from "./useLiveRoom";
@@ -127,7 +128,12 @@ export function TodayStrip({ v, phase = "setup" }: { v: View; phase?: TimerPhase
                   ? `きょうの予定（${span}）は、終わりました`
                   : `きょうの自習は ${span}。「集中をはじめる」を押すと、入室になります`}
         </p>
-        {!v.paused && t && !t.entered && !t.over && <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed">{HOW[phase]}</p>}
+        {!v.paused && t && !t.entered && !t.over && (
+          <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed">
+            入室になるのは、{watchFromHm(t.start)} から {hmLabel(t.end)} までに始めたときです。{HOW[phase]}
+          </p>
+        )}
+        {!v.paused && t && !t.entered && t.over && <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed">きょうは、入室の記録がありません。次の予定の日に、また入りましょう。下のタイマーは、いつでも使えます。</p>}
         {/* 何が届くかは、本人にも知らせる。長いので、たたんでおく（題に、いちばん大事な1つを書く）。あなたの部屋の「きょう、ここから」にも、同じことが出ている */}
         <details className="mt-1">
           <summary className="cursor-pointer text-[12.5px] font-bold text-[#3A3D55]">おうちの人に届くもの（点数や、きみが書いた文は、届きません）</summary>
