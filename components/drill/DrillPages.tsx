@@ -8,6 +8,7 @@ import { NoteLink } from "./NoteLink";
 import { MoshiLink } from "@/components/moshi/MoshiLink";
 import { DRILL_SETS, drillUnitGroup, drillUnitName, type DrillSetKey } from "@/lib/drill";
 import { hasLecture, lectureHref } from "@/lib/lecture";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // 「ポイント＋4択ドリル」のページ (サーバー側)。セットのトップと、単元のページ。
 
@@ -30,7 +31,7 @@ export function DrillTop({ setKey }: { setKey: DrillSetKey }) {
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">{s.eyebrow}</p>
       <h1 className="m-0 mt-1 text-[26px] font-black sm:text-[32px]">{s.name}</h1>
       <p className="mb-0 mt-2 max-w-[720px] text-[15px] leading-relaxed text-[#3A3D55]">
-        {s.lead}単元ごとに、①覚える＝ポイントを読んで、②鍛える＝4択10問に挑戦。答えるたびに解説が出て、9問正解で合格です。問題・解説はすべてオリジナル。登録なし・無料、記録はこの端末に保存されます。
+        {s.lead}単元ごとに、①覚える＝ポイントを読んで、②鍛える＝4択10問に挑戦。答えるたびに解説が出て、9問正解で合格です。問題・解説はすべてオリジナル。<KeepNote what="記録" before="登録なし・無料、記録はこの端末に保存されます" lead="登録なし・無料。" base="記録は、この端末に保存されます" k="aoharu_drill_v1" />
       </p>
       {groups.map((g) => (
         <section key={g} className="mt-8">

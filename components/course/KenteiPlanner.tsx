@@ -6,6 +6,7 @@ import { kenteiPlan, KENTEI_DAYS } from "@/lib/course/kentei";
 import type { KenteiLink } from "@/lib/kentei";
 import { todayJst } from "@/lib/report/card";
 import { trackEvent } from "@/lib/analytics";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // 検定コース（30日）の画面（2026-12-16 戦略キュー S33）。始めた日と、できた日は、この端末だけに保存する（名前・学校は聞かない）。
 
@@ -125,7 +126,7 @@ export function KenteiPlanner({ id, links, testHref, gap }: { id: string; links:
       <button type="button" onClick={() => write(id, null)} className="mt-5 min-h-[40px] rounded-full border-[1.5px] border-[#15172B] bg-white px-4 text-[13px] font-black">
         始める日を入れ直す
       </button>
-      <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#3A3D55]">計画と「できた」の印は、この端末にだけ保存されます。名前や学校は入れません。</p>
+      <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#3A3D55]"><KeepNote what="計画と「できた」の印" before="計画と「できた」の印は、この端末にだけ保存されます" k="aoharu_kentei_plan_v1" />名前や学校は入れません。</p>
     </div>
   );
 }

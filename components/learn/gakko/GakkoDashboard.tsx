@@ -36,6 +36,7 @@ import { useReadLog } from "@/lib/lecture/readLog";
 import { MOSHI_RESULTS_KEY } from "@/lib/moshi/results";
 import { EXAM_RESULTS_KEY } from "@/lib/exam/results";
 import { TSUKKOMI_SAVE_KEY, parseSave } from "@/lib/tsukkomi/storage";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 const isPicker = (v: unknown): v is { grade?: string } => !!v && typeof v === "object";
 
@@ -107,7 +108,7 @@ function Empty() {
       <p className="m-0 max-w-[420px] text-[14px] leading-[1.9] text-[#3A3D55]">
         単元をひとつ読むと、ここに出席簿・得意と苦手・最近の学びがたまっていきます。
         <br />
-        記録はこの端末に保存されます。
+        <KeepNote what="記録" before="記録はこの端末に保存されます" k="aoharu.gakko.attendance.v1" />
       </p>
       <Link href="/learn/gakko#jikanwari" className={goBtn}>
         まなぶ

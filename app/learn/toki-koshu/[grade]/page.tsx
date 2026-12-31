@@ -16,6 +16,7 @@ import { lectureUnitInfo } from "@/lib/lecture";
 import { needsOf } from "@/lib/sakanobori";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 import { seasonOgImages } from "@/lib/season/og";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/toki-koshu/<学年>：学年別の冬期講習（2026-12-24）。小1〜中3と高校の10枚。
 // コースのボタン（1回おすだけで始まる）、時間割の例（印刷して配れる）、さかのぼりの例。新しい事実は足さない。
@@ -202,7 +203,7 @@ export default async function Page({ params }: P) {
         </section>
 
         <p className="m-0 mt-6 text-[12.5px] leading-relaxed text-[#3A3D55]">
-          図解で読む授業です。先生のライブ授業や、先生への質問はありません。講習で使うものはすべて無料で、時間割とスタンプはこの端末にだけ保存されます。くわしくは
+          図解で読む授業です。先生のライブ授業や、先生への質問はありません。<KeepNote what="時間割とスタンプ" before="講習で使うものはすべて無料で、時間割とスタンプはこの端末にだけ保存されます" lead="講習で使うものは、すべて無料です。" base="時間割とスタンプは、この端末にだけ保存されます" k="aoharu_fuyu_v1" />くわしくは
           <Link href={TOKI_HOME} className="font-bold text-[#1533B8] underline underline-offset-2">募集要項</Link>へ。
         </p>
         <div className="mt-4">

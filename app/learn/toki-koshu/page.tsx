@@ -7,6 +7,8 @@ import { shukudaiHref, TOKI_HOME, TOKI_NAME, tokiHref } from "@/lib/course/toki"
 import { TOKI_GRADES } from "@/lib/course/tokiGrades";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 import { seasonOgImages } from "@/lib/season/og";
+import { TOC_LIVE } from "@/lib/toc/flags";
+import { keepFaq } from "@/lib/plus/keep-note";
 
 // /learn/toki-koshu：アオハル冬期講習の入口（2026-12-24）。塾の冬期講習の「募集要項」の形で、0円・申込なしを見せる。
 // 生徒も見るページなので、有料の案内は出さない。成績や合格の約束はしない。ライブの授業ではないことを必ず書く。
@@ -44,7 +46,7 @@ const FAQ: [string, string][] = [
   ["冬休みの途中からでも、間に合いますか？", "始めた日から14日の時間割になります。冬休みが終わっても、そのまま続けられます。残りが少ないときは、学年のページに「3日コース」もあります。1日に2日ぶん進めることもできます。"],
   ["どこまでの範囲ですか？", "12月までに習う目安の範囲です。教科書や学校によって順番がちがうので、時間割の「えらび直す」から、習った所までに変えられます。"],
   ["塾の冬期講習と、いっしょに使えますか？", "使えます。塾や学校の宿題を先にして、あいた時間に1コマだけ進める使い方もできます。"],
-  ["学習の記録は、どこに残りますか？", "使っている端末のブラウザにだけ残ります。名前や学校は聞きません。ほかの端末には引きつがれません。"],
+  ["学習の記録は、どこに残りますか？", keepFaq({ live: TOC_LIVE.plusRoom, before: "使っている端末のブラウザにだけ残ります。名前や学校は聞きません。ほかの端末には引きつがれません。", key: "aoharu_fuyu_v1", tail: "名前や学校は聞きません。" })],
 ];
 
 export default function Page() {

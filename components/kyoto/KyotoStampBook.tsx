@@ -7,6 +7,7 @@ import type { KyotoGeo } from "@/lib/kyoto/geo";
 import { stampDate } from "@/lib/kyoto/stamp";
 import { KyotoNaviButton } from "./KyotoNavi";
 import { KyotoStampSync, StampSeal, useStamps } from "./KyotoStamp";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // スタンプ帳（自分だけのページ）。スタンプは端末に残り、登録するとアカウントにも残る。無料。
 
@@ -46,7 +47,7 @@ export function KyotoStampBook({
         {isLoaded && !isSignedIn ? (
           <div className="mt-2 text-[13.5px] leading-relaxed">
             <p className="m-0">
-              いまは、この端末の中だけに残っています。無料の登録をすると、機種をかえてもスタンプが残ります。
+              <KeepNote what="登録していないあいだのスタンプ" before="いまは、この端末の中だけに残っています" k="aoharu.kyoto.stamp.v1" />無料の登録をすると、機種をかえてもスタンプが残ります。
             </p>
             <SmartSignUpButton
               className="mt-2 min-h-[44px] rounded-[10px] bg-[#1533B8] px-4 text-[14.5px] font-black text-white"

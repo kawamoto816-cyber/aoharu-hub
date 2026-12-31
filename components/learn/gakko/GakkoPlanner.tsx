@@ -6,6 +6,7 @@
 import { useState } from "react";
 import type { GakkoData } from "@/lib/gakko/timetable";
 import { MAX_SLOTS, MIN_SLOTS, WEEKDAYS, WEEK_ORDER, gradeSubjects, resizeDay, setDay, subjectUnits, weekFor, type CustomPlan, type CustomSlot } from "@/lib/gakko/custom";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 const sel =
   "min-h-[40px] min-w-0 rounded-[10px] border-[1.5px] border-[#15172B] bg-white px-2 text-[14px] font-bold text-[#15172B] outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#1533B8]";
@@ -157,7 +158,7 @@ export function GakkoPlanner({
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="m-0 text-[11.5px] leading-[1.6] text-[#5A5D73]" aria-live="polite">
-          変えるたびに、この端末に保存します。
+          <KeepNote what="時間割" before="変えるたびに、この端末に保存します" k="aoharu.gakko.plan.v1" />
         </p>
         <button
           type="button"

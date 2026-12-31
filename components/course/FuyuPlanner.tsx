@@ -11,6 +11,7 @@ import { todayJst } from "@/lib/report/card";
 import { useAllFlow } from "@/lib/lecture/unitFlow";
 import { trackEvent } from "@/lib/analytics";
 import css from "./toki.module.css";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // 冬休みの学習計画メーカー（2026-12-19 流入づくり F5）と、冬期講習の時間割（2026-12-24）の画面。
 // 時間割がまだない人には、えらぶ画面（Setup）。ある人には、きょうのコマ・出席スタンプ・時間割（PlanView）を出す。
@@ -340,7 +341,7 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
           )}
         </div>
         {ask && <p role="alert" className="m-0 mt-2 text-[13px] font-bold text-[#B42318]">えらび直すと、いまのスタンプ（{count}こ）は消えます。</p>}
-        <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#3A3D55]">時間割とスタンプは、この端末のブラウザにだけ保存されます。名前や学校は入れません。{matsu ? "範囲は目安なので、学校の範囲表とちがうときは、学年末テスト対策のページでえらび直してください。" : "範囲は12月までに習う目安なので、学校とちがうときは「えらび直す」から変えられます。"}</p>
+        <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#3A3D55]"><KeepNote what="時間割とスタンプ" before="時間割とスタンプは、この端末のブラウザにだけ保存されます" k="aoharu_fuyu_v1" />名前や学校は入れません。{matsu ? "範囲は目安なので、学校の範囲表とちがうときは、学年末テスト対策のページでえらび直してください。" : "範囲は12月までに習う目安なので、学校とちがうときは「えらび直す」から変えられます。"}</p>
       </div>
 
       {/* 印刷のときだけ：時間割と出席らん */}

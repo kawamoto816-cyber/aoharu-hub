@@ -59,7 +59,7 @@ export function markDone(id: string) {
 
 /**
  * アカウントの進み具合とこの端末の進み具合を合わせる (ページを開いたときに1回)。
- * 戻り値: 登録しているか (未登録・通信失敗は false)
+ * 戻り値: アカウントに保存されているか (未登録・通信失敗・保存していない人は false)
  */
 export async function syncWithAccount(): Promise<boolean> {
   try {
@@ -78,7 +78,8 @@ export async function syncWithAccount(): Promise<boolean> {
     const missing: Progress = {};
     for (const [id, st] of Object.entries(merged)) if (server[id] !== st) missing[id] = st;
     if (json.saved && Object.keys(missing).length > 0) push(missing);
-    return true;
+    // アカウントに保存されているときだけ true（プラスルームでない人は、切りかえのあと saved が false。「アカウントに保存されています」と出さないため）
+    return json.saved !== false;
   } catch {
     return false;
   }

@@ -5,6 +5,7 @@ import { LearnShell } from "@/components/learn/LearnShell";
 import { KYOTO_HOME, KYOTO_SPOTS, kyotoSpotHref } from "@/lib/kyoto";
 import { KYOTO_GEO } from "@/lib/kyoto/geo";
 import { KYOTO_STAMP_HOME } from "@/lib/kyoto/stamp";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/kyoto/stamp: アオハルスタンプラリーのスタンプ帳（自分だけのページ。12/4 じゅんさんの決定、無料）。
 // 2026-12-13 から公開版（検索にのせる）。
@@ -51,7 +52,7 @@ export default function Page() {
           きまり
         </h2>
         <ul className="m-0 grid gap-1 pl-5 text-[14px]">
-          <li>スタンプは無料です。登録しなくても、この端末の中に残ります。</li>
+          <li><KeepNote what="スタンプ" before="スタンプは無料です。登録しなくても、この端末の中に残ります" lead="スタンプは無料です。" base="登録しなくても、この端末の中に残ります" k="aoharu.kyoto.stamp.v1" after="登録すると、アカウントに残ります。" /></li>
           <li>
             「ここへ行く」は、いまいる場所からの方角と距離を出します。位置は画面の中で使うだけで、サイトには送られません。道順は出ないので、歩ける道をえらんで進んでください。
           </li>

@@ -6,6 +6,7 @@ import { UnivMapPicker } from "@/components/picker/UnivMapPicker";
 import { TOC_LIVE } from "@/lib/toc/flags";
 import { getMode, NOTICE_COMMON } from "@/lib/exam";
 import { AREAS, pickList, UNIV_LIST } from "@/lib/exam/univ/area";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/daigaku-moshi: 大学別模試 (高校向け) の「大学をえらぶ」画面。
 // 2026-12-30 えらぶ形を、日本地図からに（components/picker/UnivMapPicker.tsx。lib/toc/flags.ts の examPicker）。
@@ -53,7 +54,7 @@ export default function DaigakuMoshiPage() {
         <p className="m-0 font-black text-[#15172B]">ご注意</p>
         <p className="m-0 mt-1">{getMode("daigaku")!.notice}</p>
         <p className="m-0 mt-1">{NOTICE_COMMON}</p>
-        <p className="m-0 mt-1">登録なしでは1回分、無料登録すると何回でも解けます。結果はこの端末の中に保存します。</p>
+        <p className="m-0 mt-1">登録なしでは1回分、無料登録すると何回でも解けます。<KeepNote what="結果" before="結果はこの端末の中に保存します" k="aoharu.exam.results.v1" /></p>
       </aside>
     </LearnShell>
   );

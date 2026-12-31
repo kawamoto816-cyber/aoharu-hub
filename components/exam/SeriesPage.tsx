@@ -3,6 +3,7 @@ import { LearnShell } from "@/components/learn/LearnShell";
 import { SeriesBoard, type BoardSubject } from "@/components/exam/SeriesBoard";
 import { assemble, EXAM_HOME, examSpec, getMode, NOTICE_COMMON } from "@/lib/exam";
 import { SERIES, type Series } from "@/lib/exam/series";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // 「公立高校入試模試」「共通テスト模試」のページの中身 (サーバー側)。教科ごとの仕様を読み、第1回のシードで組めるかを見る。
 
@@ -43,7 +44,7 @@ export function SeriesPage({ id, lead, howto, sumLabel, extra }: { id: Series["i
         <p className="m-0 font-black text-[#15172B]">ご注意</p>
         <p className="m-0 mt-1">{m.notice}</p>
         <p className="m-0 mt-1">{NOTICE_COMMON}</p>
-        <p className="m-0 mt-1">登録なしでは1回分、無料登録すると何回でも解けます。結果はこの端末の中に保存します。</p>
+        <p className="m-0 mt-1">登録なしでは1回分、無料登録すると何回でも解けます。<KeepNote what="結果" before="結果はこの端末の中に保存します" k="aoharu.exam.results.v1" /></p>
       </aside>
       <p className="m-0 mt-5 text-[13px] text-[#3A3D55]">
         範囲や時間を自分で決めて解くなら

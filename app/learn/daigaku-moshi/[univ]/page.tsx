@@ -7,6 +7,7 @@ import { assemble, examSpec, getMode, NOTICE_COMMON } from "@/lib/exam";
 import { SERIES } from "@/lib/exam/series";
 import { UNIV_LIST, univExamsOf } from "@/lib/exam/univ/area";
 import { nijiByUniv } from "@/lib/niji";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/daigaku-moshi/<slug>: 大学別模試の、大学ごとのページ (科目 × 第1回〜第6回)。
 // 組めるか (第1回のシード) は、その大学の科目だけをここで見る。
@@ -85,7 +86,7 @@ export default async function UnivMoshiPage({ params }: { params: Promise<{ univ
         <p className="m-0 font-black text-[#15172B]">ご注意</p>
         <p className="m-0 mt-1">{getMode(s.mode)!.notice}</p>
         <p className="m-0 mt-1">{NOTICE_COMMON}</p>
-        <p className="m-0 mt-1">登録なしでは1回分、無料登録すると何回でも解けます。結果はこの端末の中に保存します。</p>
+        <p className="m-0 mt-1">登録なしでは1回分、無料登録すると何回でも解けます。<KeepNote what="結果" before="結果はこの端末の中に保存します" k="aoharu.exam.results.v1" /></p>
       </aside>
       <nav aria-label="ほかの大学" className="mt-6">
         <p className="m-0 text-[15px] font-black">{u.area}のほかの大学</p>

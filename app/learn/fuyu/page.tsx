@@ -11,6 +11,7 @@ import { todayJst } from "@/lib/report/card";
 import { FUYU_GRADES } from "@/lib/course/tokiGrades";
 import { MATOME_SETS, matomeHref } from "@/lib/matome/sets";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/fuyu：冬休みの学習計画メーカー（2026-12-19 流入づくり F5）。
 // 学年と教科をえらび、「ここまで習った」単元までを、14日で復習する計画にする。7日目と14日目は一問一答テスト。計画表は印刷できる。
@@ -94,7 +95,7 @@ export default function FuyuPage() {
           <li>始める日を決めて「{FUYU_DAYS}日の計画を作る」をおすと、1日ごとの単元がならびます。</li>
           <li>単元をおすと図解のページが開きます。紙で解きたいときは「プリント」から印刷できます。</li>
         </ol>
-        <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#3A3D55]">えらんだ内容は、この端末にだけ保存されます。名前や学校を入れる所はありません。登録なしで使えます。</p>
+        <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#3A3D55]"><KeepNote what="えらんだ内容" before="えらんだ内容は、この端末にだけ保存されます" k="aoharu_fuyu_v1" />名前や学校を入れる所はありません。登録なしで使えます。</p>
       </section>
 
       <section className="mt-8 print:hidden">

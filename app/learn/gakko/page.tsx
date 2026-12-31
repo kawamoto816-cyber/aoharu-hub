@@ -7,6 +7,7 @@ import { LECTURES } from "@/lib/lecture";
 import { TSUKKOMI_HOME } from "@/lib/tsukkomi";
 import { ZukanEntry } from "@/components/zukan/Zukan";
 import { ZUKAN_HREF } from "@/lib/zukan/words";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/gakko: あたらしいがっこう (第1段階)。アオハルラーンが入口、ここは「通う」層。
 //   1. 校門 (コピー・まなぶ)  2. 学年  3. きょうの時間割 (自動4コマ／自分で組む1〜6コマ)・きょうの出席・時間割を自分で組む (#kumu)  ← components/learn/gakko/GakkoToday・GakkoPlanner
@@ -104,7 +105,7 @@ export default function Gakko() {
         </section>
 
         <p className="mb-0 mt-8 rounded-[14px] bg-white/70 px-3.5 py-3 text-center text-[12px] leading-[1.7] text-[#3A3D55]">
-          登録なしで使えます。記録はこの端末に保存されます。
+          登録なしで使えます。<KeepNote what="記録" before="記録はこの端末に保存されます" k="aoharu.gakko.attendance.v1" />
         </p>
         <p className="mb-0 mt-3 text-center text-[12px]">
           <Link href="/learn" className="font-bold text-[#1533B8]">

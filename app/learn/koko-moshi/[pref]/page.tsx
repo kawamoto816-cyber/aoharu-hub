@@ -11,6 +11,7 @@ import { KOKO_GUIDES } from "@/lib/koko/guide";
 import { prefOf, prefTile } from "@/lib/learn/japan-tiles";
 import { KOKO_PUBLIC } from "@/lib/season/flags";
 import { TOC_LIVE } from "@/lib/toc/flags";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/koko-moshi/<県>: 公立高校入試模試の、県別の型 (5教科 × 第1回〜第6回)。時間・満点・大問の並びを県の入試に寄せる。
 // 県の構成のデータは lib/exam/koko。問題はオリジナル (実在の入試問題ではない)。
@@ -83,7 +84,7 @@ export default async function KokoPrefMoshiPage({ params }: P) {
       <aside aria-label="ご注意" className="mt-6 max-w-[720px] rounded-[14px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] p-4 text-[12.5px] leading-relaxed text-[#3A3D55]">
         <p className="m-0 font-black text-[#15172B]">ご注意</p>
         <p className="m-0 mt-1">{NOTICE_COMMON}</p>
-        <p className="m-0 mt-1">登録なしでは1回分、無料登録すると何回でも解けます。結果はこの端末の中に保存します。</p>
+        <p className="m-0 mt-1">登録なしでは1回分、無料登録すると何回でも解けます。<KeepNote what="結果" before="結果はこの端末の中に保存します" k="aoharu.exam.results.v1" /></p>
       </aside>
       <nav aria-label="ほかの都道府県" className="mt-6">
         {near.length > 0 && (

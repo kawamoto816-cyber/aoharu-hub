@@ -13,6 +13,7 @@ import { todayJst } from "@/lib/report/card";
 import { lectureV2Href } from "@/lib/lecture/v2";
 import { useAllFlow } from "@/lib/lecture/unitFlow";
 import { trackEvent } from "@/lib/analytics";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // 定期テスト前コースの画面（2026-12-16 戦略キュー S32）。選んだ範囲とテストの日は、この端末だけに保存する（名前・学校は聞かない）。
 
@@ -222,7 +223,7 @@ function PlanView({ books, saved, today }: { books: TeikiBook[]; saved: Saved; t
       <button type="button" onClick={() => save(null)} className="mt-5 min-h-[40px] rounded-full border-[1.5px] border-[#15172B] bg-white px-4 text-[13px] font-black">
         範囲とテストの日を入れ直す
       </button>
-      <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#3A3D55]">計画はこの端末にだけ保存されます。名前や学校は入れません。</p>
+      <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#3A3D55]"><KeepNote what="計画" before="計画はこの端末にだけ保存されます" k="aoharu_teiki_v1" />名前や学校は入れません。</p>
     </div>
   );
 }

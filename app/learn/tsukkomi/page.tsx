@@ -4,6 +4,7 @@ import { LearnShell } from "@/components/learn/LearnShell";
 import { TsukkomiRecord, UnitBest } from "@/components/tsukkomi/TsukkomiRecord";
 import { lectureUnitInfo } from "@/lib/lecture";
 import { TSUKKOMI, TSUKKOMI_HOME, tsukkomiHref } from "@/lib/tsukkomi";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/tsukkomi: ツッコミ学習法（②鍛える）の入口。単元を教科ごとに並べる。
 // 単元を足すときは lib/tsukkomi/index.ts に登録すると、ここに自動で出る。
@@ -107,7 +108,7 @@ export default function TsukkomiHome() {
       ))}
 
       <p className="m-0 mt-8 text-[12px] leading-relaxed text-[#5A5D73]">
-        試作版です。記録（最高記録・ためたポイント・ツッコみそこねたボケ）はこの端末の中だけに残ります。ボケの文は、各単元の図解レクチャーの内容から作っています。
+        試作版です。<KeepNote what="記録（最高記録・ためたポイント・ツッコみそこねたボケ）" before="記録（最高記録・ためたポイント・ツッコみそこねたボケ）はこの端末の中だけに残ります" base="記録（最高記録・ためたポイント・ツッコみそこねたボケ）は、この端末の中に残ります" k="aoharu:tsukkomi:v1" />ボケの文は、各単元の図解レクチャーの内容から作っています。
       </p>
     </LearnShell>
   );

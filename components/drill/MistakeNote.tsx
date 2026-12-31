@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Blank, bigBtn, card, shuffle, words } from "./DrillPlay";
 import { GRADUATE_STREAK, isTextMistake, mistakeId, recordMistake, recordMistakeText, recordRight, useNote, type Mistake } from "@/lib/learn/mistakes";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // まちがいノートの画面 (一覧と解き直し)。kids = 小1・小2の単元の問題 (ひらがな多め。ドリルと同じ出し分け)。
 
@@ -14,6 +15,7 @@ function noteWords(kids: boolean) {
     ? {
         title: "まちがいノート",
         lead: `ドリルや もしで まちがえた もんだいが ここに たまるよ。${GRADUATE_STREAK}かい つづけて あたったら そつぎょう！`,
+        keep: "",
         count: (n: number) => `${n}もん`,
         graduated: (n: number) => `そつぎょう した もんだい ${n}もん`,
         replayAll: "まとめて ときなおす",
@@ -43,7 +45,8 @@ function noteWords(kids: boolean) {
       }
     : {
         title: "まちがいノート",
-        lead: `ドリルやテスト模試でまちがえた問題が、自動でここにたまります。${GRADUATE_STREAK}回続けて正解したら卒業。記録はこの端末に保存されます。`,
+        lead: `ドリルやテスト模試でまちがえた問題が、自動でここにたまります。${GRADUATE_STREAK}回続けて正解したら卒業。`,
+        keep: "記録はこの端末に保存されます",
         count: (n: number) => `${n}問`,
         graduated: (n: number) => `卒業した問題 ${n}問`,
         replayAll: "まとめて解き直す",
@@ -120,7 +123,10 @@ export function MistakeNote({ lectures }: { lectures: Record<string, string> }) 
   return (
     <div>
       <h1 className="m-0 text-[24px] font-black">{t.title}</h1>
-      <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">{t.lead}</p>
+      <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
+        {t.lead}
+        {t.keep && <KeepNote what="記録" before={t.keep} k="aoharu:mistakes:v1" after="卒業までの回数は、記録が残っているあいだだけ数えます。" />}
+      </p>
       <p aria-live="polite" className="m-0 mt-3 flex flex-wrap items-baseline gap-x-3 text-[14px] font-bold">
         {hydrated && (
           <>

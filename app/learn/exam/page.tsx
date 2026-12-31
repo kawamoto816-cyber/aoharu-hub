@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { EXAM_HOME, MODES, NOTICE_COMMON } from "@/lib/exam";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/exam: 試験モード (自習室のテスト放題) の入口。公立高校入試型・共通テスト型・私立入試型・定期テスト型。
 // 問題は単元模試のデータから組むので、lib/moshi/data に単元が増えると、どのモードも自動で充実する。
@@ -57,7 +58,7 @@ export default function ExamHome() {
       <aside aria-label="ご注意" className="mt-6 max-w-[720px] rounded-[14px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] p-4 text-[13px] leading-relaxed text-[#3A3D55]">
         <p className="m-0 font-black text-[#15172B]">ご注意</p>
         <p className="m-0 mt-1">{NOTICE_COMMON}</p>
-        <p className="m-0 mt-1">結果はこの端末の中だけに保存します（登録なし）。</p>
+        <p className="m-0 mt-1"><KeepNote what="結果" before="結果はこの端末の中だけに保存します（登録なし）" base="結果は、この端末の中だけに保存します" k="aoharu.exam.results.v1" /></p>
       </aside>
       <p className="m-0 mt-6 text-[13px] text-[#3A3D55]">
         1つの単元だけを解くなら
