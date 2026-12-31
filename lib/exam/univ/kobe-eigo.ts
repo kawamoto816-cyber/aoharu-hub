@@ -1098,7 +1098,7 @@ const P4: ExamPoolSection[] = [
   // 2027-01-01：自由英作文の題を6つにした（書き下ろし。解答例の体験は、例として作ったもの）
   wsec("es-helmet", "自由英作文（自転車のヘルメット）", {
     lang: "ja",
-    body: "自転車に乗るときにヘルメットをかぶることは、日本では、年齢にかかわらず「努めなければならない」こととされている。しかし、高校生や大学生のあいだでは、かぶる人はまだ多くないと言われる。",
+    body: "自転車に乗るときにヘルメットをかぶることは、日本では、すべての自転車利用者について「努めなければならない」こととされている。しかし、高校生や大学生のあいだでは、かぶる人はまだ多くないと言われる。",
   }, [
     ESS("q1", "高校生や大学生がヘルメットをかぶらない理由として考えられることを、一つ挙げて英語で述べよ。",
       `I think many young people do not wear helmets because they worry about their appearance. A helmet ruins their hairstyle, and they feel embarrassed when none of their friends are wearing one on the way to school.`,

@@ -359,7 +359,7 @@ A later start is not easy to arrange. Bus timetables, club activities, and paren
         ["正しい。体内時計が家族よりおそくずれていることを、時差にたとえている。", "誤り。留学の話ではない。", "誤り。部屋の場所の話ではない。", "誤り。旅行の話ではない。"],
         "time zone＝時間帯。時差のたとえ", [["本文の主題", "10代の体内時計は{{おそい方}}へずれる。"], ["たとえ", "同じ家にいても、体は別の時間帯で動いている。"]], { think: true }),
     ]),
-  // 2027-01-01：第2問の題を足した（書き下ろし。紅葉のしくみは、教科書や図鑑に広く書かれていることだけ）
+  // 2027-01-01：第2問の題を足した（書き下ろし。紅葉のしくみは、米国森林局の冊子と大学の解説で 2026-12-31 に確かめた）
   P(2, "leaves", CHO, "葉の色が変わるわけ", L1, "Why Leaves Change Color",
     `In many parts of the world, autumn arrives with a change of color. Hillsides that were green all summer turn yellow, orange, and red within a few weeks. It is natural to suppose that the trees are producing these colors for the season, as a painter might mix new paints. In fact, for yellow and orange at least, ①{{the opposite is closer to the truth}}: the colors were there all along.
 
@@ -367,7 +367,7 @@ A leaf is a small factory. Using sunlight, water, and a gas taken from the air, 
 
 As the days grow shorter and the nights colder, a tree that drops its leaves begins to ②{{shut the factory down}}. It stops making new chlorophyll, and the green that remains gradually disappears. Yellow and orange substances, which have been in the leaf since spring, are now uncovered. Nothing has been added; a curtain has simply been pulled aside.
 
-Red is a different story. The red substance is not present in summer. It is newly made in autumn from sugar that remains in the leaf, and it is made in greater quantity when sunny days are followed by cool nights. This is why the reds of autumn ③{{vary}} so much from one year to the next, while the yellows are much the same every year. A warm, cloudy autumn tends to produce a dull display.
+Red is a different story. The red substance is hardly present in summer. Most of it is made in autumn from sugar that remains in the leaf, and it is made in greater quantity when sunny days are followed by cool nights. This is why the reds of autumn ③{{vary}} so much from one year to the next, while the yellows are much the same every year. A warm, cloudy autumn tends to produce a dull display.
 
 Why should a tree give up its leaves at all? In regions with cold winters, thin, broad leaves would freeze, and the frozen ground would supply little water to replace what they lose to the air. Keeping them would cost more than it gained. Before letting them fall, therefore, the tree takes back much of what is valuable in them and stores it in its branches and roots. The leaf that drifts to the ground is, in a sense, ④{{an empty container}}. Its contents are already waiting inside the tree for spring.`,
     6,
@@ -389,9 +389,9 @@ Why should a tree give up its leaves at all? In regions with cold winters, thin,
         ["正しい。the green that remains gradually disappears／are now uncovered に合う。", "誤り。Nothing has been added とある。", "誤り。葉の厚さの話はない。", "誤り。緑が黄色に変わるのではなく、緑が消えて黄色が見える。"],
         "a curtain has been pulled aside のたとえを読む", [["カーテン", "＝{{緑}}（クロロフィル）。"], ["その後ろ", "春からあった{{黄・だいだい}}。"]], { think: true }),
       ch("lf-red", 3, CHO, 90, "赤い色について、本文の内容に合うものを選べ。",
-        ["It is newly produced in autumn from sugar left in the leaf.", "It has been in the leaf since spring, like yellow.", "It is the color of chlorophyll after it breaks down.", "It appears only on trees that keep their leaves."], 0,
-        ["正しい。not present in summer／newly made in autumn from sugar に合う。", "誤り。春からあるのは黄色とだいだい色。", "誤り。クロロフィルが変わったものとは述べていない。", "誤り。葉を落とす木の話。"],
-        "Red is a different story. のあとを、黄色とくらべて読む", [["黄", "春から{{ある}}。"], ["赤", "秋に{{新しく作る}}（材料は糖）。"]], { think: true }),
+        ["Most of it is produced in autumn from sugar left in the leaf.", "It has been in the leaf since spring, like yellow.", "It is the color of chlorophyll after it breaks down.", "It appears only on trees that keep their leaves."], 0,
+        ["正しい。hardly present in summer／Most of it is made in autumn from sugar に合う。", "誤り。春からあるのは黄色とだいだい色。", "誤り。クロロフィルが変わったものとは述べていない。", "誤り。葉を落とす木の話。"],
+        "Red is a different story. のあとを、黄色とくらべて読む", [["黄", "春から{{ある}}。"], ["赤", "大部分は秋に{{作る}}（材料は糖）。"]], { think: true }),
       ch("lf-vary", 1, V2000, 45, "下線部③の vary の意味に最も近いものを選べ。",
         ["differ", "disappear", "improve", "spread"], 0,
         ["正しい。vary「変わる・さまざまである」＝ differ。", "誤り。「消える」ではない。", "誤り。「よくなる」ではない。", "誤り。「広がる」ではない。"],
