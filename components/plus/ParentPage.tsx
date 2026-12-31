@@ -7,7 +7,7 @@ import { PLUS, PLUS_AI } from "@/lib/plus/config";
 import { PAY_PLANS, planPrice, untilLabel, viaLabel, yen, type PayPlan, type PlusVia } from "@/lib/plus/rules";
 import { MAILREG, MAIL_ITEMS } from "@/lib/plus/parent-mail";
 import { WATCH } from "@/lib/plus/watch";
-import { sampleText } from "@/lib/plus/weekly";
+import { Figs, Hero, Steps, WatchFlow } from "./ParentIntro";
 import { ParentWatch, type WatchKid } from "./ParentWatch";
 
 // アオハル プラスルームの、保護者の方のページ（app/plus/hogosha/page.tsx）。値段と申し込みは、ここだけに出す。
@@ -33,6 +33,8 @@ export interface ParentView {
     periodEnd: string | null;
     cancelAtPeriodEnd: boolean;
     passEnds: string | null;
+    /** 期限のある道の種類：year＝1年パス／code＝コード（奨学コード・お試しコード・きょうだい用のコード） */
+    passKind: "year" | "code" | null;
     mail: string;
     reportOff: boolean;
     /** プラスルームからのお知らせ（お試しの終わりのご案内 など）を止めている */
@@ -52,11 +54,11 @@ const box = "min-w-0 rounded-[16px] border border-[#C9CCE0] bg-white p-4 sm:p-5"
 const h2 = "m-0 text-[18px] font-black leading-snug text-[#15172B]";
 const p = "m-0 mt-2 text-[14.5px] leading-[1.85] text-[#2A2D45]";
 const small = "m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]";
+/** たたんである説明の、見出し */
+const sum = "cursor-pointer py-2.5 text-[14.5px] font-black leading-snug text-[#15172B] marker:text-[#1533B8]";
 const btn = "inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-[#1533B8] px-6 text-[15px] font-black text-white no-underline disabled:opacity-50";
 const sub = "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-5 text-[14px] font-black text-[#15172B] no-underline disabled:opacity-50";
 const day = (iso: string | null) => untilLabel(iso).replace(/まで$/, "");
-/** 週のまとめのメールの見本（lib/plus/weekly.ts と同じ文） */
-const WEEKLY_TEXT = sampleText();
 /** 家族プランで、申し込んだアカウントのほかに使える人数 */
 const FAMILY_MORE = PLUS.familyKids - 1;
 
@@ -132,10 +134,13 @@ function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
             </dd>
           </div>
         )}
-        {state.passEnds && (
+        {/* 1年パスは、いつも出す。コードは、月払いのあいだは出さない（月払いの方には、紛らわしいため） */}
+        {state.passEnds && (state.passKind === "year" || !on) && (
           <div>
-            <dt className="inline font-black">1年パス・コード：</dt>
-            <dd className="m-0 inline">{day(state.passEnds)}まで使えます。自動では更新しません。</dd>
+            <dt className="inline font-black">{state.passKind === "year" ? "1年パス" : "コード"}：</dt>
+            <dd className="m-0 inline">
+              {day(state.passEnds)}まで使えます。{state.passKind === "year" ? "自動では更新しません。" : ""}
+            </dd>
           </div>
         )}
         {ended && !state.passEnds && (
@@ -196,38 +201,64 @@ function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
       {/* 見守りの設定（お子さんごとの、自習の曜日と時刻） */}
       <ParentWatch kids={state.watch} />
 
-      <div className="mt-3 flex flex-wrap gap-2">
+      {/* メールの受け取り（週のまとめ・お知らせを、べつべつに止められる） */}
+      <div className="mt-3 rounded-[12px] border border-[#C9CCE0] bg-white p-3">
+        <h3 className="m-0 text-[15.5px] font-black">メールの受け取り</h3>
+        <ul className="m-0 mt-2 grid list-none gap-2 p-0 text-[14px] leading-relaxed">
+          <li className="flex flex-wrap items-center justify-between gap-2">
+            <span>
+              <b>週のまとめ</b>（月曜の朝）：{state.reportOff ? "止めています" : "受け取ります"}
+            </span>
+            <button type="button" disabled={busy} aria-label={state.reportOff ? "週のまとめのメールを、もう一度受け取る" : "週のまとめのメールを止める"} onClick={() => run({ action: "report", off: !state.reportOff }, (d) => setState((cur) => ({ ...cur, reportOff: d.reportOff === true })))} className={`${sub} !min-h-[40px] !px-4`}>
+              {state.reportOff ? "受け取る" : "止める"}
+            </button>
+          </li>
+          <li className="flex flex-wrap items-center justify-between gap-2">
+            <span>
+              <b>お知らせ</b>（お試しの終わりのご案内 など）：{state.newsOff ? "止めています" : "受け取ります"}
+            </span>
+            <button type="button" disabled={busy} aria-label={state.newsOff ? "お知らせのメールを、もう一度受け取る" : "お知らせのメールを止める"} onClick={() => run({ action: "news", off: !state.newsOff }, (d) => setState((cur) => ({ ...cur, newsOff: d.newsOff === true })))} className={`${sub} !min-h-[40px] !px-4`}>
+              {state.newsOff ? "受け取る" : "止める"}
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      {/* お支払い（月払い・家族プランが続いているときだけ） */}
+      {on && (
+        <div className="mt-3 rounded-[12px] border border-[#C9CCE0] bg-white p-3">
+          <h3 className="m-0 text-[15.5px] font-black">お支払い</h3>
+          <div className="mt-2 flex flex-wrap gap-2">
         {on && state.plan === "monthly" && !state.cancelAtPeriodEnd && sure !== "upgrade" && (
-          <button type="button" disabled={busy} onClick={() => { setSure("upgrade"); setAgree(false); }} className={sub}>
-            家族プランに変える
-          </button>
-        )}
-        {on && !state.cancelAtPeriodEnd && sure !== "cancel" && (
-          <button type="button" disabled={busy} onClick={() => setSure("cancel")} className={sub}>
-            解約する
-          </button>
-        )}
-        {on && !state.cancelAtPeriodEnd && sure === "cancel" && (
-          <button type="button" disabled={busy} onClick={() => run({ action: "cancel" }, (d) => { merge(d, { cancelAtPeriodEnd: (d.sub as SubPatch)?.cancelAtPeriodEnd ?? true }); setNote("解約の手続きを受けつけました。控えのメールをお送りしました。"); })} className={`${sub} border-[#B3261E] text-[#B3261E]`}>
-            解約を確定する（{day(state.periodEnd) || "期間の終わり"}まで使えます）
-          </button>
-        )}
-        {on && state.cancelAtPeriodEnd && (
-          <button type="button" disabled={busy} onClick={() => run({ action: "resume" }, (d) => { merge(d, { cancelAtPeriodEnd: (d.sub as SubPatch)?.cancelAtPeriodEnd ?? false }); setNote("解約を取り消しました。"); })} className={sub}>
-            解約を取り消す
-          </button>
-        )}
+              <button type="button" disabled={busy} onClick={() => { setSure("upgrade"); setAgree(false); }} className={sub}>
+                家族プランに変える
+              </button>
+            )}
         {on && (
-          <button type="button" disabled={busy} onClick={() => run({ action: "card" }, (d) => { if (typeof d.url === "string") window.location.href = d.url; })} className={sub}>
-            カードを変える
-          </button>
-        )}
-        <button type="button" disabled={busy} onClick={() => run({ action: "report", off: !state.reportOff }, (d) => setState((cur) => ({ ...cur, reportOff: d.reportOff === true })))} className={sub}>
-          {state.reportOff ? "週の報告のメールを、もう一度受け取る" : "週の報告のメールを止める"}
-        </button>
-        <button type="button" disabled={busy} onClick={() => run({ action: "news", off: !state.newsOff }, (d) => setState((cur) => ({ ...cur, newsOff: d.newsOff === true })))} className={sub}>
-          {state.newsOff ? "お知らせのメールを、もう一度受け取る" : "お知らせのメールを止める"}
-        </button>
+              <button type="button" disabled={busy} onClick={() => run({ action: "card" }, (d) => { if (typeof d.url === "string") window.location.href = d.url; })} className={sub}>
+                カードを変える
+              </button>
+            )}
+        {on && !state.cancelAtPeriodEnd && sure !== "cancel" && (
+              <button type="button" disabled={busy} onClick={() => setSure("cancel")} className={sub}>
+                解約する
+              </button>
+            )}
+        {on && !state.cancelAtPeriodEnd && sure === "cancel" && (
+              <button type="button" disabled={busy} onClick={() => run({ action: "cancel" }, (d) => { merge(d, { cancelAtPeriodEnd: (d.sub as SubPatch)?.cancelAtPeriodEnd ?? true }); setNote("解約の手続きを受けつけました。控えのメールをお送りしました。"); })} className={`${sub} border-[#B3261E] text-[#B3261E]`}>
+                解約を確定する（{day(state.periodEnd) || "期間の終わり"}まで使えます）
+              </button>
+            )}
+        {on && state.cancelAtPeriodEnd && (
+              <button type="button" disabled={busy} onClick={() => run({ action: "resume" }, (d) => { merge(d, { cancelAtPeriodEnd: (d.sub as SubPatch)?.cancelAtPeriodEnd ?? false }); setNote("解約を取り消しました。"); })} className={sub}>
+                解約を取り消す
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-3 flex flex-wrap gap-2">
         {state.canDrop &&
           (sure === "drop" ? (
             <button type="button" disabled={busy} onClick={() => run({ action: "mail_drop" }, () => { window.location.href = PLUS.parentPath; })} className={`${sub} !border-[#B3261E] !text-[#B3261E]`}>
@@ -326,15 +357,13 @@ function MailBox({ view }: { view: ParentView }) {
   return (
     <section className={box} id="mail" aria-live="polite">
       <h2 className={h2}>保護者の方のメールアドレスを登録する（0円）</h2>
-      <p className={p}>お申し込みが無くても、保護者の方のメールアドレスを登録すると、次のものが届きます。お試しのあいだも使えます。</p>
+      <p className={p}>登録すると、次のメールが届きます。お申し込みが無くても、お試しのあいだも使えます。</p>
       <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[14px] leading-relaxed text-[#2A2D45]">
         {MAIL_ITEMS.map((x) => (
           <li key={x}>{x}</li>
         ))}
       </ul>
-      <p className={small}>
-        登録のしかた：下にアドレスを入れると、確認のメールが届きます。メールの中のリンクを開いて「登録する」を押すと、登録が終わります。どのメールも、登録のあとに開ける「設定ページ」で止められます。登録も消せます。
-      </p>
+      <p className={small}>どのメールも、登録のあとに開ける「設定ページ」で止められます。登録も消せます。</p>
       {!view.signedIn ? (
         <p className="m-0 mt-3 rounded-[12px] bg-[#F7F6F1] p-3 text-[14px] font-bold leading-relaxed">登録は、お子さんが使うアカウントにログインした状態で行います。下の「料金とお申し込み」の「登録・ログインする」から、ログインしてください。</p>
       ) : a?.hasLink ? (
@@ -409,9 +438,7 @@ function Apply({ view }: { view: ParentView }) {
   return (
     <section className={box} id="moushikomi" aria-live="polite">
       <h2 className={h2}>料金とお申し込み</h2>
-      <p className={p}>
-        はじめの{PLUS.trialDays}日は、お試しです（0円。カードの登録は要りません）。お試しが終わっても、自動でお支払いが始まることはありません。続けるときに、下からお申し込みください。
-      </p>
+      <p className={p}>続けるときに、えらびます。はじめの{PLUS.trialDays}日は、お試しです（0円・カードの登録なし）。お試しが終わっても、自動でお支払いが始まることはありません。</p>
       <div role="radiogroup" aria-label="プランをえらぶ" className="mt-3 grid gap-2 sm:grid-cols-3">
         {(Object.keys(PAY_PLANS) as PayPlan[]).map((k) => {
           const on = plan === k;
@@ -483,8 +510,9 @@ function Apply({ view }: { view: ParentView }) {
       )}
       {note && <p className="m-0 mt-3 text-[14px] font-bold text-[#B3261E]">{note}</p>}
 
-      <h3 className="m-0 mt-5 text-[15px] font-black">お支払いと解約</h3>
-      <ul className="m-0 mt-1.5 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed text-[#2A2D45]">
+      <details className="mt-4 rounded-[12px] border border-[#D4D2C6] px-3">
+        <summary className={sum}>お支払いと解約の、くわしい説明</summary>
+      <ul className="m-0 mb-3 mt-0.5 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed text-[#2A2D45]">
         <li>月払い・家族プラン：お申し込みの日に1回目をお支払いいただき、その後は毎月同じ日に、自動でお支払いになります（クレジットカード）。</li>
         <li>解約：いつでもできます。お申し込みのあとに届くメールの「設定ページ」から、手続きします。お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません。日割りの返金は、ありません。</li>
         <li>1年パス：1回払いです（クレジットカードのほか、PayPay などが使えます）。お支払いが確認できた日から{PLUS.yearDays}日のあいだ使えます。自動では更新しません。デジタルのサービスのため、お支払いのあとの返金はありません。</li>
@@ -497,18 +525,19 @@ function Apply({ view }: { view: ParentView }) {
           をごらんください。
         </li>
       </ul>
+      </details>
     </section>
   );
 }
 
 const FAQ: [string, string][] = [
   ["お試しが終わると、自動でお金がかかりますか", "かかりません。お試しにカードの登録は要りません。終わったあとは、お申し込みがあるまで、記録が増えなくなるだけです。授業・ドリル・模試は、そのまま使えます。"],
-  ["申し込まないと、何が使えなくなりますか", "学習の記録が残らなくなります（その日の分だけ端末に置き、朝4時に消えます）。部屋（めあて・クエスト・学習歴・図鑑）も使えません。授業・ドリル・単元模試・模試・過去問チャレンジは、申し込みがなくても使えます。"],
-  ["先生はいますか", "人の先生はいません。教材と、記録・めあてのしくみを提供するサービスです。学習の結果を、お約束するものではありません。"],
+  ["申し込まないと、何が使えなくなりますか", "学習の記録が残らなくなります（その日の分だけ端末に置き、朝4時に消えます）。部屋（目標・クエスト・学習歴・図鑑）も使えません。授業・ドリル・単元模試・模試・過去問チャレンジは、申し込みがなくても使えます。"],
+  ["先生はいますか", "人の先生はいません。教材と、記録・目標のしくみを提供するサービスです。学習の結果を、お約束するものではありません。"],
   ["お試しの途中で申し込むと、どうなりますか", `お申し込みの日が、1回目のお支払いの日になります（お試しの残りの日数は、あとに足されません）。お試しが終わってから申し込んでも、記録はそのまま続きから使えます（終わったあとも${PLUS.keepDays}日とっておきます）。`],
-  ["子どもの個人情報は、どうなりますか", "聞くのは、ニックネームと学年だけです。本名・学校名は聞きません。サーバーに保存するのは、学習の記録（どの単元を読んだか・模試の点・まちがえた問題と、記述の問題に書いた答え・めあての日と点 など）です。部屋の「自由に書く欄」（作戦・やりたいこと・ふりかえり・めざす学校）は、端末の中だけに残り、サーバーには送りません。見守りの設定を使うときは、決めた予定と、予定の日に自習室に入った時刻・お知らせを送ったかどうかを、100日ぶん記録します。保護者の方のメールアドレスは、上に書いたメールを送るためだけに使います。登録を消すと、アドレスも消えます（確認のメールを送ったまま登録しなかったアドレスは、8日で消えます）。"],
+  ["子どもの個人情報は、どうなりますか", "聞くのは、ニックネームと学年だけです。本名・学校名は聞きません。サーバーに保存するのは、学習の記録（どの単元を読んだか・模試の点・まちがえた問題と、記述の問題に書いた答え・次のテストの目標（日と点） など）です。部屋の「自由に書く欄」（作戦・やりたいこと・ふりかえり・めざす学校）は、端末の中だけに残り、サーバーには送りません。見守りの設定を使うときは、決めた予定と、予定の日に自習室に入った時刻・お知らせを送ったかどうかを、100日ぶん記録します。保護者の方のメールアドレスは、上に書いたメールを送るためだけに使います。登録を消すと、アドレスも消えます（確認のメールを送ったまま登録しなかったアドレスは、8日で消えます）。"],
   ["お申し込みの前でも、メールは届きますか", `保護者の方のメールアドレスを登録すると、お試しのあいだも、週のまとめが届き、見守りの設定を使えます。登録は0円です。アドレスを入れると確認のメールが届き、そのリンクを開いて「登録する」を押すと、登録が終わります。お試しが終わる前には、終わりの日をメールでお知らせします。自動でお支払いが始まることは、ありません。メールは、設定ページで、いつでも止められます。登録も消せます。`],
-  ["週のまとめのメールには、何が書かれますか", "月曜の朝に、前の週（月曜〜日曜）の、学習した日数・読んだ授業の数と名前（5つまで）・受けた模試やテストの回数・集中タイマーの時間が届きます。点数、まちがえた問題、お子さんが書いた文、めあては入りません。評価や注意の言葉も入りません。記録が無かった週は、はじめの1回だけお知らせして、そのあとはお休みします。設定ページで、いつでも止められます。"],
+  ["週のまとめのメールには、何が書かれますか", "月曜の朝に、前の週（月曜〜日曜）の、学習した日数・読んだ授業の数と名前（5つまで）・受けた模試やテストの回数・集中タイマーの時間が届きます。点数、まちがえた問題、お子さんが書いた文、目標は入りません。評価や注意の言葉も入りません。記録が無かった週は、はじめの1回だけお知らせして、そのあとはお休みします。設定ページで、いつでも止められます。"],
   ["見守りの設定では、何が届きますか", `設定ページで、お子さんごとに、自習の曜日と時刻（1回30分・60分・90分）を決めると、その時刻にアオハル自習室の自由席に入ったかを記録します。予定の時刻から${WATCH.lateMin}分たっても入室がないときに「未着のお知らせ」、予定の終わりの${WATCH.reportAfterMin}分後に「当日の報告」（入室の時刻・集中した時間・解いた問題の数・単元の名前）が、保護者の方に届きます。点数や、お子さんが書いた文は入りません。人は同席しません。お子さんの画面にも、同じ予定と、何が届くかが出ます。予定を決めなければ、何も届きません。いつでも止められます。`],
   ["きょうだいで使えますか", `家族プラン（月${yen(PLUS.price.family)}円・税込）は、お子さん${PLUS.familyKids}人まで使えます。お子さんごとに、別のアカウント（別のメールアドレス）で登録し、お申し込みのあとに設定ページで出せる「きょうだい用のコード」を、それぞれのアカウントで入れてください。月払いから家族プランへは、設定ページで変えられます。`],
   ["解約は、どこからできますか", "お申し込みのあとに届くメールの「設定ページ」のリンクから、いつでもできます。メールが見つからないときは、このページから、リンクを送り直せます。"],
@@ -527,13 +556,7 @@ export function ParentPage({ view }: { view: ParentView }) {
     <div className="mx-auto grid max-w-[760px] grid-cols-[minmax(0,1fr)] gap-4 text-[#15172B]">
       {view.preview && <p className="m-0 rounded-[12px] border border-dashed border-[#15172B] bg-[#FFFBE6] px-3 py-2 text-[12.5px] font-bold leading-relaxed">公開の前の確認用です。このページは、管理者にだけ見えています。ここからの申し込みは、本物のお支払いになります。</p>}
 
-      <header>
-        <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">保護者の方へ</p>
-        <h1 className="m-0 mt-1 text-[26px] font-black leading-tight">{PLUS.full}</h1>
-        <p className="m-0 mt-2 text-[15px] leading-[1.85] text-[#2A2D45]">
-          {PLUS.tagline}です。アオハルの授業・ドリル・模試は、申し込みがなくても使えます（無料。一部の機能は有料です）。プラスルームは、学習の記録を残し、めあてを決めて続けるための、有料のしくみです。
-        </p>
-      </header>
+      <Hero />
 
       {view.paid?.state === "done" && (
         <p className="m-0 rounded-[14px] border-2 border-[#11643A] bg-[#E9F7EF] p-3 text-[14.5px] font-bold leading-relaxed" role="status">
@@ -562,86 +585,70 @@ export function ParentPage({ view }: { view: ParentView }) {
 
       {view.manage && <Manage m={view.manage} />}
 
-      <section className={box}>
-        <h2 className={h2}>できること</h2>
-        <ul className="m-0 mt-2 grid gap-2 p-0 sm:grid-cols-2">
-          {[
-            ["記録が残る", "読んだ授業・模試の点・まちがえた問題などの記録を、サーバーに写します。スマホでもパソコンでも、ログインすると続きから使えます。"],
-            ["めあてと作戦の部屋", "テストの日・範囲・目標点を決めると、きょうやること（クエスト）が自動で出ます。点のうつりかわりは、前の自分とだけくらべます。順位はありません。"],
-            ["週のまとめ", "学習した日・読んだ授業・受けた模試の数を、事実と数字だけでまとめます。お子さんの部屋に出るほか、週に1回、保護者の方にメールで届きます。評価や注意の言葉は入りません。"],
-            ["見守りの設定", `ご家庭で決めた曜日と時刻に、お子さんがアオハル自習室の自由席に入ったかを記録します。予定の時刻から${WATCH.lateMin}分たっても入室がないときと、予定が終わったあとに、保護者の方にメールでお知らせします。人は同席しません。`],
-          ].map(([t, d]) => (
-            <li key={t} className="list-none rounded-[12px] bg-[#F7F6F1] p-3">
-              <p className="m-0 text-[14.5px] font-black">{t}</p>
-              <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#2A2D45]">{d}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-3 rounded-[12px] border border-[#D4D2C6] p-3">
-          <p className="m-0 text-[13.5px] font-black">週のまとめのメール（見本。数字は架空です）</p>
-          <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#5A5D73]">
-            保護者の方のメールアドレスを登録したアカウント（お申し込みのあるアカウントも）には、月曜の朝に、前の週のまとめが保護者の方に届きます。入っているのは、数だけです。点数や、お子さんが書いた文は、入りません。設定ページで、いつでも止められます。見守りの設定で予定を決めた週は、「予定◯回のうち、◯回に入室」の1行が入ります。
-          </p>
-          <pre className="m-0 mt-2 overflow-x-auto whitespace-pre-wrap rounded-[10px] bg-[#F7F6F1] p-3 font-sans text-[13px] leading-[1.8] text-[#2A2D45]">{WEEKLY_TEXT}</pre>
-        </div>
-        {/* せまい画面：行ごとに、2つをならべて書く */}
-        <dl className="m-0 mt-3 grid gap-2 sm:hidden">
-          {rows.map(([a, b, c]) => (
-            <div key={a} className="rounded-[12px] border border-[#D4D2C6] p-3">
-              <dt className="text-[13.5px] font-black leading-snug">{a}</dt>
-              <dd className="m-0 mt-1.5 grid grid-cols-[6.5em_minmax(0,1fr)] gap-x-2 gap-y-1 text-[13px] leading-relaxed">
-                <span className="font-bold text-[#5A5D73]">申し込みなし</span>
-                <span>{b}</span>
-                <span className="font-bold text-[#1533B8]">{PLUS.name}</span>
-                <span>{c}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-3 hidden sm:block">
-          <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed">
-            <thead>
-              <tr>
-                <th className="border-b-2 border-[#15172B] p-2" />
-                <th className="border-b-2 border-[#15172B] p-2 font-black">申し込みなし</th>
-                <th className="border-b-2 border-[#15172B] p-2 font-black">{PLUS.name}（お試し中もふくむ）</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([a, b, c]) => (
-                <tr key={a}>
-                  <th className="w-[34%] border-b border-[#D4D2C6] p-2 align-top font-bold">{a}</th>
-                  <td className="w-[28%] border-b border-[#D4D2C6] p-2 align-top">{b}</td>
-                  <td className="border-b border-[#D4D2C6] p-2 align-top">{c}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className={small}>
-          「学習の記録が、その日かぎりになる」のは、{Number(PLUS.wipeFrom.slice(5, 7))}月{Number(PLUS.wipeFrom.slice(8, 10))}日からです。画面の形は、
-          <Link href="/learn/myjuku" className="text-[#1533B8]">
-            見本のページ
-          </Link>
-          で見られます（数字は架空です）。
-        </p>
-      </section>
+      <Figs />
+
+      <Steps mailHref={!view.manage && !view.confirm && view.signedIn && view.account?.ok && !view.account.hasLink ? "#mail" : undefined} />
+
+      <WatchFlow />
 
       {/* 設定ページを開いている人・確かめの途中の人には、出さない */}
       {!view.manage && !view.confirm && <MailBox view={view} />}
 
       <Apply view={view} />
 
+      {/* こまかい説明は、たたんでおく（読みたい人だけ開く） */}
       <section className={box}>
-        <h2 className={h2}>よくある質問</h2>
-        <dl className="m-0 mt-2 grid gap-3">
-          {FAQ.map(([q, a]) => (
-            <div key={q}>
-              <dt className="text-[14.5px] font-black">Q. {q}</dt>
-              <dd className="m-0 mt-0.5 text-[13.5px] leading-[1.8] text-[#2A2D45]">{a}</dd>
-            </div>
-          ))}
-        </dl>
+        <h2 className={h2}>くわしく知りたい方へ</h2>
+        <details className="mt-2 border-b border-[#D4D2C6] pb-2">
+          <summary className={sum}>申し込みなしとの、ちがい（表）</summary>
+        {/* せまい画面：行ごとに、2つをならべて書く */}
+          <dl className="m-0 mt-3 grid gap-2 sm:hidden">
+            {rows.map(([a, b, c]) => (
+              <div key={a} className="rounded-[12px] border border-[#D4D2C6] p-3">
+                <dt className="text-[13.5px] font-black leading-snug">{a}</dt>
+                <dd className="m-0 mt-1.5 grid grid-cols-[6.5em_minmax(0,1fr)] gap-x-2 gap-y-1 text-[13px] leading-relaxed">
+                  <span className="font-bold text-[#5A5D73]">申し込みなし</span>
+                  <span>{b}</span>
+                  <span className="font-bold text-[#1533B8]">{PLUS.name}</span>
+                  <span>{c}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-3 hidden sm:block">
+            <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed">
+              <thead>
+                <tr>
+                  <th className="border-b-2 border-[#15172B] p-2" />
+                  <th className="border-b-2 border-[#15172B] p-2 font-black">申し込みなし</th>
+                  <th className="border-b-2 border-[#15172B] p-2 font-black">{PLUS.name}（お試し中もふくむ）</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(([a, b, c]) => (
+                  <tr key={a}>
+                    <th className="w-[34%] border-b border-[#D4D2C6] p-2 align-top font-bold">{a}</th>
+                    <td className="w-[28%] border-b border-[#D4D2C6] p-2 align-top">{b}</td>
+                    <td className="border-b border-[#D4D2C6] p-2 align-top">{c}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className={small}>
+            「学習の記録が、その日かぎりになる」のは、{Number(PLUS.wipeFrom.slice(5, 7))}月{Number(PLUS.wipeFrom.slice(8, 10))}日からです。画面の形は、
+            <Link href="/learn/myjuku" className="text-[#1533B8]">
+              見本のページ
+            </Link>
+            で見られます（数字は架空です）。
+          </p>
+        </details>
+        {FAQ.map(([q, a]) => (
+          <details key={q} className="border-b border-[#D4D2C6] py-2 last:border-b-0">
+            <summary className={sum}>{q}</summary>
+            <p className="m-0 mt-1.5 text-[13.5px] leading-[1.8] text-[#2A2D45]">{a}</p>
+          </details>
+        ))}
       </section>
 
       <p className="m-0 text-[12.5px] leading-relaxed text-[#5A5D73]">

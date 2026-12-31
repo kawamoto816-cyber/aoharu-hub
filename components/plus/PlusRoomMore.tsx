@@ -225,7 +225,7 @@ function TeikiEditor({ m, goal, saveGoal }: RoomProps) {
     };
     return (
       <section className={card}>
-        <h2 className={h2}>テストのめあて</h2>
+        <h2 className={h2}>次のテストの目標</h2>
         <p className={sub}>テストの日・範囲・目標点を決めると、きょうやることが自動で出ます。範囲には、学年と時期からのおすすめの印を先につけます（学校によってちがうので、あとで直せます）。</p>
         <div className="mt-3 flex flex-wrap items-end gap-2 rounded-[14px] border-2 border-[#15172B] bg-[#DCE4FF] p-3">
           <label className="grid gap-1 text-[12px] font-black">
@@ -243,7 +243,7 @@ function TeikiEditor({ m, goal, saveGoal }: RoomProps) {
             <input type="date" value={day} min={m.today} onChange={(e) => setDay(e.target.value)} className={`${field} min-h-[44px]`} />
           </label>
           <button type="button" onClick={create} disabled={!ready} className={`${pill} min-h-[44px] bg-[#FFE45C] shadow-[2px_2px_0_#15172B] disabled:opacity-50`}>
-            めあてを作る
+            目標を作る
           </button>
         </div>
       </section>
@@ -265,7 +265,7 @@ function TeikiEditor({ m, goal, saveGoal }: RoomProps) {
     <section className={card}>
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className={h2}>テストのめあて</h2>
+          <h2 className={h2}>次のテストの目標</h2>
           <p className={sub}>テストの日・範囲・目標点を決めると、きょうやることが自動で出ます。</p>
         </div>
         <span className={`${chip} ${over ? "bg-white" : "bg-[#FFE45C]"}`}>{over ? `${t.name}は、終わりました` : `${t.name}まで あと${left}日`}</span>
@@ -291,7 +291,7 @@ function TeikiEditor({ m, goal, saveGoal }: RoomProps) {
       {over ? (
         <div className="mt-3 rounded-[14px] border-2 border-[#15172B] bg-[#FFFBE6] p-3">
           <p className="m-0 text-[14px] font-black">おつかれさまでした。点を入れると、学習歴にのります。</p>
-          <p className="m-0 mt-0.5 text-[12px] font-bold text-[#5A5D73]">入れるのは、入れたい教科だけで大丈夫です（0〜100点）。次のテストのめあてを作るとき、「前回の点」に入ります。</p>
+          <p className="m-0 mt-0.5 text-[12px] font-bold text-[#5A5D73]">入れるのは、入れたい教科だけで大丈夫です（0〜100点）。次のテストの目標を作るとき、「前回の点」に入ります。</p>
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {m.subjects.map((s) => (
               <label key={s.name} className="flex items-center gap-2 text-[13px] font-black">
@@ -303,7 +303,7 @@ function TeikiEditor({ m, goal, saveGoal }: RoomProps) {
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" onClick={() => close(true)} disabled={!Object.values(scores).some((v) => toPoint(v) !== null)} className={`${pill} bg-[#FFE45C] shadow-[2px_2px_0_#15172B] disabled:opacity-50`}>
-              学習歴にのせて、次のめあてへ
+              学習歴にのせて、次の目標へ
             </button>
             <button type="button" onClick={() => close(false)} className={`${pill} bg-white`}>
               点を入れずに閉じる
@@ -401,12 +401,12 @@ function TeikiEditor({ m, goal, saveGoal }: RoomProps) {
       <div className="mt-3 text-right">
         {sure ? (
           <button type="button" onClick={() => close(false)} className="min-h-[36px] cursor-pointer rounded-full border-[1.5px] border-[#B3261E] bg-white px-3 text-[12px] font-black text-[#B3261E]">
-            このめあてを消す（もとにもどせません）
+            この目標を消す（もとにもどせません）
           </button>
         ) : (
           !over && (
             <button type="button" onClick={() => setSure(true)} className="min-h-[36px] cursor-pointer border-0 bg-transparent px-1 text-[12px] font-bold text-[#5A5D73] underline">
-              このめあてをやめる
+              この目標をやめる
             </button>
           )
         )}
@@ -474,7 +474,7 @@ export function Sakusen(p: RoomProps) {
       <TeikiEditor {...p} />
 
       <section className={card}>
-        <h2 className={h2}>入試のめあて</h2>
+        <h2 className={h2}>入試の目標</h2>
         <p className={sub}>入試の日を入れると、カードの「あと何日」に出せます。定期テストと両方あるときは、カードで切りかえられます。</p>
         <div className="mt-3 flex flex-wrap items-end gap-2 rounded-[14px] border-2 border-[#15172B] bg-[#FFE1DB] p-3">
           <label className="grid gap-1 text-[12px] font-black">

@@ -97,7 +97,7 @@ export interface Quest {
 }
 
 export const QUESTS: Quest[] = [
-  // 「◯日前に学んだ単元。」は、画面で、めあての日までの日数から出す（reviewGapDays）
+  // 「◯日前に学んだ単元。」は、画面で、目標の日までの日数から出す（reviewGapDays）
   { id: "q1", kind: "omoidasu", label: "思い出しクエスト", title: "一次関数のグラフ　3問", note: "忘れかけたころに、もう一度。", subject: "sugaku", minutes: 6 },
   { id: "q2", kind: "atarashii", label: "あたらしい単元", title: "三平方の定理", note: "図解の授業 → たしかめの3問。", subject: "sugaku", minutes: 15 },
   { id: "q3", kind: "mazeru", label: "まぜまぜ復習", title: "方程式・関数・図形から5問", note: "ちがう種類をまぜると、どの解き方を使うかをえらぶ練習になる。", subject: "sugaku", minutes: 10 },
@@ -165,7 +165,7 @@ export const TSUMAZUKI: { name: string; subject: SubjectStat["key"]; cleared: bo
 export const TSUMAZUKI_COUNT = { met: 31, cleared: 23 };
 
 /**
- * 定期テストのめあて（見本。2026-12-31 じゅんさんの依頼：ふだんは「定期テストまであと何日」。教科ごとの範囲と目標点、自動のおすすめ）。
+ * 定期テストの目標（見本。2026-12-31 じゅんさんの依頼：ふだんは「定期テストまであと何日」。教科ごとの範囲と目標点、自動のおすすめ）。
  * units＝範囲の単元の数、done＝そのうち習得した数、last＝前のテストの点、goal＝目標点（はじめは「前回より5〜10点上」をおすすめする）。
  */
 export interface TeikiSubject {
@@ -189,7 +189,7 @@ export function suggestGoal(last: number): number {
 }
 /** テストまでの日数で、おすすめの中身を切りかえる（3つの時期） */
 export function teikiStage(daysLeft: number): { name: string; what: string } {
-  if (daysLeft < 0) return { name: "テストのあと", what: "点を入れて、3つの問いでふりかえる。次のテストのめあてを作る" };
+  if (daysLeft < 0) return { name: "テストのあと", what: "点を入れて、3つの問いでふりかえる。次のテストの目標を作る" };
   if (daysLeft <= 3) return { name: "しあげ（前の3日）", what: "範囲で作る定期テスト型の模試と、つまずきの解き直し" };
   if (daysLeft <= 14) return { name: "かためる（2週間前から）", what: "思い出しクエストと、まぜまぜ復習" };
   return { name: "すすめる（2週間前まで）", what: "範囲のあたらしい単元を、1日1つ" };

@@ -106,7 +106,7 @@ export default function HogoshaPage() {
           <li className="rounded-[12px] bg-[#F6F5EE] px-3.5 py-2.5 text-[14px] leading-relaxed">
             {TOC_LIVE.plusRoom ? (
               <>
-                <b>{PLUS.full}</b>（小学生〜高校生）月{yen(PLUS.price.monthly)}円・家族 月{yen(PLUS.price.family)}円・1年パス {yen(PLUS.price.year)}円。学習の記録を残し、めあてを決めて続けるための部屋です。保護者の方には、週のまとめがメールで届き、決めた時刻に自習室へ入ったかを知らせる「見守りの設定」（未着のお知らせ・当日の報告。人は同席しません）も使えます。直前コース（共通テスト・大学入試・公立高校入試・私立高校入試）の2週目からの伴走も、ふくまれます
+                <b>{PLUS.full}</b>（小学生〜高校生）月{yen(PLUS.price.monthly)}円・家族 月{yen(PLUS.price.family)}円・1年パス {yen(PLUS.price.year)}円。学習の記録を残し、目標を決めて続けるための部屋です。保護者の方には、週のまとめがメールで届き、決めた時刻に自習室へ入ったかを知らせる「見守りの設定」（未着のお知らせ・当日の報告。人は同席しません）も使えます。直前コース（共通テスト・大学入試・公立高校入試・私立高校入試）の2週目からの伴走も、ふくまれます
                 <Link href={PLUS.parentPath} className="ml-1 text-[#1533B8] underline underline-offset-2">くわしく</Link>
               </>
             ) : (

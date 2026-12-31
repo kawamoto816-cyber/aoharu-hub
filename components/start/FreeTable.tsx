@@ -64,7 +64,7 @@ const table = (p: StartPrice): { group: string; note?: string; rows: [string, Ce
         note: `${wipeDayLabel()}から（その前の日までは、いままでどおり、この端末に残ります）`,
         rows: [
           ["読んだ授業・模試の点・まちがいノートなど", `その日かぎり（朝${PLUS.dayStartsAtHour}時に消えます）`, `お試しの${PLUS.trialDays}日のあいだ、残ります`, `${PLUS.full}で残ります（どの端末でも、続きから）`],
-          ["部屋（めあて・クエスト・学習歴・図鑑）", "—", "お試しのあいだ", PLUS.full],
+          ["部屋（目標・クエスト・学習歴・図鑑）", "—", "お試しのあいだ", PLUS.full],
         ] as [string, Cell, Cell, Cell][],
       }
     : {

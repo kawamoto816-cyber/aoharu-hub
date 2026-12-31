@@ -115,7 +115,7 @@ export interface RoomModel {
   /** 付けている称号（まだ1つも無ければ null） */
   title: RoomTitle | null;
   quests: RoomQuest[];
-  /** めあて */
+  /** 目標 */
   goal: {
     teikiName: string | null;
     teikiLeft: number | null;
@@ -420,10 +420,10 @@ export function buildRoom(input: RoomInput): RoomModel {
   const gotTitles = titles.filter((t) => t.got);
   const title = gotTitles.find((t) => t.id === goal.title) ?? gotTitles[gotTitles.length - 1] ?? null;
 
-  // ---- めあて
+  // ---- 目標
   const teikiLeft = goal.teiki ? daysBetween(today, goal.teiki.day) : null;
   const examLeft = goal.examDay ? daysBetween(today, goal.examDay) : null;
-  // 終わっためあて（日が過ぎた）は、カードに出さない。どちらもあるときは、えらんだほう。えらんでいなければ、近いほう
+  // 終わった目標（日が過ぎた）は、カードに出さない。どちらもあるときは、えらんだほう。えらんでいなければ、近いほう
   const tl = teikiLeft !== null && teikiLeft >= 0 ? teikiLeft : Infinity;
   const el = examLeft !== null && examLeft >= 0 ? examLeft : Infinity;
   const shown: "teiki" | "exam" | null = goal.picked === "teiki" && tl !== Infinity ? "teiki" : goal.picked === "exam" && el !== Infinity ? "exam" : tl === Infinity && el === Infinity ? null : tl <= el ? "teiki" : "exam";

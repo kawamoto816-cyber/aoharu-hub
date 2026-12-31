@@ -65,7 +65,7 @@ export function LearnTopPage({ place }: { place: "live" | "v2_preview" }) {
               <span className="min-w-0 flex-1">
                 <span className="block text-[12px] font-black text-[#1533B8]">{PLUS.tagline}</span>
                 <span className="block text-[17px] font-black leading-snug">{PLUS.full}</span>
-                <span className="block text-[13px] leading-relaxed text-[#3A3D55]">読んだ授業・模試の点・まちがえた問題が、記録に残ります。めあてを決めると、きょうやることが出ます。</span>
+                <span className="block text-[13px] leading-relaxed text-[#3A3D55]">読んだ授業・模試の点・まちがえた問題が、記録に残ります。次のテストの目標を決めると、きょうやることが出ます。</span>
               </span>
               <span aria-hidden="true" className="flex-none text-[18px] font-black text-[#1533B8]">
                 →

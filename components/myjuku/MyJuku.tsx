@@ -81,7 +81,7 @@ const TABS = [
   { key: "クエスト", sub: "きょうやること" },
   { key: "学習歴", sub: "模試とテスト" },
   { key: "図鑑", sub: "あつめる" },
-  { key: "作戦室", sub: "めあてと計画" },
+  { key: "作戦室", sub: "目標と計画" },
   { key: "道具", sub: "タイマーなど" },
 ] as const;
 type Tab = (typeof TABS)[number]["key"];
@@ -96,7 +96,7 @@ export function MyJuku() {
   };
   const done = totalDone();
   const lv = levelOf(done);
-  // めあては2つ（定期テスト・入試）。カードの「あと何日」は、近いほうを先に出す。テストの日は自分で変えられる
+  // 目標は2つ（定期テスト・入試）。カードの「あと何日」は、近いほうを先に出す。テストの日は自分で変えられる
   const [teikiDay, setTeikiDay] = useStored("teiki.day", HERO.teikiDay);
   const teikiLeft = daysBetween(HERO.today, isYmd(teikiDay) ? teikiDay : HERO.teikiDay);
   const examLeft = daysBetween(HERO.today, HERO.examDay);
@@ -143,7 +143,7 @@ export function MyJuku() {
           </div>
           <div className="flex w-full flex-wrap items-stretch gap-3 sm:w-auto sm:flex-none sm:flex-nowrap">
             <div className="min-w-[150px] flex-1 rounded-[16px] border-2 border-[#FFE45C] bg-[#1F2240] px-3 py-2 text-center sm:flex-none">
-              <div role="group" aria-label="めあてをえらぶ" className="flex justify-center gap-1">
+              <div role="group" aria-label="目標をえらぶ" className="flex justify-center gap-1">
                 {(
                   [
                     ["teiki", "定期テスト"],
@@ -847,7 +847,7 @@ function TeikiGoal({ teikiDay, setTeikiDay, teikiLeft }: { teikiDay: string; set
     <section className={card}>
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className={h2}>テストのめあて</h2>
+          <h2 className={h2}>次のテストの目標</h2>
           <p className={sub}>テストの日・範囲・目標点を決めると、きょうやることが自動で出ます。</p>
         </div>
         <span className={`${chip} bg-[#FFE45C]`}>

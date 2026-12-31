@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { SchedulePicker } from "@/components/station/Mimamori";
 import { PLUS } from "@/lib/plus/config";
-import { WATCH, hasPlan, toConfig, watchLabel, watchSamples, type WatchConfig } from "@/lib/plus/watch";
+import { WATCH, hasPlan, toConfig, watchLabel, type WatchConfig } from "@/lib/plus/watch";
+import { MailSamples, WatchLine } from "./ParentIntro";
 
 // アオハル プラスルームの、保護者の方の設定ページに出す「見守りの設定」（決まりは lib/plus/watch.ts）。
 // お子さんごとに、自習の曜日と時刻・1回の長さを決める。決めなければ、何も届かない。
@@ -18,7 +19,6 @@ export interface WatchKid {
 
 const sub = "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-4 text-[14px] font-black text-[#15172B] no-underline disabled:opacity-50";
 const main = "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-[#1533B8] px-5 text-[14px] font-black text-white no-underline disabled:opacity-50";
-const SAMPLES = watchSamples();
 /** はじめて決めるときの見本（月・水・金の19時から60分） */
 const FIRST: WatchConfig = { days: { 1: "19:00", 3: "19:00", 5: "19:00" }, length: 60, paused: false };
 
@@ -92,43 +92,35 @@ export function ParentWatch({ kids }: { kids: WatchKid[] }) {
   return (
     <div className="mt-3 rounded-[12px] border border-[#C9CCE0] bg-white p-3" aria-live="polite">
       <h3 className="m-0 text-[15.5px] font-black">見守りの設定</h3>
-      <p className="m-0 mt-1.5 text-[13.5px] leading-[1.8] text-[#2A2D45]">
-        決めた曜日と時刻に、お子さんが「アオハル自習室」の自由席に入ったかを記録して、このページの送り先にメールでお知らせします。使うかどうかは、ご家庭で決められます（予定を決めなければ、何も届きません）。
-      </p>
-      <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed text-[#2A2D45]">
-        <li>未着のお知らせ：予定の時刻から{WATCH.lateMin}分たっても、入室がないとき</li>
-        <li>当日の報告：予定の終わりの{WATCH.reportAfterMin}分後（入室の時刻・集中した時間・解いた問題の数・単元の名前）</li>
-        <li>週のまとめ（月曜の朝）に、「予定◯回のうち、◯回に入室」の1行が入ります</li>
-      </ul>
-      <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]">
-        点数や、お子さんが書いた文は、入りません。人は同席しません（教科を教える先生は、いません）。お知らせは、5分ごとの確認で送るため、数分おくれることがあります。
-      </p>
+      <p className="m-0 mt-1 text-[13.5px] leading-relaxed text-[#2A2D45]">決めた曜日と時刻に、お子さんが自習室に入ったかを、メールでお知らせします。予定を決めなければ、何も届きません。</p>
+      {/* 1回の流れ（19:00 から 60分の例）を、時計の線で */}
+      <div className="mt-3 rounded-[12px] bg-[#F4F8FF] px-3 py-3">
+        <WatchLine />
+      </div>
       <ul className="m-0 mt-3 grid gap-2 p-0">
         {kids.map((k, i) => (
           <Kid key={i} index={i} total={kids.length} kid={k} />
         ))}
       </ul>
-      <div className="mt-3 rounded-[10px] bg-[#F7F6F1] p-3 text-[13px] leading-relaxed text-[#2A2D45]">
-        <p className="m-0 font-black">お子さんにしていただくこと</p>
-        <p className="m-0 mt-1">
-          予定の時刻に、自由席（{PLUS.site.replace("https://", "")}/station/room）をひらき、{PLUS.name}と同じアカウントでログインして、集中を始めます。予定の{WATCH.earlyMin}分前から、予定の終わりまでに始めると、入室と数えます。はじめての日は、ニックネームを決めます（本名・学校名は、入れないでください）。
-        </p>
-        <p className="m-0 mt-1.5">予定は、お子さんと相談して決めてください。お子さんの画面（自由席と、{PLUS.name}の「今週のまとめ」）にも、同じ予定と、何が届くかが出ます。</p>
-      </div>
       <details className="mt-3">
-        <summary className="cursor-pointer text-[13.5px] font-black text-[#1533B8]">届くメールの見本を見る（数字は架空です）</summary>
-        <div className="mt-2 grid gap-2">
-          {SAMPLES.map((s) => (
-            <div key={s.label} className="rounded-[10px] border border-[#D4D2C6] p-3">
-              <p className="m-0 text-[12.5px] font-black text-[#5A5D73]">
-                {s.label}（{s.when}）
-              </p>
-              <p className="m-0 mt-1 text-[13px] font-black leading-snug">{s.mail.subject}</p>
-              <pre className="m-0 mt-1.5 overflow-x-auto whitespace-pre-wrap font-sans text-[13px] leading-[1.8] text-[#2A2D45]">{s.mail.text}</pre>
-            </div>
-          ))}
+        <summary className="cursor-pointer text-[13.5px] font-black text-[#1533B8]">くわしい説明（届くもの・お子さんにしていただくこと）</summary>
+        <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed text-[#2A2D45]">
+          <li>未着のお知らせ：予定の時刻から{WATCH.lateMin}分たっても、入室がないとき</li>
+          <li>当日の報告：予定の終わりの{WATCH.reportAfterMin}分後（入室の時刻・集中した時間・解いた問題の数・単元の名前）</li>
+          <li>週のまとめ（月曜の朝）に、「予定◯回のうち、◯回に入室」の1行が入ります</li>
+        </ul>
+        <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]">
+          点数や、お子さんが書いた文は、入りません。人は同席しません（教科を教える先生は、いません）。お知らせは、5分ごとの確認で送るため、数分おくれることがあります。
+        </p>
+        <div className="mt-2 rounded-[10px] bg-[#F7F6F1] p-3 text-[13px] leading-relaxed text-[#2A2D45]">
+          <p className="m-0 font-black">お子さんにしていただくこと</p>
+          <p className="m-0 mt-1">
+            予定の時刻に、自由席（{PLUS.site.replace("https://", "")}/station/room）をひらき、{PLUS.name}と同じアカウントでログインして、集中を始めます。予定の{WATCH.earlyMin}分前から、予定の終わりまでに始めると、入室と数えます。はじめての日は、ニックネームを決めます（本名・学校名は、入れないでください）。
+          </p>
+          <p className="m-0 mt-1.5">予定は、お子さんと相談して決めてください。お子さんの画面（自由席と、{PLUS.name}の「今週のまとめ」）にも、同じ予定と、何が届くかが出ます。</p>
         </div>
       </details>
+      <MailSamples />
     </div>
   );
 }

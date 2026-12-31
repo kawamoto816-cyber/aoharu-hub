@@ -1,4 +1,4 @@
-// プラスルームの「めあて」と「集中タイマーの記録」（端末の localStorage に置き、プラスルームの人はサーバーにも写す。lib/plus/save.ts の一覧に入っている）。
+// プラスルームの「目標」と「集中タイマーの記録」（端末の localStorage に置き、プラスルームの人はサーバーにも写す。lib/plus/save.ts の一覧に入っている）。
 // ここに入れるのは、えらんだもの・日付・数字だけ（自由に書いた文は入れない。志望校の名前・作戦・ふりかえりは、端末の中だけの別の置き場）。
 // 純粋な関数だけ（画面にも保存領域にも触らない）。
 
@@ -50,7 +50,7 @@ const point = (v: unknown): number | null => (typeof v === "number" && Number.is
 const short = (v: unknown, max: number): string | null => (typeof v === "string" && v.length > 0 && v.length <= max ? v : null);
 const testName = (v: unknown): string | null => (typeof v === "string" && (TEST_NAMES as readonly string[]).includes(v) ? v : null);
 
-/** 保存してある文字列 → めあて（こわれていたら、空のめあて。知らない形の部分は捨てる） */
+/** 保存してある文字列 → 目標（こわれていたら、空の目標。知らない形の部分は捨てる） */
 export function parseGoal(raw: string | null): GoalState {
   let v: unknown = null;
   try {

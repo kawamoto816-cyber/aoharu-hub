@@ -15,12 +15,13 @@ import { TSUKKOMI_SAVE_KEY } from "@/lib/tsukkomi/storage";
 import { LAST_STAGE } from "@/lib/zukan/schedule";
 import { ZUKAN_KEY } from "@/lib/zukan/store";
 import { Sakusen, Tools, Zukan } from "./PlusRoomMore";
+import { RoomGuide } from "./RoomGuide";
 import { Empty, INK, LOCAL, Mark, card, chip, h2, pill, sub, useKey, useLocalText, useNow, writeKey } from "./room-ui";
 
 // プラスルームの部屋（本物の記録で動くダッシュボード。2026-12-31。形は見本 components/myjuku/MyJuku.tsx、中身は lib/plus/room.ts）。
 // 生徒が見る画面なので、値段・申し込み・ランキングは置かない。くらべる相手は、前の自分だけ。
 // 6つの面：ステータス／クエスト／学習歴／図鑑／作戦室／道具。
-// 記録は、ほかのページ（授業・単元模試・模試・つまずき図鑑 など）が端末に書いたものを読むだけ。ここで書くのは、めあて・集中タイマー・称号とのばす力のえらび方。
+// 記録は、ほかのページ（授業・単元模試・模試・つまずき図鑑 など）が端末に書いたものを読むだけ。ここで書くのは、目標・集中タイマー・称号とのばす力のえらび方。
 // 自由に書く欄（作戦・やりたいこと・ふりかえり・志望校の名前）は、この端末の中だけに残す（サーバーに写さない）。
 
 /** 読んだ授業の記録（lib/lecture/readLog.ts の置き場） */
@@ -31,7 +32,7 @@ const TABS = [
   { key: "クエスト", sub: "きょうやること" },
   { key: "学習歴", sub: "模試とテスト" },
   { key: "図鑑", sub: "あつめる" },
-  { key: "作戦室", sub: "めあてと計画" },
+  { key: "作戦室", sub: "目標と計画" },
   { key: "道具", sub: "タイマーなど" },
 ] as const;
 export type Tab = (typeof TABS)[number]["key"];
@@ -41,7 +42,7 @@ export interface RoomProps {
   goal: GoalState;
   saveGoal: (g: GoalState) => void;
   go: (t: Tab) => void;
-  /** 単元の一覧（めあての範囲をえらぶときに使う） */
+  /** 単元の一覧（目標の範囲をえらぶときに使う） */
   data: DashData;
 }
 
@@ -127,7 +128,7 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
               {m.goal.shown && m.goal.left !== null ? (
                 <>
                   {both && (
-                    <div role="group" aria-label="めあてをえらぶ" className="flex justify-center gap-1">
+                    <div role="group" aria-label="目標をえらぶ" className="flex justify-center gap-1">
                       {(
                         [
                           ["teiki", "定期テスト"],
@@ -149,7 +150,7 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
                 <>
                   <p className="m-0 text-[11px] font-bold text-[#C9CCE0]">テストや入試の日を決めると、「あと何日」が出ます</p>
                   <button type="button" onClick={() => go("作戦室")} className="mt-1.5 min-h-[36px] cursor-pointer rounded-full border-2 border-[#FFE45C] bg-[#FFE45C] px-3 text-[12.5px] font-black text-[#15172B]">
-                    めあてを決める →
+                    次のテストの目標を決める →
                   </button>
                 </>
               )}
@@ -172,6 +173,9 @@ export function PlusRoom({ data, oshieru, nick, memberGrade }: { data: DashData;
           </div>
         </div>
       </section>
+
+      {/* ---- はじめての3ステップ・つかいかた（components/plus/RoomGuide.tsx） ---- */}
+      <RoomGuide m={m} go={go} />
 
       {/* ---- メニュー（面の切りかえ） ---- */}
       <div ref={top} className="scroll-mt-2" />
@@ -443,7 +447,7 @@ function Quests({ m, input }: RoomProps & { input: RoomInput }) {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className={h2}>きょうのクエスト</h2>
-            <p className={sub}>{m.goal.name && m.goal.left !== null ? `${m.goal.name}まで${m.goal.left}日なので、復習は約${m.goal.gap}日あけて出しています。` : "めあて（テストや入試の日）を決めると、その日から逆算して出します。"}</p>
+            <p className={sub}>{m.goal.name && m.goal.left !== null ? `${m.goal.name}まで${m.goal.left}日なので、復習は約${m.goal.gap}日あけて出しています。` : "次のテストの目標（テストや入試の日）を決めると、その日から逆算して出します。"}</p>
           </div>
           {!night && list.length > 0 && (
             <span className={`${chip} ${all ? "bg-[#D5F0E0]" : "bg-[#FFE45C]"}`}>
@@ -586,7 +590,7 @@ function Battles({ m }: RoomProps) {
 
       <section className={card}>
         <h2 className={h2}>挑戦の書</h2>
-        <p className={sub}>挑戦した順に、1行ずつ書きたされます。定期テストの点は、作戦室の「テストのめあて」から入れられます。</p>
+        <p className={sub}>挑戦した順に、1行ずつ書きたされます。定期テストの点は、作戦室の「次のテストの目標」から入れられます。</p>
         {shown.length === 0 ? (
           <Empty>
             まだ、1行もありません。授業を読んだら、単元模試に挑戦してみましょう。
