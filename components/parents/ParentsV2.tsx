@@ -10,6 +10,7 @@ import { JISHU, jishuLive } from "@/lib/station/brand";
 import { MIMAMORI } from "@/lib/station/mimamori";
 import { paidWatch, plusPriceLine } from "@/lib/station/paid";
 import { PLUS } from "@/lib/plus/config";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // 保護者の方へ（新しい形。2026-12-28 じゅんさん OK）。
 //   最初の画面（ParentsTop）：1つの文 → 学年 → ①すること ②届くもの ③お金がかかる場面 → はじめ方
@@ -37,6 +38,11 @@ const GETS_COMMON = [
   "名前・学校・メールアドレスは入りません。記録はサーバーに保存せず、リンクの中にだけ入っています",
 ];
 const NO_AD = "授業・テスト・プリントのページには、有料の案内を出していません。";
+// アオハル プラスルームの公開のあとは、直前コースだけのお申し込みは無い（プラスルームにふくめた。lib/station/course-pass.ts の courseMoved と同じスイッチ）。文も、そちらに合わせる
+const MOVED = TOC_LIVE.plusRoom;
+const GETS_PAID = MOVED
+  ? `${PLUS.full}を使っているときは、週のまとめのメール（学習した日・読んだ授業・受けた模試の数。点数は入りません）`
+  : "直前コースを申し込んだときは、保護者の方に見せる週の報告";
 
 // 出す場面は、売っている期間で変わる（lib/toc/scenes.ts が、いまの日時で決める）。このページは1時間ごとに作り直す
 // jishu：見守りつきの自習を、新しい名前（アオハル自習室）で出すか（確認用のページでは、スイッチの前でも出す）
@@ -52,21 +58,26 @@ function buildData(jishu: boolean): ParentsTopData {
     grades: {
       sho: view("sho", {
         does: [...DOES_COMMON, "単元模試と、印刷できるプリントで、もう一度たしかめる"],
-        gets: GETS_COMMON,
+        // プラスルームは、小学生も使える（公開のあと）
+        gets: MOVED ? [...GETS_COMMON, GETS_PAID] : GETS_COMMON,
         none: "小学生のお子さん向けの有料のコースは、ありません。授業・単元模試・プリントを、無料で使えます。",
         note: NO_AD,
       }),
       chu: view("chu", {
         does: [...DOES_COMMON, "定期テストの前は、範囲の単元を、まとめ・一問一答・プリントで復習する", "中学3年生は、5教科の公立高校入試模試で、いまの力を確かめる"],
-        gets: [...GETS_COMMON, "直前コースを申し込んだときは、保護者の方に見せる週の報告"],
+        gets: [...GETS_COMMON, GETS_PAID],
         none: null,
-        note: `${NO_AD}高校入試の直前コースは、お子さんの画面に支払いのボタンはなく、保護者の方あてのリンクからだけ申し込めます。`,
+        note: MOVED
+          ? `${NO_AD}${PLUS.full}のお申し込みは、保護者の方のページからだけできます（お子さんの画面に、支払いのボタンはありません）。`
+          : `${NO_AD}高校入試の直前コースは、お子さんの画面に支払いのボタンはなく、保護者の方あてのリンクからだけ申し込めます。`,
       }),
       ko: view("ko", {
         does: [...DOES_COMMON, "共通テスト模試・大学別の模試で、いまの力を確かめる", "志望理由書・小論文を書いて、AIの添削で直す（総合型選抜・学校推薦型選抜）"],
-        gets: [...GETS_COMMON, "直前コースを申し込んだときは、保護者の方に見せる週の報告"],
+        gets: [...GETS_COMMON, GETS_PAID],
         none: null,
-        note: `${NO_AD}書類・面接と直前コースは、お子さん本人も申し込めます。保護者の方が払うときは、お子さんが作るリンク（24時間有効）を開いてください。保護者の方の登録は要りません。`,
+        note: MOVED
+          ? `${NO_AD}書類・面接（Pro・受験シーズンパス）は、お子さん本人も申し込めます。${PLUS.full}のお申し込みは、保護者の方のページからです。`
+          : `${NO_AD}書類・面接と直前コースは、お子さん本人も申し込めます。保護者の方が払うときは、お子さんが作るリンク（24時間有効）を開いてください。保護者の方の登録は要りません。`,
       }),
     },
   };
