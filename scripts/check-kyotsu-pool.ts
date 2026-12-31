@@ -1,4 +1,4 @@
-// 共通テスト型に足した問題 (lib/exam/pool/kyotsu-tasu-2.ts) の自己点検。
+// 共通テスト型に足した問題 (lib/exam/pool/kyotsu-tasu-2.ts・kyotsu-tasu-3.ts) の自己点検。
 //   ① 数の答え: 採点器が読めるか・模範解答で正解になるか・calc や equations の値と合うか
 //   ② えらぶ問題: 選択肢4つ・理由4つ・正解は先頭
 //   ③ 小問の単元が、その大問の範囲に入っているか（入っていないと、だまって出なくなる）
@@ -9,17 +9,19 @@ import { assemble, examSpec } from "../lib/exam";
 import { scopeUnits } from "../lib/exam/build";
 import { SERIES } from "../lib/exam/series";
 import { KYOTSU_TASU_POOL_2 } from "../lib/exam/pool/kyotsu-tasu-2";
+import { KYOTSU_TASU_POOL_3 } from "../lib/exam/pool/kyotsu-tasu-3";
 import { judgeNum, toMathAnswer } from "../lib/moshi/grade";
 import { tryParse } from "../lib/math/parse";
 import { cIsZero, cKey, pConst, pSub, pSubst, type Coef } from "../lib/math/value";
 
+const POOL = [...KYOTSU_TASU_POOL_2, ...KYOTSU_TASU_POOL_3];
 let bad = 0;
 const ng = (m: string) => { console.log(`✕ ${m}`); bad++; };
 const coefOf = (s: string): Coef | null => { const p = tryParse(s); return p ? pConst(p) : null; };
 
-const WHERE: Record<string, [string, number]> = { "kt-bibun": ["math2bc", 2], "kt-program": ["joho1", 2], "kt-chishi": ["earth", 2] };
+const WHERE: Record<string, [string, number]> = { "kt-bibun": ["math2bc", 2], "kt-program": ["joho1", 2], "kt-chishi": ["earth", 2], "kt-shinka": ["bio", 0], "kt-seitai": ["bio", 4], "kt-karada": ["biob", 1], "kt-undo": ["phyb", 1], "kt-muki": ["chem", 2], "kt-taikib": ["earthb", 1], "kt-taiki": ["earth", 3] };
 const ids = new Set<string>();
-for (const s of KYOTSU_TASU_POOL_2) {
+for (const s of POOL) {
   const [key, si] = WHERE[s.tag] ?? ["", -1];
   const spec = key ? examSpec("kyotsu", { subject: key }) : null;
   if (!spec) { ng(`${s.section.id}: tag ${s.tag} の行き先がない`); continue; }
@@ -57,7 +59,7 @@ for (const s of KYOTSU_TASU_POOL_2) {
 }
 
 // 第1〜6回: 足した大問で、同じ問題がまた出ないか／場面つきの大問が小問を落とさずに出ているか
-const sizeOf = new Map(KYOTSU_TASU_POOL_2.filter((s) => s.section.material?.length).map((s) => [s.section.id!, s.section.questions.length]));
+const sizeOf = new Map(POOL.filter((s) => s.section.material?.length).map((s) => [s.section.id!, s.section.questions.length]));
 for (const [tag, [key, si]] of Object.entries(WHERE)) {
   const spec = examSpec("kyotsu", { subject: key })!;
   const seen = new Set<string>();
@@ -78,5 +80,5 @@ for (const [tag, [key, si]] of Object.entries(WHERE)) {
   console.log(`${key} ${spec.sections[si].title}: 6回で ${all}問・同じ問題 ${rep}問・足した問題 ${fromPool}問`);
   if (rep) ng(`${key} ${spec.sections[si].title}: 同じ問題が ${rep}問 また出ている`);
 }
-console.log(bad ? `✕ エラー ${bad}` : `✓ 問題ありません（${KYOTSU_TASU_POOL_2.length}節・${KYOTSU_TASU_POOL_2.reduce((a, s) => a + s.section.questions.length, 0)}問）`);
+console.log(bad ? `✕ エラー ${bad}` : `✓ 問題ありません（${POOL.length}節・${POOL.reduce((a, s) => a + s.section.questions.length, 0)}問）`);
 process.exit(bad ? 1 : 0);

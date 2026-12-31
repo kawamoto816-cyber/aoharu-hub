@@ -158,7 +158,7 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     groups: ["物理基礎"],
     sections: [
       sec("第1問　小問集合", "次の問いに答えよ。", 16, [4, 4], BASIC, { units: ["h-sci-phyb-undo", "h-sci-phyb-hosoku", "h-sci-phyb-energy", "h-sci-phyb-netsu", "h-sci-phyb-nami", "h-sci-phyb-oto", "h-sci-phyb-denryu", "h-sci-phyb-koryu", "h-sci-phyb-riyo"] }, { kinds: MARK, prefer: "single" }),
-      sec("第2問　運動とエネルギー（実験・探究）", "次の問いに答えよ。", 16, [4, 4], STD, { units: ["h-sci-phyb-undo", "h-sci-phyb-hosoku", "h-sci-phyb-energy"] }, { kinds: MARK }),
+      sec("第2問　運動とエネルギー（実験・探究）", "次の問いに答えよ。", 16, [4, 4], STD, { units: ["h-sci-phyb-undo", "h-sci-phyb-hosoku", "h-sci-phyb-energy"] }, { kinds: MARK, alsoTag: "kt-undo" }),
       tsec("第3問　{t}", "次の問いに答えよ。", 18, [5, 5], STD, [["熱", ["h-sci-phyb-netsu"]], ["波", ["h-sci-phyb-nami", "h-sci-phyb-oto"]], ["電気", ["h-sci-phyb-denryu", "h-sci-phyb-koryu", "h-sci-phyb-riyo"]]], { kinds: MARK }),
     ],
   },
@@ -185,7 +185,7 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     groups: ["生物基礎"],
     sections: [
       tsec("第1問　{t}", "次の問いに答えよ。", 16, [4, 5], STD, [["生物の特徴", ["h-sci-biob-tayosei", "h-sci-biob-saibo", "h-sci-biob-taisha"]], ["遺伝子とそのはたらき", ["h-sci-biob-dna", "h-sci-biob-bunretsu", "h-sci-biob-hatsugen"]]], { kinds: MARK }),
-      sec("第2問　ヒトのからだの調節", "次の問いに答えよ。", 18, [5, 6], STD, { units: ["h-sci-biob-taieki", "h-sci-biob-shinkei", "h-sci-biob-meneki"] }, { kinds: MARK }),
+      sec("第2問　ヒトのからだの調節", "次の問いに答えよ。", 18, [5, 6], STD, { units: ["h-sci-biob-taieki", "h-sci-biob-shinkei", "h-sci-biob-meneki"] }, { kinds: MARK, alsoTag: "kt-karada" }),
       sec("第3問　生物の多様性と生態系", "次の問いに答えよ。", 16, [4, 5], STD, { units: ["h-sci-biob-sento", "h-sci-biob-biome", "h-sci-biob-seitaikei", "h-sci-biob-hozen"] }, { kinds: MARK }),
     ],
   },
@@ -199,7 +199,7 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     groups: ["地学基礎"],
     sections: [
       tsec("第1問　{t}", "次の問いに答えよ。", 20, [6, 7], STD, [["固体地球", ["h-sci-earthb-katachi", "h-sci-earthb-naibu", "h-sci-earthb-plate", "h-sci-earthb-jishin", "h-sci-earthb-kazan"]], ["地球の歴史", ["h-sci-earthb-chiso", "h-sci-earthb-rekishi"]]], { kinds: MARK }),
-      sec("第2問　大気と海洋", "次の問いに答えよ。", 10, [3, 3], STD, { units: ["h-sci-earthb-taiki", "h-sci-earthb-junkan"] }, { kinds: MARK }),
+      sec("第2問　大気と海洋", "次の問いに答えよ。", 10, [3, 3], STD, { units: ["h-sci-earthb-taiki", "h-sci-earthb-junkan"] }, { kinds: MARK, alsoTag: "kt-taikib" }),
       sec("第3問　宇宙", "次の問いに答えよ。", 10, [3, 3], STD, { units: ["h-sci-earthb-uchu", "h-sci-earthb-taiyokei"] }, { kinds: MARK }),
       sec("第4問　自然災害と環境", "次の問いに答えよ。", 10, [3, 3], STD, { units: ["h-sci-earthb-saigai", "h-sci-earthb-jishin", "h-sci-earthb-kazan", "h-sci-earthb-junkan"] }, { kinds: MARK }),
     ],
@@ -230,7 +230,7 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     sections: [
       sec("第1問　物質の状態", "次の問いに答えよ。", 20, [4, 5], STD, { units: ["h-sci-chem-jotai", "h-sci-chem-kitai", "h-sci-chem-yoeki", "h-sci-chem-kesho"] }, { kinds: MARK }),
       tsec("第2問　{t}", "次の問いに答えよ。", 20, [4, 5], STD, [["反応とエネルギー", ["h-sci-chem-energy", "h-sci-chem-denchi", "h-sci-chem-denki"]], ["反応の速さと平衡", ["h-sci-chem-sokudo", "h-sci-chem-heiko", "h-sci-chem-denri"]]], { kinds: MARK }),
-      sec("第3問　無機物質", "次の問いに答えよ。", 20, [4, 5], STD, { units: ["h-sci-chem-hikinzoku", "h-sci-chem-kinzoku"] }, { kinds: MARK }),
+      sec("第3問　無機物質", "次の問いに答えよ。", 20, [4, 5], STD, { units: ["h-sci-chem-hikinzoku", "h-sci-chem-kinzoku"] }, { kinds: MARK, alsoTag: "kt-muki" }),
       tsec("第4問　{t}", "次の問いに答えよ。", 20, [4, 5], STD, [["有機化合物", ["h-sci-chem-yuki", "h-sci-chem-shibo", "h-sci-chem-hokozoku"]], ["高分子化合物", ["h-sci-chem-tennen", "h-sci-chem-gosei"]]], { kinds: MARK }),
       sec("第5問　総合問題（身のまわりの物質）", "次の問いに答えよ。", 20, [3, 4], HARD, { units: ["h-sci-chem-jotai", "h-sci-chem-kitai", "h-sci-chem-yoeki", "h-sci-chem-kesho", "h-sci-chem-energy", "h-sci-chem-denchi", "h-sci-chem-denki", "h-sci-chem-sokudo", "h-sci-chem-heiko", "h-sci-chem-denri", "h-sci-chem-hikinzoku", "h-sci-chem-kinzoku", "h-sci-chem-yuki", "h-sci-chem-shibo", "h-sci-chem-hokozoku", "h-sci-chem-tennen", "h-sci-chem-gosei"] }, { kinds: MARK }),
     ],
@@ -244,11 +244,11 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
     category: "理科",
     groups: ["生物"],
     sections: [
-      tsec("第1問　{t}", "次の問いに答えよ。", 20, [4, 5], STD, [["生命の起源と進化", ["h-sci-bio-shinka"]], ["系統", ["h-sci-bio-keito"]]], { kinds: MARK }),
+      tsec("第1問　{t}", "次の問いに答えよ。", 20, [4, 5], STD, [["生命の起源と進化", ["h-sci-bio-shinka"]], ["系統", ["h-sci-bio-keito"]]], { kinds: MARK, alsoTag: "kt-shinka" }),
       sec("第2問　細胞と代謝", "次の問いに答えよ。", 20, [4, 5], STD, { units: ["h-sci-bio-tanpaku", "h-sci-bio-kokyu", "h-sci-bio-kogosei"] }, { kinds: MARK }),
       tsec("第3問　{t}", "次の問いに答えよ。", 20, [4, 5], STD, [["遺伝情報とその発現", ["h-sci-bio-chosetsu", "h-sci-bio-biotech", "h-sci-bio-genbun"]], ["発生", ["h-sci-bio-dobutsu-hassei", "h-sci-bio-shokubutsu-hassei"]]], { kinds: MARK }),
       sec("第4問　刺激の受容と環境応答", "次の問いに答えよ。", 20, [4, 5], STD, { units: ["h-sci-bio-juyo", "h-sci-bio-kodo", "h-sci-bio-oto"] }, { kinds: MARK }),
-      sec("第5問　生態と環境", "次の問いに答えよ。", 20, [4, 5], STD, { units: ["h-sci-bio-kotaigun", "h-sci-bio-seitaikei"] }, { kinds: MARK }),
+      sec("第5問　生態と環境", "次の問いに答えよ。", 20, [4, 5], STD, { units: ["h-sci-bio-kotaigun", "h-sci-bio-seitaikei"] }, { kinds: MARK, alsoTag: "kt-seitai" }),
     ],
   },
   "earth": {
@@ -263,7 +263,7 @@ const KYOTSU: Record<string, { name: string; scopeLabel: string; subjectKey: str
       sec("第1問　分野をまたぐ総合問題", "次の問いに答えよ。", 18, [4, 5], STD, { units: ["h-sci-earth-kozo", "h-sci-earth-plate", "h-sci-earth-henseki", "h-sci-earth-kobutsu", "h-sci-earth-chishi", "h-sci-earth-koseibutsu", "h-sci-earth-taiki", "h-sci-earth-kisho", "h-sci-earth-kaiyo", "h-sci-earth-wakusei", "h-sci-earth-kosei", "h-sci-earth-ginga"] }, { kinds: MARK, prefer: "single" }),
       sec("第2問　固体地球", "次の問いに答えよ。", 15, [3, 4], STD, { units: ["h-sci-earth-kozo", "h-sci-earth-plate", "h-sci-earth-henseki", "h-sci-earth-kobutsu"] }, { kinds: MARK }),
       tsec("第3問　{t}", "次の問いに答えよ。", 28, [6, 7], STD, [["地質", ["h-sci-earth-chishi"]], ["地球の歴史", ["h-sci-earth-koseibutsu"]]], { kinds: MARK, alsoTag: "kt-chishi" }),
-      tsec("第4問　{t}", "次の問いに答えよ。", 21, [5, 6], STD, [["大気", ["h-sci-earth-taiki", "h-sci-earth-kisho"]], ["海洋", ["h-sci-earth-kaiyo"]]], { kinds: MARK }),
+      tsec("第4問　{t}", "次の問いに答えよ。", 21, [5, 6], STD, [["大気", ["h-sci-earth-taiki", "h-sci-earth-kisho"]], ["海洋", ["h-sci-earth-kaiyo"]]], { kinds: MARK, alsoTag: "kt-taiki" }),
       sec("第5問　宇宙", "次の問いに答えよ。", 18, [4, 5], STD, { units: ["h-sci-earth-wakusei", "h-sci-earth-kosei", "h-sci-earth-ginga"] }, { kinds: MARK }),
     ],
   },
