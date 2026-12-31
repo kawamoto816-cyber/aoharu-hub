@@ -215,6 +215,52 @@ There is also a question of fairness. Studies in several countries have found th
         ["正しい。deserve ～「～に値する」＝ be worth。", "誤り。「さける」ではない。", "誤り。「受けすぎている」ではない。", "誤り。「失った」ではない。"],
         "deserve＝～に値する", [["語", "{{deserve}} attention：注目に値する。"], ["文脈", "どこに植えるかは、みんなで真剣に考えるべき問題だ。"]]),
     ]),
+  // 2027-01-01：第1問の題を足した（書き下ろし。筆者の意見文で、数字や調査は出していない）
+  P(1, "bored", CHO, "たいくつの言い分", L1, "In Defense of Boredom",
+    `Ask people what they fear about a long train journey without a phone, and many will answer with a single word: boredom. We have come to treat an empty quarter of an hour as a small emergency, and we carry in our pockets a machine that can ①{{put an end to}} it in seconds. Waiting rooms, bus stops, even elevators have become places where nobody simply waits.
+
+It is worth asking what we lose in the exchange. Boredom is unpleasant, but it is not useless. It is the mind's way of saying that what it is doing at the moment is not enough, and it pushes us to look for something better. A child who complains that there is nothing to do is, a little later, often found building something out of cardboard boxes. The complaint was not the end of the story; it was ②{{the beginning}}.
+
+When we fill every empty moment from outside, this push never has time to work. The screen answers the question "What shall I do?" before we have really asked it. Moreover, the answers it offers are chosen by people whose business is to keep us looking. Their interests and ours are not always the same. An hour spent on short videos may leave us less bored than before, yet no more satisfied, rather as eating sweets takes away hunger without ③{{doing us any good}}.
+
+None of this means that boredom should be admired for its own sake. A dull job that cannot be changed, or a classroom in which nothing is ever explained clearly, teaches very little. The useful kind of boredom is the kind we are free to do something about. What matters is not the empty time itself but what we are allowed, and able, to make of it.
+
+Perhaps, then, we should be less quick to rescue ourselves and our children. Leaving the phone in a bag for the length of a train journey is a modest experiment. For the first ten minutes the mind complains. After that, it usually begins, ④{{reluctantly}}, to entertain itself: it notices the landscape, returns to an unsolved problem, or makes a plan. These are small things, but they are our own.`,
+    6,
+    [
+      ch("bo-put", 1, JUKU, 45, "下線部①の意味に最も近いものを選べ。",
+        ["stop", "discover", "remember", "share"], 0,
+        ["正しい。put an end to ～「～を終わらせる」。", "誤り。「見つける」ではない。", "誤り。「思い出す」ではない。", "誤り。「分け合う」ではない。"],
+        "put an end to ～＝～を終わらせる", [["語句", "{{put an end to}} it：それ（たいくつな時間）を終わらせる。"], ["文脈", "in seconds（数秒で）終わらせる機械＝スマートフォン。"]]),
+      ch("bo-use", 2, CHO, 80, "第2段落によると、たいくつにはどのようなはたらきがあるか。",
+        ["It tells us that what we are doing is not enough and makes us look for something better.", "It helps us to forget unpleasant experiences.", "It teaches children to stop complaining.", "It makes waiting rooms more comfortable."], 0,
+        ["正しい。what it is doing at the moment is not enough／pushes us to look for something better に合う。", "誤り。いやな経験を忘れさせるとは述べていない。", "誤り。不平をやめさせる話ではない。", "誤り。待合室の話は第1段落。"],
+        "not useless のあとの It is … が説明", [["知らせ", "今していることでは{{足りない}}。"], ["おし出す", "もっとよいものを{{さがさせる}}。"]], { think: true }),
+      ch("bo-begin", 2, CHO, 80, "下線部②は、どのようなことを言っているか。",
+        ["The child's complaint led to an activity that the child invented.", "The child began to complain more and more loudly.", "The child's parents began to buy more toys.", "The child began the story again from the first page."], 0,
+        ["正しい。不平を言った子が、あとで段ボール箱で何かを作っている。不平は、そこへ進む出発点だった。", "誤り。不平が大きくなる話ではない。", "誤り。親がおもちゃを買う話はない。", "誤り。story は「話のなりゆき」で、本のことではない。"],
+        "the end of the story と the beginning の対比", [["不平", "there is nothing to do。"], ["そのあと", "building something out of {{cardboard boxes}}。"]], { think: true }),
+      ch("bo-screen", 3, CHO, 90, "第3段落で、筆者が画面について指摘している問題はどれか。",
+        ["Its answers are chosen by people who want to keep our attention, and they come before we look for our own.", "It is too expensive for most children to use.", "It makes people more bored than they were before.", "It shows only videos that are too long to finish."], 0,
+        ["正しい。before we have really asked it／chosen by people whose business is to keep us looking に合う。", "誤り。値段の話はない。", "誤り。less bored than before とある。満足はふえない、という指摘。", "誤り。short videos とある。"],
+        "Moreover の前と後に、問題が1つずつある", [["1つ目", "問いを立てる{{前に}}答えが来る。"], ["2つ目", "答えを選ぶのは、{{見つづけさせたい人}}。"]], { think: true }),
+      ch("bo-good", 2, JUKU, 60, "下線部③の意味に最も近いものを選べ。",
+        ["benefiting us", "costing us money", "making us hungry", "keeping us awake"], 0,
+        ["正しい。do 人 good「人のためになる」。", "誤り。お金がかかる、ではない。", "誤り。空腹は takes away hunger でなくなる側。", "誤り。目をさましておく、ではない。"],
+        "do 人 good＝人のためになる", [["語句", "{{do us good}}：私たちのためになる。"], ["たとえ", "あまい物は空腹を消すが、体のためにはならない。"]]),
+      ch("bo-kind", 3, CHO, 90, "第4段落で、筆者が「役に立つ」としているのは、どのようなたいくつか。",
+        ["boredom that we are free to respond to", "boredom caused by a job that cannot be changed", "boredom in a class where nothing is explained", "boredom that lasts for many years"], 0,
+        ["正しい。the kind we are free to do something about に合う。", "誤り。teaches very little とされている例。", "誤り。同じく、学ぶことが少ない例。", "誤り。長さの話ではない。"],
+        "The useful kind of boredom is … の文", [["役に立たない", "変えられない仕事・説明のない教室。"], ["役に立つ", "自分で{{何かできる}}たいくつ。"]], { think: true }),
+      ch("bo-exp", 2, CHO, 80, "最終段落の「実験」では、はじめの10分がすぎたあと、どうなることが多いと述べられているか。",
+        ["The mind starts to occupy itself with its own thoughts.", "The mind goes on complaining until the journey ends.", "The traveler falls asleep at once.", "The traveler takes the phone out of the bag."], 0,
+        ["正しい。begins … to entertain itself（景色に気づく・問題にもどる・計画を立てる）に合う。", "誤り。不平を言うのは、はじめの10分。", "誤り。ねむる話はない。", "誤り。電話を出す話はない。"],
+        "After that, のあとを読む", [["はじめ", "the mind {{complains}}。"], ["そのあと", "{{entertain itself}}：自分で自分を楽しませる。"]], { think: true }),
+      ch("bo-reluct", 1, V2000, 45, "下線部④の reluctantly の意味に最も近いものを選べ。",
+        ["unwillingly", "quickly", "happily", "secretly"], 0,
+        ["正しい。reluctantly「いやいやながら」＝ unwillingly。", "誤り。「すばやく」ではない。", "誤り。「よろこんで」は逆。", "誤り。「こっそり」ではない。"],
+        "reluctantly＝いやいやながら", [["語", "{{reluctant}}：気が進まない。"], ["文脈", "はじめは不平を言っていた心が、しぶしぶ動きだす。"]]),
+    ]),
 ];
 
 // =====================================================================
@@ -312,6 +358,52 @@ A later start is not easy to arrange. Bus timetables, club activities, and paren
         ["The teenager's body clock runs later than that of the rest of the family.", "The teenager wants to study in a foreign country.", "The teenager's room is far from the rest of the house.", "The teenager often travels during the night."], 0,
         ["正しい。体内時計が家族よりおそくずれていることを、時差にたとえている。", "誤り。留学の話ではない。", "誤り。部屋の場所の話ではない。", "誤り。旅行の話ではない。"],
         "time zone＝時間帯。時差のたとえ", [["本文の主題", "10代の体内時計は{{おそい方}}へずれる。"], ["たとえ", "同じ家にいても、体は別の時間帯で動いている。"]], { think: true }),
+    ]),
+  // 2027-01-01：第2問の題を足した（書き下ろし。紅葉のしくみは、教科書や図鑑に広く書かれていることだけ）
+  P(2, "leaves", CHO, "葉の色が変わるわけ", L1, "Why Leaves Change Color",
+    `In many parts of the world, autumn arrives with a change of color. Hillsides that were green all summer turn yellow, orange, and red within a few weeks. It is natural to suppose that the trees are producing these colors for the season, as a painter might mix new paints. In fact, for yellow and orange at least, ①{{the opposite is closer to the truth}}: the colors were there all along.
+
+A leaf is a small factory. Using sunlight, water, and a gas taken from the air, it makes the sugar on which the tree lives. The work is done by a green substance called chlorophyll, and a summer leaf contains so much of it that no other color can be seen. Chlorophyll does not last, however. It breaks down in bright light and has to be replaced continually, which costs the tree energy.
+
+As the days grow shorter and the nights colder, a tree that drops its leaves begins to ②{{shut the factory down}}. It stops making new chlorophyll, and the green that remains gradually disappears. Yellow and orange substances, which have been in the leaf since spring, are now uncovered. Nothing has been added; a curtain has simply been pulled aside.
+
+Red is a different story. The red substance is not present in summer. It is newly made in autumn from sugar that remains in the leaf, and it is made in greater quantity when sunny days are followed by cool nights. This is why the reds of autumn ③{{vary}} so much from one year to the next, while the yellows are much the same every year. A warm, cloudy autumn tends to produce a dull display.
+
+Why should a tree give up its leaves at all? In regions with cold winters, thin, broad leaves would freeze, and the frozen ground would supply little water to replace what they lose to the air. Keeping them would cost more than it gained. Before letting them fall, therefore, the tree takes back much of what is valuable in them and stores it in its branches and roots. The leaf that drifts to the ground is, in a sense, ④{{an empty container}}. Its contents are already waiting inside the tree for spring.`,
+    6,
+    [
+      ch("lf-opp", 2, CHO, 80, "下線部①は、具体的にはどのようなことか。",
+        ["The yellow and orange colors already existed in the leaves before autumn.", "The trees mix new colors in autumn, as a painter does.", "The leaves were never really green in summer.", "The colors of autumn come from the soil."], 0,
+        ["正しい。the colors were there all along（色は、はじめからずっとそこにあった）に合う。", "誤り。これは「そう考えるのが自然」とされた、打ち消される考え。", "誤り。夏の葉は緑。ほかの色が見えないだけ。", "誤り。土から来るとは述べていない。"],
+        "コロン（:）のあとが、言いかえ", [["ふつうの考え", "木が秋に色を{{作る}}。"], ["実際", "色は{{はじめからあった}}（黄・だいだい）。"]], { think: true }),
+      ch("lf-chl", 2, CHO, 80, "第2段落のクロロフィル（chlorophyll）について、本文の内容に合うものを選べ。",
+        ["It has to be replaced all the time because bright light breaks it down.", "It is made only at night.", "It is a yellow substance that hides the green.", "It stays in the leaf for many years once it is made."], 0,
+        ["正しい。It breaks down in bright light and has to be replaced continually に合う。", "誤り。夜だけ作るとは述べていない。", "誤り。緑の物質で、ほかの色をかくす。", "誤り。does not last とある。"],
+        "however のあとに、弱点が書かれる", [["はたらき", "日光・水・空気中の気体から{{糖}}を作る。"], ["弱点", "強い光で{{こわれる}} → 作りつづける必要。"]], { think: true }),
+      ch("lf-shut", 1, JUKU, 45, "下線部②の shut … down の意味に最も近いものを選べ。",
+        ["stop operating", "repair", "enlarge", "sell"], 0,
+        ["正しい。shut ～ down「～の操業を止める」。", "誤り。「直す」ではない。", "誤り。「大きくする」ではない。", "誤り。「売る」ではない。"],
+        "shut down＝（工場などを）止める", [["語句", "{{shut the factory down}}：工場を止める。"], ["文脈", "次の文に It {{stops making}} new chlorophyll とある。"]]),
+      ch("lf-yellow", 2, CHO, 80, "第3段落によると、秋に黄色やだいだい色が見えるようになるのはなぜか。",
+        ["Because the green that covered them disappears.", "Because the tree adds them to the leaf in autumn.", "Because the leaf becomes thinner.", "Because cold nights change green into yellow."], 0,
+        ["正しい。the green that remains gradually disappears／are now uncovered に合う。", "誤り。Nothing has been added とある。", "誤り。葉の厚さの話はない。", "誤り。緑が黄色に変わるのではなく、緑が消えて黄色が見える。"],
+        "a curtain has been pulled aside のたとえを読む", [["カーテン", "＝{{緑}}（クロロフィル）。"], ["その後ろ", "春からあった{{黄・だいだい}}。"]], { think: true }),
+      ch("lf-red", 3, CHO, 90, "赤い色について、本文の内容に合うものを選べ。",
+        ["It is newly produced in autumn from sugar left in the leaf.", "It has been in the leaf since spring, like yellow.", "It is the color of chlorophyll after it breaks down.", "It appears only on trees that keep their leaves."], 0,
+        ["正しい。not present in summer／newly made in autumn from sugar に合う。", "誤り。春からあるのは黄色とだいだい色。", "誤り。クロロフィルが変わったものとは述べていない。", "誤り。葉を落とす木の話。"],
+        "Red is a different story. のあとを、黄色とくらべて読む", [["黄", "春から{{ある}}。"], ["赤", "秋に{{新しく作る}}（材料は糖）。"]], { think: true }),
+      ch("lf-vary", 1, V2000, 45, "下線部③の vary の意味に最も近いものを選べ。",
+        ["differ", "disappear", "improve", "spread"], 0,
+        ["正しい。vary「変わる・さまざまである」＝ differ。", "誤り。「消える」ではない。", "誤り。「よくなる」ではない。", "誤り。「広がる」ではない。"],
+        "vary＝（場合によって）ちがう", [["語", "{{vary}} from year to year：年によってちがう。"], ["対比", "黄色は much the same every year。"]]),
+      ch("lf-weather", 3, CHO, 90, "本文によると、赤があざやかになりやすいのは、どのような秋か。",
+        ["an autumn in which sunny days are followed by cool nights", "an autumn that is warm and cloudy", "an autumn with a great deal of rain", "an autumn in which the days are longer than usual"], 0,
+        ["正しい。made in greater quantity when sunny days are followed by cool nights に合う。", "誤り。A warm, cloudy autumn は dull display（さえない色）になる。", "誤り。雨の量の話はない。", "誤り。日の長さが変わる話ではない。"],
+        "in greater quantity when … の条件を読む", [["多く作られる", "{{晴れた日}}＋{{すずしい夜}}。"], ["逆", "あたたかく、くもりの秋は、色がさえない。"]], { think: true }),
+      ch("lf-empty", 3, CHO, 90, "下線部④は、どのようなことを表しているか。",
+        ["The tree has already taken back and stored the useful materials from the leaf.", "The leaf has been eaten by insects before it falls.", "The leaf is filled with air so that it can drift.", "The tree throws away its most valuable materials each autumn."], 0,
+        ["正しい。takes back much of what is valuable in them and stores it に合う。中身は木の中で春を待つ。", "誤り。虫の話はない。", "誤り。空気の話はない。", "誤り。逆。大事なものは取りもどしている。"],
+        "直前の文と、直後の Its contents … を合わせる", [["落とす前", "大事なものを{{取りもどして}}、枝と根にためる。"], ["落ちる葉", "中身のない{{入れ物}}。"]], { think: true }),
     ]),
 ];
 
@@ -503,6 +595,79 @@ Emma: That would be a great help. Let's meet online at eight.`,
         ["The event will be held in the music room, which they can use until six.", "The event has been moved to the following month.", "Daiki will make the poster alone.", "Emma will buy the drinks on her way to school."], 0,
         ["正しい。the music room is free, but only until six に合う。", "誤り。来週の金曜に開く。", "誤り。ポスターは Emma が作り、Daiki が手伝う。", "誤り。飲み物を買うのは Daiki。"],
         "だれが何をするかを整理する", [["Emma", "ポスターを作る。"], ["Daiki", "飲み物を買う。ポスターも手伝う。"]], { think: true }),
+    ]),
+  // 2027-01-01：会話文の題を足した（書き下ろし）
+  P(5, "tire", KAIWA, "自転車店で", L5, "At the Bicycle Shop",
+    `Clerk: Good afternoon. ( 1 )
+Yuna: Yes, please. My back tire keeps going flat. I pumped it up this morning, and it was soft again by noon.
+Clerk: I see. ( 2 )
+Yuna: About three years ago. I haven't changed anything since then.
+Clerk: Then the tire itself may be worn out. Let me take a look. ... Yes, there's a small piece of glass in it, and the rubber is cracked in several places.
+Yuna: ( 3 )
+Clerk: I could, but it would probably go flat again within a month. I'd recommend a new tire and a new tube.
+Yuna: How much would that cost?
+Clerk: ( 4 ) The tire is 2,800 yen, the tube is 900, and the work is 1,000.
+Yuna: That's more than I expected, but I ride to school every day. Please go ahead. How long will it take?
+Clerk: About forty minutes. ( 5 )
+Yuna: I'll come back. I have to pick up a book at the library anyway.
+Clerk: All right. It'll be ready by four.`,
+    6,
+    [
+      bl("t1", 1, "1", ["Is there anything I can do for you?", "Did you find what you lost?", "May I see your ticket?", "Are you leaving already?"],
+        ["正しい。Yuna が Yes, please. と答え、こまっていることを話している。", "誤り。なくし物の話ではない。", "誤り。切符のいる場面ではない。", "誤り。来たばかり。"],
+        "Yes, please. と答えられる申し出を選ぶ", [["返事", "Yes, please. My back tire keeps going flat."], ["申し出", "何かお手伝いしましょうか。"]]),
+      bl("t2", 2, "2", ["When did you buy the bicycle?", "Where do you usually ride it?", "How far is your school?", "Who repaired it last time?"],
+        ["正しい。About three years ago.（3年ほど前）が答え。", "誤り。場所の答えではない。", "誤り。きょりの答えではない。", "誤り。人の答えではない。"],
+        "答えの「～前」に合う疑問詞は When", [["答え", "About three years {{ago}}."], ["質問", "いつ買ったか。"]]),
+      bl("t3", 2, "3", ["Can't you just fix the hole?", "Can I have a new bicycle?", "Shall I take it home, then?", "Do you sell glass here?"],
+        ["正しい。店員が I could, but …（できますが…）と答えている。", "誤り。I could, but … と合わない。", "誤り。持ち帰る話ではない。", "誤り。ガラスを買う話ではない。"],
+        "I could, but … の could が何を受けるか", [["返事", "I could, but it would probably go flat again。"], ["could", "＝ could fix the hole。"]]),
+      bl("t4", 3, "4", ["It comes to 4,700 yen in all.", "It comes to 3,700 yen in all.", "It's free of charge today.", "I'm afraid we don't sell tires."],
+        ["正しい。2,800＋900＋1,000＝4,700円。", "誤り。作業の1,000円を足していない。", "誤り。あとに値段を言っている。", "誤り。新しいタイヤをすすめている。"],
+        "あとの3つの金額を足す", [["内わけ", "タイヤ2,800・チューブ900・作業1,000。"], ["合計", "4,700円。come to ～＝合計～になる。"]]),
+      bl("t5", 2, "5", ["Would you like to wait here or come back later?", "Would you like to pay by card?", "Could you do it yourself?", "Shall I call your school?"],
+        ["正しい。Yuna が I'll come back. と答えている。", "誤り。支はらい方法の答えではない。", "誤り。自分でやる話ではない。", "誤り。学校に電話する話ではない。"],
+        "I'll come back. は、2つからの選択への答え", [["返事", "I'll come back. … library anyway."], ["質問", "ここで待つか、あとで来るか。"]]),
+      ch("tire", 2, KAIWA, 60, "対話の内容に合うものを選べ。",
+        ["Yuna decides to have both the tire and the tube replaced.", "The clerk says that fixing the hole is the best choice.", "Yuna will wait in the shop until the work is finished.", "Yuna bought the bicycle about a month ago."], 0,
+        ["正しい。店員のすすめ（a new tire and a new tube）に Please go ahead. と答えている。", "誤り。穴を直しても、1か月以内にまた空気がぬけそうだと言っている。", "誤り。図書館に行って、もどってくる。", "誤り。買ったのは3年ほど前。1か月は、またパンクしそうな期間。"],
+        "数字（3年・1か月・40分）が何の数字かを整理する", [["3年前", "自転車を買った時。"], ["決めたこと", "Please go ahead. → タイヤとチューブを交かん。"]], { think: true }),
+    ]),
+  P(5, "letter", KAIWA, "市役所からの手紙", L5, "A Letter from the City Office",
+    `Saki: Hi, Liam. You look worried. ( 1 )
+Liam: I got this letter from the city office, but it's all in Japanese. I can read some of it, but not the important part.
+Saki: Let me see. ... It's about your health insurance. It says you need to bring some things to the office by the end of this month.
+Liam: ( 2 )
+Saki: Your student card and this letter. That's all.
+Liam: That sounds easy. Is the office far from here?
+Saki: ( 3 ) It's right next to the station, about ten minutes on foot.
+Liam: Good. I have no classes on Wednesday afternoon, so I'll go then.
+Saki: ( 4 ) It closes at noon on Wednesdays. It says so at the bottom.
+Liam: Oh, I'm glad you noticed. Then I'll go on Thursday morning, before my ten-thirty class.
+Saki: Do you want me to come with you? The staff may not speak much English.
+Liam: ( 5 ) I'd like to try by myself first. If I get into trouble, can I call you?
+Saki: Of course. I'll keep my phone on.`,
+    6,
+    [
+      bl("o1", 1, "1", ["What's the matter?", "What do you do?", "How do you like it?", "Where have you been?"],
+        ["正しい。心配そうな相手に「どうしたの」とたずね、Liam が事情を話している。", "誤り。職業をたずねる言い方。", "誤り。感想をたずねる言い方。", "誤り。どこにいたかの答えではない。"],
+        "You look worried. のあとに続く問い", [["前", "You look {{worried}}."], ["答え", "I got this letter … → こまっている事情。"]]),
+      bl("o2", 2, "2", ["What do I have to take with me?", "How much do I have to pay?", "Who wrote this letter?", "When did it arrive?"],
+        ["正しい。Your student card and this letter.（学生証とこの手紙）が答え。", "誤り。金額の答えではない。", "誤り。人の答えではない。", "誤り。時の答えではない。"],
+        "答えが「物」なら、What を選ぶ", [["答え", "Your {{student card}} and this {{letter}}."], ["質問", "何を持っていくか。"]]),
+      bl("o3", 1, "3", ["Not at all.", "Yes, quite far.", "I've never been there.", "It moved last year."],
+        ["正しい。「駅のすぐとなり、歩いて10分ほど」と続く。遠くない。", "誤り。あとの文と合わない。", "誤り。場所をくわしく説明している。", "誤り。移転の話はない。"],
+        "あとの説明（駅のとなり・歩いて10分）と合わせる", [["質問", "Is the office {{far}} from here?"], ["あと", "right next to the station → 遠くない。"]]),
+      bl("o4", 3, "4", ["I'm afraid that won't work.", "That's a good plan.", "You can't miss it.", "Take your time."],
+        ["正しい。「水曜は正午に閉まる」と続く。水曜の午後に行く計画は、うまくいかない。", "誤り。あとの文と合わない。", "誤り。「すぐ見つかる」は道案内の言い方。", "誤り。「ゆっくりどうぞ」は合わない。"],
+        "あとの It closes at noon on Wednesdays. が理由", [["Liam の計画", "Wednesday {{afternoon}}。"], ["事実", "水曜は{{正午}}まで → その計画ではだめ。"]]),
+      bl("o5", 2, "5", ["Thanks, but I think I'll be all right.", "Yes, please come with me.", "No, you speak too fast.", "Sorry, I'm busy on Thursday."],
+        ["正しい。「まず自分でやってみたい」と続く。礼を言って、ことわっている。", "誤り。あとの文と合わない。", "誤り。話す速さの話ではない。", "誤り。木曜に行くのは Liam 自身。"],
+        "あとの try by myself first と合わせる", [["申し出", "Do you want me to come with you?"], ["あと", "{{by myself}} first → ていねいにことわる。"]]),
+      ch("letter", 2, KAIWA, 60, "対話の内容に合うものを選べ。",
+        ["Liam plans to go to the city office alone on Thursday morning.", "Liam has to pay some money at the office by the end of the month.", "The city office is about ten minutes from the station by bus.", "Saki will go to the office in place of Liam."], 0,
+        ["正しい。I'll go on Thursday morning／I'd like to try by myself first に合う。", "誤り。持っていくのは学生証と手紙。お金の話はない。", "誤り。駅のとなりで、ここから歩いて10分ほど。", "誤り。Saki は、こまったら電話を受ける。"],
+        "いつ・だれが・何を持って、を整理する", [["いつ", "木曜の朝（10時半の授業の前）。"], ["だれが", "Liam が{{ひとりで}}。こまったら Saki に電話。"]], { think: true }),
     ]),
 ];
 
