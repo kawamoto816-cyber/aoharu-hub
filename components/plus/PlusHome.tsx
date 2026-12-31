@@ -1,0 +1,136 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { SmartSignUpButton } from "@/components/SmartSignUpButton";
+import { PLUS } from "@/lib/plus/config";
+import { untilLabel, viaLabel, type PlusVia } from "@/lib/plus/rules";
+
+// /plus の入口（とびら）。いまの状態（使えるか・いつまでか）を出す。ダッシュボードの本体は、このあとここに入る（docs/plus-room.md の作る順番）。
+// 生徒が見る画面なので、値段と申し込みは出さない。
+
+interface Me {
+  live: boolean;
+  signedIn: boolean;
+  access: { ok: boolean; via: PlusVia; endsAt: string | null; canStartTrial: boolean; keepUntil: string | null } | null;
+  member: { nick: string; grade: string } | null;
+}
+
+const card = "rounded-[20px] border-2 border-[#15172B] bg-white p-5 shadow-[5px_5px_0_#15172B]";
+const btn = "inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[14px] border-2 border-[#15172B] bg-[#FFE45C] px-6 text-[15.5px] font-black text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]";
+const sub = "inline-flex min-h-[44px] items-center justify-center rounded-[14px] border-2 border-[#15172B] bg-white px-5 text-[14px] font-black text-[#15172B] no-underline";
+
+export function PlusHome({ preview }: { preview: boolean }) {
+  const [me, setMe] = useState<Me | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/plus/me", { cache: "no-store" })
+      .then((res) => (res.ok ? (res.json() as Promise<Me>) : Promise.reject(new Error(String(res.status)))))
+      .then((j) => {
+        if (alive) setMe(j);
+      })
+      .catch(() => {
+        if (alive) setError("いまの状態を読みこめませんでした。少し待って、もう一度ひらいてください。");
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const start = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch("/api/plus/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "start" }) });
+      const j = (await res.json().catch(() => ({}))) as { ok?: boolean; access?: Me["access"] };
+      if (!res.ok || !j.ok || !j.access) throw new Error(String(res.status));
+      setMe((m) => (m ? { ...m, access: j.access ?? null } : m));
+    } catch {
+      setError("お試しを始められませんでした。少し待って、もう一度ためしてください。");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const a = me?.access ?? null;
+  return (
+    <div className="mx-auto max-w-[720px]">
+      {preview && (
+        <p className="m-0 rounded-[12px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] px-3 py-2 text-[12.5px] font-bold leading-relaxed">
+          公開の前の確認用です。このページは、管理者にだけ見えています。
+        </p>
+      )}
+      <h1 className="m-0 mt-4 text-center text-[28px] font-black leading-tight">{PLUS.name}</h1>
+      <p className="m-0 mt-1.5 text-center text-[14.5px] font-bold text-[#3A3D55]">{PLUS.tagline}</p>
+
+      <section className={`${card} mt-5`} aria-live="polite">
+        {error && <p className="m-0 text-[14px] font-bold text-[#B3261E]">{error}</p>}
+        {!me && !error && <p className="m-0 text-[14px] font-bold text-[#5A5D73]">読みこんでいます…</p>}
+
+        {me && !me.signedIn && (
+          <>
+            <h2 className="m-0 text-[18px] font-black">とびらを開けるには、登録が要ります</h2>
+            <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-[#3A3D55]">
+              登録すると、お試し（{PLUS.trialDays}日）が始まります。カードは要りません。登録には、おうちの人のメールアドレスを使ってください。
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <SmartSignUpButton className={btn} analyticsLocation="plus_door" redirectUrl={PLUS.path}>
+                登録して、とびらを開ける
+              </SmartSignUpButton>
+              <Link href="/learn/myjuku" className={sub}>
+                中の見本を見る
+              </Link>
+            </div>
+          </>
+        )}
+
+        {me?.signedIn && a?.ok && (
+          <>
+            <p className="m-0 text-[12.5px] font-black text-[#11643A]">とびらは、開いています</p>
+            <h2 className="m-0 mt-0.5 text-[20px] font-black leading-snug">
+              {me.member?.nick ? `${me.member.nick}さんの部屋` : "あなたの部屋"}
+            </h2>
+            <p className="m-0 mt-1.5 text-[14px] font-bold leading-relaxed text-[#3A3D55]">
+              {viaLabel(a.via)}
+              {a.endsAt ? `（${untilLabel(a.endsAt)}）` : ""}
+            </p>
+            <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#5A5D73]">部屋の中（ステータス・クエスト・学習歴・図鑑・作戦室・道具）は、いま作っています。形は、見本で見られます。</p>
+            <div className="mt-3">
+              <Link href="/learn/myjuku" className={sub}>
+                中の見本を見る
+              </Link>
+            </div>
+          </>
+        )}
+
+        {me?.signedIn && a && !a.ok && a.canStartTrial && (
+          <>
+            <h2 className="m-0 text-[18px] font-black">お試しを始めますか</h2>
+            <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-[#3A3D55]">{PLUS.trialDays}日のあいだ、記録が残り、どの端末でも続きから使えます。カードは要りません。</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button type="button" onClick={start} disabled={busy} className={`${btn} disabled:opacity-60`}>
+                {busy ? "始めています…" : "お試しを始める"}
+              </button>
+              <Link href="/learn/myjuku" className={sub}>
+                中の見本を見る
+              </Link>
+            </div>
+          </>
+        )}
+
+        {me?.signedIn && a && !a.ok && !a.canStartTrial && (
+          <>
+            <h2 className="m-0 text-[18px] font-black">とびらは、いま閉じています</h2>
+            <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-[#3A3D55]">
+              授業・ドリル・模試は、これまでどおり全部使えます。
+              {a.keepUntil ? `これまでの記録は、${untilLabel(a.keepUntil).replace("まで", "")}までとってあります。` : ""}
+            </p>
+          </>
+        )}
+      </section>
+    </div>
+  );
+}

@@ -35,6 +35,19 @@
 - **決めていないこと**：Max だけで使えた機能（ユニゼブの Lv4〜15 のカード・演習、Pro に入っていない7つのアプリの使い放題）は、個人では受験シーズンパス（2027-03-31 まで）で使える。
   シーズンが終わったあとの個人むけの入口は、まだ無い（4月までに決める）。
 
+## 土台（2026-12-31。スイッチは切）
+
+- スイッチ：`lib/toc/flags.ts` の `TOC_LIVE.plusRoom`（いまは false）。false のあいだ、`/plus` と `/api/plus/*` は、管理者（@bluespring.co.jp でログイン中）にだけ見える。
+  true にするのは、通しの確認のあと、じゅんさんの OK が出てから。その日に `lib/plus/config.ts` の `launchDay` も合わせる。
+- 名前・値段・日付・AIの回数：`lib/plus/config.ts`（`PLUS`・`PLUS_AI`）。ここ1か所。
+- 使えるかの決まり：`lib/plus/rules.ts`（純粋な関数）。使える道は8つ（月払い・家族・1年パス・コード・教室の席・Pro／受験シーズンパス・直前コース・お試し）。
+  点検：`npx tsx scripts/check-plus.ts`。
+- 記録：`app_settings` の `plus:<ユーザーID>`（`lib/plus/store.ts`。お試しの終わり・1回払い／コードの期限・月払いの写し）。新しいテーブルは作らない。
+- ほかの契約を集めて判定：`lib/plus/access.ts` の `plusAccess(userId)`。
+- 窓口：`GET /api/plus/me`（いまの状態。公開のあとは、ログイン中でお試しがまだの人は、ここで自動に始まる）／`POST { action: "start" }`（公開の前に、管理者がためすとき）。
+- お試しの終わり：公開の日より前に登録していた人は 2027-03-31 まで。公開のあとの登録は、始めた時刻から30日。
+- 入口の画面：`/plus`（`components/plus/PlusHome.tsx`。とびら）。値段と申し込みは出さない。中身（ダッシュボード）は、このあと入れる。
+
 ## 作る順番（列の番号は `_jugyo-tools/nyushi-queue-1229.md`）
 
 1. Max の受付停止（135）← このパッチ

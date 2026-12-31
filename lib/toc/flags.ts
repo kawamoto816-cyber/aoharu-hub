@@ -40,4 +40,10 @@ export const TOC_LIVE = {
    * 県ごとのページは /learn/koko-moshi/<県>。中身は lib/exam/koko。
    */
   kokoPrefMoshi: true,
+  /**
+   * アオハル プラスルーム（学びの記録と作戦の、自分の部屋。月500円。2026-12-31 じゅんさん決定。docs/plus-room.md）。
+   * false のあいだは、/plus とその API は、管理者（@bluespring.co.jp でログイン中）にだけ見える。お試しも自動では始まらない。
+   * true にするのは、1月3日の通しの確認のあと、じゅんさんの OK が出てから（lib/plus/config.ts の launchDay も、その日に合わせる）。
+   */
+  plusRoom: false,
 } as const;
