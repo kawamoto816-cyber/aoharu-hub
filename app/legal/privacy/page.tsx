@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PLUS } from "@/lib/plus/config";
+import { PLUS_PRIVACY, PLUS_TERMS_PATH } from "@/lib/plus/legal";
+import { TOC_LIVE } from "@/lib/toc/flags";
+
+// アオハル プラスルームの公開のあと（TOC_LIVE.plusRoom が true）は、プラスルームで取得する情報・使いみち・保管の期間の行を足す。文は lib/plus/legal.ts。
+const PLUS_ON: boolean = TOC_LIVE.plusRoom;
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー | アオハルOS",
@@ -32,6 +38,7 @@ const sections: Section[] = [
           <li>決済情報(決済代行会社Stripe, Inc.を通じて処理され、当社はクレジットカード番号そのものを保持しません)</li>
           <li>アクセスログ、Cookie、IPアドレス、端末情報等の技術情報</li>
           <li>Google アナリティクス(GA4)による利用状況の統計情報</li>
+          {PLUS_ON && PLUS_PRIVACY.collect.map((x) => <li key={x}>{x}</li>)}
         </ul>
       </>
     ),
@@ -49,6 +56,7 @@ const sections: Section[] = [
           <li>本サービスに関するお知らせ、メンテナンス等の通知のため</li>
           <li>利用状況の分析、サービス改善・新機能開発の検討のため</li>
           <li>不正利用の防止、規約違反への対応のため</li>
+          {PLUS_ON && PLUS_PRIVACY.purpose.map((x) => <li key={x}>{x}</li>)}
         </ul>
         なお、当社は、ユーザーが本サービスに入力した内容を、外部の生成AIモデルの追加学習用データとして利用することはありません。
       </>
@@ -65,7 +73,9 @@ const sections: Section[] = [
           <li>認証基盤事業者(Clerk)</li>
           <li>生成AIモデルの提供事業者(添削・診断・面接等の応答生成のため、入力内容の一部をAPI経由で送信します)</li>
           <li>アクセス解析事業者(Google アナリティクス)</li>
+          {PLUS_ON && <li>{PLUS_PRIVACY.vendor}</li>}
         </ul>
+        {PLUS_ON && <p className="mt-2">これらの業務委託先には、外国(アメリカ合衆国など)にある事業者がふくまれます。</p>}
       </>
     ),
   },
@@ -98,6 +108,7 @@ const sections: Section[] = [
     body: (
       <>
         ユーザーは、当社が保有する自己の個人情報について、法令の定めに基づき、開示、訂正、追加、削除、利用停止等を請求することができます。ご希望の場合は、下記お問い合わせ先までご連絡ください。本人確認のうえ、合理的な期間内に対応いたします。
+        {PLUS_ON && <span className="mt-2 block">{PLUS_PRIVACY.keep}</span>}
       </>
     ),
   },
@@ -106,6 +117,7 @@ const sections: Section[] = [
     body: (
       <>
         本サービスは高校生・大学生等の未成年者による利用を想定しています。未成年者が本サービスを利用する場合、保護者等の同意を得たうえでご利用いただくようお願いいたします。
+        {PLUS_ON && <span className="mt-2 block">{PLUS_PRIVACY.minor}</span>}
       </>
     ),
   },
@@ -143,6 +155,7 @@ export default function PrivacyPage() {
       <h1 className="text-xl font-bold text-slate-900">プライバシーポリシー</h1>
       <p className="mt-2 text-sm text-slate-500">
         制定日: 2026年9月17日
+        {PLUS_ON && <>　改定日: {PLUS_PRIVACY.revised}</>}
         <br />
         本ポリシーは、株式会社ブルースプリングが提供する「アオハルOS」における個人情報等の取り扱いを定めるものです。
       </p>
@@ -168,6 +181,11 @@ export default function PrivacyPage() {
         >
           利用規約
         </Link>
+        {PLUS_ON && (
+          <Link href={PLUS_TERMS_PATH} className="text-indigo-600 underline underline-offset-2 hover:text-indigo-500">
+            {PLUS.full} 利用規約
+          </Link>
+        )}
       </div>
     </main>
   );

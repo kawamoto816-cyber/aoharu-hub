@@ -19,6 +19,7 @@ function foot(key: string | undefined): string {
     "",
     "――――――――",
     ...(key ? [`設定ページ（解約・カードの変更・報告の設定）：${manageUrl(key)}`, "このリンクは、ほかの人に見せないでください。"] : []),
+    `${PLUS.full} 利用規約：${PLUS.site}${PLUS.path}/terms`,
     `特定商取引法に基づく表記：${PLUS.site}/legal/tokushoho`,
     `お問い合わせ：${PLUS.replyTo}`,
     "株式会社ブルースプリング",

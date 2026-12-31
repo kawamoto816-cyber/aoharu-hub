@@ -3,8 +3,13 @@ import Link from "next/link";
 import { SEATS } from "@/lib/team-pass/pricing";
 import { MIMAMORI } from "@/lib/station/mimamori";
 import { MIMAMORI_TOKUSHOHO } from "@/lib/station/mimamori-legal";
+import { PLUS_TOKUSHOHO } from "@/lib/plus/legal";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // アオハル自習室「見守りコース」の行は、受付を始めたとき（MIMAMORI.open が true）だけ出る。文は lib/station/mimamori-legal.ts。
+// アオハル プラスルームの行は、公開のあと（TOC_LIVE.plusRoom が true）だけ出る。文は lib/plus/legal.ts。
+//   公開のあとは、直前コースの行を「新しい販売は終了」に、見守りコースの行を「新しいお申し込みの受付は終了」に入れかえる（買った人・契約中の人の条件は残す）。
+const PLUS_ON: boolean = TOC_LIVE.plusRoom;
 
 export const metadata: Metadata = {
   title: "特定商取引法に基づく表記 | アオハルOS",
@@ -57,11 +62,21 @@ const rows: Row[] = [
         <br />
         教室版(塾・教室向けプラン): 生徒1人につき、教科の席 月額{SEATS.kyoka.price}円／総合型選抜の席 月額{SEATS.sogo.price}円／両方の席 月額{SEATS.both.price}円(いずれも税込。席の数は合わせて1人から。先生1人は無料。教科の席は、先生用のページに教科の学習の記録が出て、教科のAIの回数がふえます。総合型選抜の席は、先生用のページに添削・面接練習の記録が出て、添削・面接練習などのAIを回数の制限なくご利用いただけます。両方の席は、その両方です。教科の教材そのものは、席に関係なく無料でご利用いただけます)
         <br />
-        直前コース(共通テスト 直前コース／大学入試 直前コース(国公立2次・私大)／公立高校入試 直前コース／私立高校入試 直前コース): 各4,980円(税込・1回払い。診断・作戦表・最初の1週間の計画は無料で、2週目からの計画の作り直し・進み具合の管理などの機能が対象です。共通テスト 直前コースは2027年1月31日まで、そのほかの3コースは2027年3月31日までご利用いただけます。大学入試 直前コースは、1回のお申し込みで、大学別模試のある全ての大学でご利用いただけます。自動更新はありません。受験シーズンパスをご利用の方は追加料金なしでご利用いただけます)
+        {PLUS_ON ? (
+          <>
+            {PLUS_TOKUSHOHO.price}
+            <br />
+            {PLUS_TOKUSHOHO.course}
+          </>
+        ) : (
+          <>
+            直前コース(共通テスト 直前コース／大学入試 直前コース(国公立2次・私大)／公立高校入試 直前コース／私立高校入試 直前コース): 各4,980円(税込・1回払い。診断・作戦表・最初の1週間の計画は無料で、2週目からの計画の作り直し・進み具合の管理などの機能が対象です。共通テスト 直前コースは2027年1月31日まで、そのほかの3コースは2027年3月31日までご利用いただけます。大学入試 直前コースは、1回のお申し込みで、大学別模試のある全ての大学でご利用いただけます。自動更新はありません。受験シーズンパスをご利用の方は追加料金なしでご利用いただけます)
+          </>
+        )}
         {MIMAMORI.open && (
           <>
             <br />
-            {MIMAMORI_TOKUSHOHO.price}
+            {PLUS_ON ? PLUS_TOKUSHOHO.mimamori : MIMAMORI_TOKUSHOHO.price}
           </>
         )}
         <br />
@@ -84,7 +99,8 @@ const rows: Row[] = [
     label: "お支払い時期",
     value:
       "Proプランは、お申込み(ご契約)時に決済され、以降は契約更新日ごとに自動的に課金されます(月額課金・サブスクリプション)。教室版(塾・教室向けプラン)は、開始日と、その後の毎月同じ日(その日がない月は月末日)にお支払いいただきます。席の数を変えたときは、次のお支払い日から新しい料金になります。1か月ごとに自動で更新されます。受験シーズンパス・直前コースは、お申込み時に1回だけ決済され、自動的な課金はありません。" +
-      (MIMAMORI.open ? MIMAMORI_TOKUSHOHO.payment : ""),
+      (MIMAMORI.open ? MIMAMORI_TOKUSHOHO.payment : "") +
+      (PLUS_ON ? PLUS_TOKUSHOHO.payment : ""),
   },
   {
     label: "サービス提供時期",
@@ -103,6 +119,12 @@ const rows: Row[] = [
           <>
             <br />
             {MIMAMORI_TOKUSHOHO.cancel}
+          </>
+        )}
+        {PLUS_ON && (
+          <>
+            <br />
+            {PLUS_TOKUSHOHO.cancel}
           </>
         )}
         <br />
