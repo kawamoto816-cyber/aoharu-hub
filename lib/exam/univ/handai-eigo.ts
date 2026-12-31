@@ -226,6 +226,71 @@ But boredom may serve a purpose. It is an uncomfortable signal that our current 
         ["関係詞節", "questions that its makers {{would never have thought of asking}}：「作り手なら問おうと思いもしなかったであろう」。"],
       ]),
   ], 2, "reading"),
+  // 2027-01-01：英文和訳の題を6つにした（第1〜6回がぜんぶちがう題になるように。文章は書き下ろし）
+  sec(1, "jt-collect", U.chobun, "英文和訳（物を集める人）", JT_LEAD, {
+    lang: "en",
+    title: "Why People Collect",
+    body: `Almost everyone has collected something at some time: stamps, shells, tickets from concerts. {{(A) What is strange about collecting is that the objects themselves are often of little use to the person who gathers them.}} A stamp in an album will never carry a letter, and a shell on a shelf has long since lost the animal that lived in it.
+
+{{(B) It is not the single object but the relation between objects that gives a collection its meaning, which is why a collector feels a gap more sharply than anyone else would.}} Psychologists have suggested various explanations for the habit. {{(C) Some argue that arranging small things in order gives us a sense of control that the larger world seldom allows.}} {{(D) Whatever the reason may be, a collection is never quite finished, and it may be this very incompleteness that keeps the collector interested.}}`,
+  }, [
+    JT("a", 2, "(A)", "収集について奇妙なのは、集める当人にとって、その物自体はほとんど役に立たないことが多いということである。",
+      jtRubric("What is strange about … is that SV・of little use（ほとんど役に立たない）", ["奇妙なのは", "ほとんど"], "collecting・the objects themselves・the person who gathers them", ["収集", "自体", "集める"]),
+      "of little use は「ほとんど役に立たない」", [
+        ["骨組み", "{{What is strange about collecting is that}} …：「収集について奇妙なのは…ということだ」。"],
+        ["否定", "are often {{of little use}} to …：little は「ほとんど〜ない」。"],
+      ]),
+    JT("b", 3, "(B)", "コレクションに意味を与えるのは、個々の物ではなく物どうしの関係であり、だからこそ収集家は、ほかのだれよりも欠けている所を鋭く感じるのである。",
+      jtRubric("It is not A but B that …（強調構文）・which is why", ["ではなく", "だからこそ"], "relation・gap・more sharply than anyone else", ["関係", "欠け", "鋭く"]),
+      "It is … that の強調構文に not A but B が入っている", [
+        ["強調", "{{It is not the single object but the relation between objects that}} gives …：「意味を与えるのは、AではなくBだ」。"],
+        ["結果", "{{, which is why}} …：「だからこそ…」。前の内容全体を受ける which。"],
+      ]),
+    JT("c", 2, "(C)", "小さな物を順序よく並べることは、もっと大きな世界がめったに許してくれない、支配しているという感覚を私たちに与える、と主張する人もいる。",
+      jtRubric("Some argue that …・動名詞の主語・seldom（めったに〜ない）", ["主張する人もいる", "めったに"], "arranging … in order・a sense of control", ["並べ", "感覚"]),
+      "Some argue that … は「…と主張する人もいる」", [
+        ["主語", "{{arranging small things in order}}：動名詞が that 節の主語。"],
+        ["関係詞節", "a sense of control {{that the larger world seldom allows}}：「大きな世界がめったに許さない」。"],
+      ]),
+    JT("d", 3, "(D)", "理由が何であれ、コレクションが完全にでき上がることは決してなく、収集家の興味を保ちつづけるのは、まさにこの未完成であることなのかもしれない。",
+      jtRubric("Whatever S may be（譲歩）・it may be … that（強調構文）・never quite", ["何であれ", "かもしれない", "まさに"], "incompleteness・keep O interested", ["未完成", "興味"]),
+      "Whatever S may be は「Sが何であれ」", [
+        ["譲歩", "{{Whatever the reason may be}}：「理由が何であれ」。"],
+        ["強調", "{{it may be this very incompleteness that}} keeps …：very は「まさにその」。"],
+      ]),
+  ], 2, "reading"),
+  sec(1, "jt-weather", U.chobun, "英文和訳（天気の話をする理由）", JT_LEAD, {
+    lang: "en",
+    title: "Talking About the Weather",
+    body: `In many countries, conversations between strangers begin with the weather. {{(A) It would be a mistake to conclude from this that people are deeply interested in rain and sunshine.}} The weather is useful precisely because it is shared: it belongs to no one, and nobody can be blamed for it.
+
+{{(B) By agreeing that it is cold, two people who know nothing about each other establish, at very little cost, that they are willing to talk.}} What matters is not the information exchanged but the exchange itself. {{(C) A traveler who answers such a remark with a detailed forecast has understood the words and missed the point.}} {{(D) Only when we try to speak a foreign language do we realize how much of our daily talk consists of sentences that mean almost nothing and yet cannot be left out.}}`,
+  }, [
+    JT("a", 2, "(A)", "このことから、人々が雨や日ざしに深い関心を持っていると結論づけるのは、まちがいであろう。",
+      jtRubric("It would be a mistake to do（形式主語・would）・conclude from A that SV", ["まちがい", "であろう"], "conclude・be interested in", ["結論", "関心"]),
+      "It … to do の形式主語。would は「〜だろう」", [
+        ["骨組み", "{{It would be a mistake to conclude}} …：「…と結論づけるのは、まちがいだろう」。"],
+        ["conclude の中身", "{{from this}}（このことから）{{that}} people are deeply interested in …。"],
+      ]),
+    JT("b", 3, "(B)", "寒いということに同意することによって、たがいのことを何も知らない二人が、ごくわずかな負担で、自分たちには話す気があるということをはっきりさせる。",
+      jtRubric("By doing・S（two people who …）establish that SV・挿入（at very little cost）", ["ことによって", "はっきりさせ"], "know nothing about each other・be willing to", ["何も知らない", "話す気"]),
+      "establish と that のあいだに、句がはさまっている", [
+        ["主語", "{{two people who know nothing about each other}}：「たがいを何も知らない二人」。"],
+        ["動詞", "{{establish}}, at very little cost, {{that they are willing to talk}}：「話す気があることを、はっきりさせる」。"],
+      ]),
+    JT("c", 2, "(C)", "そのような一言に、くわしい天気予報で答える旅行者は、ことばは理解しても、要点はとらえそこなっている。",
+      jtRubric("A traveler who …（関係代名詞）・has understood A and missed B", ["旅行者は", "そこな"], "remark・detailed forecast・miss the point", ["一言", "予報", "要点"]),
+      "miss the point は「要点をとらえそこなう」", [
+        ["主語", "{{A traveler who answers such a remark with a detailed forecast}}：ここまでが主語。"],
+        ["述語", "has {{understood the words}} and {{missed the point}}：2つの過去分詞が並ぶ。"],
+      ]),
+    JT("d", 3, "(D)", "外国語を話そうとしてはじめて、私たちは、日々の会話のどれほど多くが、ほとんど何の意味もないのに省くことのできない文から成っているかに気づく。",
+      jtRubric("Only when … do we realize（倒置）・how much of A consists of B", ["はじめて", "どれほど"], "consist of・leave out・and yet", ["成って", "省く", "のに"]),
+      "Only when … が文頭に出ると、主節は疑問文の語順", [
+        ["倒置", "{{Only when}} we try … {{do we realize}} …：「…してはじめて気づく」。"],
+        ["realize の中身", "{{how much of our daily talk consists of}} sentences that …：「どれほど多くが…から成るか」。"],
+      ]),
+  ], 2, "reading"),
 ];
 
 // =====================================================================
@@ -694,6 +759,47 @@ const P3: ExamPoolSection[] = [
         ["結論", "{{adapting them}}：伝統を変えながら残す、と具体例（新しい住民を招く）で示す。"],
       ]),
   ], 1, "writing"),
+  // 2027-01-01：自由英作文の題を6つにした（問いと解答例は書き下ろし）
+  sec(3, "es-time", U.jiyu, "自由英作文（時間の使い方）", ES_LEAD, null, [
+    ES("morning", 2, "Are you a morning person or a night person? Explain how this affects the way you study.",
+      "I am a morning person. I get up at six and study for an hour before school, when the house is quiet and my mind is clear. Because I finish the hardest subject first, I feel relaxed for the rest of the day. For example, I always do math problems in the morning and save reading for the evening. I cannot concentrate at night, so I go to bed early and never study after eleven.",
+      ["I am a morning person", "I am a night person"], "どちらかを1文目で言い、勉強のしかたにつなげる", [
+        ["立場", "{{I am a morning person.}}：短く言い切る。"],
+        ["影響", "{{Because I finish the hardest subject first}} …：問いの後半（勉強への影響）に答える。"],
+      ]),
+    ES("free-day", 2, "If you had one completely free day with no homework, how would you spend it? Explain why.",
+      "If I had a completely free day, I would take a train to a town I have never visited and walk around without a plan. I usually move only between home and school, so I rarely see anything new. For example, last summer I got off at an unfamiliar station and found a small bookstore that I still remember. A day like that would refresh my mind more than staying home, because it gives me something new to think about.",
+      ["I would"], "If I had ～, I would …（仮定法過去）で答える", [
+        ["仮定", "{{If I had}} a completely free day, {{I would}} take a train …。"],
+        ["理由", "{{because}} it gives me something new to think about：Explain why に答える。"],
+      ]),
+    ES("deadline", 3, "Some people finish their work early, while others wait until just before the deadline. Which way do you think is better? Explain your opinion.",
+      "I think it is better to finish work early. If you start at the last minute, a small problem such as a cold or a broken computer can ruin everything. In addition, work done early can be checked again with fresh eyes. For example, I once wrote a report a week before the deadline and found three mistakes when I reread it later. However, a deadline can help us concentrate, so I set my own deadline a few days earlier.",
+      ["I think it is better"], "反対の立場の良い点を、However で1つ認める", [
+        ["理由2つ", "直前の{{トラブルに弱い}}／早く終えると{{見直せる}}。In addition でつなぐ。"],
+        ["ゆずる", "{{However}}, a deadline can help us concentrate → 自分なりの解決（早めの締め切り）。"],
+      ]),
+  ], 1, "writing"),
+  sec(3, "es-words", U.jiyu, "自由英作文（ことばと伝え方）", ES_LEAD, null, [
+    ES("letter", 2, "Do you think handwritten letters are still valuable today? Explain your opinion.",
+      "I think handwritten letters are still valuable. A message on a phone arrives instantly, but it looks the same no matter who sent it. A letter, on the other hand, shows the writer's handwriting and the time they spent on it. For example, I still keep a letter my grandfather sent me when I entered high school, and I read it when I feel tired. Because letters are rare today, receiving one makes us feel truly cared for.",
+      ["I think handwritten letters are"], "メッセージとの対比（on the other hand）で価値を示す", [
+        ["対比", "メッセージは{{だれが送っても同じ}}／手紙は{{筆跡と時間}}が見える。"],
+        ["例", "{{For example}}, I still keep a letter my grandfather sent me …。"],
+      ]),
+    ES("apologize", 3, "When you have made a mistake, is it better to apologize in person or by message? Explain your opinion with a reason.",
+      "I believe it is better to apologize in person. When we meet, the other person can see our face and hear our voice, so they can tell that we are truly sorry. A message is easy to send, but it can sound cold or be misunderstood. For instance, when I broke my friend's umbrella, I went to her house and apologized directly, and she forgave me at once. However, if we cannot meet soon, a short message followed by a visit is best.",
+      ["I believe it is better"], "理由 → 例 → 例外（However）の順", [
+        ["理由", "顔と声で{{気持ちが伝わる}}／メッセージは{{冷たく聞こえる}}ことがある。"],
+        ["例外", "{{However}}, if we cannot meet soon … ：場合分けで、考えの深さを見せる。"],
+      ]),
+    ES("different", 3, "Do you think it is important to express your opinion even when it is different from that of the people around you? Explain.",
+      "I think it is important to express a different opinion, as long as we do it politely. If everyone stays silent, a group may make a decision that nobody really supports. For example, when my class planned a school festival, one student quietly pointed out that our idea was too expensive, and we changed it before it was too late. Speaking up takes courage, but listening to different views is the only way for a group to notice its own mistakes.",
+      ["I think it is important"], "as long as ～（〜するかぎり）で条件をつける", [
+        ["条件", "{{as long as}} we do it politely：言い方に条件をつける。"],
+        ["例", "文化祭の計画で、{{1人の指摘}}が全体を救った例。"],
+      ]),
+  ], 1, "writing"),
 ];
 
 // =====================================================================
@@ -844,6 +950,73 @@ const P4: ExamPoolSection[] = [
       "「～ではないだろうか」は否定疑問か I wonder if", [
         ["問いかけ", "{{isn't}} taking good care of … also …?／{{I wonder if}} …。"],
         ["関係詞", "ともに過ごした時間＝ the time {{we have spent with them}}。"],
+      ]),
+  ], 2, "writing"),
+  // 2027-01-01：和文英訳の題を6つにした（文章は書き下ろし）
+  sec(4, "tr-rain", U.wabun, "和文英訳（雨の日）", TR_LEAD, {
+    lang: "ja",
+    body: `子どものころ、雨の日がきらいだった。{{ア　外で遊べないうえに、家の中がいつもより暗く感じられたからである。}}{{イ　ところが最近は、雨の音を聞きながら本を読む時間を、ぜいたくだと思うようになった。}}{{ウ　同じ雨が、年齢によってこれほどちがって見えるとは、当時の私には想像もできなかった。}}{{エ　変わったのは雨ではなく、それを受けとめる私のほうなのだろう。}}`,
+  }, [
+    TR("a", 1, "ア", "This was because I could not play outside and, besides, the house felt darker than usual.",
+      ["It was because I wasn't able to play outdoors, and on top of that, the inside of the house seemed darker than usual."],
+      trRubric(["This was because", "could not", "felt"], ["play outside", "darker than usual", "besides"], ["外で遊べない", "いつもより暗く", "うえに"]),
+      "「いつもより」は than usual", [
+        ["理由", "〜からである＝ {{This was because}} SV。"],
+        ["比較", "いつもより暗く感じられた＝ felt {{darker than usual}}。"],
+      ]),
+    TR("i", 2, "イ", "Recently, however, I have come to think of the time I spend reading while listening to the sound of rain as a luxury.",
+      ["These days, though, I have begun to feel that reading a book while listening to the rain is a luxury."],
+      trRubric(["have come to", "while listening"], ["think of A as B", "luxury", "the sound of rain"], ["最近は", "雨の音を聞きながら", "ぜいたく"]),
+      "「〜するようになった」は have come to do", [
+        ["変化", "思うようになった＝ {{have come to think}}。"],
+        ["語法", "AをBだと思う＝ {{think of A as B}}。A＝the time I spend reading …。"],
+      ]),
+    TR("u", 3, "ウ", "At that time, I could never have imagined that the same rain would look so different depending on one's age.",
+      ["Back then, it was beyond my imagination that the same rain could seem so different according to how old you are."],
+      trRubric(["could never have imagined", "would look"], ["depending on", "so different", "at that time"], ["同じ雨", "年齢によって", "想像もできなかった"]),
+      "「想像もできなかった」は could never have imagined", [
+        ["助動詞", "{{could never have imagined}} that …：過去の時点で、できなかったこと。"],
+        ["語句", "年齢によって＝ {{depending on one's age}}。"],
+      ]),
+    TR("e", 3, "エ", "What has changed is probably not the rain but the way I receive it.",
+      ["It is not the rain but I myself, I suppose, that have changed."],
+      trRubric(["What has changed is", "not A but B"], ["probably", "the way I", "receive"], ["変わったのは", "雨ではなく", "私のほう"]),
+      "「AではなくB」は not A but B", [
+        ["主語", "変わったのは＝ {{What has changed}}。"],
+        ["対比", "{{not the rain but the way I receive it}}：「私のほう」を、受けとめ方として訳す。"],
+      ]),
+  ], 2, "writing"),
+  sec(4, "tr-teach", U.wabun, "和文英訳（人に教える）", TR_LEAD, {
+    lang: "ja",
+    body: `友人に数学を教えてほしいと頼まれた。{{ア　自分ではよくわかっているつもりだったのに、いざ説明しようとすると、言葉が出てこなかった。}}{{イ　わかっていることと、それを人に伝えられることとは、別のことなのだと思い知らされた。}}{{ウ　その晩、私は教科書を最初から読み直し、なぜそうなるのかを一つ一つ自分に問いかけた。}}{{エ　人に教えることほど、自分の理解の浅さに気づかせてくれるものはない。}}`,
+  }, [
+    TR("a", 2, "ア", "I thought I understood it well, but when I actually tried to explain it, the words would not come.",
+      ["Although I believed I had a good understanding of it, I could not find the words when I actually tried to explain."],
+      trRubric(["I thought", "but when", "would not"], ["actually", "explain", "the words would not come"], ["わかっているつもり", "いざ説明しようとすると", "言葉が出てこなかった"]),
+      "「〜のつもりだった」は I thought (that) SV", [
+        ["つもり", "わかっているつもりだった＝ {{I thought I understood}} it well（時制の一致）。"],
+        ["いざ", "いざ〜しようとすると＝ when I {{actually tried to}} do。"],
+      ]),
+    TR("i", 2, "イ", "I was made to realize that understanding something and being able to convey it to others are two different things.",
+      ["I learned the hard way that knowing something is one thing and being able to tell it to someone else is another."],
+      trRubric(["was made to realize", "are"], ["convey", "be able to", "two different things"], ["わかっていること", "人に伝えられること", "別のこと"]),
+      "「別のことだ」は two different things", [
+        ["受け身", "思い知らされた＝ {{I was made to realize}} that …。"],
+        ["主語", "{{understanding something}} and {{being able to convey it}}：動名詞を2つ並べる。"],
+      ]),
+    TR("u", 2, "ウ", "That night, I reread the textbook from the beginning and asked myself, one by one, why each thing was so.",
+      ["That evening I read my textbook again from the start, asking myself at each step why it worked that way."],
+      trRubric(["reread", "asked myself why"], ["from the beginning", "one by one", "textbook"], ["最初から読み直し", "なぜそうなるのか", "一つ一つ"]),
+      "「自分に問いかける」は ask oneself", [
+        ["動詞", "読み直す＝ {{reread}}／read … again。"],
+        ["間接疑問", "なぜそうなるのか＝ {{why each thing was so}}（疑問詞＋S＋V）。"],
+      ]),
+    TR("e", 3, "エ", "Nothing makes us notice how shallow our own understanding is as much as teaching others does.",
+      ["There is nothing like teaching other people to make you realize how shallow your understanding is."],
+      trRubric(["Nothing", "as much as", "makes us notice"], ["how shallow", "understanding", "teaching others"], ["人に教えることほど", "理解の浅さ", "気づかせてくれる"]),
+      "「AほどBなものはない」は Nothing … as … as A", [
+        ["比較", "{{Nothing}} makes us notice … {{as much as}} teaching others does。"],
+        ["間接疑問", "理解の浅さ＝ {{how shallow our own understanding is}}。"],
       ]),
   ], 2, "writing"),
 ];
