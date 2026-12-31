@@ -26,6 +26,8 @@ export interface WatchView {
   plan?: string;
   paused?: boolean;
   today?: { start: string; end: string; entered: boolean; over: boolean } | null;
+  /** きょうの予定は、始まりの時刻をすぎてから決まったので、きょうは数えない */
+  skipToday?: boolean;
 }
 
 const btn = "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border-2 border-[#15172B] bg-[#FFE45C] px-5 text-[14px] font-black text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]";
@@ -95,7 +97,7 @@ export function RoomStartView({
             </Link>
           </div>
         ))}
-      {plan && !t && <p className="m-0 mt-2 text-[12.5px] font-bold leading-relaxed text-[#5A5D73]">自習の予定（おうちの人が決めた予定）：{plan}。きょうは、予定の日ではありません。</p>}
+      {plan && !t && <p className="m-0 mt-2 text-[12.5px] font-bold leading-relaxed text-[#5A5D73]">自習の予定（おうちの人が決めた予定）：{plan}。{watch?.skipToday ? "きょうの分は、数えません（きょうの始まりの時刻のあとに、決まった予定のため）。次の予定の日から、入室を記録します。" : "きょうは、予定の日ではありません。"}</p>}
 
       {/* ---- つぎのクエスト（1つだけ）。学年をえらんでいない人には、先に学年 ---- */}
       {grades && onGrade ? (

@@ -21,6 +21,8 @@ export interface View {
   plan?: string;
   /** 保護者の方が、お知らせを止めている（プラスルームのときだけ） */
   paused?: boolean;
+  /** きょうの予定は、始まりの時刻をすぎてから決まったので、きょうは数えない（プラスルームのときだけ） */
+  skipToday?: boolean;
 }
 
 const EVERY_MS = 2 * 60 * 1000;
@@ -121,7 +123,9 @@ export function TodayStrip({ v, phase = "setup" }: { v: View; phase?: TimerPhase
           {v.paused
             ? "いまは、お知らせが止まっています"
             : !t
-              ? "きょうは、予定の日ではありません"
+              ? v.skipToday
+                ? "きょうの分は、数えません。次の予定の日から、入室を記録します"
+                : "きょうは、予定の日ではありません"
               : t.entered
                 ? `✓ きょうの入室を記録しました（${span}）`
                 : t.over
@@ -133,6 +137,7 @@ export function TodayStrip({ v, phase = "setup" }: { v: View; phase?: TimerPhase
             入室になるのは、{watchFromHm(t.start)} から {hmLabel(t.end)} までに始めたときです。{HOW[phase]}
           </p>
         )}
+        {!v.paused && !t && v.skipToday && <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed">おうちの人が、きょうの始まりの時刻のあとに、予定を決めたためです。下のタイマーは、いつでも使えます。</p>}
         {!v.paused && t && !t.entered && t.over && <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed">きょうは、入室の記録がありません。次の予定の日に、また入りましょう。下のタイマーは、いつでも使えます。</p>}
         {/* 何が届くかは、本人にも知らせる。長いので、たたんでおく（題に、いちばん大事な1つを書く）。あなたの部屋の「きょう、ここから」にも、同じことが出ている */}
         <details className="mt-1">

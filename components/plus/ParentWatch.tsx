@@ -179,6 +179,7 @@ export function ParentWatch({ kids }: { kids: WatchKid[] }) {
         <summary className="cursor-pointer text-[13.5px] font-black text-[#1533B8]">くわしい説明（届くもの・お子さんにしていただくこと）</summary>
         <ul className="m-0 mt-2 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed text-[#2A2D45]">
           <li>未着のお知らせ：予定の時刻から{WATCH.lateMin}分たっても、入室がないとき</li>
+          <li>入室のお知らせ：未着のお知らせのあとに、入室があったとき（数分のうちに）</li>
           <li>当日の報告：予定の終わりの{WATCH.reportAfterMin}分後（入室の時刻・集中した時間・解いた問題の数・単元の名前）</li>
           <li>週のまとめ（月曜の朝）に、「予定◯回のうち、◯回に入室」の1行が入ります</li>
         </ul>

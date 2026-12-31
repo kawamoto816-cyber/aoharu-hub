@@ -31,7 +31,7 @@ export async function GET() {
   // 見守りコースを使っていない人：アオハル プラスルームの「見守りの設定」（保護者の方が、設定ページで決めた予定。lib/plus/watch.ts）があれば、それを返す
   if (!v.member) {
     const w = await watchToday(userId).catch(() => null);
-    if (w?.member) return json({ signedIn: true, member: true, today: w.today, kind: "plus", plan: w.plan, paused: w.paused });
+    if (w?.member) return json({ signedIn: true, member: true, today: w.today, kind: "plus", plan: w.plan, paused: w.paused, ...(w.skipToday ? { skipToday: true } : {}) });
   }
   return json({ signedIn: true, ...v });
 }

@@ -745,6 +745,8 @@ function Join({ live, s, saveProfile }: { live: LiveRoom | null; s: RoomState; s
         <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
           登録してニックネームを決めると、集中しているあいだ席が光り、ランキングに名前が出ます。登録しなくても、タイマーと自分の記録はこの端末だけで使えます。
         </p>
+        {/* 見守りの予定がある人が、ログインしないまま始めると、入室が記録されない（保護者の方に「入室の記録なし」と届く）。だれにでも出す、事実だけの注意（2026-12-31） */}
+        <p className="m-0 mt-1.5 text-[13px] font-bold leading-relaxed text-[#15172B]">おうちの人と、自習の時刻を決めている人へ：ログインしてから始めてください。ログインしていないと、入室が記録されません（下のボタンを押すと、ログインもえらべます）。</p>
         <SmartSignUpButton analyticsLocation="aoharoom_join" redirectUrl={st("/station/room")} className={`${btn} mt-2 bg-[#1533B8] text-white`}>
           無料登録してはじめる
         </SmartSignUpButton>

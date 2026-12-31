@@ -170,6 +170,32 @@ async function main() {
     await runWatchWith(w.io, at(WED, "20:10"));
     ok(w.sent.length === 2 && w.sent[1].mail.text.includes("入室：19:20（予定より20分あと）"), "おくれて入室した日の当日の報告");
   }
+  // ---- 未着のお知らせのあとに入室したら、当日の報告を待たずに「入室のお知らせ」（1回だけ。2026-12-31）
+  {
+    const w = home();
+    await runWatchWith(w.io, at(WED, "19:10"));
+    await noteSeatWith(w.io, "kid", at(WED, "19:14"));
+    await runWatchWith(w.io, at(WED, "19:15"));
+    const came = w.sent[1]?.mail;
+    ok(w.sent.length === 2 && !!came && came.subject === "【アオハル プラスルーム】入室のお知らせ：ソラさん・19:14に入室" && came.text.includes("19:14に、自習室に入室しました（予定は 19:00〜20:00）") && came.text.includes("20:10ごろ"), `入室のお知らせ：${came?.subject}\n${came?.text.split("――")[0]}`);
+    await noteSeatWith(w.io, "kid", at(WED, "19:15"));
+    await runWatchWith(w.io, at(WED, "19:20"));
+    ok(w.sent.length === 2 && w.days.get("kid")?.[WED]?.came === true, "入室のお知らせは、1回だけ");
+    await runWatchWith(w.io, at(WED, "20:10"));
+    const d = w.sent[2]?.mail;
+    ok(w.sent.length === 3 && !!d && d.text.includes("入室：19:14（予定より14分あと）") && d.text.includes("問題：アオハルで解いた問題の記録は、ありません") && !d.text.includes("単元："), `そのあとの当日の報告：\n${d?.text.split("――")[0]}`);
+    // 未着のお知らせを送っていない日（時間どおりに入室）は、入室のお知らせを送らない
+    const w2 = home();
+    await noteSeatWith(w2.io, "kid", at(WED, "18:58"));
+    await runWatchWith(w2.io, at(WED, "19:10"));
+    await runWatchWith(w2.io, at(WED, "19:15"));
+    ok(w2.sent.length === 0, "時間どおりに入室した日は、当日の報告まで、何も送らない");
+    // お子さんの画面：すぎてから決めた予定の日は「きょうの分は数えない」
+    const w3 = home({ days: { 3: "19:00" }, length: 60, paused: false });
+    w3.watches.set("kid", { userId: "kid", owner: "kid", config: { days: { 3: "19:00" }, length: 60, paused: false }, updatedAt: iso(at(WED, "19:30")) });
+    const t3 = await watchTodayWith(w3.io, "kid", at(WED, "19:31"), async () => null);
+    ok(t3.member && t3.today === null && t3.skipToday === true, "すぎてから決めた日は、お子さんの画面に「きょうの分は数えない」と出せる");
+  }
   // ---- 動かないとき：止めている・申し込みが終わった・家族プランから外れた・予定なし
   {
     const w = home({ ...MWF, paused: true });

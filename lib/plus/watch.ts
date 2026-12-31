@@ -123,6 +123,21 @@ export function watchLateMail(nick: string, s: Session, nowMs: number, key: stri
   };
 }
 
+/**
+ * 入室のお知らせ（未着のお知らせを送ったあとに、入室があったとき。2026-12-31：未着のお知らせを受け取った保護者の方が、
+ * 当日の報告まで、入室したかどうかを知る方法が無かった）
+ */
+export function watchCameMail(nick: string, s: Session, enterMs: number, key: string): Mail {
+  return {
+    subject: `【${PLUS.full}】入室のお知らせ：${nameOf(nick)}・${jstHm(enterMs)}に入室`,
+    text: [
+      `${nameOf(nick)}が、${jstHm(enterMs)}に、自習室に入室しました（予定は ${jstHm(s.startMs)}〜${jstHm(s.endMs)}）。`,
+      `先ほどの「未着のお知らせ」のあとの、入室です。当日の報告は、${jstHm(s.endMs + MIMAMORI.reportAfterMin * 60_000)}ごろにお届けします。`,
+      foot(key),
+    ].join("\n"),
+  };
+}
+
 /** 「予定より5分あと」「予定より3分まえ」「予定どおり」 */
 function gapLabel(enterMs: number, startMs: number): string {
   const d = Math.round((enterMs - startMs) / 60_000);
@@ -141,8 +156,9 @@ export function watchDailyMail(nick: string, s: Session, d: DailyFacts, key: str
     `${nameOf(nick)}の、${head}の記録です。`,
     `入室：${jstHm(d.enterMs)}（${gapLabel(d.enterMs, s.startMs)}）`,
     d.rough ? `集中：約${d.focusMin}分` : `集中：${d.focusMin}分（最後までやりきった集中 ${d.completed}回）`,
-    `問題：${d.solved}問を解きました${d.moshi ? `。単元模試${d.moshi}回` : ""}`,
-    `単元：${d.units.length ? d.units.join("、") : "（記録なし）"}`,
+    // 紙の宿題や、ほかの教材で学習した日に「0問」とだけ届くと、何もしなかったように読めるので、数えられないことを書く
+    d.solved > 0 || d.moshi > 0 ? `問題：${d.solved}問を解きました${d.moshi ? `。単元模試${d.moshi}回` : ""}` : "問題：アオハルで解いた問題の記録は、ありません（紙の宿題や、ほかの教材での学習は、数えられません）",
+    ...(d.units.length ? [`単元：${d.units.join("、")}`] : []),
   ];
   return { subject: `【${PLUS.full}】当日の報告：${nameOf(nick)}・${mdwLabel(s.date)}`, text: [...lines, foot(key)].join("\n") };
 }
