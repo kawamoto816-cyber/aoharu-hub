@@ -1,0 +1,174 @@
+import { jstHm, mdwLabel } from "@/lib/station/bin";
+import { MIMAMORI, checkConfig, scheduleLabel, sessionOn, type Checked, type DailyFacts, type DayState, type LengthMin, type MimamoriConfig, type Session } from "@/lib/station/mimamori";
+import { PLUS } from "./config";
+import { manageUrl, type Mail } from "./mail";
+import { familyCovers, subAlive, type PlusRecord } from "./rules";
+import { SAMPLE_NICK } from "./weekly";
+
+// アオハル プラスルームの「見守りの設定」（2026-12-31 じゅんさん決定：見守りコースは、プラスルームの「見守りの設定」にまとめる）。
+// ここは純粋な関数と値だけ（DB にも画面にも触らない）。動かすのは lib/plus/watch-core.ts（入れ物をとおす）と lib/plus/watch-store.ts（本物の DB とメール）。
+//
+// 中身（時刻のはば・「入室」の数え方は、見守りコース lib/station/mimamori.ts と同じ関数を使う）：
+//   1. 保護者の方が、設定ページ（メールのリンクから開く）で、お子さんごとに、自習の曜日と時刻・1回の長さを決める
+//   2. その時刻に、お子さんがアオハル自習室の自由席（/station/room）で集中を始めると「入室」と数える（予定の15分前から、予定の終わりまで）
+//   3. 予定の時刻から10分たっても入室がなければ、保護者の方に「未着のお知らせ」
+//   4. 予定の終わりの10分後に「当日の報告」（入室の時刻・集中した時間・解いた問題の数・単元の名前）
+//   5. 月曜の朝の「週のまとめ」（lib/plus/weekly.ts）に、「予定◯回のうち、◯回に入室」の1行が入る
+// 見守りコースとちがうところ：
+//   - 送り先は、お申し込みのときのメールアドレス（設定ページの送り先）。見守りのために、新しく集める個人情報は無い
+//   - メールに、正解の数・点数は入れない（プラスルームのメールは「数だけ。点数は届かない」と、お子さんの画面に書いてあるため）
+//   - 図でみる1枚レポート（単元ごとの理解度の目安）は、付けない（同じ理由）
+// 使える人：お申し込み（月払い・家族プラン・1年パス）のある保護者の方。家族プランは、つないであるきょうだいの分も、お子さんごとに決められる。
+// お試し・コード・教室の席・ほかのプランだけの人は、保護者の方の送り先が無いので、使えない（お子さんの部屋の「今週のまとめ」で見る）。
+// 約束しないこと：人は同席しない／教科は教えない／成績の向上は約束しない。メールに書くのは事実と数字だけ。
+// お子さんにも、予定と、何が届くかを知らせる（自由席の画面の帯 components/station/MimamoriToday.tsx・部屋の「今週のまとめ」）。
+
+export interface WatchConfig {
+  /** 曜日（0=日 … 6=土）ごとの始める時刻（HH:MM・日本時間）。無い曜日は休み。1つも無ければ「予定なし」 */
+  days: Partial<Record<number, string>>;
+  length: LengthMin;
+  /** お知らせを止めている（予定は残す） */
+  paused: boolean;
+}
+
+export const EMPTY_WATCH: WatchConfig = { days: {}, length: 60, paused: false };
+
+/** 保存してある1人ぶん（app_settings の plus_watch:<お子さんのアカウント>） */
+export interface WatchRecord {
+  /** お子さんのアカウント */
+  userId: string;
+  /** お申し込みのあるアカウント（送り先と鍵を持っている。自分自身か、家族プランの契約者） */
+  owner: string;
+  config: WatchConfig;
+  updatedAt: string;
+}
+
+/** 見守りコースと同じ形にする（時刻の計算に、同じ関数を使うため。送り先は使わない） */
+export const toConfig = (c: WatchConfig): MimamoriConfig => ({ days: c.days, length: c.length, email: "", paused: c.paused });
+
+/** 画面から届いた設定の検証（曜日が1つも無くてもよい＝予定なし） */
+export function checkWatch(input: unknown): Checked<WatchConfig> {
+  const b = (input && typeof input === "object" && !Array.isArray(input) ? input : {}) as Record<string, unknown>;
+  const c = checkConfig({ days: b.days, length: b.length, paused: b.paused, email: "" }, false);
+  if (!c.ok) return c;
+  return { ok: true, value: { days: c.value.days, length: c.value.length, paused: c.value.paused } };
+}
+
+/** 予定が1つ以上あるか */
+export const hasPlan = (c: WatchConfig) => Object.keys(c.days).length > 0;
+/** お知らせが動いているか（予定があって、止めていない） */
+export const watchOn = (c: WatchConfig) => hasPlan(c) && !c.paused;
+/** 「月・水・金 19:00〜20:00」の形（予定なしのときは「まだ決めていません」） */
+export const watchLabel = (c: WatchConfig) => scheduleLabel(toConfig(c));
+/** その日の予定（無ければ null） */
+export const watchSession = (date: string, c: WatchConfig): Session | null => sessionOn(date, toConfig(c));
+
+/**
+ * この申し込みで、このお子さんの見守りのお知らせを届けてよいか。
+ * 送り先と設定ページの鍵があって、申し込み（月払い・家族プラン・1年パス）が生きていること。
+ * きょうだいのアカウントは、家族プランにつないであるあいだだけ。
+ */
+export function watchAllowed(owner: PlusRecord | null, kidId: string, now: number): owner is PlusRecord & { mail: string; key: string } {
+  if (!owner?.mail || !owner.key) return false;
+  if (owner.userId !== kidId) return familyCovers(owner, kidId);
+  return subAlive(owner.sub) || (owner.passKind === "year" && !!owner.passEnds && Date.parse(owner.passEnds) > now);
+}
+
+/** 設定ページでえらべるお子さん（申し込んだアカウントと、家族プランにつないであるきょうだい）。順番は、いつも同じ */
+export function watchKidIds(owner: PlusRecord, now: number): string[] {
+  const ids: string[] = [];
+  if (watchAllowed(owner, owner.userId, now)) ids.push(owner.userId);
+  for (const k of owner.kids ?? []) if (k !== owner.userId && watchAllowed(owner, k, now) && !ids.includes(k)) ids.push(k);
+  return ids;
+}
+
+// ---------- メールの文（事実と数字だけ。正解の数・点数は入れない） ----------
+
+const nameOf = (nick: string) => (nick ? `${nick}さん` : "お子さん");
+
+function foot(key: string): string {
+  return [
+    "",
+    "――――――――",
+    "このメールは、入室の時刻と数だけをお知らせしています。点数や、お子さんが書いた文は、入れていません。",
+    "人は同席していません。入室と学習の記録を、システムがお届けしています。",
+    `設定ページ（予定の変更・お知らせを止める・解約）：${manageUrl(key)}`,
+    "このリンクは、ほかの人に見せないでください。",
+    `お問い合わせ：${PLUS.replyTo}`,
+    "株式会社ブルースプリング",
+  ].join("\n");
+}
+
+/** 未着のお知らせ */
+export function watchLateMail(nick: string, s: Session, nowMs: number, key: string): Mail {
+  return {
+    subject: `【${PLUS.full}】未着のお知らせ：${nameOf(nick)}・${jstHm(s.startMs)}からの自習`,
+    text: [`${nameOf(nick)}は、予定の${jstHm(s.startMs)}からの自習に、まだ入室していません（${jstHm(nowMs)}現在）。`, `${jstHm(s.endMs)}までに入室すると、きょうの記録になります。`, foot(key)].join("\n"),
+  };
+}
+
+/** 「予定より5分あと」「予定より3分まえ」「予定どおり」 */
+function gapLabel(enterMs: number, startMs: number): string {
+  const d = Math.round((enterMs - startMs) / 60_000);
+  return d > 0 ? `予定より${d}分あと` : d < 0 ? `予定より${-d}分まえ` : "予定どおり";
+}
+
+/** 当日の報告（正解の数は書かない） */
+export function watchDailyMail(nick: string, s: Session, d: DailyFacts, key: string): Mail {
+  const head = `${mdwLabel(s.date)} ${jstHm(s.startMs)}〜${jstHm(s.endMs)}の自習`;
+  if (d.enterMs === null)
+    return {
+      subject: `【${PLUS.full}】当日の報告：${nameOf(nick)}・${mdwLabel(s.date)}（入室の記録なし）`,
+      text: [`${nameOf(nick)}の、${head}：入室の記録がありませんでした。`, foot(key)].join("\n"),
+    };
+  const lines = [
+    `${nameOf(nick)}の、${head}の記録です。`,
+    `入室：${jstHm(d.enterMs)}（${gapLabel(d.enterMs, s.startMs)}）`,
+    `集中：${d.focusMin}分（最後までやりきった集中 ${d.completed}回）`,
+    `問題：${d.solved}問を解きました${d.moshi ? `。単元模試${d.moshi}回` : ""}`,
+    `単元：${d.units.length ? d.units.join("、") : "（記録なし）"}`,
+  ];
+  return { subject: `【${PLUS.full}】当日の報告：${nameOf(nick)}・${mdwLabel(s.date)}`, text: [...lines, foot(key)].join("\n") };
+}
+
+/** 設定を変えたときの控え（設定ページを開いたままの端末で、ほかの人が変えたときに、保護者の方が気づけるように） */
+export function watchChangedMail(nick: string, c: WatchConfig, key: string): Mail {
+  const state = !hasPlan(c) ? "予定がないので、お届けしません" : c.paused ? "止めています（予定は、残してあります）" : "お届けします（未着のお知らせ・当日の報告）";
+  return {
+    subject: `【${PLUS.full}】見守りの設定を変更しました`,
+    text: [`${nameOf(nick)}の、見守りの設定を変更しました。`, `自習の予定：${watchLabel(c)}`, `お知らせ：${state}`, "", "お心あたりがないときは、このメールに返信してお知らせください。", foot(key)].join("\n"),
+  };
+}
+
+/** 「予定◯回のうち◯回に入室」を、日ごとの記録から数える（その週の月曜から7日） */
+export function watchWeekCounts(dates: string[], days: Record<string, DayState>): { planned: number; entered: number } {
+  let planned = 0;
+  let entered = 0;
+  for (const d of dates) {
+    const st = days[d];
+    if (!st?.plan) continue;
+    planned++;
+    if (st.enter !== undefined) entered++;
+  }
+  return { planned, entered };
+}
+
+// ---------- 見本（保護者の方のページに出す。本物のメールと同じ関数で作る。数字は架空） ----------
+
+/** 届くメールの決まり（画面の文に使う） */
+export const WATCH = { lateMin: MIMAMORI.lateMin, reportAfterMin: MIMAMORI.reportAfterMin, earlyMin: MIMAMORI.earlyMin, earliest: MIMAMORI.earliest, latestEnd: MIMAMORI.latestEnd } as const;
+
+export function watchSamples(): { label: string; when: string; mail: Mail }[] {
+  const c: WatchConfig = { days: { 1: "19:00", 3: "19:00", 5: "19:00" }, length: 60, paused: false };
+  const s = watchSession("2027-01-13", c)!; // 水曜
+  const key = "x".repeat(32);
+  const strip = (m: Mail): Mail => ({ subject: m.subject, text: m.text.split("\n――――――――")[0].trim() });
+  return [
+    { label: "未着のお知らせ", when: `予定の時刻から${WATCH.lateMin}分たっても、入室がないとき`, mail: strip(watchLateMail(SAMPLE_NICK, s, s.startMs + WATCH.lateMin * 60_000, key)) },
+    {
+      label: "当日の報告",
+      when: `予定の終わりの${WATCH.reportAfterMin}分後`,
+      mail: strip(watchDailyMail(SAMPLE_NICK, s, { enterMs: s.startMs + 2 * 60_000, focusMin: 50, completed: 2, solved: 24, correct: 0, moshi: 1, units: ["連立方程式", "一次関数"] }, key)),
+    },
+  ];
+}

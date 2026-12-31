@@ -361,7 +361,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <div className={`${card} !bg-[#FFF8D6]`}>
             <h2 className="m-0 text-[18px] font-black">新しいお申し込みは、終わりました</h2>
             <p className="m-0 mt-1 text-[14px] leading-relaxed">
-              記録を残して続けるしくみは、「{PLUS.full}」に引きつぎました。{JISHU.free}（無料の自習室）は、これまでどおり使えます。
+              決めた時刻の入室の記録・未着のお知らせ・当日の報告は、「{PLUS.full}」の「見守りの設定」にまとめました。{JISHU.free}（無料の自習室）は、これまでどおり使えます。
             </p>
             <Link href={PLUS.parentPath} className={`${secondary} mt-3`}>
               {PLUS.full}（保護者の方へ）

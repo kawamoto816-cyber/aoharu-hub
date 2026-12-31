@@ -1,0 +1,220 @@
+import { addDays, jstDate } from "@/lib/station/bin";
+import { dailyFacts, dueActions, enterTime, enterWindow, pruneDays, reportAt, type CycleFact, type DayState, type LogFact } from "@/lib/station/mimamori";
+import type { Mail } from "./mail";
+import type { PlusRecord } from "./rules";
+import { EMPTY_WATCH, checkWatch, hasPlan, watchAllowed, watchChangedMail, watchDailyMail, watchKidIds, watchLabel, watchLateMail, watchOn, watchSession, watchWeekCounts, type WatchConfig, type WatchRecord } from "./watch";
+
+// 見守りの設定の「動かし方」（決まりと文は lib/plus/watch.ts）。DB・メールには、入れ物 WatchIO をとおして触る
+// （本番の入れ物は lib/plus/watch-store.ts。点検 scripts/check-plus-watch.ts は、にせの入れ物で同じ関数を動かす）。
+
+const HOUR = 3_600_000;
+
+export interface WatchIO {
+  /** 見守りの設定がある全員ぶん */
+  list(): Promise<WatchRecord[]>;
+  get(userId: string): Promise<WatchRecord | null>;
+  put(rec: WatchRecord): Promise<void>;
+  /** 日ごとの記録（日付 → 見たこと・送ったこと） */
+  days(userId: string): Promise<Record<string, DayState>>;
+  putDays(userId: string, days: Record<string, DayState>): Promise<void>;
+  /** プラスルームの記録（送り先・鍵・申し込み） */
+  plus(userId: string): Promise<PlusRecord | null>;
+  /** ニックネーム（決めていなければ空） */
+  nick(userId: string): Promise<string>;
+  /** いま自由席にいる人（アカウント → 座った時刻） */
+  present(nowMs: number): Promise<Map<string, number>>;
+  cycles(userId: string, fromMs: number, toMs: number): Promise<CycleFact[]>;
+  log(userId: string, fromMs: number, toMs: number): Promise<LogFact[]>;
+  /** メールを送る（送れたら true） */
+  send(to: string, mail: Mail): Promise<boolean>;
+  /** 1回だけの印（同じ名前の2回目は false）と、その取り消し */
+  claim(name: string): Promise<boolean>;
+  release(name: string): Promise<void>;
+}
+
+// ---------- 設定ページ（保護者の方） ----------
+
+export interface WatchKidView {
+  /** ニックネーム（決めていなければ空） */
+  nick: string;
+  config: WatchConfig;
+}
+
+/** 設定ページに出す、お子さんごとの見守りの設定（申し込みが生きていなければ、空） */
+export async function watchKidsWith(io: WatchIO, owner: PlusRecord, now: number): Promise<WatchKidView[]> {
+  const out: WatchKidView[] = [];
+  for (const id of watchKidIds(owner, now)) {
+    const rec = await io.get(id);
+    // ほかの申し込みで決めた設定（前につないでいた家族プラン など）は、見せない・引きつがない
+    out.push({ nick: await io.nick(id), config: rec && rec.owner === owner.userId ? rec.config : EMPTY_WATCH });
+  }
+  return out;
+}
+
+export type SaveResult = { ok: true; config: WatchConfig } | { ok: false; error: string };
+
+/**
+ * 見守りの設定を保存する。kid＝設定ページに出した順の番号（0＝申し込んだアカウント）。アカウントのIDは、画面に出さない。
+ * 変わったときは、控えのメールを送り先に送る。
+ */
+export async function saveWatchWith(io: WatchIO, owner: PlusRecord, kid: unknown, input: unknown, now: number): Promise<SaveResult> {
+  const ids = watchKidIds(owner, now);
+  if (!ids.length) return { ok: false, error: "見守りの設定は、お申し込み（月払い・家族プラン・1年パス）が続いているあいだ、使えます。" };
+  if (typeof kid !== "number" || !Number.isInteger(kid) || kid < 0 || kid >= ids.length) return { ok: false, error: "お子さんをえらび直してください。" };
+  const c = checkWatch(input);
+  if (!c.ok) return c;
+  const id = ids[kid];
+  const cur = await io.get(id);
+  const before = cur && cur.owner === owner.userId ? cur.config : null;
+  await io.put({ userId: id, owner: owner.userId, config: c.value, updatedAt: new Date(now).toISOString() });
+  const same = JSON.stringify(before ?? EMPTY_WATCH) === JSON.stringify(c.value);
+  if (!same && owner.mail && owner.key) {
+    // 控えが送れなくても、保存は済んでいる
+    await io.send(owner.mail, watchChangedMail(await io.nick(id), c.value, owner.key)).catch(() => false);
+  }
+  return { ok: true, config: c.value };
+}
+
+// ---------- 定時の処理（5分ごと） ----------
+
+export interface WatchRun {
+  /** 見守りの設定がある人数 */
+  watched: number;
+  /** いまの時間に予定があって、申し込みも生きていて、見にいった人数 */
+  checked: number;
+  late: number;
+  daily: number;
+  errors: string[];
+  /** 時間切れで、次の回に回した */
+  cut: boolean;
+}
+
+/**
+ * きょうの予定を見て、入室の記録・未着のお知らせ・当日の報告を出す。何度呼ばれても、同じメールは1回だけ。
+ * budgetMs：この時間をすぎたら、残りは次の回に回す（未着のお知らせは予定の終わりまで、当日の報告は3時間、送れる）。
+ */
+export async function runWatchWith(io: WatchIO, nowMs: number, budgetMs = 25_000, clock: () => number = Date.now): Promise<WatchRun> {
+  const started = clock();
+  const all = await io.list();
+  const out: WatchRun = { watched: all.length, checked: 0, late: 0, daily: 0, errors: [], cut: false };
+  const today = jstDate(nowMs);
+  // いまの時間に、きょうの予定がかかっている人だけを見る（予定の15分前から、当日の報告の3時間後まで）
+  const due = all.filter((w) => {
+    if (!watchOn(w.config)) return false;
+    const s = watchSession(today, w.config);
+    return !!s && nowMs >= enterWindow(s).from && nowMs < reportAt(s) + 3 * HOUR;
+  });
+  if (!due.length) return out;
+  let present: Map<string, number> | null = null;
+  const owners = new Map<string, PlusRecord | null>();
+
+  for (const w of due) {
+    if (clock() - started > budgetMs) {
+      out.cut = true;
+      break;
+    }
+    try {
+      if (!owners.has(w.owner)) owners.set(w.owner, await io.plus(w.owner));
+      const owner = owners.get(w.owner) ?? null;
+      if (!watchAllowed(owner, w.userId, nowMs)) continue;
+      out.checked++;
+      const s = watchSession(today, w.config)!;
+      const win = enterWindow(s);
+      const days = await io.days(w.userId);
+      const before = days[today] ?? {};
+      const st: DayState = { ...before, plan: before.plan ?? `${w.config.days[new Date(`${today}T00:00:00Z`).getUTCDay()] ?? ""}/${s.length}` };
+      // いま席にいるか（集中の記録は、終わってから届くので、席にいるのを見たら入室と数える）
+      if (st.enter === undefined && nowMs <= reportAt(s)) {
+        present ??= await io.present(nowMs);
+        const since = present.get(w.userId);
+        if (since !== undefined && since <= win.to) st.enter = since;
+      }
+      if (dueActions(nowMs, s, st, st.enter !== undefined).length) {
+        // 予定より前に始めた長い集中も拾えるように、2時間前から読む
+        const cycles = await io.cycles(w.userId, win.from - 2 * HOUR, reportAt(s));
+        const t = enterTime(s, { presentSince: null, cycles });
+        if (t !== null && (st.enter === undefined || t < st.enter)) st.enter = t;
+        let nick: string | null = null;
+        const nickOf = async () => (nick ??= await io.nick(w.userId));
+        for (const a of dueActions(nowMs, s, st, st.enter !== undefined)) {
+          // 記録の保存に失敗した回があっても、同じメールを二度送らないための印
+          const mark = `watch:${w.userId}:${today}:${a}`;
+          if (!(await io.claim(mark))) {
+            if (a === "late") st.late = true;
+            else st.daily = true;
+            continue;
+          }
+          let sent = false;
+          try {
+            if (a === "late") sent = await io.send(owner.mail, watchLateMail(await nickOf(), s, nowMs, owner.key));
+            else {
+              const log = await io.log(w.userId, win.from - 2 * HOUR, reportAt(s));
+              sent = await io.send(owner.mail, watchDailyMail(await nickOf(), s, dailyFacts(s, { presentSince: null, cycles }, log, st.enter), owner.key));
+            }
+          } finally {
+            if (!sent) await io.release(mark).catch(() => undefined);
+          }
+          if (!sent) continue;
+          if (a === "late") {
+            st.late = true;
+            out.late++;
+          } else {
+            st.daily = true;
+            out.daily++;
+          }
+        }
+      }
+      if (JSON.stringify(st) !== JSON.stringify(before)) await io.putDays(w.userId, pruneDays({ ...days, [today]: st }, today));
+    } catch (e) {
+      out.errors.push(`${w.userId.slice(0, 12)}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  return out;
+}
+
+// ---------- 週のまとめ・お子さんの画面 ----------
+
+/** 週のまとめに入れる「予定◯回のうち、◯回に入室」（その週に予定が無かった・この申し込みで設定していない人は null）。ownerId＝週のまとめを受け取る申し込みのアカウント */
+export async function watchWeekWith(io: WatchIO, ownerId: string, userId: string, monday: string): Promise<{ planned: number; entered: number } | null> {
+  const rec = await io.get(userId);
+  if (!rec || rec.owner !== ownerId) return null;
+  const counts = watchWeekCounts(
+    Array.from({ length: 7 }, (_, i) => addDays(monday, i)),
+    await io.days(userId),
+  );
+  return counts.planned > 0 ? counts : null;
+}
+
+export interface WatchToday {
+  /** 見守りの予定があるか（無ければ、画面には何も出さない） */
+  member: boolean;
+  /** きょうの予定（無い日・お知らせを止めているあいだは null） */
+  today: { start: string; end: string; entered: boolean; over: boolean } | null;
+  /** 予定（「月・水・金 19:00〜20:00」の形。無ければ空） */
+  plan: string;
+  /** 保護者の方が、お知らせを止めている */
+  paused: boolean;
+}
+
+/** お子さんの画面（自由席・部屋）に出す、見守りの予定。presentSince＝いま席にいるなら、座った時刻 */
+export async function watchTodayWith(io: WatchIO, userId: string, nowMs: number, presentSince: () => Promise<number | null>): Promise<WatchToday> {
+  const none: WatchToday = { member: false, today: null, plan: "", paused: false };
+  const rec = await io.get(userId);
+  if (!rec || !hasPlan(rec.config)) return none;
+  if (!watchAllowed(await io.plus(rec.owner), userId, nowMs)) return none;
+  const base = { member: true, plan: watchLabel(rec.config), paused: rec.config.paused };
+  // 止めているあいだも、予定があることは、お子さんに見せる（再開したときに、知らないうちに始まっていた、とならないように）
+  if (rec.config.paused) return { ...base, today: null };
+  const date = jstDate(nowMs);
+  const s = watchSession(date, rec.config);
+  if (!s) return { ...base, today: null };
+  const start = rec.config.days[new Date(`${date}T00:00:00Z`).getUTCDay()]!;
+  const end = new Date(s.endMs + 9 * HOUR).toISOString().slice(11, 16);
+  let entered = (await io.days(userId))[date]?.enter !== undefined;
+  // 定時の処理（5分ごと）がまだ見ていなくても、いま席にいれば、入室と出す
+  if (!entered && nowMs >= enterWindow(s).from && nowMs <= s.endMs) {
+    const since = await presentSince();
+    entered = since !== null && since <= s.endMs;
+  }
+  return { ...base, today: { start, end, entered, over: nowMs > s.endMs } };
+}

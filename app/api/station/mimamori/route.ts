@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
+import { watchToday } from "@/lib/plus/watch-store";
 import { MIMAMORI, subEnded, mimamoriMoved } from "@/lib/station/mimamori";
 import { getRecord, getRecordByKey, resendLink, saveConfig, todayView } from "@/lib/station/mimamori-store";
 import { MimamoriError, cardUpdateUrl, createApply, setCancel } from "@/lib/station/mimamori-stripe";
@@ -9,6 +10,7 @@ import { MimamoriError, cardUpdateUrl, createApply, setCancel } from "@/lib/stat
 // アオハル自習室「見守りコース」の窓口（2026-12-28）。決まりは lib/station/mimamori.ts。
 //   GET  /api/station/mimamori
 //        → { signedIn, member, today }。自由席の画面が、見守りコースを使っている人にだけ「きょうの予定」を出すために読む（値段・申し込みの案内は返さない）
+//          アオハル プラスルームの「見守りの設定」で予定がある人には { kind: "plus", plan, paused } を足して返す（2026-12-31）
 //   POST /api/station/mimamori { action: "apply", config, agree } … ログイン中のアカウント（お子さんのアカウント）で申し込む → { url }（Stripe の支払いの画面）
 //   POST /api/station/mimamori { action: "resend" }                … ログイン中のアカウント。設定ページのリンクを、登録してある保護者の方のアドレスに送り直す → { ok }
 //   POST /api/station/mimamori { as: "parent", action: "save", config }        … 保護者の方の設定ページ。予定・送り先・報告の停止を保存 → { ok, config }
@@ -25,7 +27,13 @@ const json = (body: unknown, status = 200) => NextResponse.json(body, { status, 
 export async function GET() {
   const userId = await getCurrentUserId().catch(() => null);
   if (!userId) return json({ signedIn: false, member: false, today: null });
-  return json({ signedIn: true, ...(await todayView(userId)) });
+  const v = await todayView(userId);
+  // 見守りコースを使っていない人：アオハル プラスルームの「見守りの設定」（保護者の方が、設定ページで決めた予定。lib/plus/watch.ts）があれば、それを返す
+  if (!v.member) {
+    const w = await watchToday(userId).catch(() => null);
+    if (w?.member) return json({ signedIn: true, member: true, today: w.today, kind: "plus", plan: w.plan, paused: w.paused });
+  }
+  return json({ signedIn: true, ...v });
 }
 
 export async function POST(req: Request) {

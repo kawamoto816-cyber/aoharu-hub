@@ -11,6 +11,7 @@ import { familyView } from "@/lib/plus/code-store";
 import { maskMail } from "@/lib/plus/mail";
 import { subAlive } from "@/lib/plus/rules";
 import { getPlusByKey } from "@/lib/plus/store";
+import { watchKids } from "@/lib/plus/watch-store";
 import { ensureForSession, healPlus } from "@/lib/plus/stripe";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
@@ -67,6 +68,8 @@ export default async function PlusParentPage({ searchParams }: { searchParams: P
           mail: maskMail(rec.mail),
           reportOff: rec.reportOff === true,
           family: subAlive(rec.sub) && rec.sub?.plan === "family" ? familyView(rec) : null,
+          // 見守りの設定（お申し込みが続いているあいだ。読めなかったときは、出さない）
+          watch: await watchKids(rec).catch(() => []),
         }
       : null,
   };

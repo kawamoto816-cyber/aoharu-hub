@@ -5,11 +5,18 @@ import { useAuth } from "@clerk/nextjs";
 import { hmLabel } from "@/lib/station/mimamori";
 
 // 自由席（無料の自習室）の画面に、見守りコースを使っている人にだけ出す「きょうの予定」（2026-12-28）。
+// 2026-12-31：アオハル プラスルームの「見守りの設定」（保護者の方が、設定ページで決めた予定）がある人にも出す。
 // 使っていない人には、何も出さない（お子さんの画面で、有料のコースを勧めない）。
 // 保護者の方に何が届くかを、お子さん本人にも、ここで知らせる。
-interface View {
+export interface View {
   member: boolean;
   today: { start: string; end: string; entered: boolean; over: boolean } | null;
+  /** plus＝アオハル プラスルームの「見守りの設定」（保護者の方が、設定ページで決めた予定）。無ければ、見守りコース */
+  kind?: "plus";
+  /** 予定（「月・水・金 19:00〜20:00」の形。プラスルームのときだけ） */
+  plan?: string;
+  /** 保護者の方が、お知らせを止めている（プラスルームのときだけ） */
+  paused?: boolean;
 }
 
 const EVERY_MS = 2 * 60 * 1000;
@@ -40,9 +47,37 @@ export function MimamoriToday() {
     };
   }, [isLoaded, isSignedIn]);
 
-  if (!v?.member) return null;
+  return v ? <TodayStrip v={v} /> : null;
+}
+
+/** 帯の見た目（読みこみと分けてある：画面の確認で、見え方だけを確かめられるように） */
+export function TodayStrip({ v }: { v: View }) {
+  if (!v.member) return null;
   const t = v.today;
   const span = t ? `${hmLabel(t.start)}〜${hmLabel(t.end)}` : "";
+  // アオハル プラスルームの「見守りの設定」：届くものがちがう（正解の数・点数は届かない）ので、文を分ける
+  if (v.kind === "plus")
+    return (
+      <section aria-label="見守りの予定" className="mb-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF6C4] px-3.5 py-3 text-[#15172B]">
+        <p className="m-0 text-[12px] font-black text-[#1533B8]">見守りの予定（アオハル プラスルーム）</p>
+        <p className="m-0 mt-0.5 text-[16px] font-black leading-snug">
+          {v.paused
+            ? "いまは、お知らせが止まっています"
+            : !t
+              ? "きょうは、予定の日ではありません"
+              : t.entered
+                ? `きょうの入室を記録しました（${span}）`
+                : t.over
+                  ? `きょうの予定（${span}）は、終わりました`
+                  : `きょうの自習は ${span}。集中を始めると、入室になります`}
+        </p>
+        <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#3A3D55]">
+          おうちの人が決めた予定です{v.plan ? `（${v.plan}）` : ""}。
+          {v.paused ? "おうちの人が再開すると、入室の時刻・集中した時間・解いた問題の数・単元の名前が届きます。" : "おうちの人に届くのは、入室の時刻・集中した時間・解いた問題の数・単元の名前です。予定の時刻に入室がないときも、お知らせが届きます。"}
+          点数や、きみが書いた文は、届きません。
+        </p>
+      </section>
+    );
   return (
     <section aria-label="見守りコースの、きょうの予定" className="mb-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF6C4] px-3.5 py-3 text-[#15172B]">
       <p className="m-0 text-[12px] font-black text-[#1533B8]">見守りコース</p>

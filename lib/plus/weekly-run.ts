@@ -11,6 +11,7 @@ import { subAlive, type PlusRecord } from "./rules";
 import { rowKey } from "./save-server";
 import { claimOnce, getPlus, listMailUsers, releaseOnce } from "./store";
 import { sendPlusMail } from "./stripe";
+import { watchWeek } from "./watch-store";
 import { weeklyDue, weeklyMail, weeklyPlan, type WeekKid, type WeekSpan } from "./weekly";
 import { WEEKLY_KEYS, weekFacts, type WeeklySaved } from "./weekly-facts";
 
@@ -98,7 +99,9 @@ export async function runPlusWeekly(nowMs: number = Date.now()): Promise<WeeklyR
         for (const id of ids) {
           const member = await getRoomMember(id);
           const grade = GAKKO_GRADES.includes(member?.grade ?? "") ? (member!.grade as string) : "";
-          kids.push({ nick: member?.nick ?? "", facts: weekFacts(await savedOf(id), { ...ctx, grade }, span) });
+          // 見守りの設定で、その週に予定があったときは「予定◯回のうち、◯回に入室」を足す（読めなかったら、その行を出さないだけ）
+          const watch = await watchWeek(userId, id, span.monday).catch(() => null);
+          kids.push({ nick: member?.nick ?? "", facts: weekFacts(await savedOf(id), { ...ctx, grade }, span), watch });
         }
         const plan = weeklyPlan(kids, await lastQuiet(userId, span));
         if (plan === "skip") out.skipped++;

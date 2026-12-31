@@ -34,8 +34,11 @@ const DEMO_NOTE = "見本の画面です。受付を始めるまで、送信・�
 const demoBox = "m-0 mb-3 rounded-[10px] border border-dashed border-[#C9A400] bg-[#FFF8D6] px-3 py-2 text-[12.5px] font-bold leading-relaxed text-[#5A4A00]";
 const errorOf = (json: Record<string, unknown>) => (typeof json.error === "string" ? json.error : "うまくいきませんでした。少し待って、もう一度おためしください。");
 
-/** 曜日と時刻・1回の長さをえらぶ */
-function SchedulePicker({ value, onChange }: { value: MimamoriConfig; onChange: (c: MimamoriConfig) => void }) {
+/**
+ * 曜日と時刻・1回の長さをえらぶ。
+ * アオハル プラスルームの「見守りの設定」（components/plus/ParentWatch.tsx）でも使う。name＝同じページに2つ以上ならべるときの、えらぶ丸の名前。
+ */
+export function SchedulePicker({ value, onChange, name = "mimamori-length" }: { value: MimamoriConfig; onChange: (c: MimamoriConfig) => void; name?: string }) {
   const options = startOptions(value.length);
   const setLength = (length: LengthMin) => {
     // 長さをのばして、終わりが夜おそくなる曜日は、いちばんおそい時刻にそろえる
@@ -56,7 +59,7 @@ function SchedulePicker({ value, onChange }: { value: MimamoriConfig; onChange: 
         <div className="mt-1.5 flex flex-wrap gap-2">
           {LENGTHS.map((l) => (
             <label key={l.min} className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-[#15172B] px-4 text-[14.5px] font-black ${value.length === l.min ? "bg-[#FFE45C]" : "bg-white"}`}>
-              <input type="radio" name="mimamori-length" className="h-4 w-4" checked={value.length === l.min} onChange={() => setLength(l.min)} />
+              <input type="radio" name={name} className="h-4 w-4" checked={value.length === l.min} onChange={() => setLength(l.min)} />
               {l.label}
             </label>
           ))}

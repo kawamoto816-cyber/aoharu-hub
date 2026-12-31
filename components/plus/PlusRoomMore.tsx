@@ -8,6 +8,7 @@ import { FOCUS_KEY, TEST_NAMES, addFocus, isYmd, parseFocus, seasonTestName, sug
 import { LAST_STAGE } from "@/lib/zukan/schedule";
 import type { RoomProps } from "./PlusRoom";
 import { Empty, INK, Mark, Ring, card, chip, field, h2, hm, mmss, pill, readKey, sub, useLocalText, writeKey } from "./room-ui";
+import { WatchNote } from "./WatchNote";
 
 // プラスルームの部屋の、うしろ3つの面：図鑑／作戦室／道具（components/plus/PlusRoom.tsx から使う）。
 
@@ -697,6 +698,7 @@ export function Tools({ m }: RoomProps) {
         <p className={`${sub} mt-2`}>
           おうちの人が申し込んでいるときは、この数（学習した日・読んだ授業・受けた回数・集中の時間）が、週に1回、おうちの人にメールで届きます。点数や、きみが書いた文は、届きません。
         </p>
+        <WatchNote className={`${sub} mt-2`} />
       </section>
     </>
   );

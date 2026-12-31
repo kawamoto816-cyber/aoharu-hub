@@ -6,6 +6,7 @@ import { PLUS } from "@/lib/plus/config";
 import { ensureFamilyCode, resetFamily } from "@/lib/plus/code-store";
 import { isPayPlan, subAlive, subEnded } from "@/lib/plus/rules";
 import { getPlus, getPlusByKey, savePlus } from "@/lib/plus/store";
+import { saveWatch } from "@/lib/plus/watch-store";
 import { PlusError, cardUpdateUrl, createCheckout, resendLink, setCancel, upgradeToFamily } from "@/lib/plus/stripe";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
@@ -18,6 +19,7 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 //   POST /api/plus/pay { as: "parent", action: "upgrade", agree: true } … 月払い → 家族プラン（次のお支払いから月800円）
 //   POST /api/plus/pay { as: "parent", action: "family_code" | "family_reset" } … きょうだい用のコードを出す／きょうだいの登録を外して、コードを作り直す
 //   POST /api/plus/pay { as: "parent", action: "report", off }       … 週の報告を止める・もどす
+//   POST /api/plus/pay { as: "parent", action: "watch", kid, config } … 見守りの設定（お子さんごとの、自習の曜日と時刻・お知らせの停止）を保存 → { ok, config }
 //   POST /api/plus/pay { as: "parent", action: "close" }             … 設定ページを閉じる（クッキーを消す）
 // 解約や設定の変更ができるのは、保護者の方に届いたメールのリンクを開いた人だけ（鍵は、リンクを開いたときに2時間だけクッキーに入る。app/plus/hogosha/k/[key]）。
 // ログイン中のアカウント（お子さん）からは、変えられない。
@@ -66,6 +68,11 @@ export async function POST(req: Request) {
       if (action === "family_code" || action === "family_reset") {
         if (!subAlive(rec.sub) || rec.sub!.plan !== "family") return json({ error: "家族プランのご契約が見つかりませんでした。" }, 400);
         return json({ ok: true, family: action === "family_code" ? await ensureFamilyCode(rec.userId) : await resetFamily(rec.userId) });
+      }
+      // 見守りの設定（お子さんごとの、自習の曜日と時刻。lib/plus/watch.ts）。kid＝設定ページに出した順の番号
+      if (action === "watch") {
+        const r = await saveWatch(rec, body.kid, body.config);
+        return r.ok ? json({ ok: true, config: r.config }) : json({ error: r.error }, 400);
       }
       if (action === "report") {
         const off = body.off === true;

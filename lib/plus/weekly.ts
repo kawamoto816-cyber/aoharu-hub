@@ -7,6 +7,7 @@ import { manageUrl, type Mail } from "./mail";
 //   なにを：数だけ ― 学習した日・読んだ授業（数と、名前を5つまで）・受けた模試やテストの回数・集中タイマーの分。
 //           点数、まちがえた問題、お子さんが書いた文、めあては入れない。評価や注意の言葉も入れない。
 //   記録が無かった週：はじめの1回だけ「記録がありませんでした」と知らせ、そのあとは、記録があった週までお休みする（毎週の催促にしない）。
+//   見守りの設定（lib/plus/watch.ts）で予定があった週：「予定◯回のうち、◯回に入室」の1行を足す（この週は、学習の記録が無くても送る）。
 // お子さんの部屋の「今週のまとめ」に、何が届くかを書いてある（components/plus/PlusRoomMore.tsx）。
 
 export const WEEKLY = { dow: 1, hour: 7, untilHour: 22, namesMax: 5 } as const;
@@ -73,11 +74,16 @@ export interface WeekKid {
   /** ニックネーム（自習室の登録。無ければ空） */
   nick: string;
   facts: WeekFacts;
+  /** 見守りの設定（lib/plus/watch.ts）で、その週に予定していた回数と、入室した回数。予定が無かった週・設定していない人は、無し */
+  watch?: { planned: number; entered: number } | null;
 }
 
-/** 送るか：send＝ふつうに送る／quiet＝記録が無かった（はじめの1回だけ知らせる）／skip＝お休み（前の週も記録が無かった） */
+/** その週に、見守りの予定があったか */
+const watched = (k: WeekKid) => !!k.watch && k.watch.planned > 0;
+
+/** 送るか：send＝ふつうに送る／quiet＝記録が無かった（はじめの1回だけ知らせる）／skip＝お休み（前の週も記録が無かった）。見守りの予定があった週は、記録が無くても送る */
 export function weeklyPlan(kids: WeekKid[], lastWasQuiet: boolean): "send" | "quiet" | "skip" {
-  if (kids.some((k) => hasActivity(k.facts))) return "send";
+  if (kids.some((k) => hasActivity(k.facts) || watched(k))) return "send";
   return lastWasQuiet ? "skip" : "quiet";
 }
 
@@ -86,10 +92,13 @@ const minutesLabel = (m: number) => (m >= 60 ? `${Math.floor(m / 60)}時間${m %
 
 function kidLines(k: WeekKid, i: number, n: number): string[] {
   const f = k.facts;
-  if (!hasActivity(f)) return [`■ ${nameOf(k, i, n)}`, "・この週の記録は、ありませんでした。"];
+  // 見守りの予定があった週は、はじめに「予定◯回のうち、◯回に入室」
+  const watch = watched(k) ? [`・見守りの予定：${k.watch!.planned}回のうち、${k.watch!.entered}回に入室`] : [];
+  if (!hasActivity(f)) return [`■ ${nameOf(k, i, n)}`, ...watch, watch.length ? "・この週の、学習の記録は、ありませんでした。" : "・この週の記録は、ありませんでした。"];
   const more = f.readN - f.read.length;
   return [
     `■ ${nameOf(k, i, n)}`,
+    ...watch,
     `・学習した日：${f.days}日（7日のうち）`,
     `・読んだ授業：${f.readN}こ${f.read.length ? `（${f.read.join("、")}${more > 0 ? ` ほか${more}こ` : ""}）` : ""}`,
     `・受けた模試・テスト：${f.tests}回`,
@@ -125,9 +134,12 @@ export function weeklyMail(kids: WeekKid[], span: Pick<WeekSpan, "monday" | "sun
   };
 }
 
+/** 見本のニックネーム（サイトのキャラクター「ハル」とは別の、架空の名前。見守りコースの見本 lib/station/mimamori.ts と同じ） */
+export const SAMPLE_NICK = "ソラ";
+
 /** 保護者の方のページに出す見本（数字は架空） */
 export const WEEKLY_SAMPLE: { kids: WeekKid[]; span: Pick<WeekSpan, "monday" | "sunday"> } = {
-  kids: [{ nick: "はる", facts: { days: 5, readN: 6, read: ["連立方程式", "一次関数", "不定詞", "化学変化と原子・分子", "奈良時代"], tests: 3, minutes: 172 } }],
+  kids: [{ nick: SAMPLE_NICK, facts: { days: 5, readN: 6, read: ["連立方程式", "一次関数", "不定詞", "化学変化と原子・分子", "奈良時代"], tests: 3, minutes: 172 } }],
   span: { monday: "2027-01-11", sunday: "2027-01-17" },
 };
 /** 見本の本文（設定ページのリンクなどの、下の部分を外したもの） */

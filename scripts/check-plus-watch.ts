@@ -1,0 +1,301 @@
+// プラスルームの「見守りの設定」（lib/plus/watch.ts・watch-core.ts）の点検。にせの入れ物で、定時の処理・保存・お子さんの画面の中身を、そのまま動かす。
+//   npx tsx scripts/check-plus-watch.ts
+import type { Mail } from "../lib/plus/mail";
+import type { PlusRecord, PlusSub } from "../lib/plus/rules";
+import { EMPTY_WATCH, WATCH, checkWatch, hasPlan, watchAllowed, watchKidIds, watchLabel, watchOn, watchSamples, type WatchConfig, type WatchRecord } from "../lib/plus/watch";
+import { runWatchWith, saveWatchWith, watchKidsWith, watchTodayWith, watchWeekWith, type WatchIO } from "../lib/plus/watch-core";
+import { weeklyMail, weeklyPlan, type WeekKid } from "../lib/plus/weekly";
+import type { CycleFact, DayState, LogFact } from "../lib/station/mimamori";
+
+const errors: string[] = [];
+const ok = (cond: boolean, msg: string) => {
+  if (!cond) errors.push(msg);
+};
+const DAY = 86_400_000;
+const at = (d: string, hm: string) => Date.parse(`${d}T${hm}:00+09:00`);
+const iso = (t: number) => new Date(t).toISOString();
+const WED = "2027-01-13"; // 水曜
+const T0 = at(WED, "12:00");
+
+const sub = (plan: "monthly" | "family", p: Partial<PlusSub> = {}): PlusSub => ({ status: "active", subId: `sub_${plan}`, customerId: "cus_1", plan, periodEnd: iso(T0 + 20 * DAY), cancelAtPeriodEnd: false, ...p });
+const rec = (userId: string, p: Partial<PlusRecord> = {}): PlusRecord => ({ userId, createdAt: iso(T0 - 30 * DAY), trialEnds: null, passEnds: null, passKind: null, sub: null, ...p });
+const KEY = "k".repeat(32);
+const MWF: WatchConfig = { days: { 1: "19:00", 3: "19:00", 5: "19:00" }, length: 60, paused: false };
+
+function world() {
+  const watches = new Map<string, WatchRecord>();
+  const days = new Map<string, Record<string, DayState>>();
+  const plus = new Map<string, PlusRecord>();
+  const nicks = new Map<string, string>();
+  const present = new Map<string, number>();
+  const cycles = new Map<string, CycleFact[]>();
+  const logs = new Map<string, LogFact[]>();
+  const once = new Set<string>();
+  const sent: { to: string; mail: Mail }[] = [];
+  const fail = { send: false, putDays: false };
+  const calls = { present: 0, cycles: 0, log: 0, plus: 0 };
+  const io: WatchIO = {
+    list: async () => [...watches.values()].map((w) => structuredClone(w)),
+    get: async (id) => (watches.has(id) ? structuredClone(watches.get(id)!) : null),
+    put: async (r) => void watches.set(r.userId, structuredClone(r)),
+    days: async (id) => structuredClone(days.get(id) ?? {}),
+    putDays: async (id, d) => {
+      if (fail.putDays) throw new Error("書けませんでした");
+      days.set(id, structuredClone(d));
+    },
+    plus: async (id) => (calls.plus++, plus.has(id) ? structuredClone(plus.get(id)!) : null),
+    nick: async (id) => nicks.get(id) ?? "",
+    present: async () => (calls.present++, new Map(present)),
+    cycles: async (id, from, to) => (calls.cycles++, (cycles.get(id) ?? []).filter((c) => c.atMs >= from && c.atMs <= to)),
+    log: async (id, from, to) => (calls.log++, (logs.get(id) ?? []).filter((l) => l.atMs >= from && l.atMs <= to)),
+    send: async (to, mail) => {
+      if (fail.send) throw new Error("Resend 500");
+      sent.push({ to, mail });
+      return true;
+    },
+    claim: async (name) => (once.has(name) ? false : (once.add(name), true)),
+    release: async (name) => void once.delete(name),
+  };
+  return { io, watches, days, plus, nicks, present, cycles, logs, once, sent, fail, calls };
+}
+
+/** 月払いの家庭（お子さん1人）で、月・水・金の19時から60分 */
+function home(config: WatchConfig = MWF) {
+  const w = world();
+  w.plus.set("kid", rec("kid", { sub: sub("monthly"), key: KEY, mail: "parent@example.com" }));
+  w.nicks.set("kid", "ソラ");
+  w.watches.set("kid", { userId: "kid", owner: "kid", config, updatedAt: iso(T0) });
+  return w;
+}
+
+async function main() {
+  // ---- 設定の検証
+  const c1 = checkWatch({ days: { "1": "19:00", "3": "19:00" }, length: 60 });
+  ok(c1.ok && Object.keys(c1.value.days).length === 2 && c1.value.paused === false && !("email" in c1.value), "設定の検証：曜日と時刻・長さ（送り先は持たない）");
+  ok(checkWatch({ days: {}, length: 60 }).ok === true, "設定の検証：曜日が1つも無くてもよい（予定なし）");
+  ok(checkWatch({ days: { "1": "05:00" }, length: 60 }).ok === false, "設定の検証：朝6時より前は、えらべない");
+  ok(checkWatch({ days: { "1": "21:00" }, length: 60 }).ok === false && checkWatch({ days: { "1": "20:45" }, length: 60 }).ok === true, "設定の検証：21:45までに終わること");
+  ok(checkWatch({ days: { "1": "19:00" }, length: 45 }).ok === false && checkWatch(null).ok === false, "設定の検証：長さは30・60・90分だけ");
+  ok(!hasPlan(EMPTY_WATCH) && !watchOn(EMPTY_WATCH) && watchOn(MWF) && !watchOn({ ...MWF, paused: true }) && hasPlan({ ...MWF, paused: true }), "予定があるか・動いているか");
+  ok(watchLabel(MWF) === "月・水・金 19:00〜20:00" && watchLabel(EMPTY_WATCH) === "まだ決めていません", `予定の書き方：${watchLabel(MWF)}`);
+
+  // ---- だれに届けてよいか
+  const monthly = rec("a", { sub: sub("monthly"), key: KEY, mail: "p@example.com" });
+  ok(watchAllowed(monthly, "a", T0) && !watchAllowed(monthly, "b", T0), "月払い：申し込んだアカウントだけ");
+  ok(!watchAllowed(rec("a", { sub: sub("monthly"), key: KEY }), "a", T0) && !watchAllowed(rec("a", { sub: sub("monthly"), mail: "p@example.com" }), "a", T0) && !watchAllowed(null, "a", T0), "送り先か鍵が無ければ、届けない");
+  ok(!watchAllowed(rec("a", { sub: sub("monthly", { status: "canceled" }), key: KEY, mail: "p@example.com" }), "a", T0), "解約が済んだ申し込みには、届けない");
+  ok(watchAllowed(rec("a", { passKind: "year", passEnds: iso(T0 + DAY), key: KEY, mail: "p@example.com" }), "a", T0) && !watchAllowed(rec("a", { passKind: "year", passEnds: iso(T0 - DAY), key: KEY, mail: "p@example.com" }), "a", T0), "1年パス：期限まで");
+  ok(!watchAllowed(rec("a", { passKind: "otameshi", passEnds: iso(T0 + DAY), trialEnds: iso(T0 + DAY), key: KEY, mail: "p@example.com" }), "a", T0), "お試し・コードだけの人には、届けない");
+  const fam = rec("a", { sub: sub("family"), key: KEY, mail: "p@example.com", kids: ["b", "c"] });
+  const famToMonthly: PlusRecord = { ...fam, sub: sub("monthly") };
+  const famB = watchAllowed(fam, "b", T0);
+  const famZ = watchAllowed(fam, "z", T0);
+  ok(famB && !famZ && !watchAllowed(famToMonthly, "b", T0), "家族プラン：つないであるきょうだいだけ");
+  ok(JSON.stringify(watchKidIds(fam, T0)) === '["a","b","c"]' && JSON.stringify(watchKidIds(monthly, T0)) === '["a"]' && watchKidIds(rec("a", { key: KEY, mail: "p@example.com" }), T0).length === 0, "設定ページに出すお子さんの順番");
+
+  // ---- 定時の処理：予定の時刻より前は、何もしない
+  {
+    const w = home();
+    let r = await runWatchWith(w.io, at(WED, "18:40"));
+    ok(r.watched === 1 && r.checked === 0 && w.sent.length === 0 && w.calls.plus === 0, "予定の15分前より前は、見にいかない");
+    r = await runWatchWith(w.io, at("2027-01-14", "19:10")); // 木曜（予定の無い日）
+    ok(r.checked === 0 && w.sent.length === 0, "予定の無い曜日は、何もしない");
+  }
+  // ---- 入室が無い日：未着のお知らせ（1回だけ）→ 当日の報告（入室の記録なし）
+  {
+    const w = home();
+    let r = await runWatchWith(w.io, at(WED, "19:05"));
+    ok(r.checked === 1 && w.sent.length === 0 && w.days.get("kid")?.[WED]?.plan === "19:00/60", "予定の5分後：まだ送らない。その日の予定を記録する");
+    r = await runWatchWith(w.io, at(WED, "19:10"));
+    ok(r.late === 1 && w.sent.length === 1 && w.sent[0].to === "parent@example.com" && w.sent[0].mail.subject === "【アオハル プラスルーム】未着のお知らせ：ソラさん・19:00からの自習", `予定の10分後：未着のお知らせ（${w.sent[0]?.mail.subject}）`);
+    ok(w.sent[0].mail.text.includes("まだ入室していません（19:10現在）") && w.sent[0].mail.text.includes(`/plus/hogosha/k/${KEY}`) && w.sent[0].mail.text.includes("人は同席していません"), "未着のお知らせの文");
+    r = await runWatchWith(w.io, at(WED, "19:15"));
+    r = await runWatchWith(w.io, at(WED, "19:55"));
+    ok(w.sent.length === 1, "未着のお知らせは、1回だけ");
+    r = await runWatchWith(w.io, at(WED, "20:05"));
+    ok(w.sent.length === 1, "予定の終わりの10分後より前は、当日の報告を送らない");
+    r = await runWatchWith(w.io, at(WED, "20:10"));
+    ok(r.daily === 1 && w.sent.length === 2 && w.sent[1].mail.subject.includes("当日の報告") && w.sent[1].mail.subject.includes("入室の記録なし") && w.sent[1].mail.text.includes("入室の記録がありませんでした"), "当日の報告（入室の記録なし）");
+    r = await runWatchWith(w.io, at(WED, "20:15"));
+    r = await runWatchWith(w.io, at(WED, "22:55"));
+    ok(w.sent.length === 2, "当日の報告は、1回だけ");
+    const st = w.days.get("kid")![WED];
+    ok(st.late === true && st.daily === true && st.enter === undefined, "その日の記録（未着・報告ずみ・入室なし）");
+  }
+  // ---- 時刻どおりに入室した日：未着のお知らせは出ない。当日の報告に、数だけが入る（正解の数は入らない）
+  {
+    const w = home();
+    w.present.set("kid", at(WED, "18:58"));
+    let r = await runWatchWith(w.io, at(WED, "19:00"));
+    ok(w.days.get("kid")?.[WED]?.enter === at(WED, "18:58") && w.sent.length === 0, "席にいるのを見たら、入室と数える");
+    w.present.delete("kid");
+    w.cycles.set("kid", [
+      { atMs: at(WED, "18:58"), focusSec: 25 * 60, completed: true },
+      { atMs: at(WED, "19:28"), focusSec: 25 * 60, completed: true },
+    ]);
+    w.logs.set("kid", [
+      { atMs: at(WED, "19:10"), unitName: "連立方程式", solved: 14, correct: 11, moshi: 0 },
+      { atMs: at(WED, "19:40"), unitName: "一次関数", solved: 10, correct: 8, moshi: 1 },
+    ]);
+    r = await runWatchWith(w.io, at(WED, "19:10"));
+    r = await runWatchWith(w.io, at(WED, "19:30"));
+    ok(w.sent.length === 0, "入室した日は、未着のお知らせを出さない");
+    r = await runWatchWith(w.io, at(WED, "20:10"));
+    const m = w.sent[0]?.mail;
+    ok(r.daily === 1 && w.sent.length === 1 && m.subject === "【アオハル プラスルーム】当日の報告：ソラさん・1月13日(水)", `当日の報告の件名：${m?.subject}`);
+    ok(m.text.includes("入室：18:58（予定より2分まえ）") && m.text.includes("集中：50分（最後までやりきった集中 2回）") && m.text.includes("問題：24問を解きました。単元模試1回") && m.text.includes("単元：連立方程式、一次関数"), `当日の報告の文：\n${m.text}`);
+    ok(!/正解|点数は[^、]|19問|％|%/.test(m.text.split("――――――――")[0]) && m.text.includes("点数や、お子さんが書いた文は、入れていません"), "当日の報告に、正解の数・点数が入っていない");
+  }
+  // ---- おくれて入室：未着のお知らせのあと、当日の報告に入室の時刻が入る
+  {
+    const w = home();
+    await runWatchWith(w.io, at(WED, "19:10"));
+    w.cycles.set("kid", [{ atMs: at(WED, "19:20"), focusSec: 25 * 60, completed: true }]);
+    await runWatchWith(w.io, at(WED, "19:30"));
+    await runWatchWith(w.io, at(WED, "20:10"));
+    ok(w.sent.length === 2 && w.sent[1].mail.text.includes("入室：19:20（予定より20分あと）"), "おくれて入室した日の当日の報告");
+  }
+  // ---- 動かないとき：止めている・申し込みが終わった・家族プランから外れた・予定なし
+  {
+    const w = home({ ...MWF, paused: true });
+    const r = await runWatchWith(w.io, at(WED, "19:10"));
+    ok(r.checked === 0 && w.sent.length === 0, "止めているあいだは、送らない");
+  }
+  {
+    const w = home();
+    w.plus.set("kid", rec("kid", { sub: sub("monthly", { status: "canceled" }), key: KEY, mail: "parent@example.com" }));
+    const r = await runWatchWith(w.io, at(WED, "19:10"));
+    ok(r.checked === 0 && w.sent.length === 0, "申し込みが終わっていたら、送らない");
+  }
+  {
+    const w = world();
+    w.plus.set("dad", rec("dad", { sub: sub("family"), key: KEY, mail: "parent@example.com", kids: ["k2"] }));
+    w.watches.set("k2", { userId: "k2", owner: "dad", config: MWF, updatedAt: iso(T0) });
+    w.watches.set("k3", { userId: "k3", owner: "dad", config: MWF, updatedAt: iso(T0) });
+    const r = await runWatchWith(w.io, at(WED, "19:10"));
+    ok(r.checked === 1 && r.late === 1 && w.sent.length === 1 && w.sent[0].mail.subject.includes("お子さん・19:00"), "家族プラン：つないであるきょうだいの分だけ、契約者の送り先に届く（ニックネームが無ければ「お子さん」）");
+    ok(w.calls.plus === 1, "同じ申し込みの記録は、1回だけ読む");
+  }
+  // ---- 失敗しても、同じメールを二度送らない
+  {
+    const w = home();
+    w.fail.putDays = true;
+    let r = await runWatchWith(w.io, at(WED, "19:10"));
+    ok(w.sent.length === 1 && r.errors.length === 1, "記録の保存に失敗した回");
+    r = await runWatchWith(w.io, at(WED, "19:15"));
+    w.fail.putDays = false;
+    r = await runWatchWith(w.io, at(WED, "19:20"));
+    ok(w.sent.length === 1 && w.days.get("kid")?.[WED]?.late === true, "保存に失敗しても、未着のお知らせは1回だけ（印で止める）");
+  }
+  {
+    const w = home();
+    w.fail.send = true;
+    let r = await runWatchWith(w.io, at(WED, "19:10"));
+    ok(w.sent.length === 0 && r.errors.length === 1 && w.once.size === 0, "メールが送れなかった回は、印を外す");
+    w.fail.send = false;
+    r = await runWatchWith(w.io, at(WED, "19:15"));
+    ok(w.sent.length === 1 && r.late === 1, "次の回に、送り直す");
+  }
+  // ---- 時間切れ
+  {
+    const w = world();
+    for (const id of ["u1", "u2", "u3"]) {
+      w.plus.set(id, rec(id, { sub: sub("monthly"), key: KEY, mail: `${id}@example.com` }));
+      w.watches.set(id, { userId: id, owner: id, config: MWF, updatedAt: iso(T0) });
+    }
+    let t = 0;
+    const r = await runWatchWith(w.io, at(WED, "19:10"), 10, () => (t += 6));
+    ok(r.cut === true && w.sent.length >= 1 && w.sent.length < 3, "時間切れのときは、残りを次の回に回す");
+    const r2 = await runWatchWith(w.io, at(WED, "19:15"));
+    ok(r2.cut === false && w.sent.length === 3, "次の回で、残りに送る");
+  }
+
+  // ---- 設定ページ：出す・保存する
+  {
+    const w = world();
+    const owner = rec("dad", { sub: sub("family"), key: KEY, mail: "parent@example.com", kids: ["k2"] });
+    w.plus.set("dad", owner);
+    w.nicks.set("k2", "ウミ");
+    let kids = await watchKidsWith(w.io, owner, T0);
+    ok(kids.length === 2 && kids[0].nick === "" && kids[1].nick === "ウミ" && !hasPlan(kids[0].config), "設定ページに出すお子さん（はじめは、予定なし）");
+    let s = await saveWatchWith(w.io, owner, 1, { days: { "2": "17:30" }, length: 90, paused: false }, T0);
+    ok(s.ok && w.watches.get("k2")?.owner === "dad" && w.watches.get("k2")?.config.days[2] === "17:30" && w.sent.length === 1 && w.sent[0].mail.subject === "【アオハル プラスルーム】見守りの設定を変更しました", "保存すると、控えのメールが送り先に届く");
+    ok(w.sent[0].mail.text.includes("ウミさんの、見守りの設定を変更しました。") && w.sent[0].mail.text.includes("自習の予定：火 17:30〜19:00") && w.sent[0].mail.text.includes("お届けします"), `控えの文：\n${w.sent[0]?.mail.text}`);
+    s = await saveWatchWith(w.io, owner, 1, { days: { "2": "17:30" }, length: 90, paused: false }, T0);
+    ok(s.ok && w.sent.length === 1, "同じ内容の保存では、控えを送らない");
+    s = await saveWatchWith(w.io, owner, 1, { days: { "2": "17:30" }, length: 90, paused: true }, T0);
+    ok(s.ok && w.sent.length === 2 && w.sent[1].mail.text.includes("止めています"), "止めたときの控え");
+    s = await saveWatchWith(w.io, owner, 2, MWF, T0);
+    ok(!s.ok, "出していない番号のお子さんには、保存できない");
+    s = await saveWatchWith(w.io, owner, "1", MWF, T0);
+    ok(!s.ok, "番号の形がちがうときは、保存できない");
+    s = await saveWatchWith(w.io, owner, 0, { days: { "1": "23:00" }, length: 60 }, T0);
+    ok(!s.ok && !w.watches.has("dad"), "時刻のはばの外は、保存できない");
+    s = await saveWatchWith(w.io, rec("x", { key: KEY, mail: "p@example.com", trialEnds: iso(T0 + DAY) }), 0, MWF, T0);
+    ok(!s.ok && s.error.includes("お申し込み"), "申し込みの無い人は、保存できない");
+    // ほかの申し込みで決めた設定は、見せない
+    w.watches.set("dad", { userId: "dad", owner: "someone-else", config: MWF, updatedAt: iso(T0) });
+    kids = await watchKidsWith(w.io, owner, T0);
+    ok(!hasPlan(kids[0].config) && kids[1].config.paused === true, "ほかの申し込みで決めた設定は、設定ページに出さない");
+  }
+
+  // ---- お子さんの画面
+  {
+    const w = home();
+    const none = async () => null;
+    let v = await watchTodayWith(w.io, "kid", at(WED, "18:00"), none);
+    ok(v.member && v.plan === "月・水・金 19:00〜20:00" && v.today?.start === "19:00" && v.today.end === "20:00" && !v.today.entered && !v.today.over && !v.paused, "お子さんの画面：きょうの予定");
+    v = await watchTodayWith(w.io, "kid", at(WED, "19:05"), async () => at(WED, "19:01"));
+    ok(v.today?.entered === true, "いま席にいれば、入室と出す");
+    v = await watchTodayWith(w.io, "kid", at(WED, "20:30"), none);
+    ok(v.today?.over === true && v.today.entered === false, "予定が終わったあと");
+    v = await watchTodayWith(w.io, "kid", at("2027-01-14", "19:00"), none);
+    ok(v.member && v.today === null && v.plan !== "", "予定の無い日");
+    w.watches.set("kid", { userId: "kid", owner: "kid", config: { ...MWF, paused: true }, updatedAt: iso(T0) });
+    v = await watchTodayWith(w.io, "kid", at(WED, "18:00"), none);
+    ok(v.member && v.paused && v.today === null, "止めているあいだも、予定があることは見せる");
+    w.watches.set("kid", { userId: "kid", owner: "kid", config: EMPTY_WATCH, updatedAt: iso(T0) });
+    v = await watchTodayWith(w.io, "kid", at(WED, "18:00"), none);
+    ok(!v.member, "予定が無ければ、何も出さない");
+    v = await watchTodayWith(w.io, "nobody", at(WED, "18:00"), none);
+    ok(!v.member && v.plan === "", "設定の無い人には、何も出さない");
+    w.watches.set("kid", { userId: "kid", owner: "kid", config: MWF, updatedAt: iso(T0) });
+    w.plus.set("kid", rec("kid", { sub: sub("monthly", { status: "canceled" }), key: KEY, mail: "parent@example.com" }));
+    v = await watchTodayWith(w.io, "kid", at(WED, "18:00"), none);
+    ok(!v.member, "申し込みが終わったら、お子さんの画面にも出さない");
+  }
+
+  // ---- 週のまとめ
+  {
+    const w = home();
+    w.days.set("kid", { "2027-01-11": { plan: "19:00/60", enter: at("2027-01-11", "19:01"), daily: true }, "2027-01-13": { plan: "19:00/60", late: true, daily: true }, "2027-01-15": { plan: "19:00/60", enter: at("2027-01-15", "18:55"), daily: true }, "2027-01-18": { plan: "19:00/60" } });
+    const c = await watchWeekWith(w.io, "kid", "kid", "2027-01-11");
+    ok(c?.planned === 3 && c.entered === 2, `週の数え方：${JSON.stringify(c)}`);
+    ok((await watchWeekWith(w.io, "kid", "kid", "2027-01-04")) === null && (await watchWeekWith(w.io, "other", "kid", "2027-01-11")) === null && (await watchWeekWith(w.io, "kid", "nobody", "2027-01-11")) === null, "予定の無かった週・ほかの申し込み・設定の無い人は、行を出さない");
+    const facts = { days: 2, readN: 1, read: ["連立方程式"], tests: 0, minutes: 50 };
+    const span = { monday: "2027-01-11", sunday: "2027-01-17" };
+    const kid: WeekKid = { nick: "ソラ", facts, watch: c };
+    const m = weeklyMail([kid], span, KEY);
+    ok(m.text.includes("・見守りの予定：3回のうち、2回に入室") && m.text.indexOf("見守りの予定") < m.text.indexOf("学習した日"), `週のまとめに1行が入る：\n${m.text.split("――――――――")[0]}`);
+    ok(!weeklyMail([{ nick: "ソラ", facts }], span, KEY).text.includes("見守り") && !weeklyMail([{ nick: "ソラ", facts, watch: null }], span, KEY).text.includes("見守り"), "見守りの予定が無い人の週のまとめは、いままでどおり");
+    const empty = { days: 0, readN: 0, read: [], tests: 0, minutes: 0 };
+    ok(weeklyPlan([{ nick: "", facts: empty, watch: { planned: 3, entered: 0 } }], true) === "send" && weeklyPlan([{ nick: "", facts: empty, watch: null }], true) === "skip" && weeklyPlan([{ nick: "", facts: empty }], false) === "quiet", "見守りの予定があった週は、学習の記録が無くても送る");
+    const m0 = weeklyMail([{ nick: "", facts: empty, watch: { planned: 3, entered: 0 } }], span, KEY);
+    ok(m0.text.includes("・見守りの予定：3回のうち、0回に入室") && m0.text.includes("・この週の、学習の記録は、ありませんでした。"), "予定だけがあった週の文");
+  }
+
+  // ---- 見本と、書かない言葉
+  const samples = watchSamples();
+  ok(samples.length === 2 && samples.every((s) => !s.mail.text.includes("http") && !s.mail.text.includes("設定ページ") && s.mail.text.includes("ソラさん")), "見本には、リンクと設定ページの行が入らない");
+  const all = [...samples.map((s) => `${s.mail.subject}\n${s.mail.text}`)].join("\n");
+  ok(!/No\.?1|合格|成績が上が|最短|最速|塾|個別指導|オンライン自習室|ラーニング/.test(all), "見本に、書かない言葉が入っていない");
+  ok(WATCH.lateMin === 10 && WATCH.reportAfterMin === 10 && WATCH.earlyMin === 15, "時刻の決まり（未着10分・報告は終わりの10分後・15分前から入室）");
+
+  if (errors.length) {
+    console.error(`✗ ${errors.length}件`);
+    for (const e of errors) console.error("  - " + e);
+    process.exit(1);
+  }
+  console.log(`✓ 問題ありません（見守りの設定：未着のお知らせ ${WATCH.lateMin}分後・当日の報告 終わりの${WATCH.reportAfterMin}分後・入室は${WATCH.earlyMin}分前から／メールに正解の数は入らない）`);
+}
+void main();

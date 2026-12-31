@@ -91,7 +91,7 @@ for (const m of [m1, m2, q]) {
 }
 ok(m1.text.includes("点数や、お子さんが書いた文は、入れていません"), "何を入れていないかを書く");
 const s = sampleText();
-ok(s.includes("■ はる さん") && s.includes("・学習した日：5日") && !s.includes("設定ページ") && !s.includes("http") && WEEKLY_SAMPLE.kids[0].facts.read.length === 5, `保護者のページの見本：\n${s}`);
+ok(s.includes("■ ソラ さん") && s.includes("・学習した日：5日") && !s.includes("設定ページ") && !s.includes("http") && WEEKLY_SAMPLE.kids[0].facts.read.length === 5, `保護者のページの見本：\n${s}`);
 
 if (errors.length) {
   console.error(`✗ ${errors.length}件`);
