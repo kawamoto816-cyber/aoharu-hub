@@ -7,6 +7,7 @@ import { LectureFigure } from "@/components/lecture/Figure";
 import { SeasonLand } from "@/components/season/SeasonLand";
 import { TrackedLink } from "@/components/TrackedLink";
 import { topBooks, topCounts, topShelves } from "@/lib/learn/top";
+import { PlusHomeBar } from "@/components/plus/PlusHomeBar";
 import { PLUS } from "@/lib/plus/config";
 import { TOC_LIVE } from "@/lib/toc/flags";
 import { Covers } from "./Covers";
@@ -44,6 +45,8 @@ export function LearnTopPage({ place }: { place: "live" | "v2_preview" }) {
       <style>{motion}</style>
       <LegacyHashRedirect />
       <SeasonLand event="learn_top_view" id={place} />
+      {/* アオハル プラスルームの公開のあと：ログイン中の人には、いちばん上に「あなたの部屋へ」（ログインしていない人には出ない） */}
+      {TOC_LIVE.plusRoom && <PlusHomeBar />}
       <LearnTop
         shelves={shelves}
         books={books}

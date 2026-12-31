@@ -195,6 +195,8 @@ function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
           <button type="button" disabled={busy || !agree} onClick={() => run({ action: "upgrade", agree: true }, (d) => { merge(d, { family: (d.family as Family) ?? null }); setNote("家族プランに変更しました。控えのメールをお送りしました。"); })} className={`${btn} mt-2`}>
             家族プランに変える（確定）
           </button>
+          {/* 押せない理由は、ボタンのすぐ下に出す（押せないボタンだけがあると、何をすればいいか分からない。2026-12-31） */}
+          {!agree && <p className="m-0 mt-1.5 text-[12.5px] font-bold text-[#B42318]">上のチェックを入れると、押せます。</p>}
         </div>
       )}
 
@@ -404,6 +406,7 @@ function MailBox({ view }: { view: ParentView }) {
           <button type="button" disabled={busy || !agree || !email.trim()} onClick={send} className={`${btn} mt-3`}>
             {busy ? "お待ちください…" : "確認のメールを送る"}
           </button>
+          {!busy && (!email.trim() || !agree) && <p className="m-0 mt-1.5 text-[12.5px] font-bold text-[#B42318]">{!email.trim() && !agree ? "メールアドレスを入れて、チェックを入れると、押せます。" : !email.trim() ? "メールアドレスを入れると、押せます。" : "チェックを入れると、押せます。"}</p>}
         </div>
       )}
       {note && <p className={`m-0 mt-3 text-[14px] font-bold ${note.ok ? "text-[#11643A]" : "text-[#B3261E]"}`}>{note.text}</p>}
@@ -505,6 +508,7 @@ function Apply({ view }: { view: ParentView }) {
           <button type="button" disabled={busy || !agree} onClick={apply} className={`${btn} mt-3`}>
             {busy ? "お待ちください…" : "お支払いの画面へ進む"}
           </button>
+          {!busy && !agree && <p className="m-0 mt-1.5 text-[12.5px] font-bold text-[#B42318]">上のチェックを入れると、押せます。</p>}
           <p className={small}>いまログインしているアカウント（お子さんが使うアカウント）で、使えるようになります。お支払いの画面は、決済会社 Stripe のページです。カードの番号は、当社には保存されません。</p>
         </div>
       )}
@@ -556,7 +560,17 @@ export function ParentPage({ view }: { view: ParentView }) {
     <div className="mx-auto grid max-w-[760px] grid-cols-[minmax(0,1fr)] gap-4 text-[#15172B]">
       {view.preview && <p className="m-0 rounded-[12px] border border-dashed border-[#15172B] bg-[#FFFBE6] px-3 py-2 text-[12.5px] font-bold leading-relaxed">公開の前の確認用です。このページは、管理者にだけ見えています。ここからの申し込みは、本物のお支払いになります。</p>}
 
-      <Hero />
+      {/* いちばん上から、メールの登録（0円）と料金へ、1回で行けるように（下まで読まないと、何をすればいいか分からなかった。2026-12-31） */}
+      <Hero
+        jumps={
+          view.manage || view.confirm
+            ? undefined
+            : [
+                { href: "#mail", label: "0円で、メールアドレスを登録する ↓", primary: true },
+                { href: "#moushikomi", label: "料金を見る ↓" },
+              ]
+        }
+      />
 
       {view.paid?.state === "done" && (
         <p className="m-0 rounded-[14px] border-2 border-[#11643A] bg-[#E9F7EF] p-3 text-[14.5px] font-bold leading-relaxed" role="status">

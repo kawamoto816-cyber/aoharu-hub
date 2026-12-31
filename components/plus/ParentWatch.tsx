@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { SchedulePicker } from "@/components/station/Mimamori";
 import { PLUS } from "@/lib/plus/config";
-import { WATCH, hasPlan, toConfig, watchLabel, type WatchConfig } from "@/lib/plus/watch";
+import { WATCH, hasPlan, toConfig, watchLabel, watchTellKid, type WatchConfig } from "@/lib/plus/watch";
 import { KidHow, MailSamples, WatchLine } from "./ParentIntro";
 
 // アオハル プラスルームの、保護者の方の設定ページに出す「見守りの設定」（決まりは lib/plus/watch.ts）。
@@ -29,6 +29,38 @@ async function save(kid: number, config: WatchConfig): Promise<{ ok: boolean; da
   } catch {
     return { ok: false, data: { error: "通信できませんでした。電波のよいところで、もう一度おためしください。" } };
   }
+}
+
+/** お子さんに伝える文（予定が動いているときだけ）。コピーして、LINE などで送れるように */
+function TellKid({ config }: { config: WatchConfig }) {
+  const [copied, setCopied] = useState<"" | "ok" | "ng">("");
+  const text = watchTellKid(config);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied("ok");
+    } catch {
+      // コピーできない環境では、下の文を長押しして、えらんでもらう
+      setCopied("ng");
+    }
+  };
+  return (
+    <div className="mt-3 rounded-[10px] bg-[#F4F8FF] p-3">
+      <p className="m-0 text-[13px] font-black">お子さんに、伝えましょう</p>
+      <p className="m-0 mt-0.5 text-[12px] leading-relaxed text-[#5A5D73]">予定は、お子さんの画面（{PLUS.name}の部屋のいちばん上）にも出ます。下の文を、コピーして送れます。</p>
+      <pre className="m-0 mt-2 select-all overflow-x-auto whitespace-pre-wrap rounded-[8px] border border-[#C9CCE0] bg-white p-2.5 font-sans text-[13px] leading-[1.7] text-[#15172B]">{text}</pre>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={copy} className={sub}>
+          この文をコピーする
+        </button>
+        {copied && (
+          <span role="status" className={`text-[13px] font-bold ${copied === "ok" ? "text-[#11643A]" : "text-[#B3261E]"}`}>
+            {copied === "ok" ? "コピーしました。LINE やメールに、はりつけて送れます。" : "コピーできませんでした。上の文を長押しして、えらんでください。"}
+          </span>
+        )}
+      </div>
+    </div>
+  );
 }
 
 function Kid({ index, total, kid }: { index: number; total: number; kid: WatchKid }) {
@@ -83,6 +115,8 @@ function Kid({ index, total, kid }: { index: number; total: number; kid: WatchKi
         </div>
       )}
       {note && <p className={`m-0 mt-2 text-[13.5px] font-bold ${note.ok ? "text-[#11643A]" : "text-[#B3261E]"}`}>{note.text}</p>}
+      {/* 予定が動いているとき：お子さんに伝える文（予定を決めても、お子さんが知らなければ、入室は起きない） */}
+      {!draft && planned && !saved.paused && <TellKid config={saved} />}
     </li>
   );
 }

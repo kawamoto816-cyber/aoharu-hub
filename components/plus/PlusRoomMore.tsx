@@ -246,6 +246,8 @@ function TeikiEditor({ m, goal, saveGoal }: RoomProps) {
           <button type="button" onClick={create} disabled={!ready} className={`${pill} min-h-[44px] bg-[#FFE45C] shadow-[2px_2px_0_#15172B] disabled:opacity-50`}>
             目標を作る
           </button>
+          {/* 押せない理由（押せないボタンだけがあると、何をすればいいか分からない。2026-12-31） */}
+          {!ready && <p className="m-0 w-full text-[12.5px] font-bold text-[#15172B]">「テストの日」をえらぶと、押せます（範囲と目標点は、作ったあとで直せます）。</p>}
         </div>
       </section>
     );
@@ -310,6 +312,7 @@ function TeikiEditor({ m, goal, saveGoal }: RoomProps) {
               点を入れずに閉じる
             </button>
           </div>
+          {!Object.values(scores).some((v) => toPoint(v) !== null) && <p className="m-0 mt-1.5 text-[12.5px] font-bold text-[#15172B]">点を1つでも入れると、「学習歴にのせて、次の目標へ」が押せます。</p>}
         </div>
       ) : (
         <>

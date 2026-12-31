@@ -2,7 +2,7 @@
 //   npx tsx scripts/check-plus-watch.ts
 import type { Mail } from "../lib/plus/mail";
 import type { PlusRecord, PlusSub } from "../lib/plus/rules";
-import { EMPTY_WATCH, WATCH, checkWatch, hasPlan, watchKidIds, watchLabel, watchLinked, watchOn, watchSamples, type WatchConfig, type WatchRecord, WATCH_HOW_IN, WATCH_ROOM_URL } from "../lib/plus/watch";
+import { EMPTY_WATCH, WATCH, checkWatch, hasPlan, watchKidIds, watchLabel, watchLinked, watchOn, watchSamples, type WatchConfig, type WatchRecord, WATCH_HOW_IN, WATCH_ROOM_URL, watchTellKid } from "../lib/plus/watch";
 import { allowedWith, runWatchWith, saveWatchWith, watchKidsWith, watchSeatWith, watchTodayWith, watchWeekWith, type WatchIO } from "../lib/plus/watch-core";
 import { weeklyMail, weeklyPlan, type WeekKid } from "../lib/plus/weekly";
 import type { CycleFact, DayState, LogFact } from "../lib/station/mimamori";
@@ -334,6 +334,43 @@ async function main() {
     ok(r.daily === 1 && !!m && m.subject.includes("お子さん") && !m.subject.includes("入室の記録なし") && m.text.includes("入室：19:02") && m.text.includes("集中：25分"), `ニックネームなし：当日の報告は「お子さん」で、入室と集中が入る（${m?.subject ?? "なし"}）`);
   }
 
+  // ---- 同じ日に、保護者の方が予定を変えたとき：新しい予定として、はじめから見る（前の予定の報告・入室を、引きつがない）
+  {
+    const w = home();
+    // 19:00〜20:00 の予定：入室が無く、未着のお知らせと当日の報告（入室の記録なし）が出た
+    await runWatchWith(w.io, at(WED, "19:10"));
+    await runWatchWith(w.io, at(WED, "20:10"));
+    ok(w.sent.length === 2 && w.days.get("kid")?.[WED]?.daily === true, "前の予定：未着のお知らせと当日の報告を送った");
+    // そのあと、同じ日の 20:30〜21:00 に変えた
+    w.watches.set("kid", { userId: "kid", owner: "kid", config: { days: { 3: "20:30" }, length: 30, paused: false }, updatedAt: iso(T0) });
+    const v = await watchTodayWith(w.io, "kid", at(WED, "20:20"), async () => null);
+    ok(v.today?.start === "20:30" && v.today.entered === false, "予定を変えた直後：お子さんの画面は、新しい予定で「まだ」");
+    w.present.set("kid", at(WED, "20:32"));
+    let r = await runWatchWith(w.io, at(WED, "20:35"));
+    const st1 = w.days.get("kid")?.[WED];
+    ok(r.checked === 1 && st1?.plan === "20:30/30" && st1.enter === at(WED, "20:32") && st1.late === undefined && st1.daily === undefined && w.sent.length === 2, "新しい予定：入室を記録し、前の予定の「送った」は引きつがない");
+    w.present.delete("kid");
+    w.cycles.set("kid", [{ atMs: at(WED, "20:32"), focusSec: 25 * 60, completed: true }]);
+    r = await runWatchWith(w.io, at(WED, "21:10"));
+    const m2 = w.sent[2]?.mail;
+    ok(r.daily === 1 && w.sent.length === 3 && !!m2 && !m2.subject.includes("入室の記録なし") && m2.text.includes("20:30〜21:00") && m2.text.includes("入室：20:32"), `新しい予定の当日の報告が、もう1通とどく（${m2?.subject ?? "なし"}）`);
+    r = await runWatchWith(w.io, at(WED, "21:15"));
+    ok(w.sent.length === 3, "新しい予定の当日の報告も、1回だけ");
+  }
+  {
+    // 前の予定で入室していた日に、予定を変えた：前の入室を、新しい予定の入室として出さない
+    const w = home();
+    w.present.set("kid", at(WED, "19:01"));
+    await runWatchWith(w.io, at(WED, "19:05"));
+    ok(w.days.get("kid")?.[WED]?.enter === at(WED, "19:01"), "前の予定：入室を記録した");
+    w.present.delete("kid");
+    w.watches.set("kid", { userId: "kid", owner: "kid", config: { days: { 3: "20:30" }, length: 30, paused: false }, updatedAt: iso(T0) });
+    const v = await watchTodayWith(w.io, "kid", at(WED, "20:20"), async () => null);
+    ok(v.today?.entered === false, "予定を変えたあと：前の予定の入室は、新しい予定の入室にしない");
+    const r = await runWatchWith(w.io, at(WED, "20:40"));
+    ok(r.late === 1 && w.sent[w.sent.length - 1].mail.subject.includes("未着のお知らせ") && w.sent[w.sent.length - 1].mail.subject.includes("20:30"), "新しい予定に入室が無ければ、未着のお知らせが出る");
+  }
+
   // ---- 週のまとめ
   {
     const w = home();
@@ -358,6 +395,10 @@ async function main() {
   // 見本に出してよいリンクは、自習室の場所（だれでも開けるページ）だけ。設定ページのリンク（鍵つき）は、出さない
   ok(samples.length === 2 && samples.every((s) => !s.mail.text.replaceAll(WATCH_ROOM_URL, "").includes("http") && !s.mail.text.includes("/plus/hogosha") && !s.mail.text.includes("設定ページ") && s.mail.text.includes("ソラさん")), "見本には、設定ページのリンクと行が入らない");
   ok(samples[0].mail.text.includes(WATCH_HOW_IN), "未着のお知らせの見本に、お子さんの入り方が入る");
+  {
+    const tell = watchTellKid(MWF);
+    ok(tell.startsWith("月・水・金 19:00〜20:00は、自習の時間にしよう。") && tell.includes("「自習室に入る」") && tell.includes("「集中をはじめる」") && tell.includes(WATCH_ROOM_URL) && !/円|料金|申し込/.test(tell), `お子さんに伝える文（予定・ボタンの名前・自習室の場所。値段は書かない）：${tell}`);
+  }
   const all = [...samples.map((s) => `${s.mail.subject}\n${s.mail.text}`)].join("\n");
   ok(!/No\.?1|合格|成績が上が|最短|最速|塾|個別指導|オンライン自習室|ラーニング/.test(all), "見本に、書かない言葉が入っていない");
   ok(WATCH.lateMin === 10 && WATCH.reportAfterMin === 10 && WATCH.earlyMin === 15, "時刻の決まり（未着10分・報告は終わりの10分後・15分前から入室）");

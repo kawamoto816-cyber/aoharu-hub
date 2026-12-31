@@ -107,6 +107,14 @@ export const WATCH_HOW_IN = `入り方：お子さんのアカウントでログ
 /** 何を「入室」と数えるか（入室の記録がなかった日の報告に添える） */
 export const WATCH_WHAT_COUNTS = "入室と数えるのは、予定の時間に、自習室で「集中をはじめる」を押したときです（自習室のページを開いただけでは、入室になりません）。";
 
+/**
+ * 保護者の方が、お子さんに伝える文（設定ページで、コピーして LINE などで送れる。2026-12-31）。
+ * 予定を決めても、お子さんが知らなければ、入室は起きない。伝える手間を、できるだけ小さくする。値段は書かない。
+ */
+export function watchTellKid(c: WatchConfig): string {
+  return [`${watchLabel(c)}は、自習の時間にしよう。`, `アオハルにログインして、「あなたの部屋」→「自習室に入る」→ やることを書いて「集中をはじめる」を押してね。`, `自習室：${WATCH_ROOM_URL}`].join("\n");
+}
+
 /** 未着のお知らせ */
 export function watchLateMail(nick: string, s: Session, nowMs: number, key: string): Mail {
   return {

@@ -15,7 +15,8 @@ import { FigGoal, FigMail, FigSave, MailMark, StepIcon, type IconName } from "./
 const card = "min-w-0 rounded-[16px] border border-[#C9CCE0] bg-white p-4 sm:p-5";
 const h2 = "m-0 text-[18px] font-black leading-snug text-[#15172B]";
 
-export function Hero() {
+/** jumps＝このページの中の近道（いちばん上から、メールの登録や料金へ、1回で行けるように。設定ページを開いているときは、出さない） */
+export function Hero({ jumps }: { jumps?: { href: string; label: string; primary?: boolean }[] }) {
   return (
     <header>
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">保護者の方へ</p>
@@ -27,6 +28,15 @@ export function Hero() {
         <li className="rounded-full border-[1.5px] border-[#15172B] bg-white px-3 py-1">いつでも解約</li>
       </ul>
       <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]">授業・ドリル・模試は、申し込みがなくても使えます（無料。一部の機能は有料です）。</p>
+      {jumps && jumps.length > 0 && (
+        <p className="m-0 mt-3 flex flex-wrap gap-2">
+          {jumps.map((j) => (
+            <a key={j.href} href={j.href} className={`inline-flex min-h-[44px] items-center rounded-full border-2 border-[#15172B] px-4 text-[13.5px] font-black text-[#15172B] no-underline ${j.primary ? "bg-[#FFE45C] shadow-[3px_3px_0_#15172B]" : "bg-white"}`}>
+              {j.label}
+            </a>
+          ))}
+        </p>
+      )}
     </header>
   );
 }

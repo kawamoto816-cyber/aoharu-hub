@@ -108,6 +108,11 @@ export interface WatchRun {
   cut: boolean;
 }
 
+/** その日の予定の印（始める時刻と長さ。「19:00/60」の形）。日ごとの記録の plan と、送った印の名前に使う */
+function planKeyOf(date: string, c: WatchConfig, length: number): string {
+  return `${c.days[new Date(`${date}T00:00:00Z`).getUTCDay()] ?? ""}/${length}`;
+}
+
 /**
  * きょうの予定を見て、入室の記録・未着のお知らせ・当日の報告を出す。何度呼ばれても、同じメールは1回だけ。
  * budgetMs：この時間をすぎたら、残りは次の回に回す（未着のお知らせは予定の終わりまで、当日の報告は3時間、送れる）。
@@ -141,7 +146,10 @@ export async function runWatchWith(io: WatchIO, nowMs: number, budgetMs = 25_000
       const win = enterWindow(s);
       const days = await io.days(w.userId);
       const before = days[today] ?? {};
-      const st: DayState = { ...before, plan: before.plan ?? `${w.config.days[new Date(`${today}T00:00:00Z`).getUTCDay()] ?? ""}/${s.length}` };
+      const planKey = planKeyOf(today, w.config, s.length);
+      // きょうの予定が、途中で変わったとき（保護者の方が、設定ページで時刻や長さを変えた）は、新しい予定として、はじめから見る。
+      // 前の予定で送ったお知らせ・報告や、前の予定の入室を、新しい予定のものとして数えない（2026-12-31：同じ日に時刻を変えると、当日の報告が届かなかった）
+      const st: DayState = before.plan && before.plan !== planKey ? { plan: planKey } : { ...before, plan: planKey };
       // いま席にいるか（集中の記録は、終わってから届くので、席にいるのを見たら入室と数える）
       if (st.enter === undefined && nowMs <= reportAt(s)) {
         present ??= await io.present(nowMs);
@@ -156,8 +164,8 @@ export async function runWatchWith(io: WatchIO, nowMs: number, budgetMs = 25_000
         let nick: string | null = null;
         const nickOf = async () => (nick ??= await io.nick(w.userId));
         for (const a of dueActions(nowMs, s, st, st.enter !== undefined)) {
-          // 記録の保存に失敗した回があっても、同じメールを二度送らないための印
-          const mark = `watch:${w.userId}:${today}:${a}`;
+          // 記録の保存に失敗した回があっても、同じメールを二度送らないための印（予定ごと。同じ日に予定を変えたら、新しい予定のぶんは、また1回ずつ送れる）
+          const mark = `watch:${w.userId}:${today}:${planKey}:${a}`;
           if (!(await io.claim(mark))) {
             if (a === "late") st.late = true;
             else st.daily = true;
@@ -240,7 +248,9 @@ export async function watchTodayWith(io: WatchIO, userId: string, nowMs: number,
   if (!s) return { ...base, today: null };
   const start = rec.config.days[new Date(`${date}T00:00:00Z`).getUTCDay()]!;
   const end = new Date(s.endMs + 9 * HOUR).toISOString().slice(11, 16);
-  let entered = (await io.days(userId))[date]?.enter !== undefined;
+  // 日ごとの記録の入室は、いまの予定のものだけを数える（同じ日に予定が変わったら、前の予定の入室は、新しい予定の入室ではない）
+  const day = (await io.days(userId))[date];
+  let entered = day?.enter !== undefined && (!day.plan || day.plan === planKeyOf(date, rec.config, s.length));
   // 定時の処理（5分ごと）がまだ見ていなくても、いま席にいれば、入室と出す
   if (!entered && nowMs >= enterWindow(s).from && nowMs <= s.endMs) {
     const since = await presentSince();
