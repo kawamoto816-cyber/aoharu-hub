@@ -14,6 +14,8 @@ import { KINDAI } from "@/lib/learn/kindai";
 import { CHISEIGAKU } from "@/lib/learn/chiseigaku";
 import { KOKUSAI } from "@/lib/learn/kokusai";
 import { GENDAI } from "@/lib/learn/gendai";
+import { TOC_LIVE } from "@/lib/toc/flags";
+import { PLUS } from "@/lib/plus/config";
 
 // /learn/apply: アオハルラーンの「APPLY 選ばれる力」(総合型選抜・推薦入試・就活の棚)。スキル盤と、次に進むカード。
 // 表は5つの領域 (自分を知る・志望校を知る・書く・話す・教養・時事) の各20枚。
@@ -45,7 +47,7 @@ export default function LearnHome() {
             図解で覚えて、三択で確かめて、アプリで試す。試したカードはスキル盤で青く光ります。「自分を知る」「志望校を知る」「書く：志望理由書」「書く：小論文」「話す：面接」「教養・時事」の各20枚があります。
           </p>
           <ul className="m-0 mt-5 list-none space-y-2 p-0 text-[14px]">
-            {["登録なし・無料で全部読める", "無料登録すると、進み具合をアカウントに保存", "総合型選抜の本の著者が監修"].map((t) => (
+            {["登録なし・無料で全部読める", TOC_LIVE.plusRoom ? `登録すると、お試し（${PLUS.trialDays}日）のあいだ、進み具合をアカウントに保存` : "無料登録すると、進み具合をアカウントに保存", "総合型選抜の本の著者が監修"].map((t) => (
               <li key={t} className="flex gap-2">
                 <span className="font-black text-[#1533B8]">✓</span>
                 {t}
