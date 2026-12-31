@@ -151,14 +151,22 @@ function Status({ st }: { st: ReturnType<typeof myStats> }) {
 
 function Timer({ s, now }: { s: RoomState; now: number }) {
   if (s.running) return <Focus s={s} now={now} />;
-  if (s.pending) return <Look s={s} />;
+  if (s.pending) return <Look s={s} now={now} />;
   if (s.restUntil) return <Rest s={s} now={now} />;
   return <Setup s={s} />;
 }
 
+/** 「やること」の、いちばん短い長さ。「宿題」「数学」の2字で始められるように（2026-12-31 じゅんさんの指摘。前は4字） */
+const PLAN_MIN = 2;
+/** 1回で入れられる「やること」（書くのが手間で、始められない、を減らす） */
+const PLAN_PICKS = ["宿題", "テスト勉強", "授業の復習"];
+
 function Setup({ s }: { s: RoomState }) {
   const [plan, setPlan] = useState("");
-  const ok = plan.trim().length >= 4;
+  const ok = plan.trim().length >= PLAN_MIN;
+  // 前の回の「やること」（書き直さなくても、1回で入れられるように。2026-12-31）
+  const last = (s.cycles[0]?.plan ?? "").trim();
+  const picks = [...(last.length >= PLAN_MIN && !PLAN_PICKS.includes(last) ? [last] : []), ...PLAN_PICKS];
   return (
     <section aria-labelledby="room-timer" className={`${box} bg-white`}>
       <h2 id="room-timer" className="m-0 scroll-mt-24 text-[18px] font-black">
@@ -189,6 +197,21 @@ function Setup({ s }: { s: RoomState }) {
           placeholder="例：二次関数の単元模試を1回解いて、まちがいを直す"
         />
       </label>
+      {/* 押すと、そのまま入る（前の回のやることが、いちばん左） */}
+      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+        <span className="text-[12px] font-bold text-[#5A5D73]">押して入れる：</span>
+        {picks.map((x, i) => (
+          <button key={x} type="button" onClick={() => setPlan(x)} aria-pressed={plan.trim() === x} className={`max-w-full cursor-pointer truncate rounded-full border-[1.5px] border-[#15172B] px-3 py-1.5 text-left text-[12.5px] font-bold text-[#15172B] ${plan.trim() === x ? "bg-[#DCE4FF]" : "bg-[#F7F6F1]"}`}>
+            {i === 0 && x === last ? `前と同じ：${x}` : x}
+          </button>
+        ))}
+      </div>
+      {/* 押せない理由は、ボタンのすぐ上に、目立つように出す（前は、ボタンの下に小さく出していて、気づきにくかった） */}
+      {!ok && (
+        <p role="status" className={`m-0 mt-2 text-[13px] font-bold ${plan.trim().length > 0 ? "text-[#B42318]" : "text-[#3A3D55]"}`}>
+          {plan.trim().length > 0 ? `あと${PLAN_MIN - plan.trim().length}字で、始められます（${PLAN_MIN}字以上）。` : `「やること」を${PLAN_MIN}字以上書く（または、上のボタンを押す）と、始められます。`}
+        </p>
+      )}
       <button
         type="button"
         disabled={!ok}
@@ -198,7 +221,6 @@ function Setup({ s }: { s: RoomState }) {
         集中をはじめる
       </button>
       <FromCourse onPick={setPlan} />
-      {!ok && <p className="m-0 mt-1 text-[12px] text-[#5A5D73]">やることを4字以上書くと始められます</p>}
       <div className="mt-3">
         <Ambience />
       </div>
@@ -261,13 +283,32 @@ function Focus({ s, now }: { s: RoomState; now: number }) {
   );
 }
 
-function Look({ s }: { s: RoomState }) {
+function Look({ s, now }: { s: RoomState; now: number }) {
   const p = s.pending!;
   const [reflect, setReflect] = useState<Reflect | null>(null);
   const [note, setNote] = useState("");
   const g = gainsOf(p.running.snap, takeSnap());
   const night = isNight(new Date(p.running.startAt));
   const pts = pointsOf(g, p.completed);
+  const rest = modeOf(p.running.mode).rest;
+  // 終わってから、休憩の時間より長くたっているとき（あとでページを開き直したとき など）は、休憩をはさまない（もう休んでいるので）
+  const late = now > 0 && now - p.endAt >= rest * 60_000;
+  /** ふり返りを記録する。skipRest＝休憩をはさまずに、次の集中をはじめられる状態にする（2026-12-31：ふり返りが残っていると、次の「集中をはじめる」が見つからない、という指摘） */
+  const save = (skipRest: boolean) => {
+    if (!reflect) return;
+    const r = p.running;
+    // 直前コースの今日のやることを「できた」なら、コースの計画にもチェックを入れる
+    if (reflect === "できた") checkCourseTask(r.plan);
+    updateRoom((v) => ({
+      ...v,
+      pending: null,
+      restUntil: skipRest ? null : Date.now() + rest * 60_000,
+      cycles: [
+        { id: newCycleId(), at: new Date(r.startAt).toISOString(), mode: r.mode, plan: r.plan, focusSec: Math.round((p.endAt - r.startAt) / 1000), completed: p.completed, reflect, note: note.trim(), gains: { solved: g.solved, correct: g.correct, units: g.units, mathCorrect: g.mathCorrect }, points: pts, night },
+        ...v.cycles,
+      ].slice(0, 500),
+    }));
+  };
   return (
     <section aria-labelledby="room-timer" className={`${box} bg-white`}>
       <h2 id="room-timer" className="m-0 scroll-mt-24 text-[18px] font-black">
@@ -292,28 +333,18 @@ function Look({ s }: { s: RoomState }) {
         {g.solved === 0 && <span className="mt-0.5 block text-[12px] text-[#5A5D73]">このサイクルでは問題を解いた記録がありませんでした。次は自習ホームで1問から。</span>}
         {night && <span className="mt-0.5 block text-[12px] font-bold text-[#B42318]">23時〜5時に始めたので、ランキングには数えません。</span>}
       </p>
-      <button
-        type="button"
-        disabled={!reflect}
-        onClick={() => {
-          const r = p.running;
-          const rest = modeOf(r.mode).rest;
-          // 直前コースの今日のやることを「できた」なら、コースの計画にもチェックを入れる
-          if (reflect === "できた") checkCourseTask(r.plan);
-          updateRoom((v) => ({
-            ...v,
-            pending: null,
-            restUntil: Date.now() + rest * 60_000,
-            cycles: [
-              { id: newCycleId(), at: new Date(r.startAt).toISOString(), mode: r.mode, plan: r.plan, focusSec: Math.round((p.endAt - r.startAt) / 1000), completed: p.completed, reflect: reflect!, note: note.trim(), gains: { solved: g.solved, correct: g.correct, units: g.units, mathCorrect: g.mathCorrect }, points: pts, night },
-              ...v.cycles,
-            ].slice(0, 500),
-          }));
-        }}
-        className={`${btn} mt-3 w-full bg-[#FFE45C]`}
-      >
-        記録して休憩へ
-      </button>
+      {/* 記録したあとの行き先：休憩（5分・10分）か、すぐ次の集中。時間がたってから記録するときは、休憩をはさまない */}
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        {!late && (
+          <button type="button" disabled={!reflect} onClick={() => save(false)} className={`${btn} w-full bg-[#FFE45C]`}>
+            記録して休憩へ
+          </button>
+        )}
+        <button type="button" disabled={!reflect} onClick={() => save(true)} className={`${btn} w-full ${late ? "bg-[#FFE45C] sm:col-span-2" : "bg-white"}`}>
+          記録して、次の集中へ
+        </button>
+      </div>
+      {!reflect && <p className="m-0 mt-1.5 text-[12.5px] font-bold text-[#3A3D55]">上の3つから1つえらぶと、押せます。記録すると、次の「集中をはじめる」が出ます。</p>}
     </section>
   );
 }

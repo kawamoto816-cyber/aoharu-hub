@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { hmLabel } from "@/lib/station/mimamori";
+import { useRoom } from "@/lib/station/room";
 import { SEATED_EVENT } from "./useLiveRoom";
 
 // 自由席（無料の自習室）の画面に、見守りコースを使っている人にだけ出す「きょうの予定」（2026-12-28）。
@@ -22,6 +23,20 @@ export interface View {
 }
 
 const EVERY_MS = 2 * 60 * 1000;
+
+/**
+ * 下のタイマーが、いま出している画面（components/station/AoharuRoom.tsx の Timer）。
+ * setup＝やることを書いて始める／focus＝集中している／look＝前の集中のふり返りが残っている／rest＝休憩。
+ * 帯の「やり方」を、いま見えているボタンの名前で書くために使う（2026-12-31：ふり返りが残っていて、「集中をはじめる」が見つからなかった）。
+ */
+export type TimerPhase = "setup" | "focus" | "look" | "rest";
+
+const HOW: Record<TimerPhase, string> = {
+  setup: "やり方：下のタイマーで「やること」を書いて、「集中をはじめる」を押します。ニックネームは、決めなくても記録されます。",
+  look: "いま、下のタイマーには、前の集中の「ふり返り」が残っています。「できた・半分できた・できなかった」から1つえらんで「記録して、次の集中へ」を押すと、「集中をはじめる」が出ます。",
+  rest: "いま、下のタイマーは「休憩」です。「休憩を終えて、次のサイクルへ」を押すと、「集中をはじめる」が出ます。",
+  focus: "集中しています。入室は、1分ほどで記録されます（この帯が「✓ きょうの入室を記録しました」に変わります）。",
+};
 
 const noSub = () => () => undefined;
 /** あなたの部屋（アオハル プラスルーム）の「自習室に入る」から来たか（/station/room?from=plus） */
@@ -48,6 +63,9 @@ export function MimamoriToday() {
   const { isLoaded, isSignedIn } = useAuth();
   const [v, setV] = useState<View | null>(null);
   const fromPlus = useSyncExternalStore(noSub, fromPlusNow, () => false);
+  // 下のタイマーと同じ、この端末の状態を読む
+  const room = useRoom();
+  const phase: TimerPhase = room.running ? "focus" : room.pending ? "look" : room.restUntil ? "rest" : "setup";
 
   useEffect(() => {
     if (!isLoaded || !isSignedIn) return;
@@ -83,13 +101,13 @@ export function MimamoriToday() {
   return (
     <>
       {back && <BackToPlus />}
-      {v ? <TodayStrip v={v} /> : null}
+      {v ? <TodayStrip v={v} phase={phase} /> : null}
     </>
   );
 }
 
-/** 帯の見た目（読みこみと分けてある：画面の確認で、見え方だけを確かめられるように） */
-export function TodayStrip({ v }: { v: View }) {
+/** 帯の見た目（読みこみと分けてある：画面の確認で、見え方だけを確かめられるように）。phase＝下のタイマーが、いま出している画面 */
+export function TodayStrip({ v, phase = "setup" }: { v: View; phase?: TimerPhase }) {
   if (!v.member) return null;
   const t = v.today;
   const span = t ? `${hmLabel(t.start)}〜${hmLabel(t.end)}` : "";
@@ -109,11 +127,7 @@ export function TodayStrip({ v }: { v: View }) {
                   ? `きょうの予定（${span}）は、終わりました`
                   : `きょうの自習は ${span}。「集中をはじめる」を押すと、入室になります`}
         </p>
-        {!v.paused && t && !t.entered && !t.over && (
-          <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed">
-            やり方：下のタイマーで「やること」を書いて、「集中をはじめる」を押します。ニックネームは、決めなくても記録されます。
-          </p>
-        )}
+        {!v.paused && t && !t.entered && !t.over && <p className="m-0 mt-1 text-[13px] font-bold leading-relaxed">{HOW[phase]}</p>}
         <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#3A3D55]">
           おうちの人が決めた予定です{v.plan ? `（${v.plan}）` : ""}。
           {v.paused ? "おうちの人が再開すると、入室の時刻・集中した時間・解いた問題の数・単元の名前が届きます。" : "おうちの人に届くのは、入室の時刻・集中した時間・解いた問題の数・単元の名前です。予定の時刻に入室がないときも、お知らせが届きます。"}
