@@ -292,7 +292,7 @@ None of this means that averages should be thrown away. A doctor who knows the a
 The next time you read that the average worker, student, or customer wants this or that, it is worth asking a simple question: how far from the average are the people it is supposed to describe?`, "The Trouble with Averages"), [
     W("wa", 3, R, "下線部(A)を日本語に訳せ。", { max: 120, unit: "字" }, "大きな集団が一つの数字で言い表されるときはいつでも、その集団について何か本当のことが得られ、そのひとりひとりについての何か本当のことが失われる。",
       [["Whenever を「～するときはいつでも」と訳している", 4, ["いつでも", "たびに"]], ["is described by a single number を訳している", 4, ["一つの数字", "1つの数字"]], ["gained と lost の対比を訳している", 4, ["得られ", "失われ"]]],
-      "something is gained と something is lost の対", "接続詞|{{Whenever}}＝～するときはいつでも。", "対|the group について{{得る}}／each of its members について{{失う}}。"),
+      "gained（得る）と lost（失う）の対", "接続詞|{{Whenever}}＝～するときはいつでも。", "対|the group について{{得る}}／each of its members について{{失う}}。"),
     W("wb", 3, R, "下線部(B)を日本語に訳せ。", { max: 120, unit: "字" }, "平均が悪い主人になるのは、それがちがいから計算されたものだということを私たちが忘れ、そのちがいを誤りとしてあつかい始めるときだけである。",
       [["only when を「～するときだけ」と訳している", 4, ["ときだけ", "場合だけ", "かぎ"]], ["it was calculated from differences を訳している", 4, ["計算"]], ["treat those differences as errors を訳している", 4, ["誤り", "まちがい"]]],
       "only when A and B＝AしてBするときだけ", "骨組み|It becomes a bad master {{only when}} we forget … and begin …。", "語法|treat A {{as}} B＝AをBとしてあつかう。"),
