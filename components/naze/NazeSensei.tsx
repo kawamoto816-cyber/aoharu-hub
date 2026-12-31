@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { MAX_EXCHANGES, MAX_INPUT, lines, type NazeGuide, type NazeResponse, type NazeTurn } from "@/lib/naze";
 import { SOS_LINE, needsSos, sosLine } from "@/lib/oshieru/safety";
+import { AI_TIER_LABEL, limitCopy } from "@/lib/plus/ai-rules";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // なぜなぜ先生（問い返しで考えさせるAI）。図解レクチャーの単元ページの下に置く入口と、小さな対話欄。
 // 生徒の「ここがわからない」に、AIは答えを言わずに問いを返す。3回つまったら、その単元の節の見出しとリンクだけを出す。
@@ -11,15 +13,18 @@ import { SOS_LINE, needsSos, sosLine } from "@/lib/oshieru/safety";
 
 type Phase = "closed" | "intro" | "chat" | "ended" | "sos" | "limit";
 type Msg = NazeTurn & { guide?: NazeGuide };
-type Status = { configured: boolean; remaining: number; limit: number; tier: string } | null;
+type Status = { configured: boolean; remaining: number; limit: number; tier: string; per?: "day" | "month" } | null;
+type Cap = { limit: number; per: "day" | "month" } | null;
 
-const TIER_LABEL: Record<string, string> = { guest: "登録なし", free: "無料登録", pro: "Pro", max: "Max" };
+const TIER_LABEL: Record<string, string> = AI_TIER_LABEL;
 const btn = "flex min-h-[48px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] px-4 text-[16px] font-black no-underline active:translate-y-0.5 disabled:opacity-50";
 
 export function NazeSensei({ unit, low, className = "" }: { unit: string; low: boolean; className?: string }) {
   const [phase, setPhase] = useState<Phase>("closed");
   const [mock, setMock] = useState(false);
   const [status, setStatus] = useState<Status>(null);
+  // 回数をつかいきったときの、サーバーの答え（何回の上限か・1日の分か月の分か）
+  const [cap, setCap] = useState<Cap>(null);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [session, setSession] = useState<string>();
   const [input, setInput] = useState("");
@@ -64,6 +69,15 @@ export function NazeSensei({ unit, low, className = "" }: { unit: string; low: b
   const notConfigured = !mock && status !== null && !status.configured;
   const noneLeft = !mock && status !== null && status.configured && status.remaining <= 0;
   const said = msgs.filter((m) => m.role === "student").length;
+  // 回数をつかいきったときの文。プラスルームの公開のあとは、その人の回数だけを言う（lib/plus/ai-rules.ts）
+  const lim = limitCopy({
+    live: TOC_LIVE.plusRoom,
+    low,
+    legacy: "なぜなぜ先生は、会話を始めた回を数えています。登録なしは1日5回、無料登録は1日10回、Pro・Maxは1日30回までです。",
+    what: "なぜなぜ先生は、会話を始めた回を数えています。",
+    limit: cap?.limit ?? status?.limit ?? 0,
+    per: cap?.per ?? status?.per ?? "day",
+  });
 
   async function send(raw?: string) {
     const text = (raw ?? input).trim().slice(0, MAX_INPUT);
@@ -86,7 +100,7 @@ export function NazeSensei({ unit, low, className = "" }: { unit: string; low: b
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ unit, turns: list.map(({ role, text }) => ({ role, text })), session, mock: mock || undefined }),
       });
-      const j = (await res.json()) as NazeResponse & { error?: string };
+      const j = (await res.json()) as NazeResponse & { error?: string; limit?: number; per?: string };
       if (!res.ok) {
         if (j.error === "not_configured") {
           setStatus((s) => ({ ...(s ?? { remaining: 0, limit: 0, tier: "guest" }), configured: false }));
@@ -95,6 +109,7 @@ export function NazeSensei({ unit, low, className = "" }: { unit: string; low: b
           return;
         }
         if (res.status === 429) {
+          setCap({ limit: typeof j.limit === "number" ? j.limit : (status?.limit ?? 0), per: j.per === "month" ? "month" : "day" });
           setPhase("limit");
           return;
         }
@@ -160,8 +175,8 @@ export function NazeSensei({ unit, low, className = "" }: { unit: string; low: b
 
       {phase === "limit" ? (
         <div className="mt-3 rounded-[14px] bg-[#F7F6F1] p-3">
-          <p className="m-0 text-[16px] font-black">{low ? "きょうの かいすうを つかいきりました" : "きょうの回数をつかいきりました"}</p>
-          <p className="m-0 mt-1.5 text-[13.5px] leading-relaxed text-[#3A3D55]">なぜなぜ先生は、会話を始めた回を数えています。登録なしは1日5回、無料登録は1日10回、Pro・Maxは1日30回までです。</p>
+          <p className="m-0 text-[16px] font-black">{lim.title}</p>
+          <p className="m-0 mt-1.5 text-[13.5px] leading-relaxed text-[#3A3D55]">{lim.note}</p>
         </div>
       ) : notConfigured ? (
         <div className="mt-3 rounded-[14px] bg-[#F7F6F1] p-3">
@@ -265,10 +280,10 @@ export function NazeSensei({ unit, low, className = "" }: { unit: string; low: b
               </div>
               {!mock && status?.configured && said === 0 && (
                 <p className="m-0 text-center text-[12px] text-[#5A5D73]">
-                  {TIER_LABEL[status.tier] ?? ""}：きょうあと {status.remaining} 回（会話を始めた回を数えます）
+                  {TIER_LABEL[status.tier] ?? ""}：{status.per === "month" ? "今月" : "きょう"}あと {status.remaining} 回（会話を始めた回を数えます）
                 </p>
               )}
-              {noneLeft && <p className="m-0 text-center text-[13px] font-bold text-[#B42318]">きょうの回数をつかいきりました。</p>}
+              {noneLeft && <p className="m-0 text-center text-[13px] font-bold text-[#B42318]">{status?.per === "month" ? "今月" : "きょう"}の回数をつかいきりました。</p>}
             </div>
           )}
 

@@ -9,6 +9,7 @@ import { mockJudge } from "@/lib/koe/mock";
 import { keyPoints } from "@/lib/koe/points";
 import { isLowUnit } from "@/lib/naze";
 import { getNazeViewer } from "@/lib/naze/limits";
+import { budgetTier } from "@/lib/plus/ai-rules";
 import { isAbusive, needsSos } from "@/lib/oshieru/safety";
 
 // 声で説明（ファインマン法・試作）のサーバーの窓口。受け取るのは起こした文字だけ（音声は受けない）。説明の文は保存しない・ログに出さない。
@@ -26,9 +27,9 @@ const ok = (r: KoeResponse) => NextResponse.json(r, { headers: NO_STORE });
 
 export async function GET(req: Request) {
   const viewer = await getNazeViewer(req);
-  const { limit, remaining } = await koeRemaining(viewer);
+  const { limit, remaining, per } = await koeRemaining(viewer);
   const provider = koeProvider();
-  return NextResponse.json({ configured: koeConfigured(provider), provider, tier: viewer.tier, remaining, limit }, { headers: NO_STORE });
+  return NextResponse.json({ configured: koeConfigured(provider), provider, tier: viewer.tier, remaining, limit, per }, { headers: NO_STORE });
 }
 
 export async function POST(req: Request) {
@@ -60,9 +61,9 @@ export async function POST(req: Request) {
     if (!koeConfigured(provider)) return fail("not_configured", 503);
     const viewer = await getNazeViewer(req);
     const r = await koeRemaining(viewer);
-    if (r.remaining <= 0) return fail("limit", 429, { remaining: 0, limit: r.limit });
+    if (r.remaining <= 0) return fail("limit", 429, { remaining: 0, limit: r.limit, per: r.per });
     // 運営の月のAI予算をこえたら、登録なし・無料の分から止める
-    if (!(await checkAiBudget(viewer.tier)).allowed) return fail("limit_budget", 429, { remaining: 0 });
+    if (!(await checkAiBudget(budgetTier(viewer.tier))).allowed) return fail("limit_budget", 429, { remaining: 0 });
     try {
       j = await judge(provider)({ lec, points, text, low, userId: viewer.userId, beforeCall: takeGlobalCall });
     } catch (e) {

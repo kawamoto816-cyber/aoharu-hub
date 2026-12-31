@@ -9,6 +9,8 @@ import { AXES, GRADE_LABEL, GRADE_MARK } from "@/lib/oshieru/score";
 import { parseSave, readRaw, recordResult, subscribeSave } from "@/lib/oshieru/storage";
 import type { AxisKey, Grade, HaruFace, OshieruPublic, ScoreResult, Turn, TurnResponse, Verdict } from "@/lib/oshieru/types";
 import { Haru } from "./Haru";
+import { AI_TIER_LABEL, limitCopy } from "@/lib/plus/ai-rules";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // オシエルの1回分。はじめ → 会話（生徒が説明・ハルが聞き返す）→ ハルの言い直しを判定 → 採点 → 結果。
 // 会話本文はこの画面の state にだけ持ち、閉じたら消える。端末に残すのは単元・日付・観点の評価だけ (lib/oshieru/storage.ts)。
@@ -23,7 +25,12 @@ const noop = () => () => {};
 
 type Status = { configured: boolean; remaining: number; limit: number; per: "day" | "month"; tier: string } | null;
 
-const TIER_LABEL: Record<string, string> = { guest: "登録なし", free: "無料登録", pro: "Pro", max: "Max" };
+const TIER_LABEL: Record<string, string> = AI_TIER_LABEL;
+type Cap = { limit: number; per: "day" | "month" } | null;
+/** 429 の答えから、何回の上限か・1日の分か月の分かを読む */
+export const capOf = (j: { limit?: unknown; per?: unknown }, fallback: number): NonNullable<Cap> => ({ limit: typeof j.limit === "number" ? j.limit : fallback, per: j.per === "month" ? "month" : "day" });
+const OSHIERU_LEGACY = "オシエルは、マスター判定まで進んだ回を数えています。登録なしは1日1回、無料登録は月10回、Proは1日10回、Maxは1日20回までです。";
+const OSHIERU_WHAT = "オシエルは、マスター判定まで進んだ回を数えています。";
 
 export function OshieruPlay({ unit, mock, mockScript }: { unit: OshieruPublic; mock: boolean; mockScript?: MockScript }) {
   const low = unit.grade === "low";
@@ -34,6 +41,8 @@ export function OshieruPlay({ unit, mock, mockScript }: { unit: OshieruPublic; m
 
   const [phase, setPhase] = useState<Phase>("intro");
   const [status, setStatus] = useState<Status>(null);
+  // 回数をつかいきったときの、サーバーの答え（何回の上限か・1日の分か月の分か）
+  const [cap, setCap] = useState<Cap>(null);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [face, setFace] = useState<HaruFace>("thinking");
   const [input, setInput] = useState("");
@@ -151,6 +160,7 @@ export function OshieruPlay({ unit, mock, mockScript }: { unit: OshieruPublic; m
       if (!res.ok) {
         if (j.error === "not_configured") setStatus((s) => ({ ...(s ?? { remaining: 0, limit: 0, per: "day", tier: "guest" }), configured: false }));
         if (res.status === 429) {
+          setCap(capOf(j, status?.limit ?? 0));
           setPhase("limit");
           return;
         }
@@ -201,10 +211,11 @@ export function OshieruPlay({ unit, mock, mockScript }: { unit: OshieruPublic; m
       const j = await res.json();
       if (!res.ok) {
         if (res.status === 429 && !again) {
+          setCap(capOf(j, status?.limit ?? 0));
           setPhase("limit");
           return;
         }
-        setError(again ? "採点しなおしができませんでした。" : "採点できませんでした。もう一度ためしてね。");
+        setError(again ? (TOC_LIVE.plusRoom && j.error === "limit_rejudge" ? "採点しなおしの回数をつかいきりました。" : "採点しなおしができませんでした。") : "採点できませんでした。もう一度ためしてね。");
         setPhase(again ? "result" : "judge");
         return;
       }
@@ -238,13 +249,13 @@ export function OshieruPlay({ unit, mock, mockScript }: { unit: OshieruPublic; m
   }
 
   // ── 準備中・上限 ──
+  // 回数をつかいきったときの文。プラスルームの公開のあとは、その人の回数だけを言う（lib/plus/ai-rules.ts）
+  const lim = limitCopy({ live: TOC_LIVE.plusRoom, legacy: OSHIERU_LEGACY, what: OSHIERU_WHAT, limit: cap?.limit ?? status?.limit ?? 0, per: cap?.per ?? status?.per ?? "day" });
   if (phase === "limit")
     return (
       <Panel tone="white">
-        <p className="m-0 text-[15px] font-black">{status?.per === "month" ? "今月" : "きょう"}の回数をつかいきりました</p>
-        <p className="m-0 mt-1.5 text-[13.5px] leading-relaxed text-[#3A3D55]">
-          オシエルは、マスター判定まで進んだ回を数えています。登録なしは1日1回、無料登録は月10回、Proは1日10回、Maxは1日20回までです。
-        </p>
+        <p className="m-0 text-[15px] font-black">{lim.title}</p>
+        <p className="m-0 mt-1.5 text-[13.5px] leading-relaxed text-[#3A3D55]">{lim.note}</p>
         <Link href={unit.lectureHref} className={`${btn} mt-3 justify-between bg-white text-[#15172B]`}>
           図解レクチャーで復習する <span aria-hidden="true">→</span>
         </Link>

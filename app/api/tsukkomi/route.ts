@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { checkAiBudget } from "@/lib/ai-budget";
 import { getLecture } from "@/lib/lecture";
 import { getNazeViewer } from "@/lib/naze/limits";
+import { budgetTier } from "@/lib/plus/ai-rules";
 import { isAbusive, needsSos } from "@/lib/oshieru/safety";
 import { getTsukkomi } from "@/lib/tsukkomi";
 import { MAX_INPUT, writable, type TsukkomiAiResponse, type TsukkomiJudge } from "@/lib/tsukkomi/ai";
@@ -28,8 +29,8 @@ const text = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, MAX_INPU
 
 export async function GET(req: Request) {
   const viewer = await getNazeViewer(req);
-  const { limit, remaining } = await tsukkomiRemaining(viewer);
-  return NextResponse.json({ configured: !!process.env.ANTHROPIC_API_KEY, tier: viewer.tier, remaining, limit }, { headers: NO_STORE });
+  const { limit, remaining, per } = await tsukkomiRemaining(viewer);
+  return NextResponse.json({ configured: !!process.env.ANTHROPIC_API_KEY, tier: viewer.tier, remaining, limit, per }, { headers: NO_STORE });
 }
 
 export async function POST(req: Request) {
@@ -59,9 +60,9 @@ export async function POST(req: Request) {
     if (!process.env.ANTHROPIC_API_KEY) return fail("not_configured", 503);
     const viewer = await getNazeViewer(req);
     const r = await tsukkomiRemaining(viewer);
-    if (r.remaining <= 0) return fail("limit", 429, { remaining: 0, limit: r.limit });
+    if (r.remaining <= 0) return fail("limit", 429, { remaining: 0, limit: r.limit, per: r.per });
     // 運営の月のAI予算をこえたら、登録なし・無料の分から止める
-    if (!(await checkAiBudget(viewer.tier)).allowed) return fail("limit_budget", 429, { remaining: 0 });
+    if (!(await checkAiBudget(budgetTier(viewer.tier))).allowed) return fail("limit_budget", 429, { remaining: 0 });
     try {
       judge = await runJudge(getLecture(unit), b, where, fix, viewer.userId, takeGlobalCall);
     } catch (e) {

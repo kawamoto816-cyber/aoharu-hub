@@ -8,6 +8,8 @@ import { UNITS as JUGYO_UNITS } from "@/lib/jugyo";
 import { TSUKKOMI_UNITS } from "@/lib/tsukkomi";
 import { OSHIERU_UNITS } from "@/lib/oshieru";
 import { OSHIERU_LIMITS } from "@/lib/oshieru/limits";
+import { PLUS } from "@/lib/plus/config";
+import { TOC_LIVE } from "@/lib/toc/flags";
 import { SENSEI_DOCS, SENSEI_HOME, getSenseiDoc } from "@/lib/learn/sensei";
 
 // /learn/sensei/[doc]: 先生向けのひな形を A4 1枚で表示する。印刷・PDF保存して使う。
@@ -87,6 +89,8 @@ function Guide() {
   const g = OSHIERU_LIMITS.guest;
   const f = OSHIERU_LIMITS.free;
   const per = (x: string) => (x === "day" ? "1日" : "1か月");
+  // 登録した人の回数。プラスルームの公開のあとは、プラスルーム（お試し中もふくむ）の回数を言う（lib/plus/ai-rules.ts）
+  const second = TOC_LIVE.plusRoom ? `${PLUS.name}：${per(OSHIERU_LIMITS.plus.per)}${OSHIERU_LIMITS.plus.n}回` : `無料登録：${per(f.per)}${f.n}回`;
   const doors = [
     {
       k: "読む",
@@ -166,9 +170,7 @@ function Guide() {
         </li>
         <li>
           オシエルでAIと話す回数には上限があります（登録なし：{per(g.per)}
-          {g.n}回、無料登録：{per(f.per)}
-          {f.n}
-          回）。登録なしの回数は、同じネットワークからの利用でまとめて数えるため、校内のネットワークではすぐに上限になることがあります。読む・聞く・ツッコむに回数の上限はありません。
+          {g.n}回、{second}）。登録なしの回数は、同じネットワークからの利用でまとめて数えるため、校内のネットワークではすぐに上限になることがあります。読む・聞く・ツッコむに回数の上限はありません。
         </li>
         <li>画面は開発中のものをふくみ、表示が変わることがあります。</li>
       </ul>

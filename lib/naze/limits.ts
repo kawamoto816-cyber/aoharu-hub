@@ -2,6 +2,8 @@ import "server-only";
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { APP_KEYS, getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
+import { aiTier, monthLeftFor } from "@/lib/plus/ai";
+import { AI_DAILY, mergeLeft, type AiTier } from "@/lib/plus/ai-rules";
 import { kyokaPlan } from "@/lib/team-pass/kyoka-plan";
 import { MAX_EXCHANGES } from "./index";
 
@@ -11,13 +13,16 @@ import { MAX_EXCHANGES } from "./index";
 //   無料登録   1日10回
 //   Pro・Max   1日30回
 //
+// プラスルームの公開のあと（TOC_LIVE.plusRoom。2026-12-31 決定。表は lib/plus/ai-rules.ts）：無料登録の段は、
+//   プラスルーム（お試し中もふくむ）1日10回＋4つのAIを合わせて月120回まで ／ 登録ずみでプラスルームでない人 1日5回（登録なしと同じ）に分かれる。
+//
 // 登録ずみは usage_log（app_key "naze"・action "start"、metadata は単元idだけ）を数える。数えられないとき（Supabase 不通）は通す。
 // 2回目からのやりとりは、始めたときに渡す札（session）で同じ会話だとたしかめる（札1枚で生徒の発言 MAX_EXCHANGES 回まで）。
 // 費用の安全弁として、AIを呼ぶ回数の全体の上限（NAZE_DAILY_CALL_CAP、既定 3000/日）も付ける。
 
 export const NAZE_APP = APP_KEYS.NAZE;
-export type NazeTier = "guest" | "free" | "pro" | "max";
-export const NAZE_LIMITS: Record<NazeTier, number> = { guest: 5, free: 10, pro: 30, max: 30 };
+export type NazeTier = AiTier;
+export const NAZE_LIMITS: Record<NazeTier, number> = AI_DAILY;
 
 export interface NazeViewer {
   tier: NazeTier;
@@ -41,8 +46,8 @@ export async function getNazeViewer(req: Request): Promise<NazeViewer> {
   if (userId) {
     let tier: NazeTier = "free";
     try {
-      // 塾・教室の席で使っている人は、席の種類で決まる（lib/team-pass/kyoka-plan.ts）
-      tier = await kyokaPlan(userId);
+      // 塾・教室の席で使っている人は、席の種類で決まる（lib/team-pass/kyoka-plan.ts）。公開のあとは、無料登録の段をプラスルームかどうかで分ける
+      tier = await aiTier(await kyokaPlan(userId), userId);
     } catch {
       tier = "free";
     }
@@ -75,15 +80,16 @@ async function usedToday(v: NazeViewer): Promise<number> {
   return c && c.day === jstDay() ? c.n : 0;
 }
 
-export async function nazeRemaining(v: NazeViewer): Promise<{ limit: number; remaining: number }> {
+/** 残りの回数。per＝どちらの上限で決まっているか（day＝1日の回数／month＝プラスルームの月の天井） */
+export async function nazeRemaining(v: NazeViewer): Promise<{ limit: number; remaining: number; per: "day" | "month" }> {
   const limit = NAZE_LIMITS[v.tier];
-  return { limit, remaining: Math.max(0, limit - (await usedToday(v))) };
+  return { limit, ...mergeLeft(limit - (await usedToday(v)), "day", await monthLeftFor(v.tier, v.userId)) };
 }
 
 /** 会話を1つ始めてよいか。よければ数える */
-export async function startConversation(v: NazeViewer, unit: string): Promise<{ allowed: boolean; limit: number; remaining: number }> {
-  const { limit, remaining } = await nazeRemaining(v);
-  if (remaining <= 0) return { allowed: false, limit, remaining: 0 };
+export async function startConversation(v: NazeViewer, unit: string): Promise<{ allowed: boolean; limit: number; remaining: number; per: "day" | "month" }> {
+  const { limit, remaining, per } = await nazeRemaining(v);
+  if (remaining <= 0) return { allowed: false, limit, remaining: 0, per };
   if (v.userId) {
     try {
       await getSupabaseAdmin().from("usage_log").insert({ user_id: v.userId, app_key: NAZE_APP, action: "start", metadata: { unit } });
@@ -96,7 +102,7 @@ export async function startConversation(v: NazeViewer, unit: string): Promise<{ 
     guestStarts.set(v.guestKey, { day, n: c && c.day === day ? c.n + 1 : 1 });
     if (guestStarts.size > 50_000) for (const [k, x] of guestStarts) if (x.day !== day) guestStarts.delete(k);
   }
-  return { allowed: true, limit, remaining: remaining - 1 };
+  return { allowed: true, limit, remaining: remaining - 1, per };
 }
 
 // ---------- 全体の上限（AIを呼ぶ回数） ----------

@@ -6,6 +6,7 @@ import { MAX_INPUT, WRITE_ROUND, lines, writable, type Fixed, type TsukkomiAiRes
 import { pickRound } from "@/lib/tsukkomi/score";
 import type { BokeWithAudio } from "@/lib/tsukkomi/types";
 import { Sentence } from "./Sentence";
+import { AI_TIER_LABEL } from "@/lib/plus/ai-rules";
 
 // ツッコミ学習法の「書いてツッコむ（AIが判定）」。時間制限なし・1回 WRITE_ROUND 問（まちがいのある文だけ）。
 // 1問の流れ：ボケの文を読む →「どこがまちがい？」「どう直す？」を自分の言葉で書く →「AIに見てもらう」
@@ -14,11 +15,11 @@ import { Sentence } from "./Sentence";
 // 書いた文はこの画面の state にだけ持つ（端末にもサーバーにも残さない）。点数・記録（localStorage）には入れない。
 // ページの URL に ?mock=1 があれば AIなしの判定（文字の一致だけ・回数を数えない）。
 
-type Status = { configured: boolean; remaining: number; limit: number; tier: string } | null;
+type Status = { configured: boolean; remaining: number; limit: number; tier: string; per?: "day" | "month" } | null;
 type Step = "write" | "judged" | "revealed" | "sos";
 type Done = { id: string; fixed: Fixed | null };
 
-const TIER_LABEL: Record<string, string> = { guest: "登録なし", free: "無料登録", pro: "Pro", max: "Max" };
+const TIER_LABEL: Record<string, string> = AI_TIER_LABEL;
 const FIXED_LABEL: Record<Fixed, { text: string; cls: string }> = {
   ok: { text: "直し ◎ 合っている", cls: "bg-[#1533B8] text-white" },
   partial: { text: "直し △ おしい", cls: "bg-[#FFE45C] text-[#15172B]" },
@@ -79,12 +80,12 @@ export function TsukkomiWrite({ items, missed, onExit }: { items: BokeWithAudio[
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ unit: cur.unit, id: cur.id, where: w, fix: f, mock: mock || undefined }),
       });
-      const j = (await res.json()) as TsukkomiAiResponse & { error?: string };
+      const j = (await res.json()) as TsukkomiAiResponse & { error?: string; per?: string };
       if (!res.ok) {
         if (j.error === "not_configured") setStatus((s) => ({ ...(s ?? { remaining: 0, limit: 0, tier: "guest" }), configured: false }));
         else if (res.status === 429) {
           setLimited(true);
-          setNote("きょうのAIの判定の回数をつかいきりました。下の「答えを見る」で答え合わせしよう。");
+          setNote(`${j.per === "month" ? "今月" : "きょう"}のAIの判定の回数をつかいきりました。下の「答えを見る」で答え合わせしよう。`);
         } else {
           // 判定できなかった：既存の答え合わせへ
           setNote(lines.unjudged);
@@ -246,7 +247,7 @@ export function TsukkomiWrite({ items, missed, onExit }: { items: BokeWithAudio[
               </button>
               {!mock && status?.configured && (
                 <p className="m-0 text-center text-[12px] text-[#5A5D73]">
-                  {TIER_LABEL[status.tier] ?? ""}：AIの判定はきょうあと {status.remaining} 回
+                  {TIER_LABEL[status.tier] ?? ""}：AIの判定は{status.per === "month" ? "今月" : "きょう"}あと {status.remaining} 回
                 </p>
               )}
             </div>

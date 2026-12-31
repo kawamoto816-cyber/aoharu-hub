@@ -3,6 +3,7 @@ import { checkAiBudget } from "@/lib/ai-budget";
 import { getOshieru } from "@/lib/oshieru";
 import { runScore, runTurn } from "@/lib/oshieru/ai";
 import { MAX_HARU_TURNS, checkOshieruLimit, getViewer, takeScoreCall } from "@/lib/oshieru/limits";
+import { budgetTier } from "@/lib/plus/ai-rules";
 import { endLine, isAbusive, needsSos, redirectLine, sosLine } from "@/lib/oshieru/safety";
 import { AXES } from "@/lib/oshieru/score";
 import type { Grade, Turn, Verdict } from "@/lib/oshieru/types";
@@ -73,7 +74,7 @@ export async function POST(req: Request) {
     const d = await checkOshieruLimit(viewer, "turn", u.set.unit);
     if (!d.allowed) return NextResponse.json({ error: d.reason, remaining: d.remaining, limit: d.limit, per: d.per }, { status: 429, headers: NO_STORE });
     // 運営の月のAI予算をこえたら、登録なし・無料の分から止める
-    if (!(await checkAiBudget(d.tier)).allowed) return NextResponse.json({ error: "limit_budget", remaining: 0, limit: d.limit, per: d.per }, { status: 429, headers: NO_STORE });
+    if (!(await checkAiBudget(budgetTier(d.tier))).allowed) return NextResponse.json({ error: "limit_budget", remaining: 0, limit: d.limit, per: d.per }, { status: 429, headers: NO_STORE });
     try {
       // 言い直しは、まちがいを残したものを6割の確率で出す
       const pick = () => {

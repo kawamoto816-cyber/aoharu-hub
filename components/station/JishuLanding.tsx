@@ -6,6 +6,7 @@ import { JISHU, jishuHref } from "@/lib/station/brand";
 import { NEXT } from "@/lib/station/gakushubin";
 import { LENGTHS, MIMAMORI, hmLabel, latestStart, sampleMails } from "@/lib/station/mimamori";
 import { NAZE_LIMITS } from "@/lib/naze/limits";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // 「アオハル自習室」の入口（2026-12-28 じゅんさん決定。lib/station/brand.ts）。
 //   /station（lib/toc/flags.ts の jishushitsu が true のとき）と、確認用の /station/v2 の両方から使う。
@@ -20,8 +21,11 @@ import { NAZE_LIMITS } from "@/lib/naze/limits";
 // 自習室の中のリンクは jishuHref() をとおす：新しい名前に切りかえる前（このページが /station/v2 で出ているあいだ）は、行き先も確認用の道（/station/v2/…）になる。切りかえたあとは、そのまま。
 
 const yen = (n: number) => n.toLocaleString("ja-JP");
-/** 問い返すAI「なぜなぜ先生」の、無料登録の人の1日の回数（lib/naze/limits.ts） */
-const NAZE_FREE_PER_DAY = NAZE_LIMITS.free;
+/**
+ * 問い返すAI「なぜなぜ先生」の回数の一言（lib/naze/limits.ts）。
+ * プラスルームの公開のあとは、登録なしの回数を言う（登録ずみの人の回数は、プラスルームかどうかで変わるため。lib/plus/ai-rules.ts）。
+ */
+const NAZE_NOTE = TOC_LIVE.plusRoom ? `登録なしで1日${NAZE_LIMITS.guest}回まで` : `無料登録で1日${NAZE_LIMITS.free}回まで`;
 const PRICE = `月額${yen(MIMAMORI.priceJpy)}円（税込）`;
 
 const card = "rounded-[16px] border-[1.5px] border-[#15172B] bg-white p-4 sm:p-5";
@@ -47,7 +51,7 @@ const VERSUS: [string, string, string][] = [
   ["曜日と時刻", `ご家庭で決める（週1回から毎日まで。1回${LENGTHS.map((l) => l.label).join("・")}）`, "教室の時間割に合わせる"],
   ["教材", "小学校から高校までの授業・単元模試・プリント（無料。一部の機能は有料）", "教室のプリント・テキスト"],
   ["進み方", "一人ひとりの進度。学年をこえて、前の単元に戻る・先に進む", "教室による（一人ひとりの進度で進む教室もあります）"],
-  ["教える人", `いません。図の授業を読み、問い返すAI「なぜなぜ先生」に聞けます（無料登録で1日${NAZE_FREE_PER_DAY}回まで）`, "先生・講師がいる"],
+  ["教える人", `いません。図の授業を読み、問い返すAI「なぜなぜ先生」に聞けます（${NAZE_NOTE}）`, "先生・講師がいる"],
   ["見ている人", "人は同席しません。入室と学習を、システムが記録します", "先生が、その場で見る"],
   ["保護者への知らせ", "未着のお知らせ・当日の報告・週の報告が、メールで届く。毎週、図でみる1枚レポート（学んだ単元・理解度の目安・学びの地図）", "教室による"],
   ["費用", `${PRICE}。入会金・教材費はありません`, "教室・コースによる（月謝のほか、入会金・教材費・交通費がかかることがあります）"],
@@ -103,7 +107,7 @@ const GRADES: { name: string; lines: string[]; links: [string, string][] }[] = [
 ];
 
 const FAQS: [string, string][] = [
-  ["分からない問題は、だれが教えてくれますか", `人の先生は教えません。図の授業を読み、前の単元に戻る「さかのぼり」と、答えを言わずに問い返すAI「なぜなぜ先生」（無料登録で1日${NAZE_FREE_PER_DAY}回まで）で進めます。`],
+  ["分からない問題は、だれが教えてくれますか", `人の先生は教えません。図の授業を読み、前の単元に戻る「さかのぼり」と、答えを言わずに問い返すAI「なぜなぜ先生」（${NAZE_NOTE}）で進めます。`],
   ["カメラやマイクは使いますか", "使いません。声・映像・チャットはありません。ほかの人に見えるのは、ニックネームと「集中中」の表示、ポイントなどの数字だけです。"],
   ["入室は、どうやって数えますか", `予定の時刻（${MIMAMORI.earlyMin}分前から）に、${JISHU.free}で集中のタイマーを始めると、入室と数えます。カメラで見ているわけではありません。集中の時間は、タイマーが動いていた時間です。解いた問題の数・正解の数といっしょにお届けします。`],
   ["スマートフォンでも使えますか", `${JISHU.free}は、スマートフォンでもひらけます。授業やプリントは、画面の広いパソコン・タブレットのほうが見やすいです。`],

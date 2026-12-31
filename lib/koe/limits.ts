@@ -2,6 +2,8 @@ import "server-only";
 import { APP_KEYS } from "@/lib/aoharu-entitlements";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { NAZE_LIMITS, type NazeViewer } from "@/lib/naze/limits";
+import { monthLeftFor } from "@/lib/plus/ai";
+import { mergeLeft } from "@/lib/plus/ai-rules";
 
 // 声で説明の回数（2026-11-04 代表承認）。表はなぜなぜ先生と同じ（lib/naze/limits.ts の NAZE_LIMITS）。
 // 数えるのは「判定1回」（AIが判定を返せた回だけ。JSONの頼み直しは1回と数える。失敗した回は数えない）。
@@ -9,6 +11,7 @@ import { NAZE_LIMITS, type NazeViewer } from "@/lib/naze/limits";
 //   登録なし   1日5回（IPのハッシュ。同じインスタンスの中だけの数え方。なぜなぜ先生・ツッコミAIとは別に数える）
 //   無料登録   1日10回
 //   Pro・Max   1日30回
+// プラスルームの公開のあとは、無料登録の段が分かれる（プラスルーム 1日10回＋月の天井／登録ずみ 1日5回。lib/plus/ai-rules.ts）。
 //
 // 登録ずみは usage_log（app_key "koe"・action "judge"、metadata は単元idだけ）を数える。数えられないとき（Supabase 不通）は通す。
 // 見る人の判定（tier）は getNazeViewer を使い回す。費用の安全弁として、AIを呼ぶ回数の全体の上限（KOE_DAILY_CALL_CAP、既定 3000/日）も付ける。
@@ -44,9 +47,10 @@ async function usedToday(v: NazeViewer): Promise<number> {
   return c && c.day === jstDay() ? c.n : 0;
 }
 
-export async function koeRemaining(v: NazeViewer): Promise<{ limit: number; remaining: number }> {
+/** 残りの回数。per＝どちらの上限で決まっているか（day＝1日の回数／month＝プラスルームの月の天井。lib/plus/ai-rules.ts） */
+export async function koeRemaining(v: NazeViewer): Promise<{ limit: number; remaining: number; per: "day" | "month" }> {
   const limit = KOE_LIMITS[v.tier];
-  return { limit, remaining: Math.max(0, limit - (await usedToday(v))) };
+  return { limit, ...mergeLeft(limit - (await usedToday(v)), "day", await monthLeftFor(v.tier, v.userId)) };
 }
 
 /** 判定を1回数える（判定を返せたあとに呼ぶ） */

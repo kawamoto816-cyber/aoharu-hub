@@ -4,12 +4,13 @@ import { getLecture } from "@/lib/lecture";
 import { MAX_EXCHANGES, MAX_INPUT, STUCK_LIMIT, isLowUnit, isStuck, lines, plain, stuckCount, type NazeResponse, type NazeTurn } from "@/lib/naze";
 import { allowedOf, forbiddenOf, guardReply } from "@/lib/naze/guard";
 import { getNazeViewer, issueSession, nazeRemaining, startConversation, takeGlobalCall, consumeSession } from "@/lib/naze/limits";
+import { budgetTier } from "@/lib/plus/ai-rules";
 import { mockReply } from "@/lib/naze/mock";
 import { pickSection, runNaze } from "@/lib/naze/prompt";
 import { isAbusive, needsSos, sosLine } from "@/lib/oshieru/safety";
 
 // なぜなぜ先生（問い返しで考えさせるAI）のサーバーの窓口。会話本文は保存しない・ログに出さない。
-//   GET  /api/naze                                → { configured, tier, remaining, limit }
+//   GET  /api/naze                                → { configured, tier, remaining, limit, per }
 //   POST /api/naze { unit, turns, session?, mock? } → { reply, guide?: { sectionIndex, title }, ended?, sos?, session?, remaining? }
 //     turns は [{ role: "student" | "sensei", text }]。最初は生徒の「ここがわからない」1つ（ここで1回と数え、session の札を渡す）。
 //     2回目からは session を送り返す。生徒の発言は MAX_EXCHANGES 回まで。
@@ -39,8 +40,8 @@ function parseTurns(v: unknown): NazeTurn[] | null {
 
 export async function GET(req: Request) {
   const viewer = await getNazeViewer(req);
-  const { limit, remaining } = await nazeRemaining(viewer);
-  return NextResponse.json({ configured: !!process.env.ANTHROPIC_API_KEY, tier: viewer.tier, remaining, limit }, { headers: NO_STORE });
+  const { limit, remaining, per } = await nazeRemaining(viewer);
+  return NextResponse.json({ configured: !!process.env.ANTHROPIC_API_KEY, tier: viewer.tier, remaining, limit, per }, { headers: NO_STORE });
 }
 
 export async function POST(req: Request) {
@@ -80,10 +81,10 @@ export async function POST(req: Request) {
     const viewer = await getNazeViewer(req);
     if (starting) {
       const r = await nazeRemaining(viewer);
-      if (r.remaining <= 0) return fail("limit", 429, { remaining: 0, limit: r.limit });
+      if (r.remaining <= 0) return fail("limit", 429, { remaining: 0, limit: r.limit, per: r.per });
     } else if (!consumeSession(body.session, unit)) return fail("bad_session", 400);
     // 運営の月のAI予算をこえたら、登録なし・無料の分から止める
-    if (!(await checkAiBudget(viewer.tier)).allowed) return fail("limit_budget", 429, { remaining: 0 });
+    if (!(await checkAiBudget(budgetTier(viewer.tier))).allowed) return fail("limit_budget", 429, { remaining: 0 });
     if (!takeGlobalCall()) return fail("limit_daily", 429);
     try {
       const r = await runNaze(lec, turns, low, viewer.userId);
@@ -98,7 +99,7 @@ export async function POST(req: Request) {
     if (starting) {
       // 返事を作れた会話だけを数える（失敗した回は数えない）
       const s = await startConversation(viewer, unit);
-      if (!s.allowed) return fail("limit", 429, { remaining: 0, limit: s.limit });
+      if (!s.allowed) return fail("limit", 429, { remaining: 0, limit: s.limit, per: s.per });
       remaining = s.remaining;
       session = issueSession(unit);
     }

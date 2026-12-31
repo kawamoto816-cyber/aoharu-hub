@@ -4,7 +4,7 @@ import { getOrCreateSubscription, isExpiredSeasonPass } from "@bluespring/aoharu
 import { getSetting } from "@/lib/social/store";
 import { COURSES, type CourseKind } from "@/lib/station/course-kinds";
 import { jukuSeatOf } from "@/lib/team-pass/kyoka-plan";
-import { accessOf, type PlusAccess, type PlusContext, type PlusRecord } from "./rules";
+import { accessOf, type PlusAccess, type PlusContext, type PlusRecord, type PlusVia } from "./rules";
 import { ensureTrial, getPlus } from "./store";
 
 // プラスルームを使えるか（サーバー）。プラスルームの記録に、ほかの契約（教室の席・Pro・受験シーズンパス・直前コース）を合わせて決める。
@@ -36,35 +36,42 @@ export async function startTrial(userId: string): Promise<PlusRecord> {
   return ensureTrial(userId, typeof u?.createdAt === "number" ? u.createdAt : Date.now());
 }
 
-// 「セーブ」の窓口は、開いているあいだ何度も呼ばれる。「使える」の答えだけ、同じサーバーの中で1分覚えておく
+// 「セーブ」の窓口や教科のAIは、開いているあいだ何度も呼ばれる。「使える」の答えだけ、同じサーバーの中で1分覚えておく
 // （「使えない」は覚えない：申し込んだ・お試しを始めたあと、すぐ使えるように）。
-const okUntil = new Map<string, number>();
+const okUntil = new Map<string, { via: PlusVia; exp: number }>();
+
+/** 使える（どの道で）／使えない（読みとりができて、はっきり分かった）／null＝分からない（読めなかった） */
+export type PlusState = { ok: true; via: PlusVia } | { ok: false } | null;
 
 /**
- * 「セーブ」を使えるか。true＝使える／false＝使えない（読みとりができて、はっきり分かった）／null＝分からない（読めなかった）。
- * 端末は false を受け取ると「その日かぎり」の記録を消すので、読めなかっただけのときに false を返さない。
+ * プラスルームを使えるか。端末は「使えない」を受け取ると「その日かぎり」の記録を消すので、読めなかっただけのときに「使えない」を返さない。
  * autoTrial：まだお試しを始めていない人は、ここで始める（公開のあとの、登録＝お試しの入口）。
  */
-export async function plusOk(userId: string, autoTrial = false): Promise<boolean | null> {
+export async function plusState(userId: string, autoTrial = false): Promise<PlusState> {
   const now = Date.now();
-  if ((okUntil.get(userId) ?? 0) > now) return true;
-  let ok: boolean;
+  const hit = okUntil.get(userId);
+  if (hit && hit.exp > now) return { ok: true, via: hit.via };
+  let a: PlusAccess;
   try {
-    let a = await plusAccess(userId, now, true);
+    a = await plusAccess(userId, now, true);
     if (autoTrial && a.canStartTrial) {
       await startTrial(userId);
       a = await plusAccess(userId, Date.now(), true);
     }
-    ok = a.ok;
   } catch {
     // どこかが読めなかった：読めたところだけで「使える」と分かれば使える。そうでなければ「分からない」
-    const a = await plusAccess(userId, now).catch(() => null);
-    if (!a?.ok) return null;
-    ok = true;
+    const s = await plusAccess(userId, now).catch(() => null);
+    if (!s?.ok) return null;
+    a = s;
   }
-  if (ok) {
-    okUntil.set(userId, now + 60_000);
-    if (okUntil.size > 5000) for (const [k, exp] of okUntil) if (exp <= now) okUntil.delete(k);
-  }
-  return ok;
+  if (!a.ok) return { ok: false };
+  okUntil.set(userId, { via: a.via, exp: now + 60_000 });
+  if (okUntil.size > 5000) for (const [k, v] of okUntil) if (v.exp <= now) okUntil.delete(k);
+  return { ok: true, via: a.via };
+}
+
+/** 「セーブ」を使えるか。true＝使える／false＝使えない／null＝分からない */
+export async function plusOk(userId: string, autoTrial = false): Promise<boolean | null> {
+  const s = await plusState(userId, autoTrial);
+  return s ? s.ok : null;
 }

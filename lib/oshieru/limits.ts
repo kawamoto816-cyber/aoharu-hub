@@ -2,7 +2,11 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { APP_KEYS, getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
+import { aiTier, monthLeftFor } from "@/lib/plus/ai";
+import { OSHIERU_RULE, mergeLeft, rejudgeRule, type AiTier } from "@/lib/plus/ai-rules";
+import { PLUS_AI } from "@/lib/plus/config";
 import { kyokaPlan } from "@/lib/team-pass/kyoka-plan";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // オシエルの回数の上限（代表承認：Pro 1日10回・Max 1日20回）。上限の判断は checkOshieruLimit() 1つにまとめてある。
 //
@@ -10,6 +14,10 @@ import { kyokaPlan } from "@/lib/team-pass/kyoka-plan";
 //   無料登録   月10回
 //   Pro       1日10回
 //   Max       1日20回
+//
+// プラスルームの公開のあと（TOC_LIVE.plusRoom。2026-12-31 決定。表は lib/plus/ai-rules.ts）：無料登録の段は、
+//   プラスルーム（お試し中もふくむ）1日3回・採点しなおし月5回・4つのAIを合わせて月120回まで（オシエルは1回を3回ぶん）／
+//   登録ずみでプラスルームでない人 1日1回・採点しなおし1日1回（登録なしと同じ）に分かれる。登録なしの採点しなおしも1日1回になる。
 //
 // tier は entitlements で決める：APP_KEYS.OSHIERU が使えるプラン（plans.ts の PLAN_APPS。Pro・Max）ならそのプラン、
 // 使えない（無料・支払いが止まっている・読めない）なら free。
@@ -20,22 +28,16 @@ import { kyokaPlan } from "@/lib/team-pass/kyoka-plan";
 // 費用の安全弁として、AIを呼ぶ回数の全体の上限（OSHIERU_DAILY_CALL_CAP、既定 3000/日。インスタンスごと）も付ける。
 
 export const OSHIERU_APP = APP_KEYS.OSHIERU;
-export type OshieruTier = "guest" | "free" | "pro" | "max";
+export type OshieruTier = AiTier;
 export type LimitPeriod = "day" | "month";
 export type LimitOp = "peek" | "turn" | "complete" | "rejudge";
 
-export const OSHIERU_LIMITS: Record<OshieruTier, { n: number; per: LimitPeriod }> = {
-  guest: { n: 1, per: "day" },
-  free: { n: 10, per: "month" },
-  pro: { n: 10, per: "day" },
-  max: { n: 20, per: "day" },
-};
+export const OSHIERU_LIMITS: Record<OshieruTier, { n: number; per: LimitPeriod }> = OSHIERU_RULE;
 
 /** 1回の会話でハルが話す上限（台本と同じ。6〜8回） */
 export const MAX_HARU_TURNS = 8;
 /** 完走1回分あたりに許すハルの発言の数（途中でやめる回もあるので多めに） */
 const TURNS_PER_SESSION = MAX_HARU_TURNS * 4;
-const REJUDGE_PER_DAY = 5;
 
 export interface Viewer {
   tier: OshieruTier;
@@ -52,7 +54,7 @@ export interface LimitDecision {
   per: LimitPeriod;
   /** 完走できる残りの回数 */
   remaining: number;
-  reason?: "limit_sessions" | "limit_turns" | "limit_rejudge" | "limit_daily";
+  reason?: "limit_sessions" | "limit_month" | "limit_turns" | "limit_rejudge" | "limit_daily";
 }
 
 function jstDate(): string {
@@ -72,7 +74,8 @@ export function hashIp(ip: string): string {
  */
 async function resolveTier(userId: string): Promise<OshieruTier> {
   try {
-    return await kyokaPlan(userId);
+    // 公開のあとは、無料登録の段をプラスルームかどうかで分ける（lib/plus/ai.ts）
+    return await aiTier(await kyokaPlan(userId), userId);
   } catch {
     return "free";
   }
@@ -154,28 +157,31 @@ function takeGlobalCall(): boolean {
  *   rejudge  … 採点しなおし（完走の回数には数えない）。よければ数える
  */
 export async function checkOshieruLimit(viewer: Viewer, op: LimitOp, unit = ""): Promise<LimitDecision> {
-  const { n: limit, per } = OSHIERU_LIMITS[viewer.tier];
-  const remaining = Math.max(0, limit - (await used(viewer, "complete", per)));
+  const { n: limit, per: own } = OSHIERU_LIMITS[viewer.tier];
+  // プラスルームは、4つのAIを合わせた月の天井もある（オシエルは1回を oshieruWeight ぶんに数える）。少ないほうが残り
+  const { remaining, per } = mergeLeft(limit - (await used(viewer, "complete", own)), own, await monthLeftFor(viewer.tier, viewer.userId), PLUS_AI.plus.oshieruWeight);
+  const out: LimitDecision["reason"] = per === "month" && own !== "month" ? "limit_month" : "limit_sessions";
   const base = { tier: viewer.tier, limit, per, remaining };
   if (op === "peek") return { ...base, allowed: remaining > 0 };
 
   if (op === "turn") {
-    if (remaining <= 0) return { ...base, allowed: false, reason: "limit_sessions" };
+    if (remaining <= 0) return { ...base, allowed: false, reason: out };
     // 1日に許すハルの発言：完走1回分×（1日の回数。月ぎめの無料登録は1日3回分）
-    if ((await used(viewer, "turn", "day")) >= TURNS_PER_SESSION * (per === "day" ? limit : 3)) return { ...base, allowed: false, reason: "limit_turns" };
+    if ((await used(viewer, "turn", "day")) >= TURNS_PER_SESSION * (own === "day" ? limit : 3)) return { ...base, allowed: false, reason: "limit_turns" };
     if (!takeGlobalCall()) return { ...base, allowed: false, reason: "limit_daily" };
     await bump(viewer, "turn", "day", unit);
     return { ...base, allowed: true };
   }
   if (op === "complete") {
-    if (remaining <= 0) return { ...base, allowed: false, reason: "limit_sessions" };
-    await bump(viewer, "complete", per, unit);
+    if (remaining <= 0) return { ...base, allowed: false, reason: out };
+    await bump(viewer, "complete", own, unit);
     return { ...base, remaining: remaining - 1, allowed: true };
   }
-  // rejudge
-  if ((await used(viewer, "rejudge", "day")) >= REJUDGE_PER_DAY) return { ...base, allowed: false, reason: "limit_rejudge" };
+  // rejudge（公開の前は、だれでも1日5回。公開のあとは lib/plus/ai-rules.ts の rejudgeRule）
+  const rj = rejudgeRule(viewer.tier, TOC_LIVE.plusRoom);
+  if ((await used(viewer, "rejudge", rj.per)) >= rj.n) return { ...base, allowed: false, reason: "limit_rejudge" };
   if (!takeGlobalCall()) return { ...base, allowed: false, reason: "limit_daily" };
-  await bump(viewer, "rejudge", "day", unit);
+  await bump(viewer, "rejudge", rj.per, unit);
   return { ...base, allowed: true };
 }
 

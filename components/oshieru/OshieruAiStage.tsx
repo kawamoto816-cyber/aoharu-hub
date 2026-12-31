@@ -13,7 +13,8 @@ import { recordResult } from "@/lib/oshieru/storage";
 import type { AxisKey, Grade, HaruFace, OshieruPublic, ScoreResult, Turn, TurnResponse, Verdict } from "@/lib/oshieru/types";
 import { trackEvent } from "@/lib/analytics";
 import { Haru } from "./Haru";
-import { ResultView, SosPanel } from "./OshieruPlay";
+import { ResultView, SosPanel, capOf } from "./OshieruPlay";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // オシエルAI（声で教える授業）。ちょっと待った授業と同じ「黒板＋キャラ」の画面で、こんどは生徒が先生役。
 //   ハル（AIの生徒）が声で「わからない」を持ってくる → 生徒は黒板の図を切りかえながら、声（または文字）で説明する
@@ -65,6 +66,8 @@ export function OshieruAiStage({ unit, boards, mock, mockScript, jugyoHref }: { 
   const low = unit.grade === "low";
   const [phase, setPhase] = useState<Phase>("intro");
   const [status, setStatus] = useState<Status>(null);
+  // 回数をつかいきったときの、サーバーの答え（1日の分か月の分か）
+  const [cap, setCap] = useState<{ limit: number; per: "day" | "month" } | null>(null);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [face, setFace] = useState<HaruFace>("thinking");
   const [board, setBoard] = useState(0);
@@ -324,7 +327,10 @@ export function OshieruAiStage({ unit, boards, mock, mockScript, jugyoHref }: { 
       });
       const j = await res.json();
       if (!res.ok) {
-        if (res.status === 429) return setPhase("limit");
+        if (res.status === 429) {
+          setCap(capOf(j, status?.limit ?? 0));
+          return setPhase("limit");
+        }
         setError(j.error === "not_configured" ? "オシエルAIは準備中です。" : "ハルとうまくつながりませんでした。もう一度話してね。");
         setMsgs(msgs);
         setDraft(text);
@@ -360,8 +366,11 @@ export function OshieruAiStage({ unit, boards, mock, mockScript, jugyoHref }: { 
       });
       const j = await res.json();
       if (!res.ok) {
-        if (res.status === 429 && !again) return setPhase("limit");
-        setError(again ? "採点しなおしができませんでした。" : "採点できませんでした。もう一度ためしてね。");
+        if (res.status === 429 && !again) {
+          setCap(capOf(j, status?.limit ?? 0));
+          return setPhase("limit");
+        }
+        setError(again ? (TOC_LIVE.plusRoom && j.error === "limit_rejudge" ? "採点しなおしの回数をつかいきりました。" : "採点しなおしができませんでした。") : "採点できませんでした。もう一度ためしてね。");
         setPhase(again ? "result" : "judge");
         return;
       }
@@ -417,7 +426,7 @@ export function OshieruAiStage({ unit, boards, mock, mockScript, jugyoHref }: { 
   if (phase === "limit")
     return (
       <section className="rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-4">
-        <p className="m-0 text-[15px] font-black">{status?.per === "month" ? "今月" : "きょう"}の回数をつかいきりました</p>
+        <p className="m-0 text-[15px] font-black">{(cap?.per ?? status?.per) === "month" ? "今月" : "きょう"}の回数をつかいきりました</p>
         <p className="m-0 mt-1.5 text-[13.5px] leading-relaxed text-[#3A3D55]">オシエルAIは、文字のオシエルと同じ回数で数えています（マスター判定まで進んだ回）。</p>
         <Link href={unit.lectureHref} className={`${btn} mt-3 w-full justify-between bg-white text-[#15172B]`}>
           図解レクチャーで復習する <span aria-hidden="true">→</span>

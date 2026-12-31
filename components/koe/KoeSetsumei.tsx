@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { MAX_SECONDS, MAX_TEXT, MIN_TEXT, STATUS_LABEL, lines, type KoeResponse, type PointStatus } from "@/lib/koe";
 import { SOS_LINE, needsSos, sosLine } from "@/lib/oshieru/safety";
+import { AI_TIER_LABEL, limitCopy } from "@/lib/plus/ai-rules";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // 声で説明（ファインマン法・試作）。図解レクチャーの単元ページで、なぜなぜ先生の入口の下に置く入口と、小さな欄。
 // 録音（最大 MAX_SECONDS 秒・話している間は文字が出る）→「見てもらう」→ 要点のチェック表（言えた／あいまい／まだ）と次の一言。
@@ -11,7 +13,8 @@ import { SOS_LINE, needsSos, sosLine } from "@/lib/oshieru/safety";
 // ページの URL に ?mock=1 があれば AIなしの判定（文字の一致だけ・回数を数えない）。
 
 type Phase = "closed" | "input" | "result" | "sos" | "limit";
-type Status = { configured: boolean; remaining: number; limit: number; tier: string } | null;
+type Status = { configured: boolean; remaining: number; limit: number; tier: string; per?: "day" | "month" } | null;
+type Cap = { limit: number; per: "day" | "month" } | null;
 type Result = Required<Pick<KoeResponse, "points" | "next">> & { mistake: KoeResponse["mistake"] };
 
 // Web Speech API（型が lib.dom にない環境もあるので、使う分だけ書く）
@@ -42,7 +45,7 @@ function recCtor(): RecCtor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-const TIER_LABEL: Record<string, string> = { guest: "登録なし", free: "無料登録", pro: "Pro", max: "Max" };
+const TIER_LABEL: Record<string, string> = AI_TIER_LABEL;
 const STATUS_CLS: Record<PointStatus, string> = {
   said: "bg-[#1533B8] text-white",
   vague: "bg-[#FFE45C] text-[#15172B]",
@@ -55,6 +58,8 @@ export function KoeSetsumei({ unit, low, className = "" }: { unit: string; low: 
   const [phase, setPhase] = useState<Phase>("closed");
   const [mock, setMock] = useState(false);
   const [status, setStatus] = useState<Status>(null);
+  // 回数をつかいきったときの、サーバーの答え（何回の上限か・1日の分か月の分か）
+  const [cap, setCap] = useState<Cap>(null);
   const [voice, setVoice] = useState(true); // false = 文字で書いて説明する
   const [recording, setRecording] = useState(false);
   const [text, setText] = useState("");
@@ -215,6 +220,15 @@ export function KoeSetsumei({ unit, low, className = "" }: { unit: string; low: 
 
   const notConfigured = !mock && status !== null && !status.configured;
   const noneLeft = !mock && status !== null && status.configured && status.remaining <= 0;
+  // 回数をつかいきったときの文。プラスルームの公開のあとは、その人の回数だけを言う（lib/plus/ai-rules.ts）
+  const lim = limitCopy({
+    live: TOC_LIVE.plusRoom,
+    low,
+    legacy: "声で説明は、判定した回を数えています。登録なしは1日5回、無料登録は1日10回、Pro・Maxは1日30回までです。",
+    what: "声で説明は、判定した回を数えています。",
+    limit: cap?.limit ?? status?.limit ?? 0,
+    per: cap?.per ?? status?.per ?? "day",
+  });
   const len = text.replace(/\s/g, "").length;
 
   async function ask() {
@@ -231,10 +245,13 @@ export function KoeSetsumei({ unit, low, className = "" }: { unit: string; low: 
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ unit, text: t, mock: mock || undefined }),
       });
-      const j = (await res.json()) as KoeResponse & { error?: string };
+      const j = (await res.json()) as KoeResponse & { error?: string; limit?: number; per?: string };
       if (!res.ok) {
         if (j.error === "not_configured") setStatus((s) => ({ ...(s ?? { remaining: 0, limit: 0, tier: "guest" }), configured: false }));
-        else if (res.status === 429) setPhase("limit");
+        else if (res.status === 429) {
+          setCap({ limit: typeof j.limit === "number" ? j.limit : (status?.limit ?? 0), per: j.per === "month" ? "month" : "day" });
+          setPhase("limit");
+        }
         else if (j.error === "too_short") setNote(lines.tooShort(low));
         else setNote(lines.unjudged(low));
         return;
@@ -294,8 +311,8 @@ export function KoeSetsumei({ unit, low, className = "" }: { unit: string; low: 
 
       {phase === "limit" ? (
         <div className="mt-3 rounded-[14px] bg-[#F7F6F1] p-3">
-          <p className="m-0 text-[16px] font-black">{low ? "きょうの かいすうを つかいきりました" : "きょうの回数をつかいきりました"}</p>
-          <p className="m-0 mt-1.5 text-[13.5px] leading-relaxed text-[#3A3D55]">声で説明は、判定した回を数えています。登録なしは1日5回、無料登録は1日10回、Pro・Maxは1日30回までです。</p>
+          <p className="m-0 text-[16px] font-black">{lim.title}</p>
+          <p className="m-0 mt-1.5 text-[13.5px] leading-relaxed text-[#3A3D55]">{lim.note}</p>
         </div>
       ) : phase === "sos" ? (
         <div role="alert" className="mt-3 rounded-[14px] border-[2px] border-[#B42318] bg-white p-3">
@@ -360,7 +377,7 @@ export function KoeSetsumei({ unit, low, className = "" }: { unit: string; low: 
               おわる
             </button>
           </div>
-          {!mock && status?.configured && <p className="m-0 text-center text-[12px] text-[#5A5D73]">{TIER_LABEL[status.tier] ?? ""}：きょうあと {status.remaining} 回</p>}
+          {!mock && status?.configured && <p className="m-0 text-center text-[12px] text-[#5A5D73]">{TIER_LABEL[status.tier] ?? ""}：{status.per === "month" ? "今月" : "きょう"}あと {status.remaining} 回</p>}
         </div>
       ) : (
         <div className="mt-3 grid gap-2.5">
@@ -441,10 +458,10 @@ export function KoeSetsumei({ unit, low, className = "" }: { unit: string; low: 
           </button>
           {!mock && status?.configured && (
             <p className="m-0 text-center text-[12px] text-[#5A5D73]">
-              {TIER_LABEL[status.tier] ?? ""}：きょうあと {status.remaining} 回（判定した回を数えます）
+              {TIER_LABEL[status.tier] ?? ""}：{status.per === "month" ? "今月" : "きょう"}あと {status.remaining} 回（判定した回を数えます）
             </p>
           )}
-          {noneLeft && <p className="m-0 text-center text-[13px] font-bold text-[#B42318]">きょうの回数をつかいきりました。</p>}
+          {noneLeft && <p className="m-0 text-center text-[13px] font-bold text-[#B42318]">{status?.per === "month" ? "今月" : "きょう"}の回数をつかいきりました。</p>}
         </div>
       )}
 
