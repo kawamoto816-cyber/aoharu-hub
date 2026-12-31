@@ -63,6 +63,74 @@ const hm = (iso: string) => {
   return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
 
+/** このページの、もとのタブの名前（タイマーが動いているあいだ、残りの時間を出すので、あとでもどす） */
+let title0 = "";
+
+/** 終わりの音を鳴らすか（"off" なら鳴らさない） */
+const CHIME_KEY = "aoharu-room-chime-v1";
+const chimeSubs = new Set<() => void>();
+const chimeOn = () => {
+  try {
+    return window.localStorage.getItem(CHIME_KEY) !== "off";
+  } catch {
+    return true;
+  }
+};
+function setChime(on: boolean) {
+  try {
+    window.localStorage.setItem(CHIME_KEY, on ? "on" : "off");
+  } catch {
+    // 保存できない端末では、開いているあいだだけ
+  }
+  chimeSubs.forEach((f) => f());
+}
+const subChime = (f: () => void) => {
+  chimeSubs.add(f);
+  return () => void chimeSubs.delete(f);
+};
+
+/**
+ * 集中の時間が終わったことを、短い音（2つの音・1秒ほど）で知らせる。
+ * 2026-12-31：別のタブで問題を解いていると、終わったことに気づけず、ふり返りが書かれないままになっていた。
+ */
+function chime() {
+  try {
+    if (!chimeOn()) return;
+    const W = window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext };
+    const AC = W.AudioContext ?? W.webkitAudioContext;
+    if (!AC) return;
+    const ac = new AC();
+    const t0 = ac.currentTime + 0.05;
+    [880, 1174.66].forEach((freq, i) => {
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      const at = t0 + i * 0.35;
+      o.type = "sine";
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.16, at + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.9);
+      o.connect(g).connect(ac.destination);
+      o.start(at);
+      o.stop(at + 1);
+    });
+    window.setTimeout(() => void ac.close().catch(() => undefined), 2500);
+  } catch {
+    // 音を出せない端末でも、タイマーはそのまま使える
+  }
+}
+
+/** 終わりの音の、あり・なし（集中しているあいだの画面に出す） */
+function ChimeToggle() {
+  const on = useSyncExternalStore(subChime, chimeOn, () => true);
+  return (
+    <label className="mt-2 flex min-h-[36px] cursor-pointer items-center gap-2 text-[12.5px] font-bold text-[#DADDF0]">
+      <input type="checkbox" checked={on} onChange={(e) => setChime(e.target.checked)} className="h-4 w-4" />
+      終わったら、音で知らせる（タブの名前にも、残りの時間が出ます）
+    </label>
+  );
+}
+
 /** 数えずみの集中（始めた時刻）。同じ集中を、2つのタブで二度数えないための印 */
 const COUNTED_KEY = "aoharu-room-counted-v1";
 /**
@@ -96,12 +164,32 @@ export function AoharuRoom() {
     if (!now) return;
     if (s.running && now >= s.running.startAt + modeOf(s.running.mode).focus * 60_000) {
       const r = s.running;
+      // 終わってから時間がたって開いたとき（ほかの端末で始めた・閉じていた）は、鳴らさない
+      if (now - (r.startAt + modeOf(r.mode).focus * 60_000) < 90_000) chime();
       countFocus(r.startAt, r.startAt + modeOf(r.mode).focus * 60_000);
       updateRoom((v) => ({ ...v, running: null, pending: { running: r, endAt: r.startAt + modeOf(r.mode).focus * 60_000, completed: true } }));
     } else if (s.restUntil && now >= s.restUntil) {
       updateRoom((v) => ({ ...v, restUntil: null }));
     }
   }, [now, s.running, s.restUntil]);
+
+  // タブの名前に、残りの時間と「おわり」を出す（別のタブで問題を解いているあいだも、タブを見ればわかるように。2026-12-31）
+  useEffect(() => {
+    if (!now) return;
+    const label = s.running
+      ? `${mmss(Math.max(0, s.running.startAt + modeOf(s.running.mode).focus * 60_000 - now))} 集中中`
+      : s.pending
+        ? "✓ 集中おわり。ふり返りへ"
+        : s.restUntil
+          ? `休憩 ${mmss(Math.max(0, s.restUntil - now))}`
+          : "";
+    if (!label) return;
+    title0 ||= document.title;
+    document.title = `${label}｜自由席`;
+    return () => {
+      document.title = title0;
+    };
+  }, [now, s.running, s.pending, s.restUntil]);
 
   const date = new Date(now || 0);
   const st = myStats(s.cycles, date);
@@ -314,6 +402,7 @@ function Focus({ s, now }: { s: RoomState; now: number }) {
       <div className="mt-3">
         <Ambience dark />
       </div>
+      <ChimeToggle />
       <p className="m-0 mt-2 text-[12px] leading-relaxed text-white/70">最後まで走りきって、1問でも解いていれば、完走ボーナス {POINT_RULE.cycle} ポイント。</p>
     </section>
   );
