@@ -29,6 +29,19 @@ const S_C = "What was lost in one place may have survived in another.";
 const S_D = "Yet a copy without any mistakes tells us almost nothing about its history.";
 const S_X = "Printed books, on the other hand, were too expensive for schools.";
 
+// 2027-01-01 に足した、文の補充2題（ふみ分け道・キログラムの原器）の文
+const P_A = "It was made, quite literally, by walking.";
+const P_B = "Telling people where to walk, it seemed, was harder than it looked.";
+const P_C = "Librarians notice which shelves grow empty and which gather dust.";
+const P_D = "Someone still has to decide which wishes deserve to be set in stone.";
+const P_X = "Grass, after all, grows faster in the shade than in the sun.";
+const K_A = "That object did not merely weigh a kilogram; it was the kilogram.";
+const K_B = "Naturally, it was treated with extraordinary care.";
+const K_C = "Had the copies grown heavier, or had the original grown lighter?";
+const K_D = "It has become what it always looked like: a piece of metal.";
+const K_X = "Most countries, however, refused to use the new unit at all.";
+const ERR_LEAD_T = "次の英文の各段落の下線部(a)〜(e)のうち、文法・語法または文脈の上で誤りを含むものを、段落ごとに1つずつ選べ。";
+
 export const TODAI_EIGO_TASU: ExamPoolSection[] = [
   sec(2, "gap-copy", CH, "文の補充（写しまちがいが教えること）", GAP_LEAD, "reading", {
     title: "The Useful Mistake",
@@ -253,5 +266,115 @@ Mr. Brandt: My knees say five. After that, I'd like to stay on as the one who ma
     c("ls6h-soup", 2, LI, "How does Mr. Brandt persuade climbers to stay?", ["He shows them the forecast and speaks as he would to his own daughter.", "He orders them to stay and locks the door.", "He tells them that the top is not worth seeing.", "He promises to guide them the next day."], ["I've learned not to give orders. I show them the forecast and I say, “If you were my daughter, I'd ask you to stay.”", "命令はしない、と言っている。", "山頂の値打ちの話は出てこない。", "案内の約束は出てこない。"], "I've learned not to ～ のあとが、今のやり方", "しない|{{not to give orders}}。", "する|show the {{forecast}}・{{If you were my daughter}}・soup。"),
     c("ls6h-ice", 1, LI, "How has the glacier changed since Mr. Brandt came to the hut?", ["It now begins much farther from the hut.", "It now begins just above the hut.", "It has become dangerous to walk on.", "It has not changed at all."], ["the glacier began ten minutes above the hut. Now it's a forty-minute walk.", "それは、来たころのこと。", "危険になった、とは言っていない。", "The ice has (changed) と言っている。"], "When I came と Now の数字をくらべる", "来たころ|{{ten minutes}} above the hut。", "今|a {{forty-minute}} walk。"),
     c("ls6h-phone", 3, LI, "What does Mr. Brandt mean by his remark about phones?", ["A device can give your position, but judging whether to be there needs a human.", "Phones do not work in the mountains.", "Paper maps are more accurate than phones.", "Visitors should not be given the password."], ["A phone shows you where you are. It doesn't tell you whether you should be there. That still takes a person.", "つながらない、という話ではない。", "地図と正確さをくらべてはいない。", "パスワードは、客の変化の例。"], "「どこにいるか」と「いてよいか」の対比", "できる|shows you {{where you are}}。", "できない|{{whether you should be there}} → takes a person。"),
+  ]),
+  // 2027-01-01：文の補充・誤り指摘を6題ずつに、第5問の長文を6題にした（どれも書き下ろし）。
+  // 地図の図法・キログラムの定義（2019年）・メートルの定義は、広く知られたことだけを書いた。物語の人物は架空。
+  sec(2, "gap-path", CH, "文の補充（だれも計画しなかった道）", GAP_LEAD, "reading", {
+    title: "The Paths Nobody Planned",
+    body: `Look at almost any park or campus, and you will find a narrow line of bare earth cutting across the grass. Nobody designed it. ［ア］ One person took a shortcut, a second followed the faint mark that the first had left, and after a few hundred crossings the grass gave up.
+
+Designers used to treat such paths as a kind of bad manners. They put up signs, planted bushes, and built low fences. The results were usually disappointing. People stepped over the fences, and a new line of bare earth appeared a few meters away. ［イ］
+
+Some planners have drawn the opposite conclusion. A worn path, they say, is not a problem but a piece of information. It shows, more honestly than any questionnaire, where people actually want to go. There are stories of new campuses on which the builders laid no paths at all in the first year. They simply sowed grass, waited, and ［X］ where the lines appeared. Only then did they bring the stone.
+
+The idea has spread beyond gardens. People who design computer programs watch which buttons users press first and which they never find. ［ウ］ In each case the designer starts by admitting that the people who use a thing may know something about it that its maker does not.
+
+This does not mean that the crowd is always right. A shortcut across a flower bed is convenient for the walker and bad for the flowers, and a path that suits the young and quick may be useless to someone in a wheelchair. ［エ］ What the worn line offers is not an order but a question: why did so many people find the official route unsatisfactory? A designer who cannot answer that question will go on building fences.`,
+  }, [
+    c("gapp-a", 1, CH, "空所［ア］に入る最も適切な文を選べ。", [P_A, P_B, P_C, P_X], ["「だれも設計していない」を受け、「1人が近道をし、次の人がそのあとをたどり…」という説明につながる。", "人に歩く場所を指図する話は、第2段落の内容。", "図書館の例は、庭の外に考えが広がる第4段落の内容。", "草の育ち方の話は、本文にない。"], "直前の Nobody designed it. と、直後の説明をつなぐ", "前|{{Nobody designed}} it。", "後|One person … a second … → {{歩くこと}}でできた。"),
+    c("gapp-i", 2, CH, "空所［イ］に入る最も適切な文を選べ。", [P_B, P_A, P_D, P_X], ["立て札・植えこみ・さくが役に立たなかった、という段落のまとめになる。", "道のでき方の説明で、第1段落の内容。", "「石で固める」話は、まだ出ていない。", "草の育ち方の話は、本文にない。"], "段落の終わり＝結果のまとめが入る", "やったこと|signs・bushes・low {{fences}}。", "結果|{{disappointing}} → 思ったよりむずかしい。"),
+    c("gapp-u", 2, CH, "空所［ウ］に入る最も適切な文を選べ。", [P_C, P_A, P_B, P_D], ["プログラムを作る人の例に、図書館の人の例を並べている。次の In each case（どの場合も）につながる。", "道のでき方の説明にもどってしまう。", "さくの話にもどってしまう。", "「だれかが決めなければならない」は、次の段落の注意。"], "In each case の前には、例が2つ以上いる", "例1|People who design {{computer programs}}。", "例2|{{Librarians}} → In each case。"),
+    c("gapp-e", 3, CH, "空所［エ］に入る最も適切な文を選べ。", [P_D, P_A, P_B, P_C], ["「みんなが正しいとはかぎらない」例のあとで、どの望みを形にするかは人が決める、と述べ、「命令ではなく問い」につながる。", "道のでき方の説明で、ここには合わない。", "さくがきかなかった話で、第2段落の内容。", "使う人を見る例で、第4段落の内容。"], "set in stone は、第3段落の the stone を受ける", "前|the crowd is {{not always right}}。", "後|not {{an order}} but {{a question}}。"),
+    c("gapp-x", 2, CH, "空所［X］に入る最も適切なものを選べ。", ["took note of", "got rid of", "made up for", "ran out of"], ["take note of＝〜に注意して見ておく。「どこに線があらわれるかを見ておいた」。", "get rid of＝取りのぞく。", "make up for＝うめ合わせる。", "run out of＝使い切る。"], "次の文（それから石を運んだ）につながる動作", "流れ|sowed grass → waited → {{見ておく}} → 石をしく。", "熟語|{{take note of}}。"),
+    c("gapp-naiyo", 3, CH, "本文の内容に合うものを選べ。", ["A worn path can show designers where people really want to go.", "Signs and fences usually succeeded in keeping people off the grass.", "The author thinks every shortcut should become an official path.", "Computer programmers were the first to study worn paths."], ["第3段落の It shows … where people actually want to go と合う。", "The results were usually disappointing とある。", "第5段落で、みんながいつも正しいわけではない、と述べている。", "庭から外へ考えが広がった先の例で、最初に調べたとは書かれていない。"], "選択肢ごとに、本文の段落をさがす", "第3段落|a piece of {{information}}。", "第5段落|the crowd is {{not always right}}。"),
+  ]),
+  sec(2, "gap-kilo", CH, "文の補充（最後の「物」）", GAP_LEAD, "reading", {
+    title: "The Last Object",
+    body: `For more than a century, the kilogram was not an idea but a thing. It was a small cylinder of metal, made in the nineteenth century and kept in a locked room near Paris. ［ア］ If you wanted to know whether your own kilogram was correct, there was in the end only one way to find out: compare it, directly or through a chain of copies, with that cylinder.
+
+The arrangement had an odd consequence. Whatever happened to the cylinder happened, by definition, to the kilogram. Had a careless visitor scratched it, every other object in the universe would have become, on paper, a little heavier. ［イ］ It was kept under glass covers, and it was taken out only a handful of times in a hundred years.
+
+Even so, there was trouble. Dozens of copies had been made at the same time and sent to other countries. When they were brought back and weighed against the original, they no longer agreed with it. The differences were tiny, about fifty millionths of a gram. ［ウ］ There was no way to tell, because there was nothing more trustworthy to compare them with.
+
+Scientists had already ［X］ this kind of difficulty in the case of the meter, which was once the length of a metal bar and is now defined by the speed of light. In 2019 the kilogram followed. It is now defined through a constant of nature, a number that is believed to be the same everywhere and at all times. Anyone with the right equipment can, in principle, produce a correct kilogram without traveling to Paris.
+
+The old cylinder is still in its room. ［エ］ Nothing depends on it any longer, and for the first time in its long life it is free to gain or lose a little weight without changing the world.`,
+  }, [
+    c("gapk-a", 2, CH, "空所［ア］に入る最も適切な文を選べ。", [K_A, K_B, K_C, K_X], ["「キログラムは考えではなく物だった」を言いかえ、「正しいかどうかは、その円柱とくらべるしかない」につながる。", "ていねいにあつかった話は、第2段落の内容。", "写しと原器のどちらが変わったかは、第3段落の問い。", "単位を使うのをことわった国の話は、本文にない。"], "第1文の not an idea but a thing の言いかえ", "前|{{not an idea but a thing}}。", "後|compare it … {{with that cylinder}}。"),
+    c("gapk-i", 1, CH, "空所［イ］に入る最も適切な文を選べ。", [K_B, K_A, K_D, K_X], ["「きずがつけば、世界じゅうの物が重くなる」を受け、「ガラスのおおいの下に置かれ、ほとんど出されなかった」につながる。", "第1段落の内容のくり返しになる。", "今の円柱の話で、最後の段落の内容。", "単位を使うのをことわった国の話は、本文にない。"], "あとの文が、ていねいなあつかいの具体例になっている", "前|scratched → 全部が{{a little heavier}}。", "後|{{under glass covers}}・a handful of times。"),
+    c("gapk-u", 2, CH, "空所［ウ］に入る最も適切な文を選べ。", [K_C, K_A, K_B, K_D], ["直後の There was no way to tell（見分ける方法はなかった）は、問いへの答え。問いの文が入る。", "第1段落の内容で、ここには合わない。", "ていねいにあつかった話にもどってしまう。", "今の円柱の話で、最後の段落の内容。"], "There was no way to tell の前には、問いがいる", "事実|写しと原器が{{合わなくなった}}。", "問い|{{copies}} heavier か、{{original}} lighter か。"),
+    c("gapk-e", 3, CH, "空所［エ］に入る最も適切な文を選べ。", [K_D, K_A, K_B, K_C], ["定義が変わったあとの円柱の説明。「もう何もそれにたよっていない」につながる。", "それは、昔の定義のもとでの話。", "今は、特別なあつかいの理由が説明されていない。", "どちらが変わったかという問いは、もう意味を持たない。"], "現在完了 has become と、あとの any longer が合う", "昔|円柱＝{{キログラムそのもの}}。", "今|{{a piece of metal}}・Nothing depends on it。"),
+    c("gapk-x", 2, CH, "空所［X］に入る最も適切なものを選べ。", ["dealt with", "looked up to", "given in to", "run short of"], ["deal with＝（問題）に取り組んで片づける。メートルでは、すでに同じ問題を解決していた。", "look up to＝尊敬する。", "give in to＝〜に屈する。", "run short of＝〜が足りなくなる。"], "目的語 this kind of difficulty と合う熟語", "目的語|this kind of {{difficulty}}。", "メートル|金属の棒 → {{光の速さ}}で定義。"),
+    c("gapk-naiyo", 3, CH, "本文の内容に合うものを選べ。", ["Under the old definition, damage to the cylinder would have changed the official weight of everything else.", "The copies and the original were found to agree perfectly.", "The meter is still defined by the length of a metal bar.", "The old cylinder was destroyed in 2019."], ["第2段落の Had a careless visitor scratched it, every other object … a little heavier と合う。", "they no longer agreed with it とある。", "now defined by the speed of light とある。", "The old cylinder is still in its room とある。"], "Had S p.p. … would have ～（仮定法）の文が手がかり", "第2段落|{{by definition}}, to the kilogram。", "第5段落|{{still in its room}}。"),
+  ]),
+  sec(7, "err-umbrella", CH, "誤り指摘（だれのものでもないかさ）", ERR_LEAD_T, "reading", {
+    title: "The Umbrella That Belonged to No One",
+    body: `【A】 On my first day at the new office, it began to rain {{(a) just as}} I was about to leave. I had {{(b) no}} umbrella, and the station was fifteen minutes {{(c) away}}. A woman {{(d) whom}} desk was next to mine noticed me {{(e) standing}} at the door.
+
+【B】 "Take this," she said, {{(a) holding out}} a large black umbrella. "It {{(b) is belonging}} to nobody. Someone left it here years ago, and {{(c) whoever}} needs it {{(d) takes}} it and brings it back {{(e) the next day}}."
+
+【C】 I thanked her and walked to the station {{(a) without getting}} wet. On the handle, I noticed, a number of names {{(b) had been scratched}} with a pin or a key. There {{(c) were}} at least thirty, and some were so old that they {{(d) could hardly}} be read. I wondered how many rainy evenings the umbrella {{(e) has seen}}.
+
+【D】 The next morning I returned it, and before {{(a) putting}} it back in the stand I added my own name. In the months that followed, I saw it {{(b) leave}} with a different person almost every rainy day. Nobody ever forgot {{(c) bringing}} it back. It was the only thing in the office {{(d) that}} everyone looked after and {{(e) no one}} owned.
+
+【E】 Last year the company moved to a new building. {{(a) During}} we were packing on the last day, I looked for the umbrella, {{(b) only to find}} that the stand was empty. I was disappointed, but not {{(c) for long}}. Outside, it had started to rain, and across the street I could see a black umbrella {{(d) moving}} toward the station, {{(e) carried}} by someone I had never met.`,
+  }, [
+    err("um-a", 1, g("kandai"), "A", ["just as", "no", "away", "whom", "standing"], 3, "あとに名詞 desk が続くので、所有格の {{whose}} desk。", "あとに名詞が続く関係詞は whose"),
+    err("um-b", 1, g("jisei"), "B", ["holding out", "is belonging", "whoever", "takes", "the next day"], 1, "belong は状態を表す動詞なので、進行形にしない。It {{belongs}} to nobody。", "状態を表す動詞（belong・know など）は進行形にしない"),
+    err("um-c", 2, g("kanryo"), "C", ["without getting", "had been scratched", "were", "could hardly", "has seen"], 4, "wondered（過去）より前からのことなので、過去完了の {{had seen}}。", "主節が過去なら、それ以前は had p.p."),
+    err("um-d", 2, g("futeishi"), "D", ["putting", "leave", "bringing", "that", "no one"], 2, "「〜し忘れる」は forget {{to bring}}。forget -ing は「したことを忘れる」。", "forget to do と forget -ing のちがい"),
+    err("um-e", 2, g("setsuzokushi"), "E", ["During", "only to find", "for long", "moving", "carried"], 0, "あとに S＋V（we were packing）が続くので、接続詞の {{While}}。during は前置詞。", "during＋名詞、while＋S＋V"),
+  ]),
+  sec(7, "err-map", CH, "誤り指摘（うそをつく地図）", ERR_LEAD_T, "reading", {
+    title: "Maps That Cannot Tell the Whole Truth",
+    body: `【A】 Every map of the world {{(a) that}} is printed on a flat sheet of paper is, in some way, wrong. The earth is round, and a round surface cannot be made flat {{(b) without}} stretching it somewhere. Mapmakers have known this {{(c) for}} centuries. The question is not whether to distort the world {{(d) but}} which kind of distortion {{(e) choosing}}.
+
+【B】 The most familiar map was designed in the sixteenth century for sailors. On it, a straight line {{(a) drawn}} between two ports shows a direction that a ship can follow with a compass. This was {{(b) such}} useful that the map spread everywhere. But it has a price: the farther a place is from the equator, {{(c) the larger}} it appears. Greenland looks about as big as Africa, {{(d) although}} Africa is in fact about fourteen times {{(e) larger}}.
+
+【C】 Does this matter? Some people argue that it {{(a) is}}. A child who grows up {{(b) looking at}} such a map may come to believe that the countries near the poles are more important simply because they take up more room. Others reply that no one {{(c) seriously}} judges a country by its size on paper. {{(d) Either}} way, it is worth {{(e) remembering}} that the picture in our heads was drawn for a purpose that is not ours.
+
+【D】 Other maps show every country at its true size. On these, Africa and South America suddenly become enormous, {{(a) while}} Europe shrinks. But the shapes are pulled out of form, {{(b) as if}} the continents {{(c) had been hung}} up to dry. People who see such a map for the first time often {{(d) says}} that it looks wrong, {{(e) which means}} only that it looks unfamiliar.
+
+【E】 Perhaps the most honest solution is the one {{(a) used}} in many classrooms: to hang two or three different maps side by side. {{(b) None of them}} is correct, and each corrects the others. A student who {{(c) is used to see}} the world in more than one way will be less likely to mistake any single picture {{(d) for}} the thing {{(e) itself}}.`,
+  }, [
+    err("mp-a", 2, g("futeishi"), "A", ["that", "without", "for", "but", "choosing"], 4, "whether to distort と並ぶので、which kind of distortion {{to choose}}（疑問詞＋to 不定詞）。", "not A but B の A と B は同じ形にそろえる"),
+    err("mp-b", 1, g("setsuzokushi"), "B", ["drawn", "such", "the larger", "although", "larger"], 1, "形容詞 useful だけを強めるので {{so}} useful that …。such のあとには名詞がいる。", "so＋形容詞＋that、such＋(a)＋形容詞＋名詞＋that"),
+    err("mp-c", 3, g("tokushu"), "C", ["is", "looking at", "seriously", "Either", "remembering"], 0, "Does this matter? を受けるので、it {{does}}（＝it matters）。一般動詞のくり返しは do で受ける。", "前の動詞が一般動詞なら、does で受ける"),
+    err("mp-d", 2, g("bunkei"), "D", ["while", "as if", "had been hung", "says", "which means"], 3, "主語は People（複数）なので {{say}}。who see … first time は主語を修飾しているだけ。", "長い修飾をはずして、主語と動詞を合わせる"),
+    err("mp-e", 2, g("domeishi"), "E", ["used", "None of them", "is used to see", "for", "itself"], 2, "be used to（〜に慣れている）の to は前置詞なので、is used to {{seeing}}。", "be used to -ing と used to do を区別する"),
+  ]),
+  sec(9, "long-apple", CH, "長文読解（境界のりんごの木）", "次の英文を読み、問いに答えよ。", "reading", {
+    title: "The Tree on the Line",
+    body: `The apple tree stood exactly on the line between our garden and Mr. Okafor's. My grandfather had planted it with Mr. Okafor's father, before either family had built a fence. By the time I was ten, there was a fence, and it stopped on one side of the trunk and started again on the other, as if the tree were a gatepost.
+
+My grandfather and Mr. Okafor did not speak. Nobody had ever told me why. I knew only that it had something to do with a ladder, borrowed thirty years earlier and returned, or not returned, with a broken step. Each October, my grandfather picked the apples on our side, and Mr. Okafor picked the apples on his. The ones at the very top, which neither could reach without leaning over the other's garden, were left for the birds.
+
+The autumn I turned eleven, my grandfather hurt his back. "The apples can rot," he said. ［X］, I saw him at the kitchen window every morning, counting them.
+
+So one Saturday I climbed the tree myself. I had filled half a basket when I heard a door open on the other side of the fence. Mr. Okafor stood looking up at me. He was older than I had realized, and he was holding a stick.
+
+"You're standing on the wrong branch," he said. "That one's dead. Put your foot to the left."
+
+I put my foot to the left. He watched me for a while. Then he went into his shed and came out carrying a ladder. It was very old, and one step was a different color from the rest.
+
+"Tell him I mended it in nineteen eighty-eight," he said, and passed it over the fence. {{(A) It was heavier than it looked, and I understood, holding it, that it had been waiting by the door of that shed for most of both their lives.}}
+
+With the ladder I could reach the top. I picked every apple on the tree, his side and ours, and because I did not know what else to do, I divided them into two baskets without asking ［Y］.
+
+When I carried ours inside, my grandfather looked at the basket for a long time. "These are from the top," he said.
+
+"Mr. Okafor lent me a ladder."
+
+He said nothing. But that evening I saw him walk slowly down the garden, one hand on his back, with a pie dish covered by a cloth. He did not go to the gate. He stood at the place where the fence stopped, on our side of the trunk, and waited. After a minute, a hand came around the tree and took the dish.
+
+{{(B) They never did become friends.}} But the next spring, when I looked out of my window, the fence on both sides of the tree had been cut back by about a meter, and under the branches there were two chairs, not quite facing each other.`,
+  }, [
+    c("ap-x", 2, g("setsuzokushi"), "空所［X］に入る最も適切なものを選べ。", ["All the same", "In other words", "As a result", "For example"], ["「くさらせておけ」と言った。それでも、毎朝りんごを数えていた。口と気持ちが逆になっている。", "言いかえではない。", "言葉の結果として数えたのではない。", "例をあげているのではない。"], "All the same＝それでもやはり", "言葉|“The apples {{can rot}}.”", "行動|every morning, {{counting them}}。"),
+    c("ap-y", 2, CH, "空所［Y］に入る最も適切なものを選べ。", ["whose was whose", "how many there were", "what they were for", "when they would be eaten"], ["「彼の側も、うちの側も」全部とって、どちらのものかを聞かずに、2つのかごに分けた。", "数は、分ければわかる。", "何のためかをたずねる場面ではない。", "いつ食べるかは、話に関係しない。"], "直前の his side and ours が手がかり", "とった|every apple, {{his side and ours}}。", "分けた|{{two baskets}} → どちらのものかは聞かない。"),
+    w("ap-a", 3, "下線部(A)を和訳せよ。", "それは見た目よりも重く、私はそれを手に持ちながら、そのはしごが、2人の人生の大半のあいだ、あの物置の戸のそばで待ちつづけていたのだとわかった。", [["heavier than it looked（見た目より重い）を訳している", 2, ["見た目より", "見かけより"]], ["holding it（それを持ちながら）を、understood にかけて訳している", 2, ["持ちながら", "持って", "かかえ"]], ["had been waiting … for most of both their lives を訳している", 4, ["待ちつづけ", "待っていた", "大半", "ほとんど"]]], "holding it は挿入。understood の目的語は that 以下", "骨組み|I understood, (holding it,) {{that}} it had been waiting ～。", "期間|for {{most of both their lives}}＝2人の人生の大半。"),
+    c("ap-top", 2, CH, "木のてっぺんのりんごが、毎年、鳥のために残されていたのはなぜか。", ["相手の庭に身を乗り出さなければ取れず、2人ともそうしなかったから。", "てっぺんのりんごは、すっぱくて食べられなかったから。", "2人が、鳥のために残そうと話し合って決めたから。", "はしごを使うことが、町で禁じられていたから。"], ["neither could reach without leaning over the other's garden とある。", "味の話は出てこない。", "2人は口をきかなかった。", "禁止の話は出てこない。"], "which の挿入（neither could reach ～）を読む", "条件|without {{leaning over the other's garden}}。", "結果|{{left for the birds}}。"),
+    c("ap-ladder", 3, CH, "Okafor 氏が持ってきたはしごについて、本文から読み取れることはどれか。", ["こわれた段を直したまま、返す機会がないまま長い年月がたっていた。", "少年のために、その日に新しく買ってきたものだった。", "祖父がこわして、そのまま返したものだった。", "Okafor 氏は、はしごを返すつもりがまったくなかった。"], ["one step was a different color／I mended it in nineteen eighty-eight／waiting by the door of that shed。直して、戸のそばに置いたままだった。", "very old とある。", "直したのは Okafor 氏で、物置にあったのも Okafor 氏の側。", "戸のそばに置き、直した年を伝えさせている。"], "色のちがう段・直した年・置き場所の3つを合わせる", "直した|one step … {{a different color}}・mended in 1988。", "待っていた|{{by the door}} of that shed。"),
+    c("ap-basket", 2, CH, "祖父が “These are from the top” と言ったとき、何に気づいたと考えられるか。", ["孫が、となりの庭の側の助けを借りて、りんごを取ったこと。", "孫が、くさったりんごをまぜて持ってきたこと。", "今年のりんごが、いつもの年より少ないこと。", "孫が、かごをまちがえて持ってきたこと。"], ["てっぺんのりんごは、相手の庭に身を乗り出さないと取れない。それがかごにある。", "くさったりんごの話ではない。", "数の多い少ないを言ってはいない。", "かごのまちがいを言ってはいない。"], "第2段落の「てっぺんのりんご」の説明にもどる", "てっぺん|neither could reach {{without leaning over}} ～。", "かごの中|{{from the top}} → だれかの助け。"),
+    c("ap-b", 3, CH, "下線部(B)と、それに続く文から、語り手が伝えようとしていることとして最も適切なものを選べ。", ["親しい友人にはならなかったが、2人のあいだの境は、少しだけ開かれた。", "2人は、それからも一度も顔を合わせなかった。", "2人は、さくを高くして、たがいを見ないようにした。", "りんごの木は、次の春に切りたおされた。"], ["さくが木の両側で1メートルほど切られ、いすが2つ置かれた。向かい合ってはいないが、同じ木の下にすわる。", "いすが2つ置かれたので、会っている。", "さくは cut back（切りつめ）られた。", "under the branches とあり、木は残っている。"], "never did ～. But … の But のあとが大事", "変わらない|{{never did}} become friends。", "変わった|fence {{cut back}}・{{two chairs}}。"),
   ]),
 ];
