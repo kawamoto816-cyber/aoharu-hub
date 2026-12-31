@@ -28,5 +28,5 @@ ok(gate.includes("hidePaidFor(examMode.mode)") && gate.includes("ExamQuietContex
 ok(result.includes("useExamQuiet()") && result.includes("{!noSample && ("), "ExamResult：スイッチを通っていない");
 
 console.log(`型 ${MODES.length}・スイッチ ${EXAM_KIDS_NO_PAID ? "入" : "切（いままでどおり）"}`);
-console.log(errors.length ? `✕ エラー ${errors.length}\n${errors.map((e) => "  " + e).join("\n")}` : "✕ エラー 0");
+console.log(errors.length ? `✕ エラー ${errors.length}\n${errors.map((e) => "  " + e).join("\n")}` : "✓ 問題ありません");
 process.exit(errors.length ? 1 : 0);

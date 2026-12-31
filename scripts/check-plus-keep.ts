@@ -138,5 +138,5 @@ for (const f of files) {
 }
 
 console.log(`<KeepNote> ${notes}か所・切りかえ ${label}・冬期講習は ${until ? dayLabel(wipeAtOf(fuyu)) : "—"} から`);
-console.log(errors.length ? `✕ エラー ${errors.length}\n${errors.map((e) => "  " + e).join("\n")}` : "✕ エラー 0");
+console.log(errors.length ? `✕ エラー ${errors.length}\n${errors.map((e) => "  " + e).join("\n")}` : "✓ 問題ありません");
 process.exit(errors.length ? 1 : 0);
