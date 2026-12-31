@@ -446,6 +446,43 @@ If you would like to join, the only requirement is that you try. Even a failed c
       [["交雑して種が親と同じにならないという困難", 3, ["交雑", "離"]], ["秋に返してもらえないことがあるという困難", 3, ["返", "忘れ"]]],
       "difficulties のあとに2つ並ぶ。最後の自己批評も聞きとる", [["合図", "{{Some plants cross easily …}} と {{And we depend entirely on …}}。"]], 240),
   ], 4, "reading"),
+  // 2027-01-01：リスニングの題を足した（文章は書き下ろし。町の名前と取り組みは架空）
+  sec(5, "ls-dialect", U.listening, "リスニング（方言の辞書を作る）", LS_LEAD, {
+    lang: "en",
+    body: `〔放送〕Good evening, and thank you for inviting me. For the past six years I have been helping to make a dictionary of the dialect spoken in Harlow Bay, the fishing town where I grew up. People often ask me why anyone would write a dictionary for a few thousand speakers. Tonight I would like to answer that question.
+
+First, let me explain how we work. We do not begin with books, because almost nothing in the dialect was ever written down. We begin with kitchens. A volunteer visits an older resident, usually at home, and simply asks about everyday life: cooking, the weather, the boats. We record the conversation, and afterwards we listen for words that do not appear in a standard dictionary. So far we have collected about two thousand three hundred of them.
+
+Why does this matter? I see two reasons. The first is that some of these words name things that standard English has no word for. Harlow Bay has eleven different words for wind, depending on its direction and on what it means for the fishing. When the last person who knows those words dies, the knowledge inside them will disappear too.
+
+The second reason is one I did not expect. When we started, I assumed the dialect was dying, and that we were building a kind of museum. But a few of our volunteers are teenagers, and they showed me that young people are using old dialect words in their text messages, often with new meanings. A word that once meant "a net too damaged to repair" is now used for a phone with a broken screen. So the dialect is not simply disappearing. It is changing, as living languages do, and our dictionary has to record the new meanings alongside the old ones.
+
+Of course, there are problems. The biggest is spelling. Because the dialect was never written, there is no agreed way to spell its words, and two volunteers may write the same word in two different ways. We now hold a meeting every month just to decide such questions. The other problem is more delicate. Many older speakers were told at school that their way of speaking was wrong, and some of them still feel ashamed of it. They tell us, "I don't speak dialect," in the strongest dialect you have ever heard.
+
+If there is one thing I have learned, it is that a dictionary is not only a list of words. It is a way of telling people that the way they speak is worth writing down. Thank you.〔/放送〕`,
+    notes: [
+      { word: "dialect", meaning: "方言" },
+      { word: "resident", meaning: "住民" },
+      { word: "ashamed", meaning: "恥ずかしく思って" },
+    ],
+  }, [
+    Wr("l1", 1, U.listening, "この辞書づくりでは、ことばをどのように集めているか。手順がわかるように日本語で説明せよ。", undefined,
+      "ボランティアが年配の住民を、たいていは自宅に訪ね、料理・天気・船など日々の暮らしについてたずねる。その会話を録音し、あとで聞き直して、標準的な辞書に載っていない語をさがす。",
+      [["年配の住民を訪ねて、暮らしについてたずねるという点", 3, ["訪ね", "暮らし"]], ["会話を録音するという点", 2, ["録音"]], ["標準的な辞書にない語をさがすという点", 2, ["辞書に載っていない", "辞書にない"]]],
+      "how we work のあとが手順", [["合図", "{{A volunteer visits …／We record …／we listen for words …}}。"]], 240),
+    Wr("l2", 2, U.listening, "話し手が挙げる1つめの理由を、風を表す語の例にふれて日本語で説明せよ。", undefined,
+      "方言には、標準の英語には言い表す語がないものを指す語がある。この町には、風向きや漁への影響によって使い分ける、風を表す語が11ある。それを知る最後の人が亡くなると、語にこめられた知識も失われてしまう。",
+      [["標準の英語にはない語があるという内容", 3, ["標準"]], ["風を表す語が11あるという例", 2, ["11", "十一"]], ["語とともに知識が失われるという内容", 3, ["知識"]]],
+      "has no word for と、数（eleven）を聞きとる", [["合図", "{{The first is that …}}／{{eleven different words for wind}}。"]], 240),
+    Wr("l3", 3, U.listening, "話し手が予想していなかった2つめの理由とは何か。話し手のはじめの考えと、例にふれて日本語で説明せよ。", undefined,
+      "話し手ははじめ、方言は消えつつあり、辞書づくりは博物館を作るようなものだと考えていた。しかし若者が、古い方言の語を新しい意味でメッセージに使っていた。直せないほどいたんだ網を指した語が、画面の割れた電話に使われている。方言は変わりつづけており、辞書は新旧の意味を記録する必要がある。",
+      [["はじめは、方言は消えつつあると考えていたという内容", 3, ["消え", "博物館"]], ["若者が古い語を新しい意味で使っているという内容", 3, ["若者", "新しい意味"]], ["網を指した語が、画面の割れた電話に使われるという例", 2, ["網", "電話"]], ["新旧の意味を記録する必要があるという結論", 2, ["記録"]]],
+      "I assumed …（はじめの考え）→ But …（わかったこと）", [["はじめ", "{{the dialect was dying}}・{{a kind of museum}}。"], ["わかったこと", "{{It is changing, as living languages do}}。"]], 300),
+    Wr("l4", 2, U.listening, "この取り組みの問題点を2つ挙げよ。", undefined,
+      "① 方言は書かれたことがなく、決まったつづり方がないので、同じ語を2人のボランティアがちがうつづりで書くことがある。② 年配の話し手の多くは、学校で自分の話し方はまちがいだと言われたため、いまも恥ずかしく思っており、方言は話していないと言う人もいる。",
+      [["決まったつづり方がないという問題", 3, ["つづり"]], ["学校でまちがいだと言われ、恥ずかしく思っているという問題", 3, ["恥ずかし", "学校"]]],
+      "problems のあとに、2つ並ぶ", [["合図", "{{The biggest is spelling.}} と {{The other problem is more delicate.}}"]], 240),
+  ], 4, "reading"),
 ];
 
 export const U_HANDAI_EIGO_GAIKOKUGO: UnivExam = {
