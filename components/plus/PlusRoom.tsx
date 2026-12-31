@@ -529,7 +529,7 @@ function Quests({ m, tq }: RoomProps & { tq: TodayQuests }) {
                   </span>
                   {!ok && (
                     <Link href={fromPlus(q.href)} className={`${pill} w-full flex-none bg-[#FFE45C] shadow-[2px_2px_0_#15172B] sm:w-auto`}>
-                      ひらく →
+                      はじめる →
                     </Link>
                   )}
                 </li>

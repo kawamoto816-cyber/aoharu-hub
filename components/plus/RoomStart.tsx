@@ -131,9 +131,17 @@ export function RoomStartView({
             <p className="m-0 mt-1 text-[16.5px] font-black leading-snug">{next.title}</p>
             <p className="m-0 mt-0.5 text-[12px] leading-relaxed text-[#5A5D73]">{next.note}</p>
           </div>
-          <Link href={fromPlus(next.href)} className={`${btn} w-full flex-none sm:w-auto`}>
-            はじめる →
-          </Link>
+          <div className="flex w-full flex-none flex-wrap items-center gap-2 sm:w-auto">
+            <Link href={fromPlus(next.href)} className={`${btn} min-w-0 flex-1 sm:flex-none`}>
+              はじめる →
+            </Link>
+            {/* 記録から自動でクリアにならないクエスト（まちがいノートの解き直し など）は、ここで自分で「やった」にできる（もどってきても、同じクエストが出たままになるので） */}
+            {next.check.t === "manual" && (
+              <button type="button" onClick={() => tq.toggle(next.id)} className="inline-flex min-h-[44px] flex-none cursor-pointer items-center justify-center rounded-full border-2 border-[#15172B] bg-white px-4 text-[13.5px] font-black text-[#15172B]">
+                やった ✓
+              </button>
+            )}
+          </div>
         </div>
       )}
 
