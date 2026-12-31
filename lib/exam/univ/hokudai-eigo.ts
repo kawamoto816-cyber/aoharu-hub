@@ -1,3 +1,4 @@
+import { HOKUDAI_KIJUTSU } from "./eigo-kijutsu-2";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { QuestionB, Skill, SolutionStep } from "@/lib/moshi/types";
@@ -801,5 +802,5 @@ export const U_HOKUDAI_EIGO: UnivExam = {
     { title: "第3問　和文英訳", lead: TR_LEAD, count: [2, 2], mix: [0, 0.4, 0.6], points: 30, prefer: "material", poolTag: "hokudai-eigo:3" },
     { title: "第4問　自由英作文（80〜100語）", lead: ES_LEAD, count: [1, 1], mix: [0, 0.4, 0.6], points: 30, prefer: "material", poolTag: "hokudai-eigo:4" },
   ],
-  pool: [...P1, ...P2, ...P3, ...P4],
+  pool: [...P1, ...P2, ...P3, ...P4, ...HOKUDAI_KIJUTSU],
 };

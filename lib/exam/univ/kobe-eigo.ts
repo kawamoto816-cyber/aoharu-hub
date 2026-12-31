@@ -1,3 +1,4 @@
+import { KOBE_KIJUTSU } from "./eigo-kijutsu-2";
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import type { QuestionB, Skill, SolutionStep } from "@/lib/moshi/types";
@@ -952,5 +953,5 @@ export const U_KOBE_EIGO: UnivExam = {
     { title: "第3問　会話文（授業での議論）", lead: TALK_LEAD, count: [5, 5], mix: [0, 0.4, 0.6], points: 30, prefer: "material", poolTag: "kobe-eigo:3" },
     { title: "第4問　自由英作文", lead: ES_LEAD, count: [2, 2], mix: [0, 0.5, 0.5], points: 25, prefer: "material", poolTag: "kobe-eigo:4" },
   ],
-  pool: [...P1, ...P2, ...P3, ...P4],
+  pool: [...P1, ...P2, ...P3, ...P4, ...KOBE_KIJUTSU],
 };

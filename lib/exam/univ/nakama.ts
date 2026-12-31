@@ -1,6 +1,7 @@
 import type { UnivExam } from "./types";
 import type { ExamPoolSection } from "../pool/types";
 import { eigoTasu2 } from "./eigo-kokuritsu-tasu";
+import { EIGO_KIJUTSU_2 } from "./eigo-kijutsu-2";
 import { addNokori } from "./nokori-tasu";
 import { addKumiawase } from "./rekishi-kumiawase";
 
@@ -195,7 +196,11 @@ const evenPrefer = (e: UnivExam): UnivExam => {
 };
 
 export function lendQuestions(list: UnivExam[]): UnivExam[] {
-  const exams = addNokori(addKumiawase(list)).map((e) => { const add = eigoTasu2(e.key); return add.length ? { ...e, pool: [...e.pool, ...add] } : e; });
+  const exams = addNokori(addKumiawase(list)).map((e) => { const add = [...eigoTasu2(e.key), ...EIGO_KIJUTSU_2.filter((p) => p.tag.startsWith(`${e.key}:`))]; return add.length ? { ...e, pool: [...e.pool, ...add] } : e; });
+  // 岡山大の「グラフ・データを英語で説明する」には、自由英作文ではなく、名古屋大の型の「表を読んで書く」問い（1つめ）を使う
+  const data = exams.find((e) => e.key === "nagoya-eigo")!.pool.filter((p) => p.tag === "nagoya-eigo:4");
+  const oka = exams.findIndex((e) => e.key === "okayama-eigo");
+  if (oka >= 0 && data.length > 1) exams[oka] = { ...exams[oka], pool: [...exams[oka].pool.filter((p) => p.tag !== "okayama-eigo:3"), ...data.map((p) => ({ ...p, tag: "okayama-eigo:3", section: { ...p.section, id: `okayama-eigo-3-${p.section.id}`, pick: undefined, questions: p.section.questions.slice(0, 1) } }) as ExamPoolSection)] };
   const byTag = new Map<string, ExamPoolSection[]>();
   for (const e of exams) for (const p of e.pool) byTag.set(p.tag, [...(byTag.get(p.tag) ?? []), p]);
   const get = (m: M) => { const [tag, re] = typeof m === "string" ? [m, null] : m; return (byTag.get(tag) ?? []).filter((p) => !re || re.test(p.section.title ?? "")); };

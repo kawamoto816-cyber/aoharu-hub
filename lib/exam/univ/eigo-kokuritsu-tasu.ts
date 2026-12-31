@@ -11,18 +11,18 @@ const S: Skill = "思考・判断・表現";
 const V = "h-eng-vocab-2000", J = "h-eng-vocab-jukugo", K = "h-eng-vocab-kaiwa", R = "h-eng-skill-chobun", F = "h-eng-skill-jiyu", L = "h-eng-skill-listening", SZ = "h-eng-gram-setsuzokushi", KF = "h-eng-gram-kanfuku", KD = "h-eng-gram-kandai", HK = "h-eng-gram-hikaku";
 
 /** 選択。opts の先頭が正解、why は選択肢ごとの理由 */
-const C = (id: string, difficulty: D, unit: string, prompt: string, opts: string[], why: string[], point: string, ...how: string[]): QuestionB =>
+export const C = (id: string, difficulty: D, unit: string, prompt: string, opts: string[], why: string[], point: string, ...how: string[]): QuestionB =>
   ({ id, type: "B", difficulty, points: 5, seconds: 60 + 30 * difficulty, skill: S, unit, prompt, answer: { kind: "choice", options: opts, correct: 0, why }, point, steps: steps(how) }) as QuestionB;
 /** 記述 */
-const W = (id: string, difficulty: D, unit: string, prompt: string, limit: Lim, model: string, rub: [string, number, string[]][], point: string, ...how: string[]): QuestionB =>
+export const W = (id: string, difficulty: D, unit: string, prompt: string, limit: Lim, model: string, rub: [string, number, string[]][], point: string, ...how: string[]): QuestionB =>
   ({ id, type: "B", difficulty, points: rub.reduce((a, r) => a + r[1], 0), seconds: limit?.unit === "語" ? (limit.max ?? 40) * 8 : 240, skill: S, unit, prompt, answer: { kind: "written", ...(limit ? { limit } : {}), model, rubric: rub.map(([label, points, keywords]) => ({ label, points, keywords })) }, point, steps: steps(how) }) as QuestionB;
 /** 頭文字つきの適語 */
 const T = (id: string, difficulty: D, no: string, head: string, accept: string[], point: string, ...how: string[]): QuestionB =>
   ({ id, type: "B", difficulty, points: 4, seconds: 45, skill: "知識・技能", unit: V, prompt: `空所（${no}）に入る最も適切な英語1語を書け。ただし、与えられた文字「${head}」で始まる語とする。`, answer: { kind: "term", accept, script: "any" }, point, steps: steps(how) }) as QuestionB;
 
-const sec = (tag: string, id: string, unit: string, title: string, material: Material[], questions: QuestionB[], pick?: number, type: "B" | "C" = "B"): ExamPoolSection =>
+export const sec = (tag: string, id: string, unit: string, title: string, material: Material[], questions: QuestionB[], pick?: number, type: "B" | "C" = "B"): ExamPoolSection =>
   ({ unit, tag, section: { id: `${tag.replace(":", "-")}-${id}`, title, lead: "次の英文を読み、問いに答えよ。", ...(pick ? { pick } : {}), material, questions: questions.map((q) => ({ ...q, id: `${id}-${q.id}`, type })) } }) as ExamPoolSection;
-const en = (body: string, title?: string, notes?: [string, string][]): Material[] => [{ kind: "passage", lang: "en", ...(title ? { title } : {}), body, ...(notes ? { notes: notes.map(([word, meaning]) => ({ word, meaning })) } : {}) } as Material];
+export const en = (body: string, title?: string, notes?: [string, string][]): Material[] => [{ kind: "passage", lang: "en", ...(title ? { title } : {}), body, ...(notes ? { notes: notes.map(([word, meaning]) => ({ word, meaning })) } : {}) } as Material];
 
 const POOL: ExamPoolSection[] = [
   // ===== 東北大 第3問 =====
