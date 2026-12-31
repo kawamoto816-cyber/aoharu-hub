@@ -12,7 +12,8 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { JISHU, jishuHomeHref, jishuHref } from "@/lib/station/brand";
-import { FLYER_PDF, MIMAMORI, manageUrl, sampleMails, scheduleLabel, subActive, subEnded, subLabel, type MimamoriConfig, type MimamoriSub } from "@/lib/station/mimamori";
+import { PLUS } from "@/lib/plus/config";
+import { FLYER_PDF, MIMAMORI, manageUrl, sampleMails, scheduleLabel, subActive, subEnded, subLabel, type MimamoriConfig, type MimamoriSub, mimamoriMoved, mimamoriOpen } from "@/lib/station/mimamori";
 import { sampleReport, SAMPLE_KINDS } from "@/lib/station/mimamori-report";
 import { getRecord, getRecordByKey, type MimamoriRecord } from "@/lib/station/mimamori-store";
 import { ensureForSession, syncRecord } from "@/lib/station/mimamori-stripe";
@@ -167,7 +168,7 @@ function Guide() {
       </section>
 
       {/* はじめ方の1枚（PDF）。お申し込みの受付を始めてから出す（紙に「申し込む」と書いてあるため） */}
-      {MIMAMORI.open && (
+      {mimamoriOpen() && (
         <p className="m-0 mt-4 text-[14px] font-bold">
           <a href={FLYER_PDF} target="_blank" rel="noopener noreferrer" className="font-black text-[#1533B8] underline underline-offset-2">
             はじめ方を1枚にまとめた紙（PDF）
@@ -264,7 +265,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const trial = !MIMAMORI.open && !!userId && !paid && !parent && !using && !mihon && (await isAdminUser().catch(() => ({ ok: false }))).ok;
 
   // 申し込める人（受付中で、まだ使っていない・設定ページでも支払いの直後でもない）にだけ、条件の札・よくある質問・下の申し込みの帯を出す
-  const canApply = MIMAMORI.open && !paid && !paidPending && !parent && !using && !mihon && !sp.m;
+  const canApply = mimamoriOpen() && !paid && !paidPending && !parent && !using && !mihon && !sp.m;
 
   return (
     <StationShell here={JISHU.paid} notice={<></>} preview>
@@ -356,6 +357,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             </p>
             <MimamoriApply nick={await nickOf(userId)} />
           </>
+        ) : mimamoriMoved() ? (
+          <div className={`${card} !bg-[#FFF8D6]`}>
+            <h2 className="m-0 text-[18px] font-black">新しいお申し込みは、終わりました</h2>
+            <p className="m-0 mt-1 text-[14px] leading-relaxed">
+              記録を残して続けるしくみは、「{PLUS.full}」に引きつぎました。{JISHU.free}（無料の自習室）は、これまでどおり使えます。
+            </p>
+            <Link href={PLUS.parentPath} className={`${secondary} mt-3`}>
+              {PLUS.full}（保護者の方へ）
+            </Link>
+          </div>
         ) : !MIMAMORI.open ? (
           <div className={`${card} !bg-[#FFF8D6]`}>
             <h2 className="m-0 text-[18px] font-black">お申し込みの受付は、準備中です</h2>

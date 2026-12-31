@@ -1,3 +1,4 @@
+import { TOC_LIVE } from "@/lib/toc/flags";
 import { addDays, dowOf, jstDate, jstHm, mdwLabel, mondayOf } from "./bin";
 
 // アオハル自習室「見守りコース」の決まり（2026-12-28 じゅんさん決定：人は同席しない自動の形を先に・月額980円・小学生〜高校生）。
@@ -13,6 +14,15 @@ import { addDays, dowOf, jstDate, jstHm, mdwLabel, mondayOf } from "./bin";
 // 約束しないこと：人は同席しない／教科は教えない／成績の向上は約束しない。メールに書くのは事実と数字だけ（評価や指導の言葉は入れない）。
 // 個人情報：お子さんはニックネームと学年だけ（本名・学校名は持たない）。メールアドレスは保護者の方のもの。
 // 値段を変えるときは、ここ（priceJpy）と、特定商取引法に基づく表記（lib/station/mimamori-legal.ts）を合わせる。
+
+/**
+ * 見守りコースの新しいお申し込みを、いま受けつけているか。
+ * アオハル プラスルームを公開したあと（TOC_LIVE.plusRoom）は、受けつけない（2026-12-31 じゅんさん決定：見守りコースは、プラスルームにまとめる）。
+ * もう使っている人の設定ページ・報告は、そのまま続く。
+ */
+export const mimamoriOpen = (): boolean => MIMAMORI.open && !TOC_LIVE.plusRoom;
+/** プラスルームにまとめたので、受付を終えた（「準備中」とは別の文を出す） */
+export const mimamoriMoved = (): boolean => MIMAMORI.open && TOC_LIVE.plusRoom;
 
 export const MIMAMORI = {
   name: "見守りコース",

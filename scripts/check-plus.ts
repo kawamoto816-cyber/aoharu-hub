@@ -75,6 +75,18 @@ ok(untilLabel("2027-01-30T14:59:59.000Z") === "2027年1月30日まで", `untilLa
 ok(untilLabel("2027-01-30T15:00:00.000Z") === "2027年1月31日まで", "untilLabel（日本時間の0:00は、次の日）");
 ok(untilLabel(null) === "" && viaLabel("trial") === "お試し" && viaLabel(null) === "", "untilLabel・viaLabel の空のとき");
 
+// --- 期限のある道が重なっているとき：いちばん長く使えるものを出す（2026-12-31。本番で、お試し中に1日ぶんのコードを入れたら「いつまで」が短く見えた）
+a = accessOf(rec({ trialEnds: iso(NOW + 80 * DAY), passEnds: iso(NOW + DAY), passKind: "otameshi" }), none, NOW);
+ok(a.ok && a.via === "trial" && a.endsAt === iso(NOW + 80 * DAY), "お試しのほうが長いときは、お試しとして出す");
+a = accessOf(rec({ trialEnds: iso(NOW + 5 * DAY), passEnds: iso(NOW + 60 * DAY), passKind: "otameshi" }), none, NOW);
+ok(a.ok && a.via === "code" && a.endsAt === iso(NOW + 60 * DAY), "コードのほうが長いときは、コードとして出す");
+a = accessOf(rec({ trialEnds: iso(NOW + 5 * DAY) }), { ...none, courseEnds: iso(NOW + 10 * DAY) }, NOW);
+ok(a.ok && a.via === "course" && a.endsAt === iso(NOW + 10 * DAY), "直前コースのほうが長いとき");
+a = accessOf(rec({ passEnds: iso(NOW + 300 * DAY), passKind: "year" }), { ...none, seat: true }, NOW);
+ok(a.ok && a.via === "team" && a.endsAt === null, "教室の席があるあいだは、教室のコードとして出す");
+a = accessOf(rec({ trialEnds: iso(NOW - DAY), passEnds: iso(NOW + DAY), passKind: "shogaku" }), none, NOW);
+ok(a.ok && a.via === "code", "お試しが終わっていても、コードの期限まで使える");
+
 if (errors.length) {
   console.error(`✗ ${errors.length}件`);
   for (const e of errors) console.error("  - " + e);

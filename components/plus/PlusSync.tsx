@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useAuth } from "@clerk/nextjs";
-import { PREVIEW_KEY, hashOf, type PushItem } from "@/lib/plus/save";
+import { PREVIEW_KEY, STATE_EVENT, STATE_KEY, hashOf, type PushItem } from "@/lib/plus/save";
 import { clearSynced, markDay, pending, syncPull, syncPush, wipeDay, type SyncIO } from "@/lib/plus/sync-core";
 import { httpIO } from "@/lib/plus/sync-io";
 
@@ -40,6 +40,17 @@ const io: SyncIO = httpIO({
 // このページを開いているあいだに、プラスルームとして合わせていたか（ログアウトを見分けるため）
 let synced = false;
 
+/** この端末に、いまの状態を書いて、お知らせの帯に知らせる（""＝分からない・ログインしていない） */
+function noteState(v: "plus" | "no" | "") {
+  try {
+    if (v) window.localStorage.setItem(STATE_KEY, v);
+    else window.localStorage.removeItem(STATE_KEY);
+    window.dispatchEvent(new Event(STATE_EVENT));
+  } catch {
+    // 書けなくても、同期は続ける
+  }
+}
+
 export function PlusSync({ live }: { live: boolean }) {
   const { isLoaded, isSignedIn, userId } = useAuth();
 
@@ -57,6 +68,7 @@ export function PlusSync({ live }: { live: boolean }) {
         synced = false;
         clearSynced(io);
       }
+      noteState("");
       wipeDay(io, live);
       return;
     }
@@ -89,6 +101,7 @@ export function PlusSync({ live }: { live: boolean }) {
       if (stopped) return;
       if (state === "plus") {
         synced = true;
+        noteState("plus");
         markDay(io);
         if (!timer) {
           timer = window.setInterval(tick, EVERY_MS);
@@ -98,6 +111,7 @@ export function PlusSync({ live }: { live: boolean }) {
       } else if (state === "no") {
         // プラスルームではない（使えなくなった）：送るのをやめて、「その日かぎり」の決まりにする
         synced = false;
+        noteState("no");
         stop();
         wipeDay(io, live);
       } else if (!timer && tries < RETRY_MAX) {

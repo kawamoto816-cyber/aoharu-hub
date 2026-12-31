@@ -3,7 +3,7 @@ import { PLUS } from "./config";
 // プラスルームを「使えるか」の決まり（純粋な関数だけ。DB にも画面にも触らない）。
 // 保存は lib/plus/store.ts、ほかの契約（教室の席・Pro・受験シーズンパス・直前コース）を集めるのは lib/plus/access.ts。
 //
-// 使える道は8つ（どれか1つでよい）：
+// 使える道は8つ（どれか1つでよい。重なっているときは、上から先に見る。期限のある year・code・course・trial は、いちばん長く使えるものを出す）：
 //   monthly・family … 月払いの契約（Stripe）。family は、家族プランにつないだ、きょうだいのアカウントもふくむ
 //   year・code      … 1回払い・コードの期限（1年パス／奨学コード・お試しコード・きょうだい用のコード）
 //   team            … 教室のコードの席（どの席でも）
@@ -135,11 +135,18 @@ export function accessOf(rec: PlusRecord | null, ctx: PlusContext, now: number):
   const yes = (via: PlusVia, endsAt: string | null): PlusAccess => ({ ok: true, via, endsAt, canStartTrial, keepUntil: null });
   if (rec && subAlive(rec.sub)) return yes(rec.sub!.plan, rec.sub!.periodEnd);
   if (ctx.family?.alive) return yes("family", ctx.family.endsAt);
-  if (rec && future(rec.passEnds, now)) return yes(rec.passKind === "year" ? "year" : "code", rec.passEnds);
   if (ctx.seat) return yes("team", null);
   if (ctx.planActive) return yes("plan", null);
-  if (future(ctx.courseEnds, now)) return yes("course", ctx.courseEnds);
-  if (rec && future(rec.trialEnds, now)) return yes("trial", rec.trialEnds);
+  // 期限のある道（1年パス・コード／直前コース／お試し）が重なっているときは、いちばん長く使えるものを出す
+  // （お試しが3月まである人が、1日ぶんのコードを入れても、画面の「いつまで」が短くならないように）
+  const timed: [PlusVia, string][] = [];
+  if (rec && future(rec.passEnds, now)) timed.push([rec.passKind === "year" ? "year" : "code", rec.passEnds!]);
+  if (future(ctx.courseEnds, now)) timed.push(["course", ctx.courseEnds!]);
+  if (rec && future(rec.trialEnds, now)) timed.push(["trial", rec.trialEnds!]);
+  if (timed.length) {
+    const best = timed.reduce((a, b) => (ms(b[1]) > ms(a[1]) ? b : a));
+    return yes(best[0], best[1]);
+  }
   // 使えない。前に使っていた人は、さいごの期限から keepDays 日、記録をとっておく
   const ends = [rec?.trialEnds, rec?.passEnds, rec?.sub?.periodEnd, ctx.courseEnds, ctx.family?.endsAt].map(ms).filter((t) => Number.isFinite(t) && t <= now);
   const last = ends.length ? Math.max(...ends) : NaN;

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
-import { MIMAMORI, subEnded } from "@/lib/station/mimamori";
+import { MIMAMORI, subEnded, mimamoriMoved } from "@/lib/station/mimamori";
 import { getRecord, getRecordByKey, resendLink, saveConfig, todayView } from "@/lib/station/mimamori-store";
 import { MimamoriError, cardUpdateUrl, createApply, setCancel } from "@/lib/station/mimamori-stripe";
 
@@ -69,6 +69,8 @@ export async function POST(req: Request) {
     if (action === "apply") {
       // 受付の前（MIMAMORI.open が false）は、管理者（@bluespring.co.jp でログイン中）だけが、ためしに申し込める（2026-12-29。本番で1回、通しで確かめるため）。
       // ほかの人には、これまでどおり「準備中」と返す。
+      // アオハル プラスルームの公開のあとは、新しいお申し込みを受けつけない（プラスルームにまとめた。lib/station/mimamori.ts の mimamoriMoved）
+      if (mimamoriMoved()) return json({ error: "見守りコースの新しいお申し込みは、終わりました。記録を残して続けるしくみは、アオハル プラスルームに引きつぎました。", reason: "moved" }, 403);
       const trial = !MIMAMORI.open && (await isAdminUser().catch(() => ({ ok: false }))).ok;
       if (!MIMAMORI.open && !trial) return json({ error: "お申し込みの受付は、準備中です。", reason: "closed" }, 403);
       if (body.agree !== true) return json({ error: "内容をお確かめのうえ、チェックを入れてください。" }, 400);

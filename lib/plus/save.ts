@@ -71,6 +71,10 @@ export const MAX_BATCH_CHARS = 700_000;
 /** 1回の読みこみで受け取るキーの数の上限 */
 export const LOAD_CHUNK = 6;
 
+/** この端末で、さいごに分かった状態（"plus"＝プラスルーム／"no"＝ちがう）。お知らせの帯（components/plus/PlusNotice.tsx）が読む。書くのは PlusSync */
+export const STATE_KEY = "aoharu.plus.state";
+export const STATE_EVENT = "aoharu-plus-state";
+
 /** 合わせた印（端末の中。だれの記録か＋キーごとに、前に合わせたときのサーバーの時刻と値のハッシュ） */
 export const META_KEY = "aoharu.plus.sync.v1";
 /** 1日の区切りの印（さいごに見た日。「その日かぎり」で使う） */
@@ -165,7 +169,8 @@ export function dayKeyJst(now: number): string {
   return new Date(now + (9 - PLUS.dayStartsAtHour) * 3_600_000).toISOString().slice(0, 10);
 }
 
-const wipeStart = () => Date.parse(`${PLUS.wipeFrom}T${String(PLUS.dayStartsAtHour).padStart(2, "0")}:00:00+09:00`);
+/** 切りかえの時刻（PLUS.wipeFrom の朝4時・日本時間） */
+export const wipeStart = () => Date.parse(`${PLUS.wipeFrom}T${String(PLUS.dayStartsAtHour).padStart(2, "0")}:00:00+09:00`);
 
 /**
  * プラスルームでない人の端末で、きょう消すキー（純粋な関数）。

@@ -4,6 +4,8 @@ import { zen } from "@/components/landing/fonts";
 import { SUPERVISION } from "@/lib/learn/types";
 import { HeaderAccount } from "@/components/HeaderAccount";
 import { TokiBand } from "@/components/course/TokiBand";
+import { PlusNotice } from "@/components/plus/PlusNotice";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // 「まなぶ」各ページの外枠 (方眼紙の背景・ヘッダー・パンくず・監修表記)。
 // 右上はレイアウト共通の「無料登録」ボタンが重なるので空けておく (sm 以上)。スマホでログイン中は、ヘッダーの中にアバターを出す (HeaderAccount)。
@@ -48,6 +50,8 @@ export function LearnShell({
         </div>
       </header>
       <TokiBand />
+      {/* 「学習の記録が、その日かぎりになる」お知らせ（プラスルームの公開のあとだけ。components/plus/PlusNotice.tsx） */}
+      <PlusNotice live={TOC_LIVE.plusRoom} />
       <div className={`mx-auto px-4 pb-16 pt-5 sm:px-6 ${narrow ? "max-w-[560px]" : "max-w-[1100px]"} ${printWide ? "print:max-w-none print:px-0 print:pb-0 print:pt-0" : ""}`}>
         {crumbs.length > 0 && (
           <nav aria-label="パンくずリスト" className="-my-3 text-xs font-bold leading-none text-[#3A3D55] print:hidden">
