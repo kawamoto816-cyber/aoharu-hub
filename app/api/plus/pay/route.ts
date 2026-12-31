@@ -3,9 +3,10 @@ import { cookies } from "next/headers";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { PLUS } from "@/lib/plus/config";
-import { isPayPlan, subEnded } from "@/lib/plus/rules";
+import { ensureFamilyCode, resetFamily } from "@/lib/plus/code-store";
+import { isPayPlan, subAlive, subEnded } from "@/lib/plus/rules";
 import { getPlus, getPlusByKey, savePlus } from "@/lib/plus/store";
-import { PlusError, cardUpdateUrl, createCheckout, resendLink, setCancel } from "@/lib/plus/stripe";
+import { PlusError, cardUpdateUrl, createCheckout, resendLink, setCancel, upgradeToFamily } from "@/lib/plus/stripe";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
 // アオハル プラスルームの申し込みと、保護者の方の設定の窓口（2026-12-31）。決まりは lib/plus/rules.ts、支払いは lib/plus/stripe.ts。
@@ -14,6 +15,8 @@ import { TOC_LIVE } from "@/lib/toc/flags";
 //   POST /api/plus/pay { action: "resend" }                       … ログイン中のアカウント。設定ページのリンクを、登録してある保護者の方のアドレスに送り直す
 //   POST /api/plus/pay { as: "parent", action: "cancel" | "resume" } … 解約する・解約を取り消す → { ok, sub }
 //   POST /api/plus/pay { as: "parent", action: "card" }              … カードを変える Stripe の画面 → { url }
+//   POST /api/plus/pay { as: "parent", action: "upgrade", agree: true } … 月払い → 家族プラン（次のお支払いから月800円）
+//   POST /api/plus/pay { as: "parent", action: "family_code" | "family_reset" } … きょうだい用のコードを出す／きょうだいの登録を外して、コードを作り直す
 //   POST /api/plus/pay { as: "parent", action: "report", off }       … 週の報告を止める・もどす
 //   POST /api/plus/pay { as: "parent", action: "close" }             … 設定ページを閉じる（クッキーを消す）
 // 解約や設定の変更ができるのは、保護者の方に届いたメールのリンクを開いた人だけ（鍵は、リンクを開いたときに2時間だけクッキーに入る。app/plus/hogosha/k/[key]）。
@@ -52,6 +55,18 @@ export async function POST(req: Request) {
         return json({ ok: true, sub: next?.sub ? { status: next.sub.status, cancelAtPeriodEnd: next.sub.cancelAtPeriodEnd, periodEnd: next.sub.periodEnd } : null });
       }
       if (action === "card") return json({ url: await cardUpdateUrl(rec, origin) });
+      // 月払い → 家族プラン（次のお支払いから値段が変わる）。確かめのチェックを入れた人だけ
+      if (action === "upgrade") {
+        if (body.agree !== true) return json({ error: "内容をお確かめのうえ、チェックを入れてください。" }, 400);
+        const next = await upgradeToFamily(rec);
+        const family = next && subAlive(next.sub) && next.sub!.plan === "family" ? await ensureFamilyCode(next.userId).catch(() => null) : null;
+        return json({ ok: true, sub: next?.sub ? { plan: next.sub.plan, status: next.sub.status, cancelAtPeriodEnd: next.sub.cancelAtPeriodEnd, periodEnd: next.sub.periodEnd } : null, family });
+      }
+      // きょうだい用のコード（家族プランの契約が続いているときだけ）
+      if (action === "family_code" || action === "family_reset") {
+        if (!subAlive(rec.sub) || rec.sub!.plan !== "family") return json({ error: "家族プランのご契約が見つかりませんでした。" }, 400);
+        return json({ ok: true, family: action === "family_code" ? await ensureFamilyCode(rec.userId) : await resetFamily(rec.userId) });
+      }
       if (action === "report") {
         const off = body.off === true;
         const fresh = (await getPlus(rec.userId)) ?? rec;

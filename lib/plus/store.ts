@@ -12,6 +12,8 @@ import { trialEndsFor, type PlusRecord } from "./rules";
 //   plus_once:<名前>         → 1回だけの印
 //   plus_sent:<契約のID>     → 申し込みの控えのメールを送った時刻
 //   plus_pending            → お支払いの確認を待っている1年パス（コンビニ払い）の一覧
+//   plus_open:<ユーザーID>  → そのアカウントで開いた支払いの画面（25時間ぶん・5つまで。支払いのあとの写しもれを、次に開いたときに直す）
+//   plus_applies:<ユーザーID> → 支払いの画面を開いた回数（1日10回まで）
 //   plus_count:<名前>        → 数（1年パスが売れた数 など）
 // お子さんの本名・学校名は持たない（ニックネームと学年は、自習室の登録 station_members を使う）。
 
@@ -34,6 +36,9 @@ export async function getPlus(userId: string): Promise<PlusRecord | null> {
       ...(typeof r.mail === "string" && r.mail ? { mail: r.mail } : {}),
       ...(r.welcomed === true ? { welcomed: true } : {}),
       ...(r.reportOff === true ? { reportOff: true } : {}),
+      ...(typeof r.familyCode === "string" && r.familyCode ? { familyCode: r.familyCode } : {}),
+      ...(Array.isArray(r.kids) && r.kids.length ? { kids: r.kids.filter((x): x is string => typeof x === "string") } : {}),
+      ...(typeof r.family === "string" && r.family ? { family: r.family } : {}),
     };
   } catch {
     return null;
@@ -48,13 +53,10 @@ export async function savePlus(rec: PlusRecord): Promise<void> {
 export async function ensureTrial(userId: string, accountCreatedAtMs: number, now: number = Date.now()): Promise<PlusRecord> {
   const cur = await getPlus(userId);
   if (cur?.trialEnds) return cur;
+  // いまの記録（鍵・送り先・きょうだいのつながり など）は、そのまま残す
   const rec: PlusRecord = {
-    userId,
-    createdAt: cur?.createdAt ?? new Date(now).toISOString(),
+    ...(cur ?? { userId, createdAt: new Date(now).toISOString(), passEnds: null, passKind: null, sub: null }),
     trialEnds: trialEndsFor(accountCreatedAtMs, now),
-    passEnds: cur?.passEnds ?? null,
-    passKind: cur?.passKind ?? null,
-    sub: cur?.sub ?? null,
   };
   await savePlus(rec);
   return rec;

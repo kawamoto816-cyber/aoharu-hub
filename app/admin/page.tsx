@@ -176,6 +176,12 @@ export default async function AdminPage({
           >
             利用者の声 →
           </Link>
+          <Link
+            href="/admin/plus"
+            className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-bold text-indigo-700"
+          >
+            プラスルームのコード →
+          </Link>
         </nav>
       </div>
 

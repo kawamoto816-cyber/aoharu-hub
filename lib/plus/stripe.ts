@@ -17,6 +17,8 @@ import { bumpCount, claimOnce, getPlus, getPlusBySub, listSubUsers, newKey, regi
 //   ・client_reference_id と metadata.clerk_user_id は付けない（付けると、共通の処理が Pro の行を書きかえてしまう）
 //   ・metadata.kind = "plus" を、支払いの画面と契約・支払いの両方に付け、Webhook は共通の処理より先に、これで見分ける（app/api/stripe/webhook/route.ts）
 // 契約の状態は、いつも Stripe から読み直して写す（syncPlus）。Webhook と、毎日の定時処理の両方から呼ぶ。
+// Webhook が届かなくても取りこぼさない：開いた支払いの画面をアカウントごとに覚えておき、次にそのアカウントで何かを開いたときに確かめ直す（healPlus）。
+// 毎日の定時処理も、この3日に済んだ支払いを Stripe から引いて確かめる（reconcileRecent）。
 // 解約は「期間の終わりで止める」（cancel_at_period_end）。お支払いずみの1か月の終わりまで使え、日割りの返金はしない。
 // 値段（Price）は、無ければプログラムが1回だけ作る（lookup_key で見つける）。1年パスのコンビニ払いは、Stripe の設定で「コンビニ決済」を有効にすると、支払いの画面に出る。
 
@@ -126,7 +128,81 @@ export async function createCheckout(userId: string, plan: PayPlan, origin: stri
     custom_text: { submit: { message } },
   });
   if (!session.url) throw new Error("Stripe の支払いの画面を作れませんでした");
+  await noteOpen(userId, session.id).catch(() => null);
   return session.url;
+}
+
+// ---- 開いた支払いの画面を、アカウントごとに覚えておく（plus_open:<ユーザーID>。25時間ぶん・5つまで）。
+// Stripe の通知（Webhook）が届かなくても、支払いのあとにページへ戻らなくても、次にそのアカウントで何かを開いたときに、ここから確かめ直して記録に写す。
+/** 毎日の見直し（reconcileRecent）が見る日数 */
+const OPEN_DAYS = 3;
+/** アカウントごとに覚えておく時間（支払いの画面は、作ってから24時間で使えなくなる）と数 */
+const OPEN_MS = 25 * 60 * 60 * 1000;
+const OPEN_MAX = 5;
+const openKey = (userId: string) => `plus_open:${userId}`;
+type OpenRow = { id: string; at: number };
+async function readOpen(userId: string): Promise<OpenRow[]> {
+  try {
+    const v = JSON.parse((await getSetting(openKey(userId))) ?? "[]") as unknown;
+    return Array.isArray(v) ? v.filter((x): x is OpenRow => !!x && typeof x.id === "string" && typeof x.at === "number") : [];
+  } catch {
+    return [];
+  }
+}
+async function noteOpen(userId: string, sessionId: string): Promise<void> {
+  const list = (await readOpen(userId)).filter((x) => x.id !== sessionId && Date.now() - x.at < OPEN_MS);
+  await setSetting(openKey(userId), JSON.stringify([...list, { id: sessionId, at: Date.now() }].slice(-OPEN_MAX)));
+}
+
+const healedAt = new Map<string, number>();
+/**
+ * そのアカウントで開いた支払いの画面を確かめ直して、済んでいるものを記録に写す。写したものがあれば true。
+ * 覚えている画面が無ければ、Stripe には聞かない（保存先を1回読むだけ）。同じサーバーの中では、30秒に1回まで。
+ */
+export async function healPlus(userId: string): Promise<boolean> {
+  const now = Date.now();
+  if (now - (healedAt.get(userId) ?? 0) < 30_000) return false;
+  healedAt.set(userId, now);
+  if (healedAt.size > 5000) for (const [k, v] of healedAt) if (now - v > 60_000) healedAt.delete(k);
+  const list = await readOpen(userId);
+  if (!list.length) return false;
+  const keep: OpenRow[] = [];
+  let done = false;
+  for (const x of list) {
+    if (now - x.at >= OPEN_MS) continue;
+    try {
+      const r = await ensureForSession(x.id);
+      if (r?.state === "done") done = true;
+      // まだ支払っていない（画面を開いただけ）・コンビニ払いの入金待ちは、覚えたままにする
+      else keep.push(x);
+    } catch (e) {
+      keep.push(x);
+      console.error("[plus] heal", e instanceof Error ? e.message : e);
+    }
+  }
+  if (keep.length !== list.length) await setSetting(openKey(userId), JSON.stringify(keep));
+  return done;
+}
+
+/**
+ * 毎日の定時処理：この3日に済んだ支払いを Stripe から引いて、写しもれが無いか確かめる（何度呼んでも同じ結果）。
+ * Webhook が届かず、支払いのあとに誰もページを開いていないときも、1日以内に使えるようになる。
+ */
+export async function reconcileRecent(): Promise<number> {
+  const since = Math.floor(Date.now() / 1000) - OPEN_DAYS * 86_400;
+  let seen = 0;
+  let after: string | undefined;
+  for (let page = 0; page < 5; page++) {
+    const r = await getStripe().checkout.sessions.list({ created: { gte: since }, limit: 100, ...(after ? { starting_after: after } : {}) });
+    for (const s of r.data) {
+      if (s.metadata?.kind !== PLUS.metadataKind || s.status !== "complete") continue;
+      seen++;
+      await ensureForSession(s.id).catch((e) => console.error("[plus] reconcile", e instanceof Error ? e.message : e));
+    }
+    if (!r.has_more || !r.data.length) break;
+    after = r.data[r.data.length - 1].id;
+  }
+  return seen;
 }
 
 /**
@@ -173,6 +249,9 @@ export async function ensureForSession(sessionId: string): Promise<{ state: "don
   if (!subId) return null;
   const current = await getPlus(a.userId);
   if (current?.sub?.subId === subId) return { state: "done", rec: current, plan: a.plan };
+  const sub = await stripe.subscriptions.retrieve(subId);
+  // もう終わっている契約の申し込み（解約したあとに申し込み直した人の、前の申し込み。毎日の見直しが、3日ぶんを見るので通る）：何もしない
+  if (["canceled", "unpaid", "incomplete_expired"].includes(sub.status)) return { state: "done", rec: current, plan: a.plan };
   // 同じアカウントで、申し込みを2つ進めたとき：先の契約を残し、あとの契約は請求が続かないように止める（1回目の返金は、人が確かめる）
   if (current && subAlive(current.sub)) {
     await stripe.subscriptions.cancel(subId).catch(() => null);
@@ -180,7 +259,6 @@ export async function ensureForSession(sessionId: string): Promise<{ state: "don
     await notifyStaff("プラスルームで、申し込みが二重に入りました", `同じアカウントで、月払いの申し込みが2つ進みました。先の契約を残し、あとの契約（${subId}）は止めました。1回目のお支払いが二重になっていないか、Stripe で確かめて、必要なら返金してください。`).catch(() => null);
     return { state: "done", rec: current, plan: a.plan };
   }
-  const sub = await stripe.subscriptions.retrieve(subId);
   const rec: PlusRecord = { ...(current ?? blank(a.userId)), sub: subFrom(sub as unknown as Parameters<typeof subFrom>[0], a.plan), key: current?.key ?? a.key, mail: mail ?? current?.mail, welcomed: false };
   await registerPlus(rec);
   // 控えのメールと社内へのお知らせは、1つの契約に1回だけ（Webhook と、戻ってきた画面が重なっても）
@@ -251,7 +329,9 @@ export async function syncPlus(userId: string): Promise<PlusRecord | null> {
   const rec = await getPlus(userId);
   if (!rec?.sub || rec.sub.subId !== sub.id) return rec;
   const before = rec.sub;
-  const next = subFrom(sub as unknown as Parameters<typeof subFrom>[0], before.plan, before);
+  // プランは、契約に付けた印（metadata.plus_plan）から読む（設定ページで家族プランに変えたとき、印も書きかえる）
+  const marked = sub.metadata?.plus_plan;
+  const next = subFrom(sub as unknown as Parameters<typeof subFrom>[0], marked === "family" || marked === "monthly" ? marked : before.plan, before);
   if (JSON.stringify(before) === JSON.stringify(next)) return rec;
   const saved: PlusRecord = { ...rec, sub: next };
   await savePlus(saved);
@@ -272,6 +352,7 @@ export async function syncAllPlus(): Promise<{ ok: number; ng: number }> {
   let ok = 0;
   let ng = 0;
   await checkPending().catch((e) => console.error("[plus] pending", e instanceof Error ? e.message : e));
+  await reconcileRecent().catch((e) => console.error("[plus] reconcile", e instanceof Error ? e.message : e));
   for (const id of await listSubUsers()) {
     try {
       const rec = await getPlus(id);
@@ -296,6 +377,33 @@ export async function setCancel(rec: PlusRecord, cancel: boolean): Promise<PlusR
   if (changed) await getStripe().subscriptions.update(sub.id, { cancel_at_period_end: cancel });
   const next = await syncPlus(rec.userId);
   if (next && changed) await sendNotice(next, cancel ? "cancel" : "resume");
+  return next;
+}
+
+/**
+ * 月払い → 家族プラン。値段は、次のお支払いから変わる（途中の日割りの請求はしない）。きょうだい用のコードは、すぐ使える。
+ * 家族プラン → 月払いは、ここでは受けない（お支払いずみの期間の、きょうだいの分をどうするかを、人が確かめる）。
+ */
+export async function upgradeToFamily(rec: PlusRecord): Promise<PlusRecord | null> {
+  if (!rec.sub || !subAlive(rec.sub)) throw new PlusError("月払いのご契約が見つかりませんでした。");
+  if (rec.sub.plan === "family") return rec;
+  const stripe = getStripe();
+  const sub = await stripe.subscriptions.retrieve(rec.sub.subId);
+  if (["canceled", "unpaid", "incomplete_expired"].includes(sub.status)) throw new PlusError("このご契約は、すでに終わっています。");
+  if (sub.cancel_at_period_end) throw new PlusError("解約の手続きずみです。家族プランに変えるときは、先に、解約を取り消してください。");
+  const item = sub.items.data[0];
+  if (!item) throw new Error("プラスルーム：契約の中身が読めませんでした");
+  await stripe.subscriptions.update(sub.id, {
+    items: [{ id: item.id, price: await priceId("family") }],
+    proration_behavior: "none",
+    metadata: { ...sub.metadata, kind: PLUS.metadataKind, plus_plan: "family" },
+    description: `${PLUS.full}（${PAY_PLANS.family.name}）`,
+  });
+  const next = await syncPlus(rec.userId);
+  if (next?.sub?.plan === "family") {
+    await sendNotice(next, "family");
+    await notifyStaff("プラスルームで、月払いから家族プランへの変更がありました", `契約：${sub.id}\n（お子さんの名前・保護者の方の連絡先は、このメールには書いていません）`).catch(() => null);
+  }
   return next;
 }
 

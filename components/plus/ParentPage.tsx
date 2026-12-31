@@ -19,7 +19,17 @@ export interface ParentView {
   /** ログイン中のアカウントの、いまの状態（ログインしていなければ null） */
   account: { ok: boolean; via: PlusVia; endsAt: string | null; monthly: boolean; hasLink: boolean } | null;
   /** 設定ページ（メールのリンクを開いた人にだけ） */
-  manage: { plan: "monthly" | "family" | null; status: string | null; periodEnd: string | null; cancelAtPeriodEnd: boolean; passEnds: string | null; mail: string; reportOff: boolean } | null;
+  manage: {
+    plan: "monthly" | "family" | null;
+    status: string | null;
+    periodEnd: string | null;
+    cancelAtPeriodEnd: boolean;
+    passEnds: string | null;
+    mail: string;
+    reportOff: boolean;
+    /** 家族プランの契約が続いているとき：きょうだい用のコードと、つないである人数 */
+    family: { code: string | null; kids: number; max: number } | null;
+  } | null;
 }
 
 const box = "min-w-0 rounded-[16px] border border-[#C9CCE0] bg-white p-4 sm:p-5";
@@ -29,6 +39,8 @@ const small = "m-0 mt-2 text-[12.5px] leading-relaxed text-[#5A5D73]";
 const btn = "inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-[#1533B8] px-6 text-[15px] font-black text-white no-underline disabled:opacity-50";
 const sub = "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-5 text-[14px] font-black text-[#15172B] no-underline disabled:opacity-50";
 const day = (iso: string | null) => untilLabel(iso).replace(/まで$/, "");
+/** 家族プランで、申し込んだアカウントのほかに使える人数 */
+const FAMILY_MORE = PLUS.familyKids - 1;
 
 async function post(body: Record<string, unknown>): Promise<{ ok: boolean; data: Record<string, unknown> }> {
   try {
@@ -40,11 +52,16 @@ async function post(body: Record<string, unknown>): Promise<{ ok: boolean; data:
 }
 const errorOf = (d: Record<string, unknown>) => (typeof d.error === "string" ? d.error : "うまくいきませんでした。少し待って、もう一度おためしください。");
 
+type SubPatch = { plan?: "monthly" | "family"; cancelAtPeriodEnd?: boolean; periodEnd?: string | null; status?: string } | null;
+type Family = NonNullable<ParentView["manage"]>["family"];
+
 function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
   const [state, setState] = useState(m);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
-  const [sure, setSure] = useState(false);
+  /** 確かめの途中：cancel＝解約／upgrade＝家族プランに変える／reset＝きょうだいの登録を外す */
+  const [sure, setSure] = useState<"" | "cancel" | "upgrade" | "reset">("");
+  const [agree, setAgree] = useState(false);
   const run = async (body: Record<string, unknown>, after: (d: Record<string, unknown>) => void) => {
     setBusy(true);
     setNote("");
@@ -53,13 +70,21 @@ function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
     if (!r.ok) return setNote(errorOf(r.data));
     after(r.data);
   };
+  const merge = (d: Record<string, unknown>, extra: Partial<typeof state> = {}) => {
+    const s = d.sub as SubPatch;
+    setState((cur) => ({ ...cur, plan: s?.plan ?? cur.plan, cancelAtPeriodEnd: s?.cancelAtPeriodEnd ?? cur.cancelAtPeriodEnd, periodEnd: s?.periodEnd ?? cur.periodEnd, status: s?.status ?? cur.status, ...extra }));
+    setSure("");
+    setAgree(false);
+  };
   const ended = !state.plan || ["canceled", "unpaid", "incomplete_expired"].includes(state.status ?? "");
+  const on = !!state.plan && !ended;
+  const fam = state.family;
   return (
     <section className="min-w-0 rounded-[16px] border-2 border-[#1533B8] bg-[#F4F8FF] p-4 sm:p-5" aria-live="polite">
       <h2 className={h2}>設定ページ（保護者の方）</h2>
       <p className={small}>メールのリンクから開いています。2時間たつと、自動で閉じます。送り先：{state.mail || "—"}</p>
       <dl className="m-0 mt-3 grid gap-1.5 text-[14.5px] leading-relaxed">
-        {state.plan && !ended && (
+        {state.plan && on && (
           <div>
             <dt className="inline font-black">プラン：</dt>
             <dd className="m-0 inline">
@@ -77,28 +102,81 @@ function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
         )}
         {ended && !state.passEnds && <div>月払いのご契約は、ありません（終わっています）。</div>}
       </dl>
+
+      {/* 家族プラン：きょうだい用のコード */}
+      {on && state.plan === "family" && (
+        <div className="mt-3 rounded-[12px] border border-[#C9CCE0] bg-white p-3">
+          <h3 className="m-0 text-[14.5px] font-black">きょうだい用のコード</h3>
+          {fam?.code ? (
+            <>
+              <p className="m-0 mt-1.5 select-all font-mono text-[22px] font-black tracking-wider">{fam.code}</p>
+              <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#2A2D45]">
+                ごきょうだいは、それぞれ自分のアカウントでログインして、{PLUS.name}のページ（{PLUS.site.replace("https://", "")}
+                {PLUS.path}）の「コードを持っている人は、ここから入れる」を押して、このコードを入れてください。申し込んだアカウントのほかに、{fam.max}人まで使えます（いま {fam.kids}人）。
+              </p>
+              {sure === "reset" ? (
+                <button type="button" disabled={busy} onClick={() => run({ action: "family_reset" }, (d) => { merge({}, { family: (d.family as Family) ?? null }); setNote("きょうだいの登録を外して、コードを作り直しました。前のコードは、もう使えません。"); })} className={`${sub} mt-2 border-[#B3261E] text-[#B3261E]`}>
+                  外して、作り直す（確定）
+                </button>
+              ) : (
+                <button type="button" disabled={busy} onClick={() => setSure("reset")} className={`${sub} mt-2`}>
+                  きょうだいの登録を外して、コードを作り直す
+                </button>
+              )}
+            </>
+          ) : (
+            <>
+              <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#2A2D45]">ごきょうだいのアカウントでも使えるようにするコードです。申し込んだアカウントのほかに、{FAMILY_MORE}人まで使えます。</p>
+              <button type="button" disabled={busy} onClick={() => run({ action: "family_code" }, (d) => merge({}, { family: (d.family as Family) ?? null }))} className={`${sub} mt-2`}>
+                きょうだい用のコードを出す
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* 月払い → 家族プラン */}
+      {on && state.plan === "monthly" && !state.cancelAtPeriodEnd && sure === "upgrade" && (
+        <div className="mt-3 rounded-[12px] border border-[#C9CCE0] bg-white p-3">
+          <label className="flex cursor-pointer items-start gap-2 text-[13.5px] font-bold leading-relaxed">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-[18px] w-[18px] flex-none accent-[#1533B8]" />
+            <span>
+              家族プラン（お子さん{PLUS.familyKids}人まで）に変えます。次のお支払い（{day(state.periodEnd) || "次の更新日"}）から、{planPrice("family")}が、解約するまで毎月自動でお支払いになることを確かめました。それまでの追加のお支払いは、ありません。
+            </span>
+          </label>
+          <button type="button" disabled={busy || !agree} onClick={() => run({ action: "upgrade", agree: true }, (d) => { merge(d, { family: (d.family as Family) ?? null }); setNote("家族プランに変更しました。控えのメールをお送りしました。"); })} className={`${btn} mt-2`}>
+            家族プランに変える（確定）
+          </button>
+        </div>
+      )}
+
       <div className="mt-3 flex flex-wrap gap-2">
-        {state.plan && !ended && !state.cancelAtPeriodEnd && !sure && (
-          <button type="button" disabled={busy} onClick={() => setSure(true)} className={sub}>
+        {on && state.plan === "monthly" && !state.cancelAtPeriodEnd && sure !== "upgrade" && (
+          <button type="button" disabled={busy} onClick={() => { setSure("upgrade"); setAgree(false); }} className={sub}>
+            家族プランに変える
+          </button>
+        )}
+        {on && !state.cancelAtPeriodEnd && sure !== "cancel" && (
+          <button type="button" disabled={busy} onClick={() => setSure("cancel")} className={sub}>
             解約する
           </button>
         )}
-        {state.plan && !ended && !state.cancelAtPeriodEnd && sure && (
-          <button type="button" disabled={busy} onClick={() => run({ action: "cancel" }, (d) => { const s = d.sub as { cancelAtPeriodEnd?: boolean; periodEnd?: string | null; status?: string } | null; setState({ ...state, cancelAtPeriodEnd: s?.cancelAtPeriodEnd ?? true, periodEnd: s?.periodEnd ?? state.periodEnd, status: s?.status ?? state.status }); setSure(false); setNote("解約の手続きを受けつけました。控えのメールをお送りしました。"); })} className={`${sub} border-[#B3261E] text-[#B3261E]`}>
+        {on && !state.cancelAtPeriodEnd && sure === "cancel" && (
+          <button type="button" disabled={busy} onClick={() => run({ action: "cancel" }, (d) => { merge(d, { cancelAtPeriodEnd: (d.sub as SubPatch)?.cancelAtPeriodEnd ?? true }); setNote("解約の手続きを受けつけました。控えのメールをお送りしました。"); })} className={`${sub} border-[#B3261E] text-[#B3261E]`}>
             解約を確定する（{day(state.periodEnd) || "期間の終わり"}まで使えます）
           </button>
         )}
-        {state.plan && !ended && state.cancelAtPeriodEnd && (
-          <button type="button" disabled={busy} onClick={() => run({ action: "resume" }, (d) => { const s = d.sub as { cancelAtPeriodEnd?: boolean; periodEnd?: string | null; status?: string } | null; setState({ ...state, cancelAtPeriodEnd: s?.cancelAtPeriodEnd ?? false, periodEnd: s?.periodEnd ?? state.periodEnd, status: s?.status ?? state.status }); setNote("解約を取り消しました。"); })} className={sub}>
+        {on && state.cancelAtPeriodEnd && (
+          <button type="button" disabled={busy} onClick={() => run({ action: "resume" }, (d) => { merge(d, { cancelAtPeriodEnd: (d.sub as SubPatch)?.cancelAtPeriodEnd ?? false }); setNote("解約を取り消しました。"); })} className={sub}>
             解約を取り消す
           </button>
         )}
-        {state.plan && !ended && (
+        {on && (
           <button type="button" disabled={busy} onClick={() => run({ action: "card" }, (d) => { if (typeof d.url === "string") window.location.href = d.url; })} className={sub}>
             カードを変える
           </button>
         )}
-        <button type="button" disabled={busy} onClick={() => run({ action: "report", off: !state.reportOff }, (d) => setState({ ...state, reportOff: d.reportOff === true }))} className={sub}>
+        <button type="button" disabled={busy} onClick={() => run({ action: "report", off: !state.reportOff }, (d) => setState((cur) => ({ ...cur, reportOff: d.reportOff === true })))} className={sub}>
           {state.reportOff ? "週の報告のメールを、もう一度受け取る" : "週の報告のメールを止める"}
         </button>
         <button type="button" disabled={busy} onClick={() => run({ action: "close" }, () => { window.location.href = PLUS.parentPath; })} className={sub}>
@@ -106,7 +184,9 @@ function Manage({ m }: { m: NonNullable<ParentView["manage"]> }) {
         </button>
       </div>
       {note && <p className="m-0 mt-3 text-[13.5px] font-bold text-[#15172B]">{note}</p>}
-      <p className={small}>解約すると、お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません。日割りの返金は、ありません。記録は、終わったあとも{PLUS.keepDays}日とっておきます。</p>
+      <p className={small}>
+        解約すると、お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません。日割りの返金は、ありません。記録は、終わったあとも{PLUS.keepDays}日とっておきます。家族プランから月払いにもどすときは、{PLUS.replyTo} までご連絡ください。
+      </p>
     </section>
   );
 }
@@ -216,7 +296,7 @@ function Apply({ view }: { view: ParentView }) {
       <ul className="m-0 mt-1.5 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed text-[#2A2D45]">
         <li>月払い・家族プラン：お申し込みの日に1回目をお支払いいただき、その後は毎月同じ日に、自動でお支払いになります（クレジットカード）。</li>
         <li>解約：いつでもできます。お申し込みのあとに届くメールの「設定ページ」から、手続きします。お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません。日割りの返金は、ありません。</li>
-        <li>1年パス：1回払いです。お支払いが確認できた日から{PLUS.yearDays}日のあいだ使えます。自動では更新しません。デジタルのサービスのため、お支払いのあとの返金はありません。</li>
+        <li>1年パス：1回払いです（クレジットカードのほか、PayPay などが使えます）。お支払いが確認できた日から{PLUS.yearDays}日のあいだ使えます。自動では更新しません。デジタルのサービスのため、お支払いのあとの返金はありません。</li>
         <li>使えなくなったあとも、学習の記録は{PLUS.keepDays}日とっておきます。そのあいだに申し込むと、続きから使えます。</li>
         <li>
           くわしくは、
@@ -236,7 +316,7 @@ const FAQ: [string, string][] = [
   ["先生はいますか", "人の先生はいません。教材と、記録・めあてのしくみを提供するサービスです。学習の結果を、お約束するものではありません。"],
   ["お試しの途中で申し込むと、どうなりますか", `お申し込みの日が、1回目のお支払いの日になります（お試しの残りの日数は、あとに足されません）。お試しが終わってから申し込んでも、記録はそのまま続きから使えます（終わったあとも${PLUS.keepDays}日とっておきます）。`],
   ["子どもの個人情報は、どうなりますか", "聞くのは、ニックネームと学年だけです。本名・学校名は聞きません。サーバーに保存するのは、学習の記録（どの単元を読んだか・模試の点・まちがえた問題と、記述の問題に書いた答え・めあての日と点 など）です。部屋の「自由に書く欄」（作戦・やりたいこと・ふりかえり・めざす学校）は、端末の中だけに残り、サーバーには送りません。"],
-  ["きょうだいで使えますか", `家族プラン（月${yen(PLUS.price.family)}円・税込）は、お子さん${PLUS.familyKids}人まで使えます。お子さんごとに、別のアカウント（別のメールアドレス）で登録してください。`],
+  ["きょうだいで使えますか", `家族プラン（月${yen(PLUS.price.family)}円・税込）は、お子さん${PLUS.familyKids}人まで使えます。お子さんごとに、別のアカウント（別のメールアドレス）で登録し、お申し込みのあとに設定ページで出せる「きょうだい用のコード」を、それぞれのアカウントで入れてください。月払いから家族プランへは、設定ページで変えられます。`],
   ["解約は、どこからできますか", "お申し込みのあとに届くメールの「設定ページ」のリンクから、いつでもできます。メールが見つからないときは、このページから、リンクを送り直せます。"],
 ];
 

@@ -64,7 +64,7 @@ export function yearMail(passEnds: string, key: string | undefined): Mail {
   };
 }
 
-export type NoticeKind = "past_due" | "ended" | "cancel" | "resume";
+export type NoticeKind = "past_due" | "ended" | "cancel" | "resume" | "family";
 
 export function noticeMail(kind: NoticeKind, sub: PlusSub, key: string | undefined): Mail {
   const end = day(sub.periodEnd);
@@ -84,6 +84,15 @@ export function noticeMail(kind: NoticeKind, sub: PlusSub, key: string | undefin
     resume: {
       subject: `【${PLUS.full}】解約を取り消しました`,
       lines: [`${PLUS.full}の解約を取り消しました。${end ? `次のお支払いは${end}（${planPrice(sub.plan)}）です。` : ""}`],
+    },
+    family: {
+      subject: `【${PLUS.full}】家族プランに変更しました`,
+      lines: [
+        `${PLUS.full}を、家族プランに変更しました。`,
+        `料金：${end ? `次のお支払い（${end}）から、` : "次のお支払いから、"}${planPrice("family")}になります。それまでの追加のお支払いは、ありません。毎月、自動で更新します。`,
+        `ごきょうだいの分は、下の設定ページで「きょうだい用のコード」を出して、それぞれのアカウントの ${PLUS.site}${PLUS.path} で入れてください（お子さん${PLUS.familyKids}人まで）。`,
+        "解約：いつでも、設定ページからできます。お支払いずみの1か月の終わりまで使え、そのあとのお支払いはありません。日割りの返金は、ありません。",
+      ],
     },
   };
   return { subject: body[kind].subject, text: [...body[kind].lines, foot(key)].join("\n") };

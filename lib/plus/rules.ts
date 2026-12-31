@@ -4,7 +4,7 @@ import { PLUS } from "./config";
 // 保存は lib/plus/store.ts、ほかの契約（教室の席・Pro・受験シーズンパス・直前コース）を集めるのは lib/plus/access.ts。
 //
 // 使える道は8つ（どれか1つでよい）：
-//   monthly・family … 月払いの契約（Stripe）
+//   monthly・family … 月払いの契約（Stripe）。family は、家族プランにつないだ、きょうだいのアカウントもふくむ
 //   year・code      … 1回払い・コードの期限（1年パス／奨学コード・お試しコード・きょうだい用のコード）
 //   team            … 教室のコードの席（どの席でも）
 //   plan            … Pro・受験シーズンパス（subscriptions の行が生きている）
@@ -42,6 +42,11 @@ export interface PlusRecord {
   welcomed?: boolean;
   /** 週の報告を止めている */
   reportOff?: boolean;
+  /** 家族プランを契約しているアカウント：きょうだい用のコード・つないだきょうだいのアカウント（申し込んだアカウントのほかに familyKids − 1 人まで） */
+  familyCode?: string;
+  kids?: string[];
+  /** きょうだいのアカウント：家族プランを契約しているアカウント（その契約が続いているあいだ使える） */
+  family?: string;
 }
 
 /** 申し込める3つ（保護者の方のページにだけ出す） */
@@ -84,6 +89,8 @@ export interface PlusContext {
   seat: boolean;
   /** 直前コースの期限（いくつか買っていたら、いちばんおそいもの。ISO） */
   courseEnds: string | null;
+  /** きょうだいのアカウント：つないである家族プランの契約（alive＝続いている。endsAt＝いまの期間の終わり）。つないでいなければ無し */
+  family?: { alive: boolean; endsAt: string | null } | null;
 }
 
 export interface PlusAccess {
@@ -104,6 +111,11 @@ const future = (iso: string | null | undefined, now: number): boolean => {
   return Number.isFinite(t) && t > now;
 };
 
+/** その契約の家族プランに、このきょうだいが入っているか（家族プランが続いていて、つないだ一覧に入っている） */
+export function familyCovers(owner: PlusRecord | null, kidId: string): boolean {
+  return !!owner && subAlive(owner.sub) && owner.sub!.plan === "family" && (owner.kids ?? []).includes(kidId);
+}
+
 /** 月払いの契約が生きているか。支払いに失敗した直後（past_due）は、Stripe が取り直すあいだ使える */
 export function subAlive(sub: PlusSub | null): boolean {
   return !!sub && (sub.status === "active" || sub.status === "trialing" || sub.status === "past_due");
@@ -122,13 +134,14 @@ export function accessOf(rec: PlusRecord | null, ctx: PlusContext, now: number):
   const canStartTrial = !rec || !rec.trialEnds;
   const yes = (via: PlusVia, endsAt: string | null): PlusAccess => ({ ok: true, via, endsAt, canStartTrial, keepUntil: null });
   if (rec && subAlive(rec.sub)) return yes(rec.sub!.plan, rec.sub!.periodEnd);
+  if (ctx.family?.alive) return yes("family", ctx.family.endsAt);
   if (rec && future(rec.passEnds, now)) return yes(rec.passKind === "year" ? "year" : "code", rec.passEnds);
   if (ctx.seat) return yes("team", null);
   if (ctx.planActive) return yes("plan", null);
   if (future(ctx.courseEnds, now)) return yes("course", ctx.courseEnds);
   if (rec && future(rec.trialEnds, now)) return yes("trial", rec.trialEnds);
   // 使えない。前に使っていた人は、さいごの期限から keepDays 日、記録をとっておく
-  const ends = [rec?.trialEnds, rec?.passEnds, rec?.sub?.periodEnd, ctx.courseEnds].map(ms).filter((t) => Number.isFinite(t) && t <= now);
+  const ends = [rec?.trialEnds, rec?.passEnds, rec?.sub?.periodEnd, ctx.courseEnds, ctx.family?.endsAt].map(ms).filter((t) => Number.isFinite(t) && t <= now);
   const last = ends.length ? Math.max(...ends) : NaN;
   return { ok: false, via: null, endsAt: null, canStartTrial, keepUntil: Number.isFinite(last) ? new Date(last + PLUS.keepDays * DAY).toISOString() : null };
 }

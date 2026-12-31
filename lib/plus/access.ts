@@ -4,8 +4,9 @@ import { getOrCreateSubscription, isExpiredSeasonPass } from "@bluespring/aoharu
 import { getSetting } from "@/lib/social/store";
 import { COURSES, type CourseKind } from "@/lib/station/course-kinds";
 import { jukuSeatOf } from "@/lib/team-pass/kyoka-plan";
-import { accessOf, type PlusAccess, type PlusContext, type PlusRecord, type PlusVia } from "./rules";
+import { accessOf, familyCovers, type PlusAccess, type PlusContext, type PlusRecord, type PlusVia } from "./rules";
 import { ensureTrial, getPlus } from "./store";
+import { healPlus } from "./stripe";
 
 // プラスルームを使えるか（サーバー）。プラスルームの記録に、ほかの契約（教室の席・Pro・受験シーズンパス・直前コース）を合わせて決める。
 // 決まりは lib/plus/rules.ts。読めなかったもの（Supabase に届かない など）は「無い」として、ほかの道の読みとりを続ける。
@@ -27,6 +28,11 @@ export async function plusContext(userId: string, strict = false): Promise<PlusC
 
 export async function plusAccess(userId: string, now: number = Date.now(), strict = false): Promise<PlusAccess & { rec: PlusRecord | null }> {
   const [rec, ctx] = await Promise.all([soft(getPlus(userId), strict), plusContext(userId, strict)]);
+  // きょうだいのアカウント：つないである家族プランの契約が、続いているか
+  if (rec?.family) {
+    const owner = await soft(getPlus(rec.family), strict);
+    ctx.family = owner?.sub ? { alive: familyCovers(owner, userId), endsAt: owner.sub.periodEnd } : null;
+  }
   return { ...accessOf(rec, ctx, now), rec };
 }
 
@@ -54,6 +60,8 @@ export async function plusState(userId: string, autoTrial = false): Promise<Plus
   let a: PlusAccess;
   try {
     a = await plusAccess(userId, now, true);
+    // 使えないとき：支払いは済んでいるのに、写せていないだけかもしれない（Webhook が届かず、支払いのあとにページへ戻らなかった）。確かめ直す
+    if (!a.ok && (await healPlus(userId).catch(() => false))) a = await plusAccess(userId, Date.now(), true);
     if (autoTrial && a.canStartTrial) {
       await startTrial(userId);
       a = await plusAccess(userId, Date.now(), true);

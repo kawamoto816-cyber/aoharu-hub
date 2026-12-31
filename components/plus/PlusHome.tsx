@@ -24,6 +24,76 @@ const card = "rounded-[20px] border-2 border-[#15172B] bg-white p-5 shadow-[5px_
 const btn = "inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[14px] border-2 border-[#15172B] bg-[#FFE45C] px-6 text-[15.5px] font-black text-[#15172B] no-underline shadow-[3px_3px_0_#15172B]";
 const sub = "inline-flex min-h-[44px] items-center justify-center rounded-[14px] border-2 border-[#15172B] bg-white px-5 text-[14px] font-black text-[#15172B] no-underline";
 
+/** コードを入れる（奨学コード・お試しコード・1年パスのコード・きょうだい用のコード）。値段のことは書かない */
+function CodeBox({ onDone, compact = false }: { onDone: (access: Me["access"]) => void; compact?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const send = async () => {
+    if (!code.trim() || busy) return;
+    setBusy(true);
+    setNote(null);
+    try {
+      const res = await fetch("/api/plus/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "code", code }) });
+      const j = (await res.json().catch(() => ({}))) as { ok?: boolean; again?: boolean; error?: string; access?: Me["access"] };
+      if (!res.ok || !j.ok) {
+        setNote({ ok: false, text: j.error || "うまくいきませんでした。少し待って、もう一度ためしてください。" });
+        return;
+      }
+      const until = j.access?.endsAt ? `${untilLabel(j.access.endsAt)}使えます。` : "";
+      setNote({ ok: true, text: j.again ? `このコードは、もう入れてあります。${until}` : `とびらが開きました。${until}` });
+      setCode("");
+      onDone(j.access ?? null);
+    } catch {
+      setNote({ ok: false, text: "うまくいきませんでした。少し待って、もう一度ためしてください。" });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className={compact ? "mt-3 text-center" : "mt-4 border-t border-dashed border-[#B9BCD0] pt-3"}>
+      {!open && !note?.ok && (
+        <button type="button" onClick={() => setOpen(true)} className="cursor-pointer border-0 bg-transparent p-0 text-[13px] font-bold text-[#1533B8] underline underline-offset-2">
+          コードを持っている人は、ここから入れる
+        </button>
+      )}
+      {open && !note?.ok && (
+        <form
+          className={`flex flex-wrap items-center gap-2 ${compact ? "justify-center" : ""}`}
+          onSubmit={(e) => {
+            e.preventDefault();
+            void send();
+          }}
+        >
+          <label className="text-[13px] font-bold" htmlFor="plus-code">
+            コード
+          </label>
+          <input
+            id="plus-code"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            maxLength={24}
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            placeholder="PLUS-XXXX-XXXX"
+            className="min-h-[44px] w-[13em] rounded-[10px] border-2 border-[#15172B] bg-white px-3 font-mono text-[16px] font-bold uppercase tracking-wider"
+          />
+          <button type="submit" disabled={busy || !code.trim()} className={`${sub} cursor-pointer disabled:opacity-50`}>
+            {busy ? "たしかめています…" : "入れる"}
+          </button>
+        </form>
+      )}
+      {note && (
+        <p className={`m-0 mt-2 text-[13.5px] font-bold ${note.ok ? "text-[#11643A]" : "text-[#B3261E]"}`} role="status">
+          {note.text}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: DashData; oshieru: string[] }) {
   const [me, setMe] = useState<Me | null>(null);
   const [error, setError] = useState("");
@@ -69,6 +139,8 @@ export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: D
   };
 
   const a = me?.access ?? null;
+  /** コードを入れたあと：新しい状態に入れかえる */
+  const onCode = (access: Me["access"]) => setMe((m) => (m && access ? { ...m, access } : m));
   const notice = preview && (
     <p className="m-0 rounded-[12px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] px-3 py-2 text-[12.5px] font-bold leading-relaxed">公開の前の確認用です。このページは、管理者にだけ見えています。</p>
   );
@@ -99,6 +171,7 @@ export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: D
             </Link>
           </p>
         )}
+        {(a.via === "trial" || a.via === "code") && <CodeBox onDone={onCode} compact />}
       </div>
     );
 
@@ -116,7 +189,7 @@ export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: D
           <>
             <h2 className="m-0 text-[18px] font-black">とびらを開けるには、登録が要ります</h2>
             <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-[#3A3D55]">
-              登録すると、お試し（{PLUS.trialDays}日）が始まります。カードは要りません。登録には、おうちの人のメールアドレスを使ってください。
+              登録すると、お試し（{PLUS.trialDays}日）が始まります。カードは要りません。登録には、おうちの人のメールアドレスを使ってください。コードを持っている人は、登録のあと、このページで入れられます。
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <SmartSignUpButton className={btn} analyticsLocation="plus_door" redirectUrl={PLUS.path}>
@@ -141,6 +214,7 @@ export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: D
                 中の見本を見る
               </Link>
             </div>
+            <CodeBox onDone={onCode} />
           </>
         )}
 
@@ -160,6 +234,7 @@ export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: D
                 中の見本を見る
               </Link>
             </div>
+            <CodeBox onDone={onCode} />
           </>
         )}
       </section>

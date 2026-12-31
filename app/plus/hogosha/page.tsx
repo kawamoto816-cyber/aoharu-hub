@@ -7,10 +7,11 @@ import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { plusAccess } from "@/lib/plus/access";
 import { PLUS } from "@/lib/plus/config";
+import { familyView } from "@/lib/plus/code-store";
 import { maskMail } from "@/lib/plus/mail";
 import { subAlive } from "@/lib/plus/rules";
 import { getPlusByKey } from "@/lib/plus/store";
-import { ensureForSession } from "@/lib/plus/stripe";
+import { ensureForSession, healPlus } from "@/lib/plus/stripe";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
 // /plus/hogosha：アオハル プラスルームの、保護者の方のページ（2026-12-31。docs/plus-room.md の「保護者のページと支払い」）。
@@ -46,6 +47,8 @@ export default async function PlusParentPage({ searchParams }: { searchParams: P
   } else if (one(sp.checkout) === "cancel") paid = { state: "cancel", plan: null };
 
   const userId = await getCurrentUserId().catch(() => null);
+  // 支払いが済んでいるのに写せていない分があれば、ここで写す（支払いのあと、このページに戻らずに閉じたとき）
+  if (userId && !paid) await healPlus(userId).catch(() => false);
   const access = userId ? await plusAccess(userId).catch(() => null) : null;
 
   const view: ParentView = {
@@ -63,6 +66,7 @@ export default async function PlusParentPage({ searchParams }: { searchParams: P
           passEnds: stillOn(rec.passEnds) ? rec.passEnds : null,
           mail: maskMail(rec.mail),
           reportOff: rec.reportOff === true,
+          family: subAlive(rec.sub) && rec.sub?.plan === "family" ? familyView(rec) : null,
         }
       : null,
   };
