@@ -5,6 +5,7 @@ import { U_HOSEI_SUGAKU_BUN } from "./hosei-sugaku-bun";
 import { U_MEIJI_SUGAKU_BUN } from "./meiji-sugaku-bun";
 import { U_RIKKYO_SUGAKU_BUN } from "./rikkyo-sugaku-bun";
 import { U_KANKAN_SUGAKU_BUN } from "./kankan-sugaku-bun";
+import { TASU_SHO } from "./sugaku-tasu-2027";
 
 // 産近甲龍・日東駒専・成成明学などの 数学（文系）の型 (2026-12-29)。関関同立・MARCH の型のために書き下ろした、答えの数を書く大問を組み合わせる。
 // 試験時間を確かめた資料は chuken-shi.ts に書いた。どの大学も大問の数・分野・配点・解答方式は目安。
@@ -38,7 +39,8 @@ export const CHUKEN_SUGAKU: UnivExam[] = CHUKEN_U.filter((u) => !u.noMath).map((
     sections: dai.map((d, i) => ({ title: `第${i + 1}問　${d.t}`, lead: "次の空欄にあてはまる数を答えよ。", count: [d.n, d.n] as [number, number], mix: [0.3, 0.4, 0.3] as [number, number, number], points: d.p, prefer: "material" as const, poolTag: `${key}:${i + 1}` })),
     pool: dai.flatMap((d, i) => {
       const at = (ui * 2) % d.xs.length;
-      return [...d.xs.slice(at), ...d.xs.slice(0, at)].slice(0, 8).map((p) => ({ ...p, tag: `${key}:${i + 1}`, section: { ...p.section, id: `${key}-${p.section.id}` } }));
+      // 2027-01-02：あとから足した小問集合（TASU_SHO）は、これまでの並び（at からの8つ）を変えないように、そのあとに足す
+      return [...[...d.xs.slice(at), ...d.xs.slice(0, at)].slice(0, 8), ...(i === 0 ? TASU_SHO : [])].map((p) => ({ ...p, tag: `${key}:${i + 1}`, section: { ...p.section, id: `${key}-${p.section.id}` } }));
     }),
   };
 });
