@@ -451,6 +451,30 @@ The factory, in the end, telephoned Mr. Ito. He came in two mornings a week for 
     C("limit", 2, R, "第4段落で述べられている、手引きや講習の限界として正しいものを選べ。", ["ことばにできることは伝えられるが、ことばにならない部分は伝えられない。", "作るのにお金と時間がかかりすぎて、小さな工場では使えない。", "若い人は、手引きを最後まで読もうとしない。", "まちがいが多く、書かれたとおりにすると機械がこわれる。"], ["正解。excellent for what can be said／silent about the rest。", "お金と時間がかかるのは、親方のそばで習うほう。", "若い人は、全部のページにしたがった（第1段落）。", "手引きは、細かい所まで正しかった（最終段落）。"], "what can be said ⇔ the rest", "伝えられる|{{ことばにできる}}こと。", "伝えられない|{{残り}}（うまくいかないときに大切な部分）。"),
     C("drawer", 3, R, "下線部(ア)から読み取れることとして最も適切なものを選べ。", ["The manual had no mistakes in it, but the knowledge that was needed was not the kind that can be written down.", "The manual was full of mistakes, so nobody was able to use it.", "The manual was lost, so the factory had to telephone Mr. Ito.", "The manual was so useful that the factory no longer needed Mr. Ito."], ["正解。correct in every detail（正しい）のに of almost no use（役に立たない）。", "細かい所まで正しい、とある。", "引き出しに、今もある。", "役に立たなかったので、伊藤さんを呼んだ。"], "correct なのに of no use、という組み合わせ", "正しさ|{{correct}} in every detail。", "役に立つか|of almost {{no use}}。"),
   ], 7),
+  // ===== 大阪大（外国語）第5問 リスニング（2027-01-02：1つ足す。書き下ろし。話し手・森さんは架空） =====
+  sec("handai-eigo-gaikokugo:5", "ls-float", L, "リスニング（うくことから教える）", en(
+    `〔放送〕Hello, everyone. I teach swimming, but not to children. All of my students are adults, and most of them are over fifty. Today I'd like to tell you what I have learned from them.
+
+When people hear about my class, they usually think that adults must be slow learners. That's not my experience. Adults listen carefully, they practice, and they never miss a lesson. What makes it hard for them is something else. A child who can't swim simply doesn't know how. An adult who can't swim has usually spent forty years being afraid of the water, and fear is much harder to remove than ignorance.
+
+So in the first month, I don't teach swimming at all. Nobody moves their arms, and nobody kicks. We only practice floating. I ask each student to lie back in the shallow end, and I keep one hand under their shoulders. Then, little by little, I take the hand away. Most people go under the first few times. Their bodies become stiff, they lift their heads to look around, and their legs sink. It is hard to float while you are fighting the water.
+
+One of my students was a retired bus driver named Mr. Mori. He was seventy-two. For five weeks he couldn't float for even three seconds. He told me he had driven through snow and heavy traffic for thirty-five years, and that he had never once let go of the wheel. Then one morning, for no clear reason, he let his head rest on the water, his shoulders dropped, and he floated. He stayed there for almost a minute, looking at the ceiling. When he stood up, he didn't say anything about swimming. He said, "So I didn't have to do everything myself."
+
+He learned the strokes in two months after that. They are the easy part. I've come to think that what I really teach is not how to move through the water but how to stop trying to control it.〔/放送〕`, undefined, [["shallow end", "プールの浅いほう"], ["stiff", "かたい"], ["stroke", "泳ぐときの、うでの動かし方"]]), [
+    W("l1", 1, L, "話し手は、大人が泳ぎを習うのがむずかしい理由を、何だと考えているか。日本語で説明せよ。", undefined, "大人は覚えがおそいからではなく、長いあいだ水をこわがってきたからで、こわさは、知らないことよりも取りのぞくのがむずかしいから。",
+      [["覚えがおそいからではない（よく聞き、練習する）と述べている", 3, ["おそ", "練習", "聞"]], ["長年の、水へのこわさが理由だと述べている", 5, ["こわ", "おそれ", "恐"]]],
+      "something else のあと（本当の理由）を聞き取る", "ちがう|覚えが{{おそい}}からではない。", "理由|40年分の、水への{{こわさ}}。"),
+    W("l2", 2, L, "最初の1か月、話し手は何を、どのように教えるか。日本語で説明せよ。", undefined, "泳ぎ方は教えず、うくことだけを練習する。プールの浅いほうであお向けになってもらい、肩の下に手をそえて、少しずつその手をはなしていく。",
+      [["泳ぎ（手足の動き）は教えず、うく練習だけをすると述べている", 5, ["うく", "浮"]], ["肩の下に手をそえ、少しずつはなすことを述べている", 6, ["手", "肩", "はな"]]],
+      "教えないこと（arms・kick）と、教えること（floating）を分けて聞く", "教えない|{{うで}}も{{足}}も動かさない。", "教える|{{うく}}こと。手を少しずつ{{はなす}}。"),
+    W("l3", 2, L, "森さんは、なぜ、なかなかうくことができなかったと考えられるか。本人の話をもとに、日本語で説明せよ。", undefined, "35年間、雪や混雑の中でも、ハンドルから一度も手をはなさずにバスを運転してきた人で、何でも自分で制御しようとして体に力が入り、水に身をまかせることができなかったから。",
+      [["35年間バスを運転し、ハンドルをはなさなかったことを述べている", 5, ["ハンドル", "運転"]], ["力が入る・水にまかせられない、という点を述べている", 6, ["力", "まかせ", "かた", "制御", "コントロール"]]],
+      "never once let go of the wheel が手がかり", "本人の話|{{ハンドル}}を一度もはなさなかった。", "水の中|力が入ると、{{うけない}}。"),
+    W("l4", 3, L, "話し手は、自分が本当に教えているものは何だと考えるようになったか。森さんのことばにもふれて、日本語で説明せよ。", undefined, "水の中の進み方ではなく、水を思いどおりにしようとするのをやめること。森さんが、ういたあとに「全部を自分でやらなくてもよかったのだ」と言ったように、まかせることを教えている。",
+      [["進み方（泳ぎ方）ではない、と述べている", 3, ["泳ぎ方", "進み方", "動き"]], ["思いどおりにしようとするのをやめる・まかせることだと述べている", 5, ["やめ", "まかせ", "力をぬ"]], ["森さんのことば（全部を自分でやらなくてよかった）にふれている", 3, ["全部", "自分で"]]],
+      "not A but B の B が答え", "A|水の中の{{進み方}}。", "B|水を{{制御しようとするのをやめる}}こと。"),
+  ], undefined, "C"),
 ];
 
 export const eigoTasu2 = (key: string) => POOL.filter((p) => p.tag.startsWith(`${key}:`));

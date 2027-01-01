@@ -130,7 +130,7 @@ const GROUPS: { in?: M[]; from: M[]; kinds?: string[] }[] = [
   { in: ["keio-sugaku-bun:6"], from: [["meiji-sugaku-bun:3", /カード|累乗/], ["rikkyo-sugaku-bun:2", /漸化式/], ["waseda-sugaku-bun:2", /漸化式|整数/]] },
   { in: ["waseda-sugaku-bun:3"], from: ["keio-sugaku-bun:5", ["keio-sugaku-bun:6", /パス/]] },
   { in: ["chuo-sugaku-bun:1"], from: [["rikkyo-sugaku-bun:2", /sin|桁数/], ["keio-sugaku-bun:4", /3次関数/]] },
-  { in: ["chuo-sugaku-bun:2"], from: [["keio-sugaku-bun:6", /和/], ["waseda-sugaku-bun:2", /漸化式/]] },
+  { in: ["chuo-sugaku-bun:2"], from: [["keio-sugaku-bun:6", /和/], ["waseda-sugaku-bun:2", /漸化式/], ["keio-sugaku-bun:3", /共通な項/]] },
   { in: ["chuo-sugaku-bun:3"], from: [["meiji-sugaku-bun:3", /カード/], ["rikkyo-sugaku-bun:2", /パス/], ["waseda-sugaku-bun:3", /さいころ/]] },
   { in: ["chuo-sugaku-bun:4"], from: [["keio-sugaku-bun:5", /三角形|六角形/], "rikkyo-sugaku-bun:3"] },
   // 私大の数学（理系）
