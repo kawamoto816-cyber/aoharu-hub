@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PlusForSeats } from "@/components/donyu/PlusForSeats";
 import {
   BOTH_SAVING,
   monthlyPrice,
@@ -726,6 +727,9 @@ export default function JukuPage() {
         <p className="mt-2 text-xs leading-relaxed text-[#5A5D73]">
           税込・先生1人は無料（両方の席と同じ中身）・いつでも解約できます。
         </p>
+
+        {/* どの席にも、アオハル プラスルーム（2027-01-01） */}
+        <PlusForSeats className="mt-4" />
 
         <div className="mt-4 rounded-[18px] border-[1.5px] border-[#15172B] bg-white p-5">
           <p className="m-0 text-[16px] font-black">

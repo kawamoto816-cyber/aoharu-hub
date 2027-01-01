@@ -63,6 +63,12 @@ export const PLUS_FOR: { who: string; items: string[] }[] = [
   },
 ];
 
+/** 「どの席にもプラスルーム」の題と説明（/donyu・/juku の料金のところの段＝components/donyu/PlusForSeats.tsx） */
+export const PLUS_SEAT_TITLE = `どの席にも、「${PLUS.full}」がつきます`;
+export const plusSeatLead = () => `${PLUS.full}は、${PLUS.tagline}です。ご家庭で申し込むと月${PLUS.price.monthly}円（税込）ですが、${PLAN_NAME}の席がある生徒さんは、席の料金だけで使えます。`;
+/** 段の下の注（「保護者の方のページ」は、リンクにする） */
+export const PLUS_SEAT_NOTE = { before: "教室・学校の名前が入った「生徒のページ」には、料金の案内は出ません。保護者の方へのご案内は、", link: "保護者の方のページ", after: "にあります。" };
+
 /** 学校で使うとき（大事なこと） */
 export const SCHOOL_NOTES: string[] = [
   "アオハルOSは、生徒さんが自分の端末で使う学習の場で、対面での指導は行っていません。",

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckList } from "@/components/donyu/CheckList";
 import { DonyuForm } from "@/components/donyu/DonyuForm";
+import { PlusForSeats } from "@/components/donyu/PlusForSeats";
 import { QuickEstimate } from "@/components/donyu/QuickEstimate";
 import { StickyCta } from "@/components/donyu/StickyCta";
 import { TypePicker } from "@/components/donyu/TypePicker";
@@ -409,6 +410,9 @@ export default function DonyuPage() {
           ))}
         </div>
         <p className="m-0 mt-2 text-xs leading-relaxed text-[#5A5D73]">税込・先生1人は無料（{SEATS.both.name}と同じ中身）・合わせて1人から・いつでも解約できます。</p>
+
+        {/* どの席にも、アオハル プラスルーム（2027-01-01） */}
+        <PlusForSeats className="mt-5" />
 
         <div className="mt-5">
           <QuickEstimate presets={PRESETS} />

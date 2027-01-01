@@ -1,4 +1,4 @@
-// 学校・自治体の方への入口（/donyu/gakko）と、2027-01-01 に足した記事4本・記事の案内ボタンの点検。
+// 学校・自治体の方への入口（/donyu/gakko）と、2027-01-01 に足した記事4本・記事の案内ボタン・「どの席にもプラスルーム」の段（/donyu・/juku）の点検。
 //   npx tsx scripts/check-donyu-gakko.ts
 //   ・学校あての決まり：「対面での指導は行っていません」「出席の扱いは、校長先生のご判断」が入っているか
 //   ・使わない言葉（No.1・合格率・成績が上がる・最短・最速・出席認定・出席になる・個別指導 など）が入っていないか
@@ -7,7 +7,7 @@
 //   ・記事の案内ボタン：plus（保護者の方へ）は、保護者むけの記事（katei・noSeasonPass）だけが使っているか。行き先が合っているか
 import { readFileSync } from "node:fs";
 import { CTA_HREF } from "../components/GuideCta";
-import { FAQ_PICK, JICHITAI, MEXT_NOTICE, PLUS_FOR, SCHOOL_NOTES, STEPS3 } from "../lib/donyu/gakko";
+import { FAQ_PICK, JICHITAI, MEXT_NOTICE, PLUS_FOR, PLUS_SEAT_NOTE, PLUS_SEAT_TITLE, plusSeatLead, SCHOOL_NOTES, STEPS3 } from "../lib/donyu/gakko";
 import { donyuFaq } from "../lib/donyu/content";
 import { GUIDE_ARTICLES } from "../lib/guide";
 import { PLUS } from "../lib/plus/config";
@@ -25,7 +25,7 @@ const freeOk = (t: string) => {
 };
 
 // ---- ページの文（lib/donyu/gakko.ts）----
-const texts: string[] = [...STEPS3.flatMap((s) => [s.pill, s.title, s.text]), ...PLUS_FOR.flatMap((p) => [p.who, ...p.items]), ...SCHOOL_NOTES, ...JICHITAI, MEXT_NOTICE.label];
+const texts: string[] = [...STEPS3.flatMap((s) => [s.pill, s.title, s.text]), ...PLUS_FOR.flatMap((p) => [p.who, ...p.items]), ...SCHOOL_NOTES, ...JICHITAI, MEXT_NOTICE.label, PLUS_SEAT_TITLE, plusSeatLead(), PLUS_SEAT_NOTE.before + PLUS_SEAT_NOTE.link + PLUS_SEAT_NOTE.after];
 for (const t of texts) {
   for (const b of BAD) ok(!t.includes(b), `使わない言葉「${b}」：${t}`);
   ok(freeOk(t), `「無料」に「一部の機能は有料」が無い：${t}`);
@@ -42,6 +42,20 @@ ok(!/月\s?\d{3,}\s?円/.test(page), "app/donyu/gakko/page.tsx に、値段を�
 ok(page.includes('firstKind="school"'), "フォームのはじめの種類が「中学校・高校」になっていない");
 ok(page.includes("SCHOOL_NOTES") && page.includes("MEXT_NOTICE"), "ページが、学校あての注意と通知のリンクを出していない");
 for (const b of BAD) ok(!page.includes(b), `ページに、使わない言葉「${b}」`);
+
+// ---- 「どの席にもプラスルーム」の段（/donyu・/juku の料金のところ。2027-01-01）----
+ok(PLUS_SEAT_TITLE.includes(PLUS.full), "段の題に、プラスルームの名前が無い");
+ok(plusSeatLead().includes(`月${PLUS.price.monthly}円（税込）`), "段の説明：ご家庭での値段に（税込）が無い");
+ok(plusSeatLead().includes("席の料金だけで使えます"), "段の説明：「席の料金だけで使えます」が無い");
+const seatPart = readFileSync("components/donyu/PlusForSeats.tsx", "utf8").replace(/^\s*\/\/.*$/gm, "");
+ok(!/\d{3,}\s?円/.test(seatPart), "components/donyu/PlusForSeats.tsx に、値段を数字で書いている");
+ok(seatPart.includes("PLUS.parentPath"), "段の下の注：保護者の方のページへのリンクが無い");
+for (const f of ["app/donyu/page.tsx", "app/juku/page.tsx"]) {
+  const t = readFileSync(f, "utf8");
+  ok((t.match(/<PlusForSeats\b/g) ?? []).length === 1, `${f}：「どの席にもプラスルーム」の段が、1つだけ入っていない`);
+  const iSeat = t.indexOf("税込・先生1人は無料"), iPlus = t.indexOf("<PlusForSeats");
+  ok(iSeat > 0 && iPlus > iSeat && iPlus - iSeat < 600, `${f}：段が、席の値段のすぐ下に無い`);
+}
 
 // よくある質問：選ぶ文が、/donyu の質問に見つかるか
 const faq = donyuFaq({ priceLine: "x", trial: "y" });
