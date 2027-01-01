@@ -6,8 +6,8 @@ import { sec, type W } from "./kokuritsu-tasu";
 // 語句・選択の問いのあとに、長い論述が1〜2題つく大問（阪大の世界史、上智の日本史・世界史）に、題を1つずつ足す (2026-12-29)。
 // 文章と語句・選択の問いは、近い大学の題（どれもアオハルの書き下ろし）から借り、論述は、その大問の字数に合わせて新しく書いた。
 
-/** [足す大問, 借りる大問, 借りる題の名前, 論述] */
-const SETS: [to: string, from: string, title: RegExp, ws: W[]][] = [
+/** [足す大問, 借りる大問, 借りる題の名前, 論述, 借りた文章から外す1文（同じ模試のほかの大問の答えが出ているとき）] */
+const SETS: [to: string, from: string, title: RegExp, ws: W[], cut?: RegExp][] = [
   ["handai-sekaishi:1", "gakushuin-sekaishi:1", /^漢から魏晋南北朝へ$/, [
     ["kan-ron", "h-hist-w-tou", 3, "北魏の孝文帝が進めた政策の内容と、そのねらいを、100字程度で述べよ。",
       "都を平城から洛陽に移し、鮮卑の服装やことばを禁じ、漢人の貴族との結婚をすすめる漢化政策をとった。少数の鮮卑が多数の漢人を治めるため、二つの民族をとけ合わせ、皇帝を中心とする支配を固めようとした。",
@@ -37,7 +37,7 @@ const SETS: [to: string, from: string, title: RegExp, ws: W[]][] = [
       "イスラーム教は、軍による征服だけでなく、商人の活動とともに広がった。ムスリム商人は、ラクダの隊商でサハラ砂漠をこえ、塩と西アフリカの金を交換した。ガーナ王国がおとろえたあと、マリ王国などの支配者がイスラーム教を受け入れ、トンブクトゥは学問の中心として栄えた。インド洋では、ダウ船に乗って季節風を利用した商人が、アフリカ東岸やインド、東南アジアの港町に住みつき、15世紀にはマラッカ王国の王が改宗した。スーフィーは商人の道をたどって各地に入り、むずかしい教義よりも、踊りや祈りで神を身近に感じることを説き、土地の信仰や習慣ともとけ合いながら、民衆の間に教えを広めた。",
       [["商人の交易とともに広がったことを述べている", 7, ["商人", "交易"]], ["西アフリカ・アフリカ東岸・東南アジアなどの地域を2つ以上あげている", 9, ["マリ", "マラッカ", "アフリカ東岸"]], ["スーフィーが民衆に教えを広めたことを述べている", 9, ["スーフィー", "民衆"]]],
       "「道をつくった商人」と「心に届けたスーフィー」", ["砂漠|塩と{{金}} → マリ王国。", "海|{{季節風}} → マラッカ王国。", "スーフィー|土地の信仰ととけ合い、{{民衆}}に。"], { max: 340 }],
-  ]],
+  ], /この移住をヒジュラという。/], // 2027-01-02：第1問の題（宗教の伝播と文化交流）の答え「聖遷（ヒジュラ）」が出ている1文を外す
   ["sophia-nihonshi:3", "keio-nihonshi:3", /^戦後の経済復興と高度経済成長$/, [
     ["seicho-tan", "h-hist-jp-kodo", 2, "1949年から実施された経済安定九原則にもとづく政策（ドッジ＝ライン）のねらいを、50字以内で述べよ。",
       "赤字を許さない予算を組んで物価の上昇をおさえ、1ドル360円の単一為替レートで輸出をのばすこと。",
@@ -194,17 +194,17 @@ export function addKumiawase(exams: UnivExam[]): UnivExam[] {
     const sets = SETS.filter(([to]) => to.startsWith(`${e.key}:`));
     const ume = umeru(e, all);
     if (!sets.length) return ume.length ? { ...e, pool: [...e.pool, ...ume] } : e;
-    const add = sets.map(([to, from, title, ws]): ExamPoolSection => {
+    const add = sets.map(([to, from, title, ws, cut]): ExamPoolSection => {
       const [key, no] = to.split(":");
       const src = all.get(from.split(":")[0])?.pool.find((p) => p.tag === from && title.test((p.section.title ?? "").replace(/^第\d+問　/, "")) && p.section.questions.some((q) => q.type === "B" && q.answer.kind === "term"));
       const model = e.pool.find((p) => p.tag === to);
       if (!src || !model) throw new Error(`rekishi-kumiawase: ${to} に足す題が見つからない`);
       const ron = sec(key, Number(no), "kumi", ws[0][1], "", "", undefined, ws).section.questions as QuestionC[];
-      // 同じ模試のほかの大問の文章・問いに、答えがそのまま出ている語句の問いは、使わない（同じ回に出ると、答えが見えてしまう）。空欄の問いなら、空欄に答えを入れておく (2027-01-02)
+      // 同じ模試のほかの大問の文章・問いに、答え（別の書き方もふくむ）がそのまま出ている語句の問いは、使わない（同じ回に出ると、答えが見えてしまう）。空欄の問いなら、空欄に答えを入れておく (2027-01-02)
       const others = flat(e.pool.filter((p) => p.tag !== to).flatMap((p) => [...(p.section.material ?? []).map((m) => ("body" in m ? m.body : "")), ...p.section.questions.map((q) => (q.type === "A" ? "" : q.prompt))]).join(""));
-      const leaked = src.section.questions.filter((q) => q.type !== "A" && q.answer.kind === "term" && flat(q.answer.accept[0]).length >= 3 && others.includes(flat(q.answer.accept[0])));
+      const leaked = src.section.questions.filter((q) => q.type !== "A" && q.answer.kind === "term" && q.answer.accept.some((x) => flat(x).length >= 3 && others.includes(flat(x))));
       const fill = leaked.flatMap((q): [string, string][] => { const m = q.type !== "A" && q.answer.kind === "term" ? q.prompt.match(KUURAN) : null; return m && q.type !== "A" && q.answer.kind === "term" ? [[m[1], q.answer.accept[0]]] : []; });
-      const material = fill.length ? src.section.material?.map((m) => ("body" in m ? { ...m, body: fill.reduce((t, [k, v]) => t.replace(new RegExp(`[（【]\\s*${k}\\s*[）】]| ${k} `, "g"), v), m.body) } : m)) : src.section.material;
+      const material = fill.length || cut ? src.section.material?.map((m) => ("body" in m ? { ...m, body: fill.reduce((t, [k, v]) => t.replace(new RegExp(`[（【]\\s*${k}\\s*[）】]| ${k} `, "g"), v), cut ? m.body.replace(cut, "") : m.body) } : m)) : src.section.material;
       const base = src.section.questions.filter((q) => q.type !== "A" && q.answer.kind !== "written" && !leaked.includes(q)).map((q) => ({ ...q, type: "B" as const, id: `${key}-kumi-${q.id}` })) as typeof src.section.questions;
       return { ...src, tag: to, section: { ...src.section, id: `${key}-kumi-${src.section.id}`, lead: model.section.lead, pick: model.section.pick, material, questions: [...base, ...ron.map((q) => ({ ...q, id: `${key}-${q.id}` }))] } };
     });
