@@ -48,6 +48,22 @@ export const SAVE_ITEMS = [
   // プラスルームの部屋で決めたもの（lib/plus/goal.ts。えらんだもの・日付・数字だけ。自由に書いた文は入っていない）
   { key: "aoharu.plus.goal.v1", label: "次のテストの目標（日・範囲・目標点）" },
   { key: "aoharu.plus.focus.v1", label: "集中タイマーの記録" },
+  // カードの記録（lib/deck/store.ts の aoharu_deck_<束>_v1。カードごとの「箱」と「次に出す日」だけ。2027-01-01 じゅんさん決定で足した）
+  // 束を足したら、ここにも足す（scripts/check-plus-keep.ts が、足し忘れを見つける）
+  { key: "aoharu_deck_kanji-e_v1", label: "漢字カード（小学校）" },
+  { key: "aoharu_deck_todofuken_v1", label: "47都道府県カード" },
+  { key: "aoharu_deck_kotowaza_v1", label: "ことわざ・慣用句カード" },
+  { key: "aoharu_deck_chu-tango_v1", label: "中学英単語カード" },
+  { key: "aoharu_deck_jukugo_v1", label: "英熟語カード" },
+  { key: "aoharu_deck_kobun-tango_v1", label: "古文単語カード" },
+  { key: "aoharu_deck_terms-rika_v1", label: "用語カード（小学校の理科）" },
+  { key: "aoharu_deck_terms-shakai_v1", label: "用語カード（小学校の社会）" },
+  { key: "aoharu_deck_terms-chu-rika_v1", label: "用語カード（中学の理科）" },
+  { key: "aoharu_deck_terms-chu-shakai_v1", label: "用語カード（中学の社会）" },
+  { key: "aoharu_deck_terms-ko-rika_v1", label: "用語カード（高校の理科）" },
+  { key: "aoharu_deck_terms-ko-chireki_v1", label: "用語カード（高校の地理歴史）" },
+  { key: "aoharu_deck_terms-ko-komin_v1", label: "用語カード（高校の公民）" },
+  { key: "aoharu_deck_terms-ko-joho_v1", label: "用語カード（情報Ⅰ）" },
 ] as const;
 
 export type SaveKey = (typeof SAVE_ITEMS)[number]["key"];

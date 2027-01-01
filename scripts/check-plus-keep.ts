@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { PLUS } from "../lib/plus/config";
 import { dayLabel, keepFaq, keepStatic, keepText, wipeAtOf } from "../lib/plus/keep-note";
 import { KEEP_UNTIL, SAVE_KEYS, dayKeyJst, isSaveKey, wipeList, wipeStart } from "../lib/plus/save";
+import { TERM_SET_KEYS } from "../lib/terms";
 
 const errors: string[] = [];
 const ok = (cond: boolean, msg: string) => {
@@ -78,36 +79,39 @@ function walk(dir: string, out: string[] = []): string[] {
   }
   return out;
 }
-const files = [...walk("app"), ...walk("components")];
+const files = [...walk("app"), ...walk("components"), ...walk("lib")];
 let notes = 0;
 for (const f of files) {
   const src = readFileSync(f, "utf8");
   for (const m of src.matchAll(/<KeepNote\b[^>]*>/g)) {
     notes++;
     const k = /\bk="([^"]+)"/.exec(m[0])?.[1];
-    ok(!!k && isSaveKey(k), `${f}：<KeepNote> の k が、「セーブ」の一覧に無い（${k ?? "なし"}）`);
+    if (!k && m[0].includes("k={`aoharu_deck_terms-${setKey}_v1`}")) {
+      // 用語カード：束（セット）の名前から作る。どのセットの鍵も、一覧にあること
+      for (const t of TERM_SET_KEYS) ok(isSaveKey(`aoharu_deck_terms-${t}_v1`), `${f}：用語カード「${t}」の記録が、「セーブ」の一覧に無い`);
+    } else ok(!!k && isSaveKey(k), `${f}：<KeepNote> の k が、「セーブ」の一覧に無い（${k ?? "なし"}）`);
     ok(/\bwhat=/.test(m[0]) && /\bbefore=/.test(m[0]), `${f}：<KeepNote> に what と before が無い`);
   }
 }
 ok(notes >= 20, `<KeepNote> の数が少ない（${notes}）`);
 
+// ---- カードの記録（lib/deck/store.ts の aoharu_deck_<束>_v1）：どの束も、「セーブ」の一覧にあるか（束を足したときの、足し忘れを見つける） ----
+const decks = new Set<string>(TERM_SET_KEYS.map((t) => `terms-${t}`));
+for (const f of files) {
+  if (!f.startsWith("components/")) continue;
+  const src = readFileSync(f, "utf8");
+  for (const m of src.matchAll(/\bdeckKey="([^"]+)"/g)) decks.add(m[1]);
+  // 束の定義（DeckDef）の key
+  if (/:\s*DeckDef\s*=\s*\{/.test(src)) for (const m of src.matchAll(/^\s{2}key: "([^"]+)",$/gm)) decks.add(m[1]);
+}
+ok(decks.size >= 14, `カードの束が見つからない（${decks.size}）`);
+for (const d of decks) ok(isSaveKey(`aoharu_deck_${d}_v1`), `カードの束「${d}」の記録（aoharu_deck_${d}_v1）が、「セーブ」の一覧に無い`);
+const deckKeys = SAVE_KEYS.filter((k) => k.startsWith("aoharu_deck_"));
+for (const k of deckKeys) ok(decks.has(k.replace(/^aoharu_deck_|_v1$/g, "")), `「セーブ」の一覧の ${k} に当たるカードの束が、コードに無い`);
+
 // ---- 画面：「この端末に保存」と言い切っている所（KeepNote を通っていないもの） ----
 // ここに無い所で見つかったら止める。理由：一覧に無い記録（いまも端末に残る）か、書いた文（消さない）か、先生・保護者の画面。
 const ALLOW: Record<string, string> = {
-  "app/learn/chu-rika/page.tsx": "カード（一覧に無い）",
-  "app/learn/chu-shakai/page.tsx": "カード（一覧に無い）",
-  "app/learn/chu-tango/page.tsx": "カード（一覧に無い）",
-  "app/learn/jukugo/page.tsx": "カード（一覧に無い）",
-  "app/learn/kanji/page.tsx": "カード（一覧に無い）",
-  "app/learn/ko-chireki/page.tsx": "カード（一覧に無い）",
-  "app/learn/ko-joho/page.tsx": "カード（一覧に無い）",
-  "app/learn/ko-komin/page.tsx": "カード（一覧に無い）",
-  "app/learn/ko-rika/page.tsx": "カード（一覧に無い）",
-  "app/learn/kobun-tango/page.tsx": "カード（一覧に無い）",
-  "app/learn/kotowaza/page.tsx": "カード（一覧に無い）",
-  "app/learn/rika/page.tsx": "カード（一覧に無い）",
-  "app/learn/shakai/page.tsx": "カード（一覧に無い）",
-  "app/learn/todofuken/page.tsx": "カード（一覧に無い）",
   "components/kanji/KanjiParkEntry.tsx": "漢字パーク（一覧に無い）",
   "components/eiga/RecordBar.tsx": "映画の記録（一覧に無い）",
   "components/niji/NijiChallenge.tsx": "入れかけの答え（一覧に無い）",
@@ -122,9 +126,9 @@ const ALLOW: Record<string, string> = {
   "components/learn/LearnSync.tsx": "KeepNote のとなりの文",
   "components/kyoto/KyotoStampBook.tsx": "KeepNote のとなりの文",
 };
-const CLAIM = /この端末(の中|のブラウザ)?(に|だけ|にだけ|だけに)(保存|残)|端末のブラウザに(だけ)?(保存|残)|サーバーに(は)?送られません|ブラウザにだけ残/;
+const CLAIM = /この端末(の中|のブラウザ)?(に|だけ|にだけ|だけに)(保存|残)|端末のブラウザに(だけ)?(保存|残)|サーバーに(は)?(送られません|送りません)|ブラウザにだけ残|この\s*たんまつ\s*(の\s*なか)?\s*(だけ)?に\s*(のこ|ほぞん)|サーバーには?\s*おくらない/;
 for (const f of files) {
-  if (/^components\/plus\/|^app\/plus\/|^app\/api\/|^app\/admin\/|^app\/legal\//.test(f)) continue;
+  if (/^components\/plus\/|^app\/plus\/|^app\/api\/|^app\/admin\/|^app\/legal\/|^lib\/plus\//.test(f)) continue;
   const lines = readFileSync(f, "utf8").split("\n");
   lines.forEach((line, i) => {
     const t = line.trim();
@@ -137,6 +141,6 @@ for (const f of files) {
   });
 }
 
-console.log(`<KeepNote> ${notes}か所・切りかえ ${label}・冬期講習は ${until ? dayLabel(wipeAtOf(fuyu)) : "—"} から`);
+console.log(`<KeepNote> ${notes}か所・カードの束 ${decks.size}・切りかえ ${label}・冬期講習は ${until ? dayLabel(wipeAtOf(fuyu)) : "—"} から`);
 console.log(errors.length ? `✕ エラー ${errors.length}\n${errors.map((e) => "  " + e).join("\n")}` : "✓ 問題ありません");
 process.exit(errors.length ? 1 : 0);

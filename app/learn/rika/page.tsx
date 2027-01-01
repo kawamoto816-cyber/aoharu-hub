@@ -10,5 +10,5 @@ const DESC = "小学3年〜6年の理科で習う重要語句を、単元ごと�
 export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: URL }, openGraph: { title: TITLE, description: DESC, url: URL } };
 
 export default function Page() {
-  return <TermsTop setKey="rika" lead="覚える・鍛える・教えるのうち「覚える」。教科書で太字になる大事な言葉を、単元ごとのカードで覚えて、すぐに4択で確かめます。正解した言葉は、忘れかけたころにまた出てきます。しっかり覚えたら「言葉を見て説明を選ぶ」仕上げの問題に。テスト前は単元をしぼって練習できます。登録なし・無料、進み具合はこの端末に保存されます。" />;
+  return <TermsTop setKey="rika" lead="覚える・鍛える・教えるのうち「覚える」。教科書で太字になる大事な言葉を、単元ごとのカードで覚えて、すぐに4択で確かめます。正解した言葉は、忘れかけたころにまた出てきます。しっかり覚えたら「言葉を見て説明を選ぶ」仕上げの問題に。テスト前は単元をしぼって練習できます。" />;
 }

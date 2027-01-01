@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { JukugoTodayLoader } from "@/components/vocab/VocabLoaders";
 import { JUKUGO } from "@/lib/jukugo";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/jukugo: 英熟語500。カードで覚えて4択で確かめる (①覚える)。
 
@@ -17,7 +18,7 @@ export default function JukugoTop() {
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">英語　高校・語彙</p>
       <h1 className="m-0 mt-1 text-[26px] font-black sm:text-[32px]">英熟語500</h1>
       <p className="mb-0 mt-2 max-w-[720px] text-[15px] leading-relaxed text-[#3A3D55]">
-        熟語を見て意味を4択で選び、覚えたら「意味を読んで熟語を選ぶ」仕上げの問題に。No.1〜250 が最頻出です。正解した熟語は、忘れかけたころにまた出てきます。例文と訳はオリジナル。登録なし・無料、進み具合はこの端末に保存されます。
+        熟語を見て意味を4択で選び、覚えたら「意味を読んで熟語を選ぶ」仕上げの問題に。No.1〜250 が最頻出です。正解した熟語は、忘れかけたころにまた出てきます。例文と訳はオリジナル。<KeepNote what="進み具合" before="登録なし・無料、進み具合はこの端末に保存されます" lead="登録なし・無料。" base="進み具合は、この端末に保存されます" k="aoharu_deck_jukugo_v1" after="日をまたぐ復習は、記録が残っているときだけ出ます。" />
       </p>
       <div className="mt-6">
         <JukugoTodayLoader />

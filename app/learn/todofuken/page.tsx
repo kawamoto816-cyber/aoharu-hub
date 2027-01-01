@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { PrefTodayLoader } from "@/components/todofuken/PrefLoaders";
 import { PREFS, REGIONS } from "@/lib/todofuken/data";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/todofuken: 47都道府県 (小4 社会)。名前・地方・都道府県庁所在地・特徴を、カードと4択で覚える。
 
@@ -17,7 +18,7 @@ export default function TodofukenTop() {
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">社会　小4</p>
       <h1 className="m-0 mt-1 text-[26px] font-black sm:text-[32px]">47都道府県</h1>
       <p className="mb-0 mt-2 max-w-[720px] text-[15px] leading-relaxed text-[#3A3D55]">
-        都道府県の名前と読み方、8つの地方、都道府県庁所在地、その土地の特徴をカードで覚えて、4択で確かめます。覚えたものは「特徴を読んで、どの都道府県か当てる」仕上げの問題に。地方ごとにも練習できます。登録なし・無料、進み具合はこの端末に保存されます。
+        都道府県の名前と読み方、8つの地方、都道府県庁所在地、その土地の特徴をカードで覚えて、4択で確かめます。覚えたものは「特徴を読んで、どの都道府県か当てる」仕上げの問題に。地方ごとにも練習できます。<KeepNote what="進み具合" before="登録なし・無料、進み具合はこの端末に保存されます" lead="登録なし・無料。" base="進み具合は、この端末に保存されます" k="aoharu_deck_todofuken_v1" after="日をまたぐ復習は、記録が残っているときだけ出ます。" />
       </p>
       <div className="mt-6">
         <PrefTodayLoader />

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { PhraseTodayLoader } from "@/components/kotowaza/PhraseLoaders";
 import { PHRASES } from "@/lib/kotowaza/data";
+import { KeepNote } from "@/components/plus/KeepNote";
 
 // /learn/kotowaza: ことわざ・慣用句・故事成語・四字熟語 (小学校国語)。カードで覚えて4択で確かめる。
 
@@ -21,7 +22,7 @@ export default function KotowazaTop() {
       <p className="m-0 text-xs font-black tracking-wider text-[#1533B8]">国語　小3〜小6</p>
       <h1 className="m-0 mt-1 text-[26px] font-black sm:text-[32px]">ことわざ・慣用句・故事成語・四字熟語</h1>
       <p className="mb-0 mt-2 max-w-[720px] text-[15px] leading-relaxed text-[#3A3D55]">
-        言葉を見て意味を4択で選び、覚えたら「意味を読んで言葉を選ぶ」仕上げの問題に。正解したものは、忘れかけたころにまた出てきます。種類ごとにしぼって練習もできます。意味と例文はすべてオリジナル。登録なし・無料、進み具合はこの端末に保存されます。
+        言葉を見て意味を4択で選び、覚えたら「意味を読んで言葉を選ぶ」仕上げの問題に。正解したものは、忘れかけたころにまた出てきます。種類ごとにしぼって練習もできます。意味と例文はすべてオリジナル。<KeepNote what="進み具合" before="登録なし・無料、進み具合はこの端末に保存されます" lead="登録なし・無料。" base="進み具合は、この端末に保存されます" k="aoharu_deck_kotowaza_v1" after="日をまたぐ復習は、記録が残っているときだけ出ます。" />
       </p>
       <div className="mt-6">
         <PhraseTodayLoader />

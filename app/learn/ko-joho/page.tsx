@@ -12,5 +12,5 @@ const DESC = `情報Ⅰの重要語句${N}語を、単元ごとのカードで�
 export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: URL }, openGraph: { title: TITLE, description: DESC, url: URL } };
 
 export default function Page() {
-  return <TermsTop setKey="ko-joho" lead="覚える・鍛える・教えるのうち「覚える」。教科書で太字になる用語を、単元ごとのカードで覚えて、すぐに4択で確かめます。正解した用語は、忘れかけたころにまた出てきます。しっかり覚えたら「用語を見て説明を選ぶ」仕上げの問題に。定期テスト・大学入学共通テストの前は、単元をしぼって練習できます。説明はすべてオリジナル。登録なし・無料、進み具合はこの端末に保存されます。" />;
+  return <TermsTop setKey="ko-joho" lead="覚える・鍛える・教えるのうち「覚える」。教科書で太字になる用語を、単元ごとのカードで覚えて、すぐに4択で確かめます。正解した用語は、忘れかけたころにまた出てきます。しっかり覚えたら「用語を見て説明を選ぶ」仕上げの問題に。定期テスト・大学入学共通テストの前は、単元をしぼって練習できます。説明はすべてオリジナル。" />;
 }

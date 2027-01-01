@@ -9,6 +9,7 @@ import { recordReview, useZukan } from "@/lib/zukan/store";
 import { zukanWords, type ZukanWords } from "@/lib/zukan/words";
 import type { ZukanItem } from "@/lib/zukan/server";
 import { emptyResponse, isBlank, ItemInput, MaterialView, Solution } from "@/components/moshi/MoshiPlay";
+import { KeepNote } from "@/components/plus/KeepNote";
 import { moshiWords } from "@/components/moshi/words";
 import { LectureFigure } from "@/components/lecture/Figure";
 import { Rich } from "@/components/lecture/Rich";
@@ -333,7 +334,10 @@ export function Zukan({ moshiHome }: { moshiHome: string }) {
         </table>
       </section>
 
-      <p className="mb-0 mt-4 text-center text-[12px] text-[#3A3D55]">{w.privacy}</p>
+      {/* 保存の文：つまずき図鑑の記録（aoharu.zukan.v1）は「セーブ」の一覧にある。プラスルームの人はアカウントに写るので、「サーバーには送りません」と言い切らない（公開の前は、前の文のまま） */}
+      <p className="mb-0 mt-4 text-center text-[12px] text-[#3A3D55]">
+        <KeepNote what={w.keep.what} before={w.keep.before} base={w.keep.base} after={w.keep.after} k="aoharu.zukan.v1" />
+      </p>
     </div>
   );
 }
