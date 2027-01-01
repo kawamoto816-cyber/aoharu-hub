@@ -1,5 +1,6 @@
 import type { UnivExam } from "./types";
 import { KYODAI_NIHONSHI_TASU } from "./rekishi-ronjutsu-tasu";
+import { KYODAI_NIHONSHI_GO3 } from "./kyodai-nihonshi-tasu-2027";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, QuestionB, QuestionC, Skill } from "@/lib/moshi/types";
 
@@ -1731,5 +1732,5 @@ export const U_KYODAI_NIHONSHI: UnivExam = {
     { title: "第3問　時代の流れと語句", lead: LEAD3, count: [8, 8], mix: [0, 0.4, 0.6], points: 30, prefer: "material", poolTag: TAG3 },
     { title: "第4問　論述（200字×2題）", lead: LEAD4, count: [2, 2], mix: [0, 0.4, 0.6], points: 30, prefer: "material", poolTag: TAG4 },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4, ...KYODAI_NIHONSHI_TASU],
+  pool: [...S1, ...S2, ...S3, ...S4, ...KYODAI_NIHONSHI_TASU, ...KYODAI_NIHONSHI_GO3],
 };
