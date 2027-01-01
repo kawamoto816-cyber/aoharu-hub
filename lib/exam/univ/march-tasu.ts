@@ -6,25 +6,25 @@ import { GRAM_KWANSEI, GRAM_RITSUMEI, SEIJO_KWANSEI, TALK } from "./kankan-eigo-
 import { CHUKEN_READ, CHUKEN_TALK } from "./chuken-eigo-read";
 import { C_GRAM, C_SEIJO } from "./chuken-eigo-gram";
 import { HARD } from "./soukei-eigo-read";
-import { TASU_READ } from "./eigo-tasu-2027";
+import { TASU_READ, TASU_TALK } from "./eigo-tasu-2027";
 import { BUN, kokugoPool, type Bun } from "./kankan-kokugo-tasu";
 import { CHUKEN_BUN } from "./chuken-kokugo-bun";
 
 // MARCH の英語・国語に足す題 (2026-12-29)。ほかの型のために書き下ろした文章を、大問の問いの数に合わせて使う。
 // 大問ごとに [文章の id, 問いの id（空白区切り）]。英語の b＝空所・u＝下線部・c＝内容。
-// 2027-01-02：6回のうちに同じ題がもう一度出る大問に、新しい書き下ろしの題（eigo-tasu-2027.ts の stone）を足した（各行の最後）。
+// 2027-01-02：6回のうちに同じ題がもう一度出る大問に、新しい書き下ろしの題（eigo-tasu-2027.ts の stone・paper・plants）を足した（各行の最後）。
 
 const KW = "h-eng-vocab-kaiwa";
 const LR = "次の英文を読み、問いに答えよ。";
 const LT = "次の対話文を読み、空所に入る最も適切なものを選べ。";
 const TEXTS = [...READ, ...HARD, ...CHUKEN_READ, ...TASU_READ];
-const TALKS = [...TALK, ...CHUKEN_TALK];
+const TALKS = [...TALK, ...CHUKEN_TALK, ...TASU_TALK];
 const EIGO: Record<string, [number, "read" | "talk", string, string][]> = {
-  meiji: [[1, "read", "queue", "u1 u2 u3 c1 c2 c3 c4 c5"], [1, "read", "dord", "u1 u2 c1 c2 c3 c4 c5 c6"], [2, "read", "moss", "u1 u2 u3 c1 c2 c3 c4 c5"], [2, "read", "seeds", "u1 u2 c1 c2 c3 c4 c5 c6"], [3, "talk", "interview", "6"], [3, "talk", "cook", "6"], [1, "read", "stone", "u1 u2 u3 c1 c2 c3 c4 c5"]],
-  aoyama: [[1, "read", "free", "u1 u2 u3 c1 c2 c3 c4 c5"], [1, "read", "light", "u1 u2 c1 c2 c3 c4 c5 c6"], [2, "read", "stranger", "b1 b2 b3 b4 c1 c2 c3 c5"], [2, "read", "queue", "b1 b2 b4 b6 c1 c2 c3 c4"], [4, "talk", "roommate", "6"], [4, "talk", "lost", "6"], [1, "read", "stone", "u1 u2 u3 c1 c2 c3 c4 c5"]],
-  rikkyo: [[1, "read", "bitter", "u1 u2 c1 c2 c3 c4 c5"], [1, "read", "measure", "c1 c2 c3 c4 c5 c6 c7"], [4, "talk", "interview", "5"], [4, "talk", "lost", "5"], [1, "read", "stone", "u1 u2 c1 c2 c3 c4 c5"]],
-  hosei: [[1, "talk", "cook", "6"], [1, "talk", "clinic", "6"], [4, "read", "flood", "u1 c1 c2 c3 c4 c5 c6 c7"], [4, "read", "free", "b1 b2 b3 b4 u1 u2 c2 c3"], [5, "read", "sleepbird", "b1 b2 b3 u1 c1 c2 c3 c4"], [5, "read", "moss", "u1 u2 u3 c1 c2 c3 c4 c5"], [4, "read", "stone", "b1 b2 b3 b4 u1 u2 c2 c3"]],
-  chuo: [[7, "read", "queue", "b1 b2 b3 b4 b5 b6"], [7, "read", "moss", "b1 b2 b3 b4 b5 b6"], [8, "read", "seeds", "u1 u2 u3 c1 c3 c4 c6"], [8, "read", "restore", "c1 c2 c3 c4 c5 c6 c7"], [8, "read", "stone", "u1 u2 u3 c1 c3 c4 c6"]],
+  meiji: [[1, "read", "queue", "u1 u2 u3 c1 c2 c3 c4 c5"], [1, "read", "dord", "u1 u2 c1 c2 c3 c4 c5 c6"], [2, "read", "moss", "u1 u2 u3 c1 c2 c3 c4 c5"], [2, "read", "seeds", "u1 u2 c1 c2 c3 c4 c5 c6"], [3, "talk", "interview", "6"], [3, "talk", "cook", "6"], [1, "read", "stone", "u1 u2 u3 c1 c2 c3 c4 c5"], [2, "read", "paper", "u1 u2 u3 c1 c2 c3 c4 c5"], [3, "talk", "plants", "6"]],
+  aoyama: [[1, "read", "free", "u1 u2 u3 c1 c2 c3 c4 c5"], [1, "read", "light", "u1 u2 c1 c2 c3 c4 c5 c6"], [2, "read", "stranger", "b1 b2 b3 b4 c1 c2 c3 c5"], [2, "read", "queue", "b1 b2 b4 b6 c1 c2 c3 c4"], [4, "talk", "roommate", "6"], [4, "talk", "lost", "6"], [1, "read", "stone", "u1 u2 u3 c1 c2 c3 c4 c5"], [2, "read", "paper", "b1 b2 b3 b4 c1 c2 c5 c7"], [4, "talk", "plants", "6"]],
+  rikkyo: [[1, "read", "bitter", "u1 u2 c1 c2 c3 c4 c5"], [1, "read", "measure", "c1 c2 c3 c4 c5 c6 c7"], [4, "talk", "interview", "5"], [4, "talk", "lost", "5"], [1, "read", "stone", "u1 u2 c1 c2 c3 c4 c5"], [4, "talk", "plants", "5"]],
+  hosei: [[1, "talk", "cook", "6"], [1, "talk", "clinic", "6"], [4, "read", "flood", "u1 c1 c2 c3 c4 c5 c6 c7"], [4, "read", "free", "b1 b2 b3 b4 u1 u2 c2 c3"], [5, "read", "sleepbird", "b1 b2 b3 u1 c1 c2 c3 c4"], [5, "read", "moss", "u1 u2 u3 c1 c2 c3 c4 c5"], [4, "read", "stone", "b1 b2 b3 b4 u1 u2 c2 c3"], [1, "talk", "plants", "6"], [5, "read", "paper", "b1 b2 b3 u1 c1 c3 c5 c6"]],
+  chuo: [[7, "read", "queue", "b1 b2 b3 b4 b5 b6"], [7, "read", "moss", "b1 b2 b3 b4 b5 b6"], [8, "read", "seeds", "u1 u2 u3 c1 c3 c4 c6"], [8, "read", "restore", "c1 c2 c3 c4 c5 c6 c7"], [8, "read", "stone", "u1 u2 u3 c1 c3 c4 c6"], [7, "read", "paper", "b1 b2 b3 b4 b5 b6"]],
 };
 const qs = (xs: ExamPoolSection[]) => xs.flatMap((x) => x.section.questions as Question[]);
 const GK = qs(GRAM_KWANSEI);

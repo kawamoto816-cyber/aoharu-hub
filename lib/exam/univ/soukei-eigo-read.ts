@@ -2,7 +2,7 @@ import { b, c, u, G, JUKU, V2000, pickUniv, type Text } from "./kankan-eigo-kit"
 import { READ } from "./kankan-eigo-read";
 import { GRAM_KWANSEI, GRAM_RITSUMEI, SEIJO_KWANSEI, TALK } from "./kankan-eigo-talk";
 import { CHUKEN_READ } from "./chuken-eigo-read";
-import { TASU_READ } from "./eigo-tasu-2027";
+import { TASU_READ, TASU_TALK } from "./eigo-tasu-2027";
 import { C_GRAM, C_SEIJO, C_VOCAB } from "./chuken-eigo-gram";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -318,15 +318,15 @@ const RK = "rikadai-eigo";
 const LR = "次の英文を読み、問いに答えよ。";
 const LQ = "次の英文を読み、空所に入る最も適切なものを選べ。また、下線部が指す内容などに関する問いに答えよ。";
 const LT = "次の対話文を読み、空所に入る最も適切なものを選べ。";
-const pickId = (id: string) => { const t = [...READ, ...TALK, ...CHUKEN_READ, ...TASU_READ].find((x) => x.id === id); if (!t) throw new Error(id); return t; };
+const pickId = (id: string) => { const t = [...READ, ...TALK, ...CHUKEN_READ, ...TASU_READ, ...TASU_TALK].find((x) => x.id === id); if (!t) throw new Error(id); return t; };
 const put = (id: string, univ: string, n: number, ask: string[], lead: string, unit?: string): Text => ({ ...pickId(id), uses: [{ univ, n, ask, lead, ...(unit ? { unit } : {}) }] });
 const READ8 = ["u1", "u2", "c1", "c2", "c3", "c4", "c5", "u3"];
 const TASU: Text[] = [
   put("bitter", GK, 1, ["u1", "u2", "c1", "c2", "c3", "c4", "c5", "c6"], LR), put("dord", GK, 1, ["u1", "u2", "c1", "c2", "c3", "c4", "c5", "c6"], LR), put("queue", GK, 1, READ8, LR), put("stone", GK, 1, READ8, LR),
-  put("light", GK, 2, ["b1", "b2", "b3", "b4", "u1", "u2", "c2", "c5"], LQ), put("free", GK, 2, ["b1", "b2", "b3", "b4", "u1", "u2", "c2", "c5"], LQ), put("stranger", GK, 2, ["b1", "b2", "b3", "b4", "u1", "u2", "c3", "c5"], LQ),
-  put("lost", GK, 3, FILL, LT, "h-eng-vocab-kaiwa"), put("interview", GK, 3, FILL, LT, "h-eng-vocab-kaiwa"), put("roommate", GK, 3, FILL, LT, "h-eng-vocab-kaiwa"),
+  put("light", GK, 2, ["b1", "b2", "b3", "b4", "u1", "u2", "c2", "c5"], LQ), put("free", GK, 2, ["b1", "b2", "b3", "b4", "u1", "u2", "c2", "c5"], LQ), put("stranger", GK, 2, ["b1", "b2", "b3", "b4", "u1", "u2", "c3", "c5"], LQ), put("paper", GK, 2, ["b1", "b2", "b3", "b4", "u1", "u2", "c2", "c5"], LQ),
+  put("lost", GK, 3, FILL, LT, "h-eng-vocab-kaiwa"), put("interview", GK, 3, FILL, LT, "h-eng-vocab-kaiwa"), put("roommate", GK, 3, FILL, LT, "h-eng-vocab-kaiwa"), put("plants", GK, 3, FILL, LT, "h-eng-vocab-kaiwa"),
   put("moss", RK, 1, READ8.slice(0, 7), LR), put("seeds", RK, 1, ["u1", "u2", "u3", "c1", "c3", "c4", "c5"], LR), put("bitter", RK, 1, ["u1", "u2", "u3", "c1", "c2", "c3", "c5"], LR), put("stone", RK, 1, READ8.slice(0, 7), LR),
-  put("sleepbird", RK, 2, ["b1", "b2", "b3", "b5", "u2", "c3", "c4"], LQ), put("dord", RK, 2, ["b1", "b2", "b3", "b4", "u1", "u3", "c3"], LQ), put("queue", RK, 2, ["b1", "b2", "b4", "b6", "u1", "c2", "c3"], LQ),
+  put("sleepbird", RK, 2, ["b1", "b2", "b3", "b5", "u2", "c3", "c4"], LQ), put("dord", RK, 2, ["b1", "b2", "b3", "b4", "u1", "u3", "c3"], LQ), put("queue", RK, 2, ["b1", "b2", "b4", "b6", "u1", "c2", "c3"], LQ), put("paper", RK, 2, ["b1", "b2", "b4", "u1", "c3", "c4", "c5"], LQ),
 ];
 
 const qs = (xs: ExamPoolSection[]) => xs.flatMap((x) => x.section.questions as Question[]);
