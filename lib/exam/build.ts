@@ -327,6 +327,17 @@ export function assemble(spec: ExamSpec, seed: number, weights?: ExamWeights): E
 }
 const USED = new WeakMap<ExamBuild, string[]>();
 
+/**
+ * 「順に回す」型 (2027-01-01。大学別模試だけ)。第n回を組むとき、第1〜n-1回に出た回数の少ないまとまりから先に使う。
+ *   使える題が6つ以上ある大問は、6回とも別の題になる。題が4〜5つの大問は、ひと回りしてから、出た回数の少ない題にもどる
+ *   (前は、後回しの点が小さく、同じ題が6回のうち3回出る大問が2つあった)。題が足りない大問の重なりは、題を足さないと、なくならない。
+ *   点数 (小さいほど先) の中で、出た回数1回ぶん (ROTATE_STEP) を、難易度の配分・単元のばらけ具合の点 (多くても数百) より大きくしてある。
+ *   公立高校入試模試・共通テスト模試は、いままでどおり (前の回に出たまとまりを 60〜95 点ぶん後回し)。
+ *   点検：npx tsx scripts/check-univ-rotate.ts (同じ小問が3回以上出ていないか・出ていない題が残っているのに、もう一度出していないか)
+ */
+const ROTATE: ReadonlySet<ModeId> = new Set<ModeId>(["daigaku"]);
+const ROTATE_STEP = 10_000;
+
 function assembleWith(spec: ExamSpec, seed: number, avoid: Avoid, weights?: ExamWeights): { build: ExamBuild; used: string[] } {
   const weakSet = new Set(weights?.weak ?? []);
   const weakShare = weights?.share ?? WEAK_SHARE;
@@ -372,10 +383,14 @@ function assembleWith(spec: ExamSpec, seed: number, avoid: Avoid, weights?: Exam
     const isWeakQ = (q: Question) => weakSet.has(q.unit!);
     const pref = (c: Cand) => (ds.prefer === "material" ? (c.b.material?.length ? 0 : 1) : ds.prefer === "single" ? (c.b.linked ? 1 : 0) : 0);
     // 前の回に出たまとまりは後回し (資料つきを優先する大問では、資料なしにするよりは、もう一度出す)
+    // 大学別模試は「順に回す」(ROTATE)：出た回数の少ないまとまりから先に使う。好みの形 → 出た回数 → そのほか、の順に決める
+    const rotate = ROTATE.has(spec.mode);
     const again = (c: Cand) => {
       const k = avoid.get(c.b.key) ?? 0;
+      if (rotate) return k * ROTATE_STEP;
       return k ? Math.min(95, 60 + k * 7) : 0;
     };
+    const prefStep = rotate ? ROTATE_STEP * 100 : 100;
     const takeOf = <T,>(c: Cand, list: T[]): T[] | null => {
       const take = list.slice(0, hi - n);
       return take.length === 0 || (c.b.linked && take.length < Math.min(2, list.length)) ? null : take;
@@ -393,7 +408,7 @@ function assembleWith(spec: ExamSpec, seed: number, avoid: Avoid, weights?: Exam
         // 苦手の小問: 目標に届くまでは先に (目標を大きくこえるまとまりは弱めに)、届いたあとは控えめに (約4割にとどめる)
         const wk = weakTarget ? take.filter((p) => isWeakQ(p.q)).length : 0;
         const weakBoost = !wk ? 0 : weakN < weakTarget ? (weakN + wk <= weakTarget + 1 ? 60 : weakN === 0 && wk <= Math.ceil(lo * 0.6) ? 30 : 0) : 0;
-        scored.push({ c, score: pref(c) * 100 - fit * 10 + spread + over * 3 - weakBoost + again(c) });
+        scored.push({ c, score: pref(c) * prefStep - fit * 10 + spread + over * 3 - weakBoost + again(c) });
       }
       scored.sort((x, y) => x.score - y.score);
       let best: { c: Cand; take: Prep[] } | null = null;
