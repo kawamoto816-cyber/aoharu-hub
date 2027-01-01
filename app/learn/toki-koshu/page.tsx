@@ -8,32 +8,42 @@ import { TOKI_GRADES } from "@/lib/course/tokiGrades";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 import { seasonOgImages } from "@/lib/season/og";
 import { TOC_LIVE } from "@/lib/toc/flags";
-import { keepFaq } from "@/lib/plus/keep-note";
+import { dayLabel, keepByDay, keepFaq, wipeAtOf } from "@/lib/plus/keep-note";
 
 // /learn/toki-koshu：アオハル冬期講習の入口（2026-12-24）。塾の冬期講習の「募集要項」の形で、0円・申込なしを見せる。
 // 生徒も見るページなので、有料の案内は出さない。成績や合格の約束はしない。ライブの授業ではないことを必ず書く。
 const SITE = "https://app.bluespring.co.jp";
 const TITLE = `${TOKI_NAME}｜小1〜高校の冬期講習を、0円・申込なしで。14日の時間割と修了証｜アオハルラーン`;
-const DESCRIPTION = "小学生・中学生・高校生の冬期講習を、家で、0円で。学年をえらぶと、12月までの単元を復習する14日の時間割ができます。図解の授業・プリント・たしかめテスト・出席スタンプ・修了証つき。申込も登録もいりません。";
+// 時間割とスタンプが、登録なしでも次の日に残るのは、2027年1月31日まで（lib/plus/config.ts の fuyuKeepUntil）。
+// そのあと（2月1日の朝4時から）は、「登録もいりません」「スタンプは消えません」と言い切らない文に、自動で切りかわる（2027-01-01）。
+// ページは1時間ごとに作り直し、そのときの時刻で決める（下の revalidate）。1月31日までは、前の文のまま。
+const FUYU = "aoharu_fuyu_v1" as const;
+const byDay = (before: string, after: string) => keepByDay({ live: TOC_LIVE.plusRoom, now: Date.now(), key: FUYU, before, after });
+const SONOHI = `${dayLabel(wipeAtOf(FUYU))}からは、登録なしだと、時間割とスタンプは その日かぎりです`;
+const description = () => `小学生・中学生・高校生の冬期講習を、家で、0円で。学年をえらぶと、12月までの単元を復習する14日の時間割ができます。図解の授業・プリント・たしかめテスト・出席スタンプ・修了証つき。${byDay("申込も登録もいりません。", "申込はいりません。登録しなくても始められます。")}`;
+export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: `${SITE}${TOKI_HOME}` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE}${TOKI_HOME}`, images: seasonOgImages("toki", TITLE) },
-  robots: seasonRobots(SEASON_PUBLIC),
-};
+export function generateMetadata(): Metadata {
+  const d = description();
+  return {
+    title: TITLE,
+    description: d,
+    alternates: { canonical: `${SITE}${TOKI_HOME}` },
+    openGraph: { title: TITLE, description: d, url: `${SITE}${TOKI_HOME}`, images: seasonOgImages("toki", TITLE) },
+    robots: seasonRobots(SEASON_PUBLIC),
+  };
+}
 
-const YOKO: [string, string][] = [
+const yoko = (): [string, string][] => [
   ["受講料", "0円。講習で使うものは、すべて無料です（サイトには、講習で使わない有料の機能もあります）"],
-  ["申込・登録", "いりません。学年とコースをえらぶと、その場で始まります"],
+  ["申込・登録", byDay("いりません。学年とコースをえらぶと、その場で始まります", "申込はいりません。登録しなくても、学年とコースをえらぶと、その場で始まります")],
   ["定員・締切", "ありません。いつ始めても14日です"],
   ["対象", "小学1年生〜高校生"],
   ["会場", "家のこたつ、図書館、おじいちゃんの家。ネットにつながる所なら、どこでも"],
   ["時間", "1日1〜3コマ。1コマは「読む → 3問」で、10〜15分くらいが目安です"],
   ["授業", "図解で読む授業です。先生のライブ授業や、先生への質問はありません。自分のペースで進めます"],
   ["持ち物", "スマホ・タブレット・パソコンのどれか。紙がすきな人は、プリントと時間割を印刷できます"],
-  ["休んだら", "続きから始められます。日づけがずれても、スタンプは消えません"],
+  ["休んだら", byDay("続きから始められます。日づけがずれても、スタンプは消えません", `続きから始められます（${SONOHI}）`)],
 ];
 const FLOW: [string, string, string][] = [
   ["1〜6日目", "きょうのコマ", "図解で読んで、3問でためす。1つできたら、出席スタンプ"],
@@ -41,15 +51,17 @@ const FLOW: [string, string, string][] = [
   ["8〜13日目", "後半のコマ", "教科をまぜて、少しずつ進む"],
   ["14日目", "まとめと、教える日", "さいごは、あなたが先生。生徒のハルに教えて、修了証を受け取る"],
 ];
-const FAQ: [string, string][] = [
-  ["本当に無料ですか？", "はい。授業・プリント・テスト・スタンプ・修了証は、すべて無料で、登録もいりません。途中でお金がかかることはありません。"],
-  ["冬休みの途中からでも、間に合いますか？", "始めた日から14日の時間割になります。冬休みが終わっても、そのまま続けられます。残りが少ないときは、学年のページに「3日コース」もあります。1日に2日ぶん進めることもできます。"],
+const faq = (): [string, string][] => [
+  ["本当に無料ですか？", byDay("はい。授業・プリント・テスト・スタンプ・修了証は、すべて無料で、登録もいりません。途中でお金がかかることはありません。", `はい。授業・プリント・テスト・スタンプ・修了証は、すべて無料です。登録しなくても始められます。途中でお金がかかることはありません。${SONOHI}。`)],
+  ["冬休みの途中からでも、間に合いますか？", `始めた日から14日の時間割になります。${byDay("冬休みが終わっても、そのまま続けられます。", `冬休みが終わっても、始められます（${SONOHI}）。`)}残りが少ないときは、学年のページに「3日コース」もあります。1日に2日ぶん進めることもできます。`],
   ["どこまでの範囲ですか？", "12月までに習う目安の範囲です。教科書や学校によって順番がちがうので、時間割の「えらび直す」から、習った所までに変えられます。"],
   ["塾の冬期講習と、いっしょに使えますか？", "使えます。塾や学校の宿題を先にして、あいた時間に1コマだけ進める使い方もできます。"],
   ["学習の記録は、どこに残りますか？", keepFaq({ live: TOC_LIVE.plusRoom, before: "使っている端末のブラウザにだけ残ります。名前や学校は聞きません。ほかの端末には引きつがれません。", key: "aoharu_fuyu_v1", tail: "名前や学校は聞きません。" })],
 ];
 
 export default function Page() {
+  const YOKO = yoko();
+  const FAQ = faq();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

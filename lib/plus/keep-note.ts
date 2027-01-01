@@ -65,6 +65,13 @@ export function keepText(o: KeepInput): string {
  */
 export const keepStatic = (live: boolean, before: string, after: string) => (live ? after : before);
 
+/**
+ * 期限のある記録（冬期講習の時間割とスタンプ）について、「登録もいりません」「スタンプは消えません」と言い切る文を、
+ * 期限のあと（wipeAtOf(key)。冬期講習は 2027-02-01 の朝4時）に切りかえる。公開の前（live が false）は、いつも前の文。
+ * now は呼ぶ側で渡す。サーバーで作るページ（説明文・募集要項・よくある質問）は、1時間ごとに作り直して、その時刻で決める（revalidate = 3600）。
+ */
+export const keepByDay = (o: { live: boolean; now: number; key: SaveKey; before: string; after: string }): string => (o.live && o.now >= wipeAtOf(o.key) ? o.after : o.before);
+
 /** よくある質問の答え（保存の場所）。key＝どの記録か、tail＝終わりに足す文 */
 export function keepFaq(o: { live: boolean; before: string; key?: SaveKey; tail?: string }): string {
   if (!o.live) return o.before;

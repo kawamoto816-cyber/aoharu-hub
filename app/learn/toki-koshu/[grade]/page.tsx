@@ -17,6 +17,8 @@ import { needsOf } from "@/lib/sakanobori";
 import { SEASON_PUBLIC, seasonRobots } from "@/lib/season/flags";
 import { seasonOgImages } from "@/lib/season/og";
 import { KeepNote } from "@/components/plus/KeepNote";
+import { keepByDay } from "@/lib/plus/keep-note";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // /learn/toki-koshu/<学年>：学年別の冬期講習（2026-12-24）。小1〜中3と高校の10枚。
 // コースのボタン（1回おすだけで始まる）、時間割の例（印刷して配れる）、さかのぼりの例。新しい事実は足さない。
@@ -26,6 +28,8 @@ export function generateStaticParams() {
   return TOKI_GRADES.map((g) => ({ grade: g.key }));
 }
 export const dynamicParams = false;
+// 説明文の「申込も登録もいりません」は、2027年2月1日の朝4時から自動で切りかわる（入口のページと同じ。1時間ごとに作り直す）
+export const revalidate = 3600;
 
 type P = { params: Promise<{ grade: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -35,7 +39,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const ko = g.key === "ko";
   const title = `${ko ? "高校生" : g.label}の冬期講習（0円・申込なし）｜14日の時間割・プリント・たしかめテスト｜アオハルラーン`;
   const subj = ko ? "英文法・数学・古文などの科目" : g.key[3] === "1" && g.kids || g.key === "sho2" ? "国語・算数" : g.kids ? "国語・算数・理科・社会・英語" : "国語・数学・英語・理科・社会";
-  const description = `${g.long}の冬期講習を、家で、0円で。${subj}${ko ? "をえらんで" : "の、12月までに習う目安の単元を"}、14日の時間割で復習します。図解の授業・プリント・たしかめテスト・修了証つき。申込も登録もいりません。時間割は印刷できます。`;
+  const description = `${g.long}の冬期講習を、家で、0円で。${subj}${ko ? "をえらんで" : "の、12月までに習う目安の単元を"}、14日の時間割で復習します。図解の授業・プリント・たしかめテスト・修了証つき。${keepByDay({ live: TOC_LIVE.plusRoom, now: Date.now(), key: "aoharu_fuyu_v1", before: "申込も登録もいりません。", after: "申込はいりません。登録しなくても始められます。" })}時間割は印刷できます。`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: seasonOgImages("toki", title) }, robots: seasonRobots(SEASON_PUBLIC) };
 }
 

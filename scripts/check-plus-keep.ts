@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { PLUS } from "../lib/plus/config";
-import { dayLabel, keepFaq, keepHow, keepStatic, keepText, wipeAtOf } from "../lib/plus/keep-note";
+import { dayLabel, keepByDay, keepFaq, keepHow, keepStatic, keepText, wipeAtOf } from "../lib/plus/keep-note";
 import { KEEP_UNTIL, SAVE_KEYS, dayKeyJst, isSaveKey, wipeList, wipeStart } from "../lib/plus/save";
 import { TERM_SET_KEYS } from "../lib/terms";
 
@@ -90,6 +90,26 @@ for (const f of ["app/learn/gakunenmatsu/page.tsx", "app/learn/gakunenmatsu/[gra
     if (/登録(は|も)いりません|登録なし/.test(t)) ok(t.includes("keepStatic("), `${f}:${i + 1} 「登録はいりません」が、公開の前とあとで分かれていない：${t.slice(0, 70)}`);
   });
   ok(src.includes("<KeepNote") && src.includes("<KeepHow"), `${f}：時間割とスタンプの残り方（KeepNote と KeepHow）が無い`);
+}
+
+// ---- 冬期講習（時間割とスタンプが登録なしで残るのは 1月31日まで）：「登録もいりません」「スタンプは消えません」は、2月1日の朝4時から自動で切りかわる ----
+{
+  const at = wipeAtOf(fuyu);
+  const D = { live: true, key: fuyu, before: "前", after: "後" };
+  eq(dayLabel(at), "2月1日", "冬期講習：切りかわる日");
+  eq(keepByDay({ ...D, now: at - 1 }), "前", "冬期講習：1月31日までは、前の文");
+  eq(keepByDay({ ...D, now: at }), "後", "冬期講習：2月1日の朝4時から、あとの文");
+  eq(keepByDay({ ...D, now: at + 400 * DAY, live: false }), "前", "冬期講習：公開の前は、いつも前の文");
+  for (const f of ["app/learn/toki-koshu/page.tsx", "app/learn/toki-koshu/[grade]/page.tsx"]) {
+    const src = readFileSync(f, "utf8");
+    ok(/export const revalidate = 3600;/.test(src), `${f}：1時間ごとに作り直す設定（revalidate）が無い`);
+    ok(!/export const metadata\b/.test(src), `${f}：説明文が、作ったときの時刻で止まる（generateMetadata にする）`);
+    src.split("\n").forEach((line, i) => {
+      const t = line.trim();
+      if (t.startsWith("//") || t.startsWith("{/*")) return;
+      if (/登録もいりません|スタンプは消えません|そのまま続けられます/.test(t)) ok(/byDay\(|keepByDay\(/.test(t), `${f}:${i + 1} 2月1日から言えなくなる文が、日付で分かれていない：${t.slice(0, 70)}`);
+    });
+  }
 }
 
 // ---- 画面：<KeepNote> の k が、一覧にある記録か ----
