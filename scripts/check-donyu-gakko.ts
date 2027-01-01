@@ -1,4 +1,4 @@
-// 学校・自治体の方への入口（/donyu/gakko）と、2027-01-01 に足した記事4本・記事の案内ボタン・「どの席にもプラスルーム」の段（/donyu・/juku）の点検。
+// 学校・自治体の方への入口（/donyu/gakko）と、2027-01-01・01-02 に足した記事7本・記事の案内ボタン・「どの席にもプラスルーム」の段（/donyu・/juku）の点検。
 //   npx tsx scripts/check-donyu-gakko.ts
 //   ・学校あての決まり：「対面での指導は行っていません」「出席の扱いは、校長先生のご判断」が入っているか
 //   ・使わない言葉（No.1・合格率・成績が上がる・最短・最速・出席認定・出席になる・個別指導 など）が入っていないか
@@ -72,8 +72,25 @@ for (const a of GUIDE_ARTICLES) {
   }
 }
 
-// ---- 足した記事4本 ----
-const NEW = ["gakko-zukai-kyozai-tsukaikata", "futoko-kateigakushu-sensei", "kateigakushu-kiroku-tsuzukeru", "kateigakushu-kyo-yaru-4tsu"];
+// ---- 足した記事（2027-01-01 の4本・01-02 の3本）----
+const NEW = [
+  "gakko-zukai-kyozai-tsukaikata",
+  "futoko-kateigakushu-sensei",
+  "kateigakushu-kiroku-tsuzukeru",
+  "kateigakushu-kyo-yaru-4tsu",
+  "fukushu-itsu-hi-o-akete",
+  "tanmatsu-mochikaeri-kadai",
+  "gakushu-shien-gakunen-chigau",
+];
+// 01-02 からの記事：値段・日数を、文の中に数字で書かない（lib/plus/config.ts・lib/donyu/content.ts から出す）。出典は、役所か論文のページだけ
+const NO_NUMBERS = ["fukushu-itsu-hi-o-akete", "tanmatsu-mochikaeri-kadai", "gakushu-shien-gakunen-chigau"];
+for (const slug of NO_NUMBERS) {
+  const code = readFileSync(`lib/guide/articles/${slug}.ts`, "utf8").replace(/^\s*\/\/.*$/gm, "");
+  ok(!/[1-9]\d*円/.test(code), `${slug}：値段を、文の中に数字で書いている`);
+  ok(!/\d+日の無料お試し|\d+日間の無料/.test(code), `${slug}：お試しの日数を、文の中に数字で書いている`);
+  const a = GUIDE_ARTICLES.find((x) => x.slug === slug);
+  ok(!!a && a.sources.every((s) => /^https:\/\/([a-z0-9-]+\.)*(go\.jp|nih\.gov)\//.test(s.url)), `${slug}：出典が、役所か論文のページでない`);
+}
 for (const slug of NEW) {
   const a = GUIDE_ARTICLES.find((x) => x.slug === slug);
   ok(!!a, `記事が一覧に無い：${slug}`);
@@ -87,11 +104,18 @@ for (const slug of NEW) {
   ok(a.sources.length > 0 && a.sources.every((s) => s.url.startsWith("https://")), `${slug}：出典`);
 }
 const sensei = GUIDE_ARTICLES.filter((a) => a.cta.app === "gakko");
-ok(sensei.length >= 2, "先生むけの記事（案内 gakko）が2本より少ない");
+ok(sensei.length >= 3, "先生むけの記事（案内 gakko）が3本より少ない");
 for (const a of sensei) {
   const all = JSON.stringify(a);
   ok(all.includes("対面での指導は行っていません") || all.includes("対面での指導を行っておらず"), `${a.slug}：「対面での指導は行っていません」が無い`);
   ok(all.includes("校長先生"), `${a.slug}：出席の扱い（校長先生のご判断）が無い`);
+}
+
+// 塾や支援の場むけの記事（案内 donyu）：対面での指導は行っていない・成績は約束しない、と書く
+for (const a of GUIDE_ARTICLES.filter((x) => x.cta.app === "donyu")) {
+  const all = JSON.stringify(a);
+  ok(all.includes("対面での指導は行っていません"), `${a.slug}：「対面での指導は行っていません」が無い`);
+  ok(all.includes("約束するもの"), `${a.slug}：「成績の向上を約束するものではない」が無い`);
 }
 
 if (errors.length) {
@@ -99,4 +123,4 @@ if (errors.length) {
   for (const e of errors) console.error("  - " + e);
   process.exit(1);
 }
-console.log(`✓ 学校・自治体の方への入口と、記事4本・案内ボタンの点検：問題なし（文 ${texts.length}・記事 ${NEW.length}）`);
+console.log(`✓ 学校・自治体の方への入口と、記事${NEW.length}本・案内ボタンの点検：問題なし（文 ${texts.length}・記事 ${NEW.length}）`);

@@ -10,7 +10,7 @@
 | 学校・自治体の方への入口 | `app/donyu/gakko/page.tsx`・文は `lib/donyu/gakko.ts` | 使い方の3つの段（申し込みなしで配る・映す → 教室版で進み具合を見る → どの席にもアオハル プラスルーム）・料金・はじめ方・先に確かめること・学校で使うとき・場ごとの使い方・質問・フォーム |
 | フォーム | `components/donyu/DonyuForm.tsx` | `/donyu` と同じもの。`firstKind="school"`（はじめの種類）と `form="gakko"`（GA4 の generate_lead の form）だけがちがう。届く先（`/api/donyu`・受けつけのメール）は同じ |
 | 記事の案内ボタン | `lib/guide/types.ts`・`lib/guide/parse.ts`・`components/GuideCta.tsx` | 行き先を3つ足した：`plus`（/plus/hogosha）・`gakko`（/donyu/gakko）・`donyu`（/donyu）。ボタンのそばの注も、行き先ごとの文にした（「無料・カード不要」とだけ書かない） |
-| 記事4本（/guide） | `lib/guide/articles/` | 先生むけ2本（`gakko-zukai-kyozai-tsukaikata`・`futoko-kateigakushu-sensei`。案内は gakko）／保護者むけ2本（`kateigakushu-kiroku-tsuzukeru`・`kateigakushu-kyo-yaru-4tsu`。案内は plus） |
+| 記事7本（/guide） | `lib/guide/articles/` | 2027-01-01 の4本：先生むけ2本（`gakko-zukai-kyozai-tsukaikata`・`futoko-kateigakushu-sensei`。案内は gakko）／保護者むけ2本（`kateigakushu-kiroku-tsuzukeru`・`kateigakushu-kyo-yaru-4tsu`。案内は plus）。2027-01-02 の3本：保護者むけ `fukushu-itsu-hi-o-akete`（復習の間。案内は plus）／先生むけ `tanmatsu-mochikaeri-kadai`（端末の持ち帰りと課題。案内は gakko）／塾や支援の場むけ `gakushu-shien-gakunen-chigau`（学年のちがう子が集まる場。案内は donyu） |
 | リンク | `/learn/sensei` の下の文・`/donyu` のいちばん下・`app/sitemap.ts`・`public/llms.txt` | 入口への道 |
 
 ## 決まり
@@ -25,7 +25,14 @@
 
 ## 点検
 
-`npx tsx scripts/check-donyu-gakko.ts`：学校あての2つの文・使わない言葉・「無料」の添え書き・値段を数字で書いていないか・案内ボタンの行き先・plus の案内を使う記事・足した記事4本。
+`npx tsx scripts/check-donyu-gakko.ts`：学校あての2つの文・使わない言葉・「無料」の添え書き・値段を数字で書いていないか・案内ボタンの行き先・plus の案内を使う記事・足した記事7本
+（01-02 からの記事は、値段とお試しの日数を文に数字で書いていないか・出典が役所か論文のページか・案内が donyu の記事に「対面での指導は行っていません」「成績の向上を約束するものではない」があるか、も見る）。
+
+## 記事を書くときの決まり（01-02 に足した分）
+
+- 数字は、出典のページを開いて確かめたものだけ。足し算をした数字は、「合わせて」と書き、足したことを注に書く。
+- 表（`type: "table"`）は、スマホでは右の列が画面の外に出る（横にすべらせないと見えない）。数字を見せたいときは、1行ずつの箇条書き（`type: "list"`）にする。
+- 研究の数字は、論文の要旨に書いてあるものだけ。要旨に無い期間や条件の数字は、書かない。
 
 ## 数え方（作戦の数字）
 

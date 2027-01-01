@@ -36,11 +36,18 @@ import { article as gakkoZukaiKyozai } from "./articles/gakko-zukai-kyozai-tsuka
 import { article as futokoKateigakushuSensei } from "./articles/futoko-kateigakushu-sensei";
 import { article as kateigakushuKiroku } from "./articles/kateigakushu-kiroku-tsuzukeru";
 import { article as kateigakushuKyoYaru4 } from "./articles/kateigakushu-kyo-yaru-4tsu";
+import { article as fukushuItsu } from "./articles/fukushu-itsu-hi-o-akete";
+import { article as tanmatsuMochikaeriKadai } from "./articles/tanmatsu-mochikaeri-kadai";
+import { article as gakushuShienGakunenChigau } from "./articles/gakushu-shien-gakunen-chigau";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  // 2027-01-02：保護者むけ1本（復習の間）・先生むけ1本（端末の持ち帰り）・塾や支援の場むけ1本（学年のちがう子が集まる場）
+  fukushuItsu,
+  tanmatsuMochikaeriKadai,
+  gakushuShienGakunenChigau,
   // 2027-01-01：保護者むけ（アオハル プラスルーム）2本・先生むけ2本
   kateigakushuKiroku,
   kateigakushuKyoYaru4,
