@@ -96,6 +96,8 @@ const GROUPS: { in?: M[]; from: M[]; kinds?: string[] }[] = [
   { in: ["sophia-sekaishi:1"], from: ["waseda-sekaishi:2", "waseda-sekaishi:3", "waseda-sekaishi:1"] },
   { in: ["waseda-nihonshi:6"], from: [["gakushuin-nihonshi:2", /文化/]], kinds: ["term", "choice"] },
   { in: ["waseda-sekaishi:5"], from: [["gakushuin-sekaishi:3", /19世紀|恐慌|アメリカ/]], kinds: ["term", "choice"] },
+  // 私大の日本史（史料を読んで、選択式の問い8つに答える大問どうし。問いの数・配点・形が同じ）(2027-01-02)
+  { from: ["kwansei-nihonshi:4", "kansai-nihonshi:4"] },
   // 国語の古文・漢文（設問の数がちょうど同じで、自動の貸し合いに入らない分）
   { in: ["kyushu-kokugo:3"], from: ["kobe-kokugo:2"] },
   { in: ["kyushu-kokugo:4"], from: ["handai-kokugo:4"] },
