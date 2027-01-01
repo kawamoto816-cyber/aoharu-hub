@@ -2,7 +2,7 @@ import { b, c, u, G, JUKU, V2000, pickUniv, type Text } from "./kankan-eigo-kit"
 import { READ } from "./kankan-eigo-read";
 import { GRAM_KWANSEI, GRAM_RITSUMEI, SEIJO_KWANSEI, TALK } from "./kankan-eigo-talk";
 import { CHUKEN_READ } from "./chuken-eigo-read";
-import { TASU_READ, TASU_TALK } from "./eigo-tasu-2027";
+import { TASU_GRAM, TASU_READ, TASU_TALK } from "./eigo-tasu-2027";
 import { C_GRAM, C_SEIJO, C_VOCAB } from "./chuken-eigo-gram";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -341,5 +341,5 @@ const ORD = "次の日本文に合うように、語句を並べかえて英文�
 export function tasuPool(key: string): ExamPoolSection[] {
   const long = pickUniv(TASU, key);
   if (key === GK) return [...long, ...drill(GK, 4, "gram", G("domeishi"), "文法・語法", ASK, qs(GRAM_KWANSEI), 8), ...drill(GK, 5, "ord", G("bunkei"), "語句整序", ORD, qs(SEIJO_KWANSEI), 3)];
-  return [...long, ...drill(RK, 3, "ord", G("bunkei"), "語句整序", ORD, [...C_SEIJO.slice(6), ...qs(SEIJO_KWANSEI).slice(0, 6)], 3), ...drill(RK, 4, "gram", G("domeishi"), "文法・語彙", ASK, [...qs(GRAM_RITSUMEI.slice(0, 2)).slice(0, 8), ...C_VOCAB.slice(4, 12), ...C_GRAM.slice(16, 24)], 8)];
+  return [...long, ...drill(RK, 3, "ord", G("bunkei"), "語句整序", ORD, [...C_SEIJO.slice(6), ...qs(SEIJO_KWANSEI).slice(0, 6)], 3), ...drill(RK, 4, "gram", G("domeishi"), "文法・語彙", ASK, [...qs(GRAM_RITSUMEI.slice(0, 2)).slice(0, 8), ...C_VOCAB.slice(4, 12), ...C_GRAM.slice(16, 24), ...TASU_GRAM.slice(0, 8)], 8)];
 }

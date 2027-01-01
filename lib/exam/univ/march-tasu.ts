@@ -6,7 +6,7 @@ import { GRAM_KWANSEI, GRAM_RITSUMEI, SEIJO_KWANSEI, TALK } from "./kankan-eigo-
 import { CHUKEN_READ, CHUKEN_TALK } from "./chuken-eigo-read";
 import { C_GRAM, C_SEIJO } from "./chuken-eigo-gram";
 import { HARD } from "./soukei-eigo-read";
-import { TASU_READ, TASU_TALK } from "./eigo-tasu-2027";
+import { TASU_GRAM, TASU_READ, TASU_TALK } from "./eigo-tasu-2027";
 import { BUN, kokugoPool, type Bun } from "./kankan-kokugo-tasu";
 import { CHUKEN_BUN } from "./chuken-kokugo-bun";
 
@@ -34,7 +34,7 @@ const ASK = "次の各問いに答えよ。";
 const ORD = "次の日本文に合うように、語句を並べかえて英文を完成させよ。";
 /** 文法・整序：[大問の番号, 題, 問い, 1つの大きさ, 指示, 単元] */
 const DRILL: Record<string, [number, string, Question[], number, string, string][]> = {
-  meiji: [[4, "文法・語法", GK, 10, ASK, G("domeishi")]],
+  meiji: [[4, "文法・語法", [...GK, ...TASU_GRAM.slice(0, 10)], 10, ASK, G("domeishi")]],
   aoyama: [[3, "文法・語法", C_GRAM.slice(0, 20), 10, ASK, G("domeishi")]],
   hosei: [[2, "文法・語彙", [...GR, ...C_GRAM.slice(20)], 10, ASK, G("domeishi")], [3, "語句整序", SE, 5, ORD, G("bunkei")]],
   chuo: [[4, "整序英作文", C_SEIJO, 4, ORD, G("bunkei")], [5, "文法・語法", C_GRAM.slice(9, 24), 5, ASK, G("domeishi")]],

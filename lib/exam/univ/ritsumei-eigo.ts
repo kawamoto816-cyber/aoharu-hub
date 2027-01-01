@@ -6,6 +6,7 @@ import { TALK_2 } from "./kankan-eigo-talk-2";
 import { READ } from "./kankan-eigo-read";
 import { READ_2 } from "./kankan-eigo-read-2";
 import { GRAM_RITSUMEI, TALK } from "./kankan-eigo-talk";
+import { TASU_GRAM_RITSUMEI } from "./eigo-tasu-2027";
 
 // 立命館大学型 英語（関関同立）。全学統一方式（文系）の傾向を参考にした練習用の形式。
 // 確かめたこと（公式）:
@@ -526,5 +527,5 @@ export const U_RITSUMEI_EIGO: UnivExam = {
     { title: "第4問　文法・語法", lead: "次の各問いに答えよ。", count: [8, 8], mix: [0.2, 0.6, 0.2], points: 18, prefer: "single", poolTag: `${K}:4` },
     { title: "第5問　語彙", lead: "次の各問いに答えよ。", count: [8, 8], mix: [0.2, 0.6, 0.2], points: 18, prefer: "single", poolTag: `${K}:5` },
   ],
-  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...pickUniv([...READ, ...READ_2, ...TALK, ...TALK_2], K), ...GRAM_RITSUMEI],
+  pool: [...T1, ...T2, ...T3, ...T4, ...T5, ...pickUniv([...READ, ...READ_2, ...TALK, ...TALK_2], K), ...GRAM_RITSUMEI, ...TASU_GRAM_RITSUMEI],
 };

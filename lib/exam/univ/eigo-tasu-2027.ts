@@ -1,4 +1,7 @@
+import type { ExamPoolSection } from "../pool/types";
+import type { Question } from "@/lib/moshi/types";
 import { b, c, u, G, V2000, JUKU, KAIWA, type D, type Four, type Text } from "./kankan-eigo-kit";
+import { f } from "./kankan-eigo-talk";
 
 // 私大の英語に足す題（2027-01-02〜）。6回のうちに同じ題がもう一度出る大問のための、書き下ろしの英文。
 // ここに置く理由：kankan-eigo-read.ts の READ に足すと、中堅私大の型（chuken-eigo.ts）が READ の「何番めか」で大問を割りふっているので、
@@ -12,6 +15,7 @@ import { b, c, u, G, V2000, JUKU, KAIWA, type D, type Four, type Text } from "./
 //     1平方メートル80グラムの紙なら、A4 は1まい5グラム／コピーの71%は、半分の大きさの紙に入れる倍率／比を書いた手紙が1786年・ドイツの規格が1922年・国際規格が1975年／
 //     アメリカとカナダでは、Letter（216×279 mm）がふつう。どれも、ケンブリッジ大学計算機研究所の Markus Kuhn「International standard paper sizes」で 2027-01-01 に確かめた
 //   plants（会話文）… 人物は架空。事実はふくまない
+//   TASU_GRAM（文法・語法16問）… 例文はすべて書き下ろし。これまでの文法の問い（kankan-eigo-talk.ts・chuken-eigo-gram.ts）と、文も、ねらいも重ならないものにした
 
 const LR = "次の英文を読み、問いに答えよ。";
 const t = (id: string, d: D, options: Four, why: Four, point: string, ...st: string[]) => b(id, d, KAIWA, options, why, point, ...st);
@@ -118,3 +122,35 @@ Emma: I thought you might. Just remember: follow the list, not your instincts.`,
     ],
   },
 ];
+
+/**
+ * 文法・語法（4択・空所補充）。前の8問と後ろの8問で、1セットずつ。
+ * 使う所：明治 第4問（march-tasu.ts の DRILL・前の10問）／東京理科 第4問（soukei-eigo-read.ts・前の8問）／関西学院 第3問（下の TASU_GRAM_KWANSEI・後ろの10問）／
+ *   立命館 第4問（下の TASU_GRAM_RITSUMEI・8問ずつ2セット）／中堅私大の型の文法の大問（chuken-eigo.ts の GRAM_ALL の最後）
+ */
+export const TASU_GRAM: Question[] = [
+  f("1", 2, G("jisei"), "This time next week, I (  ) on a beach in Okinawa.", ["will be lying", "have lain", "was lying", "lay"], ["未来のある時点で進行中の動作 → 未来進行形。", "現在完了は、未来の一時点を表す語句と合わない。", "過去進行形は、next week と合わない。", "過去形は、next week と合わない。"], "will be ～ing＝未来のある時に、している最中", "目印|{{This time next week}}（来週の今ごろ）。", "形|{{will be}}＋～ing。"),
+  f("2", 2, G("kanryo"), "It (  ) since last night, and the river is rising.", ["has been raining", "is raining", "rains", "was raining"], ["昨夜から今まで続いている動作 → 現在完了進行形。", "現在進行形は、since と合わない。", "現在形は、since と合わない。", "過去進行形では、今も続いていることにならない。"], "has been ～ing since …＝…からずっと～している", "目印|{{since}} last night（昨夜から今まで）。", "形|{{has been}}＋～ing。"),
+  f("3", 2, G("jodoshi"), "I would rather (  ) at home than go out in this rain.", ["stay", "to stay", "staying", "stayed"], ["would rather のあとは原形。", "to はつかない。", "動名詞は来ない。", "過去形は来ない。"], "would rather 原形 than 原形", "形|would rather {{原形}}。", "比べる相手|than {{go}} out（こちらも原形）。"),
+  f("4", 2, G("judo"), "The plan is (  ) by the committee right now.", ["being discussed", "discussing", "been discussed", "be discussed"], ["「いま話し合われている」→ be being 過去分詞。", "計画が話し合うことになってしまう。by ～ とも合わない。", "is のあとに been は置けない。", "is のあとに原形の be は置けない。"], "進行形の受け身＝be being 過去分詞", "目印|{{right now}}（ちょうど今）。", "形|is {{being}} discussed。"),
+  f("5", 2, G("futeishi"), "I wrote the number down (  ) forget it.", ["so as not to", "not so as to", "so not as to", "as so not to"], ["so as not to do「～しないように」。", "not は、to の直前に置く。", "語順がちがう。", "語順がちがう。"], "so as not to do＝～しないように", "意味|忘れ{{ないように}}、書きとめた。", "not の位置|to の{{直前}}。"),
+  f("6", 3, G("domeishi"), "There is no (  ) what will happen tomorrow.", ["telling", "to tell", "tell", "told"], ["There is no telling ～「～は、だれにも分からない」。", "no のあとに to 不定詞は来ない。", "no のあとに原形は来ない。", "no のあとに過去分詞は来ない。"], "There is no ～ing＝～することはできない", "形|There is no {{～ing}}。", "書きかえ|It is {{impossible}} to tell …。"),
+  f("7", 3, G("bunshi"), "My English was poor, and I couldn't make myself (  ).", ["understood", "understand", "understanding", "to understand"], ["myself（自分の言うこと）が「理解される」→ 過去分詞。", "原形だと、自分が理解することになる。", "現在分詞だと、自分が理解していることになる。", "make O のあとに to 不定詞は来ない。"], "make oneself understood＝話が通じる", "関係|自分の言うことが{{理解される}}。", "形|make O {{過去分詞}}。"),
+  f("8", 2, G("bunshi"), "I heard my name (  ) in the crowded station.", ["called", "calling", "call", "to call"], ["名前は「呼ばれる」→ 過去分詞。", "名前が呼ぶことになってしまう。", "原形でも、名前が呼ぶことになってしまう。", "hear O のあとに to 不定詞は来ない。"], "hear O 過去分詞＝O が～されるのを聞く", "関係|名前は{{呼ばれる}}もの。", "形|hear O {{called}}。"),
+  f("9", 2, G("kandai"), "This is the house in (  ) the writer was born.", ["which", "that", "where", "what"], ["前置詞のあとの関係代名詞は which。", "前置詞のあとに that は置けない。", "where は、in の意味をふくんでいる。in where とは言わない。", "what は、先行詞をとらない。"], "前置詞＋which（that は使えない）", "もとの文|The writer was born {{in the house}}.", "形|in {{which}}＝where。"),
+  f("10", 2, G("kanfuku"), "(  ) wins the game, I will be happy.", ["Whoever", "Who", "Anyone", "Those who"], ["「だれが勝っても」→ 複合関係代名詞 whoever。", "Who では、「～しても」の意味の節を作れない。", "Anyone wins だと、2つの文をつなぐ語がない。", "Those who は複数あつかいで、wins と合わない。"], "whoever＝no matter who（だれが～しても）", "形|{{Whoever}} wins ～, S V。", "書きかえ|{{No matter who}} wins the game。"),
+  f("11", 2, G("kateiho"), "It is high time you (  ) to bed.", ["went", "go", "will go", "have gone"], ["It is high time のあとは、仮定法過去。", "現在形は使わない。", "will は使わない。", "現在完了は使わない。"], "It is (high) time S 過去形", "形|It is high time S {{過去形}}。", "気持ち|もう、ねている{{はず}}の時間なのに。"),
+  f("12", 3, G("hikaku"), "He is not so much a singer (  ) an actor.", ["as", "than", "but", "to"], ["not so much A as B「A というよりむしろ B」。", "than は、比較級といっしょに使う。", "not A but B の形なら but。so much があるので as。", "to は使わない。"], "not so much A as B＝A というより B", "形|not so much A {{as}} B。", "意味|歌手{{というより}}、俳優だ。"),
+  f("13", 2, G("setsuzokushi"), "(  ) you have finished your homework, you may watch TV.", ["Now that", "Unless", "Although", "So that"], ["now that「（今はもう）～したのだから」。", "unless「～しないかぎり」では、意味が逆になる。", "although「～だけれども」では、つながらない。", "so that「～するように」では、つながらない。"], "now that S V＝もう～したのだから", "前半|宿題は、もう{{終わった}}。", "後半|{{だから}}、テレビを見てよい。"),
+  f("14", 1, G("zenchishi"), "The train was delayed (  ) the heavy snow.", ["because of", "because", "though", "in spite"], ["あとが名詞 → because of。", "because のあとには、S V が来る。", "though のあとには、S V が来る。", "in spite は、of が必要。意味も逆になる。"], "because of＋名詞／because＋S V", "あと|the heavy snow は{{名詞}}。", "形|{{because of}}＋名詞。"),
+  f("15", 2, G("daimeishi"), "Some of the students walk to school, and (  ) come by bus.", ["others", "the other", "another", "other"], ["some と組になる others「ほかの何人か」。", "the other は「残りの1人」。come と合わない。", "another は「もう1人」。come と合わない。", "other は、あとに名詞が必要。"], "some …, others …＝～もいれば、…もいる", "形|{{Some}} …, and {{others}} …。", "動詞|come（複数あつかい）。"),
+  f("16", 3, G("tokushu"), "Little (  ) that the small shop would become so famous.", ["did I dream", "I dreamed", "I did dream", "dreamed I"], ["否定の語 little が文頭に出ると、did I dream の語順になる。", "ふつうの語順にはならない。", "did の位置がちがう。", "一般動詞は、そのまま主語の前に出せない。"], "否定の語が文頭 → 疑問文の語順", "文頭|{{Little}}（少しも～ない）。", "語順|{{did I dream}}。"),
+];
+const S = (univ: string, n: number, id: string, title: string, questions: Question[]): ExamPoolSection => ({
+  unit: G("domeishi"), tag: `${univ}:${n}`,
+  section: { id: `${univ}-x-${id}`, title, lead: "次の各問いに答えよ。", style: "mix", examOnly: true, questions: questions.map((q) => ({ ...q, id: `${univ}-x-${id}-${q.id}` })) },
+});
+/** 関西学院 第3問に足す節（10問） */
+export const TASU_GRAM_KWANSEI: ExamPoolSection[] = [S("kwansei-eigo", 3, "ge", "文法・語法（5）", TASU_GRAM.slice(6, 16))];
+/** 立命館 第4問に足す節（8問ずつ） */
+export const TASU_GRAM_RITSUMEI: ExamPoolSection[] = [S("ritsumei-eigo", 4, "ge", "文法・語法（5）", TASU_GRAM.slice(0, 8)), S("ritsumei-eigo", 4, "gf", "文法・語法（6）", TASU_GRAM.slice(8, 16))];
