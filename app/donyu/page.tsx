@@ -640,6 +640,10 @@ export default function DonyuPage() {
             塾・教室向けのご案内
           </Link>{" "}
           ／{" "}
+          <Link href="/donyu/gakko" className="underline">
+            学校・自治体の方へ
+          </Link>{" "}
+          ／{" "}
           <Link href="/" className="underline">
             アオハルOS トップ
           </Link>

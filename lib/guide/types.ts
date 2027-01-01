@@ -7,7 +7,9 @@ import type { Segment } from "@/lib/segments";
 // start＝/start（はじめての方へ）・learn＝/learn/tsumazuki（つまずきの原因）。2026-11-22 教科の記事のために追加
 // matome＝/learn/matome（学年・科目ごとのまとめ）・fuyu＝/learn/fuyu（冬休みの学習計画）。2026-12-19 追加
 // testmaker＝/learn/test-maker（範囲テストメーカー）。2026-12-20 追加
-export type GuideCtaApp = "tensakun" | "shiboriyu" | "mensatsu" | "try" | "parents" | "start" | "learn" | "matome" | "fuyu" | "testmaker" | "sengen";
+// plus＝/plus/hogosha（保護者の方へ：アオハル プラスルーム）・gakko＝/donyu/gakko（学校・自治体の方へ）・donyu＝/donyu（導入のご案内）。2027-01-01 追加
+//   plus は保護者むけの記事だけに使う（生徒むけの記事から、有料の案内へ送らない）。
+export type GuideCtaApp = "tensakun" | "shiboriyu" | "mensatsu" | "try" | "parents" | "start" | "learn" | "matome" | "fuyu" | "testmaker" | "sengen" | "plus" | "gakko" | "donyu";
 
 export interface GuideBlockParagraph {
   type: "p";

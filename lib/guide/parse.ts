@@ -1,5 +1,7 @@
 import type { GuideArticle, GuideBlock, GuideCtaApp, GuideFaq, GuideSection, GuideSource } from "./types";
 import type { Segment } from "@/lib/segments";
+import { TRIAL } from "@/lib/donyu/content";
+import { PLUS } from "@/lib/plus/config";
 
 // Google ドキュメント「SEO記事 YYYY-MM-DD」の本文を GuideArticle に変換する。
 // 書き手 (SEO記事エージェント) が守る形式は docs の指示文と同じものをここで機械的に読む。
@@ -34,7 +36,7 @@ import type { Segment } from "@/lib/segments";
 
 const SEGMENTS: Segment[] = ["highschool", "student", "career"];
 const TOPICS: GuideArticle["topic"][] = ["shibo-riyusho", "shoronbun", "mensetsu", "nyushi-seido", "es", "tenshoku", "manabinaoshi", "katei", "juku-nashi", "manabi-doko", "ai-manabi", "column"];
-const CTA_APPS: GuideCtaApp[] = ["tensakun", "shiboriyu", "mensatsu", "try", "parents", "start", "learn", "matome", "fuyu", "testmaker", "sengen"];
+const CTA_APPS: GuideCtaApp[] = ["tensakun", "shiboriyu", "mensatsu", "try", "parents", "start", "learn", "matome", "fuyu", "testmaker", "sengen", "plus", "gakko", "donyu"];
 
 const CTA_PRESET: Record<GuideCtaApp, { heading: string; text: string; button: string }> = {
   tensakun: {
@@ -91,6 +93,21 @@ const CTA_PRESET: Record<GuideCtaApp, { heading: string; text: string; button: s
     heading: "目標を4つえらんで、宣言カードにする",
     text: "4つえらぶだけで、新しい年の学習の宣言がカードになります。家の人に送れて、無料・登録なしで使えます。",
     button: "宣言カードを作る",
+  },
+  plus: {
+    heading: "学習の記録を残して、続きから",
+    text: `${PLUS.full}は、学習の記録が残る「自分の部屋」です。月${PLUS.price.monthly}円（税込）。お試しの${PLUS.trialDays}日は0円で、カードの登録は要りません。授業と問題は、無料のまま使えます（一部の機能は有料）。`,
+    button: "保護者の方へのご案内を見る",
+  },
+  gakko: {
+    heading: "学校で使うときのご案内",
+    text: `教材は、申し込みなしで授業や補習に使えます（無料。一部の機能は有料）。生徒さんの進み具合を見たいクラスには、${TRIAL.days}日の無料お試しがあります。`,
+    button: "学校・自治体の方へのご案内を見る",
+  },
+  donyu: {
+    heading: "教室・学校での導入のご案内",
+    text: `できること・料金・導入の流れ・確かめることを、1ページにまとめています。${TRIAL.days}日の無料お試しは、お支払いの登録が要りません。`,
+    button: "導入のご案内を見る",
   },
 };
 

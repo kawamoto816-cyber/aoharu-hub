@@ -218,7 +218,11 @@ export default function Page() {
         <Link href="/donyu" className="font-bold text-[#1533B8] underline underline-offset-2">
           塾・教室・学校向け 導入のご案内
         </Link>
-        にまとめています。
+        にまとめています。学校・教育支援センター・自治体の方は、
+        <Link href="/donyu/gakko" className="font-bold text-[#1533B8] underline underline-offset-2">
+          学校・自治体の方へのご案内
+        </Link>
+        をご覧ください。
       </p>
       <p className="m-0 mt-2 text-[13px] leading-[1.8] text-[#3A3D55]">
         学校や教室でまとめて使いたい、取材したいなどのご相談は

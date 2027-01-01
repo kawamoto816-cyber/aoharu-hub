@@ -1,6 +1,8 @@
 import { TrackedLink } from "@/components/TrackedLink";
 import { APP_URLS } from "@/lib/segments";
 import type { GuideArticle } from "@/lib/guide/types";
+import { TRIAL } from "@/lib/donyu/content";
+import { PLUS } from "@/lib/plus/config";
 
 // /guide 記事のCTA。クリックは GA4 の guide_cta_click で計測する (place で設置場所を区別)。
 //   - variant "end"    : 記事末尾の大きなCTA
@@ -21,11 +23,35 @@ export const CTA_HREF: Record<GuideArticle["cta"]["app"], string> = {
   fuyu: "/learn/fuyu",
   testmaker: "/learn/test-maker",
   sengen: "/learn/sengen",
+  // 2027-01-01：保護者の方へ（アオハル プラスルーム）・学校・自治体の方へ・導入のご案内
+  plus: "/plus/hogosha",
+  gakko: "/donyu/gakko",
+  donyu: "/donyu",
 };
 
 /** 登録なしで使える無料の教材へ送る案内（まとめ・冬休みの計画・範囲テストメーカー）。「登録は無料」ではなく「登録なし」と書く */
 const NO_SIGNUP = new Set<GuideArticle["cta"]["app"]>(["matome", "fuyu", "testmaker", "sengen"]);
 const noSignup = (article: GuideArticle, href: string) => NO_SIGNUP.has(article.cta.app) && href === CTA_HREF[article.cta.app];
+
+/**
+ * ボタンのそばの短い注（2027-01-01）。
+ * 保護者の方へ（アオハル プラスルーム）と、学校・教室の方へのご案内は、無料の教材の案内と文がちがう：
+ * 「無料」とだけ書かない（プラスルームは、お試しのあと月500円。教室版は、お試しのあと席の料金）。
+ */
+const NOTE: Partial<Record<GuideArticle["cta"]["app"], { end: string; sticky: string }>> = {
+  plus: {
+    end: `お試しの${PLUS.trialDays}日は0円・カードの登録は要りません。そのあとは月${PLUS.price.monthly}円（税込）。続けるかは、保護者の方が決められます`,
+    sticky: `お試し${PLUS.trialDays}日は0円・カードなし`,
+  },
+  gakko: { end: `教材は申し込みなしで使えます（無料。一部の機能は有料）。${TRIAL.days}日の無料お試しは、お支払いの登録が要りません`, sticky: "先生の方へ" },
+  donyu: { end: `${TRIAL.days}日の無料お試しは、お支払いの登録が要りません。期限のあとに、自動で請求することもありません`, sticky: "先生の方へ" },
+};
+const noteOf = (article: GuideArticle, href: string, place: "end" | "sticky"): string => {
+  const own = href === CTA_HREF[article.cta.app] ? NOTE[article.cta.app] : undefined;
+  if (own) return own[place];
+  if (place === "end") return noSignup(article, href) ? "登録なし・無料で使えます" : "登録は無料・クレジットカード不要・いつでも解約できます";
+  return noSignup(article, href) ? "無料・登録なし" : "無料・カード不要";
+};
 
 /** 記事のタイトルから大学名を取り出す（例「京都産業大学 公募推薦の出願書類…」→「京都産業大学」）。なければ null */
 function universityOf(article: GuideArticle): string | null {
@@ -118,7 +144,7 @@ export function GuideCta({ article, variant = "end" }: { article: GuideArticle; 
         >
           {c.button} →
         </TrackedLink>
-        <span className="text-xs text-slate-500">{noSignup(article, c.href) ? "登録なし・無料で使えます" : "登録は無料・クレジットカード不要・いつでも解約できます"}</span>
+        <span className="text-xs text-slate-500">{noteOf(article, c.href, "end")}</span>
       </div>
     </aside>
   );
@@ -136,7 +162,7 @@ export function GuideStickyCta({ article }: { article: GuideArticle }) {
         params={{ slug: article.slug, app: cta.app, segment: article.segment, place: "sticky" }}
         className="flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white"
       >
-        {c.button}（{noSignup(article, c.href) ? "無料・登録なし" : "無料・カード不要"}）→
+        {c.button}（{noteOf(article, c.href, "sticky")}）→
       </TrackedLink>
     </div>
   );

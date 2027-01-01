@@ -32,11 +32,20 @@ import { article as fuyuyasumiAkeTest } from "./articles/fuyuyasumi-ake-test";
 import { article as kyotsuChokuzen4shukan } from "./articles/kyotsu-chokuzen-4shukan";
 import { article as kokoNyushiChokuzen } from "./articles/koko-nyushi-chokuzen";
 import { article as nijiShoronbunMensetsuMenu } from "./articles/niji-shoronbun-mensetsu-menu";
+import { article as gakkoZukaiKyozai } from "./articles/gakko-zukai-kyozai-tsukaikata";
+import { article as futokoKateigakushuSensei } from "./articles/futoko-kateigakushu-sensei";
+import { article as kateigakushuKiroku } from "./articles/kateigakushu-kiroku-tsuzukeru";
+import { article as kateigakushuKyoYaru4 } from "./articles/kateigakushu-kyo-yaru-4tsu";
 
 export type { GuideArticle, GuideBlock, GuideSection } from "./types";
 
 // 記事を追加したらここに1行足す (新しいものを上に)。
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  // 2027-01-01：保護者むけ（アオハル プラスルーム）2本・先生むけ2本
+  kateigakushuKiroku,
+  kateigakushuKyoYaru4,
+  gakkoZukaiKyozai,
+  futokoKateigakushuSensei,
   sangakkiMeate,
   nijiShoronbunMensetsuMenu,
   kyotsuChokuzen4shukan,

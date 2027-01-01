@@ -27,9 +27,13 @@ const field =
 const label = "block text-[14px] font-black";
 const must = <span className="ml-1 rounded bg-[#B42318] px-1.5 py-0.5 text-[11px] font-black text-white">必ず</span>;
 
-export function DonyuForm() {
+/**
+ * firstKind：はじめから入れておく「教室・学校の種類」（/donyu/gakko では "school"。読む人は、いつでも変えられる）。
+ * form：どのページのフォームか（GA4 の generate_lead の form。/donyu は "donyu"、/donyu/gakko は "gakko"）。
+ */
+export function DonyuForm({ firstKind = "", form = "donyu" }: { firstKind?: KindKey | ""; form?: "donyu" | "gakko" } = {}) {
   const pick = usePick();
-  const [kind, setKind] = useState<KindKey | "">("");
+  const [kind, setKind] = useState<KindKey | "">(firstKind);
   const [org, setOrg] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -65,7 +69,7 @@ export function DonyuForm() {
       });
       const j = (await res.json().catch(() => ({}))) as { error?: string; mailed?: boolean };
       if (res.ok) {
-        trackEvent("generate_lead", { form: "donyu", kind: shownKind, trial: wants.includes("trial") });
+        trackEvent("generate_lead", { form, kind: shownKind, trial: wants.includes("trial") });
         setMailed(j.mailed === true);
         setState("done");
         return;
