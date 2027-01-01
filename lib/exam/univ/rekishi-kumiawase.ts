@@ -154,12 +154,45 @@ const SETS: [to: string, from: string, title: RegExp, ws: W[]][] = [
   ]],
 ];
 
+// ===== 2027-01-02：すべて選択式の大問（関西学院・関西大の世界史 第2問）に、題を1つずつ足す =====
+// 近い大学の題（どれもアオハルの書き下ろし）を借りる。もとの題には、文章の空欄の語句を書かせる問いがあるので、空欄に答えを入れた文章にして、選択式の問いだけを使う。
+//   空欄をうめても、選択式の問いの答えが文章から分かってしまわないことを、1問ずつ読んで確かめた (2027-01-02)
+/** [足す大問, 借りる大問, 借りる題の名前] */
+const UMERU: [to: string, from: string, title: RegExp][] = [
+  ["kwansei-sekaishi:2", "meiji-sekaishi:3", /^主権国家と絶対王政$/],
+  ["kansai-sekaishi:2", "doshisha-sekaishi:1", /^古代オリエント$/],
+];
+const KUURAN = /^空欄\s*[（【]?\s*([ア-コ])\s*[）】]?\s*に入る/;
+const ANA = /[（【]\s*[ア-コ]\s*[）】]| [ア-コ] /;
+const bare = (s?: string) => (s ?? "").replace(/^第\d+問　/, "");
+
+function umeru(e: UnivExam, all: Map<string, UnivExam>): ExamPoolSection[] {
+  return UMERU.filter(([to]) => to.startsWith(`${e.key}:`)).map(([to, from, title]): ExamPoolSection => {
+    const key = to.split(":")[0];
+    const src = all.get(from.split(":")[0])?.pool.find((p) => p.tag === from && title.test(bare(p.section.title)));
+    const model = e.pool.find((p) => p.tag === to);
+    if (!src || !model) throw new Error(`rekishi-kumiawase: ${to} に足す題が見つからない`);
+    const fill: [string, string][] = [];
+    for (const q of src.section.questions) {
+      const m = q.type !== "A" && q.answer.kind === "term" ? q.prompt.match(KUURAN) : null;
+      if (m && q.type !== "A" && q.answer.kind === "term") fill.push([m[1], q.answer.accept[0]]);
+    }
+    const put = (body: string) => fill.reduce((s, [k, v]) => s.replace(new RegExp(`[（【]\\s*${k}\\s*[）】]| ${k} `, "g"), v), body);
+    const material = src.section.material?.map((m) => ("body" in m ? { ...m, body: put(m.body) } : m));
+    const questions = src.section.questions.filter((q) => q.type !== "A" && q.answer.kind === "choice" && !/空欄/.test(q.prompt)).map((q) => ({ ...q, id: `${key}-ume-${q.id}` })) as typeof src.section.questions;
+    if ((material ?? []).some((m) => "body" in m && ANA.test(m.body))) throw new Error(`rekishi-kumiawase: ${to} の文章に、うめていない空欄がある`);
+    if (questions.length < (model.section.pick ?? questions.length)) throw new Error(`rekishi-kumiawase: ${to} の選択式の問いが足りない`);
+    return { ...src, tag: to, section: { ...src.section, id: `${key}-ume-${src.section.id}`, title: bare(src.section.title), lead: model.section.lead, pick: model.section.pick, material, questions } };
+  });
+}
+
 /** 組み合わせた題を、足す大学の pool に入れる */
 export function addKumiawase(exams: UnivExam[]): UnivExam[] {
   const all = new Map(exams.map((e) => [e.key, e]));
   return exams.map((e) => {
     const sets = SETS.filter(([to]) => to.startsWith(`${e.key}:`));
-    if (!sets.length) return e;
+    const ume = umeru(e, all);
+    if (!sets.length) return ume.length ? { ...e, pool: [...e.pool, ...ume] } : e;
     const add = sets.map(([to, from, title, ws]): ExamPoolSection => {
       const [key, no] = to.split(":");
       const src = all.get(from.split(":")[0])?.pool.find((p) => p.tag === from && title.test((p.section.title ?? "").replace(/^第\d+問　/, "")) && p.section.questions.some((q) => q.type === "B" && q.answer.kind === "term"));
@@ -169,6 +202,6 @@ export function addKumiawase(exams: UnivExam[]): UnivExam[] {
       const base = src.section.questions.filter((q) => q.type !== "A" && q.answer.kind !== "written").map((q) => ({ ...q, type: "B" as const, id: `${key}-kumi-${q.id}` })) as typeof src.section.questions;
       return { ...src, tag: to, section: { ...src.section, id: `${key}-kumi-${src.section.id}`, lead: model.section.lead, pick: model.section.pick, questions: [...base, ...ron.map((q) => ({ ...q, id: `${key}-${q.id}` }))] } };
     });
-    return { ...e, pool: [...e.pool, ...add] };
+    return { ...e, pool: [...e.pool, ...add, ...ume] };
   });
 }
