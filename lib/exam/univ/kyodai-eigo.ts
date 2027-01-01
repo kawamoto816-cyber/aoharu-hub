@@ -782,6 +782,18 @@ Yui: OK, let's discuss it with the others tomorrow.`,
         ["(b)", "{{if we accept both,}} に続く主節。we will need … のように{{未来の問題}}を書く。"],
       ]),
   ]),
+  // 2027-01-02：6回のうちに同じ題がもう一度出ないように、1つ足す（書き下ろし。解答例の体験は架空）
+  wsec(4, "es-trip", U.jiyu, "自由英作文（旅行の計画）", ES_LEAD, {
+    lang: "ja",
+    body: "旅行に行くとき、くわしい計画を立ててから行くのと、あまり決めずに行くのとでは、どちらがよいと考えるか。",
+  }, [
+    ESQ("q", 3, "上の問いについて、具体例を1つ挙げて、あなたの考えを英語で述べよ（80〜120語）。", { min: 80, max: 120 },
+      `I think it is better to travel without deciding too many things in advance. A detailed plan makes us feel safe, and it helps us avoid wasting time. However, when every hour is filled, we tend to look at our watches instead of the place in front of us. For example, when I visited Nara with a friend, we had planned to see five temples in one day. At the second one, we found a garden where deer were resting, but we had to leave after ten minutes to catch a bus. I still regret that. For this reason, I now decide only where to sleep and one thing I really want to see, and leave the rest open.`,
+      esRubric(["plan", "travel", "better"], ["However", "For example", "For this reason"]), "立場を1つ決め、ゆずる→体験→まとめ", [
+        ["構成", "① 立場を一文で ② 反対の立場のよい点をみとめる ③ {{However}} で自分の理由 ④ {{For example}} で体験 ⑤ まとめ。"],
+        ["具体例", "体験は1つだけ。{{いつ・どこで・何が起きたか}}を書き、数（5つの寺・10分）を入れると伝わりやすい。"],
+      ]),
+  ]),
 ];
 
 // =====================================================================

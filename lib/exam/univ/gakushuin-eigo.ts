@@ -539,6 +539,13 @@ const T6: ExamPoolSection[] = [
       [["「最後まで聞くこと」を動名詞や不定詞の主語で表している", 5, ["listening", "to listen"]], ["「最後まで」を until they finish ／ to the end などで表している", 4, ["until", "to the end", "finish"]], ["「同じくらい大切」を as important as で表している", 4, ["as important as"]], ["くらべる2つの形（動名詞どうしなど）がそろっている", 3, []]],
       "as ～ as でくらべる2つは、同じ形にそろえる", [["主語", "{{Listening}} to others ～ is …。"], ["最後まで", "{{until}} they finish speaking。"], ["くらべる", "as important as {{expressing}} ～。"]], { max: 40, unit: "語" }),
   ]),
+  // 2027-01-02：6回のうちに同じ題がもう一度出ないように、1つ足す（書き下ろし）
+  Gs(6, "wabun-f", WABUN, "和文英訳（6）", [
+    wr("w6", 3, WABUN, "次の日本文を英語に訳せ。\n「本を読めば読むほど、自分がどれほどものを知らないかがわかってくる。」",
+      "The more books I read, the more clearly I realize how little I know.",
+      [["「読めば読むほど」を the more … , the more … で表している", 5, ["the more"]], ["「本を読む」を the more books I read ／ the more I read で、正しい語順にしている", 4, ["the more books", "the more I read", "the more we read"]], ["「どれほど知らないか」を how little I know などで表している", 4, ["how little", "how much I do not know", "how much I don't know"]], ["語順・時制などが正しい", 3, []]],
+      "the 比較級 S V, the 比較級 S V＝～するほど…", [["骨組み", "{{The more}} ～, {{the more}} …。"], ["知らない", "{{how little}} I know（疑問文の語順にしない）。"], ["別解", "The more I read, the better I understand how little I know."]], { max: 40, unit: "語" }),
+  ]),
 ];
 
 export const U_GAKUSHUIN_EIGO: UnivExam = {
