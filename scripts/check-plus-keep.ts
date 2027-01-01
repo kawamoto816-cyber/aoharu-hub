@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { PLUS } from "../lib/plus/config";
-import { dayLabel, keepFaq, keepStatic, keepText, wipeAtOf } from "../lib/plus/keep-note";
+import { dayLabel, keepFaq, keepHow, keepStatic, keepText, wipeAtOf } from "../lib/plus/keep-note";
 import { KEEP_UNTIL, SAVE_KEYS, dayKeyJst, isSaveKey, wipeList, wipeStart } from "../lib/plus/save";
 import { TERM_SET_KEYS } from "../lib/terms";
 
@@ -68,6 +68,29 @@ eq(keepStatic(true, "前", "後"), "後", "説明文：公開のあと");
 eq(keepFaq({ live: false, before: "前の答え" }), "前の答え", "質問の答え：公開の前");
 const faq = keepFaq({ live: true, before: "前", key: fuyu, tail: "名前や学校は聞きません。" });
 ok(faq.includes(dayLabel(wipeAtOf(fuyu))) && faq.includes("アカウントに保存") && faq.endsWith("名前や学校は聞きません。") && !/だけ残ります/.test(faq), `質問の答え：公開のあと（${faq}）`);
+
+// ---- 「残すには」の1文（KeepNote のとなり。components/plus/KeepHow.tsx） ----
+const H = { live: true, loaded: true, signedIn: false, state: "" as const };
+ok(keepHow({ ...H, live: false }) === null, "残すには：公開の前は出さない");
+ok(keepHow({ ...H, loaded: false }) === null, "残すには：ログインの状態が分かるまで出さない");
+ok(keepHow({ ...H, state: "plus" }) === null && keepHow({ ...H, signedIn: true, state: "plus" }) === null, "残すには：プラスルームの人には出さない");
+ok(keepHow({ ...H, signedIn: true }) === null, "残すには：ログイン中で、まだ分からないあいだは出さない");
+const how = keepHow(H);
+ok(!!how && how.text.includes(`お試し（${PLUS.trialDays}日）`) && how.link.length > 0, `残すには：登録していない人には、お試しの日数を書く（${how?.text}）`);
+const how2 = keepHow({ ...H, signedIn: true, state: "no" });
+ok(!!how2 && how2.text === "" && how2.link.length > 0, "残すには：お試しが終わった人には、リンクだけ");
+ok(!/円|申し込|有料|料金/.test(`${how?.text}${how?.link}${how2?.link}`), "残すには：値段・申し込みを書かない");
+
+// ---- 学年末テスト対策（時間割とスタンプは、2月1日から、プラスルームでない人は「その日かぎり」）：「登録はいりません」と言い切る文は、公開の前とあとで分ける ----
+for (const f of ["app/learn/gakunenmatsu/page.tsx", "app/learn/gakunenmatsu/[grade]/page.tsx"]) {
+  const src = readFileSync(f, "utf8");
+  src.split("\n").forEach((line, i) => {
+    const t = line.trim();
+    if (t.startsWith("//") || t.startsWith("{/*")) return;
+    if (/登録(は|も)いりません|登録なし/.test(t)) ok(t.includes("keepStatic("), `${f}:${i + 1} 「登録はいりません」が、公開の前とあとで分かれていない：${t.slice(0, 70)}`);
+  });
+  ok(src.includes("<KeepNote") && src.includes("<KeepHow"), `${f}：時間割とスタンプの残り方（KeepNote と KeepHow）が無い`);
+}
 
 // ---- 画面：<KeepNote> の k が、一覧にある記録か ----
 function walk(dir: string, out: string[] = []): string[] {

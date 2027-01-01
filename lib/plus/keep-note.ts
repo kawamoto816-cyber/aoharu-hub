@@ -1,4 +1,5 @@
 import { PLUS } from "./config";
+import { noticeCopy } from "./notice";
 import { KEEP_UNTIL, wipeStart, type SaveKey } from "./save";
 
 // 画面の「記録は、この端末に保存されます」の1文を、プラスルームの決まりに合わせる（2027-01-01。純粋な関数だけ。画面は components/plus/KeepNote.tsx）。
@@ -69,4 +70,16 @@ export function keepFaq(o: { live: boolean; before: string; key?: SaveKey; tail?
   if (!o.live) return o.before;
   const at = wipeAtOf(o.key);
   return `使っている端末のブラウザに残ります（${dayLabel(at)}からは、その日かぎりになります）。${PLUS.name}の方（お試し中もふくみます）は、アカウントに保存され、ほかの端末でも続きから使えます。${o.tail ?? ""}`;
+}
+
+/**
+ * 「残すには」の1文（KeepNote のとなりに出す。画面は components/plus/KeepHow.tsx）。出さないときは null。
+ *   state … 端末の印（"plus"＝プラスルーム／"no"＝ちがうと分かった／""＝分からない）
+ * 文は、お知らせの帯（noticeCopy）と同じ。ログイン中の人（お試しが終わった人）には、リンクだけ。値段と申し込みのことは書かない。
+ */
+export function keepHow(o: { live: boolean; loaded: boolean; signedIn: boolean; state: "plus" | "no" | "" }): { text: string; link: string } | null {
+  if (!o.live || !o.loaded || o.state === "plus") return null;
+  if (o.signedIn && o.state !== "no") return null;
+  const c = noticeCopy("after", o.signedIn);
+  return { text: o.signedIn ? "" : c.text, link: c.link };
 }

@@ -4,7 +4,8 @@
 //   ・声は合成音声（Kokoro・Apache-2.0）、BGM は自作（ほかの人の曲や音源は使っていない）。
 //   ・生徒が見るページに置く動画（room・unit・plus・exam・sho・kyotsu・cm）には、値段は出てこない。
 //     値段が出てくるのは、保護者の方むけ（oya）と、先生むけ（sensei）だけ。置く場所も、そのページだけにする。
-//   ・学年末テスト対策の動画は、まだ置かない（時間割の保存の決まりが決まってから）。
+//   ・学年末テスト対策の動画（toki）は、時間割とスタンプの残り方の決まり（2月1日から、プラスルームでない人は「その日かぎり」）に
+//     文を合わせてから置いた（2027-01-01 じゅんさん決定）。小学生の動画（sho）の「次の日は、ふくしゅうから」も、「記録が残っていれば」に直した。
 // 点検：scripts/check-pv.ts（ファイルがあるか・大きさ・字幕の言葉）。
 
 export interface Pv {
@@ -26,6 +27,7 @@ export const PV = {
   exam: { title: "公立高校入試模試の受け方", note: "えらぶ → 50分で解く → 採点と弱い単元", sec: 59, face: "student" },
   kyotsu: { title: "共通テスト型の模試の受け方", note: "型をえらぶ → 時間を計って解く → 採点", sec: 46, face: "student" },
   sho: { title: "漢字と計算を、毎日すこしずつ", note: "漢字はカードと4択、計算は63段", sec: 37, face: "student" },
+  toki: { title: "学年末テスト対策の進め方", note: "学年 → テストの日 → コース → 1日1コマの時間割", sec: 42, face: "student" },
   oya: { title: "保護者の方へ：記録で見守る", note: "自習の予定・未着のお知らせ・週のまとめ", sec: 51, face: "parent" },
   sensei: { title: "先生の方へ：授業で配る・映す", note: "プリント・確認テスト・教室版", sec: 43, face: "teacher" },
 } as const satisfies Record<string, Pv>;

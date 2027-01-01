@@ -12,6 +12,10 @@ import { tokiPlan } from "@/lib/course/toki";
 import { courseUnits } from "@/lib/course/tokiGrades";
 import { gakunenTestHref } from "@/lib/gakunen";
 import { GAKUNENMATSU_PUBLIC, seasonRobots } from "@/lib/season/flags";
+import { KeepHow } from "@/components/plus/KeepHow";
+import { KeepNote } from "@/components/plus/KeepNote";
+import { keepStatic } from "@/lib/plus/keep-note";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // /learn/gakunenmatsu/<学年>：学年別の学年末テスト対策（2026-12-25）。コースを1回おすと、14日の時間割が始まる。
 const SITE = "https://app.bluespring.co.jp";
@@ -30,7 +34,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const title = chu
     ? `${m.g.label} 学年末テスト対策｜3学期の単元と1年ぶんの数学・英語を14日で（プリント・無料）｜アオハルラーン`
     : `${m.g.long}のまとめ｜3学期の単元と1年ぶんの算数・国語を14日で（プリント・無料）｜アオハルラーン`;
-  const description = `${m.g.long}の${chu ? "学年末テスト" : "学年のまとめ"}に。3学期に習う目安の単元や、教科の1年ぶんを、14日の時間割で復習します。図解の授業・対策プリント・たしかめテストつき。無料・登録なし。`;
+  const description = `${m.g.long}の${chu ? "学年末テスト" : "学年のまとめ"}に。3学期に習う目安の単元や、教科の1年ぶんを、14日の時間割で復習します。図解の授業・対策プリント・たしかめテストつき。${keepStatic(TOC_LIVE.plusRoom, "無料・登録なし。", "授業・プリント・テストは、無料・登録なしで使えます。")}`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url }, robots: seasonRobots(GAKUNENMATSU_PUBLIC) };
 }
 
@@ -62,6 +66,11 @@ export default async function Page({ params }: P) {
             "「3学期《がっき》の 単元《たんげん》」は めやすです。学校《がっこう》や 教科書《きょうかしょ》で 順番《じゅんばん》が ちがいます。",
             "「3学期の単元」は目安です。学校や教科書で順番がちがうので、範囲表が出たら、それに合わせてください。",
           )}
+        </p>
+        {/* 時間割とスタンプの残り方（公開のあとは、人によって文が変わる。2月1日から、プラスルームでない人は「その日かぎり」） */}
+        <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
+          <KeepNote what="時間割とスタンプ" before="時間割とスタンプは、この端末のブラウザにだけ保存されます" k="aoharu_fuyu_v1" />
+          <KeepHow />
         </p>
       </div>
 

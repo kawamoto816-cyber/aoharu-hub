@@ -12,6 +12,8 @@ import { useAllFlow } from "@/lib/lecture/unitFlow";
 import { trackEvent } from "@/lib/analytics";
 import css from "./toki.module.css";
 import { KeepNote } from "@/components/plus/KeepNote";
+import { keepStatic } from "@/lib/plus/keep-note";
+import { TOC_LIVE } from "@/lib/toc/flags";
 
 // 冬休みの学習計画メーカー（2026-12-19 流入づくり F5）と、冬期講習の時間割（2026-12-24）の画面。
 // 時間割がまだない人には、えらぶ画面（Setup）。ある人には、きょうのコマ・出席スタンプ・時間割（PlanView）を出す。
@@ -378,7 +380,7 @@ function PlanView({ grade, sets, saved, today, qr }: { grade: FuyuGrade; sets: F
             ))}
           </tbody>
         </table>
-        <p className="m-0 mt-2 text-[11px] leading-relaxed">時間割を作った端末で app.bluespring.co.jp/learn/fuyu を開くと、授業・プリント・テストへ進めます（無料・登録なし）。</p>
+        <p className="m-0 mt-2 text-[11px] leading-relaxed">{keepStatic(TOC_LIVE.plusRoom, "時間割を作った端末で", "時間割が残っている端末で")} app.bluespring.co.jp/learn/fuyu を開くと、授業・プリント・テストへ進めます（無料・登録なし）。</p>
       </div>
     </div>
   );
