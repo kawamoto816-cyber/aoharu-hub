@@ -838,6 +838,64 @@ const S5: ExamPoolSection[] = [
       ],
     }),
   ]),
+  // 2027-01-02：6回のうちに同じ題がもう一度出ないように、1つ足す（書き下ろし）
+  sec(5, "nitoubun", "h-math-c-heimen", "角の二等分線とベクトル", LEAD2, "三角形 OAB において、OA＝3、OB＝2、∠AOB＝60° とし、a→＝OA→、b→＝OB→ とする。∠AOB の二等分線と辺 AB の交点を D とする。", [
+    wr({
+      id: "naiseki",
+      u: "h-math-c-heimen",
+      d: 1,
+      p: "内積 a→·b→ を求めよ。また、辺 AB の長さを求めよ。",
+      model: "a→·b→＝|a→||b→|cos60°＝3·2·(1/2)＝3。|AB→|²＝|b→−a→|²＝|b→|²−2a→·b→＋|a→|²＝4−6＋9＝7 より AB＝√7。",
+      rub: [
+        { label: "a→·b→＝3", points: 3, keywords: ["3"] },
+        { label: "|b→−a→|² を展開して AB＝√7", points: 4, keywords: ["√7"] },
+      ],
+      auto: { answerKind: "surd", answer: ["√7"], labels: ["AB ="], equations: ["x^2=7"] },
+      pt: "|b→−a→|² を内積で展開する",
+      st: [
+        ["内積", "a→·b→＝3·2·cos60°＝{{3}}。"],
+        ["長さ", "|AB→|²＝4−6＋9＝7、AB＝{{√7}}。"],
+      ],
+    }),
+    wr({
+      id: "od",
+      u: "h-math-c-heimen",
+      d: 2,
+      dep: "naiseki",
+      p: "OD→＝x a→＋y b→ と表すとき、x, y の値を求めよ。",
+      model: "OD は ∠AOB の二等分線なので AD:DB＝OA:OB＝3:2。よって D は辺 AB を 3:2 に内分する点で、OD→＝(2a→＋3b→)/5。x＝2/5、y＝3/5。",
+      rub: [
+        { label: "AD:DB＝OA:OB＝3:2 を使っている", points: 4, keywords: ["3:2", "二等分線"] },
+        { label: "x＝2/5、y＝3/5", points: 4, keywords: ["2/5", "3/5"] },
+      ],
+      auto: { answerKind: "pair", answer: ["2/5", "3/5"], labels: ["x =", "y ="], equations: ["5*x-2=0", "5*y-3=0"] },
+      pt: "角の二等分線は、対辺を OA:OB に分ける",
+      st: [
+        ["比", "AD:DB＝OA:OB＝{{3:2}}。"],
+        ["内分", "OD→＝(2a→＋3b→)/5。{{x＝2/5、y＝3/5}}。", "3:2 に内分するとき、a→ の係数は 2/5（遠いほうの比）になる。"],
+      ],
+    }),
+    wr({
+      id: "od-nagasa",
+      u: "h-math-c-heimen",
+      d: 3,
+      dep: "od",
+      p: "線分 OD の長さを求めよ。また、三角形 OAD の面積を求めよ。",
+      model:
+        "|OD→|²＝(1/25)|2a→＋3b→|²＝(1/25)(4·9＋12·3＋9·4)＝108/25 より OD＝6√3/5。三角形 OAB の面積は (1/2)·3·2·sin60°＝3√3/2。AD:DB＝3:2 より、三角形 OAD の面積は (3/5)·(3√3/2)＝9√3/10。",
+      rub: [
+        { label: "|2a→＋3b→|²＝108 を計算している", points: 4, keywords: ["108"] },
+        { label: "OD＝6√3/5", points: 3, keywords: ["6√3/5"] },
+        { label: "三角形 OAD の面積 9√3/10", points: 3, keywords: ["9√3/10"] },
+      ],
+      auto: { answerKind: "surd", answer: ["6√3/5"], labels: ["OD ="], equations: ["25*x^2=108"] },
+      pt: "|2a→＋3b→|² を展開する。面積は、底辺の比で",
+      st: [
+        ["長さ", "|2a→＋3b→|²＝36＋36＋36＝108。OD＝√108/5＝{{6√3/5}}。"],
+        ["面積", "△OAB＝3√3/2。AD:AB＝3:5 より △OAD＝{{9√3/10}}。", "OD が二等分線なので、(1/2)·OA·OD·sin30° でも同じ値になる（確かめ）。"],
+      ],
+    }),
+  ]),
 ];
 
 // =====================================================================
