@@ -137,6 +137,13 @@ const KOTEN: [to: string, from: string, title: RegExp, ws: W[]][] = [
   ]],
 ];
 
+// 2027-01-02：一橋の第2問（近代文語文・古文）は、題が5つで、6回のうちに同じ題がもう一度出ていた。阪大型の古文（土佐日記 帰京。アオハルの書き下ろし）を1つ貸す。
+//   一橋の型（選択式5つから2つ＋記述2つ）にそろえるため、記述は4つのうち2つ（現代語訳と、内容の説明）だけを使う。そのまま貸すと、選択式ばかり4問の回になってしまう。
+/** [足す大問, 借りる大問, 借りる題の名前, 使う記述の問いの id, 選択式から選ぶ数] */
+const ERABU: [to: string, from: string, title: RegExp, written: string[], pick: number][] = [
+  ["hitotsubashi-kokugo:2", "handai-kokugo:3", /帰京/, ["k1", "k2"], 2],
+];
+
 export function addNokori(exams: UnivExam[]): UnivExam[] {
   const all = new Map(exams.map((e) => [e.key, e]));
   return exams.map((e) => {
@@ -150,6 +157,15 @@ export function addNokori(exams: UnivExam[]): UnivExam[] {
       const own = src.section.questions.filter((q) => q.type !== "A" && q.answer.kind === "written");
       const more = writtenSec(key, Number(no), "koten", ws[0][1], "", "", undefined, ws).section.questions;
       add.push({ ...src, tag: to, section: { ...src.section, id: `${key}-koten-${src.section.id}`, lead: model.section.lead, pick: undefined, questions: [...own, ...more].map((q) => ({ ...q, id: `${key}-${q.id}` })) as typeof own } });
+    }
+    for (const [to, from, title, written, pick] of ERABU) {
+      const key = to.split(":")[0];
+      if (key !== e.key) continue;
+      const src = all.get(from.split(":")[0])?.pool.find((p) => p.tag === from && title.test(p.section.title ?? ""));
+      const model = e.pool.find((p) => p.tag === to);
+      const questions = src?.section.questions.filter((q) => q.type !== "A" && (q.answer.kind !== "written" || written.includes(q.id)));
+      if (!src || !model || !questions || questions.filter((q) => q.type !== "A" && q.answer.kind === "written").length !== written.length) throw new Error(`nokori-tasu: ${to} に貸す題が見つからない`);
+      add.push({ ...src, tag: to, section: { ...src.section, id: `${key}-erabu-${src.section.id}`, lead: model.section.lead, pick, questions: questions.map((q) => ({ ...q, id: `${key}-${q.id}` })) as typeof questions } });
     }
     return add.length ? { ...e, pool: [...e.pool, ...add] } : e;
   });

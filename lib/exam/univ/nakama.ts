@@ -38,6 +38,7 @@ const GROUPS: { in?: M[]; from: M[]; kinds?: string[] }[] = [
   { from: ["todai-chigaku:2", "hokudai-chigaku:2", "kobe-chigaku:3", "kyushu-chigaku:2", "nagoya-chigaku:2", "tohoku-chigaku:2"] },
   { from: ["todai-chigaku:1", "hokudai-chigaku:3", "kyushu-chigaku:3", "kyodai-chigaku:1", "tohoku-chigaku:3"] },
   { from: ["kobe-chigaku:2", "kyodai-chigaku:4", ["hokudai-chigaku:1", /マグマ/]] },
+  { in: ["kyodai-chigaku:4"], from: [["kyushu-chigaku:1", /カルデラ/]] }, // 2027-01-02：題が5つ → 6つ（火山とマグマの題を、もう1つ借りる）
   { from: ["nagoya-chigaku:3", ["hokudai-chigaku:3", /歴史/], ["kobe-chigaku:2", /歴史/], ["todai-chigaku:3", /地層/]] },
   // 地理
   { from: ["todai-chiri:1", "hokudai-chiri:1", "kyushu-chiri:1", "nagoya-chiri:1", "kyodai-chiri:2"] },
