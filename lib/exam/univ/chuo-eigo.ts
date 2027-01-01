@@ -238,6 +238,13 @@ const T2: ExamPoolSection[] = [
       "It has been 期間 since S 過去形",
       [["時の表現", "「～してから10年」＝{{It has been ten years since}} the accident {{happened}}（since 節は過去形）。"], ["否定", "「いまだに～ない」は {{still}} を否定の前に置き、still have not forgotten とする。"]]),
   ]),
+  // 2027-01-02：6回のうちに同じ題がもう一度出ないように、1つ足す（書き下ろし）
+  X(2, "ei-notuntil", WABUN, "和文英訳（健康のありがたさ）", L2, "健康を失ってはじめて、私たちはそのありがたさに気づく。", undefined, [
+    wr("e", 2, WABUN, "上の日本文を英語に訳せ。\n書き出し：It\n使う語：（until, lose, realize）", "It is not until we lose our health that we realize how valuable it is.",
+      [["It is not until ～ that …（～してはじめて…する）", 5, ["It is not until"]], ["we lose our health（健康を失う）を、現在形で書いている", 5, ["lose our health", "lose"]], ["realize how valuable it is / realize its value（ありがたさに気づく）", 5, ["realize"]]],
+      "It is not until ～ that …＝～してはじめて…",
+      [["構文", "「～してはじめて…する」＝{{It is not until}} ～ {{that}} …。until のあとは、ふつうの語順。"], ["内容", "「ありがたさ」＝{{how valuable it is}} / its value。いつも成り立つことなので、現在形で書く。"]]),
+  ]),
 ];
 
 // =====================================================================

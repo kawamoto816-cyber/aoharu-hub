@@ -1,7 +1,7 @@
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
 import { b, c, u, G, V2000, JUKU, KAIWA, type D, type Four, type Text } from "./kankan-eigo-kit";
-import { f } from "./kankan-eigo-talk";
+import { f, od } from "./kankan-eigo-talk";
 
 // 私大の英語に足す題（2027-01-02〜）。6回のうちに同じ題がもう一度出る大問のための、書き下ろしの英文。
 // ここに置く理由：kankan-eigo-read.ts の READ に足すと、中堅私大の型（chuken-eigo.ts）が READ の「何番めか」で大問を割りふっているので、
@@ -16,6 +16,7 @@ import { f } from "./kankan-eigo-talk";
 //     アメリカとカナダでは、Letter（216×279 mm）がふつう。どれも、ケンブリッジ大学計算機研究所の Markus Kuhn「International standard paper sizes」で 2027-01-01 に確かめた
 //   plants（会話文）… 人物は架空。事実はふくまない
 //   TASU_GRAM（文法・語法16問）… 例文はすべて書き下ろし。これまでの文法の問い（kankan-eigo-talk.ts・chuken-eigo-gram.ts）と、文も、ねらいも重ならないものにした
+//   TASU_SEIJO（語句整序7問）… 例文はすべて書き下ろし
 
 const LR = "次の英文を読み、問いに答えよ。";
 const t = (id: string, d: D, options: Four, why: Four, point: string, ...st: string[]) => b(id, d, KAIWA, options, why, point, ...st);
@@ -154,3 +155,17 @@ const S = (univ: string, n: number, id: string, title: string, questions: Questi
 export const TASU_GRAM_KWANSEI: ExamPoolSection[] = [S("kwansei-eigo", 3, "ge", "文法・語法（5）", TASU_GRAM.slice(6, 16))];
 /** 立命館 第4問に足す節（8問ずつ） */
 export const TASU_GRAM_RITSUMEI: ExamPoolSection[] = [S("ritsumei-eigo", 4, "ge", "文法・語法（5）", TASU_GRAM.slice(0, 8)), S("ritsumei-eigo", 4, "gf", "文法・語法（6）", TASU_GRAM.slice(8, 16))];
+
+/**
+ * 語句整序（7問）。文も、ねらいも、これまでの整序の問い（chuken-eigo-gram.ts の C_SEIJO・kankan-eigo-talk.ts の SEIJO_KWANSEI）と重ならないものにした。
+ * 使う所：法政 第3問（march-tasu.ts の DRILL・前の5問）／中堅私大の型の整序の大問（東洋 第5問 など。chuken-eigo.ts の SEIJO_ALL の最後）
+ */
+export const TASU_SEIJO: Question[] = [
+  od("t1", 2, G("kanfuku"), "「どんなに忙しくても、朝食はぬかないほうがいい。」", ["No matter", "how busy", "you are", "you should", "not skip", "breakfast"], "No matter how 形容詞 S V", "ゆずる部分|{{No matter how busy}} you are。", "主節|you should {{not skip}} breakfast。"),
+  od("t2", 2, G("domeishi"), "「その知らせを聞いて、彼女は泣かずにはいられなかった。」", ["She", "could not", "help", "crying", "when she heard", "the news"], "cannot help ～ing＝～せずにはいられない", "骨組み|She could not {{help crying}}。", "時|{{when she heard}} the news。"),
+  od("t3", 2, G("domeishi"), "「この機械の使い方を教えていただけませんか。」", ["Would you", "mind", "showing", "me", "how to use", "this machine"], "Would you mind ～ing?／how to do", "たのむ形|Would you mind {{showing}} me ～?", "使い方|{{how to use}} this machine。"),
+  od("t4", 3, G("setsuzokushi"), "「私たちが駅に着くとすぐに、雨がふりはじめた。」", ["We had", "no sooner", "arrived at", "the station", "than", "it began", "to rain"], "had no sooner 過去分詞 than ～", "前半|We had {{no sooner}} arrived at the station。", "後半|{{than}} it began to rain（こちらは過去形）。"),
+  od("t5", 2, G("bunkei"), "「私は、毎朝30分歩くことにしている。」", ["I", "make", "it", "a rule", "to walk", "for thirty minutes every morning"], "make it a rule to do（it＝to 以下）", "形式目的語|make {{it}} a rule。", "本当の目的語|{{to walk}} for thirty minutes ～。"),
+  od("t6", 2, G("kateiho"), "「彼女は、まるで何も起こらなかったかのようにふるまった。」", ["She", "behaved", "as if", "nothing", "had", "happened"], "as if S had 過去分詞＝まるで～したかのように", "骨組み|She behaved {{as if}} ～。", "時|ふるまうより{{前}}のこと → had happened。"),
+  od("t7", 3, G("kanryo"), "「その橋は、来年の春までに完成しているだろう。」", ["The bridge", "will", "have been", "completed", "by", "next spring"], "will have been 過去分詞 by ～", "未来完了|{{will have}}＋過去分詞。", "受け身|橋は{{完成される}} → have been completed。"),
+];
