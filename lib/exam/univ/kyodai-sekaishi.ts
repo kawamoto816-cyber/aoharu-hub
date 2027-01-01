@@ -1,5 +1,6 @@
 import type { UnivExam } from "./types";
 import { KYODAI_SEKAISHI_TASU } from "./rekishi-ronjutsu-tasu";
+import { KYODAI_SEKAISHI_GO4 } from "./kyodai-sekaishi-tasu-2027";
 import type { ExamPoolSection } from "../pool/types";
 import type { Difficulty, QuestionB, QuestionC, Skill } from "@/lib/moshi/types";
 
@@ -1362,5 +1363,5 @@ export const U_KYODAI_SEKAISHI: UnivExam = {
     { title: "第3問　欧米史の論述（300字）", lead: LEAD_RON, count: [1, 1], mix: [0, 0.4, 0.6], points: 20, prefer: "material", poolTag: TAG3 },
     { title: "第4問　欧米史の語句と短い論述", lead: LEAD_GO, count: [8, 8], mix: [0, 0.4, 0.6], points: 30, prefer: "material", poolTag: TAG4 },
   ],
-  pool: [...S1, ...S2, ...S3, ...S4, ...KYODAI_SEKAISHI_TASU],
+  pool: [...S1, ...S2, ...S3, ...S4, ...KYODAI_SEKAISHI_TASU, ...KYODAI_SEKAISHI_GO4],
 };
