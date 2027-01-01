@@ -2,6 +2,7 @@ import { b, c, u, G, JUKU, V2000, pickUniv, type Text } from "./kankan-eigo-kit"
 import { READ } from "./kankan-eigo-read";
 import { GRAM_KWANSEI, GRAM_RITSUMEI, SEIJO_KWANSEI, TALK } from "./kankan-eigo-talk";
 import { CHUKEN_READ } from "./chuken-eigo-read";
+import { TASU_READ } from "./eigo-tasu-2027";
 import { C_GRAM, C_SEIJO, C_VOCAB } from "./chuken-eigo-gram";
 import type { ExamPoolSection } from "../pool/types";
 import type { Question } from "@/lib/moshi/types";
@@ -274,6 +275,38 @@ I do not intend to throw my photographs away. But once a year I have begun to ch
       c("c7", 3, "最終段落で、筆者が年に一度していることのねらいとして最も適切なものを選べ。", ["to understand the year by deciding which few pictures matter most", "to make more space for new photographs", "to sell the best pictures of the year", "to prove that printing is cheaper than storing"], ["20枚を選ぶことで、その年が何だったかがわかる。", "場所をあけるためではない（すてるつもりはない）。", "売る話ではない。", "費用の話ではない。"], "I know what the year was", "すること|{{20枚}}を選んで、箱に入れる。", "得るもの|その年が{{何だったか}}。"),
     ],
   },
+  {
+    id: "simpleq", title: "かんたんな問い", ptitle: "In Praise of the Simple Question",
+    uses: [{ univ: K, n: 3, lead: LF, ask: ["u1", ...CONT] }],
+    body: `In a meeting of twelve experienced engineers, a new employee raises her hand. "I am sorry," she says, "but why does the report have to be printed and signed by three people?" There is a short silence. Someone smiles. The honest answer, which takes a moment to [[b1:emerge]], is that nobody in the room knows. The practice is older than any of them, and the reason for it left the company long ago with the people who invented it.
+
+Simple questions are rare, and <<u1:the reason has little to do with intelligence>>. It has to do with price. To ask why a thing is done is to admit that one does not know, and in most workplaces ignorance is expensive. The newcomer fears that she will look slow; the old hand fears it [[b2:even more]], since he is supposed to have known for years. So each person waits for someone else to ask, and the question dies in twelve throats at once.
+
+There is a further difficulty, which affects experts in particular. To become skilled at anything is to stop noticing most of what one does. A good driver no longer thinks about the pedals, and a good accountant no longer sees the form that she has filled in ten thousand times. This is what makes skill fast. It is also what makes skill [[b3:blind]], for what is no longer noticed can no longer be questioned. The person best placed to see a strange custom is often the person who arrived last week.
+
+It does not follow that every old practice is foolish. Some of them are fences built by people who had met the bull. Before pulling one down, it is wise to find out why it was put up, and sometimes the simple question receives a good answer: the three signatures exist because, years ago, one signature was forged. Then the question has still done its work. What was obeyed out of habit is now obeyed for a reason, and a rule that is understood is [[b4:followed]] differently from one that is only feared.
+
+How, then, can an organization hear its simple questions? Not by announcing that "there are no stupid questions," a sentence that everybody has heard and nobody believes. What people watch is what happens to the last person who asked. If she was thanked, others will follow. If she was laughed at, <<u2:the lesson will be learned by everyone in the room>>, and it will be learned [[b5:for good]].
+
+The engineers, as it happened, stopped printing the report. Nothing went wrong. It had taken twelve clever people a very long time to save themselves an hour a week, and what it had finally [[b6:required]] was not cleverness at all.`,
+    qs: [
+      b("b1", 2, V2000, ["emerge", "expire", "explode", "exchange"], ["正直な答えが「出てくる」までに、少し時間がかかる。", "「期限が切れる」では意味が合わない。", "「爆発する」では意味が合わない。", "「交換する」では意味が合わない。"], "短い沈黙のあとに、答えがどうなるか", "沈黙|だれも、すぐには{{答えない}}。", "そのあと|本当の答えが{{出てくる}}。"),
+      b("b2", 2, JUKU, ["even more", "no longer", "at least", "by far"], ["何年も前から知っているはずの人は、「なおさら」おそれる。", "「もはや～ない」では、since 以下と合わない。", "「少なくとも」では、since 以下とつながらない。", "by far は、最上級や比較級を強める語で、この位置には置けない。"], "since 以下が、より強くおそれる理由", "新人|にぶく{{見える}}のがこわい。", "古い人|知っている{{はず}}なので、なおさら。"),
+      b("b3", 3, V2000, ["blind", "slow", "cheap", "honest"], ["気づかなくなったことは、問えない。熟練は、速くするが「見えなく」もする。", "「おそく」では、直前の fast と逆になる。", "「安く」では、for 以下とつながらない。", "「正直に」では、for 以下とつながらない。"], "It is also what makes skill ～, for …", "熟練|していることに{{気づかなく}}なる。", "だから|{{問う}}ことができない。"),
+      b("b4", 2, V2000, ["followed", "forgotten", "forbidden", "forgiven"], ["わかっている決まりは、おそれているだけの決まりとは、ちがったふうに「守られる」。", "「忘れられる」では、differently from とつながらない。", "「禁じられる」では意味が合わない。", "「ゆるされる」では意味が合わない。"], "obeyed の言いかえ", "前|習慣で{{従っていた}}。", "今|理由をわかって{{従う}}。"),
+      b("b5", 3, JUKU, ["for good", "for nothing", "for a change", "for instance"], ["for good「ずっと・永久に」。笑われたのを見た人は、もう、たずねない。", "「むだに」では意味が合わない。", "「気分を変えて」では意味が合わない。", "「たとえば」では文が終われない。"], "for good＝永久に", "見たこと|たずねた人が{{笑われた}}。", "学ぶこと|たずねないほうが{{安全}}だ。"),
+      b("b6", 2, V2000, ["required", "refused", "repeated", "regretted"], ["最後に「必要だった」のは、かしこさではなく、たずねることだった。", "「ことわった」では意味が合わない。", "「くり返した」では意味が合わない。", "「後悔した」では意味が合わない。"], "not cleverness at all＝かしこさではなかった", "12人|みんな{{かしこい}}。", "足りなかったもの|{{たずねる}}こと。"),
+      c("u1", 2, "下線部§の内容として最も適切なものを選べ。", ["It is not a lack of cleverness that keeps people from asking simple questions.", "Intelligent people never need to ask questions.", "Simple questions are asked only by people who are not clever.", "Nobody knows why simple questions are rare."], ["理由は、かしこさではなく、「値段」（知らないとみとめることの代価）にある。", "たずねる必要がない、とは述べていない。", "かしこくない人だけがたずねる、とは述べていない。", "理由は、すぐあとで説明されている。"], "little to do with A ⇔ to do with B", "A|{{かしこさ}}。", "B|{{値段}}（知らないとみとめる代価）。"),
+      c("u2", 2, "下線部§の the lesson とは何か。最も適切なものを選べ。", ["that it is safer not to ask simple questions", "that reports must be signed by three people", "that newcomers should always be thanked", "that laughing is good for a team"], ["たずねた人が笑われるのを見ると、みんな、たずねなくなる。", "署名の数のことではない。", "感謝された場合は、ほかの人も続く、という話。", "そのような記述はない。"], "thanked ⇔ laughed at", "感謝|ほかの人も{{たずねる}}。", "笑う|みんな、{{たずねなくなる}}。"),
+      c("c1", 2, "第1段落で、新入社員の問いに、だれもすぐに答えられなかったのはなぜか。", ["The practice had gone on for so long that no one present knew why it had begun.", "The engineers were too busy to listen to her.", "The reason was a secret that could not be told to newcomers.", "The report had never actually been printed."], ["そのやり方は、そこにいるだれよりも古く、理由は、始めた人たちといっしょに会社を去った。", "聞いていなかったのではない。", "秘密だったのではない。", "印刷されていた。"], "The practice is older than any of them", "やり方|だれよりも{{古い}}。", "理由|知っている人は、もう{{いない}}。"),
+      c("c2", 2, "第2段落によると、かんたんな問いが出にくいのはなぜか。", ["Asking shows that one does not know, and that can make a person look bad.", "Most workers are not interested in their jobs.", "Companies forbid questions during meetings.", "Simple questions take too long to answer."], ["なぜかをたずねることは、知らないとみとめることで、職場では、その代価が高い。", "仕事への関心の話ではない。", "禁じている、とは述べていない。", "答えにかかる時間の話ではない。"], "ignorance is expensive", "たずねる|知らないと{{みとめる}}こと。", "代価|にぶく見える・知っている{{はず}}なのに、と思われる。"),
+      c("c3", 2, "第2段落で、経験の長い人について述べられていることを選べ。", ["He is even more afraid to ask, because he is expected to know already.", "He asks more questions than the newcomer does.", "He knows the answer but refuses to tell it.", "He has forgotten how to speak in meetings."], ["何年も前から知っているはずなので、なおさらおそれる。", "たずねない。", "答えを知っている、とは述べていない。", "そのような記述はない。"], "the old hand＝経験の長い人", "新人|{{おそれる}}。", "古い人|{{なおさら}}おそれる。"),
+      c("c4", 2, "第3段落で、筆者は、熟練についてどのように述べているか。", ["It lets people work quickly but stops them from noticing what they do.", "It makes people notice every detail of their work.", "It is useful only when people drive cars.", "It can be gained in a single week."], ["気づかなくなることが、速さを生み、同時に、見えなくもする。", "気づかなくなる、とある。", "運転は例の1つ。", "先週来た人は、熟練した人ではない。"], "fast（よい面）と、もう1つの面", "よい面|{{速い}}。", "こまる面|気づかないので、{{問えない}}。"),
+      c("c5", 2, "第4段落で、古いやり方について、筆者が述べていることを選べ。", ["Some have good reasons, so one should find out why they exist before ending them.", "All of them are foolish and should be ended at once.", "None of them can ever be explained.", "They should be obeyed without being understood."], ["さくをこわす前に、なぜ立てられたかを調べるのが、かしこい。", "どれもおろかだ、ということにはならない、とある。", "よい答えが返ってくることもある。", "わかって従うことを、よいとしている。"], "It does not follow that ～＝～ということにはならない", "さく|{{牛}}に出会った人が立てたものもある。", "こわす前に|{{なぜ}}立てたかを調べる。"),
+      c("c6", 2, "第5段落によると、人々が問いをたずねるかどうかを決めるものは何か。", ["what happened to the person who last asked a question", "an announcement that no question is stupid", "the number of people in the room", "the age of the organization"], ["What people watch is what happens to the last person who asked に合う。", "その文は、だれも信じていない、とある。", "人数の話ではない。", "組織の古さの話ではない。"], "Not by A. What people watch is B", "A|「ばかな問いはない」という{{宣言}}。", "B|前にたずねた人が、{{どうなったか}}。"),
+      c("c7", 3, "最終段落から読み取れることとして最も適切なものを選べ。", ["What the group had lacked was not ability but someone willing to ask.", "The engineers were not clever enough to do their jobs.", "Stopping the practice caused serious trouble.", "The new employee was asked to leave the company."], ["必要だったのは、かしこさではなかった、とある。", "12人は、かしこい人たち、とある。", "何も起きなかった。", "そのような記述はない。"], "required was not cleverness＝かしこさではなかった", "あったもの|{{かしこさ}}。", "なかったもの|たずねる{{人}}。"),
+    ],
+  },
 ];
 
 /** 早稲田・慶應・上智に足す題 */
@@ -285,14 +318,14 @@ const RK = "rikadai-eigo";
 const LR = "次の英文を読み、問いに答えよ。";
 const LQ = "次の英文を読み、空所に入る最も適切なものを選べ。また、下線部が指す内容などに関する問いに答えよ。";
 const LT = "次の対話文を読み、空所に入る最も適切なものを選べ。";
-const pickId = (id: string) => { const t = [...READ, ...TALK, ...CHUKEN_READ].find((x) => x.id === id); if (!t) throw new Error(id); return t; };
+const pickId = (id: string) => { const t = [...READ, ...TALK, ...CHUKEN_READ, ...TASU_READ].find((x) => x.id === id); if (!t) throw new Error(id); return t; };
 const put = (id: string, univ: string, n: number, ask: string[], lead: string, unit?: string): Text => ({ ...pickId(id), uses: [{ univ, n, ask, lead, ...(unit ? { unit } : {}) }] });
 const READ8 = ["u1", "u2", "c1", "c2", "c3", "c4", "c5", "u3"];
 const TASU: Text[] = [
-  put("bitter", GK, 1, ["u1", "u2", "c1", "c2", "c3", "c4", "c5", "c6"], LR), put("dord", GK, 1, ["u1", "u2", "c1", "c2", "c3", "c4", "c5", "c6"], LR), put("queue", GK, 1, READ8, LR),
+  put("bitter", GK, 1, ["u1", "u2", "c1", "c2", "c3", "c4", "c5", "c6"], LR), put("dord", GK, 1, ["u1", "u2", "c1", "c2", "c3", "c4", "c5", "c6"], LR), put("queue", GK, 1, READ8, LR), put("stone", GK, 1, READ8, LR),
   put("light", GK, 2, ["b1", "b2", "b3", "b4", "u1", "u2", "c2", "c5"], LQ), put("free", GK, 2, ["b1", "b2", "b3", "b4", "u1", "u2", "c2", "c5"], LQ), put("stranger", GK, 2, ["b1", "b2", "b3", "b4", "u1", "u2", "c3", "c5"], LQ),
   put("lost", GK, 3, FILL, LT, "h-eng-vocab-kaiwa"), put("interview", GK, 3, FILL, LT, "h-eng-vocab-kaiwa"), put("roommate", GK, 3, FILL, LT, "h-eng-vocab-kaiwa"),
-  put("moss", RK, 1, READ8.slice(0, 7), LR), put("seeds", RK, 1, ["u1", "u2", "u3", "c1", "c3", "c4", "c5"], LR), put("bitter", RK, 1, ["u1", "u2", "u3", "c1", "c2", "c3", "c5"], LR),
+  put("moss", RK, 1, READ8.slice(0, 7), LR), put("seeds", RK, 1, ["u1", "u2", "u3", "c1", "c3", "c4", "c5"], LR), put("bitter", RK, 1, ["u1", "u2", "u3", "c1", "c2", "c3", "c5"], LR), put("stone", RK, 1, READ8.slice(0, 7), LR),
   put("sleepbird", RK, 2, ["b1", "b2", "b3", "b5", "u2", "c3", "c4"], LQ), put("dord", RK, 2, ["b1", "b2", "b3", "b4", "u1", "u3", "c3"], LQ), put("queue", RK, 2, ["b1", "b2", "b4", "b6", "u1", "c2", "c3"], LQ),
 ];
 
