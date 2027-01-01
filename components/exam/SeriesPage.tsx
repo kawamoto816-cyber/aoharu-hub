@@ -4,6 +4,8 @@ import { SeriesBoard, type BoardSubject } from "@/components/exam/SeriesBoard";
 import { assemble, EXAM_HOME, examSpec, getMode, NOTICE_COMMON } from "@/lib/exam";
 import { SERIES, type Series } from "@/lib/exam/series";
 import { KeepNote } from "@/components/plus/KeepNote";
+import { PvCard } from "@/components/pv/PvCard";
+import type { PvId } from "@/lib/pv/list";
 
 // 「公立高校入試模試」「共通テスト模試」のページの中身 (サーバー側)。教科ごとの仕様を読み、第1回のシードで組めるかを見る。
 
@@ -20,7 +22,7 @@ export function seriesSubjects(id: Series["id"]): BoardSubject[] {
   });
 }
 
-export function SeriesPage({ id, lead, howto, sumLabel, extra }: { id: Series["id"]; lead: string; howto: string[]; sumLabel?: string; extra?: React.ReactNode }) {
+export function SeriesPage({ id, lead, howto, sumLabel, extra, pv }: { id: Series["id"]; lead: string; howto: string[]; sumLabel?: string; extra?: React.ReactNode; /** 受け方の動画（あるときだけ、3つの手順の下に出す） */ pv?: PvId }) {
   const s = SERIES[id];
   const m = getMode(s.mode)!;
   return (
@@ -38,6 +40,7 @@ export function SeriesPage({ id, lead, howto, sumLabel, extra }: { id: Series["i
           </li>
         ))}
       </ol>
+      {pv && <PvCard id={pv} place={`moshi_${id}`} compact className="mt-3 max-w-[420px]" />}
       <SeriesBoard series={id} subjects={seriesSubjects(id)} sumLabel={sumLabel} />
       {extra}
       <aside aria-label="ご注意" className="mt-6 max-w-[720px] rounded-[14px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] p-4 text-[12.5px] leading-relaxed text-[#3A3D55]">

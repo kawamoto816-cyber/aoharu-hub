@@ -8,6 +8,7 @@ import { paidWatch } from "@/lib/station/paid";
 import type { StartPrice } from "@/lib/toc/start-price";
 import type { PriceMapData } from "@/lib/toc/price-map";
 import { OnePage } from "@/components/toc/OnePage";
+import { PvCard } from "@/components/pv/PvCard";
 import { PriceMap } from "@/components/toc/PriceMap";
 
 // /start の「無料でできること・有料でできること」の表と、有料の選び方。A・B・C どの案でも同じものを出す。
@@ -160,7 +161,10 @@ function SmallTable({ t }: { t: Small }) {
 function NewPrice({ price, map }: { price: StartPrice; map: PriceMapData }) {
   return (
     <>
-      <OnePage face="start" d={map} className="mt-8" />
+      <OnePage face="start" d={map} className="mt-8">
+        {/* 使い方の動画（はじめての1単元。値段は出てこない） */}
+        <PvCard id="unit" place="start" />
+      </OnePage>
       <section aria-label="料金のしくみ" id="ryokin" className="mt-8 scroll-mt-4">
         <PriceMap d={map} face="start" />
         <details className="mt-3 rounded-[14px] border-[1.5px] border-dashed border-[#15172B] bg-[#FFFBE6] px-3.5 py-1">

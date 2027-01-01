@@ -7,6 +7,7 @@ import { CopyBox } from "@/components/season/CopyBox";
 import { LECTURES } from "@/lib/lecture";
 import { LINK_GUIDE } from "@/lib/season/flags";
 import { Poster, type PosterStep } from "@/components/toc/OnePage";
+import { PvCard } from "@/components/pv/PvCard";
 import { TeacherPriceMap } from "@/components/toc/TeacherPriceMap";
 import { FigHandout, FigPick, FigReport, FigRoster, FigScore, FigThree } from "@/components/toc/figs";
 import { TRIAL } from "@/lib/donyu/content";
@@ -86,7 +87,10 @@ export default function Page() {
           steps={STEPS}
           wide
           foot={`1〜4は、申し込みなし・0円です（のせるときは、出典を書いてください）。5・6は「${PLAN_NAME}」（生徒1人 月${MIN_SEAT}円から・先生は無料）。${TRIAL.days}日間の無料お試しがあります。`}
-        />
+        >
+          {/* 先生むけの動画（配る・映す・教室版） */}
+          <PvCard id="sensei" place="sensei" />
+        </Poster>
       </div>
 
       {/* 料金のしくみ（図） */}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { StationShell } from "@/components/station/StationShell";
 import { AoharuRoom } from "@/components/station/AoharuRoom";
 import { MimamoriToday } from "@/components/station/MimamoriToday";
+import { PvCard } from "@/components/pv/PvCard";
 import { JISHU } from "@/lib/station/brand";
 import { jishuNow } from "@/lib/station/preview";
 import { TOC_LIVE } from "@/lib/toc/flags";
@@ -71,6 +72,8 @@ export default function Page() {
         <p className="m-0 mt-2 text-[12px] font-bold leading-relaxed text-[#3A3D55]">
           無料の自習室です。ほかの人に見えるのは、ニックネームと「集中中」の表示、ポイントなどの数字だけ。声・映像・チャットはありません。本名・学校名・連絡先はニックネームに書かないでください。
         </p>
+        {/* 使い方の動画（31秒。値段は出てこない） */}
+        <PvCard id="room" place="room" className="mt-3 max-w-[420px]" />
       </section>
     </StationShell>
   );

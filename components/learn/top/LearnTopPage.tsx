@@ -8,6 +8,7 @@ import { SeasonLand } from "@/components/season/SeasonLand";
 import { TrackedLink } from "@/components/TrackedLink";
 import { topBooks, topCounts, topShelves } from "@/lib/learn/top";
 import { PlusHomeBar } from "@/components/plus/PlusHomeBar";
+import { PvCard } from "@/components/pv/PvCard";
 import { PLUS } from "@/lib/plus/config";
 import { TOC_LIVE } from "@/lib/toc/flags";
 import { Covers } from "./Covers";
@@ -100,6 +101,8 @@ export function LearnTopPage({ place }: { place: "live" | "v2_preview" }) {
             </li>
           ))}
         </ul>
+        {/* 全体を28秒で（動画。値段は出てこない） */}
+        <PvCard id="cm" place="learn_top" className="mt-3 sm:max-w-[420px]" />
       </section>
 
       {/* この本棚のこと：数と、つくっている人（数字は教材のデータから数える） */}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { SansuHome } from "@/components/sansu/SansuHome";
 import { STEP_COUNT } from "@/lib/sansu/steps";
+import { PvCard } from "@/components/pv/PvCard";
 
 // /learn/sansu: AOHARU MATH 小学校「小学算数 計算○段」。中学数学 計算50段 (/learn/math) と同じしくみ。
 // 問題はプログラムで毎回作り、その場で採点する (AI は使わない)。登録なし・無料。進み具合はこの端末に保存。
@@ -25,6 +26,7 @@ export default function SansuTop() {
       <p className="mb-0 mt-2 max-w-[720px] text-[16px] leading-relaxed text-[#3A3D55]">
         10問ずつ、その場で まるつけ。まちがえた問題は、満点になるまで 解き直します。解き直しなしで満点、しかも目標の時間内なら合格。2セット続けて合格すると、次の段へ進めます。問題は毎回ちがう数で作られるので、何度でも練習できます。登録なし・無料。
       </p>
+      <PvCard id="sho" place="sansu" compact className="mt-3 max-w-[420px]" />
       <div className="mt-6">
         <SansuHome />
       </div>

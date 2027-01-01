@@ -7,6 +7,7 @@ import { SceneCard } from "@/components/toc/SceneCard";
 import { TrackedLink } from "@/components/TrackedLink";
 import { trackEvent } from "@/lib/analytics";
 import { OnePage } from "@/components/toc/OnePage";
+import { PvCard } from "@/components/pv/PvCard";
 import { PriceMap } from "@/components/toc/PriceMap";
 import type { PriceMapData } from "@/lib/toc/price-map";
 import { GRADES, isGrade, type Grade, type Scene } from "@/lib/toc/scenes";
@@ -245,6 +246,8 @@ export function ParentsTop({ data }: { data: ParentsTopData }) {
             <p className="m-0 text-[14px] font-black">1 で、お子さんに送る文</p>
             <p className="m-0 mt-1.5 rounded-[12px] border border-[#15172B]/20 bg-[#FBF8EE] px-3 py-2.5 text-[13px] leading-relaxed">{data.message}</p>
             <div className="mt-2.5 grid gap-2 sm:grid-cols-[1fr_1fr_auto] print:hidden">{sendButtons}</div>
+            {/* 保護者の方むけの動画（見守りの流れと値段） */}
+            <PvCard id="oya" place="parents" className="mt-3" />
           </OnePage>
         ) : (
         <div className="rounded-[18px] border-[1.5px] border-[#15172B] bg-[#FFE45C] p-4 sm:p-5 print:bg-white">

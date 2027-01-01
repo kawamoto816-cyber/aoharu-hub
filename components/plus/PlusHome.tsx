@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PvCard } from "@/components/pv/PvCard";
 import { useEffect, useState } from "react";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { PlusRoom } from "@/components/plus/PlusRoom";
@@ -240,6 +241,8 @@ export function PlusHome({ preview, data, oshieru }: { preview: boolean; data: D
           </>
         )}
       </section>
+      {/* 部屋の中を、動画で（36秒。値段は出てこない） */}
+      <PvCard id="plus" place="plus_door" className="mt-4" />
     </div>
   );
 }

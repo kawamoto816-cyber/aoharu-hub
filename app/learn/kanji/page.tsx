@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { KanjiTodayLoader } from "@/components/kanji/KanjiLoaders";
 import { KanjiParkEntry } from "@/components/kanji/KanjiParkEntry";
+import { PvCard } from "@/components/pv/PvCard";
 
 // /learn/kanji: 小学校の漢字1026字。①覚える (カード＋間隔反復) と、読み・書きの4択。登録なし・無料。
 
@@ -19,6 +20,7 @@ export default function KanjiTop() {
       <p className="mb-0 mt-2 max-w-[720px] text-[15px] leading-relaxed text-[#3A3D55]">
         覚える・鍛える・教えるのうち「覚える」。新しい漢字はカードで読み方と言葉を見てから、すぐに4択で読みを確かめます。正解した字は1日後・3日後・7日後…と、忘れかけたころにまた出てきます。しっかり覚えた字は「□に入る漢字はどれ？」の仕上げの問題に。言葉と例文は、その学年までに習う漢字だけで書いています。登録なし・無料、進み具合はこの端末に保存されます。
       </p>
+      <PvCard id="sho" place="kanji" compact className="mt-3 max-w-[420px]" />
       <div className="mt-6">
         <KanjiTodayLoader />
       </div>

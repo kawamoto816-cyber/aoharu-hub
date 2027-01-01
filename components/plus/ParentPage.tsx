@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PvCard } from "@/components/pv/PvCard";
 import { useState } from "react";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { PLUS, PLUS_AI } from "@/lib/plus/config";
@@ -608,6 +609,7 @@ export function ParentPage({ view }: { view: ParentView }) {
             <Figs />
             <Steps />
             <WatchFlow />
+            <PvCard id="oya" place="plus_hogosha_manage" />
           </div>
         </details>
       ) : (
@@ -617,6 +619,9 @@ export function ParentPage({ view }: { view: ParentView }) {
           <Steps mailHref={!view.confirm && view.signedIn && view.account?.ok && !view.account.hasLink ? "#mail" : undefined} />
 
           <WatchFlow />
+
+          {/* 保護者の方むけの動画（見守りの流れ。51秒） */}
+          <PvCard id="oya" place="plus_hogosha" />
         </>
       )}
 
