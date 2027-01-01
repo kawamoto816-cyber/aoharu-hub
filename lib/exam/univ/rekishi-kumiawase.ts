@@ -165,6 +165,7 @@ const UMERU: [to: string, from: string, title: RegExp][] = [
 const KUURAN = /^空欄\s*[（【]?\s*([ア-コ])\s*[）】]?\s*に入る/;
 const ANA = /[（【]\s*[ア-コ]\s*[）】]| [ア-コ] /;
 const bare = (s?: string) => (s ?? "").replace(/^第\d+問　/, "");
+const flat = (s: string) => s.replace(/《[^》]*》/g, "").replace(/\s/g, "");
 
 function umeru(e: UnivExam, all: Map<string, UnivExam>): ExamPoolSection[] {
   return UMERU.filter(([to]) => to.startsWith(`${e.key}:`)).map(([to, from, title]): ExamPoolSection => {
@@ -199,8 +200,13 @@ export function addKumiawase(exams: UnivExam[]): UnivExam[] {
       const model = e.pool.find((p) => p.tag === to);
       if (!src || !model) throw new Error(`rekishi-kumiawase: ${to} に足す題が見つからない`);
       const ron = sec(key, Number(no), "kumi", ws[0][1], "", "", undefined, ws).section.questions as QuestionC[];
-      const base = src.section.questions.filter((q) => q.type !== "A" && q.answer.kind !== "written").map((q) => ({ ...q, type: "B" as const, id: `${key}-kumi-${q.id}` })) as typeof src.section.questions;
-      return { ...src, tag: to, section: { ...src.section, id: `${key}-kumi-${src.section.id}`, lead: model.section.lead, pick: model.section.pick, questions: [...base, ...ron.map((q) => ({ ...q, id: `${key}-${q.id}` }))] } };
+      // 同じ模試のほかの大問の文章・問いに、答えがそのまま出ている語句の問いは、使わない（同じ回に出ると、答えが見えてしまう）。空欄の問いなら、空欄に答えを入れておく (2027-01-02)
+      const others = flat(e.pool.filter((p) => p.tag !== to).flatMap((p) => [...(p.section.material ?? []).map((m) => ("body" in m ? m.body : "")), ...p.section.questions.map((q) => (q.type === "A" ? "" : q.prompt))]).join(""));
+      const leaked = src.section.questions.filter((q) => q.type !== "A" && q.answer.kind === "term" && flat(q.answer.accept[0]).length >= 3 && others.includes(flat(q.answer.accept[0])));
+      const fill = leaked.flatMap((q): [string, string][] => { const m = q.type !== "A" && q.answer.kind === "term" ? q.prompt.match(KUURAN) : null; return m && q.type !== "A" && q.answer.kind === "term" ? [[m[1], q.answer.accept[0]]] : []; });
+      const material = fill.length ? src.section.material?.map((m) => ("body" in m ? { ...m, body: fill.reduce((t, [k, v]) => t.replace(new RegExp(`[（【]\\s*${k}\\s*[）】]| ${k} `, "g"), v), m.body) } : m)) : src.section.material;
+      const base = src.section.questions.filter((q) => q.type !== "A" && q.answer.kind !== "written" && !leaked.includes(q)).map((q) => ({ ...q, type: "B" as const, id: `${key}-kumi-${q.id}` })) as typeof src.section.questions;
+      return { ...src, tag: to, section: { ...src.section, id: `${key}-kumi-${src.section.id}`, lead: model.section.lead, pick: model.section.pick, material, questions: [...base, ...ron.map((q) => ({ ...q, id: `${key}-${q.id}` }))] } };
     });
     return { ...e, pool: [...e.pool, ...add, ...ume] };
   });
