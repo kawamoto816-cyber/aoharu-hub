@@ -155,6 +155,43 @@ export async function postReelToInstagram(
   return { id };
 }
 
+// ---- 画像のカルーセル (「1投稿＝1単元」用。2027-01-01) ----
+// 公式の手順 (developers.facebook.com/docs/instagram-platform/content-publishing):
+//   1) 画像1枚ずつ、is_carousel_item=true でコンテナを作る (説明文は付けられない。alt_text は付けられる)
+//   2) media_type=CAROUSEL・children=コンテナidをカンマでつないだもの・caption で、まとめのコンテナを作る
+//   3) media_publish で公開する
+// 決まり: 画像は JPEG だけ・縦横比は 4:5〜1.91:1・公開の URL に置く。2枚めからは1枚めの縦横比に合わせて切られる。
+// カルーセルは何枚でも「1投稿」と数える (24時間に出せる数の上限がある)。コンテナは24時間で期限が切れる。
+// 取り込み待ちで実行時間を使い切らないよう、まとめのコンテナを作るところまでを1つにして、
+// 状態の確認と公開は reelContainerStatus / publishReelContainer を使う (コンテナの種類によらず同じ)。
+export async function createCarouselContainer(post: { imageUrls: string[]; caption: string; altTexts?: string[] }): Promise<string> {
+  if (post.imageUrls.length < 2 || post.imageUrls.length > 10) throw new Error("Instagram: カルーセルの画像は2〜10枚にしてください");
+  const token = await getToken();
+  const userId = await getUserId(token);
+  const children: string[] = [];
+  for (const [i, imageUrl] of post.imageUrls.entries()) {
+    const alt = post.altTexts?.[i]?.slice(0, 1000);
+    const c = await graph("POST", `/${userId}/media`, {
+      image_url: imageUrl,
+      is_carousel_item: "true",
+      ...(alt ? { alt_text: alt } : {}),
+      access_token: token,
+    });
+    const id = String(c.id ?? "");
+    if (!id) throw new Error(`Instagram: ${i + 1}枚めのコンテナIDが取得できませんでした`);
+    children.push(id);
+  }
+  const parent = await graph("POST", `/${userId}/media`, {
+    media_type: "CAROUSEL",
+    children: children.join(","),
+    caption: post.caption.slice(0, 2200),
+    access_token: token,
+  });
+  const creationId = String(parent.id ?? "");
+  if (!creationId) throw new Error("Instagram: カルーセルのコンテナIDが取得できませんでした");
+  return creationId;
+}
+
 export async function getInstagramPermalink(mediaId: string): Promise<string | null> {
   try {
     const token = await getToken();

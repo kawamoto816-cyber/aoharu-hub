@@ -1,0 +1,100 @@
+# 「1投稿＝1単元」（X・Instagram）の画像を作る。scripts/sns-tangen/run.sh
+#   順番の表（lib/social/tangen-order.ts）の上から、まだ作っていない単元を1回に150個まで。
+#   本番の単元ページ（/learn/lecture/<単元id>）をヘッドレスブラウザで開いて、アプリの画面（図解・要点・ためす・よくあるまちがい）を撮り、
+#   X 用（4枚）と Instagram 用（6枚まで）に組み立てて、Supabase Storage（shorts/tangen/<単元id>/）に置く。
+#   投稿は、サーバー（/internal/social/tangen。Vercel Cron が20分おき）が公式 API で出す。ここは画像を作るだけ。
+#   スケジュール: 6時間おき。872単元がそろったあとは、最初の確認（数秒）だけで終わる。
+#   push でも動く（このファイル・scripts/sns-tangen/・順番の表を変えたとき）。GitHub の定時実行は数時間遅れることがあるので、
+#     入れた日にすぐ作りはじめられるようにするため。作ってある単元は飛ばすので、何度動いても同じ画像を二度は作らない。
+#   手動実行: units に単元idを入れると、その単元だけ作る（空白で区切ると数個）。force=1 で作り直し（授業を直したあとに使う）。
+#   必要な Secrets: CRON_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY（shorts-auto・tsumazuki-video と同じ）
+name: sns-tangen
+on:
+  schedule:
+    - cron: "40 1,7,13,19 * * *" # 10:40 / 16:40 / 22:40 / 04:40 JST
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sns-tangen.yml"
+      - "scripts/sns-tangen/**"
+      - "lib/social/tangen-order.ts"
+  workflow_dispatch:
+    inputs:
+      units:
+        description: "単元id（空なら、順番の表から、まだ作っていない単元）"
+        default: ""
+      max:
+        description: "1回に作る数"
+        default: "150"
+      force:
+        description: "1 にすると、作ってある単元も作り直す"
+        default: "0"
+concurrency:
+  group: sns-tangen
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # 作るものが無いときは、ここで終わる（道具を入れない）
+      - name: What to make
+        id: todo
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          TANGEN_UNITS: ${{ github.event.inputs.units }}
+          TANGEN_MAX: ${{ github.event.inputs.max || '150' }}
+          TANGEN_FORCE: ${{ github.event.inputs.force || '0' }}
+        run: |
+          todo="$(node scripts/sns-tangen/todo.mjs)"
+          echo "作る単元: $(echo "$todo" | wc -w | tr -d ' ')"
+          echo "list=$todo" >> "$GITHUB_OUTPUT"
+      # push のときは、本番に新しい版が出るのを待つ（/internal/social/tangen が、鍵なしで 403 を返すようになるまで。長くて15分）。
+      # 待ちきれなくても先へ進む（単元ページは前からあるので、撮れる）
+      - name: Wait for deploy
+        if: github.event_name == 'push' && steps.todo.outputs.list != ''
+        run: |
+          for i in $(seq 1 45); do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "https://app.bluespring.co.jp/internal/social/tangen" || true)
+            echo "HTTP $code"
+            if [ "$code" = "403" ] || [ "$code" = "401" ]; then break; fi
+            sleep 20
+          done
+      - name: Install deps
+        if: steps.todo.outputs.list != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk > /dev/null
+          npm ci
+          # 撮影と組み立てにだけ使う道具（package.json には入れない）
+          npm install --no-save playwright@1.63.0 tsx@4.23.12 @fontsource/zen-kaku-gothic-new@5.3.2
+          npx playwright install --with-deps chromium
+      - name: Make images
+        if: steps.todo.outputs.list != ''
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TANGEN_TODO: ${{ steps.todo.outputs.list }}
+        run: bash scripts/sns-tangen/run.sh
+      - name: Alert on failure
+        if: failure()
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -sS --max-time 30 -X POST "https://app.bluespring.co.jp/internal/alerts" \
+            -H "Authorization: Bearer $CRON_SECRET" -H "Content-Type: application/json" \
+            --data "{\"key\":\"sns_tangen_images\",\"title\":\"「1投稿＝1単元」の画像づくりが失敗しました\",\"body\":\"実行結果: ${RUN_URL}\",\"action\":\"上のリンクで失敗した単元を確認するか、Claude に「単元の投稿の画像を調べて」と依頼してください。作れた単元は、そのまま投稿に使われます。\"}" || true
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.todo.outputs.list != ''
+        with:
+          name: sns-tangen
+          path: |
+            out/sns-tangen/summary.tsv
+            out/sns-tangen/post/
+          retention-days: 7

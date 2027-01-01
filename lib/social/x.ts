@@ -9,6 +9,7 @@ import { createHmac, randomBytes } from "node:crypto";
 // 3-legged OAuth で認可すれば、そのアカウントのアクセストークンが得られる (xAuthStart / xAuthFinish)。
 
 const TWEETS_URL = "https://api.x.com/2/tweets";
+const MEDIA_UPLOAD_URL = "https://api.x.com/2/media/upload";
 const REQUEST_TOKEN_URL = "https://api.x.com/oauth/request_token";
 const AUTHORIZE_URL = "https://api.x.com/oauth/authorize";
 const ACCESS_TOKEN_URL = "https://api.x.com/oauth/access_token";
@@ -66,8 +67,42 @@ function buildAuthHeader(
   );
 }
 
-export async function postToX(text: string): Promise<{ id: string }> {
+/**
+ * 画像を1枚アップロードして、投稿に付けるための media id を返す (API v2 POST /2/media/upload。2027-01-01)。
+ *   公式の仕様 (docs.x.com/x-api/media/upload-media): media (必須) と media_category (必須。投稿の画像は tweet_image)。
+ *   本文は multipart/form-data (media は生のバイト) か JSON (media は base64)。返るのは data.id (数字の文字列)。
+ *   画像は 5MB まで (JPG / PNG / GIF / WEBP)。1投稿に付けられる画像は4枚まで。
+ * OAuth 1.0a の署名には、multipart と JSON の本文は入れない (入れるのは oauth_* だけ)。
+ */
+export async function uploadImageToX(image: ArrayBuffer, mime = "image/jpeg"): Promise<string> {
   if (!isXConfigured()) throw new Error("X API のキーが設定されていません (X_API_KEY 等)");
+  const auth = () =>
+    buildAuthHeader("POST", MEDIA_UPLOAD_URL, { token: process.env.X_ACCESS_TOKEN!, tokenSecret: process.env.X_ACCESS_SECRET! });
+  const form = new FormData();
+  form.append("media", new Blob([image], { type: mime }), mime === "image/png" ? "image.png" : "image.jpg");
+  form.append("media_category", "tweet_image");
+  let res = await fetch(MEDIA_UPLOAD_URL, { method: "POST", headers: { Authorization: auth() }, body: form });
+  // multipart を受けつけなかったとき (400 / 415) だけ、JSON (base64) でもう一度ためす
+  if (res.status === 400 || res.status === 415) {
+    res = await fetch(MEDIA_UPLOAD_URL, {
+      method: "POST",
+      headers: { Authorization: auth(), "Content-Type": "application/json" },
+      body: JSON.stringify({ media: Buffer.from(image).toString("base64"), media_category: "tweet_image" }),
+    });
+  }
+  const json = (await res.json().catch(() => ({}))) as { data?: { id?: string | number }; detail?: string; title?: string };
+  const id = json.data?.id;
+  if (!res.ok || id === undefined || id === null || !/^[0-9]{1,19}$/.test(String(id))) {
+    throw new Error(`X API media upload ${res.status}: ${json.detail ?? json.title ?? JSON.stringify(json).slice(0, 300)}`);
+  }
+  return String(id);
+}
+
+/** 投稿する。opts.mediaIds に uploadImageToX の id を渡すと、画像つき (4枚まで) で投稿する。 */
+export async function postToX(text: string, opts: { mediaIds?: string[] } = {}): Promise<{ id: string }> {
+  if (!isXConfigured()) throw new Error("X API のキーが設定されていません (X_API_KEY 等)");
+  const mediaIds = opts.mediaIds ?? [];
+  if (mediaIds.length > 4) throw new Error("X: 1投稿に付けられる画像は4枚までです");
   const res = await fetch(TWEETS_URL, {
     method: "POST",
     headers: {
@@ -77,7 +112,7 @@ export async function postToX(text: string): Promise<{ id: string }> {
       }),
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify(mediaIds.length ? { text, media: { media_ids: mediaIds } } : { text }),
   });
   const json = (await res.json().catch(() => ({}))) as { data?: { id?: string }; detail?: string; title?: string };
   if (!res.ok || !json.data?.id) {
