@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JukuNav } from "@/components/juku/JukuNav";
-import { KYOKA_STEPS, SOGO_STAGES, SOGO_TOTAL } from "@/lib/juku/course";
+import { COURSE_NAME, COURSE_TOTAL, KYOKA_STEPS, SOGO_STAGES, SOGO_TOTAL } from "@/lib/juku/course";
 
 // /juku/course：塾・教室の「コースのしおり」の入口（2026-12-25）。
 // 塾のメニューにそのまま載せられるように、進め方・先生が見ること・保護者への案内のひな形までを1か所に置く。
@@ -9,14 +9,14 @@ import { KYOKA_STEPS, SOGO_STAGES, SOGO_TOTAL } from "@/lib/juku/course";
 
 export const metadata: Metadata = {
   title: "コースのしおり｜塾・教室向け｜アオハルOS",
-  description: "塾・教室のコースとしてそのまま使える進め方。総合型選抜コース（全25回）と、教科の個別指導コース。先生向けチュートリアルと、保護者へのご案内のひな形つき。",
+  description: "塾・教室のコースとしてそのまま使える進め方。総合型選抜・推薦対策コース（幹25回＋枝10回）と、教科の個別指導コース。先生向けチュートリアルと、保護者へのご案内のひな形つき。",
   robots: { index: false, follow: false },
 };
 
 const PDFS: { t: string; d: string; f: string }[] = [
   { t: "先生向けチュートリアル ① 教科学習編", d: "生徒の画面と先生の画面の見方を、1枚に。", f: "aoharu-os-tutorial-kyoka" },
   { t: "先生向けチュートリアル ② 総合型選抜編", d: "4つの段階と11のAI、先生の15分の使い方を、1枚に。", f: "aoharu-os-tutorial-sogo" },
-  { t: "総合型選抜コースのしおり", d: "回ごとの進め方・生徒の進み表・保護者へのご案内のひな形（5ページ）。", f: "aoharu-os-course-sogo" },
+  { t: "総合型選抜・推薦対策コースのしおり（幹の25回）", d: "回ごとの進め方・生徒の進み表・保護者へのご案内のひな形（5ページ）。枝の10回と先生カードは、画面のしおりにあります。", f: "aoharu-os-course-sogo" },
   { t: "教科の個別指導コースのしおり", d: "6つのステップ・学習計画表・保護者へのご案内のひな形（3ページ）。", f: "aoharu-os-course-kyoka" },
   { t: "お試しの30日：週ごとの進め方", d: "30日のお試しを、準備と4つの週に分けた進め方（1枚）。", f: "aoharu-os-otameshi-30" },
 ];
@@ -37,9 +37,11 @@ export default function JukuCoursePage() {
         <div className="grid gap-3 sm:grid-cols-2">
           <Link href="/juku/course/sogo" className="flex flex-col rounded-2xl border-[1.5px] border-[#15172B] bg-white p-4 text-[#15172B] no-underline shadow-[3px_3px_0_#1533B8]">
             <span className="text-[12px] font-black text-[#1533B8]">高校生（総合型選抜・学校推薦型選抜）</span>
-            <span className="mt-1 text-[19px] font-black leading-snug">総合型選抜コース　全{SOGO_TOTAL}回</span>
+            <span className="mt-1 text-[19px] font-black leading-snug">
+              {COURSE_NAME}　幹{SOGO_TOTAL}回＋枝{COURSE_TOTAL - SOGO_TOTAL}回
+            </span>
             <span className="mt-2 text-[13px] leading-relaxed text-[#3A3D55]">
-              {SOGO_STAGES.map((s) => s.name).join(" → ")}。11のAIとカードを、回ごとにならべています。
+              {SOGO_STAGES.map((s) => s.name).join(" → ")}。11のAIとカードを、回ごとにならべています。入試方式に合わせて、推薦・活動・直前の枝を足します。回ごとに、先生カード（チェック表・聞くこと）がつきます。
             </span>
             <span className="mt-auto pt-3 text-[13.5px] font-black">開く →</span>
           </Link>
@@ -58,7 +60,7 @@ export default function JukuCoursePage() {
         <div className="rounded-2xl border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
           <h2 className="m-0 text-[17px] font-black leading-snug">生徒さんには、「生徒のページ」を配ります</h2>
           <p className="m-0 mt-1 text-[13.5px] leading-relaxed text-[#3A3D55]">
-            生徒さんが開くのは、先生用のしおりではなく、生徒のページです。総合型選抜コースのつぎの回、教科の単元、よく使うAIを、1か所から開けます。料金や先生用のメニューは出ません。
+            生徒さんが開くのは、先生用のしおりではなく、生徒のページです。総合型選抜・推薦対策コースのつぎの回、教科の単元、よく使うAIを、1か所から開けます。料金や先生用のメニューは出ません。
           </p>
           <p className="m-0 mt-2 select-all break-all rounded-lg border border-[#15172B]/30 bg-white px-3 py-2 font-mono text-[13px]">https://app.bluespring.co.jp/juku/home</p>
           <p className="m-0 mt-1 flex flex-wrap gap-x-5">

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { CourseNext } from "@/components/juku/CourseCheck";
+import { CourseCarry, CourseNext } from "@/components/juku/CourseCheck";
 import { KadaiToday } from "@/components/juku/KadaiToday";
 import { UnitPicker } from "@/components/learn/UnitPicker";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
-import { AIS, SOGO_TELL, SOGO_TOTAL, type AiKey } from "@/lib/juku/course";
-import { sessionTitles } from "@/lib/juku/course-topics";
+import { AIS, COURSE_NAME, COURSE_TOTAL, SOGO_TELL, SOGO_TOTAL, type AiKey } from "@/lib/juku/course";
+import { courseTitles } from "@/lib/juku/course-topics";
 import { PICKER_GRADES, pickerData } from "@/lib/learn/picker";
 import type { StudentKadai } from "@/lib/team-pass/kadai";
 import { coversKyoka, coversSogo, type SeatRole } from "@/lib/team-pass/seats";
@@ -101,17 +101,21 @@ export function JukuHomeView({ state }: { state: JukuHomeState }) {
       {sogo && (
       <section id="sogo" className={`${sec} scroll-mt-4`}>
         <h2 className={h2}>
-          総合型選抜コース <span className="text-[14px] font-bold text-[#3A3D55]">全{SOGO_TOTAL}回</span>
+          {COURSE_NAME}{" "}
+          <span className="text-[14px] font-bold text-[#3A3D55]">
+            幹{SOGO_TOTAL}回＋枝{COURSE_TOTAL - SOGO_TOTAL}回
+          </span>
         </h2>
         <div className={card}>
           <p className="m-0 text-[13.5px] leading-relaxed text-[#3A3D55]">
-            志望理由書・小論文・面接の準備を、1回ずつ進めます。毎回「カードで学ぶ → AIで試す → 先生と確かめる」の順です。
+            志望理由書・小論文・面接の準備を、1回ずつ進めます。毎回「学ぶ → AIで試す → 先生と確かめる」の順です。どの回をやるかは、先生が入試方式に合わせて決めます。
           </p>
           <div className="mt-3">
-            <CourseNext sessions={sessionTitles()} base="/juku/home/sogo" />
+            <CourseNext sessions={courseTitles()} base="/juku/home/sogo" />
           </div>
+          <CourseCarry />
           <Link href="/juku/home/sogo" className={sub}>
-            全{SOGO_TOTAL}回の一覧を見る →
+            回の一覧を見る →
           </Link>
         </div>
       </section>
@@ -201,7 +205,7 @@ export function JukuHomeView({ state }: { state: JukuHomeState }) {
         <p className="mt-4 text-[12.5px] leading-relaxed text-[#5A5D73]">
           先生に見えるのは、あなたが決めた名前と、学習のようす（
           {[
-            sogo ? "添削・面接練習・AIを使った日と回数" : "教科のAIを使った日と回数",
+            sogo ? "添削・面接練習・AIを使った日と回数、コースの回が終わった印と、先生がつけたチェック" : "教科のAIを使った日と回数",
             ...(kyoka ? ["単元ごとの解いた数と正解の割合、単元模試・模試の得点、課題ができたかどうか"] : []),
           ].join("、")}
           ）です。書いた文章の中身、{sogo ? "自己分析のAIで話したこと、" : ""}メールアドレスは、先生には見えません。

@@ -1,4 +1,4 @@
-import { DECKS, SOGO_STAGES, type DeckKey, type SogoSession, type SogoStage } from "./course";
+import { DECKS, SOGO_BRANCHES, SOGO_STAGES, type AiKey, type BranchKey, type DeckKey, type SogoSession, type SogoStage } from "./course";
 import { JIBUN } from "@/lib/learn/jibun";
 import { DAIGAKU } from "@/lib/learn/daigaku";
 import { SHIBORIYUSHO } from "@/lib/learn/shiboriyusho";
@@ -49,3 +49,66 @@ export function warmupCard(no: number): { title: string; href: string } | null {
   const c = cards[(no - 1) % cards.length];
   return c ? { title: c.title, href: `${KYOYO.basePath}/${c.no}` } : null;
 }
+
+// ---- 幹（第1〜25回）と枝（第26〜35回）を、同じ形で引く（2027-01-02）----
+// 枝の回は、カードの章ではなく、いまある教材（図解の教科書・カード・記事・教科の教材）へのリンクをならべる。
+
+export interface CourseSession {
+  no: number;
+  kind: "trunk" | "branch";
+  /** 段階（幹）か、枝 */
+  group: { key: string; label: string; name: string; color: string };
+  title: string;
+  summary: string;
+  ai: AiKey[];
+  aiDo: string;
+  make: string;
+  teacher: string;
+  /** 幹だけ：カードの章 */
+  deck?: DeckKey;
+  chapter?: number;
+  /** 枝だけ：読むもの */
+  read?: { label: string; href: string }[];
+  branch?: BranchKey;
+}
+
+export const COURSE_SESSIONS: CourseSession[] = [
+  ...SOGO_SESSIONS.map(
+    (s): CourseSession => ({
+      no: s.no,
+      kind: "trunk",
+      group: { key: `dankai-${s.stage.no}`, label: `段階${s.stage.no}`, name: s.stage.name, color: s.stage.color },
+      title: s.title,
+      summary: chapterOf(s.deck, s.chapter)?.summary ?? "",
+      ai: s.ai,
+      aiDo: s.aiDo,
+      make: s.make,
+      teacher: s.teacher,
+      deck: s.deck,
+      chapter: s.chapter,
+    }),
+  ),
+  ...SOGO_BRANCHES.flatMap((b) =>
+    b.sessions.map(
+      (s): CourseSession => ({
+        no: s.no,
+        kind: "branch",
+        group: { key: `eda-${b.key}`, label: "枝", name: b.name, color: b.color },
+        title: s.title,
+        summary: s.summary,
+        ai: s.ai,
+        aiDo: s.aiDo,
+        make: s.make,
+        teacher: s.teacher,
+        read: s.read,
+        branch: b.key,
+      }),
+    ),
+  ),
+];
+
+export const courseSession = (no: number) => COURSE_SESSIONS.find((s) => s.no === no) ?? null;
+
+/** ブラウザへ渡す、全部の回の番号と題（並びかえ・「つぎの回」に使う。カードの本文は入れない） */
+export const courseTitles = () => COURSE_SESSIONS.map((s) => ({ no: s.no, title: s.title, group: s.group.name, color: s.group.color, branch: s.kind === "branch" }));
+export type CourseTitle = ReturnType<typeof courseTitles>[number];

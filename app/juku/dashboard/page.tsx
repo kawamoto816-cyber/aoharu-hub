@@ -549,7 +549,13 @@ export default async function JukuDashboardPage({
             href="/juku/course/sogo"
             className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2"
           >
-            総合型選抜コース（全25回）
+            総合型選抜・推薦対策コース（幹25回＋枝10回）
+          </Link>
+          <Link
+            href={`/juku/course/meibo?k=${encodeURIComponent(k!)}`}
+            className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2"
+          >
+            コースの名簿（進み具合とチェック）
           </Link>
           <Link
             href="/juku/course/kyoka"

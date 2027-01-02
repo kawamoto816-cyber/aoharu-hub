@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 
 // 塾・教室の先生用の共通メニュー（2026-12-26）。
 // ダッシュボード・コースのしおり・生徒のページ・料金を、先生用のどのページからも行き来できるようにする。
@@ -43,11 +43,12 @@ export function replaceSavedKey(before: string, after: string) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-export type JukuNavHere = "dashboard" | "kadai" | "course" | "home" | "ryokin";
+export type JukuNavHere = "dashboard" | "kadai" | "meibo" | "course" | "home" | "ryokin";
 
 const ITEMS: { key: JukuNavHere; label: string; href: string }[] = [
   { key: "dashboard", label: "ダッシュボード", href: "/juku/dashboard" },
   { key: "kadai", label: "課題", href: "/juku/kadai" },
+  { key: "meibo", label: "コースの名簿", href: "/juku/course/meibo" },
   { key: "course", label: "コースのしおり", href: "/juku/course" },
   { key: "home", label: "生徒のページ", href: "/juku/home" },
   { key: "ryokin", label: "料金・お見積もり", href: "/juku/mitsumori" },
@@ -62,7 +63,7 @@ export function JukuNav({ here, k }: { here?: JukuNavHere; /** いま開いて�
       <span className="flex-none rounded-md bg-[#1533B8] px-2 py-1 text-[11px] font-black text-white">先生用</span>
       {ITEMS.map((x) => {
         const active = x.key === here;
-        const href = (x.key === "dashboard" || x.key === "kadai") && key ? `${x.href}?k=${encodeURIComponent(key)}` : x.href;
+        const href = (x.key === "dashboard" || x.key === "kadai" || x.key === "meibo") && key ? `${x.href}?k=${encodeURIComponent(key)}` : x.href;
         return (
           <Link
             key={x.key}
@@ -77,6 +78,16 @@ export function JukuNav({ here, k }: { here?: JukuNavHere; /** いま開いて�
         );
       })}
     </nav>
+  );
+}
+
+/** 鍵が要る先生用のページへのリンク。この端末で鍵を覚えていれば、鍵を付けて開く（覚えていなければ、説明のページが開く） */
+export function KeyLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+  const saved = useSavedKey();
+  return (
+    <Link href={saved ? `${href}?k=${encodeURIComponent(saved)}` : href} className={className}>
+      {children}
+    </Link>
   );
 }
 
