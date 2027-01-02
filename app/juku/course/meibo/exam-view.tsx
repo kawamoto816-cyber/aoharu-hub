@@ -452,6 +452,9 @@ function Detail({ k, base, row, today, prefs, kit, assigned, scoresNg }: { k: st
         <Link href={`/juku/dashboard?k=${encodeURIComponent(k)}&s=${row.no}`} className={link}>
           問題を解いた数・単元ごとの記録（ダッシュボード）
         </Link>
+        <Link href={`/juku/course/sheet?k=${encodeURIComponent(k)}&c=${kit.key}&s=${row.no}`} className={link}>
+          保護者の方にわたす1枚（進み表）
+        </Link>
         {p && (
           <Link href={`/learn/koko-moshi/${p.slug}`} className={link}>
             {p.name}の型の模試

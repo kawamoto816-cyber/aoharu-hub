@@ -336,6 +336,11 @@ function Detail({ k, base, row, today, kou, drafts }: { k: string; base: string;
         {row.waiting.length > 0 && <span className={`${pill} bg-[#FFE45C]`}>チェックまち {row.waiting.length}回</span>}
         {row.late > 0 && <span className={`${pill} border-[#B42318] text-[#B42318]`}>おくれ {row.late}回</span>}
       </p>
+      <p className="m-0 mt-1 flex flex-wrap gap-x-5">
+        <Link href={`/juku/course/sheet?k=${encodeURIComponent(k)}&s=${row.no}`} className={link}>
+          保護者の方にわたす1枚（進み表）
+        </Link>
+      </p>
 
       <section className="mt-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
         <h2 className="m-0 text-[16px] font-black">方式と、出願の締切</h2>

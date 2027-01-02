@@ -205,6 +205,28 @@ async function main() {
   const monthlySrc = readFileSync("lib/team-pass/monthly.ts", "utf8");
   ok(monthlySrc.includes("course: `juku_seat_course_${SEATS.course.price}`"), "Stripe の品目の鍵（juku_seat_course_1980）が無い");
 
+  // ---- コースの進み表（保護者の方にわたす1枚。lib/juku/course-sheet.ts・app/juku/course/sheet/page.tsx）----
+  {
+    const { sheetRows, sheetZoom } = await import("../lib/juku/course-sheet");
+    const kobo = buildPlan({ type: "kobo", start: "2027-01-02", apply: "2027-03-01", exam: null });
+    const sessionOf = (n: number) => {
+      const x = courseSession(n);
+      return x ? { title: x.title, group: x.group.name, color: x.group.color, make: x.make } : null;
+    };
+    const out = kobo.map((r) => r.no);
+    const outside = COURSE_SESSIONS.map((x) => x.no).find((n) => !out.includes(n)) ?? 0;
+    const sh = sheetRows(kobo, { "1": "2027-01-03", [String(outside)]: "2027-01-04", "99": "2027-01-04" }, { "1": { at: "2027-01-05" } }, sessionOf);
+    ok(sh.rows.length === kobo.length && sh.rows.every((r, i) => r.index === i + 1 && r.title && r.make), "進み表：並びの回が、全部そろっていない");
+    ok(sh.rows[0].no === kobo[0].no && sh.rows.find((r) => r.no === 1)?.doneAt === "2027-01-03" && sh.rows.find((r) => r.no === 1)?.checkedAt === "2027-01-05" && sh.rows.filter((r) => r.doneAt).length === 1, "進み表：終わった日・先生が確かめた日がちがう");
+    ok(outside > 0 && sh.extra.length === 1 && sh.extra[0].no === outside && sh.extra[0].index === null, `進み表：並びの外で終わった回（知らない番号は出さない）がちがう：${JSON.stringify(sh.extra.map((r) => r.no))}`);
+    const zs = [1, 9, 12, 23, 32, 35, 60].map(sheetZoom);
+    ok(zs.every((z, i) => z >= 0.5 && z <= 0.92 && (i === 0 || z <= zs[i - 1])), `進み表：印刷のはじめの縮め方が、行が多いほど小さくなっていない：${zs.join()}`);
+    const sheetPage = readFileSync("app/juku/course/sheet/page.tsx", "utf8").replace(/\/\/.*$/gm, "");
+    ok(!/\d円|税込|SEATS|の席/.test(sheetPage) && sheetPage.includes("index: false") && sheetPage.includes("合格や成績を約束するものではありません") && sheetPage.includes("<ReportPrintFit />"), "進み表のページ：値段や席の名前が出ている・検索に出さない設定が無い・約束しない注が無い");
+    ok(!/check\.m|markShort|exams|moshi/.test(readFileSync("lib/juku/course-sheet.ts", "utf8").replace(/\/\/.*$/gm, "")), "進み表：先生の印の中身や、模試の点を読んでいる");
+    ok(meibo.includes("/juku/course/sheet?k=") && readFileSync("app/juku/course/meibo/exam-view.tsx", "utf8").includes("/juku/course/sheet?k="), "コースの名簿：進み表への道が無い");
+  }
+
   if (errors.length) {
     console.error(`✗ ${errors.length} 件`);
     for (const e of errors.slice(0, 60)) console.error("  - " + e);
