@@ -3,7 +3,7 @@ import { isAdminToken } from "@/lib/metrics/admin-auth";
 import { jstParts, type TangenChannel } from "@/lib/social/tangen";
 import { missingMedia, runTangen, tangenState, type TangenResult } from "@/lib/social/tangen-run";
 
-// 「1投稿＝1単元」を X と Instagram に出す（公式 API。2027-01-01 じゅんさんの OK）。
+// 「1投稿＝1単元」を Instagram に出す（公式 API。2027-01-01 じゅんさんの OK）。X は、2027-01-02 から出さない（下の X_ON）。
 //   GET /internal/social/tangen                  いま出すべき単元があれば、SNS ごとに1本ずつ出す（Vercel Cron が20分おきに呼ぶ）
 //   GET /internal/social/tangen?dry=1            出さずに、次に出る単元と文を見る
 //   GET /internal/social/tangen?status=1         状態だけ（出した数・きょうの本数・次の単元・画像がまだ無い単元）
@@ -20,7 +20,12 @@ function isCron(req: Request): boolean {
   return Boolean(secret) && req.headers.get("authorization") === `Bearer ${secret}`;
 }
 
-const CHANNELS: TangenChannel[] = ["x", "instagram"];
+// X には出さない（2027-01-02 じゅんさん：「投稿するだけで有料なら、やらなくてよい」）。
+//   X の公式 API は使った分だけ払う形で、1投稿 0.015ドル・リンクつきは 0.20ドル。無料で投稿できる枠は書かれていない
+//   （docs.x.com/x-api/getting-started/pricing。2027-01-02 に確かめた）。
+//   X に出す処理（lib/social/tangen-run.ts）は残してある。もう一度出すときは、Vercel の環境変数 TANGEN_X=on。
+const X_ON = process.env.TANGEN_X === "on";
+const CHANNELS: TangenChannel[] = X_ON ? ["x", "instagram"] : ["instagram"];
 
 export async function GET(req: Request) {
   if (!isAdminToken(req) && !isCron(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
