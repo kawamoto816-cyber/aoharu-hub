@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { CourseCheck, CoursePager, CourseTeacherMarks } from "@/components/juku/CourseCheck";
-import { TeacherCardView } from "@/components/juku/TeacherCardView";
 import { AIS, chapterHref, COURSE_NAME, COURSE_TOTAL, DECKS, SOGO_LESSON } from "@/lib/juku/course";
 import { teacherCard } from "@/lib/juku/course-teacher";
 import { chapterCards, COURSE_SESSIONS, courseSession, courseTitles, warmupCard } from "@/lib/juku/course-topics";
@@ -12,7 +11,8 @@ import { chapterCards, COURSE_SESSIONS, courseSession, courseTitles, warmupCard 
 // 1回分を1ページにして、「学ぶ → ためす → 先生と確かめる」を上から順に進める。
 //   幹（第1〜25回）：カードの章（4枚）で学ぶ。枝（第26〜35回）：いまある教材（図解の教科書・カード・記事・教科の教材）を読む。
 // 前の回・次の回は、その人の並び（先生が決めた方式）で出す。決まっていなければ、番号の順（components/juku/CourseCheck.tsx の CoursePager）。
-// 先生が見ること（先生カード）は、たたんで出す（授業の中で、先生もこのページを開くため）。料金は書かない。合格・成績は約束しない。
+// 先生が見ること（1行）は、たたんで出す（授業の中で、先生もこのページを開くため）。先生カードの全部は、先生用のコースの名簿にだけ出す（2027-01-02 案B）。
+// 料金は書かない。合格・成績は約束しない。
 
 export function generateStaticParams() {
   return COURSE_SESSIONS.map((s) => ({ no: String(s.no) }));
@@ -162,10 +162,10 @@ export default async function JukuSogoSessionPage({ params }: { params: Promise<
               </>
             )}
             <details className="mt-2 rounded-xl border border-[#15172B]/30 bg-[#FBF8EE] px-3">
-              <summary className="flex min-h-[44px] cursor-pointer list-none items-center text-[13.5px] font-black text-[#1533B8]">先生へ：この回の進め方（先生カード）</summary>
+              <summary className="flex min-h-[44px] cursor-pointer list-none items-center text-[13.5px] font-black text-[#1533B8]">先生へ：この回で見ること</summary>
               <div className="pb-3">
                 <p className="m-0 text-[13.5px]">{s.teacher}</p>
-                {card && <TeacherCardView card={card} />}
+                <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#5A5D75]">聞くこと・つまずきと声かけ・次に直す1点をまとめた先生カードは、先生用の「コースの名簿」で開けます。</p>
               </div>
             </details>
           </Step>

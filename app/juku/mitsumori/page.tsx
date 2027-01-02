@@ -3,13 +3,13 @@ import Link from "next/link";
 import { Estimate } from "@/components/juku/Estimate";
 import { JukuNav } from "@/components/juku/JukuNav";
 import { ESTIMATE_AHEAD_DAYS, okEstimateDate, seatsFromQuery } from "@/lib/team-pass/estimate";
-import { emptySeats, PLAN_NAME, SEAT_KEYS, SEATS } from "@/lib/team-pass/pricing";
+import { emptySeats, PLAN_NAME, SEAT_KEYS, SEATS, yen } from "@/lib/team-pass/pricing";
 import { jstDate } from "@/lib/team-pass/schedule";
 
-// /juku/mitsumori：教室版（塾・教室向けプラン）のお見積もり（2026-12-26。席を3種類にしたのは 2026-12-27）。席の数と開始日から、月額とお支払いの予定を出す。印刷できる。
+// /juku/mitsumori：教室版（塾・教室向けプラン）のお見積もり（2026-12-26。席を3種類にしたのは 2026-12-27。コースの席を足して4種類にしたのは 2027-01-02）。席の数と開始日から、月額とお支払いの予定を出す。印刷できる。
 // ?kyoka=&sogo=&both=<席の数>&d=<開始日 YYYY-MM-DD> で、はじめの値を決められる（メールでリンクを送るため。塾の名前は URL に入れない）。
 // 前のリンクの ?n=<人数> は、全員を両方の席として読む。金額は lib/team-pass/pricing.ts のまま。ここに数字を書かない。
-const PRICE_LINE = SEAT_KEYS.map((k) => `${SEATS[k].name} 月${SEATS[k].price}円`).join("・");
+const PRICE_LINE = SEAT_KEYS.map((k) => `${SEATS[k].name} 月${yen(SEATS[k].price)}`).join("・");
 
 export const metadata: Metadata = {
   title: "お見積もり｜塾・教室向け｜アオハルOS",
@@ -23,7 +23,7 @@ const nowMs = () => Date.now();
 export default async function JukuEstimatePage({
   searchParams,
 }: {
-  searchParams: Promise<{ n?: string; d?: string; kyoka?: string; sogo?: string; both?: string }>;
+  searchParams: Promise<{ n?: string; d?: string; kyoka?: string; sogo?: string; both?: string; course?: string }>;
 }) {
   const { d, ...q } = await searchParams;
   const now = nowMs();

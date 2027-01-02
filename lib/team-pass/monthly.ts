@@ -4,6 +4,7 @@ import { getSetting, setSetting } from "@/lib/social/store";
 import {
   cleanSeats,
   emptySeats,
+  fullSeats,
   MAX_STUDENTS,
   MIN_STUDENTS,
   monthlyPrice,
@@ -153,7 +154,7 @@ const SEATS_ERROR = `席の数は、合わせて${MIN_STUDENTS}〜${MAX_STUDENTS
 
 /** 申し込みの控えの席の数。前の料金の控え（人数だけ）は、全員を両方の席として読む */
 const seatsOfApply = (a: MonthlyApply): SeatCount =>
-  a.seats ?? { ...emptySeats(), both: a.students };
+  a.seats ? fullSeats(a.seats) : { ...emptySeats(), both: a.students };
 
 /** Stripe の契約に入れる品目（人数が1人以上の席だけ） */
 async function lineItems(seats: SeatCount) {
@@ -208,6 +209,7 @@ const LOOKUP: Record<SeatKey, string> = {
   kyoka: `juku_seat_kyoka_${SEATS.kyoka.price}`,
   sogo: `juku_seat_sogo_${SEATS.sogo.price}`,
   both: `juku_seat_both_${SEATS.both.price}`,
+  course: `juku_seat_course_${SEATS.course.price}`,
 };
 const priceCache = new Map<string, string>();
 

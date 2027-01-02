@@ -19,7 +19,7 @@ export type JukuHomeState =
   | { kind: "nocode" }
   /** 利用権を読めなかったとき（何も出さない） */
   | { kind: "unknown" }
-  | { kind: "member"; org: string; until: string; ended: boolean; seat: SeatRole; /** 先生からの課題 */ kadai?: StudentKadai[] };
+  | { kind: "member"; org: string; until: string; ended: boolean; seat: SeatRole; /** コースの名簿に入っている人か（コースの席・席の種類がないコード） */ course?: boolean; /** 先生からの課題 */ kadai?: StudentKadai[] };
 
 const sec = "mx-auto max-w-3xl px-4 pb-8";
 const h2 = "m-0 text-[20px] font-black leading-snug";
@@ -45,6 +45,8 @@ export function JukuHomeView({ state }: { state: JukuHomeState }) {
   const seat = state.kind === "member" && !state.ended ? state.seat : "both";
   const sogo = coversSogo(seat);
   const kyoka = coversKyoka(seat);
+  // コースの印が先生に届く人か。ログイン前・コードなしの人には、届く場合の文を見せておく（書きすぎるほうが安全）
+  const inCourse = state.kind === "member" && !state.ended ? !!state.course : true;
   return (
     <main className="flex-1 bg-[#FBF8EE] text-[#15172B]">
       <section className="mx-auto max-w-3xl px-4 pb-6 pt-14">
@@ -205,7 +207,7 @@ export function JukuHomeView({ state }: { state: JukuHomeState }) {
         <p className="mt-4 text-[12.5px] leading-relaxed text-[#5A5D73]">
           先生に見えるのは、あなたが決めた名前と、学習のようす（
           {[
-            sogo ? "添削・面接練習・AIを使った日と回数、コースの回が終わった印と、先生がつけたチェック" : "教科のAIを使った日と回数",
+            sogo ? `添削・面接練習・AIを使った日と回数${inCourse ? "、コースの回が終わった印と、先生がつけたチェック" : ""}` : "教科のAIを使った日と回数",
             ...(kyoka ? ["単元ごとの解いた数と正解の割合、単元模試・模試の得点、課題ができたかどうか"] : []),
           ].join("、")}
           ）です。書いた文章の中身、{sogo ? "自己分析のAIで話したこと、" : ""}メールアドレスは、先生には見えません。

@@ -6,14 +6,14 @@ import {
 } from "@/lib/team-pass/monthly";
 import type { SeatCount } from "@/lib/team-pass/pricing";
 
-// POST /api/team-pass/monthly/apply { org, seats: { kyoka, sogo, both }, startDate, k?, drop?, agree } → { url }
+// POST /api/team-pass/monthly/apply { org, seats: { kyoka, sogo, both, course }, startDate, k?, drop?, agree } → { url }
 // 塾向け「教室版」の月払いの申し込み。Stripe の画面のURLを返す。払うのは塾・教室なので、ログインは要らない。
 export const dynamic = "force-dynamic";
 
 /** 画面から来た席の数。形がおかしいものは、申し込みの処理（cleanSeats）で止まる */
 const seatsOfBody = (v: unknown): SeatCount => {
   const o = (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
-  return { kyoka: Number(o.kyoka ?? 0), sogo: Number(o.sogo ?? 0), both: Number(o.both ?? 0) };
+  return { kyoka: Number(o.kyoka ?? 0), sogo: Number(o.sogo ?? 0), both: Number(o.both ?? 0), course: Number(o.course ?? 0) };
 };
 
 export async function POST(req: Request) {

@@ -5,14 +5,14 @@ import { listInquiries } from "@/lib/donyu/store";
 import { isAdminUser } from "@/lib/metrics/admin-auth";
 import { dashboardUrl, ensureManagerKey, listTrialTeamPasses, TEACHER_SEATS, TRIAL_MAX_STUDENTS } from "@/lib/team-pass/store";
 import { isMonthlyOpen, listMonthlyPasses, nextAmount, seatsOf } from "@/lib/team-pass/monthly";
-import { seatsLabel } from "@/lib/team-pass/pricing";
+import { SEAT_KEYS, SEATS, seatsLabel, yen } from "@/lib/team-pass/pricing";
 import { issueTrialCodeAction } from "./actions";
 import { Inquiries } from "./Inquiries";
 
 // /admin/team-pass: 無料お試し用の招待コードを出す（@bluespring.co.jp でログインした人だけ）。
 // 法人営業のメールで「試す」と返信をくれた塾・学校に、支払いなしで使えるコードを1つ渡すためのページ。
 // 使い方は有料のコードと同じ（生徒・先生が /juku/code で自分のアカウントに入れる）。
-// お試しのコードは、全員が「両方の席」と同じ中身（教室版の席の種類は、月払いの本契約にだけある。lib/team-pass/seats.ts）。
+// お試しのコードは、全員が「コースの席」と同じ中身＝両方の席＋コースのしくみ（教室版の席の種類は、月払いの本契約にだけある。lib/team-pass/seats.ts）。
 // 2026-12-27：導入のご案内（/donyu）のフォームから届いた申し込み・ご相談を、新しい順に出す（コードは自動では出さない。ここで人が確かめて出す）。
 
 export const metadata: Metadata = { title: "お試し用の招待コード｜アオハルOS", robots: { index: false, follow: false } };
@@ -59,7 +59,7 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
       <h1 className="mt-2 text-2xl font-bold">無料お試し用の招待コード</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
         営業メールに「試す」と返信をくれた塾・学校や、導入のご案内（/donyu）のフォームから申し込んだ塾・学校に渡すコードを出します。支払いは通りません。生徒と先生が、それぞれのアカウントで{" "}
-        <code className="rounded bg-slate-100 px-1">/juku/code</code> にコードを入れると、期限まで全機能が使えます（教室版の「両方の席」と同じ中身）。
+        <code className="rounded bg-slate-100 px-1">/juku/code</code> にコードを入れると、期限まで全機能が使えます（教室版の「{SEATS.course.name}」と同じ中身）。
       </p>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold">
         <Link href="/juku/mitsumori" className="text-indigo-600 underline underline-offset-2">
@@ -69,7 +69,7 @@ export default async function AdminTeamPassPage({ searchParams }: { searchParams
           生徒のページ
         </Link>
         <Link href="/juku#ryokin" className="text-indigo-600 underline underline-offset-2">
-          料金（教科の席 480円・総合型選抜の席 880円・両方の席 980円）
+          料金（{SEAT_KEYS.map((k) => `${SEATS[k].name} ${yen(SEATS[k].price)}`).join("・")}）
         </Link>
       </p>
 

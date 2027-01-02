@@ -4,15 +4,20 @@ import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { buildPlan, jstToday } from "@/lib/juku/course-plan";
 import { getCourseBook, isSessionNo, loadCourseDone, mergeCourseDone, setCourseDone } from "@/lib/team-pass/course-store";
 import { coversSogo } from "@/lib/team-pass/seats";
-import { roleOf, type TeamPass } from "@/lib/team-pass/store";
+import { courseOpen, roleOf, type TeamPass } from "@/lib/team-pass/store";
 import { teamPassOf } from "@/lib/team-pass/test-scores";
 
 // 総合型選抜・推薦対策コース：生徒の進み具合（2027-01-02）。
-//   GET  /api/juku/course                → { ok, member, who, done, type, apply, exam, plan, checks }
+//   GET  /api/juku/course                → { ok, member, course, who, done, type, apply, exam, plan, checks }
 //     who は、端末の控えを人ごとに分けるための短い印（userId そのものは返さない）
+//     course は、コースの名簿に入っている人か（印と、先生のチェックが、先生のページに出る人か）
 //   POST /api/juku/course { no, on }     → 「この回は終わった」の印をつける・はずす
 //   POST /api/juku/course { merge: {…} } → 端末に残っていた印を、サーバーの印に足す（はじめて開いたとき）
 // 受け取るのは、招待コードを入れている本人の、回の番号と日付だけ。書いた文章・AIとの対話・点数は、受け取らない。
+// 印がサーバーに残るのは、招待コードを入れていて、総合型選抜の記録が出る席の人（総合型選抜の席・両方の席・コースの席・先生・席の種類がないコードの全員）。
+//   お試しから本契約に変わったとき・席を入れかえたときに、生徒の画面から印が消えないようにするため、コースの席でなくても残す。
+// 先生のページ（コースの名簿）に出るのは、そのうち、コースのしくみを使える人だけ（lib/team-pass/store.ts の courseOpen。2027-01-02 案B）。
+//   先生が決めた方式・締切・チェックを返すのも、その人だけ（ほかの席の人には、幹の25回の並びを返す）。
 // 招待コードを入れていない人・教科の席だけの人には、member: false を返す（印は、その端末にだけ残る）。
 export const dynamic = "force-dynamic";
 
@@ -30,11 +35,12 @@ export async function GET() {
     const pass = await member(userId);
     if (!pass) return NextResponse.json({ ok: true, member: false }, { headers });
     const today = jstToday();
-    const [doneMap, book] = await Promise.all([loadCourseDone([userId], today), getCourseBook(pass.code)]);
-    const e = book.of[userId] ?? {};
+    const course = courseOpen(pass, userId);
+    const [doneMap, book] = await Promise.all([loadCourseDone([userId], today), course ? getCourseBook(pass.code) : null]);
+    const e = book?.of[userId] ?? {};
     const plan = buildPlan({ type: e.type ?? null, start: e.start ?? today, apply: e.apply ?? null, exam: e.exam ?? null });
     return NextResponse.json(
-      { ok: true, member: true, who: createHash("sha256").update(`juku-course:${userId}`).digest("hex").slice(0, 12), done: doneMap.get(userId) ?? {}, type: e.type ?? null, apply: e.apply ?? null, exam: e.exam ?? null, plan, checks: e.checks ?? {} },
+      { ok: true, member: true, course, who: createHash("sha256").update(`juku-course:${userId}`).digest("hex").slice(0, 12), done: doneMap.get(userId) ?? {}, type: e.type ?? null, apply: e.apply ?? null, exam: e.exam ?? null, plan, checks: e.checks ?? {} },
       { headers },
     );
   } catch (err) {

@@ -36,7 +36,7 @@ export function ContractActions({
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const next = readSeats(text);
   const same =
-    !!next && next.kyoka === seats.kyoka && next.sogo === seats.sogo && next.both === seats.both;
+    !!next && next.kyoka === seats.kyoka && next.sogo === seats.sogo && next.both === seats.both && next.course === seats.course;
 
   async function send(body: Record<string, unknown>, done: string) {
     setBusy(true);

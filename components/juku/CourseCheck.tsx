@@ -6,7 +6,8 @@ import { COURSE_TYPES, dayLabel, DEFAULT_ORDER, isCourseType, type DoneMap, type
 import { markShort, type Mark } from "@/lib/juku/course-teacher";
 
 // 総合型選抜・推薦対策コースの「この回は終わった」の印と、進み具合（生徒の画面）。
-//   ・招待コードを入れている人（総合型選抜の記録が出る席）：印はサーバーに残り、先生のコースの名簿にも出る（2027-01-02 から）。
+//   ・招待コードを入れている人（総合型選抜の記録が出る席）：印はサーバーに残る（どの端末でも、続きから見られる。2027-01-02 から）。
+//     そのうち、コースの名簿に入っている人（course: true。だれが入るかは lib/team-pass/store.ts の courseOpen）は、印が先生のコースの名簿にも出る。
 //     先生が決めた方式と出願の締切があれば、回の並びと目安の日も、ここで受け取る（GET /api/juku/course）。
 //   ・コードを入れていない人・ログインしていない人：いままでどおり、印は端末（localStorage）にだけ残る。サーバーには送らない。
 // 送るのは、回の番号と日付だけ。書いた文章・AIとの対話・点数は、送らない。
@@ -31,6 +32,8 @@ interface State {
   ready: boolean;
   /** 招待コードを入れている人か（印がサーバーに残る人か） */
   member: boolean;
+  /** コースの名簿に入っている人か（印と、先生のチェックが、先生のページに出る人か） */
+  course: boolean;
   who: string;
   done: DoneMap;
   plan: PlanRow[] | null;
@@ -43,7 +46,7 @@ interface State {
   failed: boolean;
 }
 
-const EMPTY: State = { ready: false, member: false, who: "", done: {}, plan: null, type: null, apply: null, checks: {}, carry: {}, failed: false };
+const EMPTY: State = { ready: false, member: false, course: false, who: "", done: {}, plan: null, type: null, apply: null, checks: {}, carry: {}, failed: false };
 
 function readMap(key: string): DoneMap {
   try {
@@ -85,6 +88,7 @@ async function load() {
     const r = (await fetch("/api/juku/course", { cache: "no-store" }).then((x) => x.json())) as {
       ok?: boolean;
       member?: boolean;
+      course?: boolean;
       who?: string;
       done?: DoneMap;
       plan?: PlanRow[];
@@ -102,7 +106,7 @@ async function load() {
     const old = readMap(LOCAL_KEY);
     const carry: DoneMap = {};
     if (!flag(askedKey(r.who))) for (const [k, d] of Object.entries(old)) if (!done[k]) carry[k] = d;
-    set({ ready: true, member: true, who: r.who, done, plan: r.plan ?? null, type: r.type ?? null, apply: r.apply ?? null, checks: r.checks ?? {}, carry });
+    set({ ready: true, member: true, course: !!r.course, who: r.who, done, plan: r.plan ?? null, type: r.type ?? null, apply: r.apply ?? null, checks: r.checks ?? {}, carry });
   } catch {
     set({ ready: true, member: false });
   }
@@ -186,9 +190,12 @@ const md = (d: string) => d.split("-").map(Number).slice(1).join("/");
 /** いまの並び（先生が方式を決めていれば、その型。まだなら、幹の25回） */
 const orderNow = (s: State) => (s.plan && s.plan.length ? s.plan.map((r) => r.no) : DEFAULT_ORDER);
 
+/** 印が、どこに残るか（コースの名簿に入っている人 ＞ コードを入れている人 ＞ それ以外） */
+const whereText = (s: State) => (s.member ? (s.course ? "印は、先生のページにも出ます" : "印は、あなたのアカウントに残ります") : "印は、この端末にだけ残ります");
+
 function Where({ s }: { s: State }) {
   if (s.failed) return <span className="ml-2 text-[12px] font-bold text-[#B42318]">（保存できませんでした。もう一度、おしてください）</span>;
-  return <span className="ml-2 text-[12px] font-normal">{s.member ? "（印は、先生のページにも出ます）" : "（印は、この端末にだけ残ります）"}</span>;
+  return <span className="ml-2 text-[12px] font-normal">（{whereText(s)}）</span>;
 }
 
 export function CourseCheck({ no }: { no: number }) {
@@ -248,7 +255,7 @@ export function CourseCarry() {
   return (
     <div className="mt-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-3 print:hidden">
       <p className="m-0 text-[13.5px] font-black">この端末に、前につけた印が{n}回分あります</p>
-      <p className="m-0 mt-0.5 text-[12.5px] leading-relaxed text-[#3A3D55]">自分でつけた印なら、引きつげます（先生のページにも出ます）。ほかの人と使っている端末なら、「引きつがない」をえらんでください。</p>
+      <p className="m-0 mt-0.5 text-[12.5px] leading-relaxed text-[#3A3D55]">自分でつけた印なら、引きつげます{s.course ? "（先生のページにも出ます）" : ""}。ほかの人と使っている端末なら、「引きつがない」をえらんでください。</p>
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" onClick={() => void carryOver(true)} className="inline-flex min-h-[44px] items-center rounded-[12px] bg-[#15172B] px-4 text-[13.5px] font-black text-white">
           自分の印として引きつぐ
@@ -302,7 +309,7 @@ export function CourseNext({ sessions, base }: { sessions: { no: number; title: 
       ) : (
         <p className="m-0 mt-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#E7F6EC] p-3 text-[14px] font-black">全部の回に、印がつきました。直したい回は、一覧からもう一度開けます。</p>
       )}
-      <p className="m-0 mt-1.5 text-[12px] text-[#5A5D75]">{s.member ? "印は、先生のページにも出ます。" : "印は、この端末にだけ残ります。"}</p>
+      <p className="m-0 mt-1.5 text-[12px] text-[#5A5D75]">{whereText(s)}。</p>
     </div>
   );
 }

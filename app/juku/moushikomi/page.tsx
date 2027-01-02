@@ -24,7 +24,7 @@ const nowMs = () => Date.now();
 export default async function JukuApplyPage({
   searchParams,
 }: {
-  searchParams: Promise<{ k?: string; n?: string; d?: string; kyoka?: string; sogo?: string; both?: string }>;
+  searchParams: Promise<{ k?: string; n?: string; d?: string; kyoka?: string; sogo?: string; both?: string; course?: string }>;
 }) {
   const { k, d, ...q } = await searchParams;
   const open = isMonthlyOpen();

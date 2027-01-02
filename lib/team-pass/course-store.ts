@@ -3,8 +3,7 @@ import { COURSE_TOTAL } from "@/lib/juku/course";
 import { isCourseType, isDay, type CourseType, type DoneMap } from "@/lib/juku/course-plan";
 import { isMark, type Mark } from "@/lib/juku/course-teacher";
 import { getSetting, setSetting } from "@/lib/social/store";
-import { coversSogo } from "./seats";
-import { roleOf, seatsActive, type TeamPass } from "./store";
+import { courseOpen, type TeamPass } from "./store";
 
 // 総合型選抜・推薦対策コースの、進み具合と先生のチェック（2027-01-02 じゅんさん：「あと5つ」の実装）。
 // 保存先は app_settings（新しいテーブルは作らない）：
@@ -138,15 +137,13 @@ export async function getCourseBook(code: string): Promise<CourseBook> {
 }
 const saveBook = (code: string, book: CourseBook) => setSetting(BOOK_KEY(code), JSON.stringify(book));
 
-/** コースの名簿に出す人（コードを入れた順）。総合型選抜の記録が出る席の人。席の種類があるコードでは、先生の席の人は出さない */
+/**
+ * コースの名簿に出す人（コードを入れた順）。コースのしくみを使える人（lib/team-pass/store.ts の courseOpen）：
+ *   席の種類があるコード … コースの席の人だけ（2027-01-02 案B。先生の席・教科の席・総合型選抜の席・両方の席の人は出さない）
+ *   席の種類がないコード（無料お試しなど）… 全員
+ */
 export function courseMembers(pass: TeamPass): { userId: string; no: number; name: string }[] {
-  const active = seatsActive(pass);
-  return pass.users
-    .map((userId, i) => ({ userId, no: i + 1, name: pass.names?.[userId] || `${i + 1}人目` }))
-    .filter((x) => {
-      const role = roleOf(pass, x.userId);
-      return coversSogo(role) && !(active && role === "teacher");
-    });
+  return pass.users.map((userId, i) => ({ userId, no: i + 1, name: pass.names?.[userId] || `${i + 1}人目` })).filter((x) => courseOpen(pass, x.userId));
 }
 
 /** 画面の番号と名前から、その人を引く（一覧がずれていたら止める。userId は画面に出さない） */

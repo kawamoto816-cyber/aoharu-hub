@@ -10,7 +10,7 @@ import { TypePicker } from "@/components/donyu/TypePicker";
 import { TrackedLink } from "@/components/TrackedLink";
 import { CHECKS, COMPARE, DOCS, donyuFaq, FLOW, GUIDES, PARTS, SAFETY, TRIAL, TRIAL_LINE, type GuideKey } from "@/lib/donyu/content";
 import { donyuNumbers } from "@/lib/donyu/numbers";
-import { AIS, SOGO_TOTAL } from "@/lib/juku/course";
+import { AIS, COURSE_NAME, COURSE_TOTAL, SOGO_TOTAL } from "@/lib/juku/course";
 import { BOTH_SAVING, monthlyPrice, PLAN_NAME, SEAT_KEYS, SEATS, seatsLabel, yen, type SeatCount } from "@/lib/team-pass/pricing";
 
 // /donyu：塾・教室・学校など、教育機関の方が導入を検討するためのページ（2026-12-27）。
@@ -32,16 +32,16 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESC, url: PAGE_URL },
 };
 
-const PRICE_LINE = SEAT_KEYS.map((k) => `${SEATS[k].name} 月${SEATS[k].price}円`).join("・");
+const PRICE_LINE = SEAT_KEYS.map((k) => `${SEATS[k].name} 月${yen(SEATS[k].price)}`).join("・");
 /** 料金の試算に入れる、はじめの数（種類ごと） */
 const PRESETS = Object.fromEntries(GUIDES.map((g) => [g.key, g.preset])) as Record<GuideKey, SeatCount>;
 
 /** 料金の例（金額は pricing.ts から計算する） */
 const EXAMPLES: { who: string; seats: SeatCount }[] = [
-  { who: "教科に使う生徒が5人の教室", seats: { kyoka: 5, sogo: 0, both: 0 } },
-  { who: "総合型選抜を受ける生徒が10人の学校", seats: { kyoka: 0, sogo: 10, both: 0 } },
-  { who: "教科8人と、推薦対策もする高校生2人の教室", seats: { kyoka: 8, sogo: 0, both: 2 } },
-  { who: "教科30人と、両方10人の教室", seats: { kyoka: 30, sogo: 0, both: 10 } },
+  { who: "教科に使う生徒が5人の教室", seats: { kyoka: 5, sogo: 0, both: 0, course: 0 } },
+  { who: "総合型選抜を受ける生徒が10人の学校", seats: { kyoka: 0, sogo: 10, both: 0, course: 0 } },
+  { who: "教科8人と、推薦対策もする高校生2人の教室", seats: { kyoka: 8, sogo: 0, both: 2, course: 0 } },
+  { who: "教科30人と、両方10人の教室", seats: { kyoka: 30, sogo: 0, both: 10, course: 0 } },
 ];
 
 const STEPS: { href: string; text: string }[] = [
@@ -332,12 +332,12 @@ export default function DonyuPage() {
               ))}
             </ul>
             <p className="m-0 mt-3 text-[13.5px] leading-relaxed">
-              このほかに、自己分析や進路さがしのAIが{Object.keys(AIS).length - main3.length}つあります。{Object.keys(AIS).length}のAIを回ごとにならべた「総合型選抜コース（全{SOGO_TOTAL}
+              このほかに、自己分析や進路さがしのAIが{Object.keys(AIS).length - main3.length}つあります。{Object.keys(AIS).length}のAIを回ごとにならべた「{COURSE_NAME}（幹{SOGO_TOTAL}回＋枝{COURSE_TOTAL - SOGO_TOTAL}
               回）」のしおりを、教室のコースや、進路の時間の進め方としてお使いいただけます。
             </p>
             <p className="m-0 mt-1 flex flex-wrap gap-x-5 print:hidden">
               <Link href="/juku/course/sogo" className={textLink}>
-                総合型選抜コースのしおり →
+                {COURSE_NAME}のしおり →
               </Link>
               <Link href="/juku/shindan" className={textLink}>
                 無料：志望理由書を10人分まとめて診断する →
@@ -387,16 +387,17 @@ export default function DonyuPage() {
       <Sec
         id="ryokin"
         tag="4 ／ 料金"
-        title={`料金（${PLAN_NAME}）：席は3種類。1人から、月払いです`}
+        title={`料金（${PLAN_NAME}）：席は${SEAT_KEYS.length}種類。1人から、月払いです`}
         lead="席は、先生の名簿に載る生徒さん1人のことです。生徒さんごとに、席の種類を選べます。先生は無料です。"
       >
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-2">
           {SEAT_KEYS.map((k) => (
             <div key={k} className={`break-inside-avoid rounded-[18px] border-[1.5px] border-[#15172B] p-4 shadow-[4px_4px_0_#15172B] print:shadow-none ${k === "both" ? "bg-[#FFE45C]" : "bg-white"}`}>
               <p className="m-0 text-[16px] font-black">{SEATS[k].name}</p>
               <p className="m-0 mt-1 text-[12.5px] font-bold">生徒1人あたり</p>
-              <p className="m-0 text-[28px] font-black leading-tight tabular-nums">月{SEATS[k].price}円</p>
+              <p className="m-0 text-[28px] font-black leading-tight tabular-nums">月{yen(SEATS[k].price)}</p>
               {k === "both" && <p className="m-0 text-[12.5px] font-black text-[#1533B8]">別々に入れるより、月{BOTH_SAVING}円おトク</p>}
+              {k === "course" && <p className="m-0 text-[12.5px] font-black text-[#1533B8]">両方の席に、コースのしくみを足した席</p>}
               <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">{SEATS[k].who}</p>
               <p className="m-0 mt-2 text-[12.5px] leading-relaxed">
                 <b>先生のページに出るもの：</b>
@@ -448,7 +449,8 @@ export default function DonyuPage() {
                 <b>先生のしくみ</b>：生徒の一覧（クラス分け）、課題と確認テスト、月ごとの学習レポート、保護者への報告文の下書き、表の保存、生徒のページ。
               </li>
               <li>
-                <b>コースとして使えること</b>：総合型選抜コース（全{SOGO_TOTAL}回）と、教科の個別指導コースのしおり。
+                <b>コースとして使えること</b>：{COURSE_NAME}（幹{SOGO_TOTAL}回＋枝{COURSE_TOTAL - SOGO_TOTAL}回）と、教科の個別指導コースのしおり。{SEATS.course.name}
+                では、回ごとの先生カード・コースの名簿・出願日からの逆算・先生のチェックまで使えます。
               </li>
               <li>
                 <b>導入のご相談</b>：はじめ方の打ち合わせ（オンライン）と、コースの組み立てのご相談。
@@ -490,7 +492,7 @@ export default function DonyuPage() {
         id="nagare"
         tag="5 ／ 導入の流れ"
         title={`${TRIAL.days}日間の無料お試しから、始められます`}
-        lead={`お試しは、${TRIAL_LINE}が基本です。すべての機能（${SEATS.both.name}と同じ中身）が使えます。お支払いの登録は要りません。`}
+        lead={`お試しは、${TRIAL_LINE}が基本です。すべての機能（${SEATS.course.name}と同じ中身）が使えます。お支払いの登録は要りません。`}
       >
         <ol className="m-0 grid list-none gap-2.5 p-0">
           {FLOW.map((x, i) => (

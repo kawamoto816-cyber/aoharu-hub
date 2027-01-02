@@ -39,16 +39,17 @@ export function payDateOf(startDate: string, k: number): string {
 }
 
 /**
- * URL の ?kyoka=&sogo=&both= から席の数を読む。おかしければ null。
+ * URL の ?kyoka=&sogo=&both=&course= から席の数を読む。おかしければ null。
  * 前のリンク（?n=<人数>）は、全員を「両方の席」として読む（前の料金は、いまの両方の席と同じ中身・同じ値段）。
  */
-export function seatsFromQuery(q: { kyoka?: string; sogo?: string; both?: string; n?: string }): SeatCount | null {
-  if (q.kyoka === undefined && q.sogo === undefined && q.both === undefined)
+export function seatsFromQuery(q: { kyoka?: string; sogo?: string; both?: string; course?: string; n?: string }): SeatCount | null {
+  if (q.kyoka === undefined && q.sogo === undefined && q.both === undefined && q.course === undefined)
     return q.n === undefined ? null : cleanSeats({ both: q.n });
-  return cleanSeats({ kyoka: q.kyoka, sogo: q.sogo, both: q.both });
+  return cleanSeats({ kyoka: q.kyoka, sogo: q.sogo, both: q.both, course: q.course });
 }
 
-export const seatsQuery = (c: SeatCount) => `kyoka=${c.kyoka}&sogo=${c.sogo}&both=${c.both}`;
+/** コースの席が0のときは、前からの形（kyoka・sogo・both だけ）のまま出す */
+export const seatsQuery = (c: SeatCount) => `kyoka=${c.kyoka}&sogo=${c.sogo}&both=${c.both}${c.course ? `&course=${c.course}` : ""}`;
 
 /** 見積もりに使える開始日か（きょう以降・ESTIMATE_AHEAD_DAYS 日先まで） */
 export function okEstimateDate(date: string, today: string): boolean {

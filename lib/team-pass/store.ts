@@ -2,8 +2,8 @@ import { randomInt } from "node:crypto";
 import { getStripe, grantSeasonPass, getOrCreateSubscription, SEASON_PASS } from "@bluespring/aoharu-entitlements";
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { getSetting, setSetting } from "@/lib/social/store";
-import type { SeatCount } from "./pricing";
-import { coversSogo, countRoles, pickSeat, TEACHER_SEATS, type SeatRole } from "./seats";
+import { fullSeats, type SeatCount } from "./pricing";
+import { coversCourse, coversSogo, countRoles, pickSeat, TEACHER_SEATS, type SeatRole } from "./seats";
 
 // 塾向けシーズンプラン（2026-11-10 じゅんさんの判断）。
 // 塾・教室が1回払いで買うと、招待コードが1つ発行される。生徒（と指導者1人）が自分のアカウントでコードを入れると、
@@ -117,7 +117,12 @@ export function normalizeCode(raw: string): string {
 
 export async function getTeamPass(code: string): Promise<TeamPass | null> {
   const v = await getSetting(`team_pass:${code}`);
-  return v ? (JSON.parse(v) as TeamPass) : null;
+  if (!v) return null;
+  const pass = JSON.parse(v) as TeamPass;
+  // 席の数は、いまの形にそろえて読む（コースの席を足す前に保存した契約には、course が入っていない）
+  if (pass.seatPlan) pass.seatPlan = fullSeats(pass.seatPlan);
+  if (pass.monthly?.seats) pass.monthly.seats = fullSeats(pass.monthly.seats);
+  return pass;
 }
 
 export async function saveTeamPass(p: TeamPass): Promise<void> {
@@ -245,11 +250,17 @@ export function roleOf(pass: TeamPass, userId: string): SeatRole {
   return pass.seatOf?.[userId] ?? "kyoka";
 }
 
+/**
+ * この人が、コースのしくみ（コースの名簿に載る・印が先生に届く・先生のチェック）を使えるか（2027-01-02 案B）。
+ * 席の種類で使い分けているコードは、コースの席の人だけ。席の種類がないコード（無料お試し・開始日の前など）は、全員。
+ */
+export const courseOpen = (pass: TeamPass, userId: string) => !seatsActive(pass) || coversCourse(roleOf(pass, userId));
+
 const passKey = (code: string) => `${TEAM_METADATA_KIND}:${code}`;
 
 /**
  * この人の利用権を、席に合わせる。
- *   両方の席・総合型選抜の席・先生 … 期限まで全アプリ（subscriptions は plan: max）。
+ *   両方の席・総合型選抜の席・コースの席・先生 … 期限まで全アプリ（subscriptions は plan: max）。
  *   教科の席 … subscriptions は plan: free のまま、どのコードの人かだけを書く（stripe_price_id）。
  *     教科のAIの回数は、ハブの中で席を見て決める（lib/team-pass/kyoka-plan.ts）。総合型選抜のアプリは、無料の回数。
  * 自分で契約している人（月額・シーズンパス）と、ほかのコードの人には、さわらない。

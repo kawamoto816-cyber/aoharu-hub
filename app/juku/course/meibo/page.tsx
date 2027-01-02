@@ -9,12 +9,15 @@ import { markShort, teacherCard } from "@/lib/juku/course-teacher";
 import { courseSession, sessionHref } from "@/lib/juku/course-topics";
 import { getTeamAccess } from "@/lib/team-pass/access";
 import { courseMembers, getCourseBook, loadCourseDone, type CourseBook, type CourseEntry } from "@/lib/team-pass/course-store";
+import { SEATS } from "@/lib/team-pass/pricing";
+import { seatsActive } from "@/lib/team-pass/store";
 
 // /juku/course/meibo?k=<先生用の鍵>：コースの名簿（総合型選抜・推薦対策コース。2027-01-02 じゅんさん：「あと5つ」の実装）。
 //   生徒ごとの、方式・出願の締切・終わった回・つぎの回・目安の日からのおくれ・先生のチェックまち。
 //   &s=<番号> を付けると、その生徒の回の並びと、回ごとのチェック表（先生カード）。
 // 見えるのは、回の番号と日付と、先生がつけた印だけ。生徒が書いた文章・AIとの対話・点数は、出ない（保存もしていない）。
 // 鍵は、先生用ダッシュボードと同じもの（管理用・先生ごと、どちらでも）。
+// 名簿に出るのは、コースのしくみを使える人（2027-01-02 案B）：席の種類があるコードは「コースの席」の生徒さんだけ。席の種類がないコード（無料お試しなど）は全員。
 
 export const metadata: Metadata = {
   title: "コースの名簿｜先生用｜アオハルOS",
@@ -110,13 +113,13 @@ export default async function JukuCourseMeiboPage({ searchParams }: { searchPara
           </>
         )
       ) : (
-        <Top k={k} base={base} rows={rows} today={today} />
+        <Top k={k} base={base} rows={rows} today={today} bySeat={seatsActive(pass)} others={pass.users.length - members.length} />
       )}
     </main>
   );
 }
 
-function Top({ k, base, rows, today }: { k: string; base: string; rows: Row[]; today: string }) {
+function Top({ k, base, rows, today, bySeat, others }: { k: string; base: string; rows: Row[]; today: string; /** 席の種類で使い分けているコードか */ bySeat: boolean; /** 名簿に出ていない人の数 */ others: number }) {
   const waiting = rows.filter((r) => r.waiting.length > 0);
   const late = rows.filter((r) => r.late > 0);
   const still = rows.filter((r) => r.next && r.last !== null && daysBetween(r.last, today) >= 7);
@@ -130,7 +133,9 @@ function Top({ k, base, rows, today }: { k: string; base: string; rows: Row[]; t
 
       {rows.length === 0 ? (
         <p className="mt-5 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4 text-[14px] leading-relaxed">
-          まだ、コースの名簿に出る生徒さんがいません。招待コードを入れた生徒さん（総合型選抜の記録が出る席）が、ここに並びます。
+          {bySeat
+            ? `まだ、コースの名簿に出る生徒さんがいません。ここに並ぶのは、「${SEATS.course.name}」の生徒さんです。${SEATS.course.name}は、契約のページで足せます。だれがどの席かは、ダッシュボードの「席の割り当て」で変えられます。`
+            : "まだ、コースの名簿に出る生徒さんがいません。招待コードを入れた生徒さんが、ここに並びます。"}
         </p>
       ) : (
         <>
@@ -204,6 +209,12 @@ function Top({ k, base, rows, today }: { k: string; base: string; rows: Row[]; t
         ここに出るのは、生徒さんが押した「この回は終わった」の印（回の番号と日付）と、先生がつけたチェックだけです。生徒さんが書いた文章・AIとの対話・点数は、出ません（保存もしていません）。できあがったものは、教室で画面を見せてもらって確かめます。
         <br />
         方式を決めていない生徒さんは、幹の25回が並びます。目安の日は、出願の締切を入れると出ます。合格や成績を約束するものではありません。
+        {bySeat && (
+          <>
+            <br />
+            ここに並ぶのは、「{SEATS.course.name}」の生徒さんです{others > 0 ? `（ほかの席の方が${others}人います。先生の席をふくみます）` : ""}。席は、ダッシュボードの「席の割り当て」と、契約のページで変えられます。
+          </>
+        )}
       </p>
       <p className="mt-2 flex flex-wrap gap-x-5">
         <Link href="/juku/course/sogo" className={link}>

@@ -6,14 +6,17 @@
 //  - 売るのは教科の教材ではなく、先生のしくみ（名簿・一覧・報告）と、コースとして使えること、導入の相談。
 //    教科の教材は、だれでも同じものを無料で使える。席のちがいは lib/team-pass/seats.ts と docs/juku-dashboard.md。
 //  - 開始日は塾が自由に選ぶ。お支払いは開始日と、その後の毎月同じ日（その日がない月は月末日）。
-//  - 無料なのは「30日間のお試し」だけ（お試し中は、全員が「両方の席」と同じ）。
+//  - 無料なのは「30日間のお試し」だけ（お試し中は、全員が「コースの席」と同じ中身＝両方の席＋コースのしくみ）。
 //  - 1人から申し込める（2026-12-26）。
-// 出している所は docs/juku-dashboard.md の「教室版の料金（席は3種類）」に書いた。変えるときは全部いっしょに直す。
+//  - 2027-01-02 じゅんさんの OK（案B）：4つめの席「コースの席」を足した。生徒1人・1か月 1,980円（税込）。
+//    両方の席の中身に、コースのしくみ（総合型選抜・推薦対策コースの全35回・先生カード・コースの名簿・出願日からの逆算・先生のチェック）を足した全部入り。
+//    いまの3つの席の値段と中身は、変えていない（出してある値段を守る）。コースのしくみを使えるのは、コースの席と、席の種類がないコード（無料お試しなど）。
+// 出している所は docs/juku-dashboard.md の「教室版の料金（席は3種類）」「コースの席」に書いた。変えるときは全部いっしょに直す。
 // 1回払いのシーズンプラン（team5・team10）の新しい申し込みは終わり。買った塾のコードは期限まで使える。
 
-export type SeatKey = "kyoka" | "sogo" | "both";
+export type SeatKey = "kyoka" | "sogo" | "both" | "course";
 /** 画面にならべる順（安い順） */
-export const SEAT_KEYS = ["kyoka", "sogo", "both"] as const;
+export const SEAT_KEYS = ["kyoka", "sogo", "both", "course"] as const;
 export type SeatCount = Record<SeatKey, number>;
 
 export const PLAN_NAME = "教室版";
@@ -52,6 +55,13 @@ export const SEATS: Record<
     sees: "教科の記録と、総合型選抜の記録の両方",
     uses: "教科の席と、総合型選抜の席の、両方の中身を使えます",
   },
+  course: {
+    name: "コースの席",
+    price: 1980,
+    who: "総合型選抜・推薦対策コースを、先生のしくみごと使う高校生",
+    sees: "両方の席の記録と、コースの名簿（回ごとの進み具合・目安の日・先生のチェック）",
+    uses: "両方の席の中身に加えて、総合型選抜・推薦対策コース（全35回）を、先生カード・出願日からの逆算つきで使えます",
+  },
 };
 
 /** 両方の席が、別々に入れるより安くなる額 */
@@ -61,8 +71,20 @@ export const BOTH_SAVING = SEATS.kyoka.price + SEATS.sogo.price - SEATS.both.pri
 export const MIN_STUDENTS = 1;
 export const MAX_STUDENTS = 100;
 
-export const emptySeats = (): SeatCount => ({ kyoka: 0, sogo: 0, both: 0 });
-export const seatTotal = (c: SeatCount) => c.kyoka + c.sogo + c.both;
+export const emptySeats = (): SeatCount => ({ kyoka: 0, sogo: 0, both: 0, course: 0 });
+/**
+ * 保存してあった席の数を、いまの形にそろえる（無い席は0人）。
+ * コースの席を足す前（2027-01-02 より前）に保存した契約・申し込みの控えには、course が入っていない。
+ */
+export function fullSeats(c: Partial<SeatCount>): SeatCount {
+  const out = emptySeats();
+  for (const k of SEAT_KEYS) {
+    const n = Number(c[k]);
+    if (Number.isInteger(n) && n > 0) out[k] = n;
+  }
+  return out;
+}
+export const seatTotal = (c: SeatCount) => SEAT_KEYS.reduce((a, k) => a + c[k], 0);
 
 /** 月額（税込）。先生は無料 */
 export const monthlyPrice = (c: SeatCount) =>
@@ -92,4 +114,4 @@ export function cleanSeats(v: unknown): SeatCount | null {
 }
 
 /** 申し込みの画面を閉じているあいだの、メールでの申し込み */
-export const APPLY_MAILTO = `mailto:pr@bluespring.co.jp?subject=${encodeURIComponent("アオハルOS 教室版の申し込み")}&body=${encodeURIComponent("塾・教室の名前：\nお名前：\n教科の席の人数：\n総合型選抜の席の人数：\n両方の席の人数：\n始めたい日：\n")}`;
+export const APPLY_MAILTO = `mailto:pr@bluespring.co.jp?subject=${encodeURIComponent("アオハルOS 教室版の申し込み")}&body=${encodeURIComponent("塾・教室の名前：\nお名前：\n教科の席の人数：\n総合型選抜の席の人数：\n両方の席の人数：\nコースの席の人数：\n始めたい日：\n")}`;

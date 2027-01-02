@@ -3,7 +3,7 @@ import { getCurrentUserId, getOrCreateSubscription } from "@bluespring/aoharu-en
 import { JukuHomeView, type JukuHomeState } from "@/components/juku/JukuHomeView";
 import { studentKadai } from "@/lib/team-pass/kadai-store";
 import { dateLabel } from "@/lib/team-pass/schedule";
-import { getTeamPass, roleOf, TEAM_METADATA_KIND } from "@/lib/team-pass/store";
+import { courseOpen, getTeamPass, roleOf, TEAM_METADATA_KIND } from "@/lib/team-pass/store";
 
 // /juku/home：塾・教室の生徒のホーム（2026-12-26）。
 // 招待コードを入れた生徒が、ここだけ開けば「きょうすること」（総合型選抜コースのつぎの回・教科の単元・よく使うAI）に行ける。
@@ -42,7 +42,7 @@ async function loadState(): Promise<JukuHomeState> {
           console.error("[juku/home] kadai", e instanceof Error ? e.message : e);
           return [];
         });
-    return { kind: "member", org: pass.org ?? "", until: dateLabel(pass.endsAt), ended, seat: roleOf(pass, userId), kadai };
+    return { kind: "member", org: pass.org ?? "", until: dateLabel(pass.endsAt), ended, seat: roleOf(pass, userId), course: courseOpen(pass, userId), kadai };
   } catch (e) {
     console.error("[juku/home]", e instanceof Error ? e.message : e);
     return { kind: "unknown" };

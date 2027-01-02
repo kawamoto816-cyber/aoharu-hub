@@ -1,4 +1,7 @@
-import { SOGO_TOTAL } from "@/lib/juku/course";
+import { COURSE_NAME, COURSE_TOTAL, SOGO_TOTAL } from "@/lib/juku/course";
+
+/** コースの呼び方（例：総合型選抜・推薦対策コース（幹25回＋枝10回）） */
+const COURSE_LABEL = `${COURSE_NAME}（幹${SOGO_TOTAL}回＋枝${COURSE_TOTAL - SOGO_TOTAL}回）`;
 import { PLAN_NAME, SEATS, type SeatCount } from "@/lib/team-pass/pricing";
 import type { KindKey } from "./inquiry";
 
@@ -50,10 +53,10 @@ export const GUIDES: KindGuide[] = [
       "生徒は、自分の学年の単元を「図解の授業 → 単元模試」の順に進めます。小学1年生から高校生まで、同じ招待コードで使えます。",
       "先生は「課題」で今週の単元と期限を出し、「できた・とちゅう・まだ」を一覧で確かめます。",
       "生徒ごとの記録から、月ごとの学習レポート（図でみる1枚）と、保護者への報告文の下書きが出ます。先生がひとことを足して、保護者の方にわたせます。",
-      `総合型選抜コース（全${SOGO_TOTAL}回）と教科の個別指導コースのしおりを、教室のコースとして使えます。`,
+      `${COURSE_LABEL}と教科の個別指導コースのしおりを、教室のコースとして使えます。`,
     ],
     seats: "教科の学習に使う生徒さんは「教科の席」。総合型選抜・学校推薦型選抜の準備もする高校生は「両方の席」が目安です。",
-    preset: { kyoka: 8, sogo: 0, both: 2 },
+    preset: { kyoka: 8, sogo: 0, both: 2, course: 0 },
   },
   {
     key: "school",
@@ -71,8 +74,8 @@ export const GUIDES: KindGuide[] = [
       "席の数は1人からなので、1クラスや、希望する生徒だけでも始められます。",
     ],
     note: "添削のAIは、生徒が書いた文章のどこを直すかを示す道具です。出願の前には、先生が確かめてください。アオハルOSは、生徒さんが自分の端末で使う学習の場で、対面での指導は行っていません。学校に来られない生徒さんが家で使うときの出席の扱いは、校長先生のご判断になります。",
-    seats: "総合型選抜・学校推薦型選抜を受ける生徒さんは「総合型選抜の席」。教科の学習にも使う生徒さんは「両方の席」が目安です。",
-    preset: { kyoka: 0, sogo: 10, both: 0 },
+    seats: "総合型選抜・学校推薦型選抜を受ける生徒さんは「総合型選抜の席」。教科の学習にも使う生徒さんは「両方の席」が目安です。コースを、回ごとの先生カードとコースの名簿つきで進めるときは「コースの席」です。",
+    preset: { kyoka: 0, sogo: 10, both: 0, course: 0 },
   },
   {
     key: "support",
@@ -86,11 +89,11 @@ export const GUIDES: KindGuide[] = [
     can: [
       "「さかのぼり」で、前の学年のどの単元にもどればよいかを探せます。",
       "家でも、同じアカウントで続きができます。先生用のページには「最後に使った日」が出て、7日以上使っていない生徒さんは、声をかける相手として上に出ます。",
-      `総合型選抜コース（全${SOGO_TOTAL}回）は、自分を知るところから始まります。まだ何も決まっていない生徒さんも、第1回から始められます。`,
+      `${COURSE_LABEL}は、自分を知るところから始まります。まだ何も決まっていない生徒さんも、第1回から始められます。`,
     ],
     note: "アオハルOSは、生徒さんが自分の端末で使う学習の場で、対面での指導は行っていません。在籍する学校での出席の扱いは、校長先生のご判断になります。",
     seats: "教科の学びなおしに使う生徒さんは「教科の席」。進学の準備もする生徒さんは「両方の席」が目安です。",
-    preset: { kyoka: 5, sogo: 0, both: 3 },
+    preset: { kyoka: 5, sogo: 0, both: 3, course: 0 },
   },
   {
     key: "gakudo",
@@ -108,7 +111,7 @@ export const GUIDES: KindGuide[] = [
     ],
     note: "登録にはメールアドレスがいります。未成年の生徒さんは、保護者の方の同意を得てからお使いください。",
     seats: "「教科の席」が目安です。",
-    preset: { kyoka: 10, sogo: 0, both: 0 },
+    preset: { kyoka: 10, sogo: 0, both: 0, course: 0 },
   },
 ];
 
@@ -278,7 +281,7 @@ export const DOCS: { group: string; items: { key: string; name: string; note: st
       { key: "tut-kyoka", name: "先生向けチュートリアル ① 教科学習編", note: "PDF・1枚", href: "/docs/aoharu-os-tutorial-kyoka.pdf", pdf: true },
       { key: "tut-sogo", name: "先生向けチュートリアル ② 総合型選抜編", note: "PDF・1枚", href: "/docs/aoharu-os-tutorial-sogo.pdf", pdf: true },
       { key: "otameshi", name: "お試しの30日 週ごとの進め方", note: "PDF・1枚", href: "/docs/aoharu-os-otameshi-30.pdf", pdf: true },
-      { key: "course", name: "コースのしおり", note: `総合型選抜コース（全${SOGO_TOTAL}回）と、教科の個別指導コースの進め方`, href: "/juku/course" },
+      { key: "course", name: "コースのしおり", note: `${COURSE_LABEL}と、教科の個別指導コースの進め方`, href: "/juku/course" },
       { key: "report", name: "月ごとの学習レポートの見本", note: "保護者の方にわたす1枚の見本です。画面で名前とひとことを打って、印刷・PDF保存できます", href: "/juku/report?mihon=1" },
       { key: "oshirase", name: "保護者向けお知らせのひな形", note: "印刷・PDF保存できます", href: "/learn/sensei/oshirase" },
     ],
@@ -294,7 +297,7 @@ export function donyuFaq(p: { priceLine: string; trial: string }): { q: string; 
     },
     {
       q: "まず試してから決めたい",
-      a: `${p.trial}で、すべての機能（${SEATS.both.name}と同じ中身）を無料でお試しいただけます。お支払いの登録は要らず、期限のあとの請求もありません。1クラス分で試したいなど、人数のご希望があるときは、お申し込みのときにお書きください。`,
+      a: `${p.trial}で、すべての機能（${SEATS.course.name}と同じ中身）を無料でお試しいただけます。お支払いの登録は要らず、期限のあとの請求もありません。1クラス分で試したいなど、人数のご希望があるときは、お申し込みのときにお書きください。`,
     },
     {
       q: "生徒の名簿を出す必要はありますか？",

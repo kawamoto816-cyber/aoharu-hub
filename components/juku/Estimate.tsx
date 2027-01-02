@@ -137,6 +137,11 @@ export function Estimate({
             </li>
             {hasKyoka && !hasSogo && <li>教科の席だけのときは、添削・面接練習の記録は、先生のページに出ません。</li>}
             {hasSogo && !hasKyoka && <li>総合型選抜の席だけのときは、教科の記録は、先生のページに出ません。</li>}
+            {hasSogo && est.seats.course === 0 && (
+              <li>
+                コースの名簿（回ごとの進み具合・先生のチェック）と、出願日からの逆算は、{SEATS.course.name}の生徒さんが対象です。総合型選抜の席・両方の席では、コースのしおりと、生徒用の回ごとのページをお使いいただけます。
+              </li>
+            )}
           </ul>
 
           <h2 className="mb-0 mt-7 text-[18px] font-black print:mt-4">お支払いと変更</h2>

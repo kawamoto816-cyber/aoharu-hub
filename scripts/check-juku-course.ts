@@ -159,6 +159,10 @@ async function main() {
   // ---- 画面とAPIの決まり（ファイルの中身を見る）----
   const api = readFileSync("app/api/juku/course/route.ts", "utf8");
   ok(api.includes("teamPassOf(userId)") && api.includes("coversSogo(roleOf(pass, userId))") && api.includes('reason: "unauthenticated"'), "生徒のAPI：本人・招待コード・席の確かめが無い");
+  // 先生が決めた方式・締切・チェックを返すのは、コースのしくみを使える人だけ（案B）。印そのものは、総合型選抜の記録が出る席なら残す
+  ok(api.includes("const course = courseOpen(pass, userId);") && api.includes("course ? getCourseBook(pass.code) : null") && /member: true, course,/.test(api), "生徒のAPI：コースの名簿に入っていない人に、先生の方式・チェックを返している");
+  const cc = readFileSync("components/juku/CourseCheck.tsx", "utf8");
+  ok(cc.includes('s.course ? "印は、先生のページにも出ます" : "印は、あなたのアカウントに残ります"') && cc.includes('"印は、この端末にだけ残ります"'), "生徒の画面：印がどこに残るかの文が、席に合っていない");
   const tapi = readFileSync("app/api/juku/dashboard-course/route.ts", "utf8");
   ok(tapi.includes("getTeamAccess(b.k)") && tapi.includes('status: 404'), "先生のAPI：鍵の確かめが無い");
   const store = readFileSync("lib/team-pass/course-store.ts", "utf8");
@@ -167,6 +171,38 @@ async function main() {
   ok(!/\d[\d,]*円/.test(studentPage.replace(/^\s*\/\/.*$/gm, "")) && !studentPage.includes("席の"), "生徒の画面に、値段か席の名前が入っている");
   const meibo = readFileSync("app/juku/course/meibo/page.tsx", "utf8");
   ok(meibo.includes('robots: { index: false, follow: false }') && meibo.includes("getTeamAccess(k)"), "コースの名簿：検索に出さない設定か、鍵の確かめが無い");
+
+  // ---- コースの席（2027-01-02 案B）：コースのしくみを使えるのは、コースの席と、席の種類がないコードだけ ----
+  const { SEAT_KEYS, SEATS, monthlyPrice, emptySeats, fullSeats, seatTotal, cleanSeats, seatsLabel } = await import("../lib/team-pass/pricing");
+  const { coversCourse, coversKyoka, coversSogo, pickSeat, countRoles, ROLE_NAME } = await import("../lib/team-pass/seats");
+  const { courseOpen } = await import("../lib/team-pass/store");
+  const { courseMembers } = await import("../lib/team-pass/course-store");
+  const { seatsFromQuery, seatsQuery } = await import("../lib/team-pass/estimate");
+  ok(SEAT_KEYS.length === 4 && SEAT_KEYS[3] === "course" && SEATS.course.price === 1980 && SEATS.course.name === "コースの席", "コースの席：4つめの席・1,980円 のはず");
+  ok(SEATS.kyoka.price === 480 && SEATS.sogo.price === 880 && SEATS.both.price === 980, "前からの3つの席の値段が変わっている（出してある値段を守る）");
+  ok(coversCourse("course") && !coversCourse("both") && !coversCourse("sogo") && !coversCourse("kyoka") && !coversCourse("teacher"), "coversCourse：コースの席だけ");
+  ok(coversSogo("course") && coversKyoka("course") && ROLE_NAME.course === "コースの席", "コースの席は、両方の席の中身をふくむ");
+  ok(monthlyPrice({ kyoka: 2, sogo: 1, both: 1, course: 3 }) === 2 * 480 + 880 + 980 + 3 * 1980 && seatTotal({ kyoka: 2, sogo: 1, both: 1, course: 3 }) === 7, "月額・人数の計算に、コースの席が入っていない");
+  ok(JSON.stringify(fullSeats({ kyoka: 3, both: 2 })) === JSON.stringify({ kyoka: 3, sogo: 0, both: 2, course: 0 }), "fullSeats：前に保存した席の数（course なし）を、いまの形にそろえる");
+  ok(cleanSeats({ course: 5 })?.course === 5 && cleanSeats({ kyoka: 1, course: -1 }) === null && seatsLabel({ ...emptySeats(), course: 2 }) === "コースの席 2人", "cleanSeats・seatsLabel：コースの席");
+  ok(seatsQuery({ kyoka: 1, sogo: 0, both: 0, course: 0 }) === "kyoka=1&sogo=0&both=0" && seatsQuery({ kyoka: 0, sogo: 0, both: 0, course: 4 }) === "kyoka=0&sogo=0&both=0&course=4", "seatsQuery：コースの席が0のときは前の形のまま");
+  ok(seatsFromQuery({ course: "4" })?.course === 4 && seatsFromQuery({ n: "6" })?.both === 6 && seatsFromQuery({}) === null, "seatsFromQuery：?course= を読む・前の ?n= は両方の席");
+  ok(pickSeat({ kyoka: 0, sogo: 0, both: 0, course: 1 }, countRoles([])) === "course" && pickSeat({ kyoka: 0, sogo: 0, both: 0, course: 1 }, countRoles(["course"])) === "teacher", "pickSeat：空いている席に安い順（コースの席 → 先生）");
+  const basePass = { code: "JUKU-TEST-0001", plan: "monthly" as const, seats: 5, users: ["u1", "u2", "u3", "u4"], endsAt: "2099-01-01T00:00:00Z", sessionId: "", email: null, createdAt: "2027-01-01T00:00:00Z" };
+  const seatPass = { ...basePass, seatPlan: { kyoka: 1, sogo: 0, both: 1, course: 1 }, seatOf: { u1: "kyoka" as const, u2: "both" as const, u3: "course" as const, u4: "teacher" as const } };
+  ok(!courseOpen(seatPass, "u1") && !courseOpen(seatPass, "u2") && courseOpen(seatPass, "u3") && !courseOpen(seatPass, "u4"), "courseOpen：席の種類があるコードは、コースの席の人だけ");
+  ok(courseMembers(seatPass).map((m) => m.userId).join() === "u3" && courseMembers(seatPass)[0].no === 3, "コースの名簿：コースの席の人だけ（番号は、コードを入れた順のまま）");
+  const trialPass = { ...basePass, plan: "trial" as const };
+  ok(["u1", "u2", "u3", "u4"].every((u) => courseOpen(trialPass, u)) && courseMembers(trialPass).length === 4, "courseOpen：席の種類がないコード（無料お試し）は、全員");
+  const before = { ...seatPass, monthly: { status: "trialing" } as never };
+  ok(courseOpen(before, "u1") && courseMembers(before).length === 4, "courseOpen：開始日の前（お試しの続き）は、全員");
+  const shiori = readFileSync("app/juku/course/sogo/page.tsx", "utf8");
+  ok(shiori.includes("SAMPLE_CARDS.includes(no)") && /SAMPLE_CARDS = \[1, 13, 21\]/.test(shiori), "しおり：先生カードは、見本の3回ぶんだけのはず");
+  const sessionPage = readFileSync("app/juku/home/sogo/[no]/page.tsx", "utf8");
+  ok(!sessionPage.includes("TeacherCardView"), "生徒の回ごとのページ：先生カードの全部は出さないはず（先生用のコースの名簿にだけ出す）");
+  ok(meibo.includes("TeacherCardView") && meibo.includes("courseMembers(pass)"), "コースの名簿：先生カードと、名簿に出す人のしぼりこみが無い");
+  const monthlySrc = readFileSync("lib/team-pass/monthly.ts", "utf8");
+  ok(monthlySrc.includes("course: `juku_seat_course_${SEATS.course.price}`"), "Stripe の品目の鍵（juku_seat_course_1980）が無い");
 
   if (errors.length) {
     console.error(`✗ ${errors.length} 件`);

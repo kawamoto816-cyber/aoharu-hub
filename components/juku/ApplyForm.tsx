@@ -6,6 +6,7 @@ import { readSeats, SeatInputs, SeatLines, seatText } from "@/components/juku/Se
 import {
   emptySeats,
   monthlyPrice,
+  SEATS,
   seatTotal,
   yen,
   type SeatCount,
@@ -125,6 +126,11 @@ export function ApplyForm({
         <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-[#5A5D75]">
           先生1人は無料で入ります。だれがどの席かは、お申し込みのあと、先生用のページで生徒さんごとに選べます。席の数は、あとから変えられます。
         </p>
+        {members.length > 0 && (
+          <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-[#5A5D75]">
+            お試しの間は、コースのしくみ（コースの名簿・回ごとの先生カード・出願日からの逆算・先生のチェック）まで使えました。本契約でも使う生徒さんの分は、「{SEATS.course.name}」にしてください。ほかの席にしても、生徒さんがつけた「この回は終わった」の印は、生徒さんの画面に残ります。
+          </p>
+        )}
       </div>
       <label className={label}>
         開始日

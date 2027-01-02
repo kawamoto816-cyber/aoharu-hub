@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PlusForSeats } from "@/components/donyu/PlusForSeats";
+import { COURSE_NAME, COURSE_TOTAL, SOGO_TOTAL } from "@/lib/juku/course";
 import {
   BOTH_SAVING,
   monthlyPrice,
@@ -14,7 +15,8 @@ import {
 
 // /juku：塾・教室向けのご案内（2026-11-24 代表の方針で作り直し）。
 // いちばんの売りは ①小1〜高3・5教科の全単元（図解の授業・単元模試・さかのぼり）と ②先生用ダッシュボード。推薦対策（添削・面接練習）も残す。
-// 料金は月払いの「教室版」。席は3種類（教科 480円・総合型選抜 880円・両方 980円。lib/team-pass/pricing.ts。2026-12-27 の判断）。
+// 料金は月払いの「教室版」。席は4種類（教科 480円・総合型選抜 880円・両方 980円・コース 1,980円。lib/team-pass/pricing.ts。
+//   はじめの3つは 2026-12-27 の判断。コースの席は 2027-01-02 の判断（案B。総合型選抜・推薦対策コースを、先生のしくみごと使う席）。
 // 言い方の決まり：教科の教材は、だれでも無料。料金は、先生のしくみ・コースとして使えること・導入の相談の分（教材の代金と書かない）。
 // 申し込みは /juku/moushikomi（開くまではメールで受ける。lib/team-pass/monthly.ts の isMonthlyOpen）。
 // 単元の数は lib/school の地図の数（小272・中185・高391＝848。2026-11-24 に数えた）。地図を増やしたら、ここの数字も直す。
@@ -140,20 +142,21 @@ const DEMO_UNITS: string[][] = [
   ["現在完了（中3 英語）", "11/20", "40問", "78%", "—", "—"],
 ];
 
-const PRICE_LINE = SEAT_KEYS.map((k) => `${SEATS[k].name} 月${SEATS[k].price}円`).join("・");
+const PRICE_LINE = SEAT_KEYS.map((k) => `${SEATS[k].name} 月${yen(SEATS[k].price)}`).join("・");
 
 /** 料金の例（金額は pricing.ts から計算する） */
 const EXAMPLES: SeatCount[] = [
-  { kyoka: 5, sogo: 0, both: 0 },
-  { kyoka: 0, sogo: 3, both: 0 },
-  { kyoka: 6, sogo: 0, both: 2 },
-  { kyoka: 20, sogo: 0, both: 5 },
+  { kyoka: 5, sogo: 0, both: 0, course: 0 },
+  { kyoka: 0, sogo: 3, both: 0, course: 0 },
+  { kyoka: 6, sogo: 0, both: 2, course: 0 },
+  { kyoka: 6, sogo: 0, both: 0, course: 2 },
+  { kyoka: 20, sogo: 0, both: 5, course: 0 },
 ];
 
 const FAQ: { q: string; a: string }[] = [
   {
     q: "まず試してから決めたい",
-    a: "生徒10人＋先生1人で、30日間、すべての機能（両方の席と同じ中身）を無料でお試しいただけます。pr@bluespring.co.jp に「試す」とメールをお送りいただくか、「導入のご案内」のページのフォームからお申し込みください。招待コードと先生用のページをお送りします。お支払いの登録は要らず、期限後の請求もありません。",
+    a: `生徒10人＋先生1人で、30日間、すべての機能（${SEATS.course.name}と同じ中身）を無料でお試しいただけます。pr@bluespring.co.jp に「試す」とメールをお送りいただくか、「導入のご案内」のページのフォームからお申し込みください。招待コードと先生用のページをお送りします。お支払いの登録は要らず、期限後の請求もありません。`,
   },
   {
     q: "生徒の名簿を出す必要はありますか？",
@@ -621,10 +624,10 @@ export default function JukuPage() {
             className={`${cardCls} block text-[#15172B] no-underline`}
           >
             <span className="block text-[14px] font-black">
-              総合型選抜コース（全25回） →
+              {COURSE_NAME}（幹{SOGO_TOTAL}回＋枝{COURSE_TOTAL - SOGO_TOTAL}回） →
             </span>
             <span className="mt-1 block text-[13px] leading-relaxed text-[#3A3D55]">
-              自分を知る → 進路を決める → 書く → 話す。11のAIとカードを、回ごとにならべています。白紙の生徒さんも、第1回から始められます。
+              自分を知る → 進路を決める → 書く → 話す。11のAIとカードを、回ごとにならべています。推薦・活動・直前の回は、入試方式に合わせて足します。白紙の生徒さんも、第1回から始められます。
             </span>
           </Link>
           <Link
@@ -641,14 +644,14 @@ export default function JukuPage() {
         </div>
         {/* 2026-12-26：生徒が開く画面（/juku/home）の見本 */}
         <p className="mb-0 mt-3 text-[13.5px] leading-relaxed text-[#3A3D55]">
-          生徒さんには、生徒用のページを配ります。総合型選抜コースは1回分が1ページで、前の回・次の回へ進めます。
+          生徒さんには、生徒用のページを配ります。{COURSE_NAME}は1回分が1ページで、前の回・次の回へ進めます。
         </p>
         <p className="m-0 flex flex-wrap gap-x-5">
           <Link
             href="/juku/home/sogo/1"
             className="inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8]"
           >
-            生徒の画面の見本（総合型選抜コース 第1回） →
+            生徒の画面の見本（{COURSE_NAME} 第1回） →
           </Link>
           <Link
             href="/juku/home"
@@ -692,9 +695,9 @@ export default function JukuPage() {
       <section id="ryokin" className={`${sec} scroll-mt-4`}>
         <h2 className={h2}>料金（{PLAN_NAME}）</h2>
         <p className={lead}>
-          月払いです。席は3種類で、生徒さんごとに選べます。合わせて1人からお申し込みいただけます。先生は無料です。
+          月払いです。席は{SEAT_KEYS.length}種類で、生徒さんごとに選べます。合わせて1人からお申し込みいただけます。先生は無料です。
         </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {SEAT_KEYS.map((k) => (
             <div
               key={k}
@@ -703,11 +706,16 @@ export default function JukuPage() {
               <p className="m-0 text-[16px] font-black">{SEATS[k].name}</p>
               <p className="m-0 mt-1 text-[12.5px] font-bold">生徒1人あたり</p>
               <p className="m-0 text-[28px] font-black leading-tight">
-                月{SEATS[k].price}円
+                月{yen(SEATS[k].price)}
               </p>
               {k === "both" && (
                 <p className="m-0 text-[12.5px] font-black text-[#1533B8]">
                   別々に入れるより、月{BOTH_SAVING}円おトク
+                </p>
+              )}
+              {k === "course" && (
+                <p className="m-0 text-[12.5px] font-black text-[#1533B8]">
+                  両方の席に、コースのしくみを足した席
                 </p>
               )}
               <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-[#3A3D55]">
@@ -745,7 +753,8 @@ export default function JukuPage() {
             </li>
             <li>
               <b>コースとして使えること</b>
-              ：総合型選抜コース（全25回）と教科の個別指導コースのしおりを、教室のコースとしてお使いいただけます。
+              ：{COURSE_NAME}（幹{SOGO_TOTAL}回＋枝{COURSE_TOTAL - SOGO_TOTAL}回）と教科の個別指導コースのしおりを、教室のコースとしてお使いいただけます。
+              {SEATS.course.name}では、回ごとの先生カード（チェック表・聞くこと・声かけ）、コースの名簿、出願日からの逆算、先生のチェックまで使えます。
             </li>
             <li>
               <b>導入のご相談</b>
@@ -823,7 +832,7 @@ export default function JukuPage() {
             まず無料で、1クラス分をおためしください
           </p>
           <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
-            生徒10人＋先生1人で、30日間、すべての機能（両方の席と同じ中身）をお使いいただけます。お支払いの登録は要らず、期限後に請求することもありません。
+            生徒10人＋先生1人で、30日間、すべての機能（{SEATS.course.name}と同じ中身）をお使いいただけます。お支払いの登録は要らず、期限後に請求することもありません。
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <a

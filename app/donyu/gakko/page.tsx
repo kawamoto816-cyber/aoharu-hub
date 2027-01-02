@@ -35,9 +35,9 @@ export const metadata: Metadata = {
 
 /** 料金の例（金額は pricing.ts から計算する） */
 const EXAMPLES: { who: string; seats: SeatCount }[] = [
-  { who: "希望する生徒10人（教科の席）", seats: { kyoka: 10, sogo: 0, both: 0 } },
-  { who: "1クラス30人（教科の席）", seats: { kyoka: 30, sogo: 0, both: 0 } },
-  { who: "総合型選抜を受ける3年生20人（総合型選抜の席）", seats: { kyoka: 0, sogo: 20, both: 0 } },
+  { who: "希望する生徒10人（教科の席）", seats: { kyoka: 10, sogo: 0, both: 0, course: 0 } },
+  { who: "1クラス30人（教科の席）", seats: { kyoka: 30, sogo: 0, both: 0, course: 0 } },
+  { who: "総合型選抜を受ける3年生20人（総合型選抜の席）", seats: { kyoka: 0, sogo: 20, both: 0, course: 0 } },
 ];
 
 const PLACES = (["school", "support", "gakudo"] as const).map((k) => GUIDES.find((g) => g.key === k)!);
@@ -70,7 +70,7 @@ function Sec({ id, tag, title, lead, children }: { id: string; tag: string; titl
 }
 
 export default function DonyuGakkoPage() {
-  const priceLine = SEAT_KEYS.map((k) => `${SEATS[k].name} 月${SEATS[k].price}円`).join("・");
+  const priceLine = SEAT_KEYS.map((k) => `${SEATS[k].name} 月${yen(SEATS[k].price)}`).join("・");
   const faq = donyuFaq({ priceLine, trial: TRIAL_LINE }).filter((f) => FAQ_PICK.some((q) => f.q.startsWith(q)));
   return (
     <main className="flex-1 bg-[#FBF8EE] pb-24 text-[#15172B] print:bg-white print:pb-0">

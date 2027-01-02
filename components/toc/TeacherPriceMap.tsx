@@ -2,11 +2,11 @@ import Link from "next/link";
 import { StepIcon, type IconName } from "@/components/plus/figures";
 import { TRIAL } from "@/lib/donyu/content";
 import { PLUS } from "@/lib/plus/config";
-import { BOTH_SAVING, PLAN_NAME, SEAT_KEYS, SEATS } from "@/lib/team-pass/pricing";
+import { BOTH_SAVING, PLAN_NAME, SEAT_KEYS, SEATS, yen } from "@/lib/team-pass/pricing";
 import { TOC_LIVE } from "@/lib/toc/flags";
 
 // 先生の方へ（/learn/sensei）の「料金のしくみ」の図（2026-12-31 じゅんさんの依頼：先生のページも、わかりやすく・料金を新しく）。
-//   0円の土台（授業で配る・映す・リンクを配る）＋ 必要な教室・学校だけ（教室版：席は3種類・先生は無料・30日のお試し）＋ お金がかかるまでの流れ。
+//   0円の土台（授業で配る・映す・リンクを配る）＋ 必要な教室・学校だけ（教室版：席は4種類・先生は無料・30日のお試し）＋ お金がかかるまでの流れ。
 // 値段は lib/team-pass/pricing.ts、お試しの形は lib/donyu/content.ts から読む（ここに数字を書かない）。形は、/start・/parents の図（PriceMap.tsx）と同じ。
 // 書き方の決まり（lib/donyu/content.ts の頭と同じ）：事実だけ。成績・合格は約束しない。料金は「先生のしくみ」の分で、教材の代金と書かない。「無料」には「一部の機能は有料」を添える。
 
@@ -107,13 +107,13 @@ export function TeacherPriceMap({ units, className = "" }: { /** 図解の授業
             <Feature icon="quest" title="課題と確認テスト" text="単元と期限を決めて出し、できたかどうかを一覧で見ます。" />
             <Feature icon="mail" title="保護者に伝える" text="月ごとの学習レポート（1枚）と、報告文の下書き。" />
           </ul>
-          <p className="m-0 mt-3 text-[13px] font-black">席は3種類（生徒さんごとに、えらべます）</p>
-          <ul className="m-0 mt-1.5 grid list-none gap-1.5 p-0 sm:grid-cols-3">
+          <p className="m-0 mt-3 text-[13px] font-black">席は{SEAT_KEYS.length}種類（生徒さんごとに、えらべます）</p>
+          <ul className="m-0 mt-1.5 grid list-none gap-1.5 p-0 sm:grid-cols-2">
             {SEAT_KEYS.map((k) => (
               <li key={k} className={`rounded-[12px] border-[1.5px] border-[#15172B] px-3 py-2 ${k === "both" ? "bg-[#FFFBE6]" : "bg-white"}`}>
                 <p className="m-0 flex items-baseline justify-between gap-2">
                   <b className="text-[14px] font-black">{SEATS[k].name}</b>
-                  <span className="whitespace-nowrap text-[16px] font-black text-[#1533B8]">月{SEATS[k].price}円</span>
+                  <span className="whitespace-nowrap text-[16px] font-black text-[#1533B8]">月{yen(SEATS[k].price)}</span>
                 </p>
                 <p className="m-0 mt-0.5 text-[12px] leading-relaxed text-[#3A3D55]">
                   {SEATS[k].who}
