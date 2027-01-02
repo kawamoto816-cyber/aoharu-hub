@@ -11,6 +11,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { CHECKS, COMPARE, DOCS, donyuFaq, FLOW, GUIDES, PARTS, SAFETY, TRIAL, TRIAL_LINE, type GuideKey } from "@/lib/donyu/content";
 import { donyuNumbers } from "@/lib/donyu/numbers";
 import { AIS, COURSE_NAME, COURSE_TOTAL, SOGO_TOTAL } from "@/lib/juku/course";
+import { KOKO_NAME, KOKO_TOTAL } from "@/lib/juku/koko-course";
 import { KOU_ON } from "@/lib/juku/kou";
 import { BOTH_SAVING, monthlyPrice, PLAN_NAME, SEAT_KEYS, SEATS, seatsLabel, yen, type SeatCount } from "@/lib/team-pass/pricing";
 
@@ -450,8 +451,8 @@ export default function DonyuPage() {
                 <b>先生のしくみ</b>：生徒の一覧（クラス分け）、課題と確認テスト、月ごとの学習レポート、保護者への報告文の下書き、表の保存、生徒のページ。
               </li>
               <li>
-                <b>コースとして使えること</b>：{COURSE_NAME}（幹{SOGO_TOTAL}回＋枝{COURSE_TOTAL - SOGO_TOTAL}回）と、教科の個別指導コースのしおり。{SEATS.course.name}
-                では、回ごとの先生カード・コースの名簿・出願日からの逆算・先生のチェックまで使えます。
+                <b>コースとして使えること</b>：{COURSE_NAME}（幹{SOGO_TOTAL}回＋枝{COURSE_TOTAL - SOGO_TOTAL}回）・{KOKO_NAME}（全{KOKO_TOTAL}回）と、教科の個別指導コースのしおり。{SEATS.course.name}
+                では、回ごとの先生カード・コースの名簿・出願日や入試の日からの逆算・先生のチェックまで使えます。
               </li>
               <li>
                 <b>導入のご相談</b>：はじめ方の打ち合わせ（オンライン）と、コースの組み立てのご相談。

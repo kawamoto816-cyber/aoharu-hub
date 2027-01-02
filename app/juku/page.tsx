@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PlusForSeats } from "@/components/donyu/PlusForSeats";
 import { COURSE_NAME, COURSE_TOTAL, SOGO_TOTAL } from "@/lib/juku/course";
+import { KOKO_NAME, KOKO_TOTAL } from "@/lib/juku/koko-course";
 import { KOU_ON } from "@/lib/juku/kou";
 import {
   BOTH_SAVING,
@@ -635,6 +636,17 @@ export default function JukuPage() {
             </span>
           </Link>
           <Link
+            href="/juku/course/koko"
+            className={`${cardCls} block text-[#15172B] no-underline`}
+          >
+            <span className="block text-[14px] font-black">
+              {KOKO_NAME}（全{KOKO_TOTAL}回） →
+            </span>
+            <span className="mt-1 block text-[13px] leading-relaxed text-[#3A3D55]">
+              いまの点を知る → 落とした単元を直す → 本番の形で解く。5教科の模試・県の型の模試・過去問・単元の授業を、入試の日から逆算してならべています。
+            </span>
+          </Link>
+          <Link
             href="/juku/course/kyoka"
             className={`${cardCls} block text-[#15172B] no-underline`}
           >
@@ -737,7 +749,7 @@ export default function JukuPage() {
           ))}
         </div>
         <p className="mt-2 text-xs leading-relaxed text-[#5A5D73]">
-          税込・先生1人は無料（両方の席と同じ中身）・いつでも解約できます。
+          税込・先生1人は無料（両方の席と同じ中身）・いつでも解約できます。受験の学年の生徒さんだけを「{SEATS.course.name}」にする使い方もできます（公立高校対策コースの回の並び・教材・模試は、教科の席でも使えます）。
         </p>
 
         {/* どの席にも、アオハル プラスルーム（2027-01-01） */}
@@ -757,8 +769,8 @@ export default function JukuPage() {
             </li>
             <li>
               <b>コースとして使えること</b>
-              ：{COURSE_NAME}（幹{SOGO_TOTAL}回＋枝{COURSE_TOTAL - SOGO_TOTAL}回）と教科の個別指導コースのしおりを、教室のコースとしてお使いいただけます。
-              {SEATS.course.name}では、回ごとの先生カード（チェック表・聞くこと・声かけ）、コースの名簿、出願日からの逆算、先生のチェックまで使えます。
+              ：{COURSE_NAME}（幹{SOGO_TOTAL}回＋枝{COURSE_TOTAL - SOGO_TOTAL}回）・{KOKO_NAME}（全{KOKO_TOTAL}回）と、教科の個別指導コースのしおりを、教室のコースとしてお使いいただけます。
+              {SEATS.course.name}では、回ごとの先生カード（チェック表・聞くこと・声かけ）、コースの名簿、出願日・入試の日からの逆算、先生のチェックまで使えます。
             </li>
             <li>
               <b>導入のご相談</b>

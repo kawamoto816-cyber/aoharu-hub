@@ -158,7 +158,8 @@ async function main() {
 
   // ---- 画面とAPIの決まり（ファイルの中身を見る）----
   const api = readFileSync("app/api/juku/course/route.ts", "utf8");
-  ok(api.includes("teamPassOf(userId)") && api.includes("coversSogo(roleOf(pass, userId))") && api.includes('reason: "unauthenticated"'), "生徒のAPI：本人・招待コード・席の確かめが無い");
+  // 2027-01-02：公立高校対策コース（c=koko）を足した。総合型は総合型選抜の記録が出る席・公立高校は教科の記録が出る席、を1つの関数 member で確かめる
+  ok(api.includes("teamPassOf(userId)") && api.includes('(c === "koko" ? coversKyoka(role) : coversSogo(role)) ? pass : null') && api.includes("await member(userId, c)") && api.includes('reason: "unauthenticated"'), "生徒のAPI：本人・招待コード・席の確かめが無い");
   // 先生が決めた方式・締切・チェックを返すのは、コースのしくみを使える人だけ（案B）。印そのものは、総合型選抜の記録が出る席なら残す
   ok(api.includes("const course = courseOpen(pass, userId);") && api.includes("course ? getCourseBook(pass.code) : null") && /member: true, course,/.test(api), "生徒のAPI：コースの名簿に入っていない人に、先生の方式・チェックを返している");
   const cc = readFileSync("components/juku/CourseCheck.tsx", "utf8");

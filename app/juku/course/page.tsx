@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JukuNav } from "@/components/juku/JukuNav";
 import { COURSE_NAME, COURSE_TOTAL, KYOKA_STEPS, SOGO_STAGES, SOGO_TOTAL } from "@/lib/juku/course";
+import { KOKO_NAME, KOKO_STAGES, KOKO_TOTAL } from "@/lib/juku/koko-course";
 
 // /juku/course：塾・教室の「コースのしおり」の入口（2026-12-25）。
 // 塾のメニューにそのまま載せられるように、進め方・先生が見ること・保護者への案内のひな形までを1か所に置く。
@@ -42,6 +43,16 @@ export default function JukuCoursePage() {
             </span>
             <span className="mt-2 text-[13px] leading-relaxed text-[#3A3D55]">
               {SOGO_STAGES.map((s) => s.name).join(" → ")}。11のAIとカードを、回ごとにならべています。入試方式に合わせて、推薦・活動・直前の枝を足します。回ごとに、先生カード（チェック表・聞くこと）がつきます。
+            </span>
+            <span className="mt-auto pt-3 text-[13.5px] font-black">開く →</span>
+          </Link>
+          <Link href="/juku/course/koko" className="flex flex-col rounded-2xl border-[1.5px] border-[#15172B] bg-white p-4 text-[#15172B] no-underline shadow-[3px_3px_0_#1533B8]">
+            <span className="text-[12px] font-black text-[#1533B8]">中学3年生（公立高校入試）</span>
+            <span className="mt-1 text-[19px] font-black leading-snug">
+              {KOKO_NAME}　全{KOKO_TOTAL}回
+            </span>
+            <span className="mt-2 text-[13px] leading-relaxed text-[#3A3D55]">
+              {KOKO_STAGES.map((st) => st.name).join(" → ")}。5教科の模試・県の型の模試・過去問・単元の授業を、入試の日から逆算してならべています。回ごとに、先生カードがあります。
             </span>
             <span className="mt-auto pt-3 text-[13.5px] font-black">開く →</span>
           </Link>

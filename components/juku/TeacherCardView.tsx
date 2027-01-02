@@ -1,12 +1,22 @@
 import { TEACHER_DONT, type TeacherCard } from "@/lib/juku/course-teacher";
 
-// 先生カード（総合型選抜・推薦対策コース。2027-01-02）の、読むだけの表示。
+// 先生カード（総合型選抜・推薦対策コース。2027-01-02）の、読むだけの表示。公立高校対策コースでも使う（共通の「しないこと」を dont で渡す）。
 // 使う所：生徒の回ごとのページ（たたんだ中）・先生のしおり（/juku/course/sogo）・コースの名簿の、生徒ごとのページ。
 // 印をつけるのは components/juku/CourseCheckForm.tsx（先生用のページだけ）。
 
 const dt = "m-0 mt-3 text-[12px] font-black text-[#1533B8]";
 
-export function TeacherCardView({ card, noChecks }: { card: TeacherCard; /** チェック表を出さない（すぐ上に、印をつける欄があるとき） */ noChecks?: boolean }) {
+export function TeacherCardView({
+  card,
+  noChecks,
+  dont = TEACHER_DONT,
+}: {
+  card: TeacherCard;
+  /** チェック表を出さない（すぐ上に、印をつける欄があるとき） */
+  noChecks?: boolean;
+  /** どの回にも共通の「しないこと」（言わなければ、総合型選抜・推薦対策コースのもの） */
+  dont?: readonly string[];
+}) {
   return (
     <div className="text-[13.5px] leading-relaxed text-[#15172B]">
       <p className={dt}>ねらい</p>
@@ -48,7 +58,7 @@ export function TeacherCardView({ card, noChecks }: { card: TeacherCard; /** チ
       )}
       <p className={dt}>しないこと</p>
       <ul className="m-0 grid list-disc gap-0.5 pl-5">
-        {TEACHER_DONT.map((d) => (
+        {dont.map((d) => (
           <li key={d}>{d}</li>
         ))}
         {card.dont && <li>{card.dont}</li>}

@@ -2,10 +2,12 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { buildPlan, jstToday } from "@/lib/juku/course-plan";
+import { courseKeyOf, type CourseKey } from "@/lib/juku/courses";
+import { buildKokoPlan } from "@/lib/juku/koko-plan";
 import { KOU_ON, kouDay } from "@/lib/juku/kou";
-import { getCourseBook, isSessionNo, loadCourseDone, mergeCourseDone, setCourseDone } from "@/lib/team-pass/course-store";
+import { getCourseBook, getKokoBook, isSessionNo, loadCourseDone, mergeCourseDone, setCourseDone } from "@/lib/team-pass/course-store";
 import { loadKouOfUser } from "@/lib/team-pass/kou-store";
-import { coversSogo } from "@/lib/team-pass/seats";
+import { coversKyoka, coversSogo } from "@/lib/team-pass/seats";
 import { courseOpen, roleOf, type TeamPass } from "@/lib/team-pass/store";
 import { teamPassOf } from "@/lib/team-pass/test-scores";
 
@@ -23,23 +25,43 @@ import { teamPassOf } from "@/lib/team-pass/test-scores";
 // 先生のページ（コースの名簿）に出るのは、そのうち、コースのしくみを使える人だけ（lib/team-pass/store.ts の courseOpen。2027-01-02 案B）。
 //   先生が決めた方式・締切・チェックを返すのも、その人だけ（ほかの席の人には、幹の25回の並びを返す）。
 // 招待コードを入れていない人・教科の席だけの人には、member: false を返す（印は、その端末にだけ残る）。
+//
+// 公立高校対策コース（2027-01-02）は、同じ入口に c=koko を付ける（GET は ?c=koko、POST は { c: "koko", … }）。c が無ければ、総合型。
+//   印がサーバーに残るのは、教科の記録が出る席の人（教科の席・両方の席・コースの席・先生・席の種類がないコードの全員）。
+//   先生が決めた入試の日・進め方・都道府県・チェックを返すのは、コースの名簿に入っている人だけ（総合型と同じ決まり）。
+//   返す形は総合型と同じ（apply は null。exam＝入試の日、pref＝受ける都道府県）。
 export const dynamic = "force-dynamic";
 
 const headers = { "Cache-Control": "no-store" };
 
-async function member(userId: string): Promise<TeamPass | null> {
+/** そのコースの印を、サーバーに残す人か（総合型＝総合型選抜の記録が出る席／公立高校＝教科の記録が出る席） */
+async function member(userId: string, c: CourseKey = "sogo"): Promise<TeamPass | null> {
   const pass = await teamPassOf(userId);
-  return pass && coversSogo(roleOf(pass, userId)) ? pass : null;
+  if (!pass) return null;
+  const role = roleOf(pass, userId);
+  return (c === "koko" ? coversKyoka(role) : coversSogo(role)) ? pass : null;
 }
 
-export async function GET() {
+const whoOf = (userId: string) => createHash("sha256").update(`juku-course:${userId}`).digest("hex").slice(0, 12);
+
+export async function GET(req: Request) {
+  const c = courseKeyOf(new URL(req.url).searchParams.get("c"));
   const userId = await getCurrentUserId().catch(() => null);
   if (!userId) return NextResponse.json({ ok: true, member: false }, { headers });
   try {
-    const pass = await member(userId);
+    const pass = await member(userId, c);
     if (!pass) return NextResponse.json({ ok: true, member: false }, { headers });
     const today = jstToday();
     const course = courseOpen(pass, userId);
+    if (c === "koko") {
+      const [doneMap, book] = await Promise.all([loadCourseDone([userId], today, "koko"), course ? getKokoBook(pass.code) : null]);
+      const e = book?.of[userId] ?? {};
+      const plan = buildKokoPlan({ type: e.type ?? null, start: e.start ?? today, exam: e.exam ?? null });
+      return NextResponse.json(
+        { ok: true, member: true, course, who: whoOf(userId), done: doneMap.get(userId) ?? {}, type: plan.type, apply: null, exam: e.exam ?? null, pref: e.pref ?? null, plan: plan.rows, checks: e.checks ?? {} },
+        { headers },
+      );
+    }
     const [doneMap, book] = await Promise.all([loadCourseDone([userId], today), course ? getCourseBook(pass.code) : null]);
     const e = book?.of[userId] ?? {};
     const plan = buildPlan({ type: e.type ?? null, start: e.start ?? today, apply: e.apply ?? null, exam: e.exam ?? null });
@@ -51,7 +73,7 @@ export async function GET() {
       kou = { on: true, mine };
     }
     return NextResponse.json(
-      { ok: true, member: true, course, who: createHash("sha256").update(`juku-course:${userId}`).digest("hex").slice(0, 12), done: doneMap.get(userId) ?? {}, type: e.type ?? null, apply: e.apply ?? null, exam: e.exam ?? null, plan, checks: e.checks ?? {}, ...(kou ? { kou } : {}) },
+      { ok: true, member: true, course, who: whoOf(userId), done: doneMap.get(userId) ?? {}, type: e.type ?? null, apply: e.apply ?? null, exam: e.exam ?? null, plan, checks: e.checks ?? {}, ...(kou ? { kou } : {}) },
       { headers },
     );
   } catch (err) {
@@ -65,12 +87,13 @@ export async function POST(req: Request) {
   if (!userId) return NextResponse.json({ ok: false, reason: "unauthenticated" }, { status: 401, headers });
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   if (!b) return NextResponse.json({ ok: false, reason: "input" }, { status: 400, headers });
+  const c = courseKeyOf(b.c);
   try {
-    if (!(await member(userId))) return NextResponse.json({ ok: false, reason: "not_member" }, { status: 403, headers });
+    if (!(await member(userId, c))) return NextResponse.json({ ok: false, reason: "not_member" }, { status: 403, headers });
     const today = jstToday();
-    if (b.merge && typeof b.merge === "object") return NextResponse.json({ ok: true, done: await mergeCourseDone(userId, b.merge, today) }, { headers });
-    if (!isSessionNo(b.no) || typeof b.on !== "boolean") return NextResponse.json({ ok: false, reason: "input" }, { status: 400, headers });
-    return NextResponse.json({ ok: true, done: await setCourseDone(userId, b.no, b.on, today) }, { headers });
+    if (b.merge && typeof b.merge === "object") return NextResponse.json({ ok: true, done: await mergeCourseDone(userId, b.merge, today, c) }, { headers });
+    if (!isSessionNo(b.no, c) || typeof b.on !== "boolean") return NextResponse.json({ ok: false, reason: "input" }, { status: 400, headers });
+    return NextResponse.json({ ok: true, done: await setCourseDone(userId, b.no, b.on, today, c) }, { headers });
   } catch (err) {
     console.error("[juku/course POST]", err instanceof Error ? err.message : err);
     return NextResponse.json({ ok: false, reason: "failed" }, { status: 503, headers });

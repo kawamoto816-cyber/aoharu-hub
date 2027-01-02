@@ -139,7 +139,7 @@ const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
   const cs = read("lib/team-pass/course-store.ts");
   ok(cs.includes("agree.every((x) => x === true)") && cs.includes("dropKouOfCode(pass.code)") && cs.includes("dropKouOfUser(pass.code, u)"), "決まり：3つの確かめ・切ったら消す（教室ぜんぶ／その生徒）");
-  ok((cs.match(/saveBook\(pass\.code, \{ \.\.\.book,/g) ?? []).length >= 4, "決まり：方式・チェックを保存するときに、下書きの設定を落とさない");
+  ok((cs.match(/(saveBook\(pass\.code|writeBook\(pass\.code, course), \{ \.\.\.book,/g) ?? []).length >= 5, "決まり：方式・チェックを保存するときに、下書きの設定を落とさない");
 
   const ui = read("components/juku/CourseKou.tsx");
   ok(ui.includes("if (!on) return null;"), "生徒の部品：開いていない人には、何も出さない");

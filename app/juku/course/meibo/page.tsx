@@ -6,6 +6,7 @@ import { TeacherCardView } from "@/components/juku/TeacherCardView";
 import { COURSE_NAME } from "@/lib/juku/course";
 import { buildPlan, COURSE_TYPES, dayLabel, daysBetween, doneCount, jstToday, lateCount, nextRow, type DoneMap, type PlanRow } from "@/lib/juku/course-plan";
 import { markShort, teacherCard } from "@/lib/juku/course-teacher";
+import { COURSE_KEYS, COURSES, courseKeyOf, type CourseKey } from "@/lib/juku/courses";
 import { KOU_KEEP_DAYS, KOU_ON, kouDay, kouUntil } from "@/lib/juku/kou";
 import { courseSession, sessionHref } from "@/lib/juku/course-topics";
 import { getTeamAccess } from "@/lib/team-pass/access";
@@ -13,6 +14,7 @@ import { courseMembers, getCourseBook, kouUsers, loadCourseDone, type CourseBook
 import { dropKouOfCode, listKouOfCode, loadKouOfUser, type KouItem, type KouMeta } from "@/lib/team-pass/kou-store";
 import { SEATS } from "@/lib/team-pass/pricing";
 import { seatsActive } from "@/lib/team-pass/store";
+import { KokoMeibo } from "./koko-view";
 
 // /juku/course/meibo?k=<先生用の鍵>：コースの名簿（総合型選抜・推薦対策コース。2027-01-02 じゅんさん：「あと5つ」の実装）。
 //   生徒ごとの、方式・出願の締切・終わった回・つぎの回・目安の日からのおくれ・先生のチェックまち。
@@ -22,6 +24,7 @@ import { seatsActive } from "@/lib/team-pass/store";
 //   その生徒が自分で「先生に見せる」を押した下書きだけが、生徒ごとのページの回の欄に出る（全体のスイッチ TOC_LIVE.jukuKou が入っているときだけ）。
 // 鍵は、先生用ダッシュボードと同じもの（管理用・先生ごと、どちらでも）。
 // 名簿に出るのは、コースのしくみを使える人（2027-01-02 案B）：席の種類があるコードは「コースの席」の生徒さんだけ。席の種類がないコード（無料お試しなど）は全員。
+// コースが2つになった（2027-01-02）：上のタブで切りかえる。&c=koko は、公立高校対策コース（中身は ./koko-view.tsx）。c が無ければ、総合型選抜・推薦対策コース。
 
 export const metadata: Metadata = {
   title: "コースの名簿｜先生用｜アオハルOS",
@@ -82,8 +85,27 @@ function rowOf(m: { userId: string; no: number; name: string }, book: CourseBook
   };
 }
 
-export default async function JukuCourseMeiboPage({ searchParams }: { searchParams: Promise<{ k?: string; s?: string }> }) {
-  const { k, s } = await searchParams;
+/** コースを切りかえるタブ（いまのコースは、こく出す） */
+function CourseTabs({ k, here }: { k: string; here: CourseKey }) {
+  return (
+    <nav aria-label="コースの切りかえ" className="mt-3 flex flex-wrap gap-2 print:hidden">
+      {COURSE_KEYS.map((c) => (
+        <Link
+          key={c}
+          href={`/juku/course/meibo?k=${encodeURIComponent(k)}${c === "sogo" ? "" : `&c=${c}`}`}
+          aria-current={c === here ? "page" : undefined}
+          className={`inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-[#15172B] px-4 text-[13.5px] font-black no-underline ${c === here ? "bg-[#15172B] text-white" : "bg-white text-[#15172B]"}`}
+        >
+          {COURSES[c].name}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+export default async function JukuCourseMeiboPage({ searchParams }: { searchParams: Promise<{ k?: string; s?: string; c?: string }> }) {
+  const { k, s, c } = await searchParams;
+  const course = courseKeyOf(c);
   const pass = typeof k === "string" ? ((await getTeamAccess(k).catch(() => null))?.pass ?? null) : null;
   if (!k || !pass)
     return (
@@ -98,6 +120,17 @@ export default async function JukuCourseMeiboPage({ searchParams }: { searchPara
     );
 
   const today = jstToday();
+  // 公立高校対策コースのタブ
+  if (course === "koko")
+    return (
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 text-[#15172B] sm:px-6">
+        <JukuNav here="meibo" k={k} />
+        <p className="m-0 mt-5 text-xs font-black tracking-wider text-[#1533B8]">アオハルOS ／ 塾・教室の先生用{pass.org ? ` ／ ${pass.org}` : ""}</p>
+        <h1 className="mt-1 text-[24px] font-black leading-snug">コースの名簿</h1>
+        <CourseTabs k={k} here="koko" />
+        <KokoMeibo k={k} pass={pass} s={s} today={today} />
+      </main>
+    );
   const members = courseMembers(pass);
   let rows: Row[] | null = null;
   let kou: KouView | null = null;
@@ -165,7 +198,8 @@ function Top({ k, base, rows, today, bySeat, others, kou }: { k: string; base: s
   return (
     <>
       <h1 className="mt-1 text-[24px] font-black leading-snug">コースの名簿</h1>
-      <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
+      <CourseTabs k={k} here="sogo" />
+      <p className="m-0 mt-2 text-[14px] leading-relaxed text-[#3A3D55]">
         {COURSE_NAME}の、生徒さんごとの進み具合です。名前を押すと、その生徒さんの回の並びと、回ごとのチェック表（先生カード）が開きます。
       </p>
 

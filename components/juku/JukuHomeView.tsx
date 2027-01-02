@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { CourseCarry, CourseNext } from "@/components/juku/CourseCheck";
+import { CourseCarry, CourseNext, CourseStarted } from "@/components/juku/CourseCheck";
 import { KadaiToday } from "@/components/juku/KadaiToday";
 import { UnitPicker } from "@/components/learn/UnitPicker";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { AIS, COURSE_NAME, COURSE_TOTAL, SOGO_TELL, SOGO_TOTAL, type AiKey } from "@/lib/juku/course";
 import { courseTitles } from "@/lib/juku/course-topics";
+import { KOKO_NAME, KOKO_TOTAL, kokoTitles } from "@/lib/juku/koko-course";
 import { KOU_ON } from "@/lib/juku/kou";
 import { PICKER_GRADES, pickerData } from "@/lib/learn/picker";
 import type { StudentKadai } from "@/lib/team-pass/kadai";
@@ -121,6 +122,40 @@ export function JukuHomeView({ state }: { state: JukuHomeState }) {
             回の一覧を見る →
           </Link>
         </div>
+      </section>
+      )}
+
+      {/* 公立高校対策コース（2027-01-02）。教科の記録が出る席の人に出す。始めていない人には、1行の入口だけ（中学3年生むけのため） */}
+      {kyoka && (
+      <section id="koko" className={`${sec} scroll-mt-4`}>
+        <CourseStarted
+          course="koko"
+          fallback={
+            <Link href="/juku/home/koko" className="flex min-h-[56px] items-center justify-between gap-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-2 text-[14.5px] font-black text-[#15172B] no-underline">
+              <span>
+                {KOKO_NAME}
+                <span className="ml-2 text-[12.5px] font-bold text-[#3A3D55]">中学3年生むけ・全{KOKO_TOTAL}回</span>
+              </span>
+              <span aria-hidden="true" className="flex-none text-[#1533B8]">
+                →
+              </span>
+            </Link>
+          }
+        >
+          <h2 className={h2}>
+            {KOKO_NAME} <span className="text-[14px] font-bold text-[#3A3D55]">全{KOKO_TOTAL}回</span>
+          </h2>
+          <div className={card}>
+            <p className="m-0 text-[13.5px] leading-relaxed text-[#3A3D55]">公立高校の入試にむけて、模試・単元・過去問を、1回ずつ進めます。どの回をやるかは、先生が入試の日に合わせて決めます。</p>
+            <div className="mt-3">
+              <CourseNext sessions={kokoTitles()} base="/juku/home/koko" course="koko" />
+            </div>
+            <CourseCarry course="koko" />
+            <Link href="/juku/home/koko" className={sub}>
+              回の一覧を見る →
+            </Link>
+          </div>
+        </CourseStarted>
       </section>
       )}
 

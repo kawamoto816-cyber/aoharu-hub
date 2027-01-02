@@ -82,10 +82,10 @@ export function JukuNav({ here, k }: { here?: JukuNavHere; /** いま開いて�
 }
 
 /** 鍵が要る先生用のページへのリンク。この端末で鍵を覚えていれば、鍵を付けて開く（覚えていなければ、説明のページが開く） */
-export function KeyLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+export function KeyLink({ href, className, children, query }: { href: string; className?: string; children: ReactNode; /** 鍵のあとに足すもの（c=koko など。鍵を覚えている端末でだけ付く） */ query?: string }) {
   const saved = useSavedKey();
   return (
-    <Link href={saved ? `${href}?k=${encodeURIComponent(saved)}` : href} className={className}>
+    <Link href={saved ? `${href}?k=${encodeURIComponent(saved)}${query ? `&${query}` : ""}` : href} className={className}>
       {children}
     </Link>
   );
