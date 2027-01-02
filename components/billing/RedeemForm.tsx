@@ -6,6 +6,7 @@ import { useUser } from "@clerk/nextjs";
 import { openSignUpWithRecovery } from "@/lib/authReloadGuard";
 import { useClerk } from "@clerk/nextjs";
 import { trackEvent } from "@/lib/analytics";
+import { KOU_ON } from "@/lib/juku/kou";
 
 const REASON: Record<string, string> = {
   not_found:
@@ -147,7 +148,7 @@ export function RedeemForm({ initialCode, classId }: { initialCode: string; /** 
             />
           </label>
           <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#5A5D75]">
-            コードを使うと、塾・教室・学校の先生に、上の名前と、学習のようす（添削・面接練習・AIを使った日と回数、コースの回が終わった印、単元ごとの解いた数と正解の割合、単元模試・模試の得点）が見えるようになります。先生が、保護者の方への報告に使うことがあります。書いた文章の中身や、メールアドレスは見えません。
+            コードを使うと、塾・教室・学校の先生に、上の名前と、学習のようす（添削・面接練習・AIを使った日と回数、コースの回が終わった印、単元ごとの解いた数と正解の割合、単元模試・模試の得点）が見えるようになります。先生が、保護者の方への報告に使うことがあります。書いた文章の中身や、メールアドレスは見えません{KOU_ON ? "（自分で「先生に見せる」を押したものは、のぞきます）" : ""}。
           </p>
           <button
             type="button"

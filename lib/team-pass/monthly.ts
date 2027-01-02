@@ -1,6 +1,9 @@
 import type Stripe from "stripe";
 import { getStripe } from "@bluespring/aoharu-entitlements";
+import { KOU_ON } from "@/lib/juku/kou";
 import { getSetting, setSetting } from "@/lib/social/store";
+import { pruneKou } from "./course-store";
+import { dropKouOfCode, dropKouOfUser } from "./kou-store";
 import {
   cleanSeats,
   emptySeats,
@@ -491,6 +494,11 @@ export async function syncMonthly(code: string): Promise<TeamPass | null> {
 
   await saveTeamPass(pass);
   if (sub.status !== "trialing") await grantAll(pass);
+  // 下書きを先生に見せる（lib/juku/kou.ts）：契約が終わったら、その教室で預かっている下書きを全部消す
+  if (KOU_ON && mail === "ended")
+    await dropKouOfCode(pass.code).catch((e) =>
+      console.error("[juku-monthly] kou", e instanceof Error ? e.message : e),
+    );
   if (mail)
     await sendMail(pass, mail).catch((e) =>
       console.error("[juku-monthly] mail", e instanceof Error ? e.message : e),
@@ -629,6 +637,11 @@ export async function assignSeats(
     await applySeat(pass, u).catch((e) =>
       console.error("[juku-monthly] seat", e instanceof Error ? e.message : e),
     );
+  // 下書きを先生に見せる（lib/juku/kou.ts）：コースの名簿から外れた人の下書きが残っていたら、ここで消す
+  if (KOU_ON && changed.length)
+    await pruneKou(pass).catch((e) =>
+      console.error("[juku-monthly] kou", e instanceof Error ? e.message : e),
+    );
   return pass;
 }
 
@@ -677,6 +690,11 @@ export async function removeUser(
   if (pass.seatAuto) pass.seatAuto = pass.seatAuto.filter((u) => u !== userId);
   await saveTeamPass(pass);
   await clearSeat(code, userId);
+  // 下書きを先生に見せる（lib/juku/kou.ts）：教室から外れた人の下書きは、その場で消す
+  if (KOU_ON)
+    await dropKouOfUser(code, userId).catch((e) =>
+      console.error("[juku-monthly] kou", e instanceof Error ? e.message : e),
+    );
 }
 
 /** カードを変えるためだけの Stripe の画面（ほかのプランへの変更は出さない） */

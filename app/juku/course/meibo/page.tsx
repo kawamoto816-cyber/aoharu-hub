@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CourseCheckForm, CoursePlanForm } from "@/components/juku/CourseTeacherForms";
+import { CourseCheckForm, CoursePlanForm, KouOkForm } from "@/components/juku/CourseTeacherForms";
 import { JukuNav } from "@/components/juku/JukuNav";
 import { TeacherCardView } from "@/components/juku/TeacherCardView";
 import { COURSE_NAME } from "@/lib/juku/course";
 import { buildPlan, COURSE_TYPES, dayLabel, daysBetween, doneCount, jstToday, lateCount, nextRow, type DoneMap, type PlanRow } from "@/lib/juku/course-plan";
 import { markShort, teacherCard } from "@/lib/juku/course-teacher";
+import { KOU_KEEP_DAYS, KOU_ON, kouDay, kouUntil } from "@/lib/juku/kou";
 import { courseSession, sessionHref } from "@/lib/juku/course-topics";
 import { getTeamAccess } from "@/lib/team-pass/access";
-import { courseMembers, getCourseBook, loadCourseDone, type CourseBook, type CourseEntry } from "@/lib/team-pass/course-store";
+import { courseMembers, getCourseBook, kouUsers, loadCourseDone, type CourseBook, type CourseEntry } from "@/lib/team-pass/course-store";
+import { dropKouOfCode, listKouOfCode, loadKouOfUser, type KouItem, type KouMeta } from "@/lib/team-pass/kou-store";
 import { SEATS } from "@/lib/team-pass/pricing";
 import { seatsActive } from "@/lib/team-pass/store";
 
@@ -16,6 +18,8 @@ import { seatsActive } from "@/lib/team-pass/store";
 //   生徒ごとの、方式・出願の締切・終わった回・つぎの回・目安の日からのおくれ・先生のチェックまち。
 //   &s=<番号> を付けると、その生徒の回の並びと、回ごとのチェック表（先生カード）。
 // 見えるのは、回の番号と日付と、先生がつけた印だけ。生徒が書いた文章・AIとの対話・点数は、出ない（保存もしていない）。
+//   ただし「下書きを先生に見せる」（lib/juku/kou.ts）を教室が使う設定にしていて、保護者の方の同意を先生が確かめた生徒については、
+//   その生徒が自分で「先生に見せる」を押した下書きだけが、生徒ごとのページの回の欄に出る（全体のスイッチ TOC_LIVE.jukuKou が入っているときだけ）。
 // 鍵は、先生用ダッシュボードと同じもの（管理用・先生ごと、どちらでも）。
 // 名簿に出るのは、コースのしくみを使える人（2027-01-02 案B）：席の種類があるコードは「コースの席」の生徒さんだけ。席の種類がないコード（無料お試しなど）は全員。
 
@@ -29,6 +33,8 @@ const link = "inline-flex min-h-[44px] items-center text-[13.5px] font-black tex
 const note = "mt-6 text-[12.5px] leading-relaxed text-[#5A5D75]";
 const pill = "inline-block rounded-full border-[1.5px] border-[#15172B] px-2 py-0.5 text-[12px] font-black";
 const md = (d: string) => d.split("-").map(Number).slice(1).join("/");
+/** いまの時刻（ページを開くたびに読み直す。下書きの期限と、招待コードの期限を見るのに使う） */
+const nowMs = () => Date.now();
 
 interface Row {
   no: number;
@@ -43,9 +49,19 @@ interface Row {
   next: PlanRow | null;
   /** 最後に印をつけた日 */
   last: string | null;
+  /** 下書きを先生に見せる：保護者の方の同意を確かめた日（まだなら null） */
+  kouOk: string | null;
+  /** いま見せている下書き（回と時刻。本文は、生徒ごとのページでだけ読む） */
+  kou: KouMeta[];
 }
 
-function rowOf(m: { userId: string; no: number; name: string }, book: CourseBook, doneOf: Map<string, DoneMap>, today: string): Row {
+/** 下書きを先生に見せる：この教室の、いまのようす（全体のスイッチが切れていれば null） */
+interface KouView {
+  /** 教室が、使う設定にしているか */
+  on: boolean;
+}
+
+function rowOf(m: { userId: string; no: number; name: string }, book: CourseBook, doneOf: Map<string, DoneMap>, today: string, kouOf: Map<string, KouMeta[]>): Row {
   const entry = book.of[m.userId] ?? {};
   const done = doneOf.get(m.userId) ?? {};
   const plan = buildPlan({ type: entry.type ?? null, start: entry.start ?? today, apply: entry.apply ?? null, exam: entry.exam ?? null });
@@ -61,6 +77,8 @@ function rowOf(m: { userId: string; no: number; name: string }, book: CourseBook
     waiting: plan.filter((r) => done[String(r.no)] && !entry.checks?.[String(r.no)]).map((r) => r.no),
     next: nextRow(plan, done),
     last: dates.length ? dates[dates.length - 1] : null,
+    kouOk: book.kou && entry.kouOk ? entry.kouOk : null,
+    kou: kouOf.get(m.userId) ?? [],
   };
 }
 
@@ -82,9 +100,28 @@ export default async function JukuCourseMeiboPage({ searchParams }: { searchPara
   const today = jstToday();
   const members = courseMembers(pass);
   let rows: Row[] | null = null;
+  let kou: KouView | null = null;
+  /** 生徒ごとのページで出す、その生徒の下書き（回の番号 → 本文つき） */
+  let drafts: Record<string, KouItem> = {};
   try {
-    const [book, doneOf] = await Promise.all([getCourseBook(pass.code), loadCourseDone(members.map((m) => m.userId), today)]);
-    rows = members.map((m) => rowOf(m, book, doneOf, today));
+    const now = nowMs();
+    const [book, doneOf, kouAll] = await Promise.all([
+      getCourseBook(pass.code),
+      loadCourseDone(members.map((m) => m.userId), today),
+      KOU_ON ? listKouOfCode(pass.code, now) : new Map<string, KouMeta[]>(),
+    ]);
+    // 下書きを先生に見せる：いま見せられる人（名簿に出ていて、同意を確かめた人。招待コードの期限が切れていれば、だれもいない）
+    const alive = Date.parse(pass.endsAt) > now;
+    const allowed = KOU_ON && alive ? kouUsers(pass, book) : new Set<string>();
+    // それ以外の人の下書きが残っていたら、ここで消す（席を入れかえた・教室から外れた・期限が切れた、のあとの片づけ）
+    if ([...kouAll.keys()].some((u) => !allowed.has(u))) await dropKouOfCode(pass.code, allowed).catch((e) => console.error("[juku/course/meibo] kou", e instanceof Error ? e.message : e));
+    const kouOf = new Map([...kouAll].filter(([u]) => allowed.has(u)));
+    rows = members.map((m) => rowOf(m, book, doneOf, today, kouOf));
+    if (KOU_ON) {
+      kou = { on: !!book.kou && alive };
+      const me = s ? members.find((m) => String(m.no) === s) : undefined;
+      if (me && (kouOf.get(me.userId)?.length ?? 0) > 0) drafts = await loadKouOfUser(pass.code, me.userId, now);
+    }
   } catch (e) {
     console.error("[juku/course/meibo]", e instanceof Error ? e.message : e);
   }
@@ -102,7 +139,7 @@ export default async function JukuCourseMeiboPage({ searchParams }: { searchPara
         </>
       ) : s ? (
         one ? (
-          <Detail k={k} base={base} row={one} today={today} />
+          <Detail k={k} base={base} row={one} today={today} kou={kou} drafts={drafts} />
         ) : (
           <>
             <h1 className="mt-1 text-[24px] font-black leading-snug">コースの名簿</h1>
@@ -113,17 +150,18 @@ export default async function JukuCourseMeiboPage({ searchParams }: { searchPara
           </>
         )
       ) : (
-        <Top k={k} base={base} rows={rows} today={today} bySeat={seatsActive(pass)} others={pass.users.length - members.length} />
+        <Top k={k} base={base} rows={rows} today={today} bySeat={seatsActive(pass)} others={pass.users.length - members.length} kou={kou} />
       )}
     </main>
   );
 }
 
-function Top({ k, base, rows, today, bySeat, others }: { k: string; base: string; rows: Row[]; today: string; /** 席の種類で使い分けているコードか */ bySeat: boolean; /** 名簿に出ていない人の数 */ others: number }) {
+function Top({ k, base, rows, today, bySeat, others, kou }: { k: string; base: string; rows: Row[]; today: string; /** 席の種類で使い分けているコードか */ bySeat: boolean; /** 名簿に出ていない人の数 */ others: number; kou: KouView | null }) {
   const waiting = rows.filter((r) => r.waiting.length > 0);
   const late = rows.filter((r) => r.late > 0);
   const still = rows.filter((r) => r.next && r.last !== null && daysBetween(r.last, today) >= 7);
   const noPlan = rows.filter((r) => !r.entry.type || !r.entry.apply);
+  const showing = rows.filter((r) => r.kou.length > 0);
   return (
     <>
       <h1 className="mt-1 text-[24px] font-black leading-snug">コースの名簿</h1>
@@ -157,6 +195,15 @@ function Top({ k, base, rows, today, bySeat, others }: { k: string; base: string
             ))}
           </section>
 
+          {kou?.on && (
+            <p className="m-0 mt-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-3 text-[13.5px] leading-relaxed">
+              <b className="font-black">下書きを見せている生徒さん：{showing.length}人</b>（{showing.reduce((a, r) => a + r.kou.length, 0)}本）
+              <span className="ml-1 text-[12.5px] text-[#3A3D55]">
+                名前を押すと、その回の欄で読めます。保護者の方の同意がまだの生徒さん：{rows.filter((r) => !r.kouOk).length}人（生徒さんごとのページで入れます）。
+              </span>
+            </p>
+          )}
+
           <ol className="m-0 mt-5 grid list-none gap-2.5 p-0">
             {rows.map((r) => {
               const t = r.entry.type ? COURSE_TYPES[r.entry.type] : null;
@@ -172,6 +219,7 @@ function Top({ k, base, rows, today, bySeat, others }: { k: string; base: string
                     {r.entry.apply && <span className="text-[12.5px] font-bold text-[#3A3D55]">出願の締切 {dayLabel(r.entry.apply)}</span>}
                     {r.waiting.length > 0 && <span className={`${pill} bg-[#FFE45C]`}>チェックまち {r.waiting.length}回</span>}
                     {r.late > 0 && <span className={`${pill} border-[#B42318] text-[#B42318]`}>おくれ {r.late}回</span>}
+                    {r.kou.length > 0 && <span className={`${pill} bg-[#EEF1FD]`}>下書き {r.kou.length}本</span>}
                   </div>
                   <div className="mt-1.5 flex items-center gap-2">
                     <div className="h-2.5 flex-1 overflow-hidden rounded-full border-[1.5px] border-[#15172B] bg-white" aria-hidden="true">
@@ -206,7 +254,9 @@ function Top({ k, base, rows, today, bySeat, others }: { k: string; base: string
       )}
 
       <p className={note}>
-        ここに出るのは、生徒さんが押した「この回は終わった」の印（回の番号と日付）と、先生がつけたチェックだけです。生徒さんが書いた文章・AIとの対話・点数は、出ません（保存もしていません）。できあがったものは、教室で画面を見せてもらって確かめます。
+        {kou?.on
+          ? "ここに出るのは、生徒さんが押した「この回は終わった」の印（回の番号と日付）と、先生がつけたチェック、それに、生徒さんが自分で「先生に見せる」を押した下書きです。それ以外の書いた文章・AIとの対話・点数は、出ません（保存もしていません）。"
+          : "ここに出るのは、生徒さんが押した「この回は終わった」の印（回の番号と日付）と、先生がつけたチェックだけです。生徒さんが書いた文章・AIとの対話・点数は、出ません（保存もしていません）。できあがったものは、教室で画面を見せてもらって確かめます。"}
         <br />
         方式を決めていない生徒さんは、幹の25回が並びます。目安の日は、出願の締切を入れると出ます。合格や成績を約束するものではありません。
         {bySeat && (
@@ -228,13 +278,12 @@ function Top({ k, base, rows, today, bySeat, others }: { k: string; base: string
   );
 }
 
-function Detail({ k, base, row, today }: { k: string; base: string; row: Row; today: string }) {
+function Detail({ k, base, row, today, kou, drafts }: { k: string; base: string; row: Row; today: string; kou: KouView | null; drafts: Record<string, KouItem> }) {
   const t = row.entry.type ? COURSE_TYPES[row.entry.type] : null;
   const inPlan = new Set(row.plan.map((r) => r.no));
-  const extra = Object.keys(row.done)
-    .map(Number)
-    .filter((n) => !inPlan.has(n))
-    .sort((a, b) => a - b);
+  // 並びの外の回：終わった印がある回と、下書きを見せている回（並びに入っていない回で見せた下書きも、読めるように）
+  const extra = [...new Set([...Object.keys(row.done), ...Object.keys(drafts)].map(Number))].filter((n) => !inPlan.has(n)).sort((a, b) => a - b);
+  const extraDraft = extra.some((n) => drafts[String(n)]);
   return (
     <>
       <Link href={base} className={link}>
@@ -261,34 +310,65 @@ function Detail({ k, base, row, today }: { k: string; base: string; row: Row; to
         </div>
       </section>
 
+      {kou && (
+        <section id="kou" className="mt-4 scroll-mt-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-4">
+          <h2 className="m-0 text-[16px] font-black">下書きを先生に見せる（えらべます）</h2>
+          {kou.on ? (
+            <>
+              <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
+                オンにすると、この生徒さんの回のページに「先生に見せる」が出ます。生徒さんが自分で押した下書きだけが、下の回の欄に出ます。見せた日から{KOU_KEEP_DAYS}日で、自動で消えます。
+              </p>
+              <div className="mt-2">
+                <KouOkForm key={`${row.no}-${row.kouOk ?? ""}`} k={k} no={row.no} name={row.name} since={row.kouOk ? md(row.kouOk) : ""} drafts={row.kou.length} />
+              </div>
+              <Link href="/juku/course/kou-doui" target="_blank" className={link}>
+                保護者の方へのお知らせと同意書（印刷用のひな形）
+              </Link>
+            </>
+          ) : (
+            <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
+              いまは、使わない設定です。使うときは、
+              <Link href={`/juku/dashboard?k=${encodeURIComponent(k)}#kou`} className="font-black text-[#1533B8] underline underline-offset-2">
+                ダッシュボードの「下書きを先生に見せる」
+              </Link>
+              で、設定を入れてください。
+            </p>
+          )}
+        </section>
+      )}
+
       <h2 className="mb-0 mt-7 text-[17px] font-black">回の並びと、チェック</h2>
       <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">回を開くと、その回の先生カードが出ます。生徒さんに画面を見せてもらい、チェック表の3つに印をつけて、次に直す1点をえらびます。</p>
       <ol className="m-0 mt-3 grid list-none gap-2 p-0">
         {row.plan.map((r, i) => (
-          <SessionItem key={r.no} k={k} row={row} r={r} index={i + 1} today={today} open={row.waiting[0] === r.no || (row.waiting.length === 0 && row.next?.no === r.no)} />
+          <SessionItem key={r.no} k={k} row={row} r={r} index={i + 1} today={today} draft={drafts[String(r.no)] ?? null} open={row.waiting[0] === r.no || (row.waiting.length === 0 && row.next?.no === r.no)} />
         ))}
       </ol>
 
       {extra.length > 0 && (
         <>
-          <h2 className="mb-0 mt-7 text-[17px] font-black">並びの外で、終わった回</h2>
-          <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">この方式の並びには入っていませんが、生徒さんが印をつけた回です。</p>
+          <h2 className="mb-0 mt-7 text-[17px] font-black">{extraDraft ? "並びの外の回（終わった回・下書きがある回）" : "並びの外で、終わった回"}</h2>
+          <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
+            {extraDraft ? "この方式の並びには入っていませんが、生徒さんが印をつけた回と、下書きを見せた回です。" : "この方式の並びには入っていませんが、生徒さんが印をつけた回です。"}
+          </p>
           <ol className="m-0 mt-3 grid list-none gap-2 p-0">
             {extra.map((n) => (
-              <SessionItem key={n} k={k} row={row} r={{ no: n, phase: "pre", due: null }} index={null} today={today} open={false} />
+              <SessionItem key={n} k={k} row={row} r={{ no: n, phase: "pre", due: null }} index={null} today={today} draft={drafts[String(n)] ?? null} open={false} />
             ))}
           </ol>
         </>
       )}
 
       <p className={note}>
-        チェックは、生徒さんの画面にも出ます（印と、次に直す1点）。書いた文章は、この画面には出ません。できあがったものは、生徒さんに画面を見せてもらって確かめてください。
+        {kou?.on && row.kouOk
+          ? "チェックは、生徒さんの画面にも出ます（印と、次に直す1点）。この画面に出る文章は、生徒さんが自分で「先生に見せる」を押した下書きだけです。下書きは、指導のためだけに使い、教室の外に出さないでください（印刷には出ません）。"
+          : "チェックは、生徒さんの画面にも出ます（印と、次に直す1点）。書いた文章は、この画面には出ません。できあがったものは、生徒さんに画面を見せてもらって確かめてください。"}
       </p>
     </>
   );
 }
 
-function SessionItem({ k, row, r, index, today, open }: { k: string; row: Row; r: PlanRow; index: number | null; today: string; open: boolean }) {
+function SessionItem({ k, row, r, index, today, open, draft }: { k: string; row: Row; r: PlanRow; index: number | null; today: string; open: boolean; /** 生徒が見せている、この回の下書き */ draft: KouItem | null }) {
   const s = courseSession(r.no);
   const card = teacherCard(r.no);
   if (!s || !card) return null;
@@ -297,7 +377,8 @@ function SessionItem({ k, row, r, index, today, open }: { k: string; row: Row; r
   const late = !at && r.due !== null && r.due < today;
   return (
     <li className="rounded-[14px] border-[1.5px] border-[#15172B] bg-white">
-      <details open={open}>
+      {/* 下書きがあって、まだチェックしていない回は、開いておく（先生が、読みに来た回） */}
+      <details open={open || (!!draft && !check)}>
         <summary className="flex min-h-[56px] cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-0.5 px-3.5 py-2">
           <span className="min-w-0 flex-1">
             <span className="block text-[11.5px] font-black" style={{ color: s.group.color }}>
@@ -314,6 +395,7 @@ function SessionItem({ k, row, r, index, today, open }: { k: string; row: Row; r
             ) : at ? (
               <span className={`${pill} bg-[#FFE45C]`}>チェックまち</span>
             ) : null}
+            {draft && <span className={`${pill} bg-[#EEF1FD]`}>下書きあり</span>}
           </span>
         </summary>
         <div className="border-t border-[#15172B]/20 px-3.5 pb-4 pt-3">
@@ -321,6 +403,15 @@ function SessionItem({ k, row, r, index, today, open }: { k: string; row: Row; r
             <b className="font-black">できあがるもの：</b>
             {s.make}
           </p>
+          {draft && (
+            <div className="mt-3 rounded-[12px] border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-3 print:hidden">
+              <p className="m-0 text-[12.5px] font-black">
+                生徒さんが見せた下書き（{md(kouDay(draft.at))}・{draft.n.toLocaleString("ja-JP")}字）
+                <span className="ml-2 font-normal text-[#3A3D55]">{md(kouUntil(draft.at))} に、自動で消えます</span>
+              </p>
+              <p className="m-0 mt-2 whitespace-pre-wrap break-words rounded-[10px] bg-white p-3 text-[14.5px] leading-[1.9]">{draft.text}</p>
+            </div>
+          )}
           <div className="mt-3">
             <CourseCheckForm
               key={`${row.no}-${r.no}-${check?.at ?? ""}-${check?.m.join("") ?? ""}-${check?.next ?? ""}`}

@@ -55,4 +55,12 @@ export const TOC_LIVE = {
    * false：前の表紙（components/landing/Landing.tsx。総合型選抜・学校推薦型選抜の添削が主役）。前の表紙は、/top/v2 でいつでも見られる。
    */
   homeMission: true,
+  /**
+   * 教室版：生徒が自分で「先生に見せる」を押した下書きを、教室の先生がコースの名簿で読める機能（2027-01-02 じゅんさん OK：
+   * 「生徒が自分で押した稿だけを、先生の画面に出すために預かる形を、作ってよい」。決まりは lib/juku/kou.ts・docs/juku-kou.md）。
+   * 生徒が書いた文章を預かる、はじめての所。決まりの文（生徒の画面の注・先生の確かめ・保護者の方の同意書・プライバシーポリシーに足す文）を
+   * じゅんさんが見て OK を出すまで false。false のあいだは、入口・画面・API・ポリシーの文のどれも出ない（預かる行も作られない）。
+   * true にするときは、lib/juku/kou.ts の KOU_PRIVACY.revised に、その日の日付を入れる（scripts/check-juku-kou.ts が確かめる）。
+   */
+  jukuKou: false,
 } as const;

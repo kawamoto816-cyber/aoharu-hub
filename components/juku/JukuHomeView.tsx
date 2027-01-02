@@ -5,6 +5,7 @@ import { UnitPicker } from "@/components/learn/UnitPicker";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { AIS, COURSE_NAME, COURSE_TOTAL, SOGO_TELL, SOGO_TOTAL, type AiKey } from "@/lib/juku/course";
 import { courseTitles } from "@/lib/juku/course-topics";
+import { KOU_ON } from "@/lib/juku/kou";
 import { PICKER_GRADES, pickerData } from "@/lib/learn/picker";
 import type { StudentKadai } from "@/lib/team-pass/kadai";
 import { coversKyoka, coversSogo, type SeatRole } from "@/lib/team-pass/seats";
@@ -210,7 +211,7 @@ export function JukuHomeView({ state }: { state: JukuHomeState }) {
             sogo ? `添削・面接練習・AIを使った日と回数${inCourse ? "、コースの回が終わった印と、先生がつけたチェック" : ""}` : "教科のAIを使った日と回数",
             ...(kyoka ? ["単元ごとの解いた数と正解の割合、単元模試・模試の得点、課題ができたかどうか"] : []),
           ].join("、")}
-          ）です。書いた文章の中身、{sogo ? "自己分析のAIで話したこと、" : ""}メールアドレスは、先生には見えません。
+          ）です。書いた文章の中身{KOU_ON && inCourse ? "（自分で「先生に見せる」を押したものは、のぞきます）" : ""}、{sogo ? "自己分析のAIで話したこと、" : ""}メールアドレスは、先生には見えません。
         </p>
       </section>
     </main>

@@ -2,13 +2,17 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { buildPlan, jstToday } from "@/lib/juku/course-plan";
+import { KOU_ON, kouDay } from "@/lib/juku/kou";
 import { getCourseBook, isSessionNo, loadCourseDone, mergeCourseDone, setCourseDone } from "@/lib/team-pass/course-store";
+import { loadKouOfUser } from "@/lib/team-pass/kou-store";
 import { coversSogo } from "@/lib/team-pass/seats";
 import { courseOpen, roleOf, type TeamPass } from "@/lib/team-pass/store";
 import { teamPassOf } from "@/lib/team-pass/test-scores";
 
 // 総合型選抜・推薦対策コース：生徒の進み具合（2027-01-02）。
-//   GET  /api/juku/course                → { ok, member, course, who, done, type, apply, exam, plan, checks }
+//   GET  /api/juku/course                → { ok, member, course, who, done, type, apply, exam, plan, checks, kou? }
+//     kou は「下書きを先生に見せる」（lib/juku/kou.ts）が、この人に開いているときだけ付く：{ on: true, mine: { 回 → { at: 見せた日, n: 字数 } } }
+//       （全体のスイッチ・教室のスイッチ・保護者の方の同意の3つがそろった人。本文は返さない。読む・見せる・消すは /api/juku/course/kou）
 //     who は、端末の控えを人ごとに分けるための短い印（userId そのものは返さない）
 //     course は、コースの名簿に入っている人か（印と、先生のチェックが、先生のページに出る人か）
 //   POST /api/juku/course { no, on }     → 「この回は終わった」の印をつける・はずす
@@ -39,8 +43,15 @@ export async function GET() {
     const [doneMap, book] = await Promise.all([loadCourseDone([userId], today), course ? getCourseBook(pass.code) : null]);
     const e = book?.of[userId] ?? {};
     const plan = buildPlan({ type: e.type ?? null, start: e.start ?? today, apply: e.apply ?? null, exam: e.exam ?? null });
+    // 下書きを先生に見せる：開いている人にだけ、見せている回の一覧（日付と字数）を返す
+    let kou: { on: true; mine: Record<string, { at: string; n: number }> } | undefined;
+    if (KOU_ON && course && book?.kou && e.kouOk) {
+      const mine: Record<string, { at: string; n: number }> = {};
+      for (const [no, x] of Object.entries(await loadKouOfUser(pass.code, userId, Date.now()))) mine[no] = { at: kouDay(x.at), n: x.n };
+      kou = { on: true, mine };
+    }
     return NextResponse.json(
-      { ok: true, member: true, course, who: createHash("sha256").update(`juku-course:${userId}`).digest("hex").slice(0, 12), done: doneMap.get(userId) ?? {}, type: e.type ?? null, apply: e.apply ?? null, exam: e.exam ?? null, plan, checks: e.checks ?? {} },
+      { ok: true, member: true, course, who: createHash("sha256").update(`juku-course:${userId}`).digest("hex").slice(0, 12), done: doneMap.get(userId) ?? {}, type: e.type ?? null, apply: e.apply ?? null, exam: e.exam ?? null, plan, checks: e.checks ?? {}, ...(kou ? { kou } : {}) },
       { headers },
     );
   } catch (err) {

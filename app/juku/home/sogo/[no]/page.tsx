@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { CourseCheck, CoursePager, CourseTeacherMarks } from "@/components/juku/CourseCheck";
+import { CourseKou } from "@/components/juku/CourseKou";
 import { AIS, chapterHref, COURSE_NAME, COURSE_TOTAL, DECKS, SOGO_LESSON } from "@/lib/juku/course";
 import { teacherCard } from "@/lib/juku/course-teacher";
 import { chapterCards, COURSE_SESSIONS, courseSession, courseTitles, warmupCard } from "@/lib/juku/course-topics";
@@ -12,6 +13,7 @@ import { chapterCards, COURSE_SESSIONS, courseSession, courseTitles, warmupCard 
 //   幹（第1〜25回）：カードの章（4枚）で学ぶ。枝（第26〜35回）：いまある教材（図解の教科書・カード・記事・教科の教材）を読む。
 // 前の回・次の回は、その人の並び（先生が決めた方式）で出す。決まっていなければ、番号の順（components/juku/CourseCheck.tsx の CoursePager）。
 // 先生が見ること（1行）は、たたんで出す（授業の中で、先生もこのページを開くため）。先生カードの全部は、先生用のコースの名簿にだけ出す（2027-01-02 案B）。
+// 「書いたものを、先生に見せる」は、開いている生徒にだけ出る（lib/juku/kou.ts。全体のスイッチが入るまでは、だれにも出ない）。
 // 料金は書かない。合格・成績は約束しない。
 
 export function generateStaticParams() {
@@ -161,6 +163,8 @@ export default async function JukuSogoSessionPage({ params }: { params: Promise<
                 <CourseTeacherMarks no={s.no} checks={card.checks} next={card.next} />
               </>
             )}
+            {/* 書いたものを、先生に見せる（えらべます）。全体のスイッチ・教室のスイッチ・保護者の方の同意がそろった生徒にだけ出る（components/juku/CourseKou.tsx） */}
+            <CourseKou no={s.no} />
             <details className="mt-2 rounded-xl border border-[#15172B]/30 bg-[#FBF8EE] px-3">
               <summary className="flex min-h-[44px] cursor-pointer list-none items-center text-[13.5px] font-black text-[#1533B8]">先生へ：この回で見ること</summary>
               <div className="pb-3">

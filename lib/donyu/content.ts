@@ -1,9 +1,13 @@
 import { COURSE_NAME, COURSE_TOTAL, SOGO_TOTAL } from "@/lib/juku/course";
+import { KOU_ON } from "@/lib/juku/kou";
 
 /** コースの呼び方（例：総合型選抜・推薦対策コース（幹25回＋枝10回）） */
 const COURSE_LABEL = `${COURSE_NAME}（幹${SOGO_TOTAL}回＋枝${COURSE_TOTAL - SOGO_TOTAL}回）`;
 import { PLAN_NAME, SEATS, type SeatCount } from "@/lib/team-pass/pricing";
 import type { KindKey } from "./inquiry";
+
+/** 「下書きを先生に見せる」（lib/juku/kou.ts）を公開したあとだけ足す、ただし書き（公開の前は、空。文は変わらない） */
+const KOU_NOTE = KOU_ON ? "（生徒さんが自分で「先生に見せる」を押した下書きは、コースの名簿で読めます。教室での設定と、保護者の方の同意が要ります）" : "";
 
 // 教育機関向け「導入のご案内」（/donyu）の文（2026-12-27）。画面とサーバーの両方で使う。
 // 書き方の決まり：
@@ -69,7 +73,7 @@ export const GUIDES: KindGuide[] = [
     ],
     can: [
       "生徒は、志望理由書・小論文の添削と面接練習を、自分の端末で、回数の制限なく使えます（総合型選抜の席・両方の席）。",
-      "先生用のページには、だれが・いつ・何回使ったかが出ます。書いた文章の中身は出ません。",
+      `先生用のページには、だれが・いつ・何回使ったかが出ます。書いた文章の中身は出ません${KOU_NOTE}。`,
       "教科は、授業でプリントを配る・画面に映すだけなら無料です（一部の機能は有料）。課題を出して進み具合を見たいときに、教科の席を使います。",
       "席の数は1人からなので、1クラスや、希望する生徒だけでも始められます。",
     ],
@@ -223,7 +227,7 @@ export const CHECKS: { group: string; items: { id: string; text: string }[] }[] 
   {
     group: "記録の見え方",
     items: [
-      { id: "see", text: "先生用のページに出るのは、名前と、回数・正解の割合・模試の得点・日付です。書いた文章の中身やメールアドレスは出ません。" },
+      { id: "see", text: `先生用のページに出るのは、名前と、回数・正解の割合・模試の得点・日付です。書いた文章の中身やメールアドレスは出ません${KOU_NOTE}。` },
       { id: "login", text: "記録が届くのは、招待コードを入れたアカウントでログインして使った分だけです。" },
       { id: "url", text: "先生用のページは、鍵つきのURLで開きます。URLを知っている人は見られるので、先生だけでお持ちください。先生ごとに別のURLを出すことができ、URLは、いつでも止める・作り直すことができます。" },
     ],
@@ -249,7 +253,7 @@ export const CHECKS: { group: string; items: { id: string; text: string }[] }[] 
 export const SAFETY: { title: string; text: string }[] = [
   {
     title: "先生に見えるもの・見えないもの",
-    text: "先生用のページに出るのは、生徒さんか先生が決めた名前と、回数・正解の割合・模試の得点・日付です。書いた文章の中身、メールアドレスは出ません。自己分析のAIは、使った日と回数だけが出ます。",
+    text: `先生用のページに出るのは、生徒さんか先生が決めた名前と、回数・正解の割合・模試の得点・日付です。書いた文章の中身、メールアドレスは出ません${KOU_NOTE}。自己分析のAIは、使った日と回数だけが出ます。`,
   },
   {
     title: "入力した内容と、AI",

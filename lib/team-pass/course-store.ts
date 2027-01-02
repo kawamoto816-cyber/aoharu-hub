@@ -3,6 +3,7 @@ import { COURSE_TOTAL } from "@/lib/juku/course";
 import { isCourseType, isDay, type CourseType, type DoneMap } from "@/lib/juku/course-plan";
 import { isMark, type Mark } from "@/lib/juku/course-teacher";
 import { getSetting, setSetting } from "@/lib/social/store";
+import { dropKouOfCode, dropKouOfUser } from "./kou-store";
 import { courseOpen, type TeamPass } from "./store";
 
 // 総合型選抜・推薦対策コースの、進み具合と先生のチェック（2027-01-02 じゅんさん：「あと5つ」の実装）。
@@ -12,6 +13,9 @@ import { courseOpen, type TeamPass } from "./store";
 // 2つを分けてあるのは、生徒と先生の書きこみが重ならないようにするため（クラス・確認テストの点と同じ考え方）。
 // 入れるのは、回の番号・日付・型・印（0/1/2）・「次に直す1点」の番号だけ。
 // 生徒が書いた文章・AIとの対話・点数は、入れない（未成年の個人情報を集めない・保存しない）。
+// 「下書きを先生に見せる」（lib/juku/kou.ts。全体のスイッチが入るまで、どこにも出ない）の設定も、team_pass_course:<CODE> に入れる：
+//   kou … 教室が「使う」を入れた日。of[userId].kouOk … 先生が、その生徒の保護者の方の同意を確かめた日。
+//   下書きの本文は、ここには入れない（lib/team-pass/kou-store.ts の、1つずつの行）。
 
 const DONE_KEY = (userId: string) => `juku_course:${userId}`;
 const BOOK_KEY = (code: string) => `team_pass_course:${code}`;
@@ -94,10 +98,14 @@ export interface CourseEntry {
   exam?: string;
   /** 回の番号 → 先生のチェック */
   checks?: Record<string, CourseCheck>;
+  /** 「下書きを先生に見せる」：先生が、この生徒の保護者の方の同意を確かめた日（無ければ、この生徒にボタンは出ない） */
+  kouOk?: string;
 }
 
 export interface CourseBook {
   of: Record<string, CourseEntry>;
+  /** 「下書きを先生に見せる」を、教室で使う設定にした日（無ければ、使わない） */
+  kou?: { at: string };
 }
 
 function cleanCheck(v: unknown): CourseCheck | null {
@@ -120,6 +128,7 @@ function cleanEntry(v: unknown): CourseEntry {
     if (ok && isSessionNo(Number(k))) checks[String(Number(k))] = ok;
   }
   if (Object.keys(checks).length) out.checks = checks;
+  if (isDay(e.kouOk)) out.kouOk = e.kouOk;
   return out;
 }
 
@@ -127,10 +136,10 @@ export async function getCourseBook(code: string): Promise<CourseBook> {
   const raw = await getSetting(BOOK_KEY(code));
   if (!raw) return { of: {} };
   try {
-    const v = JSON.parse(raw) as { of?: unknown };
+    const v = JSON.parse(raw) as { of?: unknown; kou?: { at?: unknown } | null };
     const of: Record<string, CourseEntry> = {};
     for (const [u, e] of Object.entries(v.of && typeof v.of === "object" ? (v.of as Record<string, unknown>) : {})) of[u] = cleanEntry(e);
-    return { of };
+    return v.kou && isDay(v.kou.at) ? { of, kou: { at: v.kou.at } } : { of };
   } catch {
     return { of: {} };
   }
@@ -178,14 +187,14 @@ export async function setCoursePlan(
   const book = await getCourseBook(pass.code);
   const prev = book.of[u] ?? {};
   const changed = prev.type !== type || prev.apply !== apply;
-  const next: CourseEntry = { ...(prev.checks ? { checks: prev.checks } : {}) };
+  const next: CourseEntry = { ...(prev.checks ? { checks: prev.checks } : {}), ...(prev.kouOk ? { kouOk: prev.kouOk } : {}) };
   if (type) next.type = type;
   if (apply) {
     next.apply = apply;
     next.start = !prev.start || changed || input.redo === true ? today : prev.start;
   }
   if (exam) next.exam = exam;
-  await saveBook(pass.code, { of: { ...book.of, [u]: next } });
+  await saveBook(pass.code, { ...book, of: { ...book.of, [u]: next } });
   return next;
 }
 
@@ -203,7 +212,7 @@ export async function setCourseCheck(
   const check: CourseCheck = { m: [m[0], m[1], m[2]], next, at: today };
   const book = await getCourseBook(pass.code);
   const prev = book.of[u] ?? {};
-  await saveBook(pass.code, { of: { ...book.of, [u]: { ...prev, checks: { ...(prev.checks ?? {}), [String(input.session)]: check } } } });
+  await saveBook(pass.code, { ...book, of: { ...book.of, [u]: { ...prev, checks: { ...(prev.checks ?? {}), [String(input.session)]: check } } } });
   return check;
 }
 
@@ -218,5 +227,50 @@ export async function clearCourseCheck(pass: TeamPass, input: { no: unknown; nam
   const entry: CourseEntry = { ...prev };
   if (Object.keys(checks).length) entry.checks = checks;
   else delete entry.checks;
-  await saveBook(pass.code, { of: { ...book.of, [u]: entry } });
+  await saveBook(pass.code, { ...book, of: { ...book.of, [u]: entry } });
+}
+
+// ---- 下書きを先生に見せる（lib/juku/kou.ts。全体のスイッチ TOC_LIVE.jukuKou が入っているときだけ、入口から呼ばれる） ----
+
+/** その教室で、いま下書きを見せられる人（名簿に出ていて、保護者の方の同意を先生が確かめた人）。教室のスイッチが切れていれば、だれもいない */
+export function kouUsers(pass: TeamPass, book: CourseBook): Set<string> {
+  if (!book.kou) return new Set();
+  return new Set(courseMembers(pass).filter((m) => book.of[m.userId]?.kouOk).map((m) => m.userId));
+}
+
+/** いま見せられる人のほかの下書きを消す（席を入れかえた・教室から外れた・同意を切った・スイッチを切った、のあとの片づけ）。消した数を返す */
+export async function pruneKou(pass: TeamPass, book?: CourseBook): Promise<number> {
+  const keep = kouUsers(pass, book ?? (await getCourseBook(pass.code)));
+  // keep が空のときは、全部消す（dropKouOfCode は、空の集まりを「全部」と読む）
+  return dropKouOfCode(pass.code, keep);
+}
+
+/**
+ * 教室の管理者が、「下書きを先生に見せる」を使う・やめる。
+ * 使う：3つの確かめ（lib/juku/kou.ts の KOU_TEACHER_AGREE）に、全部印がついているときだけ。
+ * やめる：その教室で預かっている下書きを、その場で全部消す（保護者の方の同意の記録は残す。もう一度使うときに、聞き直さなくてよいように）。
+ */
+export async function setKouSwitch(pass: TeamPass, on: unknown, agree: unknown, today: string): Promise<{ on: boolean; dropped: number }> {
+  const book = await getCourseBook(pass.code);
+  if (on === true) {
+    if (!Array.isArray(agree) || agree.length !== 3 || !agree.every((x) => x === true)) throw new CourseError("3つとも確かめて、印をつけてください。");
+    if (!book.kou) await saveBook(pass.code, { ...book, kou: { at: today } });
+    return { on: true, dropped: 0 };
+  }
+  if (on !== false) throw new CourseError("入力を確かめてください。");
+  if (book.kou) await saveBook(pass.code, { of: book.of });
+  return { on: false, dropped: await dropKouOfCode(pass.code) };
+}
+
+/** 先生が、その生徒の「保護者の方の同意」を入れる・切る。切ると、その生徒の下書きは、その場で消える */
+export async function setKouOk(pass: TeamPass, input: { no: unknown; name: unknown; on: unknown }, today: string): Promise<{ on: boolean; dropped: number }> {
+  const u = userOf(pass, input.no, input.name);
+  if (typeof input.on !== "boolean") throw new CourseError("入力を確かめてください。");
+  const book = await getCourseBook(pass.code);
+  if (!book.kou) throw new CourseError("先に、ダッシュボードで「下書きを先生に見せる」を使う設定にしてください。");
+  const entry: CourseEntry = { ...(book.of[u] ?? {}) };
+  if (input.on) entry.kouOk = entry.kouOk ?? today;
+  else delete entry.kouOk;
+  await saveBook(pass.code, { ...book, of: { ...book.of, [u]: entry } });
+  return { on: input.on, dropped: input.on ? 0 : await dropKouOfUser(pass.code, u) };
 }

@@ -9,6 +9,7 @@ import {
 } from "@/lib/team-pass/dashboard";
 import type { AiDay, StudentDetail } from "@/lib/team-pass/dashboard";
 import { ClassForm } from "@/components/juku/ClassForm";
+import { KouSwitchForm } from "@/components/juku/CourseTeacherForms";
 import { JukuNav, RememberDashboard } from "@/components/juku/JukuNav";
 import { KadaiBadge, KadaiList } from "@/components/juku/KadaiList";
 import { RenameForm } from "@/components/juku/RenameForm";
@@ -17,6 +18,9 @@ import { SeatForm } from "@/components/juku/SeatForm";
 import { UrlForm } from "@/components/juku/UrlForm";
 import { dashboardUrl, getTeamAccess, listTeacherKeys, TEACHER_URL_MAX } from "@/lib/team-pass/access";
 import { CLASS_MAX, classInviteUrl, getClassBook, type ClassBook } from "@/lib/team-pass/classes";
+import { KOU_KEEP_DAYS, KOU_MAX, KOU_ON, KOU_TEACHER_AGREE } from "@/lib/juku/kou";
+import { getCourseBook, kouUsers } from "@/lib/team-pass/course-store";
+import { listKouOfCode } from "@/lib/team-pass/kou-store";
 import { dueLabel } from "@/lib/team-pass/kadai";
 import { listKadai, viewKadai, type KadaiView } from "@/lib/team-pass/kadai-store";
 import { monthOf, monthShort, reportMonths } from "@/lib/team-pass/month-report";
@@ -130,6 +134,15 @@ export default async function JukuDashboardPage({
   const cq = cls ? `&c=${cls}` : "";
   const owner = access.role === "owner";
   const teachers = owner ? await listTeacherKeys(pass.code).catch(() => []) : [];
+  // 下書きを先生に見せる（lib/juku/kou.ts）：全体のスイッチが入っているときだけ、教室の設定の欄を出す
+  const kou = KOU_ON
+    ? await (async () => {
+        const courseBook = await getCourseBook(pass.code);
+        const allowed = kouUsers(pass, courseBook);
+        const list = courseBook.kou ? [...(await listKouOfCode(pass.code, now))].filter(([u]) => allowed.has(u)) : [];
+        return { since: courseBook.kou?.at ?? "", students: list.length, drafts: list.reduce((a, [, x]) => a + x.length, 0), ok: allowed.size };
+      })().catch(() => null)
+    : null;
   const kadai = await loadKadai(pass);
   // 期限の前の課題を先に、つぎに、期限を過ぎてまだの人がいる課題（新しい順）を出す
   const kadaiTop = [
@@ -566,6 +579,46 @@ export default async function JukuDashboardPage({
         </p>
       </section>
 
+      {/* 2027-01-02：下書きを先生に見せる（えらべます）。全体のスイッチ TOC_LIVE.jukuKou が入っているときだけ出る。決まりは lib/juku/kou.ts */}
+      {kou && (
+        <section id="kou" className="mt-6 scroll-mt-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-4">
+          <h2 className="m-0 text-[15px] font-black">下書きを先生に見せる（えらべます）</h2>
+          <p className="m-0 mt-1 text-[13.5px] leading-relaxed">
+            総合型選抜・推薦対策コースで、生徒さんが自分で「先生に見せる」を押した下書き（志望理由書など）を、コースの名簿で読めるようにする機能です。はじめは、使わない設定です。使うには、ここでの設定と、生徒さんごとの保護者の方の同意（コースの名簿で入れます）の、両方が要ります。
+          </p>
+          <ul className="m-0 mt-1.5 grid list-disc gap-0.5 pl-5 text-[13px] leading-relaxed text-[#3A3D55]">
+            <li>預かるのは、生徒さんが自分で押した文章だけです（1つの回に1つ・{KOU_MAX.toLocaleString("ja-JP")}字まで・文字だけ）。AIには送りません。</li>
+            <li>読めるのは、この教室の先生用のページ（コースの名簿）を開ける人だけです。</li>
+            <li>見せた日から{KOU_KEEP_DAYS}日で、自動で消えます。生徒さんは、いつでも消せます。</li>
+          </ul>
+          <div className="mt-3">
+            <KouSwitchForm
+              key={kou.since}
+              k={k!}
+              since={kou.since ? kou.since.split("-").map(Number).slice(1).join("/") : ""}
+              owner={owner}
+              agree={KOU_TEACHER_AGREE}
+              students={kou.students}
+              drafts={kou.drafts}
+            />
+          </div>
+          {kou.since && (
+            <p className="m-0 mt-2 text-[13px] leading-relaxed">
+              保護者の方の同意を入れた生徒さん：<b className="font-black">{kou.ok}人</b>／いま下書きを見せている生徒さん：<b className="font-black">{kou.students}人</b>（{kou.drafts}本）
+              {kou.ok === 0 && <span className="block font-bold">つぎに、コースの名簿で生徒さんの名前を押して、生徒さんごとに「保護者の方の同意」を入れてください。</span>}
+            </p>
+          )}
+          <p className="m-0 mt-1 flex flex-wrap gap-x-5">
+            <Link href="/juku/course/kou-doui" target="_blank" className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2">
+              保護者の方へのお知らせと同意書（印刷用のひな形）
+            </Link>
+            <Link href={`/juku/course/meibo?k=${encodeURIComponent(k!)}`} className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2">
+              コースの名簿へ
+            </Link>
+          </p>
+        </section>
+      )}
+
       <section className="mt-6 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4">
         <h2 className="m-0 text-[15px] font-black">
           印刷して使える1枚（PDF）
@@ -604,7 +657,7 @@ export default async function JukuDashboardPage({
           「添削」と「面接練習」は、結果まで出した回数です。「とちゅう」は、ヒント・書き直し・面接の1往復など、とちゅうで使った回数です。
         </p>
         <p className="m-0 mt-1">
-          このページに出るのは、生徒さんか先生が決めた名前と、回数・正解の割合・模試の得点・日付だけです。書いた文章の中身やメールアドレスは出ません。先生用（
+          このページに出るのは、生徒さんか先生が決めた名前と、回数・正解の割合・模試の得点・日付だけです。書いた文章の中身やメールアドレスは出ません{kou?.since ? "（生徒さんが自分で「先生に見せる」を押した下書きは、コースの名簿で読めます）" : ""}。先生用（
           {TEACHER_SEATS}
           人分）でコードを入れた方も、表に入ります。
         </p>

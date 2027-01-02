@@ -8,9 +8,12 @@ import { MARKS, type Mark } from "@/lib/juku/course-teacher";
 // コースの名簿（/juku/course/meibo）で、先生が使う入力欄（2027-01-02）。
 //   CoursePlanForm  … その生徒の方式・出願の締切・試験の日を決める。
 //   CourseCheckForm … その回のチェック表の3つに印をつけ、「次に直す1点」をえらぶ。
-// 送り先は /api/juku/dashboard-course。送るのは、方式・日付・印だけ（生徒が書いた文章は、あつかわない）。
+//   KouSwitchForm   … 「下書きを先生に見せる」を、教室で使う・やめる（ダッシュボード。管理用のURLだけ）。
+//   KouOkForm       … その生徒の「保護者の方の同意」を入れる・切る（コースの名簿の、生徒ごとのページ）。
+//     下の2つは、全体のスイッチ（TOC_LIVE.jukuKou）が入っているときだけ、ページが出す。決まりは lib/juku/kou.ts。
+// 送り先は /api/juku/dashboard-course。送るのは、方式・日付・印と、設定の入・切だけ（生徒が書いた文章は、ここからは送らない）。
 
-const field = "min-h-[44px] rounded-[10px] border-[1.5px] border-[#15172B] bg-white px-2.5 text-[14px]";
+const field = "min-h-[44px] max-w-full rounded-[10px] border-[1.5px] border-[#15172B] bg-white px-2.5 text-[14px]";
 const primary = "inline-flex min-h-[44px] items-center rounded-[12px] bg-[#15172B] px-4 text-[13.5px] font-black text-white disabled:opacity-50";
 const quiet = "inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#15172B] bg-white px-3 text-[13px] font-black text-[#15172B] disabled:opacity-50";
 
@@ -67,10 +70,10 @@ export function CoursePlanForm({
         ev.preventDefault();
         void save(false);
       }}
-      className="grid gap-2"
+      className="grid grid-cols-[minmax(0,1fr)] gap-2"
     >
-      <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
-        <label className="grid gap-0.5 text-[12.5px] font-black">
+      <div className="flex min-w-0 flex-wrap items-end gap-x-3 gap-y-2">
+        <label className="flex min-w-0 max-w-full flex-col gap-0.5 text-[12.5px] font-black">
           方式
           <select value={t} onChange={(ev) => setT(ev.target.value)} className={field}>
             <option value="">まだ決めない（幹の25回）</option>
@@ -248,6 +251,236 @@ export function CourseCheckForm({
       {saved && !msg && (
         <p role="status" className="m-0 text-[13px] font-bold text-[#0F7B5F]">
           保存しました。生徒の画面にも出ます。
+        </p>
+      )}
+    </div>
+  );
+}
+
+const danger = "inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-[#B42318] bg-white px-3 text-[13px] font-black text-[#B42318] disabled:opacity-50";
+const checkRow = "flex min-h-[44px] cursor-pointer items-start gap-2.5 rounded-[10px] border border-[#15172B]/25 bg-white p-2.5 text-[13.5px] font-bold leading-relaxed";
+
+/** 「下書きを先生に見せる」を、教室で使う・やめる（ダッシュボード） */
+export function KouSwitchForm({
+  k,
+  since,
+  owner,
+  agree,
+  students,
+  drafts,
+}: {
+  k: string;
+  /** 使う設定にした日（「1/9」の形）。使っていなければ "" */
+  since: string;
+  /** 管理用のURLで開いているか（先生ごとのURLでは、変えられない） */
+  owner: boolean;
+  /** 使うときに確かめる3つ（lib/juku/kou.ts の KOU_TEACHER_AGREE） */
+  agree: readonly string[];
+  /** いま下書きを見せている生徒の数と、下書きの数（やめる前に知らせる） */
+  students: number;
+  drafts: number;
+}) {
+  const router = useRouter();
+  const [ticks, setTicks] = useState<boolean[]>(agree.map(() => false));
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const [saved, setSaved] = useState("");
+
+  async function send(on: boolean) {
+    setBusy(true);
+    setMsg("");
+    setSaved("");
+    const err = await post({ k, action: "kou", on, agree: ticks });
+    setBusy(false);
+    if (err) setMsg(err);
+    else {
+      setAsking(false);
+      setTicks(agree.map(() => false));
+      setSaved(on ? "使う設定にしました。つぎに、コースの名簿で、生徒さんごとに「保護者の方の同意」を入れてください。" : "やめました。預かっていた下書きは、すべて消えました。");
+      router.refresh();
+    }
+  }
+
+  return (
+    <div className="grid gap-2">
+      {since ? (
+        <>
+          <p className="m-0 text-[14px] font-black">いま：使う設定になっています（{since} から）</p>
+          {!owner ? (
+            <p className="m-0 text-[12.5px] text-[#5A5D75]">この設定は、管理用のURLで開いたときだけ変えられます。</p>
+          ) : asking ? (
+            <div className="rounded-[10px] border-[1.5px] border-[#B42318] bg-white p-2.5">
+              <p className="m-0 text-[13.5px] font-bold leading-relaxed">
+                やめると、いま預かっている下書き（{students}人・{drafts}本）は、すべて消えます。元にはもどせません。
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" disabled={busy} onClick={() => void send(false)} className={danger}>
+                  {busy ? "消しています…" : "やめて、すべて消す"}
+                </button>
+                <button type="button" disabled={busy} onClick={() => setAsking(false)} className={quiet}>
+                  やめない
+                </button>
+              </div>
+            </div>
+          ) : (
+            <p className="m-0">
+              <button type="button" disabled={busy} onClick={() => setAsking(true)} className={quiet}>
+                この機能を使うのを、やめる
+              </button>
+            </p>
+          )}
+        </>
+      ) : !owner ? (
+        <p className="m-0 text-[13px] leading-relaxed text-[#3A3D55]">いま：使わない設定です。この設定は、管理用のURLで開いたときだけ変えられます。</p>
+      ) : (
+        <form
+          onSubmit={(ev) => {
+            ev.preventDefault();
+            if (!ticks.every(Boolean)) setMsg("3つとも確かめて、印をつけてください。");
+            else void send(true);
+          }}
+          className="grid gap-2"
+        >
+          <p className="m-0 text-[14px] font-black">いま：使わない設定です</p>
+          <p className="m-0 text-[12px] font-black text-[#1533B8]">使うときは、下の3つを確かめて、印をつけてください</p>
+          {agree.map((t, i) => (
+            <label key={t} className={checkRow}>
+              <input
+                type="checkbox"
+                checked={ticks[i]}
+                onChange={(ev) => {
+                  setTicks((prev) => prev.map((x, j) => (j === i ? ev.target.checked : x)));
+                  setMsg("");
+                }}
+                className="mt-0.5 h-5 w-5 flex-none accent-[#1533B8]"
+              />
+              <span>{t}</span>
+            </label>
+          ))}
+          <p className="m-0">
+            <button type="submit" disabled={busy} className={primary}>
+              {busy ? "保存中…" : "使う設定にする"}
+            </button>
+          </p>
+        </form>
+      )}
+      {msg && (
+        <p role="alert" className="m-0 text-[13px] font-bold text-[#B42318]">
+          {msg}
+        </p>
+      )}
+      {saved && !msg && (
+        <p role="status" className="m-0 text-[13px] font-bold text-[#0F7B5F]">
+          {saved}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** その生徒の「保護者の方の同意」を入れる・切る（コースの名簿の、生徒ごとのページ） */
+export function KouOkForm({
+  k,
+  no,
+  name,
+  since,
+  drafts,
+}: {
+  k: string;
+  no: number;
+  name: string;
+  /** 同意を記録した日（「1/9」の形）。まだなら "" */
+  since: string;
+  /** いま預かっている、この生徒の下書きの数 */
+  drafts: number;
+}) {
+  const router = useRouter();
+  const [tick, setTick] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const [saved, setSaved] = useState("");
+
+  async function send(on: boolean) {
+    setBusy(true);
+    setMsg("");
+    setSaved("");
+    const err = await post({ k, action: "kouOk", no, name, on });
+    setBusy(false);
+    if (err) setMsg(err);
+    else {
+      setAsking(false);
+      setTick(false);
+      setSaved(on ? "オンにしました。生徒さんの回のページに、「先生に見せる」が出ます。" : "オフにしました。預かっていた下書きは、消えました。");
+      router.refresh();
+    }
+  }
+
+  return (
+    <div className="grid gap-2">
+      {since ? (
+        <>
+          <p className="m-0 text-[14px] font-black">保護者の方の同意：いただいた（{since} に記録）</p>
+          {asking ? (
+            <div className="rounded-[10px] border-[1.5px] border-[#B42318] bg-white p-2.5">
+              <p className="m-0 text-[13.5px] font-bold leading-relaxed">
+                オフにすると、この生徒さんから預かっている下書き（{drafts}本）は、すぐに消えます。元にはもどせません。
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" disabled={busy} onClick={() => void send(false)} className={danger}>
+                  {busy ? "消しています…" : "オフにして、消す"}
+                </button>
+                <button type="button" disabled={busy} onClick={() => setAsking(false)} className={quiet}>
+                  オフにしない
+                </button>
+              </div>
+            </div>
+          ) : (
+            <p className="m-0">
+              <button type="button" disabled={busy} onClick={() => setAsking(true)} className={quiet}>
+                オフにする（同意が取り消されたとき）
+              </button>
+            </p>
+          )}
+        </>
+      ) : (
+        <form
+          onSubmit={(ev) => {
+            ev.preventDefault();
+            if (!tick) setMsg("保護者の方の同意を確かめて、印をつけてください。");
+            else void send(true);
+          }}
+          className="grid gap-2"
+        >
+          <p className="m-0 text-[14px] font-black">保護者の方の同意：まだ</p>
+          <label className={checkRow}>
+            <input
+              type="checkbox"
+              checked={tick}
+              onChange={(ev) => {
+                setTick(ev.target.checked);
+                setMsg("");
+              }}
+              className="mt-0.5 h-5 w-5 flex-none accent-[#1533B8]"
+            />
+            <span>この生徒さんの保護者の方から、同意をいただきました（同意書は、教室で保管します）。</span>
+          </label>
+          <p className="m-0">
+            <button type="submit" disabled={busy} className={primary}>
+              {busy ? "保存中…" : "この生徒さんの「見せる」をオンにする"}
+            </button>
+          </p>
+        </form>
+      )}
+      {msg && (
+        <p role="alert" className="m-0 text-[13px] font-bold text-[#B42318]">
+          {msg}
+        </p>
+      )}
+      {saved && !msg && (
+        <p role="status" className="m-0 text-[13px] font-bold text-[#0F7B5F]">
+          {saved}
         </p>
       )}
     </div>

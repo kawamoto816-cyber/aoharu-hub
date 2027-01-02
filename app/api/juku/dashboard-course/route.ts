@@ -1,12 +1,16 @@
 import { NextResponse } from "next/server";
 import { jstToday } from "@/lib/juku/course-plan";
+import { KOU_ON } from "@/lib/juku/kou";
 import { getTeamAccess } from "@/lib/team-pass/access";
-import { clearCourseCheck, CourseError, setCourseCheck, setCoursePlan } from "@/lib/team-pass/course-store";
+import { clearCourseCheck, CourseError, setCourseCheck, setCoursePlan, setKouOk, setKouSwitch } from "@/lib/team-pass/course-store";
 
 // POST /api/juku/dashboard-course：先生が、コースの名簿で決めること（2027-01-02）。
 //   { k, action: "plan", no, name, type, apply, exam, redo? } … その生徒の方式・出願の締切・試験の日（redo: true で、きょうから数え直す）
 //   { k, action: "check", no, name, session, marks: [0|1|2 ×3], next: 0|1|2|null } … その回のチェック表の印と「次に直す1点」
 //   { k, action: "uncheck", no, name, session } … その回のチェックを消す
+//   { k, action: "kou", on, agree: [true, true, true] } … 「下書きを先生に見せる」を、教室で使う・やめる（管理用のURLだけ。やめると、預かっている下書きは全部消える）
+//   { k, action: "kouOk", no, name, on } … その生徒の「保護者の方の同意」を入れる・切る（切ると、その生徒の下書きは消える）
+//     この2つは、全体のスイッチ（TOC_LIVE.jukuKou）が入っているときだけ通る。決まりは lib/juku/kou.ts。
 // k は先生用のページの鍵（管理用・先生ごと、どちらでも）。生徒は番号と名前で指す（userId は画面に出さない）。
 // 保存するのは、型・日付・印だけ。生徒が書いた文章は、受け取らない。
 export const dynamic = "force-dynamic";
@@ -15,7 +19,7 @@ export async function POST(req: Request) {
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   const access = b ? await getTeamAccess(b.k).catch(() => null) : null;
   if (!b || !access) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  const { pass } = access;
+  const { pass, role } = access;
   const today = jstToday();
   try {
     switch (b.action) {
@@ -30,6 +34,15 @@ export async function POST(req: Request) {
       case "uncheck":
         await clearCourseCheck(pass, { no: b.no, name: b.name, session: b.session });
         return NextResponse.json({ ok: true });
+      case "kou": {
+        if (!KOU_ON) return NextResponse.json({ error: "input" }, { status: 400 });
+        if (role !== "owner") return NextResponse.json({ error: "input", message: "この設定は、管理用のURLで開いたときだけ変えられます。" }, { status: 400 });
+        return NextResponse.json({ ok: true, ...(await setKouSwitch(pass, b.on, b.agree, today)) });
+      }
+      case "kouOk": {
+        if (!KOU_ON) return NextResponse.json({ error: "input" }, { status: 400 });
+        return NextResponse.json({ ok: true, ...(await setKouOk(pass, { no: b.no, name: b.name, on: b.on }, today)) });
+      }
       default:
         return NextResponse.json({ error: "input" }, { status: 400 });
     }

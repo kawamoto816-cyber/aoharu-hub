@@ -11,6 +11,7 @@ import { markShort, type Mark } from "@/lib/juku/course-teacher";
 //     先生が決めた方式と出願の締切があれば、回の並びと目安の日も、ここで受け取る（GET /api/juku/course）。
 //   ・コードを入れていない人・ログインしていない人：いままでどおり、印は端末（localStorage）にだけ残る。サーバーには送らない。
 // 送るのは、回の番号と日付だけ。書いた文章・AIとの対話・点数は、送らない。
+//   （書いた文章を送るのは、本人が「先生に見せる」を押したときだけ。それは別の部品 components/juku/CourseKou.tsx と、別の入口 /api/juku/course/kou）
 // 使う所：生徒の回ごとのページ（/juku/home/sogo/[no]）・一覧（/juku/home/sogo）・ホーム（/juku/home）と、先生のしおり（/juku/course/sogo）。
 
 /** コードを入れていない人の印（端末だけ。2026-12-26 からの鍵をそのまま使う） */
@@ -27,6 +28,13 @@ export interface StudentCheck {
   at: string;
 }
 
+export interface KouMine {
+  /** 見せた日（YYYY-MM-DD） */
+  at: string;
+  /** 字数 */
+  n: number;
+}
+
 interface State {
   /** サーバーの答えを受け取ったか */
   ready: boolean;
@@ -40,13 +48,17 @@ interface State {
   type: string | null;
   apply: string | null;
   checks: Record<string, StudentCheck>;
+  /** 「下書きを先生に見せる」が、この人に開いているか（lib/juku/kou.ts。開いていなければ、画面に何も出さない） */
+  kouOn: boolean;
+  /** 見せている下書き（回の番号 → 見せた日と字数。本文は持たない） */
+  kouMine: Record<string, KouMine>;
   /** 端末に前からあった印（引きつぐかを聞く分） */
   carry: DoneMap;
   /** 保存に失敗した（もう一度おしてもらう） */
   failed: boolean;
 }
 
-const EMPTY: State = { ready: false, member: false, course: false, who: "", done: {}, plan: null, type: null, apply: null, checks: {}, carry: {}, failed: false };
+const EMPTY: State = { ready: false, member: false, course: false, who: "", done: {}, plan: null, type: null, apply: null, checks: {}, kouOn: false, kouMine: {}, carry: {}, failed: false };
 
 function readMap(key: string): DoneMap {
   try {
@@ -95,6 +107,7 @@ async function load() {
       type?: string | null;
       apply?: string | null;
       checks?: Record<string, StudentCheck>;
+      kou?: { on?: boolean; mine?: Record<string, KouMine> };
     };
     if (!r.ok || !r.member || !r.who) {
       set({ ready: true, member: false });
@@ -106,7 +119,7 @@ async function load() {
     const old = readMap(LOCAL_KEY);
     const carry: DoneMap = {};
     if (!flag(askedKey(r.who))) for (const [k, d] of Object.entries(old)) if (!done[k]) carry[k] = d;
-    set({ ready: true, member: true, course: !!r.course, who: r.who, done, plan: r.plan ?? null, type: r.type ?? null, apply: r.apply ?? null, checks: r.checks ?? {}, carry });
+    set({ ready: true, member: true, course: !!r.course, who: r.who, done, plan: r.plan ?? null, type: r.type ?? null, apply: r.apply ?? null, checks: r.checks ?? {}, kouOn: r.kou?.on === true, kouMine: r.kou?.mine ?? {}, carry });
   } catch {
     set({ ready: true, member: false });
   }
@@ -137,6 +150,19 @@ const useCourse = () =>
   );
 
 const today = () => new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+
+/** 「下書きを先生に見せる」の部品（components/juku/CourseKou.tsx）が使う：開いているか・その回を見せているか */
+export function useCourseKou(no: number): { on: boolean; mine: KouMine | null } {
+  const s = useCourse();
+  return { on: s.kouOn, mine: s.kouMine[String(no)] ?? null };
+}
+/** 見せた・消したあとに、画面の控えを直す */
+export function setCourseKouMine(no: number, item: KouMine | null) {
+  const kouMine = { ...state.kouMine };
+  if (item) kouMine[String(no)] = item;
+  else delete kouMine[String(no)];
+  set({ kouMine });
+}
 
 async function toggle(no: number) {
   const key = String(no);

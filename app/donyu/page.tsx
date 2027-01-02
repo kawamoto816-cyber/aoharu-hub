@@ -11,6 +11,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { CHECKS, COMPARE, DOCS, donyuFaq, FLOW, GUIDES, PARTS, SAFETY, TRIAL, TRIAL_LINE, type GuideKey } from "@/lib/donyu/content";
 import { donyuNumbers } from "@/lib/donyu/numbers";
 import { AIS, COURSE_NAME, COURSE_TOTAL, SOGO_TOTAL } from "@/lib/juku/course";
+import { KOU_ON } from "@/lib/juku/kou";
 import { BOTH_SAVING, monthlyPrice, PLAN_NAME, SEAT_KEYS, SEATS, seatsLabel, yen, type SeatCount } from "@/lib/team-pass/pricing";
 
 // /donyu：塾・教室・学校など、教育機関の方が導入を検討するためのページ（2026-12-27）。
@@ -309,7 +310,7 @@ export default function DonyuPage() {
               />
             </div>
             <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#5A5D75]">
-              画面は見本です。名前と記録は、説明のための作りものです。実際のページに、書いた文章の中身やメールアドレスは出ません。
+              画面は見本です。名前と記録は、説明のための作りものです。実際のページに、書いた文章の中身やメールアドレスは出ません{KOU_ON ? "（生徒さんが自分で「先生に見せる」を押した下書きは、コースの名簿で読めます。教室での設定と、保護者の方の同意が要ります）" : ""}。
             </p>
           </div>
 
