@@ -5,12 +5,15 @@
 import type { PlanRow } from "./course-plan";
 import type { TeacherCard } from "./course-teacher";
 import { COURSES, type ExamCourseKey } from "./courses";
-import { KOKO_NAME, KOKO_SCORE_NOTE, kokoHref, kokoSession } from "./koko-course";
+import { readKokoTitle, readKyotsuTitle, type CourseUnit, type MockSubjectDef, type MockTitleReader } from "./exam-record";
+import { KOKO_NAME, KOKO_SCORE_NOTE, KOKO_SESSIONS, KOKO_SUBJECTS, kokoHref, kokoSession } from "./koko-course";
 import { buildKokoPlan, isKokoType, KOKO_TYPES } from "./koko-plan";
 import { KOKO_DONT, kokoCard } from "./koko-teacher";
-import { KYOTSU_NAME, KYOTSU_SCORE_NOTE, kyotsuHref, kyotsuSession } from "./kyotsu-course";
+import { kokoUnits } from "./koko-units";
+import { KYOTSU_MOSHI, KYOTSU_NAME, KYOTSU_SCORE_NOTE, KYOTSU_SESSIONS, kyotsuHref, kyotsuSession } from "./kyotsu-course";
 import { buildKyotsuPlan, isKyotsuType, KYOTSU_TYPES } from "./kyotsu-plan";
 import { KYOTSU_DONT, kyotsuCard } from "./kyotsu-teacher";
+import { kyotsuGroup } from "./kyotsu-units";
 
 export interface ExamKit {
   key: ExamCourseKey;
@@ -39,7 +42,33 @@ export interface ExamKit {
   card(no: number): TeacherCard | null;
   /** 生徒の回のページ */
   href(no: number): string;
+  // ---- 名簿に出す「模試の点」と「単元模試の記録」（lib/juku/exam-record.ts。もとは、前から届いている得点） ----
+  /** コースの模試の科目（並びの順） */
+  subjects: MockSubjectDef[];
+  /** 届いている模試の題から、科目を見分ける */
+  readTitle: MockTitleReader;
+  /** 科目が全部そろったときに出す、合計の呼び方（公立高校の「5教科の合計」。科目が人ごとにちがうコースは null） */
+  sumLabel: string | null;
+  /** その回で解く模試の、科目の鍵（模試の回だけ。ほかの回は空） */
+  mockKeys(no: number): string[];
+  /** その回の単元（土台の回だけ。ほかの回は空） */
+  units(no: number): CourseUnit[];
+  /** コースで使う単元の全部（重なりなし） */
+  allUnits(): CourseUnit[];
 }
+
+/** 模試を解くページへのリンクから、科目の鍵をとり出す（/learn/exam/<型>/play?s=<鍵>&seed=…） */
+const keysOf = (links: { href: string }[]): string[] => [
+  ...new Set(
+    links
+      .filter((l) => l.href.startsWith("/learn/exam/") && l.href.includes("/play?"))
+      .map((l) => new URLSearchParams(l.href.split("?")[1] ?? "").get("s") ?? "")
+      .filter(Boolean),
+  ),
+];
+const uniq = (units: CourseUnit[]): CourseUnit[] => [...new Map(units.map((u) => [u.id, u])).values()];
+const kokoUnitsOf = (no: number): CourseUnit[] => uniq((kokoSession(no)?.groups ?? []).flatMap(kokoUnits));
+const kyotsuUnitsOf = (no: number): CourseUnit[] => uniq((kyotsuSession(no)?.groups ?? []).flatMap((g) => kyotsuGroup(g)?.units ?? []));
 
 export const EXAM_KITS: Record<ExamCourseKey, ExamKit> = {
   koko: {
@@ -58,6 +87,12 @@ export const EXAM_KITS: Record<ExamCourseKey, ExamKit> = {
     session: kokoSession,
     card: kokoCard,
     href: kokoHref,
+    subjects: KOKO_SUBJECTS.map(([key, name]) => ({ key, name })),
+    readTitle: readKokoTitle,
+    sumLabel: "5教科の合計",
+    mockKeys: (no) => keysOf(kokoSession(no)?.doLinks ?? []),
+    units: kokoUnitsOf,
+    allUnits: () => uniq(KOKO_SESSIONS.flatMap((s) => kokoUnitsOf(s.no))),
   },
   kyotsu: {
     key: "kyotsu",
@@ -75,5 +110,14 @@ export const EXAM_KITS: Record<ExamCourseKey, ExamKit> = {
     session: kyotsuSession,
     card: kyotsuCard,
     href: kyotsuHref,
+    subjects: KYOTSU_MOSHI.map((m) => ({ key: m.key, name: m.name })),
+    readTitle: readKyotsuTitle,
+    sumLabel: null,
+    mockKeys: (no) => {
+      const s = kyotsuSession(no);
+      return s ? keysOf([...s.doLinks, ...(s.picks ?? []).flatMap((p) => p.links)]) : [];
+    },
+    units: kyotsuUnitsOf,
+    allUnits: () => uniq(KYOTSU_SESSIONS.flatMap((s) => kyotsuUnitsOf(s.no))),
   },
 };

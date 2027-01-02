@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { COURSE_TYPE_KEYS, COURSE_TYPES } from "@/lib/juku/course-plan";
@@ -14,10 +15,11 @@ import { KYOTSU_TYPE_KEYS, KYOTSU_TYPES } from "@/lib/juku/kyotsu-plan";
 //   KokoPlanForm    … 公立高校対策コース・共通テスト対策コース：その生徒の試験の日・進め方（公立高校は、受ける都道府県も）を決める。
 //   KokoPlanAllForm … 同じ2つのコース：名簿の全員に、同じものをまとめて入れる。
 //     どちらも course で、コースを言う（言わなければ、公立高校）。言葉と型は、下の EXAM_FORM。
+//   KadaiQuick      … 同じ2つのコース：6割にとどかない単元を、その生徒の課題に出す（送り先は、課題の入口 /api/juku/dashboard-kadai）。
 //   KouSwitchForm   … 「下書きを先生に見せる」を、教室で使う・やめる（ダッシュボード。管理用のURLだけ）。
 //   KouOkForm       … その生徒の「保護者の方の同意」を入れる・切る（コースの名簿の、生徒ごとのページ）。
 //     下の2つは、全体のスイッチ（TOC_LIVE.jukuKou）が入っているときだけ、ページが出す。決まりは lib/juku/kou.ts。
-// 送り先は /api/juku/dashboard-course。送るのは、方式・日付・印と、設定の入・切だけ（生徒が書いた文章は、ここからは送らない）。
+// 送り先は /api/juku/dashboard-course。送るのは、方式・日付・印と、設定の入・切だけ（生徒が書いた文章は、ここからは送らない）。KadaiQuick だけ、課題の入口へ送る。
 
 const field = "min-h-[44px] max-w-full rounded-[10px] border-[1.5px] border-[#15172B] bg-white px-2.5 text-[14px]";
 const primary = "inline-flex min-h-[44px] items-center rounded-[12px] bg-[#15172B] px-4 text-[13.5px] font-black text-white disabled:opacity-50";
@@ -496,6 +498,85 @@ export function KokoPlanAllForm({
         </p>
       )}
     </form>
+  );
+}
+
+/**
+ * 公立高校対策コース・共通テスト対策コース：単元模試で6割にとどかない単元を、その生徒の課題に出す（コースの名簿の、生徒ごとのページ）。
+ * 課題のしくみ（/juku/kadai）を、そのまま使う：相手はこの生徒だけ・「できた」の基準は「単元模試で6割以上」・期限は1週間後。
+ * 期限や相手を変えたいとき・消したいときは、課題のページで。生徒への通知やメールは、出ない（課題は、生徒のホームに出る）。
+ */
+export function KadaiQuick({
+  k,
+  no,
+  name,
+  units,
+  due,
+  dueLabel,
+}: {
+  k: string;
+  no: number;
+  name: string;
+  /** 課題に出す単元（1〜5つ） */
+  units: { id: string; name: string }[];
+  /** 期限の日（YYYY-MM-DD） */
+  due: string;
+  /** 期限の日の、画面での書き方 */
+  dueLabel: string;
+}) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const [sent, setSent] = useState(false);
+
+  async function send() {
+    setBusy(true);
+    setMsg("");
+    try {
+      const res = await fetch("/api/juku/dashboard-kadai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ k, action: "add", units: units.map((u) => u.id), to: [{ no, name }], due, rule: "m60" }),
+      });
+      if (res.ok) {
+        setSent(true);
+        router.refresh();
+      } else {
+        const j = (await res.json().catch(() => null)) as { message?: string } | null;
+        setMsg(j?.message || "課題を出せませんでした。少し時間をおいて、もう一度お試しください。");
+      }
+    } catch {
+      setMsg("課題を出せませんでした。少し時間をおいて、もう一度お試しください。");
+    }
+    setBusy(false);
+  }
+
+  return (
+    <div className="mt-2 rounded-[12px] border border-[#15172B]/30 bg-[#FBF8EE] p-3">
+      <p className="m-0 text-[13px] leading-relaxed">
+        <b className="font-black">課題に出す単元：</b>
+        {units.map((u) => u.name).join("・")}
+      </p>
+      <p className="m-0 mt-0.5 text-[12px] leading-relaxed text-[#5A5D75]">相手は、{name}さんだけ。「できた」の基準は、単元模試で6割以上。期限は、{dueLabel}。期限を変える・消すのは、課題のページでできます。</p>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={send} disabled={busy || sent} className={primary}>
+          {busy ? "出しています…" : sent ? "課題に出しました" : `この${units.length}つを、課題に出す`}
+        </button>
+        <Link href={`/juku/kadai?k=${encodeURIComponent(k)}`} className="inline-flex min-h-[44px] items-center text-[13px] font-black text-[#1533B8] underline underline-offset-2">
+          課題のページを開く
+        </Link>
+      </div>
+      {sent && (
+        <p role="status" className="m-0 mt-1 text-[13px] font-bold text-[#0F7B5F]">
+          課題に出しました。生徒さんのホームの「先生からの課題」に出ます。
+        </p>
+      )}
+      {msg && (
+        <p role="alert" className="m-0 mt-1 text-[13px] font-bold text-[#B42318]">
+          {msg}
+        </p>
+      )}
+    </div>
   );
 }
 

@@ -1,13 +1,18 @@
 import Link from "next/link";
-import { CourseCheckForm, KokoPlanAllForm, KokoPlanForm } from "@/components/juku/CourseTeacherForms";
+import { CourseCheckForm, KadaiQuick, KokoPlanAllForm, KokoPlanForm } from "@/components/juku/CourseTeacherForms";
 import { TeacherCardView } from "@/components/juku/TeacherCardView";
-import { dayLabel, daysBetween, doneCount, lateCount, nextRow, type DoneMap, type PlanRow } from "@/lib/juku/course-plan";
+import { addDays, dayLabel, daysBetween, doneCount, lateCount, nextRow, type DoneMap, type PlanRow } from "@/lib/juku/course-plan";
 import { markShort } from "@/lib/juku/course-teacher";
 import type { ExamCourseKey } from "@/lib/juku/courses";
 import { EXAM_KITS, type ExamKit } from "@/lib/juku/exam-kit";
+import { diffOf, lastTry, mdOf, mockScores, totalOf, UNIT_OK_PCT, unitMarks, type MockSubject, type UnitMarks } from "@/lib/juku/exam-record";
 import { kokoPrefList, type KokoPrefItem } from "@/lib/juku/koko-prefs";
+import { getClassBook } from "@/lib/team-pass/classes";
 import { courseMembers, getExamBook, loadCourseDone, type KokoBook, type KokoEntry } from "@/lib/team-pass/course-store";
+import { clsOf, KADAI_DEFAULT_DAYS } from "@/lib/team-pass/kadai";
+import { listKadai, targetsOf } from "@/lib/team-pass/kadai-store";
 import { SEATS } from "@/lib/team-pass/pricing";
+import { loadScores, type ScoreSnap } from "@/lib/team-pass/scores";
 import { seatsActive, type TeamPass } from "@/lib/team-pass/store";
 
 // コースの名簿の「公立高校対策コース」「共通テスト対策コース」のタブ（/juku/course/meibo?k=<鍵>&c=koko・c=kyotsu。2027-01-02）。
@@ -15,7 +20,9 @@ import { seatsActive, type TeamPass } from "@/lib/team-pass/store";
 //   生徒ごとの、試験の日・進め方・終わった回・つぎの回・目安の日からのおくれ・先生のチェックまち。
 //   &s=<番号> を付けると、その生徒の回の並びと、回ごとのチェック表（先生カード）。
 // 名簿に出るのは、コースのしくみを使える人（総合型と同じ決まり）：席の種類があるコードは「コースの席」の生徒さんだけ。席の種類がないコードは全員。
-// 見えるのは、回の番号と日付と、先生がつけた印だけ。模試の点と単元ごとの記録は、ダッシュボードの生徒ごとのページで見る。
+// 見えるのは、回の番号と日付と、先生がつけた印。それに、前から先生用ダッシュボードに届いている得点（模試の点・単元模試の得点率。lib/team-pass/scores.ts）を、
+//   コースの科目と単元にしぼって出す（lib/juku/exam-record.ts。新しく集めるものは無い）。ほかの生徒とくらべる数字（順位・平均）は出さない。
+//   生徒ごとのページでは、6割にとどかない単元を、その生徒の課題（/juku/kadai）に、1回の操作で出せる。
 // 試験の日にちは、先生が、教育委員会の資料・大学入試センターの発表で確かめて入れる（このページは、日にちを決めつけない）。合格・成績は約束しない。
 // 都道府県の欄と、県の型の模試・県別ガイドへの道は、公立高校だけ。
 
@@ -25,6 +32,8 @@ const pill = "inline-block rounded-full border-[1.5px] border-[#15172B] px-2 py-
 const md = (d: string) => d.split("-").map(Number).slice(1).join("/");
 
 interface Row {
+  /** 画面には出さない（課題の相手を確かめるときに使う） */
+  userId: string;
   no: number;
   name: string;
   entry: KokoEntry;
@@ -41,14 +50,22 @@ interface Row {
   last: string | null;
   /** 入試まで、あと何日（入試の日がまだなら null） */
   left: number | null;
+  /** 届いている得点（まだ届いていなければ null） */
+  snap: ScoreSnap | null;
+  /** コースの模試の点（科目ごと・解いた順） */
+  mock: MockSubject[];
+  /** コースの単元の、単元模試の記録 */
+  marks: UnitMarks;
 }
 
-function rowOf(m: { userId: string; no: number; name: string }, book: KokoBook, doneOf: Map<string, DoneMap>, today: string, kit: ExamKit): Row {
+function rowOf(m: { userId: string; no: number; name: string }, book: KokoBook, doneOf: Map<string, DoneMap>, scores: Map<string, ScoreSnap>, today: string, kit: ExamKit): Row {
   const entry = book.of[m.userId] ?? {};
   const done = doneOf.get(m.userId) ?? {};
   const { type, rows: plan } = kit.plan({ type: entry.type ?? null, start: entry.start ?? today, exam: entry.exam ?? null });
   const dates = Object.values(done).sort();
+  const snap = scores.get(m.userId) ?? null;
   return {
+    userId: m.userId,
     no: m.no,
     name: m.name,
     entry,
@@ -61,8 +78,15 @@ function rowOf(m: { userId: string; no: number; name: string }, book: KokoBook, 
     next: nextRow(plan, done),
     last: dates.length ? dates[dates.length - 1] : null,
     left: entry.exam ? daysBetween(today, entry.exam) : null,
+    snap,
+    mock: mockScores(kit.subjects, kit.readTitle, snap?.exams ?? []),
+    marks: unitMarks(kit.allUnits(), snap?.moshi ?? {}),
   };
 }
+
+/** 模試の1回ぶんの書き方（「1/5 52/100」。県の型で解いたものには、そう書く） */
+const tryText = (t: { at: string; score: number; total: number; pref?: string }) => `${mdOf(t.at)} ${t.score}/${t.total}${t.pref ? `（${t.pref}の型）` : ""}`;
+const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 
 const leftText = (left: number, kit: ExamKit) => (left > 0 ? `あと${left}日` : left === 0 ? "きょう" : kit.pastText);
 /** 進め方の呼び方（おまかせで決まったものには、そう書く） */
@@ -75,9 +99,20 @@ export async function ExamMeibo({ k, pass, s, today, course }: { k: string; pass
   const kit = EXAM_KITS[course];
   const members = courseMembers(pass);
   let rows: Row[] | null = null;
+  /** 得点を読めなかった（名簿は出す。得点の所だけ、読めなかったと書く） */
+  let scoresNg = false;
   try {
-    const [book, doneOf] = await Promise.all([getExamBook(pass.code, course), loadCourseDone(members.map((m) => m.userId), today, course)]);
-    rows = members.map((m) => rowOf(m, book, doneOf, today, kit));
+    const ids = members.map((m) => m.userId);
+    const [book, doneOf, scores] = await Promise.all([
+      getExamBook(pass.code, course),
+      loadCourseDone(ids, today, course),
+      loadScores(ids).catch((e) => {
+        console.error(`[juku/course/meibo ${course} scores]`, e instanceof Error ? e.message : e);
+        scoresNg = true;
+        return new Map<string, ScoreSnap>();
+      }),
+    ]);
+    rows = members.map((m) => rowOf(m, book, doneOf, scores, today, kit));
   } catch (e) {
     console.error(`[juku/course/meibo ${course}]`, e instanceof Error ? e.message : e);
   }
@@ -87,8 +122,19 @@ export async function ExamMeibo({ k, pass, s, today, course }: { k: string; pass
   if (rows === null) return <p className="mt-3 text-[14.5px] font-bold text-[#B42318]">いま、名簿を読みこめません。時間をおいて開き直してください。</p>;
   if (s) {
     const one = rows.find((r) => String(r.no) === s) ?? null;
+    // この生徒さんに、いま出ている課題（期限の前）の単元。同じ単元を、二重に出さないため
+    let assigned: string[] = [];
+    if (one && one.marks.under.length) {
+      try {
+        const tasks = (await listKadai(pass.code)).filter((t) => t.due >= today);
+        const book = tasks.some((t) => clsOf(t.to) !== null) ? await getClassBook(pass.code) : { list: [], of: {} };
+        assigned = tasks.filter((t) => targetsOf(pass, t, book).includes(one.userId)).flatMap((t) => t.units);
+      } catch (e) {
+        console.error(`[juku/course/meibo ${course} kadai]`, e instanceof Error ? e.message : e);
+      }
+    }
     return one ? (
-      <Detail k={k} base={base} row={one} today={today} prefs={prefs} kit={kit} />
+      <Detail k={k} base={base} row={one} today={today} prefs={prefs} kit={kit} assigned={assigned} scoresNg={scoresNg} />
     ) : (
       <>
         <p className="mt-3 text-[14.5px] font-bold">この生徒さんは、名簿に見つかりませんでした。</p>
@@ -98,10 +144,10 @@ export async function ExamMeibo({ k, pass, s, today, course }: { k: string; pass
       </>
     );
   }
-  return <Top k={k} base={base} rows={rows} today={today} prefs={prefs} kit={kit} bySeat={seatsActive(pass)} others={pass.users.length - members.length} />;
+  return <Top k={k} base={base} rows={rows} today={today} prefs={prefs} kit={kit} bySeat={seatsActive(pass)} others={pass.users.length - members.length} scoresNg={scoresNg} />;
 }
 
-function Top({ k, base, rows, today, prefs, kit, bySeat, others }: { k: string; base: string; rows: Row[]; today: string; prefs?: KokoPrefItem[]; kit: ExamKit; /** 席の種類で使い分けているコードか */ bySeat: boolean; /** 名簿に出ていない人の数 */ others: number }) {
+function Top({ k, base, rows, today, prefs, kit, bySeat, others, scoresNg }: { k: string; base: string; rows: Row[]; today: string; prefs?: KokoPrefItem[]; kit: ExamKit; /** 席の種類で使い分けているコードか */ bySeat: boolean; /** 名簿に出ていない人の数 */ others: number; scoresNg: boolean }) {
   const word = kit.dateWord;
   const waiting = rows.filter((r) => r.waiting.length > 0);
   const late = rows.filter((r) => r.late > 0);
@@ -187,6 +233,7 @@ function Top({ k, base, rows, today, prefs, kit, bySeat, others }: { k: string; 
                     )}
                     <span className="ml-2 text-[12.5px] text-[#5A5D75]">{r.last ? `最後の印 ${md(r.last)}` : "まだ印がありません"}</span>
                   </p>
+                  <RowScores r={r} kit={kit} />
                   <details className="mt-1">
                     <summary className="flex min-h-[44px] cursor-pointer items-center text-[13.5px] font-black text-[#1533B8]">{r.entry.exam ? `${word}・進め方を変える` : `${word}・進め方を決める`}</summary>
                     <div className="pb-1">
@@ -201,7 +248,13 @@ function Top({ k, base, rows, today, prefs, kit, bySeat, others }: { k: string; 
       )}
 
       <p className={note}>
-        ここに出るのは、生徒さんが押した「この回は終わった」の印（回の番号と日付）と、先生がつけたチェックだけです。模試の点と、単元ごとの記録は、ダッシュボードの生徒さんごとのページで見られます。
+        ここに出るのは、生徒さんが押した「この回は終わった」の印（回の番号と日付）と、先生がつけたチェック、それに、生徒さんの端末から届いた模試の点と、単元模試の得点率です（解いてから数分で届きます。答えの中身は届きません）。ほかの生徒さんとくらべる数字は出しません。問題を解いた数など、ほかの記録は、ダッシュボードの生徒さんごとのページで見られます。
+        {scoresNg && (
+          <>
+            <br />
+            <b className="font-black text-[#B42318]">いま、模試の点と単元模試の記録を読みこめません。時間をおいて開き直してください。</b>
+          </>
+        )}
         <br />
         {word}を入れていない生徒さんは、{kit.fallback.name}の型（{kit.fallback.n}回）が並びます。目安の日は、{word}を入れると出ます。{kit.dateSource}合格や成績を約束するものではありません。
         <br />
@@ -225,7 +278,150 @@ function Top({ k, base, rows, today, prefs, kit, bySeat, others }: { k: string; 
   );
 }
 
-function Detail({ k, base, row, today, prefs, kit }: { k: string; base: string; row: Row; today: string; prefs?: KokoPrefItem[]; kit: ExamKit }) {
+/** 名簿の1行に出す、模試のいちばん新しい点と、6割にとどかない単元の数（得点が届いていなければ、何も出さない） */
+function RowScores({ r, kit }: { r: Row; kit: ExamKit }) {
+  if (!r.mock.length && !r.marks.tried) return null;
+  const sum = kit.sumLabel ? totalOf(kit.subjects, r.mock) : null;
+  return (
+    <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-[#3A3D55]">
+      {r.mock.length > 0 && (
+        <>
+          <b className="font-black">模試（いちばん新しい点）：</b>
+          {r.mock.map((s) => `${s.name} ${lastTry(s).score}/${lastTry(s).total}`).join("・")}
+          {sum ? `（${kit.sumLabel} ${sum.score}/${sum.total}）` : ""}
+        </>
+      )}
+      {r.marks.tried > 0 && (
+        <>
+          {r.mock.length > 0 && <br />}
+          <b className="font-black">単元模試：</b>
+          {UNIT_OK_PCT / 10}割以上 {r.marks.over.length}単元・とどかない {r.marks.under.length}単元
+        </>
+      )}
+    </p>
+  );
+}
+
+/** 生徒ごとのページ：模試の点（科目ごと・解いた順）と、単元模試の記録。6割にとどかない単元は、課題に出せる */
+function Scores({ k, row, today, kit, assigned, scoresNg }: { k: string; row: Row; today: string; kit: ExamKit; assigned: string[]; scoresNg: boolean }) {
+  const h4 = "m-0 mt-3 text-[13px] font-black text-[#1533B8]";
+  const sum = kit.sumLabel ? totalOf(kit.subjects, row.mock) : null;
+  const done = new Set(assigned);
+  const under = row.marks.under.slice(0, 8);
+  // 課題に出すのは、点の低い順に3つまで（もう課題に出してある単元は、入れない）
+  const pick = row.marks.under.filter((u) => !done.has(u.id)).slice(0, 3);
+  return (
+    <section aria-label="模試の点と、単元模試の記録" className="mt-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-4">
+      <h3 className="m-0 text-[16px] font-black">模試の点と、単元模試の記録</h3>
+      {scoresNg ? (
+        <p className="m-0 mt-2 text-[13.5px] font-bold text-[#B42318]">いま、読みこめません。時間をおいて開き直してください。</p>
+      ) : !row.snap ? (
+        <p className="m-0 mt-2 text-[13.5px] leading-relaxed text-[#3A3D55]">まだ、この生徒さんの得点が届いていません。生徒さんが、模試や単元模試を解くと、数分でここに出ます。</p>
+      ) : (
+        <>
+          <p className={h4}>模試の点（科目ごと・解いた順）</p>
+          {row.mock.length === 0 ? (
+            <p className="m-0 mt-1 text-[13.5px] text-[#3A3D55]">まだ、このコースの模試の点は届いていません。</p>
+          ) : (
+            <ul className="m-0 mt-1 grid list-none gap-1 p-0 text-[13.5px] leading-relaxed">
+              {row.mock.map((s) => {
+                const d = diffOf(s);
+                const shown = s.tries.slice(-4);
+                return (
+                  <li key={s.key} className="border-t border-[#E4E2D8] pt-1">
+                    <b className="font-black">{s.name}</b>
+                    <span className="ml-2 tabular-nums">
+                      {s.tries.length > shown.length ? "… → " : ""}
+                      {shown.map(tryText).join(" → ")}
+                    </span>
+                    {d !== null && <span className="ml-2 text-[12.5px] font-bold text-[#3A3D55]">（前の回から {signed(d)}点）</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {sum && (
+            <p className="m-0 mt-2 text-[13.5px] font-black">
+              {kit.sumLabel}（いちばん新しい点）：{sum.score} / {sum.total}
+            </p>
+          )}
+
+          <p className={h4}>単元模試（このコースの単元）</p>
+          {row.marks.tried === 0 ? (
+            <p className="m-0 mt-1 text-[13.5px] text-[#3A3D55]">まだ、このコースの単元の、単元模試の記録は届いていません。</p>
+          ) : (
+            <>
+              <p className="m-0 mt-1 text-[13.5px]">
+                解いた単元 {row.marks.tried}・{UNIT_OK_PCT / 10}割以上 {row.marks.over.length}・{UNIT_OK_PCT / 10}割にとどかない {row.marks.under.length}
+              </p>
+              {under.length > 0 && (
+                <>
+                  <p className="m-0 mt-2 text-[12.5px] font-black">{UNIT_OK_PCT / 10}割にとどかない単元（点の低い順{row.marks.under.length > under.length ? `・${under.length}つまで` : ""}）</p>
+                  <ul className="m-0 mt-0.5 grid list-none gap-x-3 p-0 sm:grid-cols-2">
+                    {under.map((u) => (
+                      <li key={u.id} className="border-t border-[#E4E2D8]">
+                        <Link href={u.href} className="flex min-h-[44px] items-center gap-2 py-1 text-[13.5px] font-bold text-[#1533B8] no-underline">
+                          <span className="min-w-0 flex-1 underline underline-offset-2">{u.name}</span>
+                          <span className="flex-none text-[12px] font-bold text-[#3A3D55]">
+                            最高 {u.best}%・{u.c}回{done.has(u.id) ? "・課題に出してあります" : ""}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  {pick.length > 0 ? (
+                    <KadaiQuick key={pick.map((u) => u.id).join(",")} k={k} no={row.no} name={row.name} units={pick.map((u) => ({ id: u.id, name: u.name }))} due={addDays(today, KADAI_DEFAULT_DAYS)} dueLabel={dayLabel(addDays(today, KADAI_DEFAULT_DAYS))} />
+                  ) : (
+                    <p className="m-0 mt-2 text-[12.5px] text-[#5A5D75]">上の単元は、どれも、いま課題に出してあります。</p>
+                  )}
+                </>
+              )}
+            </>
+          )}
+          <p className="m-0 mt-3 text-[12px] leading-relaxed text-[#5A5D75]">
+            {row.snap.at ? `得点が届いた日：${mdOf(row.snap.at)}。` : ""}
+            模試の記録は、新しいものから30回ぶんまで残ります。{kit.scoreNote}
+          </p>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** 回ごとの欄に出す、その回の記録（模試の回＝その科目の点／土台の回＝その単元の単元模試）。ほかの回は、何も出さない */
+function SessionRecord({ row, no, kit }: { row: Row; no: number; kit: ExamKit }) {
+  const keys = kit.mockKeys(no);
+  const units = kit.units(no);
+  if (!keys.length && !units.length) return null;
+  const box = "m-0 mt-2 rounded-[10px] bg-[#F3F5FF] px-3 py-2 text-[13px] leading-relaxed";
+  if (keys.length) {
+    const list = row.mock.filter((s) => keys.includes(s.key));
+    return (
+      <p className={box}>
+        <b className="font-black">届いている模試の点：</b>
+        {list.length ? list.map((s) => `${s.name} ${s.tries.slice(-3).map(tryText).join(" → ")}`).join("／") : "まだ、この回の科目の点は届いていません。"}
+      </p>
+    );
+  }
+  const m = unitMarks(units, row.snap?.moshi ?? {});
+  const names = (list: { name: string; best: number }[]) => list.slice(0, 4).map((u) => `${u.name} ${u.best}%`).join("・") + (list.length > 4 ? ` ほか${list.length - 4}` : "");
+  return (
+    <p className={box}>
+      <b className="font-black">届いている単元模試の記録：</b>
+      {m.tried === 0 ? (
+        "まだ、この回の単元の記録は届いていません。"
+      ) : (
+        <>
+          解いた単元 {m.tried}・{UNIT_OK_PCT / 10}割以上 {m.over.length}
+          {m.over.length ? `（${names(m.over)}）` : ""}・とどかない {m.under.length}
+          {m.under.length ? `（${names(m.under)}）` : ""}
+        </>
+      )}
+    </p>
+  );
+}
+
+function Detail({ k, base, row, today, prefs, kit, assigned, scoresNg }: { k: string; base: string; row: Row; today: string; prefs?: KokoPrefItem[]; kit: ExamKit; assigned: string[]; scoresNg: boolean }) {
   const word = kit.dateWord;
   const inPlan = new Set(row.plan.map((r) => r.no));
   const extra = Object.keys(row.done)
@@ -254,7 +450,7 @@ function Detail({ k, base, row, today, prefs, kit }: { k: string; base: string; 
       </p>
       <p className="m-0 mt-1 flex flex-wrap gap-x-5">
         <Link href={`/juku/dashboard?k=${encodeURIComponent(k)}&s=${row.no}`} className={link}>
-          模試の点と、単元ごとの記録（ダッシュボード）
+          問題を解いた数・単元ごとの記録（ダッシュボード）
         </Link>
         {p && (
           <Link href={`/learn/koko-moshi/${p.slug}`} className={link}>
@@ -274,6 +470,8 @@ function Detail({ k, base, row, today, prefs, kit }: { k: string; base: string; 
           <KokoPlanForm key={`${row.no}-${row.entry.exam ?? ""}-${row.entry.type ?? ""}-${row.entry.pref ?? ""}`} k={k} course={kit.key} no={row.no} name={row.name} type={row.entry.type ?? ""} exam={row.entry.exam ?? ""} pref={row.entry.pref ?? ""} prefs={prefs} />
         </div>
       </section>
+
+      <Scores k={k} row={row} today={today} kit={kit} assigned={assigned} scoresNg={scoresNg} />
 
       <h3 className="mb-0 mt-7 text-[17px] font-black">回の並びと、チェック</h3>
       <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">回を開くと、その回の先生カードが出ます。生徒さんにノートと画面を見せてもらい、チェック表の3つに印をつけて、次に直す1点をえらびます。</p>
@@ -335,6 +533,7 @@ function SessionItem({ k, row, r, index, today, open, kit }: { k: string; row: R
             <b className="font-black">この回で残るもの：</b>
             {s.make}
           </p>
+          <SessionRecord row={row} no={r.no} kit={kit} />
           <div className="mt-3">
             <CourseCheckForm
               key={`${row.no}-${r.no}-${check?.at ?? ""}-${check?.m.join("") ?? ""}-${check?.next ?? ""}`}

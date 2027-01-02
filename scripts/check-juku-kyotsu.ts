@@ -10,6 +10,7 @@ import { SERIES } from "../lib/exam/series";
 import { addDays } from "../lib/juku/course-plan";
 import { COURSE_KEYS, COURSES, courseKeyOf, isExamCourse } from "../lib/juku/courses";
 import { EXAM_KITS } from "../lib/juku/exam-kit";
+import { diffOf, mockScores, readKyotsuTitle, totalOf, unitMarks } from "../lib/juku/exam-record";
 import { KYOTSU_LESSON, KYOTSU_MOSHI, KYOTSU_NAME, KYOTSU_SCORE_NOTE, KYOTSU_SESSIONS, KYOTSU_STAGES, KYOTSU_TOTAL, kyotsuHref, kyotsuSession, kyotsuTitles } from "../lib/juku/kyotsu-course";
 import { buildKyotsuPlan, isKyotsuType, KYOTSU_DEFAULT_ORDER, KYOTSU_TYPE_KEYS, KYOTSU_TYPES, kyotsuAutoType } from "../lib/juku/kyotsu-plan";
 import { KYOTSU_CARDS, KYOTSU_DONT, kyotsuCard } from "../lib/juku/kyotsu-teacher";
@@ -231,7 +232,7 @@ ok(COURSES.kyotsu.typeName("hyojun") === "標準" && COURSES.kyotsu.typeName("so
   const forms = read("components/juku/CourseTeacherForms.tsx");
   ok(forms.includes("EXAM_FORM") && forms.includes("c: course") && /kyotsu: \{[\s\S]*?共通テストの日/.test(forms), "先生の部品：共通テストの日を入れる形（c を付けて送る）");
   const view = read("app/juku/course/meibo/exam-view.tsx");
-  ok(view.includes("const kit = EXAM_KITS[course];") && view.includes("const members = courseMembers(pass);") && view.includes("loadCourseDone(members.map((m) => m.userId), today, course)"), "名簿：出るのは、コースの名簿の人（コースの席・席の種類がないコード）");
+  ok(view.includes("const kit = EXAM_KITS[course];") && view.includes("const members = courseMembers(pass);") && view.includes("const ids = members.map((m) => m.userId);") && view.includes("loadCourseDone(ids, today, course)"), "名簿：出るのは、コースの名簿の人（コースの席・席の種類がないコード）");
   const page = read("app/juku/course/meibo/page.tsx");
   ok(page.includes("if (isExamCourse(course))") && page.includes("COURSE_KEYS"), "名簿のページ：3つのコースを、タブで切りかえる");
   for (const p of ["app/juku/home/kyotsu/page.tsx", "app/juku/home/kyotsu/[no]/page.tsx", "components/juku/KyotsuMine.tsx"]) {
@@ -253,6 +254,34 @@ ok(COURSES.kyotsu.typeName("hyojun") === "標準" && COURSES.kyotsu.typeName("so
   ok(pricing.includes("共通テスト対策コース（全23回）"), "席の説明：コースの席に、共通テスト対策コース（全23回）");
   for (const p of ["app/juku/course/page.tsx", "app/juku/page.tsx", "app/juku/dashboard/page.tsx"]) ok(read(p).includes("/juku/course/kyotsu"), `${p}：共通テスト対策コースのしおりへの入口がある`);
   ok(read("public/llms.txt").includes("共通テスト対策コース（全23回）"), "llms.txt：共通テスト対策コース（全23回）");
+}
+
+// ---- 10. 名簿に出す「模試の点」と「単元模試の記録」（lib/juku/exam-record.ts。もとは、前から届いている得点） ----
+{
+  const kit = EXAM_KITS.kyotsu;
+  ok(kit.subjects.length === 22 && kit.sumLabel === null, "模試の科目は22（受ける科目が人ごとにちがうので、合計は出さない）");
+  for (const m of KYOTSU_MOSHI) {
+    const spec = examSpecOf("kyotsu", { subject: m.key }, () => undefined);
+    const r = spec ? readKyotsuTitle(spec.title) : null;
+    ok(spec && r && r.name === m.name, `模試の題を読める：${m.key}`, spec?.title);
+  }
+  ok(readKyotsuTitle("公立高校入試型　数学") === null && readKyotsuTitle("東京大学型　英語") === null, "ほかの模試の題は、読まない");
+  const exams = [
+    { title: "共通テスト型　国語型", at: "2027-01-20T03:00:00.000Z", score: 131, total: 200 },
+    { title: "共通テスト型　国語型", at: "2027-01-05T03:00:00.000Z", score: 120, total: 200 },
+    { title: "共通テスト型　物理基礎型", at: "2027-01-06T03:00:00.000Z", score: 31, total: 50 },
+    { title: "共通テスト型　地理総合＋公共型", at: "2027-01-07T03:00:00.000Z", score: 55, total: 100 },
+    { title: "東京大学型　英語", at: "2027-01-08T03:00:00.000Z", score: 60, total: 120 },
+    { title: "共通テスト型　国語型", at: "", score: 1, total: 200 },
+  ];
+  const ms = mockScores(kit.subjects, kit.readTitle, exams);
+  ok(ms.map((s) => s.key).join() === "kokugo,phyb,sogo-geo-kokyo" && ms[0].tries.map((t) => t.score).join() === "120,131" && diffOf(ms[0]) === 11 && diffOf(ms[1]) === null, "模試の点：コースの科目の順・解いた順（ほかの模試・日付の無いものは入れない）", ms);
+  ok(totalOf(kit.subjects, ms) === null, "合計は出さない（科目がそろうことが無い）");
+  ok(kit.mockKeys(2).join() === "kokugo,math1a,math2bc" && kit.mockKeys(3).length === 19 && kit.mockKeys(14).length === 22 && kit.mockKeys(18).length === 22 && kit.mockKeys(5).length === 0 && kit.mockKeys(16).length === 0, "模試の回（第2・3・14・18回）の、科目の鍵");
+  ok(kit.units(6).length === 20 && kit.units(11).length === 109 && kit.units(2).length === 0 && kit.allUnits().length === unitCount && new Set(kit.allUnits().map((u) => u.id)).size === unitCount, "土台の回の単元と、コースの単元の全部（377・重なりなし）", [kit.units(6).length, kit.units(11).length, kit.allUnits().length]);
+  const u6 = kit.units(6);
+  const marks = unitMarks(u6, { [u6[0].id]: { c: 1, best: 59, last: 59, at: "2027-01-10T00:00:00.000Z" }, [u6[1].id]: { c: 2, best: 60, last: 40, at: "2027-01-11T00:00:00.000Z" } });
+  ok(marks.tried === 2 && marks.over.length === 1 && marks.over[0].id === u6[1].id && marks.under.length === 1 && marks.under[0].id === u6[0].id, "単元模試：最高が6割以上と、6割にとどかないに分ける", marks);
 }
 
 if (ng) {

@@ -5,10 +5,13 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { KOKO_PREFS, KOKO_SUBJECTS as EXAM_SUBJECTS } from "../lib/exam/koko";
+import { examSpecOf } from "../lib/exam/modes";
 import { SERIES } from "../lib/exam/series";
 import { COURSE_NAME, COURSE_TOTAL } from "../lib/juku/course";
 import { addDays, DEFAULT_ORDER } from "../lib/juku/course-plan";
 import { COURSES } from "../lib/juku/courses";
+import { EXAM_KITS } from "../lib/juku/exam-kit";
+import { diffOf, lastTry, mockScores, readKokoTitle, totalOf, unitMarks } from "../lib/juku/exam-record";
 import { KOKO_LESSON, KOKO_NAME, KOKO_SCORE_NOTE, KOKO_SESSIONS, KOKO_STAGES, KOKO_SUBJECTS, KOKO_TOTAL, kokoTitles } from "../lib/juku/koko-course";
 import { buildKokoPlan, KOKO_DEFAULT_ORDER, KOKO_TYPE_KEYS, KOKO_TYPES, kokoAutoType } from "../lib/juku/koko-plan";
 import { kokoPrefList } from "../lib/juku/koko-prefs";
@@ -163,7 +166,7 @@ ok(COURSES.sogo.localKey === "juku_course_sogo_v1" && COURSES.sogo.cachePrefix =
   ok(/export async function setExamPlan\([\s\S]*?const u = userOf\(pass, input\.no, input\.name\);/.test(store) && store.includes("for (const m of courseMembers(pass))"), "置き場：先生が計画を入れられるのは、コースの名簿の人だけ");
   ok(store.includes('=> setExamPlan(pass, input, today, "koko")') && store.includes('=> setExamPlanAll(pass, input, today, "koko")') && store.includes('=> getExamBook(code, "koko")'), "置き場：前からの名前（setKokoPlan など）は、公立高校の入口として残す");
   const view = read("app/juku/course/meibo/exam-view.tsx");
-  ok(view.includes("const members = courseMembers(pass);") && view.includes("loadCourseDone(members.map((m) => m.userId), today, course)"), "名簿：出るのは、コースの名簿の人（コースの席・席の種類がないコード）");
+  ok(view.includes("const members = courseMembers(pass);") && view.includes("const ids = members.map((m) => m.userId);") && view.includes("loadCourseDone(ids, today, course)"), "名簿：出るのは、コースの名簿の人（コースの席・席の種類がないコード）");
   ok(view.includes('course === "koko" ? kokoPrefList()') || /const prefs = course === "koko"/.test(view), "名簿：都道府県の欄は、公立高校だけ");
   const page = read("app/juku/course/meibo/page.tsx");
   ok(page.includes("if (isExamCourse(course))") && page.includes("<ExamMeibo"), "名簿のページ：試験の日から逆算するコースは、同じ画面で出す");
@@ -176,6 +179,58 @@ ok(COURSES.sogo.localKey === "juku_course_sogo_v1" && COURSES.sogo.cachePrefix =
   ok(/\{kyoka && \(\s*<section id="koko"/.test(home), "ホーム：公立高校対策コースの帯は、教科の記録が出る席の人に出す");
   const shiori = read("app/juku/course/koko/page.tsx").replace(/\/\/.*$/gm, "");
   ok(!/\d円|税込/.test(shiori) && shiori.includes("対面での指導は行っていません") && shiori.includes("const SAMPLE_CARDS = [2, 4, 17];"), "しおり：値段を書かない・対面での指導は行っていない・先生カードは見本3枚");
+}
+
+// ---- 10. 名簿に出す「模試の点」と「単元模試の記録」（lib/juku/exam-record.ts。もとは、前から届いている得点） ----
+{
+  const kit = EXAM_KITS.koko;
+  ok(kit.subjects.length === 5 && kit.sumLabel === "5教科の合計", "模試の科目は5教科（合計を出す）");
+  // 模試の本体がつける題を、名簿が読めるか（題が変わったら、ここで気づく）
+  for (const [key, name] of KOKO_SUBJECTS) {
+    const spec = examSpecOf("koritsu", { subject: key }, () => undefined);
+    const r = spec ? readKokoTitle(spec.title) : null;
+    ok(spec && r && r.name === name && r.pref === undefined, `模試の題を読める：${key}`, spec?.title);
+  }
+  {
+    const spec = examSpecOf("koritsu", { subject: "tokyo-math" }, () => undefined);
+    const r = spec ? readKokoTitle(spec.title) : null;
+    ok(spec && r && r.name === "数学" && r.pref === "東京都", "県の型の題を読める（都道府県の名前つき）", spec?.title);
+  }
+  ok(readKokoTitle("共通テスト型　国語型") === null && readKokoTitle("定期テスト型　数学") === null, "ほかの模試の題は、読まない");
+  const exams = [
+    { title: "公立高校入試型　数学", at: "2027-01-20T03:00:00.000Z", score: 61, total: 100 },
+    { title: "公立高校入試型　数学", at: "2027-01-05T03:00:00.000Z", score: 52, total: 100 },
+    { title: "東京都の公立高校入試型　数学", at: "2027-02-01T03:00:00.000Z", score: 70, total: 100 },
+    { title: "公立高校入試型　国語", at: "2027-01-05T04:00:00.000Z", score: 66, total: 100 },
+    { title: "共通テスト型　国語型", at: "2027-01-06T04:00:00.000Z", score: 120, total: 200 },
+    { title: "公立高校入試型　音楽", at: "2027-01-06T04:00:00.000Z", score: 10, total: 100 },
+  ];
+  const ms = mockScores(kit.subjects, kit.readTitle, exams);
+  ok(ms.map((s) => s.key).join() === "kokugo,math" && ms[1].tries.map((t) => t.score).join() === "52,61,70" && ms[1].tries[2].pref === "東京都" && !ms[1].tries[0].pref, "模試の点：コースの科目の順・解いた順（ほかの模試は入れない）", ms);
+  ok(lastTry(ms[1]).score === 70 && diffOf(ms[1]) === 9 && diffOf(ms[0]) === null, "模試の点：いちばん新しい点と、前の回からの動き");
+  ok(totalOf(kit.subjects, ms) === null, "5教科がそろっていないときは、合計を出さない");
+  const all5 = mockScores(kit.subjects, kit.readTitle, KOKO_SUBJECTS.map(([, name], i) => ({ title: `公立高校入試型　${name}`, at: `2027-01-0${i + 1}T03:00:00.000Z`, score: 50 + i, total: 100 })));
+  ok(JSON.stringify(totalOf(kit.subjects, all5)) === JSON.stringify({ score: 260, total: 500 }), "5教科がそろったら、合計を出す", totalOf(kit.subjects, all5));
+  // 回と、模試の科目・単元
+  ok([2, 14, 19].every((no) => kit.mockKeys(no).join() === "kokugo,math,eigo,rika,shakai") && kit.mockKeys(4).length === 0 && kit.mockKeys(99).length === 0, "模試の回（第2・14・19回）は、5教科の鍵");
+  const u4 = kit.units(4);
+  ok(u4.length === kokoUnits("M_KAZU").length && u4.every((u) => u.href === `/learn/lecture/${u.id}`) && kit.units(2).length === 0 && kit.units(99).length === 0, "土台の回は、その回の単元");
+  const allU = kit.allUnits();
+  ok(new Set(allU.map((u) => u.id)).size === allU.length && allU.length === new Set(Object.keys(KOKO_GROUP_LABEL).flatMap((g) => kokoUnits(g).map((u) => u.id))).size, "コースの単元の全部（重なりなし）", allU.length);
+  // 単元模試の記録を、6割で分ける
+  const [a, b, c] = u4;
+  const marks = unitMarks(u4, {
+    [a.id]: { c: 2, best: 80, last: 70, at: "2027-01-10T00:00:00.000Z" },
+    [b.id]: { c: 1, best: 60, last: 60, at: "2027-01-12T00:00:00.000Z" },
+    [c.id]: { c: 3, best: 40, last: 30, at: "2027-01-11T00:00:00.000Z" },
+    "nai-unit": { c: 1, best: 10, last: 10, at: "2027-01-11T00:00:00.000Z" },
+  });
+  ok(marks.tried === 3 && marks.over.map((u) => u.id).join() === [b.id, a.id].join() && marks.under.length === 1 && marks.under[0].id === c.id && marks.under[0].best === 40, "単元模試：6割以上（新しい順）と、6割にとどかない（コースの単元だけ）", marks);
+  ok(unitMarks(u4, {}).tried === 0 && unitMarks([a, a], { [a.id]: { c: 1, best: 90, last: 90, at: "" } }).tried === 1, "単元模試：記録が無いときは0・同じ単元は1回だけ数える");
+  const view2 = read("app/juku/course/meibo/exam-view.tsx");
+  ok(view2.includes("loadScores(ids).catch(") && view2.includes("mockScores(kit.subjects, kit.readTitle, snap?.exams ?? [])") && view2.includes("<KadaiQuick") && !/順位|平均点|偏差値/.test(view2.replace(/\/\/.*$/gm, "")), "名簿：得点を読めなくても名簿は出す・ほかの生徒とくらべる数字は出さない");
+  const forms = read("components/juku/CourseTeacherForms.tsx");
+  ok(forms.includes('"/api/juku/dashboard-kadai"') && forms.includes('to: [{ no, name }], due, rule: "m60"'), "課題に出す：相手はその生徒だけ・基準は単元模試で6割以上");
 }
 
 if (ng) {
