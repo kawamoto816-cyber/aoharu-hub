@@ -64,7 +64,7 @@ export type MonthlyContract = {
   startDate: string;
   /** 前の料金（2026-12-26 まで）の早期スタート割だったか。いまの申し込みでは使わない */
   early?: boolean;
-  /** Stripe の契約に、いまの3つの席ではない値段が入っている（前の料金で申し込まれた契約）。社内に1回だけ知らせる */
+  /** Stripe の契約に、いまの席（4種類）ではない値段が入っている（前の料金で申し込まれた契約）。社内に1回だけ知らせる */
   oddPrice?: boolean;
   /** Stripe の契約の状態（trialing＝開始日の前） */
   status: string;

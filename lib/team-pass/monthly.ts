@@ -254,7 +254,7 @@ async function priceId(seat: SeatKey): Promise<string> {
   return id;
 }
 
-/** Stripe の品目が、どの席のものか。いまの3つの席でなければ null（前の料金の品目など） */
+/** Stripe の品目が、どの席のものか。いまの席（4種類）でなければ null（前の料金の品目など） */
 const seatOfPrice = (price: { lookup_key?: string | null }): SeatKey | null =>
   SEAT_KEYS.find((k) => LOOKUP[k] === price.lookup_key) ?? null;
 
@@ -436,7 +436,7 @@ export async function syncMonthly(code: string): Promise<TeamPass | null> {
   const now = Date.now();
   const before = { status: m.status };
   const periodEnd = sub.current_period_end * 1000;
-  // 席の数は、Stripe の契約の品目から読む。いまの3つの席ではない品目（前の料金）は、両方の席として数え、社内に1回だけ知らせる
+  // 席の数は、Stripe の契約の品目から読む。いまの席（4種類）ではない品目（前の料金）は、両方の席として数え、社内に1回だけ知らせる
   const seats = emptySeats();
   let odd = false;
   for (const it of sub.items.data) {
@@ -505,7 +505,7 @@ export async function syncMonthly(code: string): Promise<TeamPass | null> {
     );
   if (oddNote)
     await notifyStaff(
-      `${PLAN_NAME}の契約 ${pass.code}（${pass.org ?? ""}）に、いまの3つの席ではない値段の品目が入っています（前の料金での申し込み）。Stripe の契約 ${sub.id} を確かめてください。画面では、全員を「両方の席」として出しています。`,
+      `${PLAN_NAME}の契約 ${pass.code}（${pass.org ?? ""}）に、いまの席（4種類）ではない値段の品目が入っています（前の料金での申し込み）。Stripe の契約 ${sub.id} を確かめてください。画面では、全員を「両方の席」として出しています。`,
     ).catch(() => null);
   return pass;
 }
