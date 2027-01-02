@@ -1,4 +1,5 @@
 import { COURSE_NAME, COURSE_TOTAL, SOGO_TOTAL } from "@/lib/juku/course";
+import { SEKI_HREF } from "@/lib/juku/hrefs";
 import { KOU_ON } from "@/lib/juku/kou";
 
 /** コースの呼び方（例：総合型選抜・推薦対策コース（幹25回＋枝10回）） */
@@ -277,6 +278,8 @@ export const DOCS: { group: string; items: { key: string; name: string; note: st
       { key: "kyoshitsu", name: `${PLAN_NAME}のご案内`, note: "PDF・2ページ。料金と、先生用のしくみのまとめ。印刷して、会議の資料に使えます", href: "/docs/aoharu-os-kyoshitsu.pdf", pdf: true },
       { key: "slides", name: "画面つきのご案内スライド", note: "PDF・8ページ。塾・教室向けに、生徒と先生の画面をならべています", href: "/docs/aoharu-os-juku-slides.pdf", pdf: true },
       { key: "mitsumori", name: "お見積もり", note: "席の数と開始日を入れると、月額とお支払いの予定が出ます。印刷できます", href: "/juku/mitsumori" },
+      // 2027-01-02：「コースの席」で何ができるかのページ（app/juku/course/seki/page.tsx）
+      { key: "seki", name: `${SEATS.course.name}で、できること`, note: "3つの対策コースを、コースの名簿・先生カード・逆算つきで使う席の説明。画面の見本と、ほかの席とのちがいの表つき", href: SEKI_HREF },
     ],
   },
   {

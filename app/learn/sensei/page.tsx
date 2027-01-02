@@ -11,6 +11,7 @@ import { PvCard } from "@/components/pv/PvCard";
 import { TeacherPriceMap } from "@/components/toc/TeacherPriceMap";
 import { FigHandout, FigPick, FigReport, FigRoster, FigScore, FigThree } from "@/components/toc/figs";
 import { TRIAL } from "@/lib/donyu/content";
+import { SHIRYO_HREF } from "@/lib/juku/hrefs";
 import { PLAN_NAME, SEAT_KEYS, SEATS } from "@/lib/team-pass/pricing";
 import { siteNumbers } from "@/lib/toc/numbers";
 
@@ -222,7 +223,11 @@ export default function Page() {
         <Link href="/donyu/gakko" className="font-bold text-[#1533B8] underline underline-offset-2">
           学校・自治体の方へのご案内
         </Link>
-        をご覧ください。
+        をご覧ください。{PLAN_NAME}のご案内（PDF）・コースのしおり・配るものは、
+        <Link href={SHIRYO_HREF} className="font-bold text-[#1533B8] underline underline-offset-2">
+          資料・しおりの一覧
+        </Link>
+        にあります。
       </p>
       <p className="m-0 mt-2 text-[13px] leading-[1.8] text-[#3A3D55]">
         学校や教室でまとめて使いたい、取材したいなどのご相談は

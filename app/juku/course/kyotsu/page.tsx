@@ -6,6 +6,7 @@ import { KYOTSU_LESSON, KYOTSU_NAME, KYOTSU_SCORE_NOTE, KYOTSU_STAGES, KYOTSU_TO
 import { KYOTSU_TYPE_KEYS, KYOTSU_TYPES } from "@/lib/juku/kyotsu-plan";
 import { KYOTSU_DONT, kyotsuCard } from "@/lib/juku/kyotsu-teacher";
 import { kyotsuGroup } from "@/lib/juku/kyotsu-units";
+import { SEKI_HREF } from "@/lib/juku/hrefs";
 import { SEATS } from "@/lib/team-pass/pricing";
 
 // /juku/course/kyotsu：塾・教室がそのまま使える「共通テスト対策コース」のしおり（先生用。2027-01-02。公立高校対策コースのしおりと同じ形）。
@@ -189,11 +190,15 @@ export default function KyotsuCoursePage() {
         <ul className="m-0 mt-3 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed">
           <li>生徒のページ（回の並び・教材・模試）は、教科の記録が出る席の生徒さんが使えます。</li>
           <li>
-            コースの名簿・先生カードの全部・試験の日からの逆算・先生のチェックは、「{SEATS.course.name}」の生徒さんと、無料お試しの教室で使えます。受験の学年の生徒さんだけを「{SEATS.course.name}」にする使い方もできます。料金は、
+            コースの名簿・先生カードの全部・試験の日からの逆算・先生のチェックは、「{SEATS.course.name}」の生徒さんと、無料お試しの教室で使えます。受験の学年の生徒さんだけを「{SEATS.course.name}」にする使い方もできます。できることは、
+            <Link href={SEKI_HREF} className="font-black text-[#1533B8] underline underline-offset-2">
+              {SEATS.course.name}で、できること
+            </Link>
+            に、料金は、
             <Link href="/juku" className="font-black text-[#1533B8] underline underline-offset-2">
               塾・教室向けのご案内
             </Link>
-            をご覧ください。
+            にあります。
           </li>
           <li>試験の日にち・時間割・配点・要る科目は、このコースでは決めつけません。大学入試センターの発表と、受ける大学の募集要項で確かめてください。</li>
           <li>模試は、共通テストの形に寄せたオリジナルの問題です。過去問は、大学入試センターが公開している問題のページを開いて解きます。</li>

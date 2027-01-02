@@ -11,6 +11,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { CHECKS, COMPARE, DOCS, donyuFaq, FLOW, GUIDES, PARTS, SAFETY, TRIAL, TRIAL_LINE, type GuideKey } from "@/lib/donyu/content";
 import { donyuNumbers } from "@/lib/donyu/numbers";
 import { AIS, COURSE_NAME, COURSE_TOTAL, SOGO_TOTAL } from "@/lib/juku/course";
+import { SEKI_HREF, SHIRYO_HREF } from "@/lib/juku/hrefs";
 import { KOKO_NAME, KOKO_TOTAL } from "@/lib/juku/koko-course";
 import { KYOTSU_NAME, KYOTSU_TOTAL } from "@/lib/juku/kyotsu-course";
 import { KOU_ON } from "@/lib/juku/kou";
@@ -410,6 +411,11 @@ export default function DonyuPage() {
                 <b>生徒さん：</b>
                 {SEATS[k].uses}
               </p>
+              {k === "course" && (
+                <Link href={SEKI_HREF} className={`${textLink} print:hidden`}>
+                  できることを、画面の見本つきで見る →
+                </Link>
+              )}
             </div>
           ))}
         </div>
@@ -590,6 +596,13 @@ export default function DonyuPage() {
           資料（{PLAN_NAME}のご案内・先生向けチュートリアル・コースのしおり など）は、{PAGE_URL}#shiryo から開けます。
         </p>
         <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#3A3D55] print:hidden">
+          ほかの資料（ご案内のチラシ・コースごとのしおり・生徒さんや保護者の方にわたすもの）は、
+          <Link href={SHIRYO_HREF} className="font-bold text-[#1533B8] underline underline-offset-2">
+            資料・しおりの一覧
+          </Link>
+          に、使う人ごとにまとめています。
+        </p>
+        <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55] print:hidden">
           塾・教室の方へ：授業の見本や、先生用のページの見本の表は、
           <Link href="/juku" className="font-bold text-[#1533B8] underline underline-offset-2">
             塾・教室向けのご案内

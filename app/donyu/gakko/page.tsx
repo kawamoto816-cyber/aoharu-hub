@@ -8,6 +8,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { CHECKS, donyuFaq, FLOW, GUIDES, TRIAL, TRIAL_LINE } from "@/lib/donyu/content";
 import { FAQ_PICK, JICHITAI, MEXT_NOTICE, PLUS_FOR, SCHOOL_NOTES, STEPS3 } from "@/lib/donyu/gakko";
 import { donyuNumbers } from "@/lib/donyu/numbers";
+import { SEKI_HREF, SHIRYO_HREF } from "@/lib/juku/hrefs";
 import { PLUS } from "@/lib/plus/config";
 import { monthlyPrice, PLAN_NAME, SEAT_KEYS, SEATS, yen, type SeatCount } from "@/lib/team-pass/pricing";
 
@@ -222,9 +223,13 @@ export default function DonyuGakkoPage() {
           <li>お支払いはクレジットカードです。請求書でのお支払いが必要なときは、お申し込みの前に、下のフォームでご相談ください。</li>
           <li>1か月ごとの月払いで、次のお支払い日の前日までなら、いつでもやめられます（日割りの返金はありません）。</li>
         </ul>
-        <p className="m-0 mt-2">
+        <p className="m-0 mt-2 flex flex-wrap gap-x-5">
           <Link href="/juku/mitsumori" className={textLink}>
             席の数と開始日で、お見積もりを出す →
+          </Link>
+          {/* 2027-01-02：受験の学年むけの「コースの席」で、何ができるか */}
+          <Link href={SEKI_HREF} className={textLink}>
+            {SEATS.course.name}で、できること →
           </Link>
         </p>
       </Sec>
@@ -297,9 +302,12 @@ export default function DonyuGakkoPage() {
             ))}
           </ul>
         </div>
-        <p className="m-0 mt-3">
+        <p className="m-0 mt-3 flex flex-wrap gap-x-5">
           <Link href="/donyu#shiryo" className={textLink}>
             検討に使える資料（PDF・見本）を見る →
+          </Link>
+          <Link href={SHIRYO_HREF} className={textLink}>
+            資料・しおりの一覧 →
           </Link>
         </p>
       </Sec>

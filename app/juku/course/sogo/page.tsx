@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SEKI_HREF } from "@/lib/juku/hrefs";
 import { SEATS } from "@/lib/team-pass/pricing";
 import { JukuNav, KeyLink } from "@/components/juku/JukuNav";
 import { TeacherCardView } from "@/components/juku/TeacherCardView";
@@ -109,7 +110,11 @@ export default function SogoCoursePage() {
         </p>
         <p className="mt-2 rounded-xl border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-3 text-[13px] leading-relaxed">
           <b className="font-black">先生カードについて：</b>
-          回ごとの先生カード（チェック表・聞くこと・つまずきと声かけ・次に直す1点）は、全{COURSE_TOTAL}回ぶんあります。このページには、見本として第{SAMPLE_CARDS.join("回・第")}回ぶんを、下の回の中に入れています。全部のカードと、コースの名簿・出願日からの逆算・先生のチェックは、「{SEATS.course.name}」の生徒さんについて使えます（無料お試しのあいだは、コードを入れた全員）。
+          回ごとの先生カード（チェック表・聞くこと・つまずきと声かけ・次に直す1点）は、全{COURSE_TOTAL}回ぶんあります。このページには、見本として第{SAMPLE_CARDS.join("回・第")}回ぶんを、下の回の中に入れています。全部のカードと、コースの名簿・出願日からの逆算・先生のチェックは、「{SEATS.course.name}」の生徒さんについて使えます（無料お試しのあいだは、コードを入れた全員）。くわしくは、
+          <Link href={SEKI_HREF} className="font-black text-[#1533B8] underline underline-offset-2">
+            {SEATS.course.name}で、できること
+          </Link>
+          へ。
         </p>
       </section>
 

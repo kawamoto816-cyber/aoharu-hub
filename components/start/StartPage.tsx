@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
@@ -269,7 +269,7 @@ function VariantD({ d, v }: { d: StartData; v: StartVariant }) {
   );
 }
 
-export function StartPage({ data, preview }: { data: StartData; preview?: string }) {
+export function StartPage({ data, preview, teacher }: { data: StartData; preview?: string; /** 「塾・教室・学校の先生へ」の枠（components/start/StartTeacher.tsx。サーバーで作って、ここにわたす。どの案でも同じ場所に出す） */ teacher?: ReactNode }) {
   const [v, setV] = useState<StartVariant | null>(null);
   useEffect(() => {
     const t = window.setTimeout(() => {
@@ -299,6 +299,7 @@ export function StartPage({ data, preview }: { data: StartData; preview?: string
     <div data-variant={v}>
       {isPreview && <p className="m-0 mb-3 rounded-[10px] bg-[#FFF4E5] px-3 py-2 text-[12px] font-bold text-[#B54708]">確認用の表示（案{v.toUpperCase()}）。この表示は数えません。</p>}
       {v === "a" ? <VariantA d={data} v={v} /> : v === "b" ? <VariantB d={data} v={v} /> : v === "c" ? <VariantC d={data} v={v} /> : <VariantD d={data} v={v} />}
+      {teacher}
       <StartLenses v={v} lectures={data.lectures} paidScope={data.price.scope} />
       <Ctas v={v} sample={data.sample} />
       <p className="m-0 mt-10 text-center text-[12px] text-[#5A5D73]">

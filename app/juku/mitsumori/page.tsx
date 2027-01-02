@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Estimate } from "@/components/juku/Estimate";
 import { JukuNav } from "@/components/juku/JukuNav";
+import { SEKI_HREF } from "@/lib/juku/hrefs";
 import { ESTIMATE_AHEAD_DAYS, okEstimateDate, seatsFromQuery } from "@/lib/team-pass/estimate";
 import { emptySeats, PLAN_NAME, SEAT_KEYS, SEATS, yen } from "@/lib/team-pass/pricing";
 import { jstDate } from "@/lib/team-pass/schedule";
@@ -42,9 +43,14 @@ export default async function JukuEstimatePage({
         席の数と開始日を入れると、月額とお支払いの予定が出ます。生徒1人あたり、{PRICE_LINE}（税込）です。合わせて1人からお申し込みいただけます。先生は無料です。
       </p>
       <Estimate seats0={seats0} start0={start0} today={today} maxDate={jstDate(now + ESTIMATE_AHEAD_DAYS * 86400000)} />
-      <Link href="/juku#ryokin" className="mt-6 inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] print:hidden">
-        ← 料金の説明へもどる
-      </Link>
+      <p className="m-0 mt-6 flex flex-wrap gap-x-5 print:hidden">
+        <Link href="/juku#ryokin" className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8]">
+          ← 料金の説明へもどる
+        </Link>
+        <Link href={SEKI_HREF} className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8]">
+          コースの席で、できること（席のちがいの表つき）→
+        </Link>
+      </p>
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StepIcon, type IconName } from "@/components/plus/figures";
 import { TRIAL } from "@/lib/donyu/content";
+import { SEKI_HREF, SHIRYO_HREF } from "@/lib/juku/hrefs";
 import { PLUS } from "@/lib/plus/config";
 import { BOTH_SAVING, PLAN_NAME, SEAT_KEYS, SEATS, yen } from "@/lib/team-pass/pricing";
 import { TOC_LIVE } from "@/lib/toc/flags";
@@ -134,6 +135,13 @@ export function TeacherPriceMap({ units, className = "" }: { /** 図解の授業
             </Link>
             <Link href="/juku/mitsumori" className={link}>
               お見積もりを出す →
+            </Link>
+            {/* 2027-01-02：コースの席の説明のページと、資料の一覧へ */}
+            <Link href={SEKI_HREF} className={link}>
+              {SEATS.course.name}で、できること →
+            </Link>
+            <Link href={SHIRYO_HREF} className={link}>
+              資料・しおりの一覧 →
             </Link>
           </p>
         </div>

@@ -6,6 +6,7 @@ import { KOKO_LESSON, KOKO_NAME, KOKO_SCORE_NOTE, KOKO_STAGES, KOKO_TOTAL, kokoH
 import { KOKO_TYPE_KEYS, KOKO_TYPES } from "@/lib/juku/koko-plan";
 import { KOKO_DONT, kokoCard } from "@/lib/juku/koko-teacher";
 import { KOKO_GROUP_LABEL, kokoUnits } from "@/lib/juku/koko-units";
+import { SEKI_HREF } from "@/lib/juku/hrefs";
 import { SEATS } from "@/lib/team-pass/pricing";
 
 // /juku/course/koko：塾・教室がそのまま使える「公立高校対策コース」のしおり（先生用。2027-01-02）。
@@ -184,11 +185,15 @@ export default function KokoCoursePage() {
         <ul className="m-0 mt-3 grid list-disc gap-1 pl-5 text-[13.5px] leading-relaxed">
           <li>生徒のページ（回の並び・教材・模試）は、教科の記録が出る席の生徒さんが使えます。</li>
           <li>
-            コースの名簿・先生カードの全部・入試の日からの逆算・先生のチェックは、「{SEATS.course.name}」の生徒さんと、無料お試しの教室で使えます。受験の学年の生徒さんだけを「{SEATS.course.name}」にする使い方もできます。料金は、
+            コースの名簿・先生カードの全部・入試の日からの逆算・先生のチェックは、「{SEATS.course.name}」の生徒さんと、無料お試しの教室で使えます。受験の学年の生徒さんだけを「{SEATS.course.name}」にする使い方もできます。できることは、
+            <Link href={SEKI_HREF} className="font-black text-[#1533B8] underline underline-offset-2">
+              {SEATS.course.name}で、できること
+            </Link>
+            に、料金は、
             <Link href="/juku" className="font-black text-[#1533B8] underline underline-offset-2">
               塾・教室向けのご案内
             </Link>
-            をご覧ください。
+            にあります。
           </li>
           <li>入試の日にち・配点・内申の数え方は、このコースでは決めつけません。県別ガイドと、教育委員会の資料で確かめてください。</li>
           <li>合格や、点が上がることを約束するものではありません。</li>

@@ -5,6 +5,9 @@
 //  - 招待コードは、ここでは出さない。社内の人が中身を確かめてから、/admin/team-pass で出す。
 //  - 返事までの日数・請求書でのお支払い・お試しの人数は、ここでは約束しない（その都度、社内で決める）。
 
+// 画面からも読むファイルなので、読みこむのは、場所の名前だけの小さなファイルにする
+import { SHIRYO_HREF } from "@/lib/juku/hrefs";
+
 export const KINDS = [
   { key: "juku", label: "学習塾・個別指導教室" },
   { key: "school", label: "中学校・高校" },
@@ -146,6 +149,8 @@ export function autoReply(wants: WantKey[]): { subject: string; text: string } {
     "■ お待ちのあいだに、ご覧いただけるもの",
     `・導入のご案内（できること・料金・導入の流れ）\n  ${BASE}/donyu`,
     `・教室版のご案内（PDF・2ページ）\n  ${BASE}/docs/aoharu-os-kyoshitsu.pdf`,
+    // 2027-01-02：ご案内・しおり・配るものを、使う人ごとにならべたページ
+    `・資料・しおりの一覧（スライド・チラシ・コースのしおり・使い方）\n  ${BASE}${SHIRYO_HREF}`,
     `・お見積もり（席の数と開始日から、月額が出ます）\n  ${BASE}/juku/mitsumori`,
     `・全単元の一覧（登録なしで開けます）\n  ${BASE}/learn/school`,
     "",

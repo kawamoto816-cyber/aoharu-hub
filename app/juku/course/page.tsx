@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JukuNav } from "@/components/juku/JukuNav";
+import { JukuNav, KeyLink } from "@/components/juku/JukuNav";
 import { COURSE_NAME, COURSE_TOTAL, KYOKA_STEPS, SOGO_STAGES, SOGO_TOTAL } from "@/lib/juku/course";
+import { SEKI_HREF, SHIRYO_HREF } from "@/lib/juku/hrefs";
 import { KOKO_NAME, KOKO_STAGES, KOKO_TOTAL } from "@/lib/juku/koko-course";
 import { KYOTSU_NAME, KYOTSU_STAGES, KYOTSU_TOTAL } from "@/lib/juku/kyotsu-course";
+import { SEATS } from "@/lib/team-pass/pricing";
 
 // /juku/course：塾・教室の「コースのしおり」の入口（2026-12-25）。
 // 塾のメニューにそのまま載せられるように、進め方・先生が見ること・保護者への案内のひな形までを1か所に置く。
 // 料金は書かない（/juku）。お試し中・契約中の先生に、先生用のページから案内する。
+// 2027-01-02：「コースの席」で何ができるか（/juku/course/seki）と、資料の一覧（/juku/shiryo）への入口を足した。
 
 export const metadata: Metadata = {
   title: "コースのしおり｜塾・教室向け｜アオハルOS",
-  description: "塾・教室のコースとしてそのまま使える進め方。総合型選抜・推薦対策コース（幹25回＋枝10回）と、教科の個別指導コース。先生向けチュートリアルと、保護者へのご案内のひな形つき。",
+  description: `塾・教室のコースとしてそのまま使える進め方。${COURSE_NAME}（幹${SOGO_TOTAL}回＋枝${COURSE_TOTAL - SOGO_TOTAL}回）・${KOKO_NAME}（全${KOKO_TOTAL}回）・${KYOTSU_NAME}（全${KYOTSU_TOTAL}回）と、教科の個別指導コース。先生向けチュートリアルと、保護者へのご案内のひな形つき。`,
   robots: { index: false, follow: false },
 };
 
@@ -76,6 +79,21 @@ export default function JukuCoursePage() {
             <span className="mt-auto pt-3 text-[13.5px] font-black">開く →</span>
           </Link>
         </div>
+        {/* 「コースの席」で、できること（名簿・先生カード・逆算）への入口 */}
+        <div className="mt-3 rounded-2xl border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-4">
+          <h2 className="m-0 text-[16px] font-black leading-snug">名簿・先生カード・逆算まで使うなら、「{SEATS.course.name}」</h2>
+          <p className="m-0 mt-1 text-[13.5px] leading-relaxed text-[#3A3D55]">
+            しおりは、どなたでも読めます。コースの名簿（生徒ごとのつぎの回・目安の日）、回ごとの先生カードの全部、出願の締切・入試の日からの逆算、先生のチェック、保護者の方にわたす1枚は、{SEATS.course.name}で使えます。
+          </p>
+          <p className="m-0 flex flex-wrap gap-x-5">
+            <Link href={SEKI_HREF} className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2">
+              {SEATS.course.name}で、できること（画面の見本つき）
+            </Link>
+            <KeyLink href="/juku/course/meibo" className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2">
+              コースの名簿（先生用）
+            </KeyLink>
+          </p>
+        </div>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-10">
@@ -118,6 +136,9 @@ export default function JukuCoursePage() {
             </li>
           ))}
         </ul>
+        <Link href={SHIRYO_HREF} className="mt-3 flex min-h-[48px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 text-center text-[14px] font-black text-[#1533B8] no-underline">
+          ほかの資料も見る（ご案内・スライド・チラシ・配るもの）→ 資料・しおりの一覧
+        </Link>
         <p className="mt-4 text-[12.5px] leading-relaxed text-[#5A5D73]">
           資料は、授業や保護者へのご案内のために、印刷・配布していただけます。料金は
           <Link href="/juku/mitsumori" className="font-bold text-[#1533B8] underline underline-offset-2">

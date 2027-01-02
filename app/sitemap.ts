@@ -140,6 +140,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
+      // 「コースの席」で、できること（先生へ。2027-01-02）
+      url: `${base}/juku/course/seki`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      // 教室版の資料・しおりの一覧（先生へ。2027-01-02）
+      url: `${base}/juku/shiryo`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
       url: `${base}/guide`,
       lastModified: now,
       changeFrequency: "daily",

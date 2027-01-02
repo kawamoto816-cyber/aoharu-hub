@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LearnShell } from "@/components/learn/LearnShell";
 import { StartPage, type StartData, type StartLesson } from "@/components/start/StartPage";
+import { StartTeacher } from "@/components/start/StartTeacher";
 import { plain } from "@/components/lecture/Rich";
 import { JUGYO_HOME, jugyoHref, jugyoSpan, UNITS } from "@/lib/jugyo";
 import { LECTURES, lectureUnitInfo } from "@/lib/lecture";
@@ -13,6 +14,7 @@ import { startPrice } from "@/lib/toc/start-price";
 
 // /start：はじめての人の入口 (ABC テスト。lib/start/ab.ts)。塾とは名乗らず、授業・演習・模試が無料でそろうことを見せて無料登録へ。
 // ?v=a|b|c|d で案を確かめられる (数えない)。D（えらぶ形。2026-12-28）に出す数・見本の単元・場面は、下の chooser() で、もとの定義から作る。
+// 2027-01-02：料金のしくみの下に、「塾・教室・学校の先生へ」の枠（教室版の席4種類と、コースの席・資料の一覧への入口）を足した。どの案でも同じ。
 
 const URL = "https://app.bluespring.co.jp/start";
 const TITLE = "塾に行く前に、まずここで｜授業・問題演習・模試が無料｜アオハルOS";
@@ -76,7 +78,7 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
   const data: StartData = { jugyo: UNITS.length, lectures: LECTURES.length, today: today(), sample: JUGYO_HOME, price: startPrice(), map: TOC_LIVE.plusRoom ? priceMap(pick.numbers.lecture) : null, chooser: pick };
   return (
     <LearnShell narrow crumbs={[{ href: "/learn", label: "まなぶ" }, { label: "はじめての方へ" }]}>
-      <StartPage data={data} preview={v} />
+      <StartPage data={data} preview={v} teacher={<StartTeacher />} />
     </LearnShell>
   );
 }

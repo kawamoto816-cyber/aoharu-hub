@@ -10,6 +10,7 @@ import { MAX_OPEN } from "@/lib/billing/sale";
 import { TRIAL } from "@/lib/donyu/content";
 import { HOME_STATS } from "@/lib/home/stats";
 import { COURSE_NAME, COURSE_TOTAL } from "@/lib/juku/course";
+import { SEKI_HREF, SHIRYO_HREF } from "@/lib/juku/hrefs";
 import { PLUS } from "@/lib/plus/config";
 import { JISHU, jishuHomeHref } from "@/lib/station/brand";
 import { COURSES } from "@/lib/station/course-kinds";
@@ -580,12 +581,14 @@ export function HomeTop({ season = "sogo" }: { /** nyushi＝入試の直前（12
                 bg: "bg-white",
               },
               {
+                // 2027-01-02：コースは3つになった。行き先を、「コースの席」で何ができるかのページ（/juku/course/seki）にした。
+                //   公立高校対策・共通テスト対策の名前は、ここに直に書く（lib/juku/koko-course.ts などは、模試のデータを読むので、表紙では読みこまない。点検は scripts/check-juku-shiryo.ts）。
                 key: "course",
-                label: "コース",
-                title: COURSE_NAME,
-                text: `全${COURSE_TOTAL}回。回ごとに、生徒がすること・先生が見ることを並べています。先生の名簿とチェックは、${SEATS.course.name}（生徒1人 月${yen(SEATS.course.price)}・税込）で使えます。`,
-                cta: "コースのしおり",
-                href: "/juku/course",
+                label: `${SEATS.course.name}｜受験の学年`,
+                title: "3つの対策コースを、名簿と先生カードで",
+                text: `${COURSE_NAME}（全${COURSE_TOTAL}回）と、公立高校対策コース・共通テスト対策コース。コースの名簿・回ごとの先生カード・入試の日からの逆算まで使える席です（生徒1人 月${yen(SEATS.course.price)}・税込）。`,
+                cta: `${SEATS.course.name}で、できること`,
+                href: SEKI_HREF,
                 bg: "bg-white",
               },
               { key: "gakko", label: "学校", title: "学校での導入", text: `${TRIAL.days}日間の無料お試し（生徒${TRIAL.students}人＋先生${TRIAL.teachers}人。お支払いの登録は要りません）から始められます。`, cta: "学校向けのご案内", href: "/donyu/gakko", bg: "bg-white" },
@@ -687,6 +690,9 @@ export function HomeTop({ season = "sogo" }: { /** nyushi＝入試の直前（12
           </Link>
           <Link href="/donyu" className={footLink}>
             導入のご案内
+          </Link>
+          <Link href={SHIRYO_HREF} className={footLink}>
+            資料・しおり（先生へ）
           </Link>
         </nav>
         <p className="m-0 mt-2 flex flex-wrap items-center gap-x-5">

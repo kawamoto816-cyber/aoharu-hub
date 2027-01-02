@@ -18,6 +18,7 @@ import { SeatForm } from "@/components/juku/SeatForm";
 import { UrlForm } from "@/components/juku/UrlForm";
 import { dashboardUrl, getTeamAccess, listTeacherKeys, TEACHER_URL_MAX } from "@/lib/team-pass/access";
 import { CLASS_MAX, classInviteUrl, getClassBook, type ClassBook } from "@/lib/team-pass/classes";
+import { SEKI_HREF, SHIRYO_HREF } from "@/lib/juku/hrefs";
 import { KOU_KEEP_DAYS, KOU_MAX, KOU_ON, KOU_TEACHER_AGREE } from "@/lib/juku/kou";
 import { getCourseBook, kouUsers } from "@/lib/team-pass/course-store";
 import { listKouOfCode } from "@/lib/team-pass/kou-store";
@@ -26,7 +27,7 @@ import { listKadai, viewKadai, type KadaiView } from "@/lib/team-pass/kadai-stor
 import { monthOf, monthShort, reportMonths } from "@/lib/team-pass/month-report";
 import { parentReport } from "@/lib/team-pass/report";
 import { isEnded } from "@/lib/team-pass/monthly";
-import { SEAT_KEYS } from "@/lib/team-pass/pricing";
+import { SEAT_KEYS, SEATS } from "@/lib/team-pass/pricing";
 import { dateLabel } from "@/lib/team-pass/schedule";
 import { coversKyoka, coversSogo, ROLE_NAME } from "@/lib/team-pass/seats";
 import { seatsActive, TEACHER_SEATS, type TeamPass } from "@/lib/team-pass/store";
@@ -589,6 +590,13 @@ export default async function JukuDashboardPage({
             教科の個別指導コース
           </Link>
         </p>
+        {/* 2027-01-02：コースの名簿・先生カードの全部が、どの席で使えるか。説明のページ（/juku/course/seki）へ */}
+        <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
+          コースの名簿・回ごとの先生カードの全部・入試の日からの逆算・先生のチェックは、「{SEATS.course.name}」の生徒さんについて使えます（無料お試しのあいだは、コードを入れた全員）。
+          <Link href={SEKI_HREF} className="ml-1 font-black text-[#1533B8] underline underline-offset-2">
+            {SEATS.course.name}で、できること
+          </Link>
+        </p>
       </section>
 
       {/* 2027-01-02：下書きを先生に見せる（えらべます）。全体のスイッチ TOC_LIVE.jukuKou が入っているときだけ出る。決まりは lib/juku/kou.ts */}
@@ -658,6 +666,10 @@ export default async function JukuDashboardPage({
             </li>
           ))}
         </ul>
+        {/* 2027-01-02：ご案内・スライド・チラシ・コースのしおり・配るものを、1か所にならべたページ（/juku/shiryo）へ */}
+        <Link href={SHIRYO_HREF} className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2">
+          ほかの資料も見る（ご案内・スライド・チラシ・コースのしおり・配るもの）→ 資料・しおりの一覧
+        </Link>
       </section>
 
       <section className="mt-6 text-[12.5px] leading-relaxed text-[#5A5D75]">

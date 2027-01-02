@@ -6,6 +6,7 @@ import { markShort } from "@/lib/juku/course-teacher";
 import type { ExamCourseKey } from "@/lib/juku/courses";
 import { EXAM_KITS, type ExamKit } from "@/lib/juku/exam-kit";
 import { diffOf, lastTry, mdOf, mockScores, totalOf, UNIT_OK_PCT, unitMarks, type MockSubject, type UnitMarks } from "@/lib/juku/exam-record";
+import { SEKI_HREF } from "@/lib/juku/hrefs";
 import { kokoPrefList, type KokoPrefItem } from "@/lib/juku/koko-prefs";
 import { getClassBook } from "@/lib/team-pass/classes";
 import { courseMembers, getExamBook, loadCourseDone, type KokoBook, type KokoEntry } from "@/lib/team-pass/course-store";
@@ -164,6 +165,11 @@ function Top({ k, base, rows, today, prefs, kit, bySeat, others, scoresNg }: { k
           {bySeat
             ? `まだ、コースの名簿に出る生徒さんがいません。ここに並ぶのは、「${SEATS.course.name}」の生徒さんです。${SEATS.course.name}は、契約のページで足せます。だれがどの席かは、ダッシュボードの「席の割り当て」で変えられます。`
             : "まだ、コースの名簿に出る生徒さんがいません。招待コードを入れた生徒さんが、ここに並びます。"}
+          {bySeat && (
+            <Link href={SEKI_HREF} className="ml-1 font-black text-[#1533B8] underline underline-offset-2">
+              {SEATS.course.name}で、できること
+            </Link>
+          )}
         </p>
       ) : (
         <>

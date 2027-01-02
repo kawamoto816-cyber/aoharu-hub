@@ -7,6 +7,7 @@ import { COURSE_NAME } from "@/lib/juku/course";
 import { buildPlan, COURSE_TYPES, dayLabel, daysBetween, doneCount, jstToday, lateCount, nextRow, type DoneMap, type PlanRow } from "@/lib/juku/course-plan";
 import { markShort, teacherCard } from "@/lib/juku/course-teacher";
 import { COURSE_KEYS, COURSES, courseKeyOf, type CourseKey, isExamCourse } from "@/lib/juku/courses";
+import { SEKI_HREF } from "@/lib/juku/hrefs";
 import { KOU_KEEP_DAYS, KOU_ON, kouDay, kouUntil } from "@/lib/juku/kou";
 import { courseSession, sessionHref } from "@/lib/juku/course-topics";
 import { getTeamAccess } from "@/lib/team-pass/access";
@@ -116,6 +117,14 @@ export default async function JukuCourseMeiboPage({ searchParams }: { searchPara
           先生用ダッシュボードの「コースの名簿」から開いてください。ダッシュボードで「この端末で、上のメニューから開けるようにする」をオンにすると、上のメニューからも開けます。ダッシュボードのURLが分からないときは、pr@bluespring.co.jp
           までご連絡ください。
         </p>
+        {/* 鍵を持っていない方（導入を考えている先生など）が、上のメニューから来たときの行き先 */}
+        <p className="mt-3 text-sm leading-relaxed text-[#3A3D55]">
+          コースの名簿で何ができるかは、画面の見本つきで、
+          <Link href={SEKI_HREF} className="font-black text-[#1533B8] underline underline-offset-2">
+            {SEATS.course.name}で、できること
+          </Link>
+          にまとめています。
+        </p>
       </main>
     );
 
@@ -208,6 +217,11 @@ function Top({ k, base, rows, today, bySeat, others, kou }: { k: string; base: s
           {bySeat
             ? `まだ、コースの名簿に出る生徒さんがいません。ここに並ぶのは、「${SEATS.course.name}」の生徒さんです。${SEATS.course.name}は、契約のページで足せます。だれがどの席かは、ダッシュボードの「席の割り当て」で変えられます。`
             : "まだ、コースの名簿に出る生徒さんがいません。招待コードを入れた生徒さんが、ここに並びます。"}
+          {bySeat && (
+            <Link href={SEKI_HREF} className="ml-1 font-black text-[#1533B8] underline underline-offset-2">
+              {SEATS.course.name}で、できること
+            </Link>
+          )}
         </p>
       ) : (
         <>

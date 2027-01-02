@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PlusForSeats } from "@/components/donyu/PlusForSeats";
 import { COURSE_NAME, COURSE_TOTAL, SOGO_TOTAL } from "@/lib/juku/course";
+import { SEKI_HREF, SHIRYO_HREF } from "@/lib/juku/hrefs";
 import { KOKO_NAME, KOKO_TOTAL } from "@/lib/juku/koko-course";
 import { KYOTSU_NAME, KYOTSU_TOTAL } from "@/lib/juku/kyotsu-course";
 import { KOU_ON } from "@/lib/juku/kou";
@@ -272,7 +273,11 @@ export default function JukuPage() {
           <Link href="/donyu" className="font-bold text-[#1533B8] underline underline-offset-2">
             導入のご案内
           </Link>
-          へ。
+          へ。ご案内（PDF）・コースのしおり・配るものは、
+          <Link href={SHIRYO_HREF} className="font-bold text-[#1533B8] underline underline-offset-2">
+            資料・しおりの一覧
+          </Link>
+          にまとめています。
         </p>
       </section>
 
@@ -688,6 +693,29 @@ export default function JukuPage() {
             生徒のページ（入口） →
           </Link>
         </p>
+        {/* 2027-01-02：「コースの席」で何ができるかのページ（/juku/course/seki）と、資料の一覧（/juku/shiryo）への入口 */}
+        <div className="mt-3 rounded-2xl border-[1.5px] border-[#15172B] bg-[#EEF1FD] p-4">
+          <p className="m-0 text-[15px] font-black leading-snug">
+            名簿・先生カード・逆算まで使うなら、「{SEATS.course.name}」
+          </p>
+          <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">
+            コースの名簿で進み具合を見て、回ごとの先生カードのとおりに確かめます。出願の締切・入試の日からの逆算、先生のチェック、保護者の方にわたす1枚まで使えます。
+          </p>
+          <p className="m-0 flex flex-wrap gap-x-5">
+            <Link
+              href={SEKI_HREF}
+              className="inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8] underline underline-offset-2"
+            >
+              {SEATS.course.name}で、できること（画面の見本つき） →
+            </Link>
+            <Link
+              href={SHIRYO_HREF}
+              className="inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8] underline underline-offset-2"
+            >
+              資料・しおりの一覧 →
+            </Link>
+          </p>
+        </div>
       </section>
 
       <section className={sec}>
@@ -757,6 +785,14 @@ export default function JukuPage() {
                 <b>生徒さん：</b>
                 {SEATS[k].uses}
               </p>
+              {k === "course" && (
+                <Link
+                  href={SEKI_HREF}
+                  className="mt-1 inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8] underline underline-offset-2"
+                >
+                  できることを、画面の見本つきで見る →
+                </Link>
+              )}
             </div>
           ))}
         </div>
@@ -849,6 +885,12 @@ export default function JukuPage() {
         >
           教室版のご案内（PDF・2ページ。印刷して検討に使えます）
         </a>
+        <Link
+          href={SHIRYO_HREF}
+          className="mt-2 flex min-h-[48px] items-center justify-center rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 text-center text-[14px] font-black text-[#1533B8] no-underline"
+        >
+          資料・しおりの一覧（スライド・チラシ・コースのしおり・配るもの）
+        </Link>
         <p className="mt-2 text-xs leading-relaxed text-[#5A5D73]">
           お試し中の先生は、先生用のページの「本契約に進む」からお申し込みください。いまの招待コードと生徒さんを、そのまま引きつげます。お支払いはクレジットカードです（Stripe）。
         </p>

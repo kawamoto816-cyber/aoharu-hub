@@ -43,13 +43,15 @@ export function replaceSavedKey(before: string, after: string) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-export type JukuNavHere = "dashboard" | "kadai" | "meibo" | "course" | "home" | "ryokin";
+export type JukuNavHere = "dashboard" | "kadai" | "meibo" | "course" | "shiryo" | "home" | "ryokin";
 
 const ITEMS: { key: JukuNavHere; label: string; href: string }[] = [
   { key: "dashboard", label: "ダッシュボード", href: "/juku/dashboard" },
   { key: "kadai", label: "課題", href: "/juku/kadai" },
   { key: "meibo", label: "コースの名簿", href: "/juku/course/meibo" },
   { key: "course", label: "コースのしおり", href: "/juku/course" },
+  // 2027-01-02：ご案内・しおり・配るものを、1か所から開けるように（app/juku/shiryo/page.tsx）
+  { key: "shiryo", label: "資料", href: "/juku/shiryo" },
   { key: "home", label: "生徒のページ", href: "/juku/home" },
   { key: "ryokin", label: "料金・お見積もり", href: "/juku/mitsumori" },
 ];
@@ -59,7 +61,9 @@ export function JukuNav({ here, k }: { here?: JukuNavHere; /** いま開いて�
   const key = k && okKey(k) ? k : saved;
   return (
     // 右上に固定の「登録・アカウント」の枠（components/AccountCorner.tsx）と重ならないように、幅がせまいあいだは一段下げる
-    <nav aria-label="先生用メニュー" className="mt-10 flex items-center gap-1.5 overflow-x-auto pb-1 print:hidden xl:mt-0">
+    // スマホでは横に動かす。広い画面では、入りきらない分を次の行へ折り返す（2027-01-02 に「資料」を足して、1行に入りきらない幅ができたため）。
+    // w-0 min-w-full：メニューの中身の幅で、親（幅をはじめに決めていない main）を押し広げない。ボタンが7つになって、せまい画面で、ページが横にはみ出したため。
+    <nav aria-label="先生用メニュー" className="mt-10 flex w-0 min-w-full items-center gap-1.5 overflow-x-auto pb-1 print:hidden sm:flex-wrap sm:overflow-visible xl:mt-0">
       <span className="flex-none rounded-md bg-[#1533B8] px-2 py-1 text-[11px] font-black text-white">先生用</span>
       {ITEMS.map((x) => {
         const active = x.key === here;
