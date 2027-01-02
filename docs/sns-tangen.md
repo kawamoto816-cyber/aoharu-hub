@@ -1,4 +1,4 @@
-# 「1投稿＝1単元」（X・Instagram）
+# 「1投稿＝1単元」（Instagram・Threads・Facebook ページ・Bluesky。X は出していない）
 
 2027-01-01 じゅんさんの指示。SNS を見るだけで勉強の助けになる投稿にする。1つの投稿に1つの単元（全872単元）。
 アプリの画面（図解・要点・まず1問・よくあるまちがい・答え）を画像にして、学生がいま授業で習っているあたりの単元から順に出す。
@@ -15,6 +15,37 @@ TikTok は、同じ画像の 9:16 版を TikTok Studio の予約投稿で出し�
 - もう一度出すとき：Vercel の環境変数 `TANGEN_X=on`（＋ X の鍵4つと、開発者コンソールのクレジット）。
 - 下の文の「X」の行（本数・止め方・文の決まり）は、`TANGEN_X=on` にしたときの話。
 
+## Threads・Facebook ページ・Bluesky を足した（2027-01-02）
+
+じゅんさんの指示（2027-01-02）：「同じ内容で投稿できるもので無料のものは、どんどん自動投稿してください」。
+
+- **Threads**（@aoharu_os）：Instagram 用の画像（6枚まで）をカルーセルで。本文に、単元のページへのリンクを1つ。話題のふだ（topic_tag）に学年教科（例：中3英語）。
+  鍵（`THREADS_ACCESS_TOKEN`）は、前から本番に入っている。push のあと、そのまま出はじめる。
+- **Facebook ページ**（アオハルラーン）：Instagram 用の画像を、1つの投稿に何枚か付ける。本文にリンクを1つ。
+  鍵（`FACEBOOK_PAGE_ID`・`FACEBOOK_PAGE_TOKEN`）は、前から本番に入っている（リール動画の投稿と同じもの）。
+- **Bluesky**：X 用の画像（4枚）。本文にリンクを1つ。アカウントと鍵を入れると、動きだす（下の「Bluesky の始め方」）。入れるまでは、何もせずに飛ばす。
+- どれも公式 API。投稿の料金は、公式ページに書かれていない（2027-01-02 に確かめた。変わることがある）。
+- 文の決まりは、X・Instagram と同じ（単元の文はそのまま・値段は書かない・「無料」には「一部の機能は有料」）。
+  リンクは `https://app.bluespring.co.jp/learn/lecture/<単元id>?from=threads`（`facebook`・`bluesky`）。どこから来たかが、アクセスの記録で分かる。
+
+### Bluesky の始め方（じゅんさんがすること。3つ）
+
+1. https://bsky.app でアカウントを作る（ハンドルの例：`aoharu-os.bsky.social`。プロフィールに、自動で投稿していることを書いておく）。
+2. 設定 →「プライバシーとセキュリティ」→「アプリパスワード」で、1つ作る（ログインのパスワードは使わない）。
+3. Vercel の環境変数（Production）に `BLUESKY_HANDLE`（ハンドル）と `BLUESKY_APP_PASSWORD`（2で作ったもの）を入れて、Redeploy する。
+
+### 記録の置き場
+
+- X・Instagram・Threads：`social_posts`（`source = "tangen:<単元id>"`）。
+- Facebook ページ・Bluesky：`app_settings` の `tangen_log_facebook`・`tangen_log_bluesky`（JSON。出した単元と時刻・失敗を200件まで）。
+  `social_posts` の `channel` は x・threads・instagram だけを受けつける決まり（`docs/social-posts.sql`）なので、表の決まりを変えずに足せる形にした。
+
+### 二重に出さない歯止め（足した3つ）
+
+- Threads：Instagram と同じ。公開の前に待ちの印（`tangen_threads_pending`）を付け、次の回に「公開ずみ」と分かったら記録だけする。
+- Facebook ページ・Bluesky：出す前に、とちゅうの印（`tangen_fb_sending`・`tangen_bsky_sending`）を付ける。投稿の返事が届かなかったときは、
+  次の回に、相手の新しい投稿を読んで、同じ頭の行（【学年教科】単元名）があれば記録だけする。読めないあいだ（2時間まで）は、出さずに待つ。
+
 ## しくみ
 
 1. **画像を作る**（GitHub Actions `sns-tangen`。6時間おき・手動でも動く。このしくみのファイルを push したときにも動く）
@@ -28,7 +59,10 @@ TikTok は、同じ画像の 9:16 版を TikTok Studio の予約投稿で出し�
    - その時刻までに出しているはずの本数より、きょう出した数が少なければ、SNS ごとに1本だけ出す。
    - X：画像を1枚ずつアップロード（`POST /2/media/upload`）→ その id を付けて投稿（`POST /2/tweets`）。リンクは入れない。
    - Instagram：画像ごとのコンテナ → カルーセルのコンテナ → 公開。取り込みが間に合わなければ、次の回に公開する。
-   - 記録は `social_posts`（`source = "tangen:<単元id>"`）。同じ単元は、同じ SNS に1回だけ。
+   - Threads：画像ごとのコンテナ（`media_type=IMAGE`・`is_carousel_item=true`）→ まとめ（`media_type=CAROUSEL`・`children`）→ 公開（`threads_publish`）。
+   - Facebook ページ：写真を公開せずに上げる（`/{page-id}/photos`・`published=false`）→ `attached_media` を付けて投稿（`/{page-id}/feed`）。
+   - Bluesky：ログイン（`createSession`）→ 画像を上げる（`uploadBlob`）→ 投稿（`createRecord`）。リンクとタグの場所を `facets` で知らせる。
+   - SNS ごとに、同時に進める（2027-01-02 から）。同じ単元は、同じ SNS に1回だけ。
 
 ## 本数（じゅんさんの OK 2027-01-01：少なく始めて、1週間ごとに上げる）
 
@@ -36,14 +70,20 @@ TikTok は、同じ画像の 9:16 版を TikTok Studio の予約投稿で出し�
 | --- | --- | --- | --- | --- |
 | X | 12本/日 | 24本/日 | 40本/日 | 未認証のアカウントは、1日50本まで |
 | Instagram | 4本/日 | 8本/日 | 12本/日 | API での投稿は24時間に50本まで（カルーセルは1本と数える） |
+| Threads | 8本/日 | 16本/日 | 24本/日 | API での投稿は24時間に250本まで（カルーセルは1本と数える。2027-01-02 に確認） |
+| Facebook ページ | 4本/日 | 6本/日 | 8本/日 | 本数の上限は書かれていない（呼び出しが多すぎると、エラー 80001 で断られる。ひかえめにする） |
+| Bluesky | 8本/日 | 16本/日 | 24本/日 | 自動の投稿は、パスワードで入る形でよいと案内されている。上限は、ずっと上 |
 
-- 「1週め」は、その SNS に最初に出した日から数える（`app_settings` の `tangen_start_x`・`tangen_start_instagram`）。
-- 本数を固定したいとき：Vercel の環境変数 `TANGEN_X_PER_DAY`・`TANGEN_IG_PER_DAY`（0 で止まる。上限は X 40・Instagram 12）。
+- 「1週め」は、その SNS に最初に出した日から数える（`app_settings` の `tangen_start_<SNS>`）。
+- 本数を固定したいとき：Vercel の環境変数 `TANGEN_X_PER_DAY`・`TANGEN_IG_PER_DAY`・`TANGEN_THREADS_PER_DAY`・`TANGEN_FB_PER_DAY`・`TANGEN_BSKY_PER_DAY`
+  （0 で止まる。上限は X 40・Instagram 12・Threads 24・Facebook 8・Bluesky 24）。
+- Threads・Facebook ページ・Bluesky の本数は、Claude が決めた目安（じゅんさんの指示は「どんどん」。各社の上限よりずっと少なく始めて、1週間ごとに上げる形にそろえた）。
 - 出す時間帯は 7:00〜22:40。その中に、同じ間隔でならべる（12本の日は約78分おき、40本の日は約24分おき）。
 
 ## 止める・やり直す
 
-- **止める**：Supabase の `app_settings` に `key = tangen_paused`、`value = x`（または `instagram`・`all`）を入れる。消すと再開する。
+- **止める**：Supabase の `app_settings` に `key = tangen_paused`、`value = threads`（または `instagram`・`facebook`・`bluesky`・`x`・`all`。
+  空白かコンマで区切って、いくつでも）を入れる。消すと再開する。
   すぐ全部を止めたいときは、Vercel の環境変数 `TANGEN_PAUSED=1`。
 - **状態を見る**：`GET /internal/social/tangen?status=1`（`x-admin-token` つき）。出した数・きょうの本数・次の単元・画像がまだ無い単元。
 - **出さずに文を見る**：`GET /internal/social/tangen?dry=1`。
@@ -80,8 +120,18 @@ TikTok は、同じ画像の 9:16 版を TikTok Studio の予約投稿で出し�
 - TikTok：公式の投稿 API は、自分のアカウントに上げる道具には使えない（審査なしのアプリは、非公開の投稿だけ）。TikTok Studio の予約投稿を使う。
   宣伝にあたる投稿は「投稿コンテンツを開示」→「あなたのブランド」をオンにする。
 
+## 各社の決まり（足した3つ。2027-01-02 に公式ページで確認）
+
+- Threads：https://developers.facebook.com/docs/threads/posts/ 。カルーセルは画像2〜20枚・JPEG か PNG・8MB まで・横 320〜1440。
+  24時間に250本まで（カルーセルは1本）。リンクは5つまで。話題のふだは、1つの投稿に1つ。公開の前に、取り込みを待つ（平均30秒が目安）。
+- Facebook ページ：https://developers.facebook.com/docs/graph-api/reference/page/photos 。写真は 10MB まで。公開しなかった写真は、約24時間で消える。
+  いるのは、ページのトークンと `pages_manage_posts`・`pages_read_engagement`・`pages_show_list`。
+- Bluesky：https://docs.bsky.app/docs/advanced-guides/posts 。画像は1つの投稿に4枚まで・1枚 1,000,000 バイトまで（2MB と書いてあるページもある。小さいほうに合わせた）。
+  リンクとタグの場所は、UTF-8 のバイトの位置で知らせる。ボットは、アプリパスワードで入る形でよい。
+
 ## 点検
 
 - `npx tsx scripts/check-sns-tangen.ts`：順番の表・全単元の文・本数と時間帯の計算・設定。
-- `npx tsx scripts/check-sns-tangen-run.ts`：出す処理の通し（にせものの相手で。外には何も送らない）。
+- `npx tsx scripts/check-sns-tangen-run.ts`：出す処理の通し（X・Instagram。にせものの相手で。外には何も送らない）。
+- `npx tsx scripts/check-sns-tangen-more.ts`：Threads・Facebook ページ・Bluesky の文（全単元）と、出す処理の通し。
 - 手もとで画像を作ってみる：`node scripts/sns-tangen/render.cjs --units <units.json> --out <作業フォルダ> --font-dir <書体のフォルダ> --base <サイト> <単元id>`

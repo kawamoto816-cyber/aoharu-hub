@@ -51,6 +51,42 @@ export async function postReelToFacebook(input: { videoUrl: string; description:
   return { id: videoId };
 }
 
+// ---- 写真を何枚か付けた投稿（「1投稿＝1単元」で使う。2027-01-02）----
+// 手順（公式の案内のとおり。2027-01-02 に developers.facebook.com/docs/graph-api/reference/page/photos で確かめた）：
+//   ① 写真ごとに、公開せずにアップロード（/{page-id}/photos に url・published=false）→ 写真の id
+//   ② /{page-id}/feed に message と attached_media[0]={"media_fbid":"<id>"}, [1]… を付けて投稿
+// 公開しなかった写真は、約24時間で消える。写真は 10MB まで。いるのは、ページのトークン（pages_manage_posts ほか。上の SCOPES と同じ）。
+
+export async function postPhotosToFacebook(input: { imageUrls: string[]; message: string; altTexts?: string[] }): Promise<{ id: string }> {
+  const pageId = process.env.FACEBOOK_PAGE_ID;
+  const token = process.env.FACEBOOK_PAGE_TOKEN;
+  if (!pageId || !token) throw new Error("Facebook ページの連携が設定されていません (FACEBOOK_PAGE_ID / FACEBOOK_PAGE_TOKEN)");
+  if (!input.imageUrls.length) throw new Error("Facebook: 写真がありません");
+  const ids: string[] = [];
+  for (const [i, url] of input.imageUrls.entries()) {
+    const alt = input.altTexts?.[i]?.slice(0, 1000);
+    const p = await call("POST", `${GRAPH}/${pageId}/photos`, { url, published: "false", ...(alt ? { alt_text_custom: alt } : {}), access_token: token });
+    const id = String(p.id ?? "");
+    if (!id) throw new Error(`Facebook: ${i + 1}枚めの写真の id を受け取れませんでした`);
+    ids.push(id);
+  }
+  const media = Object.fromEntries(ids.map((id, i) => [`attached_media[${i}]`, JSON.stringify({ media_fbid: id })]));
+  const post = await call("POST", `${GRAPH}/${pageId}/feed`, { message: input.message, ...media, access_token: token });
+  const id = String(post.id ?? "");
+  if (!id) throw new Error("Facebook: 投稿の id を受け取れませんでした");
+  return { id };
+}
+
+/** ページの新しい投稿（出したかどうかを確かめるため。新しい順） */
+export async function recentFacebookPosts(limit = 5): Promise<{ id: string; text: string }[]> {
+  const pageId = process.env.FACEBOOK_PAGE_ID;
+  const token = process.env.FACEBOOK_PAGE_TOKEN;
+  if (!pageId || !token) throw new Error("Facebook ページの連携が設定されていません (FACEBOOK_PAGE_ID / FACEBOOK_PAGE_TOKEN)");
+  const r = await call("GET", `${GRAPH}/${pageId}/feed`, { fields: "id,message,created_time", limit: String(limit), access_token: token });
+  const data = Array.isArray(r.data) ? (r.data as { id?: unknown; message?: unknown }[]) : [];
+  return data.map((x) => ({ id: String(x.id ?? ""), text: String(x.message ?? "") }));
+}
+
 // ------------------------------------------------------------------
 // 連携 (OAuth)。/internal/social/facebook-auth → Facebook の許可画面 → /internal/social/facebook-callback
 // ------------------------------------------------------------------

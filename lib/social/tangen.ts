@@ -12,8 +12,18 @@ import { TANGEN_ORDER } from "./tangen-order";
 // 文の決まり：単元の中身（単元名・ひとこと・要点・問い）は、アプリの文をそのまま使う（書きかえない）。
 //   こちらが足すのは、学年教科のふだ・案内の1文・ハッシュタグだけ。値段は書かない。「無料」には「一部の機能は有料」を添える。
 //   X は、リンクを入れない（公式 API は、リンク入りの投稿の単価が高い。2027-01-01 時点）。
+// 2027-01-02 じゅんさん：「同じ内容で投稿できるもので無料のものは、どんどん自動投稿してください」
+//   → Threads・Facebook ページ・Bluesky を足した（どれも公式 API。投稿に料金は書かれていない。決まりは docs/sns-tangen.md）。
+//   この3つは、リンクが押せるので、単元のページへのリンクを1つ入れる。
 
-export type TangenChannel = "x" | "instagram";
+export type TangenChannel = "x" | "instagram" | "threads" | "facebook" | "bluesky";
+/** 出す順（早く終わるものを先に）。X は、ルート（app/internal/social/tangen）で外してある */
+export const TANGEN_CHANNELS: readonly TangenChannel[] = ["x", "bluesky", "facebook", "threads", "instagram"];
+export const isTangenChannel = (v: unknown): v is TangenChannel => typeof v === "string" && (TANGEN_CHANNELS as readonly string[]).includes(v);
+/** 画面に出す名前 */
+export const TANGEN_CHANNEL_NAME: Record<TangenChannel, string> = { x: "X", instagram: "Instagram", threads: "Threads", facebook: "Facebook ページ", bluesky: "Bluesky" };
+/** どの画像の組を使うか（x＝4枚まで／ig＝6枚まで。どちらも 1080×1350） */
+export const TANGEN_MEDIA: Record<TangenChannel, "x" | "ig"> = { x: "x", bluesky: "x", instagram: "ig", threads: "ig", facebook: "ig" };
 
 export interface TangenUnit {
   unit: string;
@@ -177,8 +187,115 @@ export function captionInstagram(u: TangenUnit): string {
   return lines.join("\n");
 }
 
+// ---- 文（Threads・Facebook ページ・Bluesky）。リンクが押せるので、単元のページへのリンクを1つ入れる ----
+
+const SITE = "https://app.bluespring.co.jp";
+/** 単元のページ（どの SNS から来たかが分かるように from を付ける） */
+export const tangenUrl = (unit: string, from: string) => `${SITE}/learn/lecture/${unit}?from=${from}`;
+
+/** Threads の文字数の上限（公式の案内は500字。余裕をみる。絵文字は使わない） */
+export const THREADS_MAX = 480;
+const charLen = (s: string) => [...s.normalize("NFC")].length;
+
+/**
+ * Threads の文。ハッシュタグは本文に書かない（Threads は、1つの投稿に話題のふだが1つだけ。ふだは topic_tag で渡す → threadsTopic）。
+ * 長いときは、入れる行を減らす（単元の文は書きかえない）。
+ */
+export function captionThreads(u: TangenUnit): string {
+  const head = `【${tangenLabel(u)}】${u.name}`;
+  const tail = [`図解の授業のつづきは、ここから。登録なしで始められます（${TANGEN_FREE_NOTE}）。`, tangenUrl(u.unit, "threads")];
+  const pts = u.points ? ["この単元の要点", `1. ${u.points[0]}`, `2. ${u.points[1]}`, `3. ${u.points[2]}`, ""] : [];
+  const q = u.q ? [`まず1問：${u.q}`, "→ 答えは最後の画像にあります。", ""] : [];
+  const variants = [
+    [head, u.title, "", ...pts, ...q, ...tail],
+    [head, "", ...pts, ...q, ...tail],
+    [head, u.title, "", ...q, ...tail],
+    [head, "", ...q, ...tail],
+    [head, "", ...tail],
+  ];
+  for (const v of variants) {
+    const s = v.join("\n");
+    if (charLen(s) <= THREADS_MAX) return s;
+  }
+  return variants[variants.length - 1].join("\n");
+}
+
+/** Threads の話題のふだ（1〜50字。ピリオドと & は使えない）。例：中3英語 */
+export function threadsTopic(u: TangenUnit): string {
+  const t = cleanTag(gradeTag(u)).replace(/[.&．＆]/g, "");
+  const n = charLen(t);
+  return n >= 1 && n <= 50 ? t : "";
+}
+
+/** Facebook ページの文（要点3行＋まず1問＋リンク＋タグ3つまで）。 */
+export function captionFacebook(u: TangenUnit): string {
+  const lines = [`【${tangenLabel(u)}】${u.name}`, u.title, ""];
+  if (u.points) lines.push("この単元の要点", `1. ${u.points[0]}`, `2. ${u.points[1]}`, `3. ${u.points[2]}`, "");
+  if (u.q) lines.push(`まず1問：${u.q}`, "→ 答えは最後の画像にあります。", "");
+  lines.push(`図解の授業のつづきは、ここから。登録なしで始められます（${TANGEN_FREE_NOTE}）。`, tangenUrl(u.unit, "facebook"), "", hash(tangenTags(u, ["アオハルラーン"]).slice(0, 3)));
+  return lines.join("\n");
+}
+
+/** Bluesky の文字数の上限（300字。書記素で数える） */
+export const BLUESKY_MAX = 300;
+/** 書記素の数（Bluesky の数え方）。数える道具がない環境では、コードポイントの数（多めに出るので安全） */
+export function graphemes(s: string): number {
+  const Seg = (Intl as unknown as { Segmenter?: new (l: string, o: { granularity: "grapheme" }) => { segment(x: string): Iterable<unknown> } }).Segmenter;
+  if (!Seg) return charLen(s);
+  return [...new Seg("ja", { granularity: "grapheme" }).segment(s.normalize("NFC"))].length;
+}
+
+export interface BlueskyPost {
+  text: string;
+  /** 押せるようにするリンク（文の中に、この文字のとおりに入っている） */
+  link: string;
+  /** 押せるようにするタグ（# なし。文の中に「#タグ」の形で入っている） */
+  tags: string[];
+}
+
+/**
+ * Bluesky の文。リンクとタグは、文の中の場所を「facet」で知らせると押せるようになる（lib/social/bluesky.ts）。
+ * 長いときは、入れる行を減らす（単元の文は書きかえない）。値段も「無料」も書かない。
+ */
+export function blueskyPost(u: TangenUnit): BlueskyPost {
+  const head = `【${tangenLabel(u)}】${u.name}`;
+  const link = tangenUrl(u.unit, "bluesky");
+  const tags = tangenTags(u).slice(0, 2);
+  const tagLine = hash(tags);
+  const more = ["図解の授業のつづき（登録なしで始められます）", link];
+  const variants: { lines: string[]; tags: string[] }[] = [];
+  if (u.q) {
+    variants.push({ lines: [head, u.title, `まず1問：${u.q}`, "答えは最後の画像に。", ...more, tagLine], tags });
+    variants.push({ lines: [head, `まず1問：${u.q}`, "答えは最後の画像に。", ...more, tagLine], tags });
+    variants.push({ lines: [head, `まず1問：${u.q}`, "答えは最後の画像に。", ...more], tags: [] });
+  }
+  if (u.points) variants.push({ lines: [head, u.points[0], ...more, tagLine], tags });
+  variants.push({ lines: [head, "要点・図解・まず1問を、4枚の画像に。", ...more, tagLine], tags });
+  variants.push({ lines: [head, ...more], tags: [] });
+  for (const v of variants) {
+    const text = v.lines.join("\n");
+    // タグは最後の行だけ（単元の文の中の # は、意図しないタグになる）
+    const body = v.tags.length ? v.lines.slice(0, -1).join("\n") : text;
+    if (graphemes(text) <= BLUESKY_MAX && !/[#＃]/.test(body)) return { text, link, tags: v.tags };
+  }
+  const last = variants[variants.length - 1];
+  return { text: last.lines.join("\n"), link, tags: [] };
+}
+export const captionBluesky = (u: TangenUnit) => blueskyPost(u).text;
+
 export function tangenCaption(channel: TangenChannel, u: TangenUnit): string {
-  return channel === "x" ? captionX(u) : captionInstagram(u);
+  switch (channel) {
+    case "x":
+      return captionX(u);
+    case "threads":
+      return captionThreads(u);
+    case "facebook":
+      return captionFacebook(u);
+    case "bluesky":
+      return captionBluesky(u);
+    default:
+      return captionInstagram(u);
+  }
 }
 
 /** 画像の代わりの文（Instagram の alt_text）。例：「【中3英語】リスニング：図解（1/6）」 */
@@ -195,10 +312,21 @@ export const TANGEN_WINDOW = { startMin: 7 * 60, endMin: 22 * 60 + 40 } as const
  * 1日の本数（じゅんさんの OK 2027-01-01：少なく始めて、1週間ごとに上げる）。
  *   X：12 → 24 → 40（未認証のアカウントは、1日50本まで）
  *   Instagram：4 → 8 → 12（公式 API は、24時間に50本まで。カルーセルは1本と数える）
- * 環境変数 TANGEN_X_PER_DAY / TANGEN_IG_PER_DAY を入れると、その数に固定する（0 で止まる）。
+ *   Threads：8 → 16 → 24（公式 API は、24時間に250本まで。カルーセルは1本と数える。2027-01-02 に公式ページで確かめた）
+ *   Facebook ページ：4 → 6 → 8（本数の上限は書かれていない。ひかえめにする）
+ *   Bluesky：8 → 16 → 24（自動の投稿は歓迎されている。上限はずっと上）
+ * 環境変数（TANGEN_PER_DAY_ENV）を入れると、その数に固定する（0 で止まる）。
  */
-export const TANGEN_RAMP: Record<TangenChannel, readonly number[]> = { x: [12, 24, 40], instagram: [4, 8, 12] };
-const HARD_MAX: Record<TangenChannel, number> = { x: 40, instagram: 12 };
+export const TANGEN_RAMP: Record<TangenChannel, readonly number[]> = { x: [12, 24, 40], instagram: [4, 8, 12], threads: [8, 16, 24], facebook: [4, 6, 8], bluesky: [8, 16, 24] };
+const HARD_MAX: Record<TangenChannel, number> = { x: 40, instagram: 12, threads: 24, facebook: 8, bluesky: 24 };
+/** 本数を固定する環境変数の名前（0 で止まる） */
+export const TANGEN_PER_DAY_ENV: Record<TangenChannel, string> = {
+  x: "TANGEN_X_PER_DAY",
+  instagram: "TANGEN_IG_PER_DAY",
+  threads: "TANGEN_THREADS_PER_DAY",
+  facebook: "TANGEN_FB_PER_DAY",
+  bluesky: "TANGEN_BSKY_PER_DAY",
+};
 
 export function jstParts(now = new Date()): { date: string; minutes: number } {
   const j = new Date(now.getTime() + 9 * 3600 * 1000);

@@ -97,7 +97,8 @@ ok(xRisky("くわしくは example.com へ") !== null && xRisky("https://a.jp") 
 ok(xRisky("A: OK. B: Sorry, I have a lesson. 3.14 と No.1 と a.m.") === null, "ふつうの文を、危ない文字とまちがえている");
 
 // ---- 本数と時間帯 ----
-ok(JSON.stringify(TANGEN_RAMP) === JSON.stringify({ x: [12, 24, 40], instagram: [4, 8, 12] }), "1日の本数の表が、じゅんさんの OK（X 12→24→40・Instagram 4→8→12）とちがう");
+// X・Instagram は、じゅんさんの OK（2027-01-01）の数のまま。Threads・Facebook ページ・Bluesky（2027-01-02 に足した）は scripts/check-sns-tangen-more.ts が見る
+ok(JSON.stringify(TANGEN_RAMP.x) === JSON.stringify([12, 24, 40]) && JSON.stringify(TANGEN_RAMP.instagram) === JSON.stringify([4, 8, 12]), "1日の本数の表が、じゅんさんの OK（X 12→24→40・Instagram 4→8→12）とちがう");
 ok(perDayFor("x", null, "2027-01-05") === 12 && perDayFor("x", "2027-01-05", "2027-01-11") === 12, "X：1週めは12本");
 ok(perDayFor("x", "2027-01-05", "2027-01-12") === 24 && perDayFor("x", "2027-01-05", "2027-01-19") === 40 && perDayFor("x", "2027-01-05", "2027-06-01") === 40, "X：2週めは24本、3週めからは40本");
 ok(perDayFor("instagram", null, "2027-01-05") === 4 && perDayFor("instagram", "2027-01-05", "2027-01-12") === 8 && perDayFor("instagram", "2027-01-05", "2027-02-01") === 12, "Instagram：4 → 8 → 12");

@@ -1,16 +1,18 @@
 import { NextResponse } from "next/server";
 import { isAdminToken } from "@/lib/metrics/admin-auth";
-import { jstParts, type TangenChannel } from "@/lib/social/tangen";
+import { jstParts, TANGEN_CHANNELS, type TangenChannel } from "@/lib/social/tangen";
 import { missingMedia, runTangen, tangenState, type TangenResult } from "@/lib/social/tangen-run";
 
-// 「1投稿＝1単元」を Instagram に出す（公式 API。2027-01-01 じゅんさんの OK）。X は、2027-01-02 から出さない（下の X_ON）。
+// 「1投稿＝1単元」を、公式 API で出す（2027-01-01 じゅんさんの OK）。
+//   出す先：Instagram・Threads・Facebook ページ・Bluesky（あとの3つは 2027-01-02 に足した。じゅんさん：「無料のものは、どんどん自動投稿してください」）。
+//   X は、2027-01-02 から出さない（下の X_ON）。鍵が入っていない SNS は、何もせずに飛ばす（Bluesky は、アカウントと鍵を入れると動きだす）。
 //   GET /internal/social/tangen                  いま出すべき単元があれば、SNS ごとに1本ずつ出す（Vercel Cron が20分おきに呼ぶ）
 //   GET /internal/social/tangen?dry=1            出さずに、次に出る単元と文を見る
 //   GET /internal/social/tangen?status=1         状態だけ（出した数・きょうの本数・次の単元・画像がまだ無い単元）
-//   GET /internal/social/tangen?channel=x        その SNS だけ（x / instagram）
+//   GET /internal/social/tangen?channel=threads  その SNS だけ（instagram / threads / facebook / bluesky / x）
 //   GET /internal/social/tangen?unit=<単元id>&channel=x   その単元を、いま出す（出しなおし用。出してある単元は出さない）
 // 何度呼んでも、同じ単元は同じ SNS に1回しか出ない。本数と時間帯は lib/social/tangen.ts（7:00〜22:40・週ごとに上げる）。
-// 止めるとき：app_settings の tangen_paused に "x" / "instagram" / "all" を入れる（または環境変数 TANGEN_PAUSED=1）。
+// 止めるとき：app_settings の tangen_paused に SNS の名前（"threads" など。空白かコンマで区切って、いくつでも）か "all" を入れる（または環境変数 TANGEN_PAUSED=1）。
 // Vercel Cron からは Authorization: Bearer CRON_SECRET。手で呼ぶときは x-admin-token。
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -25,12 +27,12 @@ function isCron(req: Request): boolean {
 //   （docs.x.com/x-api/getting-started/pricing。2027-01-02 に確かめた）。
 //   X に出す処理（lib/social/tangen-run.ts）は残してある。もう一度出すときは、Vercel の環境変数 TANGEN_X=on。
 const X_ON = process.env.TANGEN_X === "on";
-const CHANNELS: TangenChannel[] = X_ON ? ["x", "instagram"] : ["instagram"];
+const CHANNELS: TangenChannel[] = TANGEN_CHANNELS.filter((c) => c !== "x" || X_ON);
 
 export async function GET(req: Request) {
   if (!isAdminToken(req) && !isCron(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const startedAt = Date.now();
-  // 関数の上限（120秒）より手前で終える。Instagram の取り込みが間に合わない分は、次の回に公開する
+  // 関数の上限（120秒）より手前で終える。Instagram・Threads の取り込みが間に合わない分は、次の回に公開する
   const deadlineAt = startedAt + 95_000;
   const p = new URL(req.url).searchParams;
   const only = p.get("channel");
@@ -71,19 +73,17 @@ export async function GET(req: Request) {
 
     const dry = p.get("dry") === "1";
     const forceUnit = p.get("unit");
-    const results: TangenResult[] = [];
-    for (const c of channels) {
-      // X を先に（数秒で終わる）。Instagram は取り込み待ちがあるので後ろ
-      if (Date.now() > deadlineAt - 10_000) {
-        results.push({ channel: c, status: "deferred" });
-        continue;
-      }
-      try {
-        results.push(await runTangen(c, { dry, deadlineAt, now, forceUnit }));
-      } catch (e) {
-        results.push({ channel: c, status: "failed", error: e instanceof Error ? e.message : String(e) });
-      }
-    }
+    // SNS ごとに、同時に進める（Instagram・Threads は取り込み待ちがあるので、順番に進めると、後ろの SNS の時間が足りなくなる）。
+    // 記録と印は SNS ごとに別なので、同時に進めても重ならない
+    const results: TangenResult[] = await Promise.all(
+      channels.map(async (c): Promise<TangenResult> => {
+        try {
+          return await runTangen(c, { dry, deadlineAt, now, forceUnit });
+        } catch (e) {
+          return { channel: c, status: "failed", error: e instanceof Error ? e.message : String(e) };
+        }
+      }),
+    );
     const failed = results.filter((r) => r.status === "failed").length;
     return NextResponse.json(
       {
