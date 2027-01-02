@@ -37,7 +37,7 @@ export const rowsFor = (n: number, w: number) => (n ? pack(n, w)[n - 1].row + 1 
 
 const f = (v: number) => v.toFixed(1);
 
-export function Spines({ subjects, w, rows, className = "" }: { subjects: TopSubject[]; /** 棚の幅（この単位で、1冊が約6） */ w: number; /** 段の数（少ないときは、上の段が空く） */ rows: number; className?: string }) {
+export function Spines({ subjects, w, rows, className = "" }: { /** 教科ごとの冊数と色（表紙 / の本棚は、lib/home/stats.ts の小さなデータを渡す） */ subjects: readonly Pick<TopSubject, "name" | "color" | "n">[]; /** 棚の幅（この単位で、1冊が約6） */ w: number; /** 段の数（少ないときは、上の段が空く） */ rows: number; className?: string }) {
   const books = pack(
     subjects.reduce((a, s) => a + s.n, 0),
     w,

@@ -4,8 +4,8 @@ import { ART_HOME, ART_WORKS } from "@/lib/art";
 import { SmartSignUpButton } from "@/components/SmartSignUpButton";
 import { TrackedLink } from "@/components/TrackedLink";
 import { PricingTable } from "@/components/PricingTable";
-import { APP_URLS } from "@/lib/segments";
 import { LoopVideo } from "./LoopVideo";
+import { AI_STAGES, SOGO_STEPS } from "./sogo-data";
 import { DemoButton } from "./DemoButton";
 import { zen, klee } from "./fonts";
 import { HeaderAccount } from "@/components/HeaderAccount";
@@ -23,7 +23,6 @@ import type { HomeSeason } from "@/lib/toc/season";
 import { ExamBand } from "./ExamBand";
 import { ExamHero } from "./ExamHero";
 
-const VIDEO_BASE = "https://bluespring.co.jp/videos";
 
 // アオハルOS: 未ログインのトップページ (2026-10 リニューアル)。
 // コンセプトは「赤ペンの入ったノート」。方眼の紙・濃い青・蛍光ペンの黄・添削の赤。
@@ -39,7 +38,6 @@ const VIDEO_BASE = "https://bluespring.co.jp/videos";
 //   preview=true（/top/v2）… 見守りつきの自習を、スイッチ（jishushitsu）の前でも、新しい名前（アオハル自習室）で見せる。
 
 
-const BLUE = "#1533B8";
 
 const btnPrimary =
   "inline-flex min-h-[52px] items-center justify-center rounded-[14px] bg-[#1533B8] px-7 py-4 text-[17px] font-bold text-white shadow-[0_4px_0_#0B1F7A] transition-transform hover:-translate-y-px hover:bg-[#1A3BD0]";
@@ -184,11 +182,7 @@ export function Landing({ season = "sogo", pricing = false, preview = false }: {
         <p className="text-sm font-bold text-[#1533B8]">出願までの3ステップ</p>
         <h2 className="mt-2.5 text-[28px] font-black leading-[1.3] sm:text-[40px]">白紙から、面接の日まで。</h2>
         <div className="mt-10 grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
-          {[
-            { no: "01", color: BLUE, title: "書く ― しぼりゆ", text: "質問に答えていくだけで、志望理由書の「核」と構成案ができます。何を書けばいいか分からない夜に。", cta: "構成案をつくる", href: APP_URLS.shiboriyu, app: "shiboriyu", name: "しぼりゆ", video: `${VIDEO_BASE}/narrative-app2.mp4` },
-            { no: "02", color: "#D9341F", title: "直す ― テンサクン", text: "志望理由書・小論文を貼り付けると、観点別のふり返りと直す場所が返ってきます。何度でも書き直せます。", cta: "添削してもらう", href: APP_URLS.tensakun, app: "tensakun", name: "テンサクン", video: `${VIDEO_BASE}/tensakun.mp4` },
-            { no: "03", color: "#15172B", title: "話す ― メンサツ", text: "AI面接官が、大学のアドミッション・ポリシーをふまえて質問し、答えへのフィードバックを返します。", cta: "1問だけ試す", href: APP_URLS.mensatsu, app: "mensatsu", name: "メンサツ", video: `${VIDEO_BASE}/mensatsu_ao.mp4` },
-          ].map((s) => (
+          {SOGO_STEPS.map((s) => (
             <article key={s.no} className={`${card} flex flex-col gap-3 p-7`}>
               <p className="m-0 text-[44px] font-black leading-none" style={{ color: s.color }}>{s.no}</p>
               <h3 className="m-0 text-[22px] font-black">{s.title}</h3>
@@ -321,7 +315,7 @@ export function Landing({ season = "sogo", pricing = false, preview = false }: {
         <div className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 sm:py-[88px]">
           <h2 className="m-0 text-[26px] font-black leading-[1.35] sm:text-[36px]">自分を知るところから、本番まで。11のAI。</h2>
           <div className="mt-10 grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
-            {STAGES.map((st) => (
+            {AI_STAGES.map((st) => (
               <div key={st.title} className="border-t-4 pt-4" style={{ borderColor: st.color }}>
                 <p className="m-0 text-[13px] font-bold" style={{ color: st.labelColor }}>{st.title}</p>
                 <ul className="m-0 mt-3 flex list-none flex-col gap-2.5 p-0 text-[15px]">
@@ -429,46 +423,6 @@ export function Landing({ season = "sogo", pricing = false, preview = false }: {
     </main>
   );
 }
-
-const STAGES = [
-  {
-    title: "01 自己理解",
-    color: "#15172B",
-    labelColor: "#5A5D73",
-    apps: [
-      { name: "ジココーテー", text: "過去の棚卸しで自分を知る", url: "https://kotei.bluespring.co.jp" },
-      { name: "16カラー診断", text: "色で見える、隠れた強み", url: "https://color.bluespring.co.jp" },
-      { name: "ジコアピ", text: "対話で自己PR文をつくる", url: "https://jkap.bluespring.co.jp" },
-    ],
-  },
-  {
-    title: "02 進路設計",
-    color: "#15172B",
-    labelColor: "#5A5D73",
-    apps: [
-      { name: "キャリキャラ", text: "12問で推し学部診断（登録不要）", url: APP_URLS.careerChara },
-      { name: "edufit", text: "相性で選ぶ大学", url: "https://edufit.bluespring.co.jp" },
-      { name: "キャンパスコープ", text: "クイズで大学研究", url: "https://campus.bluespring.co.jp" },
-      { name: "キャリデザ", text: "合う業界を見つける", url: "https://cd.bluespring.co.jp" },
-      { name: "コーポレートスコープ", text: "企業との相性", url: "https://corporate-scope.bluespring.co.jp" },
-    ],
-  },
-  {
-    title: "03 出願書類",
-    color: BLUE,
-    labelColor: BLUE,
-    apps: [
-      { name: "しぼりゆ", text: "志望理由書の核と構成", url: APP_URLS.shiboriyu },
-      { name: "テンサクン", text: "小論文・ESの添削", url: APP_URLS.tensakun },
-    ],
-  },
-  {
-    title: "04 面接本番",
-    color: "#D9341F",
-    labelColor: "#B52A17",
-    apps: [{ name: "メンサツ", text: "AI面接官と模擬面接", url: APP_URLS.mensatsu }],
-  },
-];
 
 const FAQ = [
   {

@@ -406,6 +406,7 @@ const LEARN_FLOW_LABEL: Record<string, string> = {
   juku_report_print: "教室版：月ごとの学習レポートの印刷をおした",
   price_pick: "料金（場面でえらぶ）：「あと、どのくらい直しますか」をえらび直した",
   home_exam_click: "表紙（入試の直前）：コースへの入口・上の帯をおした",
+  home_top_click: "表紙（2027-01-02 からの形）：数・入口・棚・先生の欄をおした",
   toki_home_view: "冬期講習：入口を開いた",
   toki_grade_view: "冬期講習：学年のページを開いた",
   toki_band_click: "冬期講習：ページの上の案内をおした",

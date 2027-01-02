@@ -34,8 +34,9 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_TITLE = "アオハルOS";
+// 2027-01-02：いまの中身に合わせた（前は、総合型選抜・就活・転職のAIアプリ群の説明だった）。表紙（/）の題と説明は app/page.tsx にある。
 const SITE_DESCRIPTION =
-  "アオハルOS — 高校生・大学生・就活生・転職を目指す社会人まで、進路とキャリアづくりを支えるAI学習支援サービス群(テンサクン・しぼりゆ・メンサツ)の統合ハブ";
+  "アオハルOS — 人は何者にでもなれる。勉強をすべての人へ。小学校から高校までの図解の授業・模試と、志望理由書・小論文の添削と面接の練習ができるAI。授業は登録なしで読めます（無料。一部の機能は有料）。";
 const SITE_URL = "https://app.bluespring.co.jp";
 
 export const metadata: Metadata = {
@@ -43,8 +44,8 @@ export const metadata: Metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   // OGP / Twitter Card: X・LINE・Facebook・Slack等でURLをシェアした際に
-  // リンクプレビューカードとして表示される情報。画像は public/og-image.png
-  // (公式ロゴ=サイトファビコンと同じ水色のしずくを使用)。
+  // リンクプレビューカードとして表示される情報。画像は public/og-top.png
+  // (2027-01-02 から。メインコピー「人は何者にでもなれる。勉強をすべての人へ」の入ったカード。前の画像は public/og-image.png に残している)。
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -54,10 +55,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-top.png",
         width: 1200,
         height: 630,
-        alt: "アオハルOS — 受験も、就活も、転職も。進路とキャリアを切り拓くAIアプリ群",
+        alt: "アオハルOS — 人は何者にでもなれる。勉強をすべての人へ",
       },
     ],
   },
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/og-image.png"],
+    images: ["/og-top.png"],
   },
   // Google Search Console の所有権確認用メタタグ (削除すると確認が外れる)
   verification: {

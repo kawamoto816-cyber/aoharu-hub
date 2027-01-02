@@ -97,6 +97,8 @@ export const LEARN_FLOW_EVENTS = [
   "course_diag_start",
   "price_pick",
   "home_exam_click",
+  // 表紙の新しい形（2027-01-02。メインコピー「人は何者にでもなれる。勉強をすべての人へ」）：数・入口・棚・先生の欄をおした
+  "home_top_click",
   // 冬期講習（2026-12-24）
   "toki_home_view",
   "toki_grade_view",

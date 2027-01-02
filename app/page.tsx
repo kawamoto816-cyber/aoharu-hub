@@ -1,4 +1,5 @@
 import { TOP_PLAN } from "@/lib/billing/sale";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
 import { getEntitlement, getOrCreateSubscription } from "@bluespring/aoharu-entitlements";
@@ -7,7 +8,9 @@ import { PlanActions } from "@/components/PlanActions";
 import { CheckoutIntentHandler } from "@/components/CheckoutIntentHandler";
 import { CheckoutSuccessTracker } from "@/components/CheckoutSuccessTracker";
 import { PurchaseWelcome } from "@/components/billing/PurchaseWelcome";
+import { HOME_COPY, HomeTop } from "@/components/landing/HomeTop";
 import { Landing } from "@/components/landing/Landing";
+import { HOME_STATS } from "@/lib/home/stats";
 import { TOC_LIVE } from "@/lib/toc/flags";
 import { homeSeason } from "@/lib/toc/season";
 import { LearnResumeCard } from "@/components/learn/LearnResumeCard";
@@ -19,6 +22,20 @@ import { getShareToken } from "@/lib/parent-share/store";
 import { SeasonPassOffer } from "@/components/billing/SeasonPassOffer";
 
 const SITE_URL = "https://app.bluespring.co.jp";
+
+// 表紙の題と説明（2027-01-02。メインコピーは components/landing/HomeTop.tsx の HOME_COPY）。
+// ログインしている人にはマイページが出るが、検索やSNSのカードに出るのは、ログインしていない人の表紙なので、その中身に合わせる。
+const HOME_TITLE = `アオハルOS｜${HOME_COPY.join("")}`;
+const HOME_DESCRIPTION = `小学校から高校までの図解の授業（全${HOME_STATS.units}単元）・単元模試・入試の形の模試・プリントを、無料でひらいています（一部の機能は有料）。志望理由書・小論文の添削と面接の練習ができるAI、学びの記録が残るアオハル プラスルーム、塾・学校の先生のための教室版も。`;
+const HOME_OG = { url: "/og-top.png", width: 1200, height: 630, alt: `アオハルOS — ${HOME_COPY.join("")}` };
+
+export const metadata: Metadata = {
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/` },
+  openGraph: { title: HOME_TITLE, description: HOME_DESCRIPTION, url: `${SITE_URL}/`, siteName: "アオハルOS", locale: "ja_JP", type: "website", images: [HOME_OG] },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION, images: [HOME_OG.url] },
+};
 
 const PLAN_LABEL: Record<"free" | "pro" | "max", string> = {
   free: "Free",
@@ -237,7 +254,23 @@ function Hub({
 // ------------------------------------------------------------------
 
 function LandingPage() {
-  // 2026-10 リニューアル。中身は components/landing/Landing.tsx
-  // 2026-12-28：季節の表紙（1月1日〜3月15日は入試の直前）と、場面で見せる料金は、lib/toc/flags.ts のスイッチが true になってから。確認用は /top/v2
-  return <Landing season={TOC_LIVE.homeSeason ? homeSeason() : "sogo"} pricing={TOC_LIVE.pricing} />;
+  // 2027-01-02：新しい表紙（メインコピー「人は何者にでもなれる。勉強をすべての人へ」）。中身は components/landing/HomeTop.tsx。
+  //   季節（12月29日〜3月15日は入試の直前。lib/toc/season.ts）で、上の帯と「入試の直前」の欄が出る。
+  // 前の表紙（2026-10 リニューアル。components/landing/Landing.tsx）は、lib/toc/flags.ts の homeMission を false にするともどる。確認用は /top/v2
+  const season = TOC_LIVE.homeSeason ? homeSeason() : "sogo";
+  if (!TOC_LIVE.homeMission) return <Landing season={season} pricing={TOC_LIVE.pricing} />;
+  // 検索に伝える、サイトと会社のこと（事実だけ）
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "アオハルOS", description: HOME_DESCRIPTION, inLanguage: "ja", publisher: { "@id": `${SITE_URL}/#org` } },
+      { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: "株式会社ブルースプリング", url: "https://bluespring.co.jp/" },
+    ],
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <HomeTop season={season} />
+    </>
+  );
 }

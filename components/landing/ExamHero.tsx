@@ -21,14 +21,15 @@ const ROW: Record<CourseKind, { who: string; name: string; sub: string }> = {
 };
 const ORDER: CourseKind[] = ["kyotsu", "daigaku", "koko", "shikoko"];
 
-export function ExamHero() {
+export function ExamHero({ as = "h1" }: { /** 題の段。表紙の主役がほかにあるとき（2027-01-02 からの表紙：HomeTop.tsx）は h2（字も小さく、地は白） */ as?: "h1" | "h2" } = {}) {
+  const H = as;
   const count = examCountdown();
   const on = coursesOnSale();
   // 共通テストは、試験の日をすぎたら入口から外す（コース自体は1月31日まで使える）
   const kinds = ORDER.filter((k) => on.includes(k) && (k !== "kyotsu" || count?.href === COURSES.kyotsu.href));
   if (!kinds.length) return null;
   return (
-    <section id="nyushi" className={`${paper} scroll-mt-20 border-b border-[#E4E2D8]`}>
+    <section id="nyushi" className={`${as === "h1" ? paper : "bg-white"} scroll-mt-20 border-b border-[#E4E2D8]`}>
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-x-14 gap-y-8 px-4 pb-14 pt-10 sm:px-6 sm:pt-[64px]">
         <div className="min-w-0 flex-[1_1_460px]">
           <p className="inline-block rounded-full border-[1.5px] border-[#15172B] bg-white px-3.5 py-1.5 text-[13px] font-bold">
@@ -40,13 +41,13 @@ export function ExamHero() {
               "高校入試・大学入試の直前です"
             )}
           </p>
-          <h1 className="mt-6 text-[28px] font-black leading-[1.35] tracking-tight sm:text-[42px] sm:leading-[1.25] xl:text-[50px]">
+          <H className={as === "h1" ? "mt-6 text-[28px] font-black leading-[1.35] tracking-tight sm:text-[42px] sm:leading-[1.25] xl:text-[50px]" : "mt-5 text-[min(6.4vw,25px)] font-black leading-[1.4] tracking-tight sm:text-[34px] sm:leading-[1.3] xl:text-[40px]"}>
             <span className="whitespace-nowrap">入試まで、あと何点。</span>
             <br />
             <span className={`${mark} whitespace-nowrap`}>模試で測って、</span>
             <wbr />
             <span className={`${mark} whitespace-nowrap`}>きょうやることを決める。</span>
-          </h1>
+          </H>
           <p className="mt-6 max-w-[34em] text-[15px] leading-[1.85] text-[#3A3D55] sm:text-lg">
             入試の形の模試（オリジナル問題）を解くと、目標まであと何点か・どの大問・どの単元かが、作戦表になります。入試の日までの計画も作れます。模試・授業・最初の1週間の計画は無料です（2週目からの伴走は有料）。
           </p>

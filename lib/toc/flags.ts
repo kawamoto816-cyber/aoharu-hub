@@ -48,4 +48,11 @@ export const TOC_LIVE = {
    * もどすときは false に（/plus は管理者だけに見え、入口・料金の文・見守りコースと直前コースの受付は、前の形にもどる。お支払いずみの人の記録は、そのまま残る）。
    */
   plusRoom: true,
+  /**
+   * 表紙（/。ログインしていない人）を、新しい形に（2027-01-02 じゅんさんの依頼：「このページを最新状況に基づいて、最適化してください。
+   * 『人は何者にでもなれる。勉強をすべての人へ』をメインコピーにして」。docs/home-top.md）。
+   * true：components/landing/HomeTop.tsx（メインコピー → 入口6つ → 無料でひらいているもの → 総合型選抜 → 保護者の方へ・料金 → 先生の方へ）。
+   * false：前の表紙（components/landing/Landing.tsx。総合型選抜・学校推薦型選抜の添削が主役）。前の表紙は、/top/v2 でいつでも見られる。
+   */
+  homeMission: true,
 } as const;
