@@ -7,6 +7,7 @@ import { AIS, COURSE_NAME, COURSE_TOTAL, SOGO_TELL, SOGO_TOTAL, type AiKey } fro
 import { courseTitles } from "@/lib/juku/course-topics";
 import { KOKO_NAME, KOKO_TOTAL, kokoTitles } from "@/lib/juku/koko-course";
 import { KOU_ON } from "@/lib/juku/kou";
+import { KYOTSU_NAME, KYOTSU_TOTAL, kyotsuTitles } from "@/lib/juku/kyotsu-course";
 import { PICKER_GRADES, pickerData } from "@/lib/learn/picker";
 import type { StudentKadai } from "@/lib/team-pass/kadai";
 import { coversKyoka, coversSogo, type SeatRole } from "@/lib/team-pass/seats";
@@ -152,6 +153,40 @@ export function JukuHomeView({ state }: { state: JukuHomeState }) {
             </div>
             <CourseCarry course="koko" />
             <Link href="/juku/home/koko" className={sub}>
+              回の一覧を見る →
+            </Link>
+          </div>
+        </CourseStarted>
+      </section>
+      )}
+
+      {/* 共通テスト対策コース（2027-01-02）。公立高校と同じ出し方。始めていない人には、1行の入口だけ（高校生むけのため） */}
+      {kyoka && (
+      <section id="kyotsu" className={`${sec} scroll-mt-4`}>
+        <CourseStarted
+          course="kyotsu"
+          fallback={
+            <Link href="/juku/home/kyotsu" className="flex min-h-[56px] items-center justify-between gap-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-white px-4 py-2 text-[14.5px] font-black text-[#15172B] no-underline">
+              <span>
+                {KYOTSU_NAME}
+                <span className="ml-2 text-[12.5px] font-bold text-[#3A3D55]">高校生むけ・全{KYOTSU_TOTAL}回</span>
+              </span>
+              <span aria-hidden="true" className="flex-none text-[#1533B8]">
+                →
+              </span>
+            </Link>
+          }
+        >
+          <h2 className={h2}>
+            {KYOTSU_NAME} <span className="text-[14px] font-bold text-[#3A3D55]">全{KYOTSU_TOTAL}回</span>
+          </h2>
+          <div className={card}>
+            <p className="m-0 text-[13.5px] leading-relaxed text-[#3A3D55]">大学入学共通テストにむけて、模試・単元・過去問を、1回ずつ進めます。どの回をやるかは、先生が試験の日に合わせて決めます。</p>
+            <div className="mt-3">
+              <CourseNext sessions={kyotsuTitles()} base="/juku/home/kyotsu" course="kyotsu" />
+            </div>
+            <CourseCarry course="kyotsu" />
+            <Link href="/juku/home/kyotsu" className={sub}>
               回の一覧を見る →
             </Link>
           </div>

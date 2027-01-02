@@ -14,8 +14,8 @@ import { COURSES, type CourseKey } from "@/lib/juku/courses";
 // 送るのは、回の番号と日付だけ。書いた文章・AIとの対話・点数は、送らない。
 //   （書いた文章を送るのは、本人が「先生に見せる」を押したときだけ。それは別の部品 components/juku/CourseKou.tsx と、別の入口 /api/juku/course/kou）
 // 使う所：生徒の回ごとのページ（/juku/home/sogo/[no]）・一覧（/juku/home/sogo）・ホーム（/juku/home）と、先生のしおり（/juku/course/sogo）。
-// コースが2つになった（2027-01-02。公立高校対策コース /juku/home/koko）。どの部品も course を受け取る（言わなければ、総合型）。
-//   状態は、コースごとに別（印・並び・先生のチェック・端末の鍵。lib/juku/courses.ts）。入口は同じで、c=koko を付ける。
+// コースが3つになった（2027-01-02。公立高校対策コース /juku/home/koko・共通テスト対策コース /juku/home/kyotsu）。どの部品も course を受け取る（言わなければ、総合型）。
+//   状態は、コースごとに別（印・並び・先生のチェック・端末の鍵。lib/juku/courses.ts）。入口は同じで、c=koko・c=kyotsu を付ける。
 
 /** コードを入れていない人の印（端末だけ。コースごとの鍵は lib/juku/courses.ts。総合型は 2026-12-26 からの鍵をそのまま使う） */
 const localKey = (c: CourseKey) => COURSES[c].localKey;
@@ -180,7 +180,7 @@ function useCourse(c: CourseKey = "sogo") {
 
 const today = () => new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
 
-/** 先生が決めた計画の、日付と都道府県（公立高校対策コースの「入試まであと何日」components/juku/KokoMine.tsx が使う） */
+/** 先生が決めた計画の、日付と都道府県（「入試まであと何日」の components/juku/KokoMine.tsx・KyotsuMine.tsx が使う。都道府県は、公立高校だけ） */
 export function useCoursePlanInfo(course: CourseKey): { ready: boolean; exam: string | null; pref: string | null } {
   const s = useCourse(course);
   return { ready: s.ready, exam: s.course ? s.exam : null, pref: s.course ? s.pref : null };
@@ -313,7 +313,7 @@ export function CourseDoneMark({ no, course = "sogo" }: { no: number; course?: C
 
 /**
  * ホームに出す帯の出し分け：そのコースを始めている人（印が1つでもある・先生が日付を入れた）には children、まだの人には fallback。
- * 公立高校対策コースは中学3年生むけなので、始めていない人のホームでは、1行の入口だけにする。
+ * 公立高校対策コースは中学3年生むけ、共通テスト対策コースは高校生むけなので、始めていない人のホームでは、1行の入口だけにする。
  */
 export function CourseStarted({ course, children, fallback }: { course: CourseKey; children: ReactNode; fallback: ReactNode }) {
   const s = useCourse(course);

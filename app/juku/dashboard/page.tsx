@@ -571,6 +571,12 @@ export default async function JukuDashboardPage({
             公立高校対策コース（全24回）
           </Link>
           <Link
+            href="/juku/course/kyotsu"
+            className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2"
+          >
+            共通テスト対策コース（全23回）
+          </Link>
+          <Link
             href={`/juku/course/meibo?k=${encodeURIComponent(k!)}`}
             className="inline-flex min-h-[44px] items-center text-[14px] font-black text-[#1533B8] underline underline-offset-2"
           >

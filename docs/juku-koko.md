@@ -43,7 +43,7 @@
 
 - 生徒：一覧 `/juku/home/koko`（入試まであと何日・受ける都道府県の型の模試と県別ガイドへの道・あなたの並び・段階ごとの一覧）／回ごと `/juku/home/koko/<回>`（読む・知る → 解く → 先生と確かめる）／
   ホーム `/juku/home` の帯（始めていない人には、1行の入口だけ。中学3年生むけのため）
-- 先生：しおり `/juku/course/koko`（だれでも開ける。先生カードは見本3枚＝第2・4・17回）／コースの名簿 `/juku/course/meibo?k=<鍵>&c=koko`（タブで総合型と切りかえ）
+- 先生：しおり `/juku/course/koko`（だれでも開ける。先生カードは見本3枚＝第2・4・17回）／コースの名簿 `/juku/course/meibo?k=<鍵>&c=koko`（タブで、総合型・共通テストと切りかえ）
   - 名簿：きょう見るところ4つ（チェックまち・目安よりおくれ・7日以上止まっている・入試の日がまだ）／入試の日をまとめて入れる／生徒ごとに、入試の日・受ける都道府県・進め方
   - 生徒ごと（`&s=<番号>`）：回の並び・チェック表・先生カード（24枚）・ダッシュボードの生徒のページ（模試の点と単元の記録）への道
 
@@ -65,10 +65,11 @@
 ## ファイル
 
 - 中身：`lib/juku/koko-course.ts`（回）・`koko-plan.ts`（型と逆算）・`koko-teacher.ts`（先生カード24枚）・`koko-units.ts`（単元の一覧）・`koko-prefs.ts`（都道府県）
-- コースの一覧：`lib/juku/courses.ts`（総合型と公立高校。端末の鍵・型の名前・呼び方）
+- コースの一覧：`lib/juku/courses.ts`（総合型・公立高校・共通テスト。端末の鍵・型の名前・呼び方）
 - 置き場：`lib/team-pass/course-store.ts`（どの関数も、コースを受け取る。言わなければ総合型）
 - 生徒の部品：`components/juku/CourseCheck.tsx`（コースごとに別の状態）・`KokoMine.tsx`
-- 先生の部品：`components/juku/CourseTeacherForms.tsx` の `KokoPlanForm`・`KokoPlanAllForm`／名簿の中身 `app/juku/course/meibo/koko-view.tsx`
+- 先生の部品：`components/juku/CourseTeacherForms.tsx` の `KokoPlanForm`・`KokoPlanAllForm`／名簿の中身 `app/juku/course/meibo/exam-view.tsx`
+  （2693 で、共通テスト対策コースと同じ画面にした。前の名前は `koko-view.tsx`。コースごとのちがいは `lib/juku/exam-kit.ts`。置き場の関数は `setExamPlan` などになり、`setKokoPlan` は公立高校の入口として残してある）
 
 ## 確かめ
 
@@ -80,4 +81,4 @@
 - 模試の点を、大問ごと・単元ごとに先生に届ける（いまは、合計の点と単元模試の記録まで）。
 - 名簿に、5教科の点・目標との差・弱い単元を出す。弱い単元を、1回の操作で課題に出す。
 - 目標の合計点を入れる欄。
-- 共通テスト対策コース（同じ形で作る。じゅんさんの依頼 2027-01-02）。
+- （共通テスト対策コースは、2693 で作った。`docs/juku-kyotsu.md`）

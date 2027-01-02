@@ -1,8 +1,9 @@
 import { getSupabaseAdmin } from "@/lib/aoharu-entitlements/supabase/client";
 import { isCourseType, isDay, type CourseType, type DoneMap } from "@/lib/juku/course-plan";
 import { isMark, type Mark } from "@/lib/juku/course-teacher";
-import { COURSES, type CourseKey } from "@/lib/juku/courses";
+import { COURSES, type CourseKey, type ExamCourseKey } from "@/lib/juku/courses";
 import { isKokoType, type KokoType } from "@/lib/juku/koko-plan";
+import { isKyotsuType, type KyotsuType } from "@/lib/juku/kyotsu-plan";
 import { getSetting, setSetting } from "@/lib/social/store";
 import { dropKouOfCode, dropKouOfUser } from "./kou-store";
 import { courseOpen, type TeamPass } from "./store";
@@ -18,12 +19,13 @@ import { courseOpen, type TeamPass } from "./store";
 //   kou … 教室が「使う」を入れた日。of[userId].kouOk … 先生が、その生徒の保護者の方の同意を確かめた日。
 //   下書きの本文は、ここには入れない（lib/team-pass/kou-store.ts の、1つずつの行）。
 
-// コースが2つになった（2027-01-02。公立高校対策コース）。鍵は、コースごとに分ける：
+// コースが3つになった（2027-01-02。公立高校対策コース・共通テスト対策コース）。鍵は、コースごとに分ける：
 //   総合型選抜・推薦 … juku_course:<userId>・team_pass_course:<CODE>（前からの鍵を、そのまま使う）
 //   公立高校       … juku_course_koko:<userId>・team_pass_course_koko:<CODE>
+//   共通テスト     … juku_course_kyotsu:<userId>・team_pass_course_kyotsu:<CODE>（2027-01-02。公立高校と同じ形）
 // どの関数も、コースを言わなければ、総合型（前からある呼び出しを、そのまま通すため）。
-const DONE_HEAD: Record<CourseKey, string> = { sogo: "juku_course:", koko: "juku_course_koko:" };
-const BOOK_HEAD: Record<CourseKey, string> = { sogo: "team_pass_course:", koko: "team_pass_course_koko:" };
+const DONE_HEAD: Record<CourseKey, string> = { sogo: "juku_course:", koko: "juku_course_koko:", kyotsu: "juku_course_kyotsu:" };
+const BOOK_HEAD: Record<CourseKey, string> = { sogo: "team_pass_course:", koko: "team_pass_course_koko:", kyotsu: "team_pass_course_kyotsu:" };
 const DONE_KEY = (userId: string, course: CourseKey = "sogo") => `${DONE_HEAD[course]}${userId}`;
 const BOOK_KEY = (code: string, course: CourseKey = "sogo") => `${BOOK_HEAD[course]}${code}`;
 
@@ -212,7 +214,7 @@ export async function setCoursePlan(
 
 /** チェックを読み書きするときの、コースごとの名簿の形（総合型も公立高校も、of[userId].checks にチェックが入る） */
 type AnyBook = { of: Record<string, { checks?: Record<string, CourseCheck> }> };
-const readBook = (code: string, course: CourseKey): Promise<AnyBook> => (course === "koko" ? getKokoBook(code) : getCourseBook(code));
+const readBook = (code: string, course: CourseKey): Promise<AnyBook> => (course === "sogo" ? getCourseBook(code) : getExamBook(code, course));
 const writeBook = (code: string, course: CourseKey, book: AnyBook) => setSetting(BOOK_KEY(code, course), JSON.stringify(book));
 
 /** 先生が、その回のチェック表に印をつける */
@@ -248,16 +250,16 @@ export async function clearCourseCheck(pass: TeamPass, input: { no: unknown; nam
   await writeBook(pass.code, course, { ...book, of: { ...book.of, [u]: entry } });
 }
 
-// ---- 公立高校対策コース：先生が決めるもの（2027-01-02。型と逆算は lib/juku/koko-plan.ts） ----
+// ---- 試験の日から逆算するコース（公立高校・共通テスト）：先生が決めるもの（2027-01-02。型と逆算は lib/juku/koko-plan.ts・kyotsu-plan.ts） ----
 
 export interface KokoEntry {
   /** 進め方。無ければ、おまかせ（入試の日から決める） */
   type?: KokoType;
   /** 計画を数えはじめた日 */
   start?: string;
-  /** 入試（学力検査）の日 */
+  /** 入試（学力検査）の日。共通テスト対策コースでは、共通テストの日（1日め） */
   exam?: string;
-  /** 受ける都道府県（lib/exam/koko の slug。生徒のページで、県別ガイドと県の型の模試への道を出すのに使う） */
+  /** 受ける都道府県（lib/exam/koko の slug。生徒のページで、県別ガイドと県の型の模試への道を出すのに使う）。公立高校だけ */
   pref?: string;
   /** 回の番号 → 先生のチェック */
   checks?: Record<string, CourseCheck>;
@@ -267,43 +269,53 @@ export interface KokoBook {
   of: Record<string, KokoEntry>;
 }
 
-const isPrefSlug = (v: unknown): v is string => typeof v === "string" && /^[a-z]{3,12}$/.test(v);
+/** 共通テスト対策コースの名簿（形は、公立高校と同じ。都道府県は使わない） */
+export type KyotsuEntry = Omit<KokoEntry, "type" | "pref"> & { type?: KyotsuType };
+export type ExamEntry = KokoEntry | KyotsuEntry;
 
-function cleanKokoEntry(v: unknown): KokoEntry {
+const isPrefSlug = (v: unknown): v is string => typeof v === "string" && /^[a-z]{3,12}$/.test(v);
+/** そのコースの、進め方の型か（鍵の名前は同じでも、コースごとに確かめる） */
+const isExamType = (v: unknown, course: ExamCourseKey): v is KokoType => (course === "koko" ? isKokoType(v) : isKyotsuType(v));
+/** そのコースの、試験の日の呼び方（入力のまちがいを伝える文に使う） */
+const examWord = (course: ExamCourseKey) => COURSES[course].dateWord;
+
+function cleanExamEntry(v: unknown, course: ExamCourseKey): KokoEntry {
   const e = (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
   const out: KokoEntry = {};
-  if (isKokoType(e.type)) out.type = e.type;
+  if (isExamType(e.type, course)) out.type = e.type;
   if (isDay(e.start)) out.start = e.start;
   if (isDay(e.exam)) out.exam = e.exam;
-  if (isPrefSlug(e.pref)) out.pref = e.pref;
-  const checks = cleanChecks(e.checks, "koko");
+  if (course === "koko" && isPrefSlug(e.pref)) out.pref = e.pref;
+  const checks = cleanChecks(e.checks, course);
   if (checks) out.checks = checks;
   return out;
 }
 
-export async function getKokoBook(code: string): Promise<KokoBook> {
-  const raw = await getSetting(BOOK_KEY(code, "koko"));
+/** そのコースの名簿を読む（形のおかしいものは落とす） */
+export async function getExamBook(code: string, course: ExamCourseKey): Promise<KokoBook> {
+  const raw = await getSetting(BOOK_KEY(code, course));
   if (!raw) return { of: {} };
   try {
     const v = JSON.parse(raw) as { of?: unknown };
     const of: Record<string, KokoEntry> = {};
-    for (const [u, e] of Object.entries(v.of && typeof v.of === "object" ? (v.of as Record<string, unknown>) : {})) of[u] = cleanKokoEntry(e);
+    for (const [u, e] of Object.entries(v.of && typeof v.of === "object" ? (v.of as Record<string, unknown>) : {})) of[u] = cleanExamEntry(e, course);
     return { of };
   } catch {
     return { of: {} };
   }
 }
+export const getKokoBook = (code: string): Promise<KokoBook> => getExamBook(code, "koko");
 
-/** 入力から、進め方・入試の日・都道府県を読む（形がおかしければ止める） */
-function kokoInput(input: { type: unknown; exam: unknown; pref: unknown }): { type?: KokoType; exam?: string; pref?: string } {
+/** 入力から、進め方・試験の日・都道府県を読む（形がおかしければ止める） */
+function examInput(input: { type: unknown; exam: unknown; pref?: unknown }, course: ExamCourseKey): { type?: KokoType; exam?: string; pref?: string } {
   const t = input.type === "" || input.type === null || input.type === undefined ? undefined : input.type;
-  if (t !== undefined && !isKokoType(t)) throw new CourseError("進め方を、えらび直してください。");
-  const p = input.pref === "" || input.pref === null || input.pref === undefined ? undefined : input.pref;
+  if (t !== undefined && !isExamType(t, course)) throw new CourseError("進め方を、えらび直してください。");
+  const p = course !== "koko" || input.pref === "" || input.pref === null || input.pref === undefined ? undefined : input.pref;
   if (p !== undefined && !isPrefSlug(p)) throw new CourseError("都道府県を、えらび直してください。");
-  return { type: t, exam: dayOrEmpty(input.exam, "入試の日"), pref: p };
+  return { type: t, exam: dayOrEmpty(input.exam, examWord(course)), pref: p };
 }
 
-/** 前の計画と、新しい入力から、その生徒の計画を作る。進め方か入試の日を変えたとき・redo のときは、きょうから数え直す */
+/** 前の計画と、新しい入力から、その生徒の計画を作る。進め方か試験の日を変えたとき・redo のときは、きょうから数え直す */
 function kokoNext(prev: KokoEntry, v: { type?: KokoType; exam?: string; pref?: string }, redo: boolean, today: string): KokoEntry {
   const next: KokoEntry = { ...(prev.checks ? { checks: prev.checks } : {}) };
   if (v.type) next.type = v.type;
@@ -315,28 +327,30 @@ function kokoNext(prev: KokoEntry, v: { type?: KokoType; exam?: string; pref?: s
   return next;
 }
 
-/** 先生が、その生徒の入試の日・進め方・都道府県を決める */
-export async function setKokoPlan(
+/** 先生が、その生徒の試験の日・進め方（公立高校は、都道府県も）を決める */
+export async function setExamPlan(
   pass: TeamPass,
-  input: { no: unknown; name: unknown; type: unknown; exam: unknown; pref: unknown; redo?: unknown },
+  input: { no: unknown; name: unknown; type: unknown; exam: unknown; pref?: unknown; redo?: unknown },
   today: string,
+  course: ExamCourseKey,
 ): Promise<KokoEntry> {
   const u = userOf(pass, input.no, input.name);
-  const v = kokoInput(input);
-  const book = await getKokoBook(pass.code);
+  const v = examInput(input, course);
+  const book = await getExamBook(pass.code, course);
   const next = kokoNext(book.of[u] ?? {}, v, input.redo === true, today);
-  await writeBook(pass.code, "koko", { ...book, of: { ...book.of, [u]: next } });
+  await writeBook(pass.code, course, { ...book, of: { ...book.of, [u]: next } });
   return next;
 }
+export const setKokoPlan = (pass: TeamPass, input: { no: unknown; name: unknown; type: unknown; exam: unknown; pref: unknown; redo?: unknown }, today: string): Promise<KokoEntry> => setExamPlan(pass, input, today, "koko");
 
 /**
- * 先生が、名簿の全員に、同じ入試の日・進め方・都道府県をまとめて入れる（同じ都道府県を受ける教室が多いので）。
- * over が true でなければ、入試の日がまだ入っていない生徒にだけ入れる（先に決めた生徒の分は、変えない）。入れた人数を返す。
+ * 先生が、名簿の全員に、同じ試験の日・進め方（公立高校は、都道府県も）をまとめて入れる。
+ * over が true でなければ、試験の日がまだ入っていない生徒にだけ入れる（先に決めた生徒の分は、変えない）。入れた人数を返す。
  */
-export async function setKokoPlanAll(pass: TeamPass, input: { type: unknown; exam: unknown; pref: unknown; over?: unknown }, today: string): Promise<number> {
-  const v = kokoInput(input);
-  if (!v.exam) throw new CourseError("入試の日を、入れてください。");
-  const book = await getKokoBook(pass.code);
+export async function setExamPlanAll(pass: TeamPass, input: { type: unknown; exam: unknown; pref?: unknown; over?: unknown }, today: string, course: ExamCourseKey): Promise<number> {
+  const v = examInput(input, course);
+  if (!v.exam) throw new CourseError(`${examWord(course)}を、入れてください。`);
+  const book = await getExamBook(pass.code, course);
   const of = { ...book.of };
   let n = 0;
   for (const m of courseMembers(pass)) {
@@ -345,9 +359,10 @@ export async function setKokoPlanAll(pass: TeamPass, input: { type: unknown; exa
     of[m.userId] = kokoNext(prev, v, false, today);
     n++;
   }
-  if (n) await writeBook(pass.code, "koko", { ...book, of });
+  if (n) await writeBook(pass.code, course, { ...book, of });
   return n;
 }
+export const setKokoPlanAll = (pass: TeamPass, input: { type: unknown; exam: unknown; pref: unknown; over?: unknown }, today: string): Promise<number> => setExamPlanAll(pass, input, today, "koko");
 
 // ---- 下書きを先生に見せる（lib/juku/kou.ts。全体のスイッチ TOC_LIVE.jukuKou が入っているときだけ、入口から呼ばれる） ----
 

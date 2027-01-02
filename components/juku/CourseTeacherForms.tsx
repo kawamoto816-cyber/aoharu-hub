@@ -4,14 +4,16 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { COURSE_TYPE_KEYS, COURSE_TYPES } from "@/lib/juku/course-plan";
 import { MARKS, type Mark } from "@/lib/juku/course-teacher";
-import type { CourseKey } from "@/lib/juku/courses";
+import type { CourseKey, ExamCourseKey } from "@/lib/juku/courses";
 import { KOKO_TYPE_KEYS, KOKO_TYPES } from "@/lib/juku/koko-plan";
+import { KYOTSU_TYPE_KEYS, KYOTSU_TYPES } from "@/lib/juku/kyotsu-plan";
 
 // コースの名簿（/juku/course/meibo）で、先生が使う入力欄（2027-01-02）。
 //   CoursePlanForm  … その生徒の方式・出願の締切・試験の日を決める。
 //   CourseCheckForm … その回のチェック表の3つに印をつけ、「次に直す1点」をえらぶ（course で、どのコースのチェックかを言う。言わなければ総合型）。
-//   KokoPlanForm    … 公立高校対策コース：その生徒の入試の日・受ける都道府県・進め方を決める。
-//   KokoPlanAllForm … 公立高校対策コース：名簿の全員に、同じものをまとめて入れる。
+//   KokoPlanForm    … 公立高校対策コース・共通テスト対策コース：その生徒の試験の日・進め方（公立高校は、受ける都道府県も）を決める。
+//   KokoPlanAllForm … 同じ2つのコース：名簿の全員に、同じものをまとめて入れる。
+//     どちらも course で、コースを言う（言わなければ、公立高校）。言葉と型は、下の EXAM_FORM。
 //   KouSwitchForm   … 「下書きを先生に見せる」を、教室で使う・やめる（ダッシュボード。管理用のURLだけ）。
 //   KouOkForm       … その生徒の「保護者の方の同意」を入れる・切る（コースの名簿の、生徒ごとのページ）。
 //     下の2つは、全体のスイッチ（TOC_LIVE.jukuKou）が入っているときだけ、ページが出す。決まりは lib/juku/kou.ts。
@@ -264,8 +266,25 @@ export function CourseCheckForm({
   );
 }
 
-/** 公立高校対策コースの計画の欄（生徒ごと・全員まとめて、の両方で使う） */
+/** 試験の日から逆算するコース（公立高校・共通テスト）の、欄の言葉と型 */
+const EXAM_FORM: Record<ExamCourseKey, { /** 欄の名前 */ dateLabel: string; /** 文の中での呼び方 */ date: string; note: string; types: { key: string; name: string; n: number }[] }> = {
+  koko: {
+    dateLabel: "入試（学力検査）の日",
+    date: "入試の日",
+    note: "入試の日を入れると、回ごとの目安の日が出ます。日にちは、教育委員会の資料で確かめたものを入れてください。「おまかせ」は、入試までの週の数で決まります（17週以上＝じっくり・8〜16週＝標準・8週未満＝直前）。",
+    types: KOKO_TYPE_KEYS.map((key) => ({ key, name: KOKO_TYPES[key].name, n: KOKO_TYPES[key].order.length })),
+  },
+  kyotsu: {
+    dateLabel: "共通テストの日（1日め）",
+    date: "共通テストの日",
+    note: "共通テストの日（1日め）を入れると、回ごとの目安の日が出ます。日にちは、大学入試センターの発表で確かめたものを入れてください。「おまかせ」は、試験までの週の数で決まります（17週以上＝じっくり・8〜16週＝標準・8週未満＝直前）。",
+    types: KYOTSU_TYPE_KEYS.map((key) => ({ key, name: KYOTSU_TYPES[key].name, n: KYOTSU_TYPES[key].order.length })),
+  },
+};
+
+/** 試験の日から逆算するコースの計画の欄（生徒ごと・全員まとめて、の両方で使う）。prefs が無ければ、都道府県の欄は出さない */
 function KokoFields({
+  course,
   exam,
   pref,
   type,
@@ -274,39 +293,43 @@ function KokoFields({
   onPref,
   onType,
 }: {
+  course: ExamCourseKey;
   exam: string;
   pref: string;
   type: string;
-  prefs: { slug: string; name: string }[];
+  prefs?: { slug: string; name: string }[];
   onExam: (v: string) => void;
   onPref: (v: string) => void;
   onType: (v: string) => void;
 }) {
   const label = "flex min-w-0 max-w-full flex-col gap-0.5 text-[12.5px] font-black";
+  const f = EXAM_FORM[course];
   return (
     <>
       <label className={label}>
-        入試（学力検査）の日
+        {f.dateLabel}
         <input type="date" value={exam} onChange={(ev) => onExam(ev.target.value)} className={field} />
       </label>
-      <label className={label}>
-        受ける都道府県
-        <select value={pref} onChange={(ev) => onPref(ev.target.value)} className={field}>
-          <option value="">えらばない</option>
-          {prefs.map((p) => (
-            <option key={p.slug} value={p.slug}>
-              {p.name}
-            </option>
-          ))}
-        </select>
-      </label>
+      {prefs && (
+        <label className={label}>
+          受ける都道府県
+          <select value={pref} onChange={(ev) => onPref(ev.target.value)} className={field}>
+            <option value="">えらばない</option>
+            {prefs.map((p) => (
+              <option key={p.slug} value={p.slug}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <label className={label}>
         進め方
         <select value={type} onChange={(ev) => onType(ev.target.value)} className={field}>
-          <option value="">おまかせ（入試の日から決める）</option>
-          {KOKO_TYPE_KEYS.map((key) => (
-            <option key={key} value={key}>
-              {KOKO_TYPES[key].name}（全{KOKO_TYPES[key].order.length}回）
+          <option value="">おまかせ（{f.date}から決める）</option>
+          {f.types.map((t) => (
+            <option key={t.key} value={t.key}>
+              {t.name}（全{t.n}回）
             </option>
           ))}
         </select>
@@ -315,10 +338,27 @@ function KokoFields({
   );
 }
 
-const KOKO_PLAN_NOTE = "入試の日を入れると、回ごとの目安の日が出ます。日にちは、教育委員会の資料で確かめたものを入れてください。「おまかせ」は、入試までの週の数で決まります（17週以上＝じっくり・8〜16週＝標準・8週未満＝直前）。";
-
-/** 公立高校対策コース：その生徒の入試の日・受ける都道府県・進め方を決める */
-export function KokoPlanForm({ k, no, name, type, exam, pref, prefs }: { k: string; no: number; name: string; type: string; exam: string; pref: string; /** えらべる都道府県 */ prefs: { slug: string; name: string }[] }) {
+/** 公立高校対策コース・共通テスト対策コース：その生徒の試験の日・進め方（公立高校は、受ける都道府県も）を決める */
+export function KokoPlanForm({
+  k,
+  no,
+  name,
+  type,
+  exam,
+  pref = "",
+  prefs,
+  course = "koko",
+}: {
+  k: string;
+  no: number;
+  name: string;
+  type: string;
+  exam: string;
+  pref?: string;
+  /** えらべる都道府県（公立高校だけ。無ければ、欄を出さない） */
+  prefs?: { slug: string; name: string }[];
+  course?: ExamCourseKey;
+}) {
   const router = useRouter();
   const [t, setT] = useState(type);
   const [e, setE] = useState(exam);
@@ -331,7 +371,7 @@ export function KokoPlanForm({ k, no, name, type, exam, pref, prefs }: { k: stri
     setBusy(true);
     setMsg("");
     setSaved(false);
-    const err = await post({ k, c: "koko", action: "plan", no, name, type: t, exam: e, pref: p, redo });
+    const err = await post({ k, c: course, action: "plan", no, name, type: t, exam: e, pref: p, redo });
     setBusy(false);
     if (err) setMsg(err);
     else {
@@ -349,12 +389,12 @@ export function KokoPlanForm({ k, no, name, type, exam, pref, prefs }: { k: stri
       className="grid grid-cols-[minmax(0,1fr)] gap-2"
     >
       <div className="flex min-w-0 flex-wrap items-end gap-x-3 gap-y-2">
-        <KokoFields exam={e} pref={p} type={t} prefs={prefs} onExam={setE} onPref={setP} onType={setT} />
+        <KokoFields course={course} exam={e} pref={p} type={t} prefs={prefs} onExam={setE} onPref={setP} onType={setT} />
         <button type="submit" disabled={busy} className={primary}>
           {busy ? "保存中…" : "保存する"}
         </button>
       </div>
-      <p className="m-0 text-[12px] leading-relaxed text-[#5A5D75]">{KOKO_PLAN_NOTE}</p>
+      <p className="m-0 text-[12px] leading-relaxed text-[#5A5D75]">{EXAM_FORM[course].note}</p>
       {exam && (
         <p className="m-0">
           <button type="button" disabled={busy} onClick={() => void save(true)} className={quiet}>
@@ -377,9 +417,22 @@ export function KokoPlanForm({ k, no, name, type, exam, pref, prefs }: { k: stri
   );
 }
 
-/** 公立高校対策コース：名簿の全員に、同じ入試の日・都道府県・進め方をまとめて入れる */
-export function KokoPlanAllForm({ k, prefs, people, empty }: { k: string; prefs: { slug: string; name: string }[]; /** 名簿の人数 */ people: number; /** 入試の日がまだの人数 */ empty: number }) {
+/** 公立高校対策コース・共通テスト対策コース：名簿の全員に、同じ試験の日・進め方（公立高校は、都道府県も）をまとめて入れる */
+export function KokoPlanAllForm({
+  k,
+  prefs,
+  people,
+  empty,
+  course = "koko",
+}: {
+  k: string;
+  prefs?: { slug: string; name: string }[];
+  /** 名簿の人数 */ people: number;
+  /** 試験の日がまだの人数 */ empty: number;
+  course?: ExamCourseKey;
+}) {
   const router = useRouter();
+  const word = EXAM_FORM[course].date;
   const [t, setT] = useState("");
   const [e, setE] = useState("");
   const [p, setP] = useState("");
@@ -390,18 +443,18 @@ export function KokoPlanAllForm({ k, prefs, people, empty }: { k: string; prefs:
 
   async function save() {
     if (!e) {
-      setMsg("入試の日を、入れてください。");
+      setMsg(`${word}を、入れてください。`);
       return;
     }
     setBusy(true);
     setMsg("");
     setSaved("");
     try {
-      const res = await fetch("/api/juku/dashboard-course", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ k, c: "koko", action: "planAll", type: t, exam: e, pref: p, over }) });
+      const res = await fetch("/api/juku/dashboard-course", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ k, c: course, action: "planAll", type: t, exam: e, pref: p, over }) });
       const j = (await res.json().catch(() => null)) as { count?: number; message?: string } | null;
       if (!res.ok) setMsg(j?.message || "保存できませんでした。少し時間をおいて、もう一度お試しください。");
       else {
-        setSaved(j?.count ? `${j.count}人に入れました。` : "入れる生徒さんが、いませんでした（全員、入試の日が決めてあります）。");
+        setSaved(j?.count ? `${j.count}人に入れました。` : `入れる生徒さんが、いませんでした（全員、${word}が決めてあります）。`);
         router.refresh();
       }
     } catch {
@@ -420,18 +473,18 @@ export function KokoPlanAllForm({ k, prefs, people, empty }: { k: string; prefs:
       className="grid grid-cols-[minmax(0,1fr)] gap-2"
     >
       <div className="flex min-w-0 flex-wrap items-end gap-x-3 gap-y-2">
-        <KokoFields exam={e} pref={p} type={t} prefs={prefs} onExam={setE} onPref={setP} onType={setT} />
+        <KokoFields course={course} exam={e} pref={p} type={t} prefs={prefs} onExam={setE} onPref={setP} onType={setT} />
       </div>
       <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-[13px] font-bold">
         <input type="checkbox" checked={over} onChange={(ev) => setOver(ev.target.checked)} className="h-5 w-5 flex-none accent-[#1533B8]" />
-        <span>入試の日を決めてある生徒さんの分も、入れ直す</span>
+        <span>{word}を決めてある生徒さんの分も、入れ直す</span>
       </label>
       <p className="m-0">
         <button type="submit" disabled={busy} className={primary}>
-          {busy ? "保存中…" : over ? `名簿の${people}人に入れる` : `入試の日がまだの${empty}人に入れる`}
+          {busy ? "保存中…" : over ? `名簿の${people}人に入れる` : `${word}がまだの${empty}人に入れる`}
         </button>
       </p>
-      <p className="m-0 text-[12px] leading-relaxed text-[#5A5D75]">{KOKO_PLAN_NOTE}</p>
+      <p className="m-0 text-[12px] leading-relaxed text-[#5A5D75]">{EXAM_FORM[course].note}</p>
       {msg && (
         <p role="alert" className="m-0 text-[13px] font-bold text-[#B42318]">
           {msg}

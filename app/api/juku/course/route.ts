@@ -2,10 +2,11 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getCurrentUserId } from "@/lib/aoharu-entitlements";
 import { buildPlan, jstToday } from "@/lib/juku/course-plan";
-import { courseKeyOf, type CourseKey } from "@/lib/juku/courses";
+import { courseKeyOf, isExamCourse, type CourseKey } from "@/lib/juku/courses";
 import { buildKokoPlan } from "@/lib/juku/koko-plan";
+import { buildKyotsuPlan } from "@/lib/juku/kyotsu-plan";
 import { KOU_ON, kouDay } from "@/lib/juku/kou";
-import { getCourseBook, getKokoBook, isSessionNo, loadCourseDone, mergeCourseDone, setCourseDone } from "@/lib/team-pass/course-store";
+import { getCourseBook, getExamBook, isSessionNo, loadCourseDone, mergeCourseDone, setCourseDone } from "@/lib/team-pass/course-store";
 import { loadKouOfUser } from "@/lib/team-pass/kou-store";
 import { coversKyoka, coversSogo } from "@/lib/team-pass/seats";
 import { courseOpen, roleOf, type TeamPass } from "@/lib/team-pass/store";
@@ -30,16 +31,17 @@ import { teamPassOf } from "@/lib/team-pass/test-scores";
 //   印がサーバーに残るのは、教科の記録が出る席の人（教科の席・両方の席・コースの席・先生・席の種類がないコードの全員）。
 //   先生が決めた入試の日・進め方・都道府県・チェックを返すのは、コースの名簿に入っている人だけ（総合型と同じ決まり）。
 //   返す形は総合型と同じ（apply は null。exam＝入試の日、pref＝受ける都道府県）。
+// 共通テスト対策コース（2027-01-02）は、c=kyotsu。決まりは公立高校と同じ（exam＝共通テストの日。pref は、いつも null）。
 export const dynamic = "force-dynamic";
 
 const headers = { "Cache-Control": "no-store" };
 
-/** そのコースの印を、サーバーに残す人か（総合型＝総合型選抜の記録が出る席／公立高校＝教科の記録が出る席） */
+/** そのコースの印を、サーバーに残す人か（総合型＝総合型選抜の記録が出る席／公立高校・共通テスト＝教科の記録が出る席） */
 async function member(userId: string, c: CourseKey = "sogo"): Promise<TeamPass | null> {
   const pass = await teamPassOf(userId);
   if (!pass) return null;
   const role = roleOf(pass, userId);
-  return (c === "koko" ? coversKyoka(role) : coversSogo(role)) ? pass : null;
+  return (isExamCourse(c) ? coversKyoka(role) : coversSogo(role)) ? pass : null;
 }
 
 const whoOf = (userId: string) => createHash("sha256").update(`juku-course:${userId}`).digest("hex").slice(0, 12);
@@ -53,10 +55,10 @@ export async function GET(req: Request) {
     if (!pass) return NextResponse.json({ ok: true, member: false }, { headers });
     const today = jstToday();
     const course = courseOpen(pass, userId);
-    if (c === "koko") {
-      const [doneMap, book] = await Promise.all([loadCourseDone([userId], today, "koko"), course ? getKokoBook(pass.code) : null]);
+    if (isExamCourse(c)) {
+      const [doneMap, book] = await Promise.all([loadCourseDone([userId], today, c), course ? getExamBook(pass.code, c) : null]);
       const e = book?.of[userId] ?? {};
-      const plan = buildKokoPlan({ type: e.type ?? null, start: e.start ?? today, exam: e.exam ?? null });
+      const plan = (c === "koko" ? buildKokoPlan : buildKyotsuPlan)({ type: e.type ?? null, start: e.start ?? today, exam: e.exam ?? null });
       return NextResponse.json(
         { ok: true, member: true, course, who: whoOf(userId), done: doneMap.get(userId) ?? {}, type: plan.type, apply: null, exam: e.exam ?? null, pref: e.pref ?? null, plan: plan.rows, checks: e.checks ?? {} },
         { headers },

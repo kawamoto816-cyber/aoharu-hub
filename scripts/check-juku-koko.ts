@@ -153,15 +153,20 @@ ok(COURSES.sogo.localKey === "juku_course_sogo_v1" && COURSES.sogo.cachePrefix =
 // ---- 9. 席の決まり・入口（コードの形） ----
 {
   const api = read("app/api/juku/course/route.ts");
-  ok(api.includes('c === "koko" ? coversKyoka(role) : coversSogo(role)'), "生徒の入口：公立高校は、教科の記録が出る席の人の印を残す");
-  ok(api.includes('course ? getKokoBook(pass.code) : null'), "生徒の入口：先生が決めたものを返すのは、コースの名簿に入っている人だけ");
+  ok(api.includes("isExamCourse(c) ? coversKyoka(role) : coversSogo(role)"), "生徒の入口：公立高校（と共通テスト）は、教科の記録が出る席の人の印を残す");
+  ok(api.includes("course ? getExamBook(pass.code, c) : null"), "生徒の入口：先生が決めたものを返すのは、コースの名簿に入っている人だけ");
+  ok(api.includes('(c === "koko" ? buildKokoPlan : buildKyotsuPlan)'), "生徒の入口：逆算は、コースごとの型で計算する");
   const teacher = read("app/api/juku/dashboard-course/route.ts");
-  ok(teacher.includes('if (c === "koko")') && teacher.includes("getKokoPref(b.pref)") && teacher.includes("setKokoPlanAll"), "先生の入口：公立高校の計画（生徒ごと・まとめて）と、都道府県の確かめ");
+  ok(teacher.includes("if (isExamCourse(c))") && teacher.includes('c === "koko" && typeof b.pref === "string"') && teacher.includes("getKokoPref(b.pref)") && teacher.includes("setExamPlanAll(pass,") && teacher.includes("setExamPlan(pass,"), "先生の入口：公立高校の計画（生徒ごと・まとめて）と、都道府県の確かめ（都道府県は、公立高校だけ）");
   const store = read("lib/team-pass/course-store.ts");
   ok(store.includes('sogo: "juku_course:", koko: "juku_course_koko:"') && store.includes('sogo: "team_pass_course:", koko: "team_pass_course_koko:"'), "置き場：鍵は、コースごとに別（総合型は前からの鍵）");
-  ok(/export async function setKokoPlan\([\s\S]*?const u = userOf\(pass, input\.no, input\.name\);/.test(store) && store.includes("for (const m of courseMembers(pass))"), "置き場：先生が計画を入れられるのは、コースの名簿の人だけ");
-  const view = read("app/juku/course/meibo/koko-view.tsx");
-  ok(view.includes("const members = courseMembers(pass);") && view.includes('loadCourseDone(members.map((m) => m.userId), today, "koko")'), "名簿：出るのは、コースの名簿の人（コースの席・席の種類がないコード）");
+  ok(/export async function setExamPlan\([\s\S]*?const u = userOf\(pass, input\.no, input\.name\);/.test(store) && store.includes("for (const m of courseMembers(pass))"), "置き場：先生が計画を入れられるのは、コースの名簿の人だけ");
+  ok(store.includes('=> setExamPlan(pass, input, today, "koko")') && store.includes('=> setExamPlanAll(pass, input, today, "koko")') && store.includes('=> getExamBook(code, "koko")'), "置き場：前からの名前（setKokoPlan など）は、公立高校の入口として残す");
+  const view = read("app/juku/course/meibo/exam-view.tsx");
+  ok(view.includes("const members = courseMembers(pass);") && view.includes("loadCourseDone(members.map((m) => m.userId), today, course)"), "名簿：出るのは、コースの名簿の人（コースの席・席の種類がないコード）");
+  ok(view.includes('course === "koko" ? kokoPrefList()') || /const prefs = course === "koko"/.test(view), "名簿：都道府県の欄は、公立高校だけ");
+  const page = read("app/juku/course/meibo/page.tsx");
+  ok(page.includes("if (isExamCourse(course))") && page.includes("<ExamMeibo"), "名簿のページ：試験の日から逆算するコースは、同じ画面で出す");
   for (const p of ["app/juku/home/koko/page.tsx", "app/juku/home/koko/[no]/page.tsx", "components/juku/KokoMine.tsx"]) {
     const src = read(p).replace(/\/\/.*$/gm, "");
     ok(!/\d円|税込|の席|SEATS/.test(src), `生徒のページ ${p}：値段・席の名前が無い`);

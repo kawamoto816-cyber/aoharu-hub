@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { getKokoPref } from "@/lib/exam/koko";
 import { jstToday } from "@/lib/juku/course-plan";
-import { courseKeyOf } from "@/lib/juku/courses";
+import { courseKeyOf, isExamCourse } from "@/lib/juku/courses";
 import { KOU_ON } from "@/lib/juku/kou";
 import { getTeamAccess } from "@/lib/team-pass/access";
-import { clearCourseCheck, CourseError, setCourseCheck, setCoursePlan, setKokoPlan, setKokoPlanAll, setKouOk, setKouSwitch } from "@/lib/team-pass/course-store";
+import { clearCourseCheck, CourseError, setCourseCheck, setCoursePlan, setExamPlan, setExamPlanAll, setKouOk, setKouSwitch } from "@/lib/team-pass/course-store";
 
 // POST /api/juku/dashboard-course：先生が、コースの名簿で決めること（2027-01-02）。
 //   { k, action: "plan", no, name, type, apply, exam, redo? } … その生徒の方式・出願の締切・試験の日（redo: true で、きょうから数え直す）
@@ -17,6 +17,7 @@ import { clearCourseCheck, CourseError, setCourseCheck, setCoursePlan, setKokoPl
 //   { k, c: "koko", action: "plan", no, name, type, exam, pref, redo? } … その生徒の進め方（空＝おまかせ）・入試の日・受ける都道府県
 //   { k, c: "koko", action: "planAll", type, exam, pref, over? } … 名簿の全員に、同じものをまとめて入れる（over が無ければ、入試の日がまだの生徒にだけ）
 //   { k, c: "koko", action: "check" | "uncheck", … } … 総合型と同じ
+// 共通テスト対策コース（2027-01-02）は、c: "kyotsu"。公立高校と同じ4つ（exam＝共通テストの日。pref は受け取らない）。
 // k は先生用のページの鍵（管理用・先生ごと、どちらでも）。生徒は番号と名前で指す（userId は画面に出さない）。
 // 保存するのは、型・日付・印だけ。生徒が書いた文章は、受け取らない。
 export const dynamic = "force-dynamic";
@@ -29,20 +30,20 @@ export async function POST(req: Request) {
   const today = jstToday();
   const c = courseKeyOf(b.c);
   try {
-    if (c === "koko") {
-      // 都道府県は、県別の型がある47都道府県の中から（知らない値は、入れない）
-      if (typeof b.pref === "string" && b.pref !== "" && !getKokoPref(b.pref)) return NextResponse.json({ error: "input", message: "都道府県を、えらび直してください。" }, { status: 400 });
+    if (isExamCourse(c)) {
+      // 都道府県は、県別の型がある47都道府県の中から（知らない値は、入れない）。公立高校だけ
+      if (c === "koko" && typeof b.pref === "string" && b.pref !== "" && !getKokoPref(b.pref)) return NextResponse.json({ error: "input", message: "都道府県を、えらび直してください。" }, { status: 400 });
       switch (b.action) {
         case "plan": {
-          const e = await setKokoPlan(pass, { no: b.no, name: b.name, type: b.type, exam: b.exam, pref: b.pref, redo: b.redo }, today);
+          const e = await setExamPlan(pass, { no: b.no, name: b.name, type: b.type, exam: b.exam, pref: b.pref, redo: b.redo }, today, c);
           return NextResponse.json({ ok: true, type: e.type ?? null, exam: e.exam ?? null, pref: e.pref ?? null, start: e.start ?? null });
         }
         case "planAll":
-          return NextResponse.json({ ok: true, count: await setKokoPlanAll(pass, { type: b.type, exam: b.exam, pref: b.pref, over: b.over }, today) });
+          return NextResponse.json({ ok: true, count: await setExamPlanAll(pass, { type: b.type, exam: b.exam, pref: b.pref, over: b.over }, today, c) });
         case "check":
-          return NextResponse.json({ ok: true, check: await setCourseCheck(pass, { no: b.no, name: b.name, session: b.session, marks: b.marks, next: b.next }, today, "koko") });
+          return NextResponse.json({ ok: true, check: await setCourseCheck(pass, { no: b.no, name: b.name, session: b.session, marks: b.marks, next: b.next }, today, c) });
         case "uncheck":
-          await clearCourseCheck(pass, { no: b.no, name: b.name, session: b.session }, "koko");
+          await clearCourseCheck(pass, { no: b.no, name: b.name, session: b.session }, c);
           return NextResponse.json({ ok: true });
         default:
           return NextResponse.json({ error: "input" }, { status: 400 });

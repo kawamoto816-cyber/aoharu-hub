@@ -6,7 +6,7 @@ import { TeacherCardView } from "@/components/juku/TeacherCardView";
 import { COURSE_NAME } from "@/lib/juku/course";
 import { buildPlan, COURSE_TYPES, dayLabel, daysBetween, doneCount, jstToday, lateCount, nextRow, type DoneMap, type PlanRow } from "@/lib/juku/course-plan";
 import { markShort, teacherCard } from "@/lib/juku/course-teacher";
-import { COURSE_KEYS, COURSES, courseKeyOf, type CourseKey } from "@/lib/juku/courses";
+import { COURSE_KEYS, COURSES, courseKeyOf, type CourseKey, isExamCourse } from "@/lib/juku/courses";
 import { KOU_KEEP_DAYS, KOU_ON, kouDay, kouUntil } from "@/lib/juku/kou";
 import { courseSession, sessionHref } from "@/lib/juku/course-topics";
 import { getTeamAccess } from "@/lib/team-pass/access";
@@ -14,7 +14,7 @@ import { courseMembers, getCourseBook, kouUsers, loadCourseDone, type CourseBook
 import { dropKouOfCode, listKouOfCode, loadKouOfUser, type KouItem, type KouMeta } from "@/lib/team-pass/kou-store";
 import { SEATS } from "@/lib/team-pass/pricing";
 import { seatsActive } from "@/lib/team-pass/store";
-import { KokoMeibo } from "./koko-view";
+import { ExamMeibo } from "./exam-view";
 
 // /juku/course/meibo?k=<先生用の鍵>：コースの名簿（総合型選抜・推薦対策コース。2027-01-02 じゅんさん：「あと5つ」の実装）。
 //   生徒ごとの、方式・出願の締切・終わった回・つぎの回・目安の日からのおくれ・先生のチェックまち。
@@ -24,7 +24,7 @@ import { KokoMeibo } from "./koko-view";
 //   その生徒が自分で「先生に見せる」を押した下書きだけが、生徒ごとのページの回の欄に出る（全体のスイッチ TOC_LIVE.jukuKou が入っているときだけ）。
 // 鍵は、先生用ダッシュボードと同じもの（管理用・先生ごと、どちらでも）。
 // 名簿に出るのは、コースのしくみを使える人（2027-01-02 案B）：席の種類があるコードは「コースの席」の生徒さんだけ。席の種類がないコード（無料お試しなど）は全員。
-// コースが2つになった（2027-01-02）：上のタブで切りかえる。&c=koko は、公立高校対策コース（中身は ./koko-view.tsx）。c が無ければ、総合型選抜・推薦対策コース。
+// コースが3つになった（2027-01-02）：上のタブで切りかえる。&c=koko は公立高校対策コース、&c=kyotsu は共通テスト対策コース（中身は、どちらも ./exam-view.tsx）。c が無ければ、総合型選抜・推薦対策コース（これまでどおり、このファイル）。
 
 export const metadata: Metadata = {
   title: "コースの名簿｜先生用｜アオハルOS",
@@ -120,15 +120,15 @@ export default async function JukuCourseMeiboPage({ searchParams }: { searchPara
     );
 
   const today = jstToday();
-  // 公立高校対策コースのタブ
-  if (course === "koko")
+  // 公立高校対策コース・共通テスト対策コースのタブ（試験の日から逆算するコース。同じ画面を、コースごとに出し分ける）
+  if (isExamCourse(course))
     return (
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 text-[#15172B] sm:px-6">
         <JukuNav here="meibo" k={k} />
         <p className="m-0 mt-5 text-xs font-black tracking-wider text-[#1533B8]">アオハルOS ／ 塾・教室の先生用{pass.org ? ` ／ ${pass.org}` : ""}</p>
         <h1 className="mt-1 text-[24px] font-black leading-snug">コースの名簿</h1>
-        <CourseTabs k={k} here="koko" />
-        <KokoMeibo k={k} pass={pass} s={s} today={today} />
+        <CourseTabs k={k} here={course} />
+        <ExamMeibo k={k} pass={pass} s={s} today={today} course={course} />
       </main>
     );
   const members = courseMembers(pass);

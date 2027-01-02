@@ -3,20 +3,21 @@ import { CourseCheckForm, KokoPlanAllForm, KokoPlanForm } from "@/components/juk
 import { TeacherCardView } from "@/components/juku/TeacherCardView";
 import { dayLabel, daysBetween, doneCount, lateCount, nextRow, type DoneMap, type PlanRow } from "@/lib/juku/course-plan";
 import { markShort } from "@/lib/juku/course-teacher";
-import { KOKO_NAME, KOKO_SCORE_NOTE, kokoHref, kokoSession } from "@/lib/juku/koko-course";
-import { buildKokoPlan, KOKO_TYPES, type KokoType } from "@/lib/juku/koko-plan";
+import type { ExamCourseKey } from "@/lib/juku/courses";
+import { EXAM_KITS, type ExamKit } from "@/lib/juku/exam-kit";
 import { kokoPrefList, type KokoPrefItem } from "@/lib/juku/koko-prefs";
-import { KOKO_DONT, kokoCard } from "@/lib/juku/koko-teacher";
-import { courseMembers, getKokoBook, loadCourseDone, type KokoBook, type KokoEntry } from "@/lib/team-pass/course-store";
+import { courseMembers, getExamBook, loadCourseDone, type KokoBook, type KokoEntry } from "@/lib/team-pass/course-store";
 import { SEATS } from "@/lib/team-pass/pricing";
 import { seatsActive, type TeamPass } from "@/lib/team-pass/store";
 
-// コースの名簿の「公立高校対策コース」のタブ（/juku/course/meibo?k=<鍵>&c=koko。2027-01-02）。
-//   生徒ごとの、入試の日・進め方・終わった回・つぎの回・目安の日からのおくれ・先生のチェックまち。
+// コースの名簿の「公立高校対策コース」「共通テスト対策コース」のタブ（/juku/course/meibo?k=<鍵>&c=koko・c=kyotsu。2027-01-02）。
+// 2つのコースは、どちらも「試験の日から逆算する」しくみなので、同じ画面を、コースごとのひとそろい（lib/juku/exam-kit.ts）で出し分ける。
+//   生徒ごとの、試験の日・進め方・終わった回・つぎの回・目安の日からのおくれ・先生のチェックまち。
 //   &s=<番号> を付けると、その生徒の回の並びと、回ごとのチェック表（先生カード）。
 // 名簿に出るのは、コースのしくみを使える人（総合型と同じ決まり）：席の種類があるコードは「コースの席」の生徒さんだけ。席の種類がないコードは全員。
 // 見えるのは、回の番号と日付と、先生がつけた印だけ。模試の点と単元ごとの記録は、ダッシュボードの生徒ごとのページで見る。
-// 入試の日にちは、先生が教育委員会の資料で確かめて入れる（このページは、日にちを決めつけない）。合格・成績は約束しない。
+// 試験の日にちは、先生が、教育委員会の資料・大学入試センターの発表で確かめて入れる（このページは、日にちを決めつけない）。合格・成績は約束しない。
+// 都道府県の欄と、県の型の模試・県別ガイドへの道は、公立高校だけ。
 
 const link = "inline-flex min-h-[44px] items-center text-[13.5px] font-black text-[#1533B8] underline underline-offset-2";
 const note = "mt-6 text-[12.5px] leading-relaxed text-[#5A5D75]";
@@ -27,8 +28,8 @@ interface Row {
   no: number;
   name: string;
   entry: KokoEntry;
-  /** 進め方（おまかせのときは、入試の日から決まったもの。入試の日がまだなら null） */
-  type: KokoType | null;
+  /** 進め方（おまかせのときは、試験の日から決まったもの。試験の日がまだなら null） */
+  type: string | null;
   plan: PlanRow[];
   done: DoneMap;
   doneN: number;
@@ -42,10 +43,10 @@ interface Row {
   left: number | null;
 }
 
-function rowOf(m: { userId: string; no: number; name: string }, book: KokoBook, doneOf: Map<string, DoneMap>, today: string): Row {
+function rowOf(m: { userId: string; no: number; name: string }, book: KokoBook, doneOf: Map<string, DoneMap>, today: string, kit: ExamKit): Row {
   const entry = book.of[m.userId] ?? {};
   const done = doneOf.get(m.userId) ?? {};
-  const { type, rows: plan } = buildKokoPlan({ type: entry.type ?? null, start: entry.start ?? today, exam: entry.exam ?? null });
+  const { type, rows: plan } = kit.plan({ type: entry.type ?? null, start: entry.start ?? today, exam: entry.exam ?? null });
   const dates = Object.values(done).sort();
   return {
     no: m.no,
@@ -63,26 +64,31 @@ function rowOf(m: { userId: string; no: number; name: string }, book: KokoBook, 
   };
 }
 
-const leftText = (left: number) => (left > 0 ? `あと${left}日` : left === 0 ? "きょう" : "入試の日を過ぎています");
+const leftText = (left: number, kit: ExamKit) => (left > 0 ? `あと${left}日` : left === 0 ? "きょう" : kit.pastText);
 /** 進め方の呼び方（おまかせで決まったものには、そう書く） */
-const typeText = (r: Row) => (r.type ? `${KOKO_TYPES[r.type].name}${r.entry.type ? "" : "（おまかせ）"}` : null);
+const typeText = (r: Row, kit: ExamKit) => {
+  const name = kit.typeName(r.type);
+  return name ? `${name}${r.entry.type ? "" : "（おまかせ）"}` : null;
+};
 
-export async function KokoMeibo({ k, pass, s, today }: { k: string; pass: TeamPass; s?: string; today: string }) {
+export async function ExamMeibo({ k, pass, s, today, course }: { k: string; pass: TeamPass; s?: string; today: string; course: ExamCourseKey }) {
+  const kit = EXAM_KITS[course];
   const members = courseMembers(pass);
   let rows: Row[] | null = null;
   try {
-    const [book, doneOf] = await Promise.all([getKokoBook(pass.code), loadCourseDone(members.map((m) => m.userId), today, "koko")]);
-    rows = members.map((m) => rowOf(m, book, doneOf, today));
+    const [book, doneOf] = await Promise.all([getExamBook(pass.code, course), loadCourseDone(members.map((m) => m.userId), today, course)]);
+    rows = members.map((m) => rowOf(m, book, doneOf, today, kit));
   } catch (e) {
-    console.error("[juku/course/meibo koko]", e instanceof Error ? e.message : e);
+    console.error(`[juku/course/meibo ${course}]`, e instanceof Error ? e.message : e);
   }
-  const base = `/juku/course/meibo?k=${encodeURIComponent(k)}&c=koko`;
-  const prefs = kokoPrefList();
+  const base = `/juku/course/meibo?k=${encodeURIComponent(k)}&c=${course}`;
+  // 都道府県は、公立高校だけ
+  const prefs = course === "koko" ? kokoPrefList() : undefined;
   if (rows === null) return <p className="mt-3 text-[14.5px] font-bold text-[#B42318]">いま、名簿を読みこめません。時間をおいて開き直してください。</p>;
   if (s) {
     const one = rows.find((r) => String(r.no) === s) ?? null;
     return one ? (
-      <Detail k={k} base={base} row={one} today={today} prefs={prefs} />
+      <Detail k={k} base={base} row={one} today={today} prefs={prefs} kit={kit} />
     ) : (
       <>
         <p className="mt-3 text-[14.5px] font-bold">この生徒さんは、名簿に見つかりませんでした。</p>
@@ -92,10 +98,11 @@ export async function KokoMeibo({ k, pass, s, today }: { k: string; pass: TeamPa
       </>
     );
   }
-  return <Top k={k} base={base} rows={rows} today={today} prefs={prefs} bySeat={seatsActive(pass)} others={pass.users.length - members.length} />;
+  return <Top k={k} base={base} rows={rows} today={today} prefs={prefs} kit={kit} bySeat={seatsActive(pass)} others={pass.users.length - members.length} />;
 }
 
-function Top({ k, base, rows, today, prefs, bySeat, others }: { k: string; base: string; rows: Row[]; today: string; prefs: KokoPrefItem[]; /** 席の種類で使い分けているコードか */ bySeat: boolean; /** 名簿に出ていない人の数 */ others: number }) {
+function Top({ k, base, rows, today, prefs, kit, bySeat, others }: { k: string; base: string; rows: Row[]; today: string; prefs?: KokoPrefItem[]; kit: ExamKit; /** 席の種類で使い分けているコードか */ bySeat: boolean; /** 名簿に出ていない人の数 */ others: number }) {
+  const word = kit.dateWord;
   const waiting = rows.filter((r) => r.waiting.length > 0);
   const late = rows.filter((r) => r.late > 0);
   const still = rows.filter((r) => r.next && r.last !== null && daysBetween(r.last, today) >= 7);
@@ -103,7 +110,7 @@ function Top({ k, base, rows, today, prefs, bySeat, others }: { k: string; base:
   return (
     <>
       <p className="m-0 mt-2 text-[14px] leading-relaxed text-[#3A3D55]">
-        {KOKO_NAME}の、生徒さんごとの進み具合です。名前を押すと、その生徒さんの回の並びと、回ごとのチェック表（先生カード）が開きます。
+        {kit.name}の、生徒さんごとの進み具合です。名前を押すと、その生徒さんの回の並びと、回ごとのチェック表（先生カード）が開きます。
       </p>
 
       {rows.length === 0 ? (
@@ -115,9 +122,11 @@ function Top({ k, base, rows, today, prefs, bySeat, others }: { k: string; base:
       ) : (
         <>
           <details open={noPlan.length === rows.length} className="mt-4 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] px-4">
-            <summary className="flex min-h-[48px] cursor-pointer items-center text-[14.5px] font-black">入試の日を、まとめて入れる（同じ都道府県を受ける生徒さんが多いとき）</summary>
+            <summary className="flex min-h-[48px] cursor-pointer items-center text-[14.5px] font-black">
+              {word}を、まとめて入れる{kit.allHint}
+            </summary>
             <div className="pb-4">
-              <KokoPlanAllForm k={k} prefs={prefs} people={rows.length} empty={noPlan.length} />
+              <KokoPlanAllForm k={k} course={kit.key} prefs={prefs} people={rows.length} empty={noPlan.length} />
             </div>
           </details>
 
@@ -126,7 +135,7 @@ function Top({ k, base, rows, today, prefs, bySeat, others }: { k: string; base:
               { n: waiting.length, t: "チェックまち", d: "終わった回があり、先生のチェックがまだの人" },
               { n: late.length, t: "目安よりおくれ", d: "目安の日を過ぎた回がある人" },
               { n: still.length, t: "7日以上、止まっている", d: "最後の印から7日以上たっている人" },
-              { n: noPlan.length, t: "入試の日がまだ", d: "入試の日を入れていない人" },
+              { n: noPlan.length, t: `${word}がまだ`, d: `${word}を入れていない人` },
             ].map((x) => (
               <div key={x.t} className="rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3">
                 <p className="m-0 text-[12px] font-black text-[#1533B8]">{x.t}</p>
@@ -141,19 +150,19 @@ function Top({ k, base, rows, today, prefs, bySeat, others }: { k: string; base:
 
           <ol className="m-0 mt-5 grid list-none gap-2.5 p-0">
             {rows.map((r) => {
-              const nx = r.next ? kokoSession(r.next.no) : null;
+              const nx = r.next ? kit.session(r.next.no) : null;
               const pct = r.plan.length ? Math.round((r.doneN / r.plan.length) * 100) : 0;
-              const tt = typeText(r);
+              const tt = typeText(r, kit);
               return (
                 <li key={r.no} className="rounded-[14px] border-[1.5px] border-[#15172B] bg-white p-3.5">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <Link href={`${base}&s=${r.no}`} className="inline-flex min-h-[44px] items-center text-[17px] font-black text-[#15172B] underline underline-offset-2">
                       {r.name}
                     </Link>
-                    <span className={`${pill} ${tt ? "bg-[#E7F6EC]" : "bg-[#FFF8E1]"}`}>{tt ?? "入試の日がまだ"}</span>
+                    <span className={`${pill} ${tt ? "bg-[#E7F6EC]" : "bg-[#FFF8E1]"}`}>{tt ?? `${word}がまだ`}</span>
                     {r.entry.exam && r.left !== null && (
                       <span className="text-[12.5px] font-bold text-[#3A3D55]">
-                        入試の日 {dayLabel(r.entry.exam)}・{leftText(r.left)}
+                        {word} {dayLabel(r.entry.exam)}・{leftText(r.left, kit)}
                       </span>
                     )}
                     {r.waiting.length > 0 && <span className={`${pill} bg-[#FFE45C]`}>チェックまち {r.waiting.length}回</span>}
@@ -179,9 +188,9 @@ function Top({ k, base, rows, today, prefs, bySeat, others }: { k: string; base:
                     <span className="ml-2 text-[12.5px] text-[#5A5D75]">{r.last ? `最後の印 ${md(r.last)}` : "まだ印がありません"}</span>
                   </p>
                   <details className="mt-1">
-                    <summary className="flex min-h-[44px] cursor-pointer items-center text-[13.5px] font-black text-[#1533B8]">{r.entry.exam ? "入試の日・進め方を変える" : "入試の日・進め方を決める"}</summary>
+                    <summary className="flex min-h-[44px] cursor-pointer items-center text-[13.5px] font-black text-[#1533B8]">{r.entry.exam ? `${word}・進め方を変える` : `${word}・進め方を決める`}</summary>
                     <div className="pb-1">
-                      <KokoPlanForm k={k} no={r.no} name={r.name} type={r.entry.type ?? ""} exam={r.entry.exam ?? ""} pref={r.entry.pref ?? ""} prefs={prefs} />
+                      <KokoPlanForm k={k} course={kit.key} no={r.no} name={r.name} type={r.entry.type ?? ""} exam={r.entry.exam ?? ""} pref={r.entry.pref ?? ""} prefs={prefs} />
                     </div>
                   </details>
                 </li>
@@ -194,9 +203,9 @@ function Top({ k, base, rows, today, prefs, bySeat, others }: { k: string; base:
       <p className={note}>
         ここに出るのは、生徒さんが押した「この回は終わった」の印（回の番号と日付）と、先生がつけたチェックだけです。模試の点と、単元ごとの記録は、ダッシュボードの生徒さんごとのページで見られます。
         <br />
-        入試の日を入れていない生徒さんは、じっくりの型（{KOKO_TYPES.jikkuri.order.length}回）が並びます。目安の日は、入試の日を入れると出ます。入試の日にちは、教育委員会の資料で確かめたものを入れてください。合格や成績を約束するものではありません。
+        {word}を入れていない生徒さんは、{kit.fallback.name}の型（{kit.fallback.n}回）が並びます。目安の日は、{word}を入れると出ます。{kit.dateSource}合格や成績を約束するものではありません。
         <br />
-        {KOKO_SCORE_NOTE}
+        {kit.scoreNote}
         {bySeat && (
           <>
             <br />
@@ -205,7 +214,7 @@ function Top({ k, base, rows, today, prefs, bySeat, others }: { k: string; base:
         )}
       </p>
       <p className="mt-2 flex flex-wrap gap-x-5">
-        <Link href="/juku/course/koko" className={link}>
+        <Link href={kit.shiori} className={link}>
           コースのしおり（回ごとの進め方・先生カードの見本）
         </Link>
         <Link href={`/juku/dashboard?k=${encodeURIComponent(k)}`} className={link}>
@@ -216,14 +225,15 @@ function Top({ k, base, rows, today, prefs, bySeat, others }: { k: string; base:
   );
 }
 
-function Detail({ k, base, row, today, prefs }: { k: string; base: string; row: Row; today: string; prefs: KokoPrefItem[] }) {
+function Detail({ k, base, row, today, prefs, kit }: { k: string; base: string; row: Row; today: string; prefs?: KokoPrefItem[]; kit: ExamKit }) {
+  const word = kit.dateWord;
   const inPlan = new Set(row.plan.map((r) => r.no));
   const extra = Object.keys(row.done)
     .map(Number)
     .filter((n) => !inPlan.has(n))
     .sort((a, b) => a - b);
-  const tt = typeText(row);
-  const p = row.entry.pref ? prefs.find((x) => x.slug === row.entry.pref) : undefined;
+  const tt = typeText(row, kit);
+  const p = row.entry.pref && prefs ? prefs.find((x) => x.slug === row.entry.pref) : undefined;
   return (
     <>
       <Link href={base} className={link}>
@@ -231,8 +241,8 @@ function Detail({ k, base, row, today, prefs }: { k: string; base: string; row: 
       </Link>
       <h2 className="m-0 mt-1 text-[24px] font-black leading-snug">{row.name}</h2>
       <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#3A3D55]">
-        {tt ? `${tt}の型（全${row.plan.length}回）` : `入試の日がまだ入っていません（じっくりの型の${row.plan.length}回を並べています）`}
-        {row.entry.exam && row.left !== null ? `／入試の日 ${dayLabel(row.entry.exam)}・${leftText(row.left)}` : ""}
+        {tt ? `${tt}の型（全${row.plan.length}回）` : `${word}がまだ入っていません（${kit.fallback.name}の型の${row.plan.length}回を並べています）`}
+        {row.entry.exam && row.left !== null ? `／${word} ${dayLabel(row.entry.exam)}・${leftText(row.left, kit)}` : ""}
         {p ? `／${p.name}` : ""}
       </p>
       <p className="m-0 mt-2 flex flex-wrap gap-2">
@@ -259,9 +269,9 @@ function Detail({ k, base, row, today, prefs }: { k: string; base: string; row: 
       </p>
 
       <section className="mt-3 rounded-[14px] border-[1.5px] border-[#15172B] bg-[#FFF8E1] p-4">
-        <h3 className="m-0 text-[16px] font-black">入試の日と、進め方</h3>
+        <h3 className="m-0 text-[16px] font-black">{word}と、進め方</h3>
         <div className="mt-2">
-          <KokoPlanForm key={`${row.no}-${row.entry.exam ?? ""}-${row.entry.type ?? ""}-${row.entry.pref ?? ""}`} k={k} no={row.no} name={row.name} type={row.entry.type ?? ""} exam={row.entry.exam ?? ""} pref={row.entry.pref ?? ""} prefs={prefs} />
+          <KokoPlanForm key={`${row.no}-${row.entry.exam ?? ""}-${row.entry.type ?? ""}-${row.entry.pref ?? ""}`} k={k} course={kit.key} no={row.no} name={row.name} type={row.entry.type ?? ""} exam={row.entry.exam ?? ""} pref={row.entry.pref ?? ""} prefs={prefs} />
         </div>
       </section>
 
@@ -269,7 +279,7 @@ function Detail({ k, base, row, today, prefs }: { k: string; base: string; row: 
       <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">回を開くと、その回の先生カードが出ます。生徒さんにノートと画面を見せてもらい、チェック表の3つに印をつけて、次に直す1点をえらびます。</p>
       <ol className="m-0 mt-3 grid list-none gap-2 p-0">
         {row.plan.map((r, i) => (
-          <SessionItem key={r.no} k={k} row={row} r={r} index={i + 1} today={today} open={row.waiting[0] === r.no || (row.waiting.length === 0 && row.next?.no === r.no)} />
+          <SessionItem key={r.no} k={k} row={row} r={r} index={i + 1} today={today} kit={kit} open={row.waiting[0] === r.no || (row.waiting.length === 0 && row.next?.no === r.no)} />
         ))}
       </ol>
 
@@ -279,22 +289,22 @@ function Detail({ k, base, row, today, prefs }: { k: string; base: string; row: 
           <p className="m-0 mt-1 text-[13px] leading-relaxed text-[#3A3D55]">この進め方の並びには入っていませんが、生徒さんが印をつけた回です。</p>
           <ol className="m-0 mt-3 grid list-none gap-2 p-0">
             {extra.map((n) => (
-              <SessionItem key={n} k={k} row={row} r={{ no: n, phase: "pre", due: null }} index={null} today={today} open={false} />
+              <SessionItem key={n} k={k} row={row} r={{ no: n, phase: "pre", due: null }} index={null} today={today} kit={kit} open={false} />
             ))}
           </ol>
         </>
       )}
 
       <p className={note}>
-        チェックは、生徒さんの画面にも出ます（印と、次に直す1点）。{KOKO_SCORE_NOTE}
+        チェックは、生徒さんの画面にも出ます（印と、次に直す1点）。{kit.scoreNote}
       </p>
     </>
   );
 }
 
-function SessionItem({ k, row, r, index, today, open }: { k: string; row: Row; r: PlanRow; index: number | null; today: string; open: boolean }) {
-  const s = kokoSession(r.no);
-  const card = kokoCard(r.no);
+function SessionItem({ k, row, r, index, today, open, kit }: { k: string; row: Row; r: PlanRow; index: number | null; today: string; open: boolean; kit: ExamKit }) {
+  const s = kit.session(r.no);
+  const card = kit.card(r.no);
   if (!s || !card) return null;
   const at = row.done[String(r.no)];
   const check = row.entry.checks?.[String(r.no)] ?? null;
@@ -329,7 +339,7 @@ function SessionItem({ k, row, r, index, today, open }: { k: string; row: Row; r
             <CourseCheckForm
               key={`${row.no}-${r.no}-${check?.at ?? ""}-${check?.m.join("") ?? ""}-${check?.next ?? ""}`}
               k={k}
-              course="koko"
+              course={kit.key}
               no={row.no}
               name={row.name}
               session={r.no}
@@ -340,8 +350,8 @@ function SessionItem({ k, row, r, index, today, open }: { k: string; row: Row; r
               at={check ? md(check.at) : ""}
             />
           </div>
-          <TeacherCardView card={card} noChecks dont={KOKO_DONT} />
-          <Link href={kokoHref(r.no)} className={`${link} mt-1`}>
+          <TeacherCardView card={card} noChecks dont={kit.dont} />
+          <Link href={kit.href(r.no)} className={`${link} mt-1`}>
             生徒の画面（第{r.no}回）
           </Link>
         </div>
